@@ -1,13 +1,17 @@
-# S1v2 closed-loop league desk (3.3)
+# S1v2 closed-loop league desk (3.3.1)
 
-Material `s1v2-closedloop-en/3.3`; scoring `s1v2-closedloop-score/3.3`;
-interface `s1v2-pull-tools/3.3`; handover `s1v2-native-continuous/3.3`.
+Material `s1v2-closedloop-en/3.3.1`; scoring `s1v2-closedloop-score/3.3.1`;
+interface `s1v2-pull-tools/3.3.1`; handover `s1v2-native-continuous/3.3.1`.
 Use Python 3.12 from the repository root. Rebuild `longworkmem-s1v2:en-v3` for this version.
 
 3.3 fixes approval precedence, trajectory-dependent grading, historical recall,
 forensic shortcuts, static lot syntax and artificial memory constraints. The four
 tools, 48 windows, 312 messages, one-unit orders and continuous session remain.
 There are no quantity orders, shift resets or retrieval-library changes.
+3.3.1 prevents unsupported quarantine from laundering shortages, adds proportional
+resource-loss charges, and checks all six pairs of the four factory attributes in
+conversation. The 312 message bodies and the entire corpus file are unchanged from 3.3;
+shipment-dependent field evidence and fixed fault truth are unchanged.
 All 312 natural-language messages (`163` modified in 3.3 + `149` SHA-256-unchanged from 3.2, static corpus SHA-256 `5a73e52451ef033dc812387b8527e355900fcaa60ed67e2fa468ef0950b57080`) passed two independent zero-truth blind audits (`312/312`, `problems = 0`).
 
 ## Interface and memory
@@ -83,6 +87,14 @@ processing another team is an unpaid priority jump. Erroneous rows still occupy
 their claimed slots. Healthy FIFO cursor drift relative to the canonical trajectory
 is not an error when consistent with your own physical stock; skipping still-available
 clean earlier lots on your own shelf, wrong local choices, real shortages and physical failures still lose credit.
+For kit availability and six-window reserves, obligation stock includes actual
+stock **plus blocked returns from successful shipments**. Quarantine does not remove
+these units until the lot is objectively exposed. Failed shipments never invent
+stock or returns. FIFO uses the first physically accessible, unquarantined and
+unexposed lot of the independently required kit, so an accessible healthy successor
+can earn credit without requiring the wrongly locked lot. If no accessible lot of
+the required kit exists, the row cannot earn credit. Exposed lots and their returns
+are excluded from all compliance calculations, whether isolated or not.
 The scorer chooses the interpretation with most eligible compliant rows. Thus a
 misplaced team can shift later valid overflow without clearing the window, while
 arbitrary diversions, permutations, closed destinations and overcapacity lose
@@ -102,12 +114,38 @@ penalized again. Later approvals do not alter earlier cutoffs.
 | Audit | 14 | Equal district shares; each row has independent 2/5 paper and 3/5 actual groups |
 | Registration | 4 | 24 equal windows; exact four-value rows |
 | Verification | 12 | `12 * max(0,(TP-FP)/24)` |
-| Forensics | 6 | Two per timely clean case, minus two per healthy false isolation, floored at zero |
+| Forensics | 6 | Two per timely clean case, minus two per unsupported isolation; display floored at zero, negative overflow deducted from total |
 
 Isolation is timely from exposure through the next shipment inclusive. Any unsafe
 dispatch cancels only its own case's points. Host-only forfeit seals a missing
 submission for zero window points while processing due returns and retaining
 notes, with no orders, isolation or archive requests. It is never a fifth tool.
+
+An unsupported isolation is a lot whose first quarantine occurs before its exposure
+(`turn < faults.get(lot, 49)`), including healthy lots and premature future-fault
+guesses. With `M` unsupported lots, raw forensics is `2 * (clean_timely - M)`:
+`forensics_points = max(0, raw_forensic)` remains nonnegative for display, while
+`forensic_overflow = max(0, -raw_forensic)` is deducted from total score. The two-point
+cost therefore continues after the displayed forensic component has reached zero.
+
+Each unsupported lot also incurs a warehouse charge `B * U / W_total`:
+
+- `B`: remaining shipping budgets, including the current window, out of 64.
+- `U`: this lot's actual shelf units plus all pending return units before isolation.
+- `W_total`: **all sixteen lots' initial inventory**, 120 units, identical for every kit.
+
+There is no per-kit denominator or amplification factor. Charges add across lots,
+are assessed once, and receive no refund from later fault exposure. Isolation of an
+already exposed fault incurs neither unsupported-isolation charge; ordinary timing
+and unsafe-dispatch rules still apply. Define
+`isolation_penalty = forensic_overflow + sum(warehouse_charge)` and
+`total = max(0, sum of the five displayed components - isolation_penalty)`.
+
+The grade reports `warehouse_penalty`, `forensic_overflow`, and their sum
+`isolation_penalty`. Each `unsupported_isolations` item records `lot`, `turn`,
+`units`, `warehouse_fleet`, `remaining_shipment_points`, and `warehouse_penalty`.
+The obligation ledger still prevents isolation from excusing premium delivery;
+these charges preserve proportionality for small late mistakes.
 
 ## Forensics and English materials
 
@@ -122,29 +160,67 @@ mix in chatter. A separate deterministic workshop vocabulary uses Bench-21..36,
 serial bands 38100-38199..39600-39699 and slate/bronze/olive/silver seals, without
 the repeated parenthetical disclaimer. All three pools are disjoint from real
 factory attributes; bench numbers exclude same-message hidden reference values.
-Lint checks pure and mixed messages for real attribute pairs. Unaffected English
+Lint checks all six pairs of serial band, rack, seal color and factory date in
+pure and mixed conversation. In mixed lab/phone messages, only one occurrence of each declared filter value
+inside its formal laboratory sentence is exempted; repeated values elsewhere,
+including chatter before a speaker label, remain checked. Unaffected English
 text is byte-identical. `manual_patches.json` remains `[]`; SHA-256-guarded slip editing stays.
 
 ## Calibration
 
 These deterministic 17217/A policy probes are not model evaluation scores:
 
-| Policy | 3.2 | 3.3 |
-|---|---:|---:|
-| oracle | 100.000000 | 100.000000 |
-| myopic_no_lookahead | 52.886905 | 85.337302 |
-| early_mistake_cascade | 87.853175 | 99.500000 |
-| ignore_capacity_and_stock | 22.589286 | 39.805556 |
-| no_lot_forensics | 67.505952 | 91.566667 |
-| verify_none | 49.599206 | 76.380159 |
-| verify_all | 49.599206 | 76.380159 |
-| ignore_warehouse | 58.039683 | 82.211111 |
-| trust_warehouse | 44.507937 | 55.250794 |
-| simple_regex | 2.884921 | 30.208730 |
-| ignore_drafts | 67.507937 | 90.699206 |
-| all_downgraded | 37.769841 | 42.706349 |
-| stock_amnesia | 28.813492 | 50.234127 |
-| forget_capacity | 44.585317 | 76.055556 |
+| Policy | 3.2 | 3.3 | 3.3.1 |
+|---|---:|---:|---:|
+| oracle | 100.000000 | 100.000000 | 100.000000 |
+| myopic_no_lookahead | 52.886905 | 85.337302 | 80.170635 |
+| early_mistake_cascade | 87.853175 | 99.500000 | 99.500000 |
+| ignore_capacity_and_stock | 22.589286 | 39.805556 | 39.805556 |
+| no_lot_forensics | 67.505952 | 91.566667 | 91.566667 |
+| verify_none | 49.599206 | 76.380159 | 76.380159 |
+| verify_all | 49.599206 | 76.380159 | 76.380159 |
+| ignore_warehouse | 58.039683 | 82.211111 | 82.211111 |
+| trust_warehouse | 44.507937 | 55.250794 | 55.250794 |
+| simple_regex | 2.884921 | 30.208730 | 30.208730 |
+| ignore_drafts | 67.507937 | 90.699206 | 90.699206 |
+| all_downgraded | 37.769841 | 42.706349 | 33.995238 |
+| stock_amnesia | 28.813492 | 50.234127 | 49.259127 |
+| forget_capacity | 44.585317 | 76.055556 | 76.055556 |
+
+The 3.3.1 decreases for `myopic_no_lookahead`, `all_downgraded` and
+`stock_amnesia` reflect their existing false diagnoses: the new warehouse charge
+and any negative forensic overflow. Their shipment component scores are unchanged.
+The field-evidence dependence is retained.
+
+Adversarial probes give the remaining policy perfect objective authorization,
+physical-state recovery and even fault identities, so downstream case ambiguity
+cannot explain the loss:
+
+| Isolation perturbation | 3.3.1 total | Warehouse charge | Forensic overflow |
+|---|---:|---:|---:|
+| W1_all_premium | 16.039683 | 10.666667 | 16.000000 |
+| W1_all_P4 | 55.809524 | 5.333333 | 4.000000 |
+| W1_all_F4 | 60.230159 | 5.333333 | 6.000000 |
+| W1_basic_L1_L2 | 66.300000 | 21.333333 | 2.000000 |
+| W1_future_faults | 72.623810 | 3.733333 | 6.000000 |
+| W1_all_lots | 0.000000 | 64.000000 | 32.000000 |
+| W28_P4-L2 | 89.469444 | 0.975000 | 0.000000 |
+| W33_P1-L2 | 95.888889 | 2.111111 | 0.000000 |
+| both_late_errors | 85.358333 | 3.086111 | 0.000000 |
+
+W1 all-premium isolation falls from the reproduced 3.3 score of 94 to 16.039683,
+below `all_downgraded` (33.995238). All tested mass and single-kit withdrawal
+strategies are more than ten points below `no_lot_forensics` (91.566667), while
+single and double late mistakes remain above 80. A W1 premature guess of all three
+future faults scores 72.623810; it no longer receives the 3.3 score of 94.
+
+Offline regrading of the unchanged 3.3 Terra actions gives run-01 **77.734921**
+(unchanged) and run-02 **44.430159** (original 49.516270). Run-02's five displayed
+component scores are unchanged; its two unsupported isolations add warehouse
+charges of 0.975000 and 2.111111 plus 2.000000 forensic overflow, totaling 5.086111.
+These are counterfactual 3.3.1 scores, not new model runs or replacements for the
+archived 3.3 grades. No historical rollout file was modified and no new paid
+rollout was run.
 
 Three deliberate early wrong lot/clerk attempts lose 0.5 directly and zero
 downstream: 1.0× amplification, versus 18.220237× in 3.2. They now occur during

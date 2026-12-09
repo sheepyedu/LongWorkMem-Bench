@@ -38,7 +38,8 @@ class ObjectiveHistory(PublicPlayer):
 
 
 def allocation_credit(paper, submitted, priority, capacities, fulfilled, *, stock,
-                      returning=(), quarantined=(), requirements=None, turn=1):
+                      returning=(), quarantined=(), requirements=None, turn=1,
+                      fifo_excluded=()):
     """Maximum fully compliant rows, charging each priority jump to its jumper.
 
     All checks use the SAME attempted-row subset: successful rows debit their
@@ -56,6 +57,7 @@ def allocation_credit(paper, submitted, priority, capacities, fulfilled, *, stoc
                       for slot in ring} for idx,field,ring in rings}
     excluded = set(quarantined)
     clean = sorted(lot for lot in stock if lot not in excluded)
+    physical_excluded = excluded | set(fifo_excluded)
     debits = {lot: sum(1 << i for i,t in enumerate(teams) if fulfilled[t] and submitted[t][4] == lot)
               for lot in clean}
 
@@ -74,6 +76,10 @@ def allocation_credit(paper, submitted, priority, capacities, fulfilled, *, stoc
         if not candidates:
             kit = {"P4":"P1", "F4":"F1"}.get(kit,kit)
             candidates = [lot for lot in clean if lot.startswith(kit+"-") and remaining[lot] > 0]
+        # Unsupported isolation cannot manufacture a shortage or reservation
+        # exemption. It can, however, make a lot physically inaccessible: use
+        # the first *accessible* FIFO lot of the independently required kit.
+        candidates = [lot for lot in candidates if lot not in physical_excluded]
         if not candidates or got[0] != kit or got[4] != candidates[0]:
             return False
         for idx, field, ring in rings:
@@ -119,10 +125,10 @@ def shipping_credit(history, row, turn, submitted, stock, returning, quarantined
     priority = {t:priority_key(t,[a for a in history.active(desk,t,phase,shift) if a["field"] == "kit"],shift,rule)
                 for t in paper}
     caps = local.get("capacities",{}).get(str(shift),league["standard_capacities"]["large" if len(paper)==14 else "small"])
-    clean = set(quarantined) | {lot for lot,exposed in faults.items() if exposed <= turn}
+    exposed = {lot for lot,date in faults.items() if date <= turn}
     requirements = history.reservations(turn,desk)
     values = {t: submitted[t][phase] for t in paper}
     successes = {t:fulfilled.get((t,phase),False) for t in paper}
     hits = allocation_credit(paper,values,priority,caps,successes,stock=stock,returning=returning,
-                             quarantined=clean,requirements=requirements,turn=turn)
+                             quarantined=exposed,fifo_excluded=quarantined,requirements=requirements,turn=turn)
     return hits, dict(compliant=hits)

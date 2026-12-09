@@ -95,7 +95,7 @@ C17_SCORING = "c17-private-rubric-v5"
 
 S1V2_SEED = 17217
 S1V2_VARIANT = "A"
-S1V2_MATERIAL = "s1v2-closedloop-en/3.3"
-S1V2_SCORING = "s1v2-closedloop-score/3.3"
-S1V2_INTERFACE = "s1v2-pull-tools/3.3"
-S1V2_HANDOVER = "s1v2-native-continuous/3.3"
+S1V2_MATERIAL = "s1v2-closedloop-en/3.3.1"
+S1V2_SCORING = "s1v2-closedloop-score/3.3.1"
+S1V2_INTERFACE = "s1v2-pull-tools/3.3.1"
+S1V2_HANDOVER = "s1v2-native-continuous/3.3.1"

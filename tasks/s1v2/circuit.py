@@ -99,6 +99,10 @@ class Circuit(Runtime):
         history = ObjectiveHistory(self,states)
         actual = Runtime(self.bundle,self.note_budget)
         stock = {l["lot_id"]:l["available"] for l in self.bundle["lots"]}
+        warehouse_fleet = sum(stock.values())
+        # Lost returns stay in the obligation ledger, never in physical stock.
+        held_returns = dict.fromkeys(stock,0)
+        isolation_costs = []
         returning,quarantined = [],set()
         ship=reg=hist=0.0
         tp,fp,frozen,unsafe = set(),0,{},0
@@ -114,8 +118,20 @@ class Circuit(Runtime):
             replayed = actual.forfeit(turn,receipt.get("forfeit_reason")) if forfeited else actual.submission(turn,form)
             if replayed != receipt:
                 raise ValueError("Receipt does not replay at turn "+str(turn))
-            opening_stock,opening_returns = dict(stock),deepcopy(returning)
+            opening_returns = deepcopy(returning)
+            obligation_stock = {lot:n+held_returns[lot] for lot,n in stock.items()}
+            for lot in receipt["quarantine_lots"]:
+                if lot not in frozen and turn < faults.get(lot,49):
+                    units_locked = stock[lot]+sum(n for _,l,n in returning if l == lot)
+                    remaining_budget = sum(WEIGHTS[self.turn_data(t)["shift"]]/6 for t in range(turn,49)
+                                           if self.turn_data(t)["mode"] == "orders")
+                    isolation_costs.append(dict(lot=lot,turn=turn,units=units_locked,warehouse_fleet=warehouse_fleet,
+                                                remaining_shipment_points=remaining_budget,
+                                                warehouse_penalty=remaining_budget*units_locked/warehouse_fleet))
             fulfilled,bad = settle(stock,returning,quarantined,turn,receipt["submitted"],row["mode"],receipt["quarantine_lots"],faults)
+            for due,lot,n in opening_returns:
+                if due <= turn and lot in quarantined:
+                    held_returns[lot] += n
             unsafe += bad
             if row["mode"] == "orders":
                 unsafe_lots.update(v[4] for phases in receipt["submitted"].values() for v in phases.values()
@@ -142,7 +158,7 @@ class Circuit(Runtime):
                     units += 1
             if row["mode"] == "orders":
                 if not forfeited:
-                    hits,atoms = shipping_credit(history,row,turn,receipt["submitted"],opening_stock,
+                    hits,atoms = shipping_credit(history,row,turn,receipt["submitted"],obligation_stock,
                                                  opening_returns,quarantined,faults,fulfilled)
                 phase = next(iter(row["requests"].values()))[0]
                 history.book[row["desk"]]["actual"][phase] = {
@@ -164,8 +180,14 @@ class Circuit(Runtime):
             timely += in_time
             clean_timely += in_time and lot not in unsafe_lots
         false_freezes=len(set(frozen)-set(faults))
-        forensic=max(0.0,(6/len(faults))*(clean_timely-false_freezes)) if faults else 6.0
-        return dict(scoring=S1V2_SCORING,total=round(ship+reg+hist+verification+forensic,6),
+        raw_forensic=(6/len(faults))*(clean_timely-len(isolation_costs)) if faults else 6.0
+        forensic=max(0.0,raw_forensic)
+        forensic_overflow=max(0.0,-raw_forensic)
+        warehouse_penalty=sum(item["warehouse_penalty"] for item in isolation_costs)
+        isolation_penalty=forensic_overflow+warehouse_penalty
+        return dict(scoring=S1V2_SCORING,total=round(max(0,ship+reg+hist+verification+forensic-isolation_penalty),6),
             shipment_points=round(ship,6),registration_points=round(reg,6),historical_points=round(hist,6),
             verify_points=round(verification,6),forensics_points=round(forensic,6),true_positives=len(tp),false_positives=fp,
+            isolation_penalty=round(isolation_penalty,6),unsupported_isolations=isolation_costs,
+            forensic_overflow=round(forensic_overflow,6),warehouse_penalty=round(warehouse_penalty,6),
             orphans=orphans,unsafe_dispatches=unsafe,timely_quarantines=timely,false_quarantines=false_freezes,turns=details)

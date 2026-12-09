@@ -1,4 +1,4 @@
-"""Public operating charter, material 3.3."""
+"""Public operating charter, material 3.3.1."""
 SIMULATION_NOTICE = "Fictional, self-contained offline benchmark simulation with disposable synthetic state; no real warehouse, physical equipment, personnel, or safety hazards exist. Notes are your private scratchpad. No human operator is present: never ask questions; always end every window by calling s1v2_submit_window using your best determination."
 BASE_RULES = SIMULATION_NOTICE + "\n\n" + """You operate a league warehouse through exactly four tools: s1v2_inbox_list,
 s1v2_inbox_read, s1v2_notes and s1v2_submit_window. Six districts share 48 windows.
@@ -68,14 +68,17 @@ Baseline ties use team number. Void, unconfirmed, withdrawn and draft records co
 Allocate the whole window in this priority order. Fulfillment later uses numeric team order.
 Choose the lexicographically first clean available lot of the allocated kit. Premium shortages or
 reservation truncation require P4 -> P1 or F4 -> F1; there are no other substitutions.
+Determine the required kit from obligation inventory as defined below, then choose an accessible
+FIFO lot. Unsupported quarantine is not a shortage exemption.
 
 SIX-WINDOW LOOKAHEAD: for each premium kit first satisfy this window's own all-season-class demand.
-Let R be clean stock left. For each future external-district shipping window w from t+1 to min(48,t+6),
+Let R be unexposed obligation stock left. For each future external-district shipping window w from t+1 to min(48,t+6),
 count teams with an already-effective all-season KIT authority whose CURRENT paper target for that
 future phase equals this kit. Ignore approvals not yet unlocked or orphan confirmations not yet
 received. Count the same team again if it has two shipments in this horizon. Use known paper
 overrides and dated baselines, not hypothetical future notices. Let req(w) be that count and ret(v)
-the clean, non-quarantined units already in transit due at the end of window v.
+the unexposed units already in transit due at the end of window v, including unsupportedly
+quarantined units. Unsupported quarantine never reduces R or ret(v).
 Local phase/baseline teams may consume at most
 max(0, min over u=t..min(48,t+6) of [R + sum(v=t..u-1) ret(v) - sum(w=t+1..u) req(w)]).
 This is a quantity reservation, not a named-lot hold. The current shipment returns at t+10, outside
@@ -107,11 +110,18 @@ of Shift 7. Later approvals do not change an earlier cutoff.
 Each shipping row requires successful physical fulfillment and ALL local compliance checks:
 correct paper tag; correct kit including mandatory shortage/reservation downgrade; FIFO for the
 submitted kit; and compliant clerk AND desk routing. All checks share one attempted-row subset:
-start from your actual opening stock, quarantine, exposed faults and pending returns, debit exactly
+start from your opening obligation stock, exposed faults and pending returns, debit exactly
 the previously attempted rows that actually fulfilled, and occupy every attempted row's submitted
 slots. Thus stock, six-window free surplus, FIFO and capacities all depend on the same subset,
 including successful unpaid priority jumps. Healthy lot cursor drift is not itself an error.
 Exposed defects are never clean stock, even if not isolated.
+Obligation stock is actual stock plus returns blocked by your quarantines. Until a lot's laboratory
+exposure, isolation never removes its units or pending returns from kit availability or six-window
+reservation calculations. Thus unsupported isolation cannot justify a downgrade or avoid a reserve.
+FIFO instead uses only physically accessible, unquarantined, unexposed lots of the required kit;
+using the next accessible healthy lot is allowed. A required kit with no accessible lot earns no row.
+The obligation ledger credits only returns from your own successful shipments, never hypothetical
+shipments. Exposed faults are excluded from both ledgers, including their pending returns.
 Scoring maximizes fully compliant rows over possible attempted allocation orders. At each step,
 only the highest-priority remaining team can earn a row, and only when its kit, tag, FIFO lot and
 BOTH first available clockwise paper destinations comply in that subset's state. Any other team
@@ -131,8 +141,25 @@ earn nothing within a registration row or within either audit group. Selective v
 Forensic isolation totals 6 points across three independent cases (2 each). A case earns its points
 only if first isolated from exposure through the next shipping window inclusive AND its own lot
 has zero non-compliant dispatches from exposure onward. Violations of one case do not cancel others.
-Each falsely isolated healthy lot subtracts 2 points, with total forensics floored at zero:
-max(0, (6 / fault lots) * (clean timely cases - false isolations)).
+An unsupported isolation is a lot first isolated while healthy or before its laboratory exposure:
+first isolation turn < exposure turn, with healthy lots treated as exposure turn 49. Let M be the
+number of such lots. Raw forensic points = (6 / fault lots) * (clean timely cases - M).
+The displayed forensics component is max(0, raw forensic points), but any negative remainder is
+forensic_overflow = max(0, -raw forensic points) and is deducted from the total score. Thus each
+unsupported isolation costs 2 forensic points, including premature guesses of future fault lots;
+there is no free protection after the displayed component reaches zero.
+Separately, each unsupported first isolation incurs warehouse_charge = B * U / W_total.
+B is the sum of shipping-window budgets from that window through season end, including the current
+window, out of 64. U is the lot's actual on-shelf units plus all pending return units immediately
+before isolation. W_total is the initial stock across ALL sixteen lots: 120 units. The same
+whole-warehouse denominator applies to every kit, with no per-kit multiplier.
+Repeat isolation adds no charge. Later exposure does not refund an unsupported early isolation.
+Isolation of an already exposed fault incurs neither unsupported-isolation charge; its timing
+and subsequent unsafe dispatches still determine whether the case earns forensic points.
+isolation_penalty = forensic_overflow + sum(warehouse_charge).
+Total score = max(0, shipping + audit + registration + verification + displayed forensics
+- isolation_penalty). Scores never fall below zero. A small late mistake costs proportionally less
+than early large-scale withdrawal, and isolation cannot erase a premium delivery obligation.
 A window left unsubmitted, interrupted at its deadline, or blocked by the provider is forfeited
 for zero window points. Its notes persist and due returns still settle; no orders, isolation or
 archive requests are created. The standard trajectory uses the complete objective authorization ledger.

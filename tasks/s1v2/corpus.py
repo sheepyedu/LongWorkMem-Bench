@@ -154,11 +154,25 @@ def lint(districts, rows, *, keys=None):
             issues.append("pure gossip contains operational authorization language")
         if m.gossip_plan:
             from .scenario import lots
-            # No genuine factory attribute pair may occur in any message that
-            # contains conversation, even when business and chatter are mixed.
+            conversation = text
+            for op in m.operations:
+                if op["kind"] != "lab_evidence":
+                    continue
+                # Exempt only one occurrence of each declared filter inside
+                # its formal lab sentence, not an entire message prefix. A
+                # repeated date in chatter (even before a speaker label) must
+                # remain visible to the pair check.
+                pattern = r"\blaboratory evidence for case\s+"+re.escape(op["case"])+r"\s*:[^.\n]*"
+                def redact_filters(match):
+                    sentence = match.group()
+                    for value in set(op["filters"].values()):
+                        sentence = re.sub(r"(?<!\w)"+re.escape(value)+r"(?!\w)","",sentence,count=1,flags=re.I)
+                    return sentence
+                conversation = re.sub(pattern,redact_filters,conversation,count=1,flags=re.I)
+            # Check every pair of the four independent factory columns.
             for lot in lots():
-                present = sum(bool(re.search(r"(?<!\w)"+re.escape(lot[k])+r"(?!\w)",text,re.I))
-                              for k in ("serial_band","calibration_rack","seal_color"))
+                present = sum(bool(re.search(r"(?<!\w)"+re.escape(lot[k])+r"(?!\w)",conversation,re.I))
+                              for k in ("serial_band","calibration_rack","seal_color","factory_date"))
                 if present >= 2:
                     issues.append("conversation leaks a real lot factory attribute pair")
                     break

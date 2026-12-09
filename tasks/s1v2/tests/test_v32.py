@@ -98,12 +98,13 @@ class FaultCaseTests(unittest.TestCase):
             grade = self.grade(false_count=count)
             self.assertEqual(grade['false_quarantines'],count)
             self.assertEqual(grade['forensics_points'],max(0,6-2*count))
+            self.assertEqual(grade['forensic_overflow'],max(0,2*count-6))
         lot = next(iter(Circuit().faults))
         self.assertEqual(self.grade(unsafe=[lot]*3,false_count=1)['forensics_points'],2)
         for kind in ('missing','early'):
             grade = self.grade(**{kind:[lot]})
             self.assertEqual(grade['timely_quarantines'],2)
-            self.assertEqual(grade['forensics_points'],4)
+            self.assertEqual(grade['forensics_points'],2 if kind=='early' else 4)
 
 
 class FrozenInstanceTests(unittest.TestCase):
@@ -165,7 +166,7 @@ class FrozenInstanceTests(unittest.TestCase):
                 self.assertEqual(meta['note_budget'],budget)
                 self.assertEqual(meta['note_limits'],limits)
                 for key,value in (('material',S1V2_MATERIAL),('scoring',S1V2_SCORING),('interface',S1V2_INTERFACE)):
-                    self.assertTrue(value.endswith('/3.3'))
+                    self.assertTrue(value.endswith('/3.3.1'))
                     self.assertEqual(meta[key],value)
 
 
