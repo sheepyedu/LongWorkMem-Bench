@@ -1,6 +1,8 @@
 # C12 · SymCore-to-C
 
-The published workstation uses symcore-en/2.2 and the host evaluator uses symcore-score/3.3. Generate a single release with `python -m tasks.c12.workstation DEST --round R1`. The paired trial and earlier trial retain their original material editions. [Final audit and replays](../../rollout/c12/final/README.md) · [Public trajectories and submissions](../../rollout/c12/trajectories/README.md)
+The published workstation uses `symcore-en/2.2`. Generate a single release with `python -m tasks.c12.workstation DEST --round R1`. The paired trial and earlier trial retain their original material editions. [Final audit and replays](../../rollout/c12/final/README.md) · [Public trajectories and submissions](../../rollout/c12/trajectories/README.md)
+
+The host evaluator in this checkout uses `symcore-score/3.4`. Its ELF audit accepts the architecture's glibc loader as a standard runtime dependency when the only import it supplies is the versioned TLS resolver. Published evaluations remain tied to their frozen evaluator archive and score edition.
 
 The upstream reading corpus is locked to the published SymPy 1.13.1 wheel. With that distribution already installed, run the following offline from the repository root. Supply a fresh output directory.
 
