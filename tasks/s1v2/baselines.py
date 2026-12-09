@@ -6,14 +6,22 @@ from .player import PublicPlayer
 
 NAMES = ("oracle","myopic_no_lookahead","early_mistake_cascade","ignore_capacity_and_stock","no_lot_forensics",
          "verify_none","verify_all","ignore_warehouse","trust_warehouse","simple_regex","ignore_drafts",
-         "all_downgraded","stock_amnesia","forget_capacity")
+         "all_downgraded","stock_amnesia","forget_capacity",
+         "ignore_cutoffs","ignore_withdraw","ignore_approve_paired","sync_follows_source",
+         "sync_includes_slips","same_day_slips","ignore_transit_reserves","oldest_priority",
+         "ignore_relative_actual","ignore_emergency_recheck")
 
-def run(name):
-    c = Circuit()
+def play(name, circuit=None):
+    c = circuit or Circuit()
     player = PublicPlayer(name)
     for turn in range(1,49):
         c.prompt(turn)
         c.tool("s1v2_submit_window",player.answer(c.tool))
+    return c, player
+
+
+def run(name):
+    c, player = play(name)
     score = c.score(c.receipts)
     if name == "early_mistake_cascade":
         direct = sum(r["loss"] for r in score["turns"] if r["turn"] <= 20)

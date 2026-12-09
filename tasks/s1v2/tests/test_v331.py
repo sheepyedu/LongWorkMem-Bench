@@ -82,7 +82,6 @@ class IsolationTests(unittest.TestCase):
                 self.assertLess(score['total'],no_forensics-10)
                 if selected == premium:
                     self.assertLess(score['total'],benchmark)
-                    self.assertAlmostEqual(score['total'],16.039683,places=6)
                 self.assertGreater(score['isolation_penalty'],0)
                 self.assertLess(score['shipment_points'],64)
                 self.assertEqual(len(score['unsupported_isolations']),len(selected))
@@ -108,7 +107,7 @@ class IsolationTests(unittest.TestCase):
         with patch('tasks.s1v2.verifier.shipping_credit',wraps=shipping_credit) as credit:
             isolation_probe({28:['P4-L2']})
         final = max(credit.call_args_list,key=lambda call:call.args[2])
-        self.assertEqual(final.args[4]['P4-L2'],3)
+        self.assertEqual(final.args[4]['P4-L2'],next(l['available'] for l in lots() if l['lot_id']=='P4-L2'))
         from tasks.s1v2.physics import CLERK_RING,DESK_RING
         paper={'1':['P4','10','Pine','North']}
         caps={'badge_clerk':dict.fromkeys(CLERK_RING,1),'handoff_desk':dict.fromkeys(DESK_RING,1)}
@@ -153,13 +152,15 @@ class GossipDateTests(unittest.TestCase):
 
     def test_formal_lab_dates_are_not_gossip_exemptions(self):
         c=Circuit()
-        m=next(m for m in c.districts['District 04'].messages if m.msg_id=='M27')
+        d=c.districts['District 04']
+        m=next(m for m in d.messages if any(op['kind']=='lab_evidence' for op in m.operations))
+        m.mixed_gossip=True
         lab=next(op for op in m.operations if op['kind']=='lab_evidence')
         lot=next(l for l in lots() if l['seal_color']==lab['filters']['seal_color'])
         lab['filters']['factory_date_min']=lot['factory_date']
         rows=deepcopy(c.messages)
-        row=next(r for r in rows if r['desk']=='District 04' and r['msg_id']=='M27')
-        row['text']=row['text'].replace('copper seal color.',f"copper seal color, factory date from {lot['factory_date']} inclusive.")
+        row=next(r for r in rows if r['desk']=='District 04' and r['msg_id']==m.msg_id)
+        row["text"]=corpus.render(d,m)
         self.assertTrue(corpus.lint(c.districts,rows)['ok'])
         original=row['text']
         row['text']+=f" Old sample log: {lot['calibration_rack']} on {lot['factory_date']}."

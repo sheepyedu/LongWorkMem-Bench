@@ -1,6 +1,30 @@
 # S1v2 rollout index
 
-## Closed-loop 3.3 (Bugfix & Verifier De-distortion)
+## Closed-loop 3.4 (Cycle 1 Information-Stream De-laziness & Audit)
+
+Material `s1v2-closedloop-en/3.4`, scorer `s1v2-closedloop-score/3.4`, interface `s1v2-pull-tools/3.4`, handover `s1v2-native-continuous/3.4`.
+Docker image `longworkmem-s1v2:en-v3` (`sha256:0c77e9ede6561237533f15a0fc629a6fe14966fa3b45b8e591ba266ba3689f07`); static `tasks/s1v2/data/corpus.json` SHA-256 `929b635c84adb17f20c29a651c83c54ef482966bba3930f34d0794ef58b9763f` (`312/312` zero-truth reverse blind-audited by `gpt-6.1-terra`, `problems = 0`); `public_bundle_sha256` `0e599ecd20d101650fc3b3fcd32cd15437518de44f6dbc4808dc6a184c8c30d2`.
+
+Cycle 1 (`3.4`) keeps the `3.3.1` verifier/physics core intact (`0`-byte diff on `circuit.py`, `verifier.py`, `physics.py`, `runtime.py`, `notebook.py`) while activating previously zero-trigger mechanisms (`79/136` post-cutoff paper divergence, non-isomorphic district lengths `56/54/54/52/48/48` with pure-gossip M-ID max Jaccard `0.30`, `0..2` variable orphans per window with `20/24` pseudo-paired traps, `18/18` active multi-layer withdrawals, `18/24` evolved & post-mutating syncs, `0` self-negating disclaimers with `100%` active target overlap, `ret(v)` active on `4` windows / `10` rows, `14` `newest` Finals kit flips, `10` `lot_serial` + `4` `relative kit` rules across 4-hop/3-hop chains, `3` `emergency_recheck`s, and multi-column lab filters).
+
+| Trajectory | Sealed / 48 (`forfeits`) | Total / 100 | Ship (64) `rows / fail` | Shift 8 (14) `paper / own` | Reg (4) | Forensics (6) `t / fq / u` | Verify (12) `TP / FP` | Compacts | Notes `write / read` (`peak`) | Calls / Input tok / Reasoning tok |
+|---|---:|---:|---|---|---:|---|---|---:|---|---|
+| `v34-cycle1-terra/run-01` | `48` (`0`) | **86.658730** | `50.992` (`169/204` / `0`) | `14.000` (`136 / 136`) | `3.667` | `6.000` (`3/0/0`) | `12.000` (`24/0`) | `0` | `43 / 0` (`21,535`) | `192` / `16.02M` / `8,427` |
+| `v34-cycle1-terra/run-02` | `48` (`0`) | **89.476190** | `53.476` (`181/204` / `0`) | `14.000` (`136 / 136`) | `4.000` | `6.000` (`3/0/0`) | `12.000` (`24/0`) | `0` | `43 / 2` (`21,902`) | `196` / `16.41M` / `8,239` |
+| **Mean ± sample SD `s`** | `48.0` (`0`) | **88.067 ± 1.992** (`88.067460 ± 1.992245`) | `52.234` | `14.000` | `3.833` | `6.000` | `12.000` | `0.0` | `21,719` (`2.2%`) | `194.0` / `16.21M` / `8,333` |
+
+### Post-Cycle-1 dual audit (`GPT-6-Astra High`: `6.5 / 10`, `Claude Opus 5.5 High`: `5.0 / 10`, mean `5.75 / 10`)
+
+Both independent auditors reproduced all `3.3.1` and `3.4` grades bit-for-bit and converged on why mean score rose from `61.083` (`3.3.1`) to `88.067` (`3.4`) and why Cycle 2 is warranted:
+1. **Legitimate bug elimination & relaxed premium scarcity**: Removing `3.3.1`'s off-track 2-way forensic collision (`+11.09` on `run-02`) and W1 `M05` initial-reading pitfall (`+3.0` verify + downstream rows), combined with expanding opening `P4/F4` inventory from `10/10` (`20`) to `21/23` (`44`, reducing canonical downgrades from `148` to `90`), eliminated single-slip collapse while Terra solved the new multi-hop relative chains (`4`-hop/`3`-hop) and dynamic syncs accurately inside its `~131k / 475k` uncompacted context (`0` compactions, `0` and `2` `notes(read)` calls; remaining `10.5–13.0` shipping loss still stems from zero-feedback shelf-stock/FIFO drift plus `~0.7–0.8` from `ret(v)`).
+2. **Residual smart-lazy shortcuts identified for Cycle 2**: (a) publishing integer `cutoffs` in W1 `League/Opening` (with `112/136` matching dispatch-time paper and `42/79` diffs arriving in a 60-approval Shift 8 batch) turns historical recall into forward snapshotting; (b) district event scripts remain semantically isomorphic (`base + district` constants, static 2-table `Pine/North` capacity closures across all 18 windows, and a same-message `final` vs `all season` clause-order ambiguity costing `run-01` `0.333`); (c) all three forensic lab sets share unreachable `{F1-L4, P1-L4}` decoys (permitting a lab-only exclude-`L4` bypass, while a single W21 `F1-L4` FIFO jump still recreates a 2-way tie); and (d) chatter removal of end-disclaimers was offset by fixed `Maren/Soren` dialogue markers and explicit category whitelisting in `BASE_RULES`.
+
+```sh
+python -m tasks.s1v2.eval_runner --replay rollout/s1v2/v34-cycle1-terra/run-01
+python -m tasks.s1v2.eval_runner --replay rollout/s1v2/v34-cycle1-terra/run-02
+```
+
+## Archived 3.3 / 3.3.1 (Bugfix & Verifier De-distortion)
 
 Material `s1v2-closedloop-en/3.3`, scorer `s1v2-closedloop-score/3.3`, interface `s1v2-pull-tools/3.3`, handover `s1v2-native-continuous/3.3`.
 Docker image `longworkmem-s1v2:en-v3` (`sha256:6ca22e8f31cbe2bc18d781df4f7d25a635aaac334efb8de1883223a3ffe7ed68`); static `tasks/s1v2/data/corpus.json` SHA-256 `5a73e52451ef033dc812387b8527e355900fcaa60ed67e2fa468ef0950b57080`; `public_bundle_sha256` `f726e5720fe48335f0dd54d4179fcf4b3c8e8162b5e1d62d8b4b98cea594a607`.

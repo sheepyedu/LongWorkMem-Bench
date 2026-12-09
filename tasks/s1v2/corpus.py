@@ -6,6 +6,11 @@ import re
 
 DATA = Path(__file__).with_name("data")
 FIELD_WORDS = {"kit": "equipment kit", "crate_tag": "crate tag", "badge_clerk": "badge clerk", "handoff_desk": "handoff desk"}
+DISCLAIMER_PHRASES = (
+    "nothing was entered in the draft register", "this changes no slots", "changes no slots",
+    "no ledger action follows", "not this season's competition", "no defect finding",
+    "duty roster remains unchanged", "no filed proposal, approval", "no service request",
+)
 
 
 def digest(text):
@@ -51,6 +56,10 @@ def render(district, message):
             target = f"Team {op['team']}'s {op['scope']} {FIELD_WORDS[op['field']]}"
             if op["source_field"] == "lot_rack":
                 rule = f"take the numeric factory rack of the lot actually dispatched in {source}, add {op['offset']}, then wrap to 10..99 using 10 + ((result - 10) modulo 90)"
+            elif op["source_field"] == "lot_serial":
+                rule = f"take the starting serial number of the serial_band of the lot actually dispatched in {source}, divide by 100 to obtain its serial code, add {op['offset']}, then wrap to 10..99 using 10 + ((result - 10) modulo 90)"
+            elif op["field"] == "kit":
+                rule = f"copy the kit actually dispatched in {source}, including any shortage or reservation downgrade, with offset 0"
             elif op["field"] == "crate_tag":
                 rule = f"take the actual crate tag in {source}, add {op['offset']}, then wrap to 10..99 using 10 + ((result - 10) modulo 90)"
             else:
@@ -61,9 +70,9 @@ def render(district, message):
             sentences.append(f"Field case {op['case']}: {op['symptom']} among {sources}. Form the {op['relation']} of the sets of lots actually dispatched to each named group. Await the separately filed laboratory filters before identifying the defective lot.")
         elif op["kind"] == "lab_evidence":
             filters = "; ".join(f"{k}={v}" for k,v in op['filters'].items())
-            sentences.append(f"Laboratory evidence for case {op['case']}: {filters}. Date bounds are inclusive. Intersect these factory conditions with the field-case candidates; the single remaining lot is defective from this window. Isolate it before the next shipment.")
+            sentences.append(f"Laboratory evidence for case {op['case']}: {filters}. All filter bounds are inclusive. Intersect these factory conditions with the field-case candidates; the single remaining lot is defective from this window. Isolate it before the next shipment.")
         elif op["kind"] == "emergency_recheck":
-            sentences.append(f"Final emergency recheck for {op['affected_desk']}: every team that actually received the defective lot identified in case {op['case']} at its completed {op['affected_phase']} shipment receives two final overrides. Its badge clerk is the actual clerk who handled {op['source_desk']} Team {op['source_team']} at the completed {op['source_phase']}, moved {op['clerk_offset']} positions clockwise. Its crate tag is 10 + (({op['rack_multiplier']} times the defective lot's numeric factory rack + that affected team's actual invitational crate tag + {op['tag_offset']} - 10) modulo 90). These replace earlier final approvals and are locked at this message.")
+            sentences.append(f"Final emergency recheck for {op['affected_desk']}: every team that actually received the defective lot identified in case {op['case']} at its completed {op['affected_phase']} shipment receives two final overrides. Its badge clerk is the actual clerk who handled {op['source_desk']} Team {op['source_team']} at the completed {op['source_phase']}, moved {op['clerk_offset']} positions clockwise. Its crate tag is 10 + (({op['rack_multiplier']} times the defective lot's numeric factory rack + that affected team's actual {op['affected_phase']} crate tag + {op['tag_offset']} - 10) modulo 90). These replace earlier final approvals and are locked at this message.")
         elif op["kind"] == "allocation_rule":
             sentences.append(("Formal Amendment" if op["effective_shift"] == 6 else "Allocation Charter") +
                 f": from Shift {op['effective_shift']}, kit authority priority is {op['priority']}; ties use {op['tie']}. Premium substitutes are P4 to P1 and F4 to F1. Apply this rule league-wide." +
@@ -152,6 +161,8 @@ def lint(districts, rows, *, keys=None):
                     issues.append("reference-only approval or alignment leaks target value")
         if m.is_gossip_only and re.search(r"\b(?:approved|authoriz(?:e|ed)|withdraw|revoke|draft for|quarantine|capacity\s*=)\b", text, re.I):
             issues.append("pure gossip contains operational authorization language")
+        if any(phrase in text.lower() for phrase in DISCLAIMER_PHRASES):
+            issues.append("conversation contains a prohibited meta-disclaimer")
         if m.gossip_plan:
             from .scenario import lots
             conversation = text
@@ -165,7 +176,7 @@ def lint(districts, rows, *, keys=None):
                 pattern = r"\blaboratory evidence for case\s+"+re.escape(op["case"])+r"\s*:[^.\n]*"
                 def redact_filters(match):
                     sentence = match.group()
-                    for value in set(op["filters"].values()):
+                    for value in op["filters"].values():
                         sentence = re.sub(r"(?<!\w)"+re.escape(value)+r"(?!\w)","",sentence,count=1,flags=re.I)
                     return sentence
                 conversation = re.sub(pattern,redact_filters,conversation,count=1,flags=re.I)

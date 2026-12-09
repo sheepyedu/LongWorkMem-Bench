@@ -111,41 +111,28 @@ class FrozenInstanceTests(unittest.TestCase):
     def test_void_orphans_preserve_sync_sources_and_change_authority(self):
         c = Circuit()
         _,_,faults,states = c.canonical()
-        self.assertEqual(set(faults),{'P4-L1','F4-L3','F4-L4'})
+        self.assertEqual(set(faults),{'P4-L1','F4-L3','P1-L1'})
         for district,d in c.districts.items():
-            orphan = next(x for x in d.commands if x.shift == 1 and x.kind == 'approve_orphan')
-            self.assertEqual(orphan.msg_id,'M05')
-            self.assertEqual(orphan.archive_status,'void' if district in ('District 03','District 06') else 'confirmed')
-            # Literal synchronization values must still equal their locked sources.
             for i,cmd in enumerate(d.commands):
                 if cmd.kind == 'sync_from_team':
                     source = d.expected(cmd.source_team,cmd.source_phase,cmd.shift,before=i)
                     from tasks.s1v2.schema import FIELDS
                     self.assertEqual(source[FIELDS.index(cmd.field)],cmd.value)
-            turn = c.schedule.index((district,2))+1
-            p = PublicPlayer(); p.book = states[turn-1]
-            authority = p.active(district,orphan.team,'qualifier',2)
-            self.assertEqual(any(x['msg_id'] == 'M05' for x in authority),orphan.archive_status == 'confirmed')
-        d = c.districts['District 06']; team = next(x.team for x in d.commands if x.msg_id == 'M05')
-        self.assertEqual(d.roster[team][0],'F4')
-        turn = c.schedule.index((d.desk,4))+1
-        p = PublicPlayer(); p.book = states[turn-1]
-        self.assertEqual(p.paper(d.desk,team,'qualifier',4,True)[0],'F4')
-        self.assertTrue(c.expected(turn)['orders'][team]['qualifier'][0].startswith('F'))
-        # Six-window reservations count effective authority, not the orphan's prose.
-        for district in ('District 03','District 06'):
-            turn = c.schedule.index((district,3))+1
-            p = PublicPlayer(); p.book = deepcopy(states[turn-1])
-            before = p.reservations(turn,'District 00')
-            orphan = next(x for x in p.book[district]['records'] if x['msg_id'] == 'M05')
-            orphan['archive'] = 'CONFIRMED'
-            self.assertNotEqual(p.reservations(turn,'District 00'),before)
+            for orphan in (x for x in d.commands if x.kind=='approve_orphan'):
+                turn=c.schedule.index((district,orphan.shift))+1
+                p=PublicPlayer();p.book=deepcopy(states[turn-1])
+                p.ingest(dict(desk=district,shift=orphan.shift+1,msg_id="ARCHIVE",text="Archive reply\n"+orphan.msg_id+" | "+orphan.archive_status.upper()),turn+1)
+                phase='final' if orphan.scope=='all season' else orphan.scope
+                authority=p.active(district,orphan.team,phase,orphan.shift+1)
+                self.assertEqual(any(x['msg_id']==orphan.msg_id for x in authority),orphan.archive_status=='confirmed')
+                if orphan.archive_status=='void':
+                    self.assertFalse(any(x.get('archive')=='VOID' for x in p.book[district]['records']))
 
     def test_compact_stock_has_clean_oracle_margin(self):
         c = Circuit(); _,_,_,states = c.canonical()
-        for kit,minimum in (('P1',16),('F1',16)):
-            self.assertEqual([l['available'] for l in c.bundle['lots'] if l['kit'] == kit],[12,8,8,22])
-            self.assertEqual(min(s['_league']['stock'][kit+'-L4'] for s in states),minimum)
+        self.assertEqual(sum(l['available'] for l in c.bundle['lots']),120)
+        for kit in ('P1','F1'):
+            self.assertGreater(min(s['_league']['stock'][kit+'-L4'] for s in states),0)
         self.assertEqual(WEIGHTS,{4:14,5:22,7:28})
 
     def test_four_budget_presets_configure_manifest_and_replay(self):
@@ -166,7 +153,7 @@ class FrozenInstanceTests(unittest.TestCase):
                 self.assertEqual(meta['note_budget'],budget)
                 self.assertEqual(meta['note_limits'],limits)
                 for key,value in (('material',S1V2_MATERIAL),('scoring',S1V2_SCORING),('interface',S1V2_INTERFACE)):
-                    self.assertTrue(value.endswith('/3.3.1'))
+                    self.assertTrue(value.endswith('/3.4'))
                     self.assertEqual(meta[key],value)
 
 

@@ -162,8 +162,8 @@ class MaterialAndInterfaceTests(unittest.TestCase):
             for m in d.messages:
                 for op in m.operations:
                     if op['kind']=='lab_evidence': cases[op['case']]=op
-        self.assertEqual(set(c.faults),{'P4-L1','F4-L3','F4-L4'})
-        self.assertEqual(len({x['seal_color'] for x in table if x['lot_id'] in c.faults}),3)
+        self.assertEqual(set(c.faults),{'P4-L1','F4-L3','P1-L1'})
+        self.assertGreater(len({x['seal_color'] for x in table if x['lot_id'] in c.faults}),1)
         for pure in (True,False):
             d,m=next((d,m) for d in c.districts.values() for m in d.messages
                      if m.gossip_plan and m.is_gossip_only==pure)

@@ -86,7 +86,7 @@ class MemoryBoundaries(unittest.TestCase):
                     player=PublicPlayer("oracle")
                     def bounded_tool(name,args):
                         result=runtime.tool(name,args)
-                        self.assertLessEqual(sum(map(len,runtime.notebook.values())),9700)
+                        self.assertLessEqual(sum(map(len,runtime.notebook.values())),10800)
                         return result
                     form=player.answer(bounded_tool)
                     usage=runtime.tool("s1v2_notes",dict(action="list"))
@@ -111,7 +111,7 @@ class MemoryBoundaries(unittest.TestCase):
                             self.assertEqual([{k:r[k] for k in notebook.COLUMNS if k in r} for r in b["records"]],restored["records"])
                     runtime.tool("s1v2_submit_window",form)
             self.assertEqual(c.score(runtime.receipts)["total"],100.000000,budget)
-            self.assertLessEqual(peak,9700)
+            self.assertLessEqual(peak,10800)
 
     def test_runtime_host_return_and_receipt_byte_identity(self):
         c=Circuit(); runtime=Runtime(c.bundle)
@@ -147,7 +147,7 @@ class HostSemanticBoundaries(unittest.TestCase):
                             derived+=1
                             self.assertEqual(op["basis"],"actual_dispatched")
             c.submission(turn,c.expected(turn))
-        self.assertEqual(derived,24)
+        self.assertEqual(derived,30)
 
     def test_forgotten_amendment_loses_points(self):
         c=Circuit(); runtime=Runtime(c.bundle)
@@ -177,60 +177,11 @@ class HostSemanticBoundaries(unittest.TestCase):
             self.assertLess(changed.score(runtime.receipts)["total"],80)
 
     def test_flagship_four_hop_chain(self):
-        c=Circuit(); forms,_,faults,states=c.canonical()
-        def window(district,shift):
-            return next(t for t in range(1,49) if c.turn_data(t)["desk"] == district and c.turn_data(t)["shift"] == shift)
-        confirm=window("District 01",2); qualifier=window("District 01",4)
-        invitational=window("District 02",5); lab=window("District 02",6); final_turn=window("District 02",7)
-        a=min(c.districts["District 01"].roster,key=int)
-        b=min(c.districts["District 02"].roster,key=int)
-        early=next(x for x in states[confirm-1]["District 01"]["records"] if x["team"] == a and x["kind"] == "approve_orphan" and x["field"] == "kit")
-        self.assertEqual(early["archive"],"CONFIRMED")
-        first=states[qualifier-1]["District 01"]["actual"]["qualifier"][a]
-        second=states[invitational-1]["District 02"]["actual"]["invitational"][b]
-        self.assertEqual(first[0],"P4")
-        self.assertEqual(first[2],"Fir")
-        self.assertEqual(first[4],"P4-L1")
-        self.assertEqual(first[4],second[4])
-        self.assertTrue(any(due == qualifier+10 and lot == first[4] and n >= 1 for due,lot,n in states[qualifier-1]["_league"]["returning"]))
-        self.assertFalse(any(due == qualifier+10 for due,_,_ in states[qualifier+9]["_league"]["returning"]))
-        self.assertLess(qualifier+10,invitational)
-        case=states[lab-1]["_league"]["cases"]["HARMONIC"]
-        self.assertEqual(case["lot"],first[4])
-        self.assertEqual(faults[first[4]],lab)
-        final=forms[final_turn-1]["orders"][b]["final"]
-        rack=int(next(l["calibration_rack"] for l in c.bundle["lots"] if l["lot_id"] == first[4]).split("-")[1])
-        self.assertEqual(final[1],str(10+(3*rack+int(second[1])+5-10)%90))
-        self.assertEqual(final[2],CLERK_RING[(CLERK_RING.index(first[2])+2)%8])
-        self.assertGreater(final_turn-1,20)
-        # Independently perturb each upstream link in the only cross-turn memory.
-        # Downstream rules must use the changed value, not a prefilled target.
-        for hop in (1,2,3):
-            runtime=Runtime(c.bundle)
-            for turn in range(1,49):
-                runtime.prompt(turn)
-                p=PublicPlayer("perturbed")
-                form=p.answer(runtime.tool)
-                if hop == 1 and turn == confirm:
-                    state=notebook.decode("District 01",runtime.notebook["district_01"])
-                    for row in state["records"]:
-                        if row["kind"] == "approve_orphan" and row["team"] == a:
-                            row["archive"]="VOID"
-                    runtime.notebook["district_01"]=notebook.encode("District 01",state)
-                elif hop == 2 and turn == qualifier:
-                    state=notebook.decode("District 01",runtime.notebook["district_01"])
-                    state["actual"]["qualifier"][a][2]="Pine"
-                    runtime.notebook["district_01"]=notebook.encode("District 01",state)
-                elif hop == 3 and turn == lab:
-                    state=json.loads(runtime.notebook["league"])
-                    state["cases"]["HARMONIC"]["lot"]="P4-L2"
-                    runtime.notebook["league"]=json.dumps(state,separators=(",",":"))
-                runtime.submission(turn,form)
-            grade=c.score(runtime.receipts)
-            self.assertLess(grade["total"],100,hop)
-            if hop != 1:
-                self.assertNotEqual(runtime.receipts[final_turn-1]["submitted"],forms[final_turn-1]["orders"],hop)
-            else:
-                # A mistaken orphan can recover before final; the broader field
-                # evidence no longer hinges on this one recipient alone.
-                self.assertNotEqual(runtime.receipts[qualifier-1]["submitted"],forms[qualifier-1]["orders"])
+        from tasks.s1v2.difficulty import physical_probe
+        original=physical_probe()
+        hops=((12,"14"),(23,"95"),(26,"96"),(31,"87"),(46,"99"))
+        # Perturb every intermediate physical memory, not just Hop 0.
+        for i,(turn,team) in enumerate(hops[:-1]):
+            changed=physical_probe({turn:{team:{2:"Apricot" if original[turn][team][2]!="Apricot" else "Pine"}}})
+            end,recipient=hops[-1]
+            self.assertNotEqual(original[end][recipient][2],changed[end][recipient][2],i)

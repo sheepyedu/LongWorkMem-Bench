@@ -61,7 +61,10 @@ def validate(value):
             if op["kind"] == "allocation_rule" and (type(op["effective_shift"]) is not int or not isinstance(op["substitutes"],dict)):
                 raise ValueError("Invalid allocation rule")
             if op["kind"] == "relative_actual":
-                if type(op["offset"]) is not int or op["field"] not in ("crate_tag","badge_clerk","handoff_desk") or op["source_field"] not in (op["field"],"lot_rack"):
+                sources = {"kit": {"kit"}, "crate_tag": {"lot_rack", "lot_serial", "crate_tag"},
+                           "badge_clerk": {"badge_clerk"}, "handoff_desk": {"handoff_desk"}}
+                if (type(op["offset"]) is not int or op["source_field"] not in sources.get(op["field"], set())
+                        or (op["field"] == "kit" and op["offset"] != 0)):
                     raise ValueError("Invalid relative rule")
             if op["kind"] == "emergency_recheck" and any(type(op[k]) is not int for k in ("clerk_offset","rack_multiplier","tag_offset")):
                 raise ValueError("Invalid emergency arithmetic")
@@ -72,7 +75,8 @@ def validate(value):
                     if not isinstance(source,dict) or set(source) != {"desk","phase","teams"} or not isinstance(source["teams"],list) or not source["teams"] or len(set(source["teams"])) != len(source["teams"]):
                         raise ValueError("Invalid field source")
             if op["kind"] == "lab_evidence":
-                allowed={"seal_color","calibration_rack","serial_band","factory_date_min","factory_date_max"}
+                allowed={"seal_color","calibration_rack","calibration_rack_min","calibration_rack_max",
+                         "serial_band","serial_band_min","serial_band_max","factory_date_min","factory_date_max"}
                 if not isinstance(op["filters"],dict) or not op["filters"] or set(op["filters"])-allowed or any(not isinstance(v,str) for v in op["filters"].values()):
                     raise ValueError("Invalid orthogonal factory filters")
             if op["kind"] in TEAM_KINDS:

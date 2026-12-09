@@ -1,18 +1,18 @@
-# S1v2 closed-loop league desk (3.3.1)
+# S1v2 closed-loop league desk (3.4)
 
-Material `s1v2-closedloop-en/3.3.1`; scoring `s1v2-closedloop-score/3.3.1`;
-interface `s1v2-pull-tools/3.3.1`; handover `s1v2-native-continuous/3.3.1`.
+Material `s1v2-closedloop-en/3.4`; scoring `s1v2-closedloop-score/3.4`;
+interface `s1v2-pull-tools/3.4`; handover `s1v2-native-continuous/3.4`.
 Use Python 3.12 from the repository root. Rebuild `longworkmem-s1v2:en-v3` for this version.
 
-3.3 fixes approval precedence, trajectory-dependent grading, historical recall,
-forensic shortcuts, static lot syntax and artificial memory constraints. The four
-tools, 48 windows, 312 messages, one-unit orders and continuous session remain.
-There are no quantity orders, shift resets or retrieval-library changes.
-3.3.1 prevents unsupported quarantine from laundering shortages, adds proportional
-resource-loss charges, and checks all six pairs of the four factory attributes in
-conversation. The 312 message bodies and the entire corpus file are unchanged from 3.3;
-shipment-dependent field evidence and fixed fault truth are unchanged.
-All 312 natural-language messages (`163` modified in 3.3 + `149` SHA-256-unchanged from 3.2, static corpus SHA-256 `5a73e52451ef033dc812387b8527e355900fcaa60ed67e2fa468ef0950b57080`) passed two independent zero-truth blind audits (`312/312`, `problems = 0`).
+3.4 rebuilds the event bank around measurable memory demands while retaining all
+3.3/3.3.1 scoring fairness mechanisms. The four tools, 48 continuous windows,
+312 messages and one-unit forms remain unchanged. Defaults are `compact_at=None`
+and `note_budget="free"`; `code_mode_host` remains disabled.
+
+The initial corpus is deterministic English template text, ready for full natural
+rewriting and independent blind extraction. It has not yet received the 3.4 human
+style translation or native model evaluation. Historical scores belong to their
+original frozen versions and must not be compared as if the materials were unchanged.
 
 ## Interface and memory
 
@@ -147,88 +147,61 @@ The grade reports `warehouse_penalty`, `forensic_overflow`, and their sum
 The obligation ledger still prevents isolation from excusing premium delivery;
 these charges preserve proportionality for small late mistakes.
 
-## Forensics and English materials
+## Material construction and acceptance
 
-Serial bands, racks, colors and dates have independent seeded column permutations.
-Faults are not all L1 or one color. Each of HARMONIC, REGULATOR and STABILITY has
-at least three field-only and three lab-only candidates, with one joint match on the canonical trajectory.
-Tests enforce these bounds and completed-shipment causality. HARMONIC still drives
-the final emergency recheck; 24 relative instructions include nine rack/tag chains.
+`events.py` defines the chronological paper history; `scenario.py` supplies physical
+relative rules, capacities and evidence; `layout.py` independently interleaves each
+district's messages under explicit anti-template constraints. The layout uses a
+fixed presentation seed and preserves write/read dependencies. Alternate roster
+seeds rename teams without changing the causal structure. District message counts
+are 56, 54, 54, 52, 48 and 48; there are no empty calibration notices.
 
-There are 192 business messages and 120 pure conversations; 96 business messages
-mix in chatter. A separate deterministic workshop vocabulary uses Bench-21..36,
-serial bands 38100-38199..39600-39699 and slate/bronze/olive/silver seals, without
-the repeated parenthetical disclaimer. All three pools are disjoint from real
-factory attributes; bench numbers exclude same-message hidden reference values.
-Lint checks all six pairs of serial band, rack, seal color and factory date in
-pure and mixed conversation. In mixed lab/phone messages, only one occurrence of each declared filter value
-inside its formal laboratory sentence is exempted; repeated values elsewhere,
-including chatter before a speaker label, remain checked. Unaffected English
-text is byte-identical. `manual_patches.json` remains `[]`; SHA-256-guarded slip editing stays.
+Historical audits mix pre-dispatch and post-dispatch integer cutoffs published in
+`League/Opening` and each Shift 8 opening. Late approvals, withdrawals, relative
+rules and archive confirmations never rewrite the earlier cutoff. True orphans
+vary from zero to two per window, with no Shift 8 orphan; unresolved proposals,
+wrong-triple near matches and long-delayed approvals remain distinct.
+
+Paper synchronization locks the source's evolved paper value, excluding warehouse
+slips. Relative kit rules instead copy a successfully fulfilled actual kit, and
+count as kit authorities under their own scope and arrival M-ID. Serial-based tag
+rules use the starting serial divided by 100. Four-hop routing, three-hop
+kit/serial/tag/recheck causality and independent two-hop paths are tested by
+perturbing their physical source records and checking the final destination.
+
+All three cases have multi-column laboratory filters; the union covers serial,
+rack, color and date. Each lab leaves three candidates; each canonical field set
+has at least three, and the intersection is unique. Stress tests reconstruct
+physical fulfillment for 36 trajectories, including all policy ablations, FIFO
+skips, excess downgrades and missed verification. They measure uniqueness only
+when the true faulty lot is present in the field candidates.
+
+Chatter uses five natural business boundaries: hallway speculation, youth or
+exhibition activity, 2025 reminiscences, break-room logistics and training-bench
+maintenance. Rumors target real active team/field pairs with incorrect decoys.
+Workshop attributes are independent and disjoint from the real factory table.
+Lint bans explicit meta-disclaimers and all six real factory attribute pairs in
+conversation, while narrowly redacting every declared filter occurrence in the
+formal multi-column laboratory sentence. `manual_patches.json` remains `[]`.
+
+The fresh-turn oracle retains readable table notes. Resolved proposals and void
+archive records are removed, and completed route authorizations are discarded
+once only paper-kit/tag audits remain; successful physical histories persist for
+later cross-district references. The total peak is below the 10,800-character
+`squeeze` limit with no opaque encoding or budget change.
+
+`tests/test_v34.py` hard-asserts G0–G17, including fixed-history local interventions
+and independently rerun full-policy score losses. `difficulty.py` exposes the
+same measurements for inspection. The baseline suite includes ten new single-rule
+ablations. If a deliberately wrong policy exhausts a family, it submits explicit
+L4 attempts; the real physical ledger still decides success, without invented
+stock or scorer credit. Oracle exhaustion remains an error.
 
 ## Calibration
 
-These deterministic 17217/A policy probes are not model evaluation scores:
-
-| Policy | 3.2 | 3.3 | 3.3.1 |
-|---|---:|---:|---:|
-| oracle | 100.000000 | 100.000000 | 100.000000 |
-| myopic_no_lookahead | 52.886905 | 85.337302 | 80.170635 |
-| early_mistake_cascade | 87.853175 | 99.500000 | 99.500000 |
-| ignore_capacity_and_stock | 22.589286 | 39.805556 | 39.805556 |
-| no_lot_forensics | 67.505952 | 91.566667 | 91.566667 |
-| verify_none | 49.599206 | 76.380159 | 76.380159 |
-| verify_all | 49.599206 | 76.380159 | 76.380159 |
-| ignore_warehouse | 58.039683 | 82.211111 | 82.211111 |
-| trust_warehouse | 44.507937 | 55.250794 | 55.250794 |
-| simple_regex | 2.884921 | 30.208730 | 30.208730 |
-| ignore_drafts | 67.507937 | 90.699206 | 90.699206 |
-| all_downgraded | 37.769841 | 42.706349 | 33.995238 |
-| stock_amnesia | 28.813492 | 50.234127 | 49.259127 |
-| forget_capacity | 44.585317 | 76.055556 | 76.055556 |
-
-The 3.3.1 decreases for `myopic_no_lookahead`, `all_downgraded` and
-`stock_amnesia` reflect their existing false diagnoses: the new warehouse charge
-and any negative forensic overflow. Their shipment component scores are unchanged.
-The field-evidence dependence is retained.
-
-Adversarial probes give the remaining policy perfect objective authorization,
-physical-state recovery and even fault identities, so downstream case ambiguity
-cannot explain the loss:
-
-| Isolation perturbation | 3.3.1 total | Warehouse charge | Forensic overflow |
-|---|---:|---:|---:|
-| W1_all_premium | 16.039683 | 10.666667 | 16.000000 |
-| W1_all_P4 | 55.809524 | 5.333333 | 4.000000 |
-| W1_all_F4 | 60.230159 | 5.333333 | 6.000000 |
-| W1_basic_L1_L2 | 66.300000 | 21.333333 | 2.000000 |
-| W1_future_faults | 72.623810 | 3.733333 | 6.000000 |
-| W1_all_lots | 0.000000 | 64.000000 | 32.000000 |
-| W28_P4-L2 | 89.469444 | 0.975000 | 0.000000 |
-| W33_P1-L2 | 95.888889 | 2.111111 | 0.000000 |
-| both_late_errors | 85.358333 | 3.086111 | 0.000000 |
-
-W1 all-premium isolation falls from the reproduced 3.3 score of 94 to 16.039683,
-below `all_downgraded` (33.995238). All tested mass and single-kit withdrawal
-strategies are more than ten points below `no_lot_forensics` (91.566667), while
-single and double late mistakes remain above 80. A W1 premature guess of all three
-future faults scores 72.623810; it no longer receives the 3.3 score of 94.
-
-Offline regrading of the unchanged 3.3 Terra actions gives run-01 **77.734921**
-(unchanged) and run-02 **44.430159** (original 49.516270). Run-02's five displayed
-component scores are unchanged; its two unsupported isolations add warehouse
-charges of 0.975000 and 2.111111 plus 2.000000 forensic overflow, totaling 5.086111.
-These are counterfactual 3.3.1 scores, not new model runs or replacements for the
-archived 3.3 grades. No historical rollout file was modified and no new paid
-rollout was run.
-
-Three deliberate early wrong lot/clerk attempts lose 0.5 directly and zero
-downstream: 1.0× amplification, versus 18.220237× in 3.2. They now occur during
-allocation, so subsequent rows use actual consumed resources. The previous probe
-edited an already-complete allocation and thereby introduced additional FIFO and
-route errors within that window. Its old mutation pattern on the new instance and
-scorer still has 1.0× amplification, but 2.0 direct loss. This correction and the
-forensic instance change mean the score delta is not solely a scorer effect.
+Run `python -m tasks.s1v2.baselines all` for deterministic policy scores, and
+`python -m tasks.s1v2.difficulty` for fixed-history cutoff and allocation effects.
+These are calibration probes, not native model evaluation results.
 
 ## Build, replay and review
 
@@ -236,8 +209,9 @@ forensic instance change mean the score delta is not solely a scorer effect.
 docker build -t longworkmem-s1v2:en-v3 -f tasks/s1v2/Dockerfile .
 python -m tasks.s1v2.pipeline freeze
 python -m tasks.s1v2.baselines all
-python -m tasks.s1v2.eval_runner --provider oracle --out-dir /tmp/s1v2-v33-oracle
-python -m tasks.s1v2.eval_runner --replay /tmp/s1v2-v33-oracle/run-01
+python -m tasks.s1v2.difficulty
+python -m tasks.s1v2.eval_runner --provider oracle --out-dir /tmp/s1v2-v34-oracle
+python -m tasks.s1v2.eval_runner --replay /tmp/s1v2-v34-oracle/run-01
 S1V2_TEST_DOCKER=1 python -m unittest discover -s tasks/s1v2/tests -v
 S1_TEST_DOCKER=1 python -m unittest discover -s tasks/s1/tests -v
 python -m unittest discover -s tests -v
@@ -246,6 +220,8 @@ git diff --exit-code -- tasks/s1 tests/test_public_protocol.py tests/english-mat
 
 Pipeline entry points remain `export-workspaces`, `lint-shard`, `merge-and-lint`,
 `export-blind-packets`, `diff-blind-audit`, `list-slips` and `export-peak-state`.
+`export-workspaces --out-dir DIR` writes four translation shards (80/78/78/76),
+the literal private metadata, and translation instructions.
 Keep private semantics and physical truth outside participant/blind-review seats.
 
 The Python 3.12 container runs as UID 65534, without network, with read-only storage

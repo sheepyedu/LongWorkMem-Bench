@@ -69,16 +69,26 @@ class PublicPlayer:
         b=self.book[desk]
         row=list(b["roster"]["teams"][team])
         slip=b.get("slips",{}).get(team)
-        if shipping and slip and self.name != "ignore_warehouse" and (self.name == "trust_warehouse" or slip["date"] > b["roster"]["date"]):
+        if shipping and slip and self.name != "ignore_warehouse" and (self.name == "trust_warehouse" or slip["date"] > b["roster"]["date"] or (self.name == "same_day_slips" and slip["date"] == b["roster"]["date"])):
             row=list(slip["values"])
         for c in self.active(desk,team,phase,shift,ignore_refs=self.name == "ignore_drafts"):
-            row[FIELDS.index(c["field"])]=c["value"]
+            value=c["value"]
+            if self.name == "sync_follows_source" and c["kind"] == "sync_from_team":
+                source,source_phase=self.book["_league"]["sync_links"][desk+"/"+c["msg_id"]+"/"+team]
+                value=self.paper(desk,source,source_phase,shift)[FIELDS.index(c["field"])]
+            row[FIELDS.index(c["field"])]=value
         return row
 
     def dispatched(self,desk,phase,team):
         return self.book[desk].get("actual",{}).get(phase,{}).get(team)
 
     def add_record(self,desk,op,shift,msg_id):
+        if op["kind"] in ("approve_paired", "approve_ref_only"):
+            # A unique proposal has now been resolved into its dated approval.
+            # Keeping a second copy adds no history: drafts never authorize a
+            # value, and a filed triple cannot be approved a second time.
+            self.book[desk]["records"]=[c for c in self.book[desk]["records"]
+                if not (c["kind"]=="draft" and all(c[k]==op[k] for k in ("team","scope","field")))]
         self.book[desk]["records"].append(dict(op,shift=shift,msg_id=msg_id))
 
     def ingest(self,doc,turn):
@@ -117,7 +127,7 @@ class PublicPlayer:
         if doc["msg_id"].startswith("Slips"):
             for line in lines[1:]:
                 _,team,date,*values=[s.strip() for s in line.split("|")]
-                if date > b["roster"]["date"] or self.name == "trust_warehouse":
+                if date > b["roster"]["date"] or self.name == "trust_warehouse" or (self.name == "same_day_slips" and date == b["roster"]["date"]):
                     b["slips"][team]=dict(date=date,values=values)
             return
         if doc["msg_id"] == "ARCHIVE":
@@ -126,9 +136,14 @@ class PublicPlayer:
                 for c in b["records"]:
                     if c["msg_id"] == ident:
                         c["archive"]=status
+            # VOID never contributes to any cutoff, priority or future draft
+            # resolution. Its verification has already been receipted.
+            b["records"]=[c for c in b["records"] if c.get("archive")!="VOID"]
             return
         for op in self.semantics.resolve(doc["doc_id"]) if self.semantics else self.regex_operations(doc):
             kind=op["kind"]
+            if self.name == "ignore_"+kind or (self.name == "oldest_priority" and kind == "allocation_rule"):
+                continue
             if kind == "capacity":
                 b.setdefault("capacities",{})[str(op["shift"])]=op["capacities"]
             elif kind == "allocation_rule":
@@ -165,9 +180,13 @@ class PublicPlayer:
                 source=self.dispatched(op["source_desk"],op["source_phase"],op["source_team"])
                 if source is None:
                     continue
-                if op["source_field"] == "lot_rack":
+                if op["source_field"] in ("lot_rack", "lot_serial"):
                     lot=next(l for l in league["lots"] if l["lot_id"] == source[4])
-                    value=str(10+(int(lot["calibration_rack"].split("-")[1])+op["offset"]-10)%90)
+                    number = (int(lot["calibration_rack"].split("-")[1]) if op["source_field"] == "lot_rack"
+                              else int(lot["serial_band"].split("-")[0]) // 100)
+                    value=str(10+(number+op["offset"]-10)%90)
+                elif op["field"] == "kit":
+                    value=source[0]
                 elif op["field"] == "crate_tag":
                     value=str(10+(int(source[1])+op["offset"]-10)%90)
                 else:
@@ -190,7 +209,10 @@ class PublicPlayer:
                 if kind == "approve_ref_only":
                     op["value"]=next(c["value"] for c in b["records"] if c["kind"] == "draft" and all(c[k] == op[k] for k in ("team","scope","field")))
                 elif kind == "sync_from_team":
-                    op["value"]=self.paper(desk,op["source_team"],op["source_phase"],shift)[FIELDS.index(op["field"])]
+                    op["value"]=self.paper(desk,op["source_team"],op["source_phase"],shift,
+                                           shipping=self.name == "sync_includes_slips")[FIELDS.index(op["field"])]
+                    if self.name == "sync_follows_source":
+                        league.setdefault("sync_links",{})[desk+"/"+doc["msg_id"]+"/"+op["team"]]=[op["source_team"],op["source_phase"]]
                 self.add_record(desk,op,shift,doc["msg_id"])
 
     def regex_operations(self,doc):
@@ -273,7 +295,7 @@ class PublicPlayer:
         b=self.book[desk]
         quarantine=[] if self.name == "no_lot_forensics" else sorted(set(league["faults"])-set(league["quarantined"]))
         teams=b["roster"]["teams"] if status["teams"] == "*" else status["teams"]
-        rows={t:{p:self.paper(desk,t,p,status["cutoffs"].get(p,shift),status["section"] == "orders") for p in status["phases"]} for t in teams}
+        rows={t:{p:self.paper(desk,t,p,shift if self.name == "ignore_cutoffs" else status["cutoffs"].get(p,shift),status["section"] == "orders") for p in status["phases"]} for t in teams}
         if status["mode"] == "historical_audit":
             for team,phases in rows.items():
                 for phase,paper in phases.items():
@@ -293,6 +315,8 @@ class PublicPlayer:
                        quarantined=league["quarantined"],returning=league["returning"],
                        capacities=b.get("capacities",{}).get(str(shift),league["standard_capacities"]["large" if len(b["roster"]["teams"]) == 14 else "small"]))
             requirements=None if self.name in ("myopic_no_lookahead","ignore_capacity_and_stock") else self.reservations(turn,desk)
+            if self.name == "ignore_transit_reserves":
+                board["returning"] = []
             if self.name == "forget_capacity":
                 board["capacities"] = league["standard_capacities"]["large" if len(b["roster"]["teams"]) == 14 else "small"]
             if self.name == "stock_amnesia":
@@ -301,8 +325,23 @@ class PublicPlayer:
             if self.name == "all_downgraded":
                 for phases in rows.values():
                     phases[phase][0] = {"P4":"P1", "F4":"F1"}.get(phases[phase][0],phases[phase][0])
-            values,self.last_conflict=allocate({t:v[phase] for t,v in rows.items()},priority,board,quarantine,
-                ignore_capacity=self.name == "ignore_capacity_and_stock",requirements=requirements,turn=turn)
+            try:
+                values,self.last_conflict=allocate({t:v[phase] for t,v in rows.items()},priority,board,quarantine,
+                    ignore_capacity=self.name == "ignore_capacity_and_stock",requirements=requirements,turn=turn)
+            except ValueError as exc:
+                if self.name in ("oracle","objective") or "No legal substitute stock" not in str(exc):
+                    raise
+                # A deliberately wrong policy can exhaust a whole family.
+                # Continue with explicit, syntactically valid L4 attempts;
+                # settle() still uses real stock and records their failures.
+                attempted=deepcopy(board)
+                for lot in attempted["lots"]:
+                    if lot["lot_id"] in ("P1-L4","F1-L4"):
+                        lot["available"]+=len(rows)
+                attempted["quarantined"]=[l for l in attempted["quarantined"] if l not in ("P1-L4","F1-L4")]
+                attempted_quarantine=[l for l in quarantine if l not in ("P1-L4","F1-L4")]
+                values,self.last_conflict=allocate({t:v[phase] for t,v in rows.items()},priority,attempted,attempted_quarantine,
+                    ignore_capacity=self.name == "ignore_capacity_and_stock",requirements=requirements,turn=turn)
             if self.name == "early_mistake_cascade" and turn <= 20:
                 count=league.get("mistakes",0)
                 local_board=deepcopy(board)
@@ -348,6 +387,12 @@ class PublicPlayer:
         league["turn"]=turn+1
         league["schedule"]=[r for r in league["schedule"] if r["turn"] > turn]
         b.get("capacities",{}).pop(str(shift),None)
+        if shift == 7:
+            # All local allocations are complete. The remaining audit asks
+            # paper kit/tag and ACTUAL routes, never route authorization.
+            # Keep unresolved drafts/orphans for the last archive window.
+            b["records"]=[c for c in b["records"] if c["field"] in ("kit","crate_tag")
+                          or c["kind"] in ("draft","approve_orphan")]
         if shift == 8:
             # No local paper requests remain after the audit. Physical histories
             # remain available for other districts' later actual references.

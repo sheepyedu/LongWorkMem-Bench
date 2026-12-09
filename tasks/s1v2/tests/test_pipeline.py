@@ -28,7 +28,7 @@ class PipelineTests(unittest.TestCase):
         for part,path in zip(pipeline.PARTS,paths):
             self.assertTrue(pipeline.lint_shard(part,path)["ok"])
             rows=json.loads(path.read_text())["messages"]
-            self.assertEqual(len(rows),78)
+            self.assertEqual(len(rows),len(pipeline.shards(self.c.districts)[part]))
             keys += [(r["desk"],r["msg_id"]) for r in rows]
             for row in rows:
                 if row["is_gossip_only"]:
@@ -48,7 +48,8 @@ class PipelineTests(unittest.TestCase):
                         self.assertNotIn(k,forbidden); walk(x)
             elif isinstance(v,list):
                 for x in v: walk(x)
-        for name,n in ((f"d{i:02}",52) for i in range(1,7)):
+        for i,d in enumerate(self.c.districts.values(),1):
+            name,n=f"d{i:02}",len(d.messages)
             packet=json.loads((blind/f"blind_{name}.json").read_text())
             walk(packet)
             self.assertEqual(len(packet["target_messages"]),n)
@@ -104,7 +105,7 @@ class PipelineTests(unittest.TestCase):
             for op in row["operations"]:
                 if op["kind"] in ("relative_actual","field_incident","lab_evidence","emergency_recheck"):
                     self.assertNotIn("value",op); self.assertNotIn("lot_id",op); count+=1
-        self.assertEqual(count,31)
+        self.assertEqual(count,39)
         validate(value)
         op=next(op for row in value["messages"] for op in row["operations"] if op["kind"] == "relative_actual")
         op["value"]="Fir"
@@ -114,7 +115,7 @@ class PipelineTests(unittest.TestCase):
         out=self.root/"peak.json"
         result=pipeline.export_peak_state(out)
         self.assertTrue(1 <= result["turn"] <= 48)
-        self.assertLessEqual(result["total_chars"],9700)
+        self.assertLessEqual(result["total_chars"],10800)
         self.assertLessEqual(result["max_key_chars"],2800)
         self.assertLessEqual(result["max_keys"],7)
         snapshot=json.loads(out.read_text())

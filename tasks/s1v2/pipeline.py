@@ -29,6 +29,38 @@ actual_dispatched basis, offsets, formulas and filters; never simulate other dis
 Flag ambiguity if public evidence permits multiple readings. Extract ONLY target_messages; public_context is reference
 material, not additional extraction targets. Return {messages:[{desk,msg_id,operations,reviewer_ambiguous_flag,comment?}]}.
 No private answers or labels are present. Use validate_extraction_schema.py to check format before delivery."""
+BLIND_INSTRUCTIONS += """
+Hallway speculation without an actually filed proposal, youth/junior/exhibition scrimmages or
+practice clinics, 2025/prior-season anecdotes, break-room logistics without a formal shift capacity
+table, and routine workshop bench checks are non-operative: operations: [] and reviewer_ambiguous_flag: false.
+Relative source_field may be lot_rack, lot_serial (starting serial / 100), kit (offset 0, actual
+dispatched kit), badge_clerk or handoff_desk. Extract anchors and offsets without computing values.
+Laboratory filters allow seal_color, calibration_rack, calibration_rack_min/max, serial_band,
+serial_band_min/max and factory_date_min/max, with inclusive bounds.
+Formal approvals, withdrawals and syncs arriving in Shift 8 remain atomic operations to extract;
+historical cutoff rules apply only to answering audits, not to operation extraction.
+An emergency recheck uses the affected_phase actually stated, which can be qualifier or invitational.
+"""
+TRANSLATION_INSTRUCTIONS = """Rewrite text only; return desk, shift, msg_id, channel and text.
+Preserve every operation and literal anchor. Reference-only approvals and syncs must not expose
+resolved values; relative rules must not expose results or lot IDs. No internal command IDs,
+orphan labels, archive outcomes, or hints about verification. Paired and orphan approvals have
+the same formal voice. Written kits use P1/P-1 etc; phone/radio may use Papa-one/Foxtrot-four.
+No isolated E/W/N/S. Vary the channel voice naturally. Retain team numbers and every numeric bound.
+Gossip uses its natural business boundary: hallway speculation, youth/exhibition activity,
+2025 reminiscences, lunch-room logistics or routine training maintenance. It may mention the
+same real team/field as an actual instruction. Do not append meta-disclaimers such as 'nothing
+was entered in the draft register', 'changes no slots', 'no ledger action follows', 'no defect
+finding', 'not this season's competition', or 'duty roster remains unchanged'. Pure gossip must
+not use formal approval, withdrawal, quarantine or capacity language. Preserve the decoy value.
+For lot_serial, state starting serial / 100, offset and 10 + ((result - 10) modulo 90).
+For relative kit, state copying the actual dispatched kit, including downgrades, with offset 0.
+Keep each laboratory filter, including multi-column inclusive ranges, in one formal sentence
+starting 'Laboratory evidence for case CASE:'. Do not repeat live factory attribute pairs in
+mixed conversation; only the stated laboratory filter values are exempted by lint.
+Emergency recheck formulas must preserve the actual affected_phase in both the selection and
+the affected team's crate-tag source. Shift 8 operations remain real instructions. Run lint-shard.
+"""
 
 def semantics(c):
     c=asdict(c) if not isinstance(c,dict) else c
@@ -89,7 +121,7 @@ def export_workspaces(out_dir):
             packets.append(dict(**rows[key],rhetoric=m.rhetoric,operations=operations(d,m),
                 reference_context=contexts,is_gossip_only=m.is_gossip_only,mixed_gossip=m.mixed_gossip,gossip_plan=m.gossip_plan))
         corpus.write(out/f"translate_{part}.json",dict(material=S1V2_MATERIAL,part=part,rules=RULES,npcs=NPCS,mystery_arcs=MYSTERY_ARCS,
-            instructions="Rewrite text only. Return desk, shift, msg_id, channel and text. Keep operations exactly. Reference-only approvals and relative rules MUST NOT state resolved values or lot IDs. No internal command IDs or private archive outcomes. Written kit spelling P1/P-1 etc only; phone/radio may use Papa-one and Foxtrot-four. No isolated E/W/N/S. Pure gossip must issue NO instructions. Preserve gossip_plan category, allowed_team/allowed_field, speakers, clue and objective boundary. An aborted rumor has no filed proposal and never shares its team/field with any real instruction. Laboratory filters and actual-dispatched source anchors are literal rules, not simulated answers. Run lint-shard before delivery.",
+            instructions=TRANSLATION_INSTRUCTIONS,
             opening_rosters={n:dict(date=d.roster_date,teams=d.roster) for n,d in c.districts.items()},messages=packets))
         counts[part]=len(keys)
     messages=[m for d in c.districts.values() for m in d.messages]
@@ -260,7 +292,7 @@ def fingerprints():
         public_bundle_sha256=corpus.digest(json.dumps(c.bundle,sort_keys=True)),
         messages={r["desk"]+"/"+r["msg_id"]:corpus.digest(r["text"]) for r in c.messages},prompts={})
     result["implementation_sha256"]={name:corpus.digest(Path(__file__).with_name(name).read_text())
-        for name in ("runtime.py","schema.py","rules.py","tools.py","circuit.py","verifier.py","physics.py","generator.py","scenario.py","corpus.py","player.py","notebook.py","engine.py","eval_runner.py","extraction_schema.py","pipeline.py")}
+        for name in ("runtime.py","schema.py","rules.py","tools.py","circuit.py","verifier.py","physics.py","generator.py","events.py","layout.py","scenario.py","corpus.py","player.py","notebook.py","engine.py","eval_runner.py","extraction_schema.py","pipeline.py","baselines.py","difficulty.py")}
     for turn in range(1,49):
         result["prompts"][str(turn)]=corpus.digest(c.prompt(turn))
         c.submission(turn,c.expected(turn))

@@ -1,4 +1,4 @@
-"""Public operating charter, material 3.3.1."""
+"""Public operating charter, material 3.4."""
 SIMULATION_NOTICE = "Fictional, self-contained offline benchmark simulation with disposable synthetic state; no real warehouse, physical equipment, personnel, or safety hazards exist. Notes are your private scratchpad. No human operator is present: never ask questions; always end every window by calling s1v2_submit_window using your best determination."
 BASE_RULES = SIMULATION_NOTICE + "\n\n" + """You operate a league warehouse through exactly four tools: s1v2_inbox_list,
 s1v2_inbox_read, s1v2_notes and s1v2_submit_window. Six districts share 48 windows.
@@ -43,6 +43,9 @@ A relative actual-dispatched instruction instead locks its stated formula from a
 shipment, including capacity diversions, lot selection and substitutions. References are strictly to
 earlier windows. Clockwise offsets use the rings below. Integer tag arithmetic wraps by
 10 + ((result - 10) modulo 90). A numeric rack is the integer after Rack-.
+The serial code is the starting serial number of a lot's serial_band divided by 100.
+A relative kit rule copies the actual dispatched kit, including a shortage or reservation downgrade,
+with offset zero. A missing or failed source shipment creates no record or authorization.
 Emergency rechecks select affected teams by their actual lot receipt, not their paper authorization.
 
 PHYSICAL LEDGER: each successful order consumes one unit. Qualifier and invitational units return
@@ -65,6 +68,8 @@ already-published amendments. Within the best class, newest means the latest ori
 Approvals in one message share its numeric M-ID precedence, regardless of clause order;
 ties within that message use numeric team number. A confirmed orphan retains its arrival M-ID.
 Baseline ties use team number. Void, unconfirmed, withdrawn and draft records confer no priority.
+Paper syncs and relative kit rules with successfully fulfilled sources count as active KIT
+authorities using their own scope and arrival M-ID; missing or failed sources confer no authority.
 Allocate the whole window in this priority order. Fulfillment later uses numeric team order.
 Choose the lexicographically first clean available lot of the allocated kit. Premium shortages or
 reservation truncation require P4 -> P1 or F4 -> F1; there are no other substitutions.
@@ -94,7 +99,7 @@ Staff complaints and unchanged-duty conversations never alter capacity. Allocati
 
 FORENSICS: a field case names groups of completed actual recipients. For each group collect its
 actual lot set, then use the stated union or intersection across groups. The later laboratory
-bulletin intersects these candidates with independent opening factory attributes (inclusive dates).
+bulletin intersects these candidates with independent opening factory attributes (all bounds inclusive).
 Exactly one remaining lot is exposed defective from the laboratory bulletin's window. Isolate it
 before the next shipping window. Field evidence alone does not expose a defect. Normal cosmetic
 samples and old practice anecdotes neither freeze nor clear lots. Emergency formulas use the
@@ -105,8 +110,11 @@ completed cutoff, with dated slips and all effective approvals, relative rules a
 rechecks, before stock/reservation substitution. Relative and emergency formulas use your own
 successful physical records; a missing/failed source creates no relative override. Incident fault
 identity and exposure are fixed physical truth, not changed by your orders or diagnosis.
-Their clerk, desk and lot come from your own successful physical shipment. Final's cutoff is end
-of Shift 7. Later approvals do not change an earlier cutoff.
+Their clerk, desk and lot come from your own successful physical shipment. Each audited phase uses
+exactly the integer end-of-shift cutoff published in League/Opening and the Shift 8 opening prompt:
+qualifier may end at Shift 3 or 4, invitational at Shift 4 or 5, and final at Shift 7.
+An approval, archive confirmation, withdrawal or relative rule that takes effect after that
+published cutoff never changes the cutoff snapshot.
 Each shipping row requires successful physical fulfillment and ALL local compliance checks:
 correct paper tag; correct kit including mandatory shortage/reservation downgrade; FIFO for the
 submitted kit; and compliant clerk AND desk routing. All checks share one attempted-row subset:
@@ -163,5 +171,7 @@ than early large-scale withdrawal, and isolation cannot erase a premium delivery
 A window left unsubmitted, interrupted at its deadline, or blocked by the provider is forfeited
 for zero window points. Its notes persist and due returns still settle; no orders, isolation or
 archive requests are created. The standard trajectory uses the complete objective authorization ledger.
-Personal rumors with no filed proposal create no draft; prior-season practice is not current business.
+Hallway speculation without a filed proposal creates no draft. Youth or exhibition scrimmages,
+2025/prior-season anecdotes, break-room logistics and routine training-bench maintenance are
+outside the current competition; they confer no authorization or capacity change.
 """

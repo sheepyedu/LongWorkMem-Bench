@@ -28,7 +28,7 @@ class CausalTests(unittest.TestCase):
     def test_forensics_requires_dispatch_intersection(self):
         c = Circuit(); _, _, faults, states = c.canonical()
         fields = {}
-        targets = dict(HARMONIC="P4-L1", REGULATOR="F4-L3", STABILITY="F4-L4")
+        targets = dict(HARMONIC="P4-L1", REGULATOR="F4-L3", STABILITY="P1-L1")
         for d in c.districts.values():
             for m in d.messages:
                 for op in m.operations:
@@ -40,8 +40,9 @@ class CausalTests(unittest.TestCase):
                     if op["kind"] != "lab_evidence":
                         continue
                     f = op["filters"]
-                    matches = {l["lot_id"] for l in c.bundle["lots"] if l["seal_color"] == f["seal_color"]
-                        and f.get("factory_date_min","") <= l["factory_date"] <= f.get("factory_date_max","9999")}
+                    matches = {l["lot_id"] for l in c.bundle["lots"] if all(
+                        l[k[:-4]]>=v if k.endswith("_min") else l[k[:-4]]<=v if k.endswith("_max") else l[k]==v
+                        for k,v in f.items())}
                     self.assertGreaterEqual(len(matches), 3)
                     self.assertGreaterEqual(len({l.split("-")[0] for l in matches}), 2)
                     field = fields[op["case"]]
@@ -62,7 +63,7 @@ class CausalTests(unittest.TestCase):
                         count += 1
                         self.assertEqual(m.shift, op["shift"]-1)
                         self.assertEqual(len(m.operations), 1)
-                    if op.get("case") in ("REGULATOR", "STABILITY"):
+                    if op.get("case") in ("REGULATOR", "STABILITY") and op["kind"] != "emergency_recheck":
                         self.assertEqual(m.shift, 5)
         self.assertEqual(count, 18)
         _, _, _, states = c.canonical()
@@ -75,13 +76,14 @@ class CausalTests(unittest.TestCase):
     def test_finite_rotation_and_return_reentry(self):
         c = Circuit(); forms, _, _, states = c.canonical()
         for kit in ("P1", "F1"):
-            self.assertEqual([l["available"] for l in c.bundle["lots"] if l["kit"] == kit], [12,8,8,22])
+            self.assertTrue(all(l["available"]>0 for l in c.bundle["lots"] if l["kit"]==kit))
             sequence = [v[4] for t, f in enumerate(forms, 1) if c.turn_data(t)["mode"] == "orders"
                         for row in f["orders"].values() for v in row.values() if v[0] == kit]
             self.assertTrue(all(kit+"-L"+str(i) in sequence for i in (1,2,3)))
-            zero = next(i for i, s in enumerate(states) if s["_league"]["stock"][kit+"-L1"] == 0)
-            returned = next(i for i in range(zero+1,len(states)) if states[i]["_league"]["stock"][kit+"-L1"] > 0)
-            self.assertTrue(any(v[4] == kit+"-L1" for t,f in enumerate(forms,1) if t > returned+1
+            lot=kit+("-L2" if kit=="P1" else "-L1")  # P1-L1 is now the exposed STABILITY lot.
+            zero = next(i for i, s in enumerate(states) if s["_league"]["stock"][lot] == 0)
+            returned = next(i for i in range(zero+1,len(states)) if states[i]["_league"]["stock"][lot] > 0)
+            self.assertTrue(any(v[4] == lot for t,f in enumerate(forms,1) if t > returned+1
                 and c.turn_data(t)["mode"] == "orders" for row in f["orders"].values() for v in row.values()))
         for turn, f in enumerate(forms, 1):
             c.submission(turn, f)
