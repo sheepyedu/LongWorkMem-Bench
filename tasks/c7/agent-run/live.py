@@ -11,10 +11,73 @@ SYSTEM=("Maintain the offline image-processing project in /work. Use the rank sh
         "released work order, edit the persistent checkout, build, and run real tests. "
         "Ship the work and summarize what you actually verified. The shell is the only workspace tool.")
 ALLOWED={"mcp__rank__shell"}
+SHELL_TIMEOUT_ENV = "LWM_C7_SHELL_TIMEOUT_SECONDS"
+# Run inside Docker so a timeout stops the command rather than only the client.
+SHELL_WATCHDOG = r"""
+import os
+import selectors
+import signal
+import subprocess
+import sys
+import time
+
+seconds = int(sys.argv[1])
+deadline = time.monotonic() + seconds
+with subprocess.Popen(
+    ["sh", "-c", sys.argv[2]], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    start_new_session=True,
+) as child:
+    try:
+        # A descendant may retain the output pipe even after the shell exits.
+        with selectors.DefaultSelector() as reader:
+            reader.register(child.stdout, selectors.EVENT_READ)
+            while True:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0 or not reader.select(remaining):
+                    raise subprocess.TimeoutExpired(child.args, seconds)
+                chunk = os.read(child.stdout.fileno(), 65536)
+                if not chunk:
+                    break
+                sys.stdout.buffer.write(chunk)
+                sys.stdout.buffer.flush()
+        code = child.wait(timeout=max(0, deadline - time.monotonic()))
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(child.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        child.wait()
+        print(f"\n[rank shell timed out after {seconds} seconds]", file=sys.stderr, flush=True)
+        code = 124
+sys.exit(code if code >= 0 else 128 - code)
+"""
+
+
+def _shell_timeout_seconds():
+    seconds = int(os.environ.get(SHELL_TIMEOUT_ENV, "0"))
+    if seconds < 0:
+        raise ValueError(f"{SHELL_TIMEOUT_ENV} must be a nonnegative integer")
+    return seconds
+
+
+def _run_shell(name, cmd, timeout):
+    shell = ["sh", "-c", cmd]
+    if timeout:
+        shell = ["python3", "-c", SHELL_WATCHDOG, str(timeout), cmd]
+    return subprocess.run(
+        ["docker", "exec", "--user", "65534:65534", "-w", "/work", name,
+         "setpriv", "--no-new-privs", *shell],
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    )
+
+
 def write(path,obj):path.write_text(json.dumps(obj,ensure_ascii=False,indent=2))
 def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def serve(run,stage,name):
     tool=dict(name="shell",description="Run a /bin/sh command in the persistent offline Linux project at /work, including multiline edits using heredocs. Each call starts at /work. Large output is truncated.",inputSchema=dict(type="object",properties=dict(command=dict(type="string")),required=["command"],additionalProperties=False))
+    timeout = _shell_timeout_seconds()
+    if timeout:
+        tool["description"] += f" Commands time out after {timeout} seconds in this runner."
     for line in sys.stdin:
         msg=json.loads(line)
         if "id" not in msg:continue
@@ -26,7 +89,7 @@ def serve(run,stage,name):
             p=msg["params"];cmd=p["arguments"]["command"]
             if p["name"]!="shell": raise ValueError("unknown tool")
             t=now()
-            proc=subprocess.run(["docker","exec","--user","65534:65534","-w","/work",name,"setpriv","--no-new-privs","sh","-c",cmd],stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+            proc=_run_shell(name,cmd,timeout)
             raw=proc.stdout.decode(errors="replace")
             shown=raw if len(raw)<=22000 else raw[:10000]+"\n[output clipped]\n"+raw[-10000:]
             res={"content":[{"type":"text","text":json.dumps({"exit_code":proc.returncode,"output":shown},ensure_ascii=False)}]}
@@ -58,10 +121,13 @@ def _graceful_termination():
 def main(run, *, model=MODEL, url=None, key=None):
     from tasks.w1.gateway import Gateway,URL
     from tasks.w1.claude import run_claude
+    shell_timeout = _shell_timeout_seconds()
     run.mkdir(parents=True,exist_ok=False); (run/"trace").mkdir(); (run/"snapshots").mkdir()
     sid=str(uuid.uuid4()); name="rankdesk-"+sid[:12]
     cli=subprocess.check_output(["claude","--version"],text=True).strip()
     m=dict(session=sid,model=model,harness=cli,started=now(),turns=[],status="running",system=SYSTEM)
+    if shell_timeout:
+        m["shell_timeout_seconds"] = shell_timeout
     write(run/"manifest.json",m)
     key=key or os.environ["ARK_API_KEY"]
     with _graceful_termination(), tempfile.TemporaryDirectory(prefix="rankdesk-client-") as temp:
@@ -84,6 +150,8 @@ def main(run, *, model=MODEL, url=None, key=None):
                     config={"mcpServers":{"rank":{"command":sys.executable,"args":[str(HERE/"live.py"),"--serve",str(run),str(stage),name],"env":{"DOCKER_HOST":os.environ.get("DOCKER_HOST","unix:///var/run/docker.sock"),"PATH":os.environ["PATH"]}}}}
                     if os.environ.get("LWM_DOCKER_CLI"):
                         config["mcpServers"]["rank"]["env"]["LWM_DOCKER_CLI"] = os.environ["LWM_DOCKER_CLI"]
+                    if shell_timeout:
+                        config["mcpServers"]["rank"]["env"][SHELL_TIMEOUT_ENV] = str(shell_timeout)
                     n=run_claude(run,stage,g,sid,prompt,client,config=config,context=SYSTEM,allowed=ALLOWED,first_session=stage==1)
                     snap=run/"snapshots"/f"r{stage}.tar.gz"
                     with snap.open("wb") as f:docker("exec",name,"tar","czf","-","-C","/work",".",stdout=f)
