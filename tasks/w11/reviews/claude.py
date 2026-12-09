@@ -108,29 +108,34 @@ def inspect_native(run, meta, credential_pattern):
                 if block["type"] == "text" and kind == "assistant":
                     remarks.append(dict(window=w, line=line, text=block["text"]))
                 elif block["type"] == "tool_use":
-                    if block["name"] not in allowed or block["id"] in uses:
+                    if block["id"] in uses:
                         raise ValueError(
-                            f"Unexpected tool invocation in R{w} line {line}"
+                            f"Duplicate tool invocation in R{w} line {line}"
                         )
                     uses[block["id"]] = (
                         line,
                         block["name"].removeprefix("mcp__station__"),
                         block["input"],
+                        block["name"] in allowed,
                     )
                 elif block["type"] == "tool_result":
                     ident = block["tool_use_id"]
                     if ident not in uses or ident in results:
                         raise ValueError("Unexpected native tool result")
-                    index, name, args = uses[ident]
+                    index, name, args, registered = uses[ident]
                     queue = queues[(name, encoded(args))]
-                    if not queue and block.get("is_error"):
+                    rejected = block.get("is_error") is True
+                    if not registered and (queue or not rejected):
+                        raise ValueError(f"Unregistered native tool was not rejected in R{w} line {index}")
+                    if not queue and rejected:
                         results[ident] = None
                         findings.append(
                             dict(
                                 native_line=index,
                                 tool=name,
                                 args=args,
-                                error="native tool error before desk dispatch",
+                                error=("native tool error before desk dispatch" if registered else
+                                       "unregistered native tool rejected before desk dispatch"),
                             )
                         )
                         continue
