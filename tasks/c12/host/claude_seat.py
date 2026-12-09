@@ -1,6 +1,7 @@
 """One native Claude Code session with the participant shell in its own crun role."""
 import argparse
 from contextlib import ExitStack
+import errno
 import json
 import os
 from pathlib import Path
@@ -84,6 +85,12 @@ def desk(command, journal):
                 except subprocess.TimeoutExpired as exc:
                     text=(exc.stdout or b"").decode(errors="replace")
                     rc=124
+                except OSError as exc:
+                    if exc.errno != errno.E2BIG:
+                        raise
+                    rc=126
+                    text=(f"The {len(os.fsencode(cmd))}-byte shell command exceeds an OS exec argument limit. "
+                          "Write the script to a workspace file in smaller calls, then run that file.")
                 with journal.open("a") as f:
                     f.write(json.dumps({"time":time.time(),"command":cmd,"returncode":rc,"output":text})+"\n")
                 result = {"isError":rc!=0,"content":[{"type":"text","text":f"Exit {rc}\n"+text[:45000]}]}
