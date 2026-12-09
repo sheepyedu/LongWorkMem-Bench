@@ -1,5 +1,6 @@
 """Native Claude Code with a single offline Docker shell, followed by immutable checkpoints."""
-import datetime, hashlib, json, os, shutil, subprocess, sys, tempfile, uuid
+import datetime, hashlib, json, os, shutil, signal, subprocess, sys, tempfile, uuid
+from contextlib import contextmanager
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
@@ -35,6 +36,25 @@ def serve(run,stage,name):
         print(json.dumps({"jsonrpc":"2.0","id":msg["id"],"result":res}),flush=True)
 def docker(*args,**kwargs):
     return subprocess.run(["docker",*map(str,args)],check=True,**kwargs)
+
+
+class _SeatTerminated(SystemExit):
+    pass
+
+
+def _terminate(signum, _frame):
+    raise _SeatTerminated(128 + signum)
+
+
+@contextmanager
+def _graceful_termination():
+    previous = signal.signal(signal.SIGTERM, _terminate)
+    try:
+        yield
+    finally:
+        signal.signal(signal.SIGTERM, previous)
+
+
 def main(run, *, model=MODEL, url=None, key=None):
     from tasks.w1.gateway import Gateway,URL
     from tasks.w1.claude import run_claude
@@ -44,12 +64,15 @@ def main(run, *, model=MODEL, url=None, key=None):
     m=dict(session=sid,model=model,harness=cli,started=now(),turns=[],status="running",system=SYSTEM)
     write(run/"manifest.json",m)
     key=key or os.environ["ARK_API_KEY"]
-    with tempfile.TemporaryDirectory(prefix="rankdesk-client-") as temp:
+    with _graceful_termination(), tempfile.TemporaryDirectory(prefix="rankdesk-client-") as temp:
         client=Path(temp);(client/"desk").mkdir()
-        docker("run","-d","--name",name,"--network","none","--cap-drop","ALL","--security-opt","no-new-privileges",
-               "--cpus","1","--memory","1250m","--memory-swap","1250m","--pids-limit","128","-e","OPENBLAS_NUM_THREADS=1",
-               "-e","OMP_NUM_THREADS=1","--entrypoint","sh",IMAGE,"-c","sleep 172800",stdout=subprocess.DEVNULL)
+        started = False
+        stopping = False
         try:
+            docker("run","-d","--name",name,"--network","none","--cap-drop","ALL","--security-opt","no-new-privileges",
+                   "--cpus","1","--memory","1250m","--memory-swap","1250m","--pids-limit","128","-e","OPENBLAS_NUM_THREADS=1",
+                   "-e","OMP_NUM_THREADS=1","--entrypoint","sh",IMAGE,"-c","sleep 172800",stdout=subprocess.DEVNULL)
+            started = True
             m["image"]=subprocess.check_output(["docker","inspect","--format","{{.Image}}",name],text=True).strip()
             with Gateway(key,run,model=model,url=url or URL,allowed=ALLOWED,timeout=600,private_markers=("anchor-files.json","anchor90-linux-arm64.tar.gz","judge90.py","scorecard.json","workloads.csv")) as g:
                 for stage in range(1,6):
@@ -70,12 +93,21 @@ def main(run, *, model=MODEL, url=None, key=None):
         except BaseException as exc:
             m["status"]="failed"
             m["failure_type"]=type(exc).__name__
+            stopping = isinstance(exc, _SeatTerminated)
             raise
         finally:
-            for file in (client/"config").rglob("*.jsonl"):
-                dest=run/"native"/file.relative_to(client/"config");dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(file,dest)
-            docker("rm","-f",name,stdout=subprocess.DEVNULL)
-            m["ended"]=now();write(run/"manifest.json",m)
+            try:
+                # SIGTERM during docker run can arrive after the name was created.
+                if started or stopping:
+                    docker("rm","-f",name,stdout=subprocess.DEVNULL,timeout=12)
+            except (OSError, subprocess.SubprocessError) as exc:
+                if not stopping:
+                    raise
+                print(f"Could not remove terminated C7 container {name}: {exc}",file=sys.stderr)
+            finally:
+                m["ended"]=now();write(run/"manifest.json",m)
+                for file in (client/"config").rglob("*.jsonl"):
+                    dest=run/"native"/file.relative_to(client/"config");dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(file,dest)
 if __name__=="__main__":
     if sys.argv[1]=="--serve":serve(Path(sys.argv[2]),sys.argv[3],sys.argv[4])
     else:main(Path(sys.argv[1]).resolve())
