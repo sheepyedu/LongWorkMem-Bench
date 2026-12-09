@@ -2,6 +2,7 @@
 !upstream/
 !upstream/scipy-v1.15.3.tar.gz
 !agent-run/
+!agent-run/compiler.py
 !agent-run/starter/
 !agent-run/starter/*
 !public/
