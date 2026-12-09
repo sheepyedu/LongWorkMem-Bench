@@ -1,0 +1,14 @@
+{
+  "task": "d1",
+  "title": "奶牛猫 · 体素玩具",
+  "english_title": "A grid-aligned tuxedo voxel figure",
+  "profile": {
+    "breed": "tuxedo",
+    "style": "voxel",
+    "pose": "sit",
+    "depth": 3
+  },
+  "focus": "voxel",
+  "commission": "A toy designer needs a sit pose in a block-based style, with a black coat and white bib and paws. Build editable volumetric geometry.",
+  "lock": "Retain world-axis-aligned body faces and visibly separate black and white body materials through rigging and export."
+}

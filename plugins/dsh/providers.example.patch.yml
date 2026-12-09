@@ -1,0 +1,13 @@
+- insert:
+    - id: bench-api
+      name: '@deepseek-ai/dsh-llm-pi-ai'
+      config:
+        providers:
+          lab-chat:
+            api: openai-completions
+            baseURL: https://inference.example/v1
+            apiKeyEnv: BENCH_LAB_KEY
+            models:
+              - id: model-b
+                contextWindow: 64000
+                maxTokens: 4096

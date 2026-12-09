@@ -1,0 +1,107 @@
+"""Public material and transport regressions for the creation tracks."""
+
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+
+class TestCreation(unittest.TestCase):
+    def test_creation_materials_and_paired_revisions(self):
+        from tasks.creation.materials import fingerprints
+
+        materials = fingerprints()
+        fixture = Path(__file__).with_name("creation-materials.json")
+        self.assertEqual(materials, json.loads(fixture.read_text()))
+        for task, authorization in (("g1", "W02"), ("d2", "W01")):
+            with self.subTest(task=task):
+                variants = materials[task]["variants"]
+                a, b = variants["A"], variants["B"]
+                self.assertEqual(set(a), set(b))
+                self.assertEqual({window for window in a if a[window] != b[window]}, {authorization})
+
+    def test_creation_budget_stop_keeps_observations(self):
+        from types import SimpleNamespace
+        from tasks.creation import desk
+        from tasks.creation.grading import Check, grade
+        from tasks.protocol import G1_SCORING
+
+        manifest = dict(
+            task="g1", scoring_version=G1_SCORING, status="budget_stopped",
+            windows=["W01", "W02"], blocks=[{"index": 1, "window": "W01"}], targets=[1, 2],
+            image="fixture", config={}, runtime={"harness": "control"},
+        )
+        adapter = SimpleNamespace(evaluate=lambda *_: [
+            Check("W01", "READY", "game", "engineering", True, True, 10, True, "launch"),
+            Check("W02", "LATER", "game", "rule", True, False, 90, False, "state"),
+        ])
+        with TemporaryDirectory() as tmp:
+            run = Path(tmp)
+            desk.write(run / "manifest.json", manifest)
+            with patch.object(desk, "suite", return_value=adapter), patch.object(desk, "verify"):
+                result = grade(run, manifest)
+        self.assertIsNone(result["total"])
+        self.assertFalse(result["valid"])
+        self.assertEqual(result["observed_points"], 10)
+        self.assertEqual(result["unreached_windows"], ["W02"])
+
+    def test_public_3d_questions_and_their_signed_briefs(self):
+        from tasks.creation import desk
+        from tasks.d.d1.questions import QUESTIONS
+
+        self.assertEqual(list(QUESTIONS), [f"d{i:02d}" for i in range(1, 11)])
+        for index, question in enumerate(QUESTIONS.values(), 1):
+            with self.subTest(question=question.code):
+                task = "d2" if index == 10 else "d1"
+                self.assertEqual(question.task, task)
+                adapter = desk.suite(task)
+                config = dict(case=question.code, variant="A", backend="b0", mode="progressive")
+                windows = adapter.windows(config)
+                expected_length = 5 if index < 5 else 8 if index < 10 else 10
+                self.assertEqual(windows, [f"W{i:02d}" for i in range(1, expected_length + 1)])
+                self.assertIn(question.opening, adapter.ticket(config, 1))
+                if task == "d1":
+                    self.assertTrue(question.lock)
+                    self.assertNotIn(question.lock, adapter.ticket(config, len(windows)))
+
+    def test_snapshot_survives_work_edits_and_detects_tampering(self):
+        from tasks.creation import desk
+        from tasks.creation.run import prepare
+
+        with TemporaryDirectory() as directory:
+            run = Path(directory) / "run"
+            manifest = prepare(run, "g1", dict(case="core", mode="one-click"), dict(harness="manual"))
+            prompt = desk.release(run, manifest)
+            self.assertEqual((run / "work/input/ticket.md").read_text(), prompt)
+            work = run / "work/game/index.html"
+            work.write_text("sealed content")
+            with patch.object(desk, "image_id", side_effect=lambda image: image):
+                desk.seal(run, manifest)
+            work.write_text("later work")
+            desk.verify(run, manifest)
+            snapshot = run / "snapshots/1/game/index.html"
+            self.assertEqual(snapshot.read_text(), "sealed content")
+            snapshot.write_text("tampered snapshot")
+            with self.assertRaisesRegex(ValueError, "Snapshot 1 differs from its seal"):
+                desk.verify(run, manifest)
+
+    def test_codex_adapter_respects_image_option(self):
+        from tasks.creation import live
+
+        for images in (False, True):
+            with self.subTest(images=images), TemporaryDirectory() as directory:
+                run = Path(directory)
+                (run / "trace").mkdir()
+                runtime = dict(model="fixture", effort="low", tool_specs=[])
+                manifest = dict(runtime=runtime, config=dict(images=images))
+                with patch.object(live, "Client") as client_class, patch.object(
+                    live, "recorded_turn", return_value="done"
+                ):
+                    client = client_class.return_value.__enter__.return_value
+                    client.start.return_value = "fixture-session"
+                    client.turn.return_value = ("done", None)
+                    with live.codex(run, manifest, {}) as turn:
+                        self.assertEqual(turn(1, "work order"), dict(session="fixture-session"))
+                    self.assertEqual(client.turn.call_args.kwargs, dict(image_results=images))
+                self.assertEqual((run / "trace/reply-1.txt").read_text(), "done")

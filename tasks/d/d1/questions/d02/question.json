@@ -1,0 +1,14 @@
+{
+  "task": "d1",
+  "title": "布偶猫 · 下午茶留影",
+  "english_title": "A blue-eyed tea room Ragdoll",
+  "profile": {
+    "breed": "ragdoll",
+    "style": "pbr",
+    "pose": "loaf",
+    "depth": 2
+  },
+  "focus": "points",
+  "commission": "Make a realistic loafing cat for an afternoon tea exhibit. The host needs the brows, blue eyes and dark facial and paw points to read from the same neutral lighting setup.",
+  "lock": "Retain blue eyes and distinctly darker facial and paw points on the cream coat after binding and export."
+}
