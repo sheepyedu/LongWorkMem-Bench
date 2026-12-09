@@ -1,0 +1,14 @@
+{
+  "task": "d1",
+  "title": "斯芬克斯 · 陶艺盲盒",
+  "english_title": "A matte Sphynx collectible",
+  "profile": {
+    "breed": "sphynx",
+    "style": "clay",
+    "pose": "sit",
+    "depth": 2
+  },
+  "focus": "skin",
+  "commission": "A ceramic workshop needs a seated hairless-cat model for a series of matte collectibles. Keep both ears tall and the skin clay-like under studio light.",
+  "lock": "Keep both ears at least 104 mm tall and the main skin material at roughness 0.56 or higher, with subsurface weight at least 0.05."
+}

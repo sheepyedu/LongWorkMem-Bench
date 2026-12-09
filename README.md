@@ -50,6 +50,9 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Simulation | [S13 · Alpha Desk](tasks/s13/) | Manage a simulated long/short fund across 90 close-of-day windows, eight policy decisions and four earnings cycles. [Scoring and data verification](docs/results/s13/) |
 | Simulation | [S14 · Pit Wall](tasks/s14/) | Manage two cars across twenty Grands Prix, infer shifting tyre wear from time-gated telemetry and develop a car under a season budget cap. [Calibration and native trials](rollout/s14/) |
 | Simulation | [S17 · MetroFlow](tasks/s17/) | Build a growing 42-stop rail system and carry real-profile peak and event demand across 16 weeks. [Calibration and native trials](rollout/s17/) |
+| [Game development](tasks/g/) | [G1 · Greenhouse Defense](tasks/g/g1/) | Develop a browser tower-defense game over ten windows, honor a scoped rules change and reopen a save created under earlier rules. |
+| [3D design](tasks/d/) | [D1 · Single-cat production](tasks/d/d1/) | Carry a signed brief through editable modeling, posing, materials and export. Nine questions run for five or eight windows. |
+| [3D design](tasks/d/) | [D2 · Cat café exhibition](tasks/d/d2/) | Maintain seven models over ten windows and apply a scoped revision while preserving the accepted showroom and unmodified models. |
 
 All published tasks use English participant instructions, materials and tools.
 

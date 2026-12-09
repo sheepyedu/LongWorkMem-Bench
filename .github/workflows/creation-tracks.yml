@@ -1,0 +1,86 @@
+name: Game and 3D task acceptance
+on:
+  push:
+    paths:
+      - 'tasks/g/**'
+      - 'tasks/d/**'
+      - 'tasks/creation/**'
+      - 'tests/*creation*'
+      - '.github/workflows/creation-tracks.yml'
+  pull_request:
+    paths:
+      - 'tasks/g/**'
+      - 'tasks/d/**'
+      - 'tasks/creation/**'
+      - 'tests/*creation*'
+      - '.github/workflows/creation-tracks.yml'
+permissions:
+  contents: read
+jobs:
+  game:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest tests.test_creation -v
+      - name: Build the offline browser images
+        run: |
+          build="$RUNNER_TEMP/g1-build"
+          mkdir "$build"
+          cp tasks/g/g1/{Dockerfile,browser.cjs,preview.cjs,inspect.cjs} "$build/"
+          curl -fsSL https://registry.npmjs.org/playwright-core/-/playwright-core-1.58.2.tgz \
+            -o "$build/playwright-core-1.58.2.tgz"
+          docker pull mcr.microsoft.com/playwright:v1.58.2-noble
+          docker build --network none --target participant -t lwm-g1-pvz:2 "$build"
+          docker build --network none --target grader -t lwm-g1-pvz-grader:2 "$build"
+      - name: Score an actual game and replay the archived save
+        run: |
+          python -m tasks.g.g1.run control "$RUNNER_TEMP/g1-reference" --case campaign --control reference
+          python -m tasks.g.g1.run control "$RUNNER_TEMP/g1-blank" --case campaign --control blank
+          cp "$RUNNER_TEMP/g1-reference/grade.json" "$RUNNER_TEMP/g1-original.json"
+          python -m tasks.g.g1.run replay "$RUNNER_TEMP/g1-reference"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          original, replay, blank = (json.loads((root / path).read_text()) for path in (
+              "g1-original.json", "g1-reference/grade.json", "g1-blank/grade.json"
+          ))
+          assert original["valid"] and replay["valid"] and blank["valid"]
+          assert original["total"] == replay["total"] > blank["total"]
+          assert (root / "g1-reference/player-evidence/save_v1.json").is_file()
+          PY
+  blender:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build the shared Blender image
+        run: docker build --platform linux/amd64 -t lwm-d1-blender:4.2.5 tasks/d/d1
+      - name: Preserve and replay 3D checkpoint grades
+        run: |
+          python -m tasks.d.d1.questions control d01 "$RUNNER_TEMP/d01-reference" --control reference
+          python -m tasks.d.d1.questions control d01 "$RUNNER_TEMP/d01-blank" --control blank
+          python -m tasks.d.d1.questions control d10 "$RUNNER_TEMP/d10-blank" --control blank
+          cp "$RUNNER_TEMP/d01-reference/grade.json" "$RUNNER_TEMP/d01-original.json"
+          python -m tasks.d.d1.run replay "$RUNNER_TEMP/d01-reference"
+          python -m tasks.d.d2.run replay "$RUNNER_TEMP/d10-blank"
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          original, replay, blank, d10 = (json.loads((root / path).read_text()) for path in (
+              "d01-original.json", "d01-reference/grade.json", "d01-blank/grade.json", "d10-blank/grade.json"
+          ))
+          assert original["valid"] and replay["valid"] and blank["valid"] and d10["valid"]
+          assert original["total"] == replay["total"] > blank["total"]
+          assert d10["total"] == 0
+          PY
