@@ -14,12 +14,13 @@ WEIGHTS = {4: 14, 5: 22, 7: 28}
 CHANNELS = ("email", "chat", "phone", "radio", "slip")
 RULES = BASE_RULES
 NOTE_BUDGETS = {
-    "squeeze": dict(max_keys=7, max_key_chars=3000, max_total_chars=10800),
-    "tight": dict(max_keys=8, max_key_chars=4000, max_total_chars=14100),
-    "target": dict(max_keys=8, max_key_chars=5000, max_total_chars=16900),
-    "loose_120": dict(max_keys=8, max_key_chars=10000, max_total_chars=49100),
+    "free": dict(max_keys=64, max_key_chars=200000, max_total_chars=1000000),
+    "squeeze": dict(max_keys=64, max_key_chars=200000, max_total_chars=10800),
+    "tight": dict(max_keys=64, max_key_chars=200000, max_total_chars=14100),
+    "target": dict(max_keys=64, max_key_chars=200000, max_total_chars=16900),
+    "loose_120": dict(max_keys=64, max_key_chars=200000, max_total_chars=49100),
 }
-DEFAULT_NOTE_BUDGET = "squeeze"
+DEFAULT_NOTE_BUDGET = "free"
 LOT_IDS = tuple(f"{kit}-L{i}" for kit in DOMAINS[0] for i in range(1, 5))
 
 def note_limits(budget=DEFAULT_NOTE_BUDGET):
@@ -82,7 +83,7 @@ def normalize(command, requests, section, *, physical=False, historical=False):
                 raise ValueError("Registration needs four canonical strings; shipping and historical audits need five.")
             if physical or historical:
                 if type(values[4]) is not str or values[4] not in LOT_IDS:
-                    raise ValueError("lot_id must be one of the sixteen known IDs")
+                    raise ValueError("lot_id must use <kit>-L1 through <kit>-L4: P1-L1..P1-L4, P4-L1..P4-L4, F1-L1..F1-L4, F4-L1..F4-L4")
                 if physical and not values[4].startswith(values[0] + "-"):
                     raise ValueError("Shipping lot_id must belong to the submitted kit")
         normalized[team] = row

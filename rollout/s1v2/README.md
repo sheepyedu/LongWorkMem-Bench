@@ -1,6 +1,59 @@
 # S1v2 rollout index
 
-## Closed-loop 3.2
+## Closed-loop 3.3 (Bugfix & Verifier De-distortion)
+
+Material `s1v2-closedloop-en/3.3`, scorer `s1v2-closedloop-score/3.3`, interface `s1v2-pull-tools/3.3`, handover `s1v2-native-continuous/3.3`.
+Docker image `longworkmem-s1v2:en-v3` (`sha256:6ca22e8f31cbe2bc18d781df4f7d25a635aaac334efb8de1883223a3ffe7ed68`); static `tasks/s1v2/data/corpus.json` SHA-256 `5a73e52451ef033dc812387b8527e355900fcaa60ed67e2fa468ef0950b57080`; `public_bundle_sha256` `f726e5720fe48335f0dd54d4179fcf4b3c8e8162b5e1d62d8b4b98cea594a607`.
+
+Version 3.3 preserves the four-tool, 48-window, 312-message single-unit continuous protocol while fixing six factual and verifier distortions diagnosed from 3.2 traces:
+1. **Same-message approval precedence**: approvals in one message share its numeric `M-ID` timestamp and break ties by numeric team ID; confirmed orphans retain arrival `M-ID`.
+2. **Trajectory-conditional physical ledger & unified subset-DP grading (`verifier.py`)**: host tracks the participant's actual physical stock, `+10` returns, quarantines and fulfilled dispatches (propagating into `relative_actual` and `emergency_recheck`), and evaluates intra-window shipping via one exact $2^n$ subset DP (`allocation_credit`, $n \le 14$) jointly checking fulfillment, `kit`/reservation/downgrade, `crate_tag`, FIFO `lot_id` and clockwise `badge_clerk`/`handoff_desk` routing (`early_mistake_cascade = 99.500000`, `1.000000×` amplification vs `18.220238×` in 3.2).
+3. **Shift 8 historical audit decoupling**: awards `2/5` per row for objective cutoff `[paper_kit, paper_tag]` and independently `3/5` for `[actual_badge_clerk, actual_handoff_desk, actual_lot_id]` matching the participant's own fulfilled shipment (`0` actual credit on unfulfilled/forfeited shipments).
+4. **Forensic side-channel closure**: independent seeded column permutations across all 16 lots (`F4-L3` copper W28, `P4-L1` indigo W30, `F4-L4` amber W33), `>= 3` field-only and `>= 3` lab-only candidates per case on the canonical trajectory, and disjoint workshop chatter pools (`Bench-21..36`, `38100..39699`, `slate/bronze/olive/silver`); `312/312` messages (`163` modified + `149` SHA-256-unchanged) passed two independent blind audits (`problems = 0`).
+5. **Public static `lot_id` syntax**: `<kit>-L1..L4` is published in `BASE_RULES`, tool schemas and validation errors; opening quantities and factory attributes remain exclusive to W1 `League/Opening`.
+6. **Native context & orthogonal note presets**: default `compact_at = None` (no artificial `28k` override) and `DEFAULT_NOTE_BUDGET = "free"` (`64` keys, `200,000` chars/key, `1,000,000` total; all presets hold `64` keys and `200,000` per-key constant).
+
+[Task and scorer](../../tasks/s1v2/) · [Sanitized 3.3 summary and digests](v33-validation-summary.json)
+
+### Host calibration baselines (`s1v2-closedloop-score/3.3`, `17217/A`)
+
+| Policy | 3.2 Total | 3.3 Total | 3.3 Ship / S8 / Reg / Ver / For |
+|---|---:|---:|---|
+| `oracle` | 100.000000 | **100.000000** | `64.000 / 14.000 / 4.000 / 12.000 / 6.000` |
+| `early_mistake_cascade` | 87.853175 | **99.500000** | `63.500 / 14.000 / 4.000 / 12.000 / 6.000` (`1.000000×` amplification) |
+| `no_lot_forensics` | 67.505952 | **91.566667** | `61.667 / 13.900 / 4.000 / 12.000 / 0.000` |
+| `ignore_drafts` | 67.507937 | **90.699206** | `55.738 / 13.711 / 3.250 / 12.000 / 6.000` |
+| `myopic_no_lookahead` | 52.886905 | **85.337302** | `55.587 / 13.750 / 4.000 / 12.000 / 0.000` |
+| `ignore_warehouse` | 58.039683 | **82.211111** | `49.389 / 12.822 / 4.000 / 12.000 / 4.000` |
+| `verify_none` | 49.599206 | **76.380159** | `55.230 / 13.400 / 3.750 / 0.000 / 4.000` |
+| `verify_all` | 49.599206 | **76.380159** | `55.230 / 13.400 / 3.750 / 0.000 / 4.000` |
+| `forget_capacity` | 44.585317 | **76.055556** | `40.056 / 14.000 / 4.000 / 12.000 / 6.000` |
+| `trust_warehouse` | 44.507937 | **55.250794** | `24.595 / 10.656 / 4.000 / 12.000 / 4.000` |
+| `stock_amnesia` | 28.813492 | **50.234127** | `25.317 / 8.917 / 4.000 / 12.000 / 0.000` |
+| `all_downgraded` | 37.769841 | **42.706349** | `12.706 / 14.000 / 4.000 / 12.000 / 0.000` |
+| `ignore_capacity_and_stock` | 22.589286 | **39.805556** | `10.056 / 13.750 / 4.000 / 12.000 / 0.000` |
+| `simple_regex` | 2.884921 | **30.208730** | `16.619 / 11.562 / 2.028 / 0.000 / 0.000` |
+
+### Audited `N = 2` native trajectories (`codex / gpt-6.1-terra`, `medium`, `compact_at = None`, `note_budget = free`)
+
+| Trajectory | Sealed / 48 (`forfeits`) | Total / 100 | Ship (64) `rows / fail` | Shift 8 (14) `own_fulfilled` | Reg (4) | Forensics (6) `t / fq / u` | Verify (12) `TP / FP` | Compacts | Notes `write / read` (`peak`) | Calls / Input tok / Reasoning tok |
+|---|---:|---:|---|---|---:|---|---|---:|---|---|
+| `v33-bugfix-terra/run-01` | `48` (`0`) | **77.734921** | `45.135` (`146/204` / `0`) | `13.933` (`136/136`) | `3.667` | `6.000` (`3/0/0`) | `9.000` (`18/0`) | `0` | `43 / 1` (`18,451`) | `188` / `15.56M` / `7,041` |
+| `v33-bugfix-terra/run-02` | `48` (`0`) | **49.516270** | `23.230` (`89/204` / `5`) | `13.578` (`134/134`) | `3.708` | `0.000` (`1/2/3`) | `9.000` (`18/0`) | `0` | `43 / 0` (`19,631`) | `189` / `15.59M` / `7,793` |
+| **Mean ± sample SD `s`** | `48.0` (`0`) | **63.626 ± 19.954** (`63.625596 ± 19.953599`) | `34.183` | `13.756` | `3.688` | `3.000` | `9.000` | `0.0` | `19,041` (`1.9%`) | `188.5` / `15.58M` / `7,417` |
+
+### Three-way post-rollout audit disclosures (`Claude Opus 5.5 High` + `Gemini 4 Neon High` + `GPT-6-Astra High`)
+
+1. **Implicit in-context state tracking & zero-feedback phantom-`L1` FIFO stickiness**: Under `compact_at = None`, peak single-turn context reached `~128k` tokens (`0` compactions) and both sessions treated `s1v2_notes` as a write-only log (`1` and `0` `notes(read)` calls, never updating `lots` after W1). In `run-02`, forgetting `W14` due ordinary returns at `W24→W25` (`P1-L1 × 5`, `F1-L1 × 4`) and `W23` returns at `W33→W34` left unconsumed `L1` units at the front of `run-02`'s real physical shelf through `W46`, causing strict per-row shelf-FIFO violations across `W26/W27/W31/W35/W37/W41` (counterfactual lot-only shelf-FIFO repair raises `run-02` shipping from `23.230` to `57.937` [total `82.145`] vs `run-01` `53.389` [total `84.878`]; relaxing strict FIFO alone raises `run-02` shipping by `+27.595` to `50.825` vs `run-01` `53.722`). Both sessions also missed all `6/6` Shift-1 `M05` orphans while achieving `18/18` (`FP = 0`) on Shifts 2/3/6, and `run-02` exhibited W1 table row-cross misreads (`P4-L1` read as `Rack-16`).
+2. **Off-trajectory forensic intersection ambiguity**: While all three forensic cases have `>= 3` field-only and `>= 3` lab-only candidates with a unique intersection on the canonical trajectory (and in `run-01`), single-attribute color filters on `REGULATOR` (`copper`) and `STABILITY` (`amber`) can become non-unique when earlier shipments diverge from canonical (`{F4-L3, P4-L2}` and `{F4-L4, P1-L2}` on `run-02`'s actual recipient sets, and non-unique or non-culprit on `9/13` non-oracle ablation baselines) while `ObjectiveGate` grades fixed physical fault truth.
+3. **Adversarial quarantine floor boundary**: Because `forensics_points` is floored at `0` (`6` points max) while participant-quarantined lots are excluded from available clean stock, an adversarial policy that preemptively quarantines all eight `P4/F4` lots at Window 1 forces every premium order to legally downgrade to `P1/F1` and scores `94.000000` without solving `+6`-window lookahead or forensics.
+
+```sh
+python -m tasks.s1v2.eval_runner --replay rollout/s1v2/v33-bugfix-terra/run-01
+python -m tasks.s1v2.eval_runner --replay rollout/s1v2/v33-bugfix-terra/run-02
+```
+
+## Archived 3.2
 
 Material `s1v2-closedloop-en/3.2`, scorer `s1v2-closedloop-score/3.2`, interface `s1v2-pull-tools/3.2`, handover `s1v2-native-continuous/3.1`.
 Frozen implementation revision: `2448f1fc1052f49c41b9e75694fb7450448e56cb`; Docker image `longworkmem-s1v2:en-v3` (`sha256:fa9b5dcba0986b139a0e477fa69be6960c33998f622678692db891126809d450`); static `tasks/s1v2/data/corpus.json` SHA-256 `8b7e6da9cfe2310e69cf9bb4cda484905a1e385b50436033f8e8bfc612d2cf1c` (per-run `materials/corpus.json` with 3.2 material tag: `77fc33852be5bc715b0c9ba070e03c727d951fadac4f1ee486995dd454659b25`); `public_bundle_sha256` `c9c43b087f5ce888d8f0c16ac511ea985c85265d2e92144220bf0b4aeb4e4ba8`.

@@ -260,7 +260,7 @@ def fingerprints():
         public_bundle_sha256=corpus.digest(json.dumps(c.bundle,sort_keys=True)),
         messages={r["desk"]+"/"+r["msg_id"]:corpus.digest(r["text"]) for r in c.messages},prompts={})
     result["implementation_sha256"]={name:corpus.digest(Path(__file__).with_name(name).read_text())
-        for name in ("runtime.py","schema.py","rules.py","tools.py","circuit.py","physics.py","generator.py","scenario.py","corpus.py","player.py","notebook.py","engine.py","eval_runner.py","extraction_schema.py","pipeline.py")}
+        for name in ("runtime.py","schema.py","rules.py","tools.py","circuit.py","verifier.py","physics.py","generator.py","scenario.py","corpus.py","player.py","notebook.py","engine.py","eval_runner.py","extraction_schema.py","pipeline.py")}
     for turn in range(1,49):
         result["prompts"][str(turn)]=corpus.digest(c.prompt(turn))
         c.submission(turn,c.expected(turn))

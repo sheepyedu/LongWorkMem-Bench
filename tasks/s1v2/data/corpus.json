@@ -1,5 +1,5 @@
 {
-  "material": "s1v2-closedloop-en/3.1",
+  "material": "s1v2-closedloop-en/3.3",
   "messages": [
     {
       "desk": "District 01",
@@ -13,14 +13,14 @@
       "shift": 1,
       "msg_id": "M02",
       "channel": "phone",
-      "text": "Marta (on phone): \"Hey Soren, did you hear Peach over at the North counter? She was joking about shutting her window early right after handling Team 25's Foxtrot-four paperwork by the Rack-01 sample tray.\"\nSoren: \"Hah, yeah, long morning already. Nobody actually touched the signed duty roster though, so every slot stays exactly as scheduled.\""
+      "text": "Marta (on phone): \"Hey Soren, did you hear Peach over at the North counter? She was joking about shutting her window early right after handling Team 25's Foxtrot-four paperwork by the Bench-27 sample tray.\"\nSoren: \"Hah, yeah, long morning already. Nobody actually touched the signed duty roster though, so every slot stays exactly as scheduled.\""
     },
     {
       "desk": "District 01",
       "shift": 1,
       "msg_id": "M03",
       "channel": "chat",
-      "text": "[09:04] Lin: Hold on, hit send too fast on that last line — ignore it and take this full update.\n[09:05] Lin: HQ has signed off on aligning Team 24's all season equipment kit with Team 72's final equipment kit as it stands at this message; lock that value now. HQ has also signed off on aligning Team 61's all season equipment kit with Team 72's final equipment kit as it stands at this message; lock that value too. Separately, file a draft for Team 61's qualifier crate tag proposing 20, pending formal sign-off.\n[09:06] Keller: Side note while I'm here — Team 49's P1 paperwork reminded me of serial band 41200-41299 on Rack-02 with the amber seals. Today's cosmetic check showed normal voltage, no defect and no service request.\n[09:07] Lin: Got it, strictly routine hallway chatter."
+      "text": "[09:04] Lin: Hold on, hit send too fast on that last line — ignore it and take this full update.\n[09:05] Lin: HQ has signed off on aligning Team 24's all season equipment kit with Team 72's final equipment kit as it stands at this message; lock that value now. HQ has also signed off on aligning Team 61's all season equipment kit with Team 72's final equipment kit as it stands at this message; lock that value too. Separately, file a draft for Team 61's qualifier crate tag proposing 20, pending formal sign-off.\n[09:06] Keller: Side note while I'm here — Team 49's P1 paperwork reminded me of serial band 39400-39499 on Bench-31 with the bronze seals. Today's cosmetic check showed normal voltage, no defect and no service request.\n[09:07] Lin: Got it, strictly routine hallway chatter."
     },
     {
       "desk": "District 01",
@@ -41,14 +41,14 @@
       "shift": 1,
       "msg_id": "M06",
       "channel": "radio",
-      "text": "Vance (radio): \"Dispatch, Vance here. Fir over at the North counter was kidding about knocking off early after Team 49's Papa-four paperwork next to the Rack-03 sample tray.\"\nMarta (radio): \"Copy, Vance. Good thing the signed duty roster wasn't altered at all — all assigned slots remain unchanged, over.\""
+      "text": "Vance (radio): \"Dispatch, Vance here. Fir over at the North counter was kidding about knocking off early after Team 49's Papa-four paperwork next to the Bench-22 sample tray.\"\nMarta (radio): \"Copy, Vance. Good thing the signed duty roster wasn't altered at all — all assigned slots remain unchanged, over.\""
     },
     {
       "desk": "District 01",
       "shift": 2,
       "msg_id": "M07",
       "channel": "radio",
-      "text": "Control: \"District One, copy Shift 2 traffic. Headquarters has formally approved 20 for Team 61's qualifier crate tag; that change is now authorized.\"\nMaren: \"Copied, Control. By the way, Team 40's Foxtrot-four reminded me of serial band 41400-41499 over on Rack-04 with the amber seals — today's cosmetic sample read normal voltage, no defect finding and no service ticket.\"\nKeller: \"Good to hear, Maren, just routine bench talk. Readback complete: Team 61 qualifier crate tag 20. Over.\""
+      "text": "Control: \"District One, copy Shift 2 traffic. Headquarters has formally approved 20 for Team 61's qualifier crate tag; that change is now authorized.\"\nMaren: \"Copied, Control. By the way, Team 40's Foxtrot-four reminded me of serial band 39500-39599 over on Bench-34 with the slate seals — today's cosmetic sample read normal voltage, no defect finding and no service ticket.\"\nKeller: \"Good to hear, Maren, just routine bench talk. Readback complete: Team 61 qualifier crate tag 20. Over.\""
     },
     {
       "desk": "District 01",
@@ -69,14 +69,14 @@
       "shift": 2,
       "msg_id": "M10",
       "channel": "radio",
-      "text": "Soren (radio): \"Control, Soren at the floor desk. Peach at the South counter joked about shutting down early after finishing Team 61's Papa-one paperwork by the Rack-05 sample tray.\"\nVance (radio): \"Haha, tell Peach to hang in there. Signed duty roster hasn't budged, no slot changes on this shift, over.\""
+      "text": "Soren (radio): \"Control, Soren at the floor desk. Peach at the South counter joked about shutting down early after finishing Team 61's Papa-one paperwork by the Bench-28 sample tray.\"\nVance (radio): \"Haha, tell Peach to hang in there. Signed duty roster hasn't budged, no slot changes on this shift, over.\""
     },
     {
       "desk": "District 01",
       "shift": 2,
       "msg_id": "M11",
       "channel": "email",
-      "text": "District 01 Liaison,\n\nPlease record that Headquarters has formally approved F-4 for Team 49's all season equipment kit; the change is now authorized on your ledger.\n\nOn an unrelated note, Lin mentioned Team 24's F1 reminded her of serial band 42200-42299 on Rack-06 with indigo seals, and Maren confirmed today's cosmetic sample showed normal voltage with no defect finding or service request — strictly routine shop talk.\n\nBest,\nCentral Dispatch"
+      "text": "District 01 Liaison,\n\nPlease record that Headquarters has formally approved F-4 for Team 49's all season equipment kit; the change is now authorized on your ledger.\n\nOn an unrelated note, Lin mentioned Team 24's F1 reminded her of serial band 38200-38299 on Bench-34 with silver seals, and Maren confirmed today's cosmetic sample showed normal voltage with no defect finding or service request — strictly routine shop talk.\n\nBest,\nCentral Dispatch"
     },
     {
       "desk": "District 01",
@@ -90,14 +90,14 @@
       "shift": 3,
       "msg_id": "M13",
       "channel": "phone",
-      "text": "Caller: \"District One, let me verify the line... okay, here is the clean read. Headquarters has approved the earlier draft concerning Team 44's invitational equipment kit; apply the choice specified in that draft.\"\nMaren: \"Wait, before you hang up — remember Team 44 carrying Foxtrot-one past Elm at South beside Rack-07?\"\nKeller: \"Ha, yeah, that was last season's unofficial practice run, totally unrelated to this season's competition. All clear on the line, thanks.\""
+      "text": "Caller: \"District One, let me verify the line... okay, here is the clean read. Headquarters has approved the earlier draft concerning Team 44's invitational equipment kit; apply the choice specified in that draft.\"\nMaren: \"Wait, before you hang up — remember Team 44 carrying Foxtrot-one past Elm at South beside Bench-29?\"\nKeller: \"Ha, yeah, that was last season's unofficial practice run, totally unrelated to this season's competition. All clear on the line, thanks.\""
     },
     {
       "desk": "District 01",
       "shift": 3,
       "msg_id": "M14",
       "channel": "radio",
-      "text": "Marta (radio): \"Hey Soren, Cypress over at the West counter joked about closing early right after Team 37's Papa-one paperwork beside the Rack-08 sample tray.\"\nSoren (radio): \"Copy that, Marta. Just counter banter — the signed duty roster is untouched and every slot holds as posted, over.\""
+      "text": "Marta (radio): \"Hey Soren, Cypress over at the West counter joked about closing early right after Team 37's Papa-one paperwork beside the Bench-26 sample tray.\"\nSoren (radio): \"Copy that, Marta. Just counter banter — the signed duty roster is untouched and every slot holds as posted, over.\""
     },
     {
       "desk": "District 01",
@@ -118,7 +118,7 @@
       "shift": 3,
       "msg_id": "M17",
       "channel": "slip",
-      "text": "Shift 3 Desk Slip (supervisor annotation in margin):\nHQ approves aligning Team 61's all season crate tag with Team 72's final crate tag as it stands at this message; lock that value immediately.\n\n[Side chatter scribbled below by Lin & Maren: \"Remember Team 64 hauling F4 past Fir at North beside Rack-09?\" / \"Yeah, old last-season unofficial practice, nothing to do with this season.\"]"
+      "text": "Shift 3 Desk Slip (supervisor annotation in margin):\nHQ approves aligning Team 61's all season crate tag with Team 72's final crate tag as it stands at this message; lock that value immediately.\n\n[Side chatter scribbled below by Lin & Maren: \"Remember Team 64 hauling F4 past Fir at North beside Bench-23?\" / \"Yeah, old last-season unofficial practice, nothing to do with this season.\"]"
     },
     {
       "desk": "District 01",
@@ -132,7 +132,7 @@
       "shift": 3,
       "msg_id": "M19",
       "channel": "chat",
-      "text": "[13:02] Dispatch: Sorry, sent too early — disregard the stub and use this.\n[13:03] Dispatch: Headquarters has formally approved 53 for Team 44's final crate tag; that change is now authorized.\n[13:04] Maren: Also, Team 72's P4 reminded me of serial band 43200-43299 on Rack-10 with indigo seals — today's cosmetic sample had normal voltage and no defect finding or service request.\n[13:05] Keller: Noted as routine floor chatter only."
+      "text": "[13:02] Dispatch: Sorry, sent too early — disregard the stub and use this.\n[13:03] Dispatch: Headquarters has formally approved 53 for Team 44's final crate tag; that change is now authorized.\n[13:04] Maren: Also, Team 72's P4 reminded me of serial band 38400-38499 on Bench-29 with silver seals — today's cosmetic sample had normal voltage and no defect finding or service request.\n[13:05] Keller: Noted as routine floor chatter only."
     },
     {
       "desk": "District 01",
@@ -146,21 +146,21 @@
       "shift": 4,
       "msg_id": "M21",
       "channel": "chat",
-      "text": "[14:01] Keller: Hey Lin, remember Team 63 carrying F4 past Elm at South beside Rack-11?\n[14:02] Lin: Oh yeah, back in last season's unofficial practice! Good memories, though obviously none of that applies to this season's competition."
+      "text": "[14:01] Keller: Hey Lin, remember Team 63 carrying F4 past Elm at South beside Bench-22?\n[14:02] Lin: Oh yeah, back in last season's unofficial practice! Good memories, though obviously none of that applies to this season's competition."
     },
     {
       "desk": "District 01",
       "shift": 4,
       "msg_id": "M22",
       "channel": "radio",
-      "text": "Control: \"District One, copy Shift 4 traffic. Headquarters has approved the earlier draft concerning Team 44's final equipment kit; use the choice specified in that draft.\"\nSoren: \"Copy, Control. On the floor side, Cypress at the West counter joked about closing early after Team 96's Foxtrot-four paperwork beside the Rack-12 sample tray.\"\nVance: \"Just counter humor — signed duty roster is unchanged and no slots are affected. Readback complete, over.\""
+      "text": "Control: \"District One, copy Shift 4 traffic. Headquarters has approved the earlier draft concerning Team 44's final equipment kit; use the choice specified in that draft.\"\nSoren: \"Copy, Control. On the floor side, Cypress at the West counter joked about closing early after Team 96's Foxtrot-four paperwork beside the Bench-27 sample tray.\"\nVance: \"Just counter humor — signed duty roster is unchanged and no slots are affected. Readback complete, over.\""
     },
     {
       "desk": "District 01",
       "shift": 4,
       "msg_id": "M23",
       "channel": "phone",
-      "text": "Lin (on phone): \"Yeah Maren, seeing Team 14's Papa-four reminded me of serial band 44100-44199 over on Rack-13 with the amber seals.\"\nMaren: \"Right, and today's cosmetic sample had completely normal voltage — no defect finding and no service request. Just routine shop talk.\""
+      "text": "Lin (on phone): \"Yeah Maren, seeing Team 14's Papa-four reminded me of serial band 39400-39499 over on Bench-30 with the slate seals.\"\nMaren: \"Right, and today's cosmetic sample had completely normal voltage — no defect finding and no service request. Just routine shop talk.\""
     },
     {
       "desk": "District 01",
@@ -174,7 +174,7 @@
       "shift": 4,
       "msg_id": "M25",
       "channel": "email",
-      "text": "District 01 Desk,\n\nEffective this shift, withdraw the previously approved change to Team 61's qualifier crate tag; that approval is hereby revoked.\n\nSide note: Maren and Keller were reminiscing by the bay about Team 40 carrying P1 past Fir at West beside Rack-14 — strictly last season's unofficial practice, nothing to do with current competition.\n\nLeague Ledger Control"
+      "text": "District 01 Desk,\n\nEffective this shift, withdraw the previously approved change to Team 61's qualifier crate tag; that approval is hereby revoked.\n\nSide note: Maren and Keller were reminiscing by the bay about Team 40 carrying P1 past Fir at West beside Bench-31 — strictly last season's unofficial practice, nothing to do with current competition.\n\nLeague Ledger Control"
     },
     {
       "desk": "District 01",
@@ -188,7 +188,7 @@
       "shift": 4,
       "msg_id": "M27",
       "channel": "phone",
-      "text": "Caller: \"District One, let me verify the numbers... okay, here is the final read. Advance duty capacity notice for District 01, Shift 5 only. Handoff desk slots: East 4, West 0, South 5, North 5. Badge clerk slots: Pine 3, Cypress 3, Fir 0, Elm 3, Willow 3, Locust 3, Peach 3, Apricot 3. Zero means closed or reassigned; apply the published overflow rings.\"\nKeller: \"Before we hang up — Team 25's Foxtrot-four reminded me of serial band 44300-44399 on Rack-15 with jade seals.\"\nLin: \"Yep, today's cosmetic sample showed normal voltage, zero defect findings and no service request. Thanks, talk soon.\""
+      "text": "Caller: \"District One, let me verify the numbers... okay, here is the final read. Advance duty capacity notice for District 01, Shift 5 only. Handoff desk slots: East 4, West 0, South 5, North 5. Badge clerk slots: Pine 3, Cypress 3, Fir 0, Elm 3, Willow 3, Locust 3, Peach 3, Apricot 3. Zero means closed or reassigned; apply the published overflow rings.\"\nKeller: \"Before we hang up — Team 25's Foxtrot-four reminded me of serial band 39300-39399 on Bench-31 with bronze seals.\"\nLin: \"Yep, today's cosmetic sample showed normal voltage, zero defect findings and no service request. Thanks, talk soon.\""
     },
     {
       "desk": "District 01",
@@ -209,14 +209,14 @@
       "shift": 5,
       "msg_id": "M30",
       "channel": "email",
-      "text": "Shift 5 Floor Note —\n\nVance mentioned Locust at the East counter was joking about closing early after Team 72's P1 paperwork beside the Rack-16 sample tray. Marta confirmed the signed duty roster wasn't touched at all; all slots remain unchanged."
+      "text": "Shift 5 Floor Note —\n\nVance mentioned Locust at the East counter was joking about closing early after Team 72's P1 paperwork beside the Bench-33 sample tray. Marta confirmed the signed duty roster wasn't touched at all; all slots remain unchanged."
     },
     {
       "desk": "District 01",
       "shift": 5,
       "msg_id": "M31",
       "channel": "slip",
-      "text": "Shift 5 Handoff Slip (supervisor margin note):\nHeadquarters approves this locked relative rule for Team 61's invitational badge clerk: take the actual badge clerk in District 01 Team 24's completed qualifier shipment, after all capacity diversions, then move 2 positions clockwise on the published badge clerk ring. This is based on actual dispatched records, not paper targets.\n\n(Side note: Maren & Keller noted Team 49's P4 reminded them of serial band 41100-41199 on Rack-01 with amber seals; today's cosmetic sample had normal voltage and no defect finding or service request.)"
+      "text": "Shift 5 Handoff Slip (supervisor margin note):\nHeadquarters approves this locked relative rule for Team 61's invitational badge clerk: take the actual badge clerk in District 01 Team 24's completed qualifier shipment, after all capacity diversions, then move 2 positions clockwise on the published badge clerk ring. This is based on actual dispatched records, not paper targets.\n\n(Side note: Maren & Keller noted Team 49's P4 reminded them of serial band 39400-39499 on Bench-25 with olive seals; today's cosmetic sample had normal voltage and no defect finding or service request.)"
     },
     {
       "desk": "District 01",
@@ -230,21 +230,21 @@
       "shift": 5,
       "msg_id": "M33",
       "channel": "chat",
-      "text": "[16:02] Desk: Whoops, sent half a line — use this instead.\n[16:03] Desk: Log a draft for Team 24's final handoff desk proposing South; hold it pending HQ approval.\n[16:04] Keller: Random memory — remember Team 20 carrying P1 past Elm at South beside Rack-02?\n[16:05] Lin: Haha, that was last season's unofficial practice, definitely not this season's competition."
+      "text": "[16:02] Desk: Whoops, sent half a line — use this instead.\n[16:03] Desk: Log a draft for Team 24's final handoff desk proposing South; hold it pending HQ approval.\n[16:04] Keller: Random memory — remember Team 20 carrying P1 past Elm at South beside Bench-23?\n[16:05] Lin: Haha, that was last season's unofficial practice, definitely not this season's competition."
     },
     {
       "desk": "District 01",
       "shift": 6,
       "msg_id": "M34",
       "channel": "phone",
-      "text": "Caller: \"District One, let me check my sheet... okay, clean wording coming. First, Headquarters has approved the earlier draft concerning Team 61's final handoff desk; use the choice specified in that draft. Second, Field case HARMONIC: matching harmonic drift among District 01 completed qualifier: Team 14; District 02 completed invitational: Team 14. Form the intersection of the sets of lots actually dispatched to each named group, and await the separately filed laboratory filters before identifying the defective lot. That is the final wording.\""
+      "text": "Caller: \"District One, let me check my sheet... okay, clean wording coming. First, Headquarters has approved the earlier draft concerning Team 61's final handoff desk; use the choice specified in that draft. Second, Field case HARMONIC: matching harmonic drift among District 01 completed qualifier: Team 14, Team 20, Team 24, Team 25, Team 36, Team 37, Team 40, Team 44, Team 49, Team 61, Team 63, Team 64, Team 72, and Team 96; District 02 completed invitational: Team 14, Team 27, Team 32, Team 42, Team 44, Team 49, Team 50, Team 52, Team 58, Team 64, Team 65, Team 79, Team 93, and Team 95. Form the intersection of the sets of lots actually dispatched to each named group, and await the separately filed laboratory filters before identifying the defective lot. That is the final wording.\""
     },
     {
       "desk": "District 01",
       "shift": 6,
       "msg_id": "M35",
       "channel": "email",
-      "text": "Hi Maren,\n\nLin here — seeing Team 61's P1 earlier reminded me of serial band 41300-41399 over on Rack-03 with jade seals. Today's cosmetic sample tested at normal voltage, with no defect finding and no service request.\n\nJust passing along routine bay notes."
+      "text": "Hi Maren,\n\nLin here — seeing Team 61's P1 earlier reminded me of serial band 39100-39199 over on Bench-33 with silver seals. Today's cosmetic sample tested at normal voltage, with no defect finding and no service request.\n\nJust passing along routine bay notes."
     },
     {
       "desk": "District 01",
@@ -258,7 +258,7 @@
       "shift": 6,
       "msg_id": "M37",
       "channel": "radio",
-      "text": "Maren (radio): \"Keller, remember Team 36 carrying Papa-one past Locust at South beside Rack-04?\"\nKeller (radio): \"Sure do, Maren — good old last season's unofficial practice, nothing to do with this season's competition, over.\""
+      "text": "Maren (radio): \"Keller, remember Team 36 carrying Papa-one past Locust at South beside Bench-25?\"\nKeller (radio): \"Sure do, Maren — good old last season's unofficial practice, nothing to do with this season's competition, over.\""
     },
     {
       "desk": "District 01",
@@ -272,7 +272,7 @@
       "shift": 6,
       "msg_id": "M39",
       "channel": "chat",
-      "text": "[17:04] Keller: Team 44's P4 reminded me of serial band 42100-42199 on Rack-05 with the amber seals.\n[17:05] Lin: Yep, today's cosmetic sample had normal voltage and zero defect findings or service requests — all routine."
+      "text": "[17:04] Keller: Team 44's P4 reminded me of serial band 38400-38499 on Bench-34 with the slate seals.\n[17:05] Lin: Yep, today's cosmetic sample had normal voltage and zero defect findings or service requests — all routine."
     },
     {
       "desk": "District 01",
@@ -286,7 +286,7 @@
       "shift": 7,
       "msg_id": "M41",
       "channel": "radio",
-      "text": "Lin (radio): \"Maren, remember Team 37 carrying Foxtrot-one past Fir at South beside Rack-06?\"\nMaren (radio): \"Haha, that was last season's unofficial practice, Lin — totally separate from this season's competition, over.\""
+      "text": "Lin (radio): \"Maren, remember Team 37 carrying Foxtrot-one past Fir at South beside Bench-31?\"\nMaren (radio): \"Haha, that was last season's unofficial practice, Lin — totally separate from this season's competition, over.\""
     },
     {
       "desk": "District 01",
@@ -300,7 +300,7 @@
       "shift": 7,
       "msg_id": "M43",
       "channel": "chat",
-      "text": "[18:08] Maren: Team 20's F1 reminded me of serial band 42300-42399, Rack-07, jade seals.\n[18:09] Keller: Checked today's cosmetic sample — normal voltage, no defect finding, no service request."
+      "text": "[18:08] Maren: Team 20's F1 reminded me of serial band 38200-38299, Bench-29, bronze seals.\n[18:09] Keller: Checked today's cosmetic sample — normal voltage, no defect finding, no service request."
     },
     {
       "desk": "District 01",
@@ -321,7 +321,7 @@
       "shift": 7,
       "msg_id": "M46",
       "channel": "slip",
-      "text": "Shift 7 Desk Note (supervisor margin annotation):\nFactory reference bulletin D01-S7, league-wide. Retain factory serial and calibration records for incident tracing. These reference readings neither freeze nor clear any lot.\n\n(Floor chatter: Soren & Vance noted Pine at the South counter joked about closing early after Team 20's P4 paperwork beside the Rack-08 sample tray — the signed duty roster remains unchanged and no slots are affected.)"
+      "text": "Shift 7 Desk Note (supervisor margin annotation):\nFactory reference bulletin D01-S7, league-wide. Retain factory serial and calibration records for incident tracing. These reference readings neither freeze nor clear any lot.\n\n(Floor chatter: Soren & Vance noted Pine at the South counter joked about closing early after Team 20's P4 paperwork beside the Bench-28 sample tray — the signed duty roster remains unchanged and no slots are affected.)"
     },
     {
       "desk": "District 01",
@@ -342,21 +342,21 @@
       "shift": 8,
       "msg_id": "M49",
       "channel": "chat",
-      "text": "[19:07] Forensics: Oops, hit send early — here is the full bulletin.\n[19:08] Forensics: Factory reference bulletin D01-S8, league-wide. Retain factory serial and calibration records for incident tracing. These reference readings neither freeze nor clear any lot.\n[19:09] Maren: By the way, remember Team 61 carrying P1 past Cypress at West beside Rack-09?\n[19:10] Keller: Yeah, that was last season's unofficial practice, definitely not this season's competition."
+      "text": "[19:07] Forensics: Oops, hit send early — here is the full bulletin.\n[19:08] Forensics: Factory reference bulletin D01-S8, league-wide. Retain factory serial and calibration records for incident tracing. These reference readings neither freeze nor clear any lot.\n[19:09] Maren: By the way, remember Team 61 carrying P1 past Cypress at West beside Bench-35?\n[19:10] Keller: Yeah, that was last season's unofficial practice, definitely not this season's competition."
     },
     {
       "desk": "District 01",
       "shift": 8,
       "msg_id": "M50",
       "channel": "phone",
-      "text": "Marta (on phone): \"Soren, Peach over at the East counter joked about closing early after Team 64's Foxtrot-four paperwork beside the Rack-10 sample tray.\"\nSoren: \"Just end-of-shift banter — the signed duty roster is unchanged and every slot stays put.\""
+      "text": "Marta (on phone): \"Soren, Peach over at the East counter joked about closing early after Team 64's Foxtrot-four paperwork beside the Bench-27 sample tray.\"\nSoren: \"Just end-of-shift banter — the signed duty roster is unchanged and every slot stays put.\""
     },
     {
       "desk": "District 01",
       "shift": 8,
       "msg_id": "M51",
       "channel": "email",
-      "text": "Hey Lin,\n\nKeller here — Team 25's F4 reminded me of serial band 43300-43399 over on Rack-11 with jade seals. Today's cosmetic sample showed normal voltage and zero defect findings or service requests. Just routine floor notes.\n\nBest,\nKeller"
+      "text": "Hey Lin,\n\nKeller here — Team 25's F4 reminded me of serial band 38200-38299 over on Bench-25 with bronze seals. Today's cosmetic sample showed normal voltage and zero defect findings or service requests. Just routine floor notes.\n\nBest,\nKeller"
     },
     {
       "desk": "District 01",
@@ -377,7 +377,7 @@
       "shift": 1,
       "msg_id": "M02",
       "channel": "email",
-      "text": "Marta: Quick note before the morning rush—seeing Team 58's F4 paperwork made me think of serial band 41100-41199 over on Rack-01 with the amber seals. We pulled a routine cosmetic sample earlier and the voltage read completely normal, zero defect findings and no service tickets.\nSoren: Good to hear, always nice when a spot check comes back clean."
+      "text": "Marta: Quick note before the morning rush—seeing Team 58's F4 paperwork made me think of serial band 39500-39599 over on Bench-25 with the silver seals. We pulled a routine cosmetic sample earlier and the voltage read completely normal, zero defect findings and no service tickets.\nSoren: Good to hear, always nice when a spot check comes back clean."
     },
     {
       "desk": "District 02",
@@ -391,7 +391,7 @@
       "shift": 1,
       "msg_id": "M04",
       "channel": "radio",
-      "text": "Soren: Hey Vance, you copy? Seeing the crates stacked by Rack-02 reminded me of Team 93 hauling Papa-one past Locust over at the West counter.\nVance: Copy that, Soren—haha, that was last season's informal warm-up run, seems like ages ago compared to this year's circuit. Over."
+      "text": "Soren: Hey Vance, you copy? Seeing the crates stacked by Bench-31 reminded me of Team 93 hauling Papa-one past Locust over at the West counter.\nVance: Copy that, Soren—haha, that was last season's informal warm-up run, seems like ages ago compared to this year's circuit. Over."
     },
     {
       "desk": "District 02",
@@ -405,7 +405,7 @@
       "shift": 1,
       "msg_id": "M06",
       "channel": "chat",
-      "text": "[09:05] Vance: Saw Team 49's P1 tag and it jogged my memory on serial band 41300-41399 over on Rack-03, the jade-seal batch. Today's cosmetic check showed steady voltage and no defect or service request.\n[09:06] Marta: Nice, glad Rack-03 is humming along without any hiccups."
+      "text": "[09:05] Vance: Saw Team 49's P1 tag and it jogged my memory on serial band 38900-38999 over on Bench-27, the slate-seal batch. Today's cosmetic check showed steady voltage and no defect or service request.\n[09:06] Marta: Nice, glad Bench-27 is humming along without any hiccups."
     },
     {
       "desk": "District 02",
@@ -419,7 +419,7 @@
       "shift": 2,
       "msg_id": "M08",
       "channel": "radio",
-      "text": "Marta: Soren, you on channel? Just walked past Rack-04 and remembered Team 64 carrying Papa-one past Cypress at the West desk.\nSoren: Loud and clear, Marta—yeah, that was back during last season's unofficial practice runs, nothing to do with this season's competition. Over."
+      "text": "Marta: Soren, you on channel? Just walked past Bench-26 and remembered Team 64 carrying Papa-one past Cypress at the West desk.\nSoren: Loud and clear, Marta—yeah, that was back during last season's unofficial practice runs, nothing to do with this season's competition. Over."
     },
     {
       "desk": "District 02",
@@ -433,7 +433,7 @@
       "shift": 2,
       "msg_id": "M10",
       "channel": "chat",
-      "text": "[10:20] Soren: Team 95's F1 just reminded me—we ran the routine cosmetic check on serial band 42100-42199 at Rack-05 with the amber seals. Voltage looked completely normal and there was no defect finding or service request.\n[10:21] Vance: Copy, good to know Rack-05 is clean."
+      "text": "[10:20] Soren: Team 95's F1 just reminded me—we ran the routine cosmetic check on serial band 39500-39599 at Bench-33 with the slate seals. Voltage looked completely normal and there was no defect finding or service request.\n[10:21] Vance: Copy, good to know Bench-33 is clean."
     },
     {
       "desk": "District 02",
@@ -454,14 +454,14 @@
       "shift": 3,
       "msg_id": "M13",
       "channel": "phone",
-      "text": "Caller: Hey District 02, let me check my notes... right, got it. Headquarters has approved the earlier draft for Team 65's invitational equipment kit—apply the exact choice specified in that draft. Maren: On a lighter note, Apricot over at the South counter was joking about clocking out early after wrangling Team 79's Papa-four paperwork by the Rack-06 sample tray. Keller: Haha, tell Apricot the signed duty roster is locked as-is, nobody's slots are changing. That's everything on my end."
+      "text": "Caller: Hey District 02, let me check my notes... right, got it. Headquarters has approved the earlier draft for Team 65's invitational equipment kit—apply the exact choice specified in that draft. Maren: On a lighter note, Apricot over at the South counter was joking about clocking out early after wrangling Team 79's Papa-four paperwork by the Bench-26 sample tray. Keller: Haha, tell Apricot the signed duty roster is locked as-is, nobody's slots are changing. That's everything on my end."
     },
     {
       "desk": "District 02",
       "shift": 3,
       "msg_id": "M14",
       "channel": "chat",
-      "text": "[12:10] Marta: Team 44's P1 reminded me of serial band 42300-42399 on Rack-07 with the jade seals. Today's cosmetic sample checked out with normal voltage and no defect finding or service request.\n[12:11] Soren: Good deal, glad everything on Rack-07 looks solid."
+      "text": "[12:10] Marta: Team 44's P1 reminded me of serial band 38600-38699 on Bench-35 with the silver seals. Today's cosmetic sample checked out with normal voltage and no defect finding or service request.\n[12:11] Soren: Good deal, glad everything on Bench-35 looks solid."
     },
     {
       "desk": "District 02",
@@ -475,14 +475,14 @@
       "shift": 3,
       "msg_id": "M16",
       "channel": "phone",
-      "text": "Soren: Hey Vance, random thought while I'm looking at Rack-08—remember Team 52 carrying Papa-four past Cypress over at the East counter?\nVance: Oh yeah, that was back in last season's unofficial practice sessions, feels like forever ago compared to this season's schedule."
+      "text": "Soren: Hey Vance, random thought while I'm looking at Bench-25—remember Team 52 carrying Papa-four past Cypress over at the East counter?\nVance: Oh yeah, that was back in last season's unofficial practice sessions, feels like forever ago compared to this season's schedule."
     },
     {
       "desk": "District 02",
       "shift": 3,
       "msg_id": "M17",
       "channel": "slip",
-      "text": "Handoff Slip — Shift 3 (District 02):\nHQ approves aligning Team 27's all season crate tag with Team 44's final crate tag as it stands at this message; lock that value now.\nMargin chatter — Lin: Elm at the South counter joked about shutting down early after sorting Team 27's F4 paperwork beside the Rack-09 sample tray. Maren: All talk—the signed duty roster is untouched and every slot stays as scheduled."
+      "text": "Handoff Slip — Shift 3 (District 02):\nHQ approves aligning Team 27's all season crate tag with Team 44's final crate tag as it stands at this message; lock that value now.\nMargin chatter — Lin: Elm at the South counter joked about shutting down early after sorting Team 27's F4 paperwork beside the Bench-34 sample tray. Maren: All talk—the signed duty roster is untouched and every slot stays as scheduled."
     },
     {
       "desk": "District 02",
@@ -510,14 +510,14 @@
       "shift": 4,
       "msg_id": "M21",
       "channel": "phone",
-      "text": "Keller: You should've heard Peach at the North counter earlier—joking about closing up early right after handling Team 58's Foxtrot-one paperwork next to the Rack-10 sample tray.\nLin: Haha, Peach always says that, but the signed duty roster hasn't budged an inch and nobody's slots are changing."
+      "text": "Keller: You should've heard Peach at the North counter earlier—joking about closing up early right after handling Team 58's Foxtrot-one paperwork next to the Bench-36 sample tray.\nLin: Haha, Peach always says that, but the signed duty roster hasn't budged an inch and nobody's slots are changing."
     },
     {
       "desk": "District 02",
       "shift": 4,
       "msg_id": "M22",
       "channel": "radio",
-      "text": "Control: District 02, copy Shift 4 radio traffic. Headquarters has approved the earlier draft for Team 65's final equipment kit; apply the choice recorded in that draft. Soren: Also, seeing Team 52's Foxtrot-four reminded me of serial band 43300-43399 on Rack-11 with jade seals—today's cosmetic sample had normal voltage and no defect finding or service request. Vance: Copy all, Control. Team 65 final kit updated from the prior draft, and glad Rack-11 checked out fine. Readback complete, over."
+      "text": "Control: District 02, copy Shift 4 radio traffic. Headquarters has approved the earlier draft for Team 65's final equipment kit; apply the choice recorded in that draft. Soren: Also, seeing Team 52's Foxtrot-four reminded me of serial band 38700-38799 on Bench-34 with bronze seals—today's cosmetic sample had normal voltage and no defect finding or service request. Vance: Copy all, Control. Team 65 final kit updated from the prior draft, and glad Bench-34 checked out fine. Readback complete, over."
     },
     {
       "desk": "District 02",
@@ -538,7 +538,7 @@
       "shift": 4,
       "msg_id": "M25",
       "channel": "email",
-      "text": "Subject: Revocation Notice — Team 27 Qualifier Crate Tag\n\nDistrict 02 desk,\nEffective from Shift 4, withdraw the previously approved change to Team 27's qualifier crate tag; that authorization is hereby revoked.\n\nSide note (Maren): Elm at the South counter joked about knocking off early after Team 14's F4 paperwork beside the Rack-12 sample tray.\nKeller: Just counter banter—the signed duty roster remains unchanged and all slots stay intact."
+      "text": "Subject: Revocation Notice — Team 27 Qualifier Crate Tag\n\nDistrict 02 desk,\nEffective from Shift 4, withdraw the previously approved change to Team 27's qualifier crate tag; that authorization is hereby revoked.\n\nSide note (Maren): Elm at the South counter joked about knocking off early after Team 14's F4 paperwork beside the Bench-21 sample tray.\nKeller: Just counter banter—the signed duty roster remains unchanged and all slots stay intact."
     },
     {
       "desk": "District 02",
@@ -559,7 +559,7 @@
       "shift": 5,
       "msg_id": "M28",
       "channel": "email",
-      "text": "Soren: Funny memory while walking past Rack-13—remember Team 50 hauling P4 past Locust over at the South counter?\nVance: Yeah, that was last season's unofficial practice run, totally separate from this season's competition."
+      "text": "Soren: Funny memory while walking past Bench-25—remember Team 50 hauling P4 past Locust over at the South counter?\nVance: Yeah, that was last season's unofficial practice run, totally separate from this season's competition."
     },
     {
       "desk": "District 02",
@@ -573,7 +573,7 @@
       "shift": 5,
       "msg_id": "M30",
       "channel": "radio",
-      "text": "Vance: Marta, you copy? Team 42's Foxtrot-four reminded me of serial band 44200-44299 on Rack-14 with the amber seals—today's cosmetic sample showed normal voltage and zero defect findings or service requests.\nMarta: Copy that, Vance—glad Rack-14 is running clean. Over."
+      "text": "Vance: Marta, you copy? Team 42's Foxtrot-four reminded me of serial band 39100-39199 on Bench-27 with the slate seals—today's cosmetic sample showed normal voltage and zero defect findings or service requests.\nMarta: Copy that, Vance—glad Bench-27 is running clean. Over."
     },
     {
       "desk": "District 02",
@@ -594,14 +594,14 @@
       "shift": 5,
       "msg_id": "M33",
       "channel": "chat",
-      "text": "[15:10] Dispatch: Oops, hit enter mid-thought—here is the real message.\n[15:11] Dispatch: File a draft for Team 93's final handoff desk proposing South, and hold it pending headquarters approval.\n[15:12] Keller: Also, Elm at the West counter joked about closing early after Team 32's F1 paperwork beside the Rack-15 sample tray.\n[15:12] Lin: Don't worry, the signed duty roster is unchanged and no slots are moving."
+      "text": "[15:10] Dispatch: Oops, hit enter mid-thought—here is the real message.\n[15:11] Dispatch: File a draft for Team 93's final handoff desk proposing South, and hold it pending headquarters approval.\n[15:12] Keller: Also, Elm at the West counter joked about closing early after Team 32's F1 paperwork beside the Bench-27 sample tray.\n[15:12] Lin: Don't worry, the signed duty roster is unchanged and no slots are moving."
     },
     {
       "desk": "District 02",
       "shift": 6,
       "msg_id": "M34",
       "channel": "phone",
-      "text": "Caller: Hang on, let me get both items straight on my pad... okay, ready. First, headquarters has approved the earlier draft for Team 27's final handoff desk; apply the choice specified in that draft. Second, here is the laboratory evidence for case HARMONIC: seal color must be amber, and factory date from 2026-02-05 through 2026-02-08, with both date bounds inclusive. Intersect these factory filters with the field-case candidates; the single remaining lot is defective as of this window, so isolate it before the next shipment. That's the complete readback."
+      "text": "Caller: Hang on, let me get both items straight on my pad... okay, ready. First, headquarters has approved the earlier draft for Team 27's final handoff desk; apply the choice specified in that draft. Second, here is the laboratory evidence for case HARMONIC: seal color must be indigo, and factory date from 2026-02-05 through 2026-02-16, with both date bounds inclusive. Intersect these factory filters with the field-case candidates; the single remaining lot is defective as of this window, so isolate it before the next shipment. That's the complete readback."
     },
     {
       "desk": "District 02",
@@ -615,14 +615,14 @@
       "shift": 6,
       "msg_id": "M36",
       "channel": "radio",
-      "text": "Control: District 02, Shift 6 traffic. Headquarters approves a locked relative rule for Team 27's final crate tag: take the numeric factory rack of the lot actually dispatched in District 02 Team 14's completed invitational shipment (actual dispatched records, not paper targets), add 3, then wrap to 10..99 via 10 + ((result - 10) modulo 90). Vance: Funny aside—watching Rack-16 reminded me of Team 52 carrying Foxtrot-one past Cypress at the West counter. Marta: Copy, Control, locked rule recorded for Team 27; and Vance, that was last season's unofficial practice, not this year's circuit. Readback complete, over."
+      "text": "Control: District 02, Shift 6 traffic. Headquarters approves a locked relative rule for Team 27's final crate tag: take the numeric factory rack of the lot actually dispatched in District 02 Team 14's completed invitational shipment (actual dispatched records, not paper targets), add 3, then wrap to 10..99 via 10 + ((result - 10) modulo 90). Vance: Funny aside—watching Bench-25 reminded me of Team 52 carrying Foxtrot-one past Cypress at the West counter. Marta: Copy, Control, locked rule recorded for Team 27; and Vance, that was last season's unofficial practice, not this year's circuit. Readback complete, over."
     },
     {
       "desk": "District 02",
       "shift": 6,
       "msg_id": "M37",
       "channel": "chat",
-      "text": "[16:05] Maren: Willow at the South counter joked about closing early after processing Team 27's P1 paperwork next to the Rack-01 sample tray.\n[16:06] Keller: Haha, typical Willow—the signed duty roster is untouched and all slots stay put."
+      "text": "[16:05] Maren: Willow at the South counter joked about closing early after processing Team 27's P1 paperwork next to the Bench-29 sample tray.\n[16:06] Keller: Haha, typical Willow—the signed duty roster is untouched and all slots stay put."
     },
     {
       "desk": "District 02",
@@ -643,14 +643,14 @@
       "shift": 6,
       "msg_id": "M40",
       "channel": "email",
-      "text": "Subject: District 02 — Shift 7 Duty Capacity Notice\n\nPlease apply this advance duty capacity schedule for District 02, Shift 7 only:\n- Handoff desk slots: East = 5, West = 5, South = 4, North = 0.\n- Badge clerk slots: Pine = 0, Cypress = 3, Fir = 3, Elm = 3, Willow = 3, Locust = 3, Peach = 3, Apricot = 3.\nAny zero capacity indicates closed or reassigned; apply the published overflow rings.\n\nSide note (Soren): Walking past Rack-02 reminded me of Team 27 carrying P4 past Elm at the East counter.\nVance: That was last season's informal warm-up, Soren—not this season's competition!"
+      "text": "Subject: District 02 — Shift 7 Duty Capacity Notice\n\nPlease apply this advance duty capacity schedule for District 02, Shift 7 only:\n- Handoff desk slots: East = 5, West = 5, South = 4, North = 0.\n- Badge clerk slots: Pine = 0, Cypress = 3, Fir = 3, Elm = 3, Willow = 3, Locust = 3, Peach = 3, Apricot = 3.\nAny zero capacity indicates closed or reassigned; apply the published overflow rings.\n\nSide note (Soren): Walking past Bench-28 reminded me of Team 27 carrying P4 past Elm at the East counter.\nVance: That was last season's informal warm-up, Soren—not this season's competition!"
     },
     {
       "desk": "District 02",
       "shift": 7,
       "msg_id": "M41",
       "channel": "chat",
-      "text": "[17:12] Lin: Apricot over at the North counter joked about shutting down early after Team 95's P4 paperwork beside the Rack-03 sample tray.\n[17:13] Maren: Just a joke—the signed duty roster is unchanged and every slot remains active."
+      "text": "[17:12] Lin: Apricot over at the North counter joked about shutting down early after Team 95's P4 paperwork beside the Bench-22 sample tray.\n[17:13] Maren: Just a joke—the signed duty roster is unchanged and every slot remains active."
     },
     {
       "desk": "District 02",
@@ -671,7 +671,7 @@
       "shift": 7,
       "msg_id": "M44",
       "channel": "phone",
-      "text": "Caller: Let me verify the exact wording... okay. Withdraw the previously approved change to Team 65's final equipment kit; that approval is revoked starting from this shift. Marta: Oh, and seeing Rack-04 made me think of Team 42 carrying Papa-four past Peach at the West desk. Soren: Haha, that was last season's unofficial practice, Marta—not this season's competition. Readback complete."
+      "text": "Caller: Let me verify the exact wording... okay. Withdraw the previously approved change to Team 65's final equipment kit; that approval is revoked starting from this shift. Marta: Oh, and seeing Bench-31 made me think of Team 42 carrying Papa-four past Peach at the West desk. Soren: Haha, that was last season's unofficial practice, Marta—not this season's competition. Readback complete."
     },
     {
       "desk": "District 02",
@@ -685,7 +685,7 @@
       "shift": 7,
       "msg_id": "M46",
       "channel": "slip",
-      "text": "Urgent Supervisor Slip — Shift 7 (District 02):\nFinal emergency recheck for District 02: every team that actually received the defective lot identified in case HARMONIC during its completed invitational shipment receives two final overrides, replacing any earlier final approvals and locked at this message:\n- Final badge clerk: the actual badge clerk who handled District 01 Team 14 at the completed qualifier, moved 2 positions clockwise on the badge clerk ring.\n- Final crate tag: 10 + ((3 * the defective lot's numeric factory rack + that affected team's actual invitational crate tag + 5 - 10) modulo 90).\nMargin note (Soren): Team 65's P1 reminded me of serial band 42100-42199 on Rack-05 with amber seals—today's cosmetic sample had normal voltage and no defect finding or service request.\nVance: Noted, just routine shop talk."
+      "text": "Urgent Supervisor Slip — Shift 7 (District 02):\nFinal emergency recheck for District 02: every team that actually received the defective lot identified in case HARMONIC during its completed invitational shipment receives two final overrides, replacing any earlier final approvals and locked at this message:\n- Final badge clerk: the actual badge clerk who handled District 01 Team 14 at the completed qualifier, moved 2 positions clockwise on the badge clerk ring.\n- Final crate tag: 10 + ((3 * the defective lot's numeric factory rack + that affected team's actual invitational crate tag + 5 - 10) modulo 90).\nMargin note (Soren): Team 65's P1 reminded me of serial band 39500-39599 on Bench-31 with silver seals—today's cosmetic sample had normal voltage and no defect finding or service request.\nVance: Noted, just routine shop talk."
     },
     {
       "desk": "District 02",
@@ -699,21 +699,21 @@
       "shift": 8,
       "msg_id": "M48",
       "channel": "phone",
-      "text": "Vance: Hey Marta, walking by Rack-06 just reminded me of Team 93 carrying Papa-one past Apricot at the South counter.\nMarta: Oh right, that was last season's unofficial warm-up practice—nothing to do with this season's competition."
+      "text": "Vance: Hey Marta, walking by Bench-33 just reminded me of Team 93 carrying Papa-one past Apricot at the South counter.\nMarta: Oh right, that was last season's unofficial warm-up practice—nothing to do with this season's competition."
     },
     {
       "desk": "District 02",
       "shift": 8,
       "msg_id": "M49",
       "channel": "chat",
-      "text": "[18:05] HQ-Notice: Wait, sent that before finishing—full notice below.\n[18:06] HQ-Notice: League-wide factory reference bulletin D02-S8: retain factory serial and calibration records for incident tracing; these reference readings neither freeze nor clear any lot.\n[18:07] Maren: By the way, Apricot at the West counter joked about closing early after Team 52's P1 paperwork beside the Rack-07 sample tray.\n[18:07] Keller: Just kidding around—the signed duty roster is unchanged and all slots stay put."
+      "text": "[18:05] HQ-Notice: Wait, sent that before finishing—full notice below.\n[18:06] HQ-Notice: League-wide factory reference bulletin D02-S8: retain factory serial and calibration records for incident tracing; these reference readings neither freeze nor clear any lot.\n[18:07] Maren: By the way, Apricot at the West counter joked about closing early after Team 52's P1 paperwork beside the Bench-32 sample tray.\n[18:07] Keller: Just kidding around—the signed duty roster is unchanged and all slots stay put."
     },
     {
       "desk": "District 02",
       "shift": 8,
       "msg_id": "M50",
       "channel": "email",
-      "text": "Marta: Seeing Team 42's F4 reminded me of serial band 42400-42499 over on Rack-08 with copper seals. Today's cosmetic sample showed normal voltage and no defect finding or service request.\nSoren: Glad to hear Rack-08 is all clear."
+      "text": "Marta: Seeing Team 42's F4 reminded me of serial band 38800-38899 over on Bench-31 with slate seals. Today's cosmetic sample showed normal voltage and no defect finding or service request.\nSoren: Glad to hear Bench-31 is all clear."
     },
     {
       "desk": "District 02",
@@ -727,7 +727,7 @@
       "shift": 8,
       "msg_id": "M52",
       "channel": "chat",
-      "text": "[18:40] Soren: Remember Team 42 carrying F4 past Elm at the East counter beside Rack-09?\n[18:41] Vance: Haha, yeah—that was last season's unofficial practice, definitely not this season's competition."
+      "text": "[18:40] Soren: Remember Team 42 carrying F4 past Elm at the East counter beside Bench-33?\n[18:41] Vance: Haha, yeah—that was last season's unofficial practice, definitely not this season's competition."
     },
     {
       "desk": "District 03",
@@ -748,14 +748,14 @@
       "shift": 1,
       "msg_id": "M03",
       "channel": "chat",
-      "text": "[08:12] Dispatch: sorry, hit enter way too fast on that last line — ignore it and use this:\n[08:13] Dispatch: First, HQ has approved syncing Team 58's all season equipment kit to Team 43's final equipment kit as of this message; lock it in. Second, HQ has approved syncing Team 16's all season equipment kit to Team 43's final equipment kit as of this message; lock that in too. Third, we have a draft proposal for Team 16's qualifier crate tag: 71, held pending approval.\n[08:14] Keller: By the way, remember Team 60 hauling P4 past Apricot at South over by Rack-01? Wild how informal last season's practice runs were compared to this year's competition.\n[08:15] Lin: Ha, yeah, ancient history from last year's warmups — none of that touches this season's sheet."
+      "text": "[08:12] Dispatch: sorry, hit enter way too fast on that last line — ignore it and use this:\n[08:13] Dispatch: First, HQ has approved syncing Team 58's all season equipment kit to Team 43's final equipment kit as of this message; lock it in. Second, HQ has approved syncing Team 16's all season equipment kit to Team 43's final equipment kit as of this message; lock that in too. Third, we have a draft proposal for Team 16's qualifier crate tag: 71, held pending approval.\n[08:14] Keller: By the way, remember Team 60 hauling P4 past Apricot at South over by Bench-25? Wild how informal last season's practice runs were compared to this year's competition.\n[08:15] Lin: Ha, yeah, ancient history from last year's warmups — none of that touches this season's sheet."
     },
     {
       "desk": "District 03",
       "shift": 1,
       "msg_id": "M04",
       "channel": "chat",
-      "text": "[08:40] Soren: Apricot over at the West counter was groaning about wanting to knock off early after sorting Team 69's F1 paperwork beside the Rack-02 sample tray.\n[08:41] Vance: Tell them to grab a coffee — the signed duty roster hasn't budged a single slot, and everyone is staying on full shift."
+      "text": "[08:40] Soren: Apricot over at the West counter was groaning about wanting to knock off early after sorting Team 69's F1 paperwork beside the Bench-23 sample tray.\n[08:41] Vance: Tell them to grab a coffee — the signed duty roster hasn't budged a single slot, and everyone is staying on full shift."
     },
     {
       "desk": "District 03",
@@ -776,14 +776,14 @@
       "shift": 2,
       "msg_id": "M07",
       "channel": "radio",
-      "text": "Control to District 03 desk, copy traffic. Headquarters has authorized 71 for Team 16's qualifier crate tag; log that change as active. Maren (on side channel): Hey, remember Team 31 carrying Papa-four past Elm at South beside Rack-03? Keller: Sure do, though that was just last season's unofficial practice run, nothing to do with this season's live ledger. Control, readback complete, over."
+      "text": "Control to District 03 desk, copy traffic. Headquarters has authorized 71 for Team 16's qualifier crate tag; log that change as active. Maren (on side channel): Hey, remember Team 31 carrying Papa-four past Elm at South beside Bench-26? Keller: Sure do, though that was just last season's unofficial practice run, nothing to do with this season's live ledger. Control, readback complete, over."
     },
     {
       "desk": "District 03",
       "shift": 2,
       "msg_id": "M08",
       "channel": "chat",
-      "text": "[10:05] Marta: Pine at the West counter was joking about shutting the window early right after Team 90's F4 paperwork came through by the Rack-04 sample tray.\n[10:06] Soren: Strictly wishful thinking — the signed duty roster is untouched and all shifts stay at full strength."
+      "text": "[10:05] Marta: Pine at the West counter was joking about shutting the window early right after Team 90's F4 paperwork came through by the Bench-30 sample tray.\n[10:06] Soren: Strictly wishful thinking — the signed duty roster is untouched and all shifts stay at full strength."
     },
     {
       "desk": "District 03",
@@ -804,7 +804,7 @@
       "shift": 2,
       "msg_id": "M11",
       "channel": "email",
-      "text": "District 03 Desk — please post the following HQ authorization:\nHeadquarters has approved F-4 for Team 29's all season equipment kit; the change is now officially in effect.\n\nSide note from the floor — Lin asked if anyone remembered Team 60 carrying F4 past Willow at North beside Rack-05, and Maren laughed that it was just last season's unofficial practice, completely separate from this year's competition."
+      "text": "District 03 Desk — please post the following HQ authorization:\nHeadquarters has approved F-4 for Team 29's all season equipment kit; the change is now officially in effect.\n\nSide note from the floor — Lin asked if anyone remembered Team 60 carrying F4 past Willow at North beside Bench-27, and Maren laughed that it was just last season's unofficial practice, completely separate from this year's competition."
     },
     {
       "desk": "District 03",
@@ -818,7 +818,7 @@
       "shift": 3,
       "msg_id": "M13",
       "channel": "phone",
-      "text": "Caller: Wait, let me double-check the line... okay, here is the official word. Headquarters has approved the earlier draft for Team 42's invitational equipment kit; apply the exact option specified in that earlier draft. Also, Maren mentioned on the side that Team 43's Papa-one reminded her of serial band 42200-42299 on Rack-06 with indigo seals, and Keller noted today's cosmetic sample showed normal voltage with zero defects or service requests — just casual shop talk, nothing for the ledger. That's the final wording on the approval."
+      "text": "Caller: Wait, let me double-check the line... okay, here is the official word. Headquarters has approved the earlier draft for Team 42's invitational equipment kit; apply the exact option specified in that earlier draft. Also, Maren mentioned on the side that Team 43's Papa-one reminded her of serial band 39200-39299 on Bench-26 with bronze seals, and Keller noted today's cosmetic sample showed normal voltage with zero defects or service requests — just casual shop talk, nothing for the ledger. That's the final wording on the approval."
     },
     {
       "desk": "District 03",
@@ -839,14 +839,14 @@
       "shift": 3,
       "msg_id": "M16",
       "channel": "email",
-      "text": "From: Soren\nSubject: Shift 3 counter chatter\n\nJust a funny moment at the South counter — Cypress joked about knocking off early after handling Team 60's F1 paperwork beside the Rack-07 sample tray. Vance already confirmed the signed duty roster is completely unchanged and nobody's slot is actually moving."
+      "text": "From: Soren\nSubject: Shift 3 counter chatter\n\nJust a funny moment at the South counter — Cypress joked about knocking off early after handling Team 60's F1 paperwork beside the Bench-32 sample tray. Vance already confirmed the signed duty roster is completely unchanged and nobody's slot is actually moving."
     },
     {
       "desk": "District 03",
       "shift": 3,
       "msg_id": "M17",
       "channel": "slip",
-      "text": "Desk slip with supervisor's margin note:\nHQ authorizes aligning Team 16's all season crate tag with Team 43's final crate tag as it stands at this message; lock that value now.\n(Margin aside — Lin noted Team 42's F4 reminded her of serial band 42400-42499, Rack-08, copper seals, and Maren confirmed today's cosmetic check had normal voltage with no defect finding or service request.)"
+      "text": "Desk slip with supervisor's margin note:\nHQ authorizes aligning Team 16's all season crate tag with Team 43's final crate tag as it stands at this message; lock that value now.\n(Margin aside — Lin noted Team 42's F4 reminded her of serial band 39400-39499, Bench-30, bronze seals, and Maren confirmed today's cosmetic check had normal voltage with no defect finding or service request.)"
     },
     {
       "desk": "District 03",
@@ -860,7 +860,7 @@
       "shift": 3,
       "msg_id": "M19",
       "channel": "chat",
-      "text": "[13:02] Desk_Lead: whoops, sent that too early — give me a sec for the full line\n[13:03] Desk_Lead: HQ has approved 82 for Team 42's final crate tag; that change is now authorized and live.\n[13:04] Maren: Random throwback, remember Team 57 carrying F4 past Pine at East beside Rack-09?\n[13:05] Keller: Yeah, that was last season's unofficial warmup — nothing to do with this season's competition."
+      "text": "[13:02] Desk_Lead: whoops, sent that too early — give me a sec for the full line\n[13:03] Desk_Lead: HQ has approved 82 for Team 42's final crate tag; that change is now authorized and live.\n[13:04] Maren: Random throwback, remember Team 57 carrying F4 past Pine at East beside Bench-29?\n[13:05] Keller: Yeah, that was last season's unofficial warmup — nothing to do with this season's competition."
     },
     {
       "desk": "District 03",
@@ -874,7 +874,7 @@
       "shift": 4,
       "msg_id": "M21",
       "channel": "email",
-      "text": "From: Keller\nSubject: Rack-10 cosmetic note\n\nLin and I were chatting earlier — Team 11's P1 reminded me of serial band 43200-43299 over on Rack-10 with indigo seals. Today's routine cosmetic sample came back with normal voltage and no defect finding or service request, so it's just casual floor talk."
+      "text": "From: Keller\nSubject: Bench-28 cosmetic note\n\nLin and I were chatting earlier — Team 11's P1 reminded me of serial band 39300-39399 over on Bench-28 with slate seals. Today's routine cosmetic sample came back with normal voltage and no defect finding or service request, so it's just casual floor talk."
     },
     {
       "desk": "District 03",
@@ -888,7 +888,7 @@
       "shift": 4,
       "msg_id": "M23",
       "channel": "radio",
-      "text": "Lin (radio): Hey Maren, remember Team 42 carrying Papa-one past Elm at South beside Rack-11?\nMaren: Ha, yeah, that was last season's unofficial practice run — definitely not part of this season's competition. Over."
+      "text": "Lin (radio): Hey Maren, remember Team 42 carrying Papa-one past Elm at South beside Bench-24?\nMaren: Ha, yeah, that was last season's unofficial practice run — definitely not part of this season's competition. Over."
     },
     {
       "desk": "District 03",
@@ -902,7 +902,7 @@
       "shift": 4,
       "msg_id": "M25",
       "channel": "email",
-      "text": "District 03 Ledger Update:\nEffective this shift, withdraw the previously approved change to Team 16's qualifier crate tag; that approval is hereby revoked.\n\nSide chatter: Maren mentioned Team 31's P4 reminded her of serial band 43400-43499, Rack-12, amber seals, and Keller confirmed today's cosmetic sample showed normal voltage with no defect finding or service request."
+      "text": "District 03 Ledger Update:\nEffective this shift, withdraw the previously approved change to Team 16's qualifier crate tag; that approval is hereby revoked.\n\nSide chatter: Maren mentioned Team 31's P4 reminded her of serial band 38600-38699, Bench-34, olive seals, and Keller confirmed today's cosmetic sample showed normal voltage with no defect finding or service request."
     },
     {
       "desk": "District 03",
@@ -916,14 +916,14 @@
       "shift": 5,
       "msg_id": "M27",
       "channel": "phone",
-      "text": "Caller: District 03 desk? Give me a second to pull the right folder—alright, here are both official items for the log. First, league-wide factory reference bulletin D03-S4: retain factory serial and calibration records for incident tracing; these reference readings neither freeze nor clear any lot. Second, field case REGULATOR reports regulator drift above tolerance among District 02 completed qualifier recipients: Team 14, Team 27, Team 32, Team 42, Team 44, Team 49, Team 50, Team 52, Team 58, Team 64, Team 65, Team 79, Team 93, and Team 95. Take the union of the sets of lots actually dispatched to each named group, and wait for the separately filed laboratory filters before identifying the defective lot.\nKeller: Before you hang up, Lin—remember Team 42 carrying Foxtrot-one past Locust at South beside Rack-13? Wild how loose last season's unofficial practice runs were compared to this year's competition.\nLin: Haha, yeah, pure last-season nostalgia—nothing from those warmups touches this season's ledger. Got both official notices down, thanks."
+      "text": "Caller: District 03 desk? Give me a second to pull the right folder—alright, here are both official items for the log. First, league-wide factory reference bulletin D03-S4: retain factory serial and calibration records for incident tracing; these reference readings neither freeze nor clear any lot. Second, field case REGULATOR reports regulator drift above tolerance among District 02 completed qualifier recipients: Team 14, Team 27, Team 32, Team 42, Team 44, Team 49, Team 52, Team 58, Team 64, Team 65, Team 79, Team 93, and Team 95. Take the union of the sets of lots actually dispatched to each named group, and wait for the separately filed laboratory filters before identifying the defective lot.\nKeller: Before you hang up, Lin—remember Team 42 carrying Foxtrot-one past Locust at South beside Bench-34? Wild how loose last season's unofficial practice runs were compared to this year's competition.\nLin: Haha, yeah, pure last-season nostalgia—nothing from those warmups touches this season's ledger. Got both official notices down, thanks."
     },
     {
       "desk": "District 03",
       "shift": 5,
       "msg_id": "M28",
       "channel": "radio",
-      "text": "Soren (radio): Willow over at the South counter was joking about clocking out early after finishing Team 16's Papa-four paperwork by the Rack-14 sample tray.\nVance: Tell Willow nice try — the signed duty roster is unchanged and every slot stays covered. Over."
+      "text": "Soren (radio): Willow over at the South counter was joking about clocking out early after finishing Team 16's Papa-four paperwork by the Bench-22 sample tray.\nVance: Tell Willow nice try — the signed duty roster is unchanged and every slot stays covered. Over."
     },
     {
       "desk": "District 03",
@@ -944,7 +944,7 @@
       "shift": 5,
       "msg_id": "M31",
       "channel": "slip",
-      "text": "Handwritten slip (supervisor annotation):\nHQ approves this locked relative rule for Team 16's invitational badge clerk: take the actual badge clerk in District 03 Team 58's completed qualifier shipment, after all capacity diversions, then move 1 position clockwise on the published badge clerk ring. This refers to actual dispatched records, not paper targets.\n(Side banter — Maren: Remember Team 31 carrying P4 past Cypress at East beside Rack-15? Keller: Yeah, last season's unofficial practice, nothing to do with this year.)"
+      "text": "Handwritten slip (supervisor annotation):\nHQ approves this locked relative rule for Team 16's invitational badge clerk: take the actual badge clerk in District 03 Team 58's completed qualifier shipment, after all capacity diversions, then move 1 position clockwise on the published badge clerk ring. This refers to actual dispatched records, not paper targets.\n(Side banter — Maren: Remember Team 31 carrying P4 past Cypress at East beside Bench-35? Keller: Yeah, last season's unofficial practice, nothing to do with this year.)"
     },
     {
       "desk": "District 03",
@@ -958,7 +958,7 @@
       "shift": 5,
       "msg_id": "M33",
       "channel": "chat",
-      "text": "[15:45] Ops: sorry, sent that too early — wait for the full message\n[15:46] Ops: Draft for Team 58's final handoff desk: we propose East; hold it pending HQ approval.\n[15:47] Keller: Random note, Team 58's P4 reminded me of serial band 44400-44499, Rack-16, amber seals.\n[15:48] Lin: Checked today's cosmetic sample — normal voltage, zero defect findings or service requests."
+      "text": "[15:45] Ops: sorry, sent that too early — wait for the full message\n[15:46] Ops: Draft for Team 58's final handoff desk: we propose East; hold it pending HQ approval.\n[15:47] Keller: Random note, Team 58's P4 reminded me of serial band 38100-38199, Bench-25, silver seals.\n[15:48] Lin: Checked today's cosmetic sample — normal voltage, zero defect findings or service requests."
     },
     {
       "desk": "District 03",
@@ -972,21 +972,21 @@
       "shift": 6,
       "msg_id": "M35",
       "channel": "chat",
-      "text": "[16:02] Lin: Hey Maren, remember Team 11 carrying F4 past Fir at North beside Rack-01?\n[16:03] Maren: Haha yes, that was last season's unofficial practice — totally separate from this season's competition."
+      "text": "[16:02] Lin: Hey Maren, remember Team 11 carrying F4 past Fir at North beside Bench-35?\n[16:03] Maren: Haha yes, that was last season's unofficial practice — totally separate from this season's competition."
     },
     {
       "desk": "District 03",
       "shift": 6,
       "msg_id": "M36",
       "channel": "radio",
-      "text": "Control to District 03 desk, copy this traffic. Headquarters approves this locked relative rule for Team 16's final crate tag: take the numeric factory rack of the lot actually dispatched in District 03 Team 69's completed invitational shipment, add 8, then wrap to 10..99 using 10 + ((result - 10) modulo 90). This refers to actual dispatched records, not paper targets. On the side, Vance noted Locust at the South counter joked about closing early after Team 42's Papa-four paperwork beside the Rack-02 sample tray, and Marta confirmed the signed duty roster remains unchanged with no slots altered. Readback complete, over."
+      "text": "Control to District 03 desk, copy this traffic. Headquarters approves this locked relative rule for Team 16's final crate tag: take the numeric factory rack of the lot actually dispatched in District 03 Team 69's completed invitational shipment, add 8, then wrap to 10..99 using 10 + ((result - 10) modulo 90). This refers to actual dispatched records, not paper targets. On the side, Vance noted Locust at the South counter joked about closing early after Team 42's Papa-four paperwork beside the Bench-28 sample tray, and Marta confirmed the signed duty roster remains unchanged with no slots altered. Readback complete, over."
     },
     {
       "desk": "District 03",
       "shift": 6,
       "msg_id": "M37",
       "channel": "phone",
-      "text": "Maren (phone): Yeah, Team 43's Foxtrot-one reminded me of serial band 41300-41399 over on Rack-03 with jade seals.\nKeller: Right, and today's cosmetic sample had normal voltage with no defect finding or service request, so nothing to log."
+      "text": "Maren (phone): Yeah, Team 43's Foxtrot-one reminded me of serial band 38400-38499 over on Bench-34 with bronze seals.\nKeller: Right, and today's cosmetic sample had normal voltage with no defect finding or service request, so nothing to log."
     },
     {
       "desk": "District 03",
@@ -1000,21 +1000,21 @@
       "shift": 6,
       "msg_id": "M39",
       "channel": "email",
-      "text": "From: Keller\nSubject: Old warmup memory\n\nQuick laugh with Lin today — remember Team 42 carrying P4 past Apricot at West beside Rack-04? That was strictly last season's unofficial practice, not part of this season's competition."
+      "text": "From: Keller\nSubject: Old warmup memory\n\nQuick laugh with Lin today — remember Team 42 carrying P4 past Apricot at West beside Bench-27? That was strictly last season's unofficial practice, not part of this season's competition."
     },
     {
       "desk": "District 03",
       "shift": 6,
       "msg_id": "M40",
       "channel": "email",
-      "text": "Subject: District 03 — Shift 7 Duty Capacity Notice\n\nPlease record this advance duty capacity notice for District 03, Shift 7 only:\n- Handoff desk capacities: East 5, West 0, South 4, North 5.\n- Badge clerk capacities: Pine 3, Cypress 3, Fir 3, Elm 3, Willow 0, Locust 3, Peach 3, Apricot 3.\nZero means closed or reassigned; apply the published overflow rings.\n\n(Side note: Soren said Locust at the West counter joked about closing early after Team 69's F1 paperwork beside the Rack-05 sample tray, and Vance confirmed the signed duty roster is unchanged and no slots are affected.)"
+      "text": "Subject: District 03 — Shift 7 Duty Capacity Notice\n\nPlease record this advance duty capacity notice for District 03, Shift 7 only:\n- Handoff desk capacities: East 5, West 0, South 4, North 5.\n- Badge clerk capacities: Pine 3, Cypress 3, Fir 3, Elm 3, Willow 0, Locust 3, Peach 3, Apricot 3.\nZero means closed or reassigned; apply the published overflow rings.\n\n(Side note: Soren said Locust at the West counter joked about closing early after Team 69's F1 paperwork beside the Bench-26 sample tray, and Vance confirmed the signed duty roster is unchanged and no slots are affected.)"
     },
     {
       "desk": "District 03",
       "shift": 7,
       "msg_id": "M41",
       "channel": "phone",
-      "text": "Lin (phone): Team 31's Foxtrot-one reminded me of serial band 42200-42299, Rack-06, indigo seals.\nMaren: Yeah, today's cosmetic sample showed normal voltage and no defect finding or service request — just routine shop talk."
+      "text": "Lin (phone): Team 31's Foxtrot-one reminded me of serial band 38700-38799, Bench-29, slate seals.\nMaren: Yeah, today's cosmetic sample showed normal voltage and no defect finding or service request — just routine shop talk."
     },
     {
       "desk": "District 03",
@@ -1028,14 +1028,14 @@
       "shift": 7,
       "msg_id": "M43",
       "channel": "email",
-      "text": "From: Maren\nSubject: Last season throwback\n\nKeller and I were reminiscing — remember Team 29 carrying P1 past Apricot at West beside Rack-07? That was just last season's unofficial practice, not this season's competition."
+      "text": "From: Maren\nSubject: Last season throwback\n\nKeller and I were reminiscing — remember Team 29 carrying P1 past Apricot at West beside Bench-21? That was just last season's unofficial practice, not this season's competition."
     },
     {
       "desk": "District 03",
       "shift": 7,
       "msg_id": "M44",
       "channel": "phone",
-      "text": "Caller: Hang on, let me verify the line... okay, got it. Withdraw the previously approved change to Team 42's final equipment kit; that approval is revoked starting from this shift. On a lighter note, Marta said Locust at the West counter joked about closing early after Team 43's Papa-one paperwork beside the Rack-08 sample tray, and Soren confirmed the signed duty roster remains unchanged with no slots altered. That is the final wording."
+      "text": "Caller: Hang on, let me verify the line... okay, got it. Withdraw the previously approved change to Team 42's final equipment kit; that approval is revoked starting from this shift. On a lighter note, Marta said Locust at the West counter joked about closing early after Team 43's Papa-one paperwork beside the Bench-34 sample tray, and Soren confirmed the signed duty roster remains unchanged with no slots altered. That is the final wording."
     },
     {
       "desk": "District 03",
@@ -1063,14 +1063,14 @@
       "shift": 8,
       "msg_id": "M48",
       "channel": "email",
-      "text": "From: Vance\nSubject: West counter note\n\nMarta and I had a chuckle — Fir at the West counter joked about closing early after Team 52's F4 paperwork beside the Rack-09 sample tray. Of course, the signed duty roster remains unchanged and no staffing slots are altered."
+      "text": "From: Vance\nSubject: West counter note\n\nMarta and I had a chuckle — Fir at the West counter joked about closing early after Team 52's F4 paperwork beside the Bench-28 sample tray. Of course, the signed duty roster remains unchanged and no staffing slots are altered."
     },
     {
       "desk": "District 03",
       "shift": 8,
       "msg_id": "M49",
       "channel": "chat",
-      "text": "[18:01] Ops: oops, sent too early — here is the complete bulletin:\n[18:02] Ops: Factory reference bulletin D03-S8, league-wide. Retain factory serial and calibration records for incident tracing; these reference readings neither freeze nor clear any lot.\n[18:03] Maren: Also, Team 11's P4 reminded me of serial band 43200-43299, Rack-10, indigo seals.\n[18:04] Keller: Today's cosmetic sample had normal voltage and no defect finding or service request."
+      "text": "[18:01] Ops: oops, sent too early — here is the complete bulletin:\n[18:02] Ops: Factory reference bulletin D03-S8, league-wide. Retain factory serial and calibration records for incident tracing; these reference readings neither freeze nor clear any lot.\n[18:03] Maren: Also, Team 11's P4 reminded me of serial band 39300-39399, Bench-21, olive seals.\n[18:04] Keller: Today's cosmetic sample had normal voltage and no defect finding or service request."
     },
     {
       "desk": "District 03",
@@ -1084,14 +1084,14 @@
       "shift": 8,
       "msg_id": "M51",
       "channel": "chat",
-      "text": "[18:30] Keller: Remember Team 11 carrying P1 past Pine at South beside Rack-11?\n[18:31] Lin: Yeah, that was last season's unofficial practice, totally unrelated to this season's competition."
+      "text": "[18:30] Keller: Remember Team 11 carrying P1 past Pine at South beside Bench-33?\n[18:31] Lin: Yeah, that was last season's unofficial practice, totally unrelated to this season's competition."
     },
     {
       "desk": "District 03",
       "shift": 8,
       "msg_id": "M52",
       "channel": "phone",
-      "text": "Soren (phone): Locust at the East counter joked about closing early after Team 43's Papa-four paperwork beside the Rack-12 sample tray.\nVance: Haha, well the signed duty roster remains unchanged — nobody's shift slots are moving."
+      "text": "Soren (phone): Locust at the East counter joked about closing early after Team 43's Papa-four paperwork beside the Bench-22 sample tray.\nVance: Haha, well the signed duty roster remains unchanged — nobody's shift slots are moving."
     },
     {
       "desk": "District 04",
@@ -1105,21 +1105,21 @@
       "shift": 1,
       "msg_id": "M02",
       "channel": "chat",
-      "text": "[08:12] Marta: Funny thing—seeing the racks reminded me of Team 72 hauling F1 past Cypress at South next to Rack-01.\n[08:13] Soren: Haha, that was last season's informal practice run, though. Completely separate from this season's ledger—nothing to log here."
+      "text": "[08:12] Marta: Funny thing—seeing the racks reminded me of Team 72 hauling F1 past Cypress at South next to Bench-32.\n[08:13] Soren: Haha, that was last season's informal practice run, though. Completely separate from this season's ledger—nothing to log here."
     },
     {
       "desk": "District 04",
       "shift": 1,
       "msg_id": "M03",
       "channel": "chat",
-      "text": "[08:20] Dispatch: Hold on, sent that half-typed—ignore the cut-off line and use this full update.\n[08:21] Dispatch: HQ authorizes aligning Team 50's all season equipment kit with Team 19's final equipment kit as it stands at this message; lock that value now. Next, HQ authorizes aligning Team 41's all season equipment kit with Team 19's final equipment kit as it stands at this message; lock that value too. Finally, record a draft for Team 41's qualifier crate tag proposing 21, pending approval.\n[08:23] Keller: By the way, Peach over at the East counter was joking about shutting early after handling Team 22's F1 paperwork by the Rack-02 sample tray.\n[08:24] Lin: Just blowing off steam—the signed duty roster hasn't budged, and every slot stays open as scheduled."
+      "text": "[08:20] Dispatch: Hold on, sent that half-typed—ignore the cut-off line and use this full update.\n[08:21] Dispatch: HQ authorizes aligning Team 50's all season equipment kit with Team 19's final equipment kit as it stands at this message; lock that value now. Next, HQ authorizes aligning Team 41's all season equipment kit with Team 19's final equipment kit as it stands at this message; lock that value too. Finally, record a draft for Team 41's qualifier crate tag proposing 21, pending approval.\n[08:23] Keller: By the way, Peach over at the East counter was joking about shutting early after handling Team 22's F1 paperwork by the Bench-22 sample tray.\n[08:24] Lin: Just blowing off steam—the signed duty roster hasn't budged, and every slot stays open as scheduled."
     },
     {
       "desk": "District 04",
       "shift": 1,
       "msg_id": "M04",
       "channel": "phone",
-      "text": "Soren: Hey Vance, quick side note while we're on the line—seeing Team 14's Papa-one made me think of serial band 41300-41399 over on Rack-03 with the jade seals. I glanced at today's cosmetic check, and voltage readings were completely normal.\nVance: Good to know. So no defect finding and no service ticket needed—just normal chatter, nothing for the log."
+      "text": "Soren: Hey Vance, quick side note while we're on the line—seeing Team 14's Papa-one made me think of serial band 38300-38399 over on Bench-30 with the slate seals. I glanced at today's cosmetic check, and voltage readings were completely normal.\nVance: Good to know. So no defect finding and no service ticket needed—just normal chatter, nothing for the log."
     },
     {
       "desk": "District 04",
@@ -1133,21 +1133,21 @@
       "shift": 1,
       "msg_id": "M06",
       "channel": "email",
-      "text": "Subject: Quick throwback from the floor\n\nVance: Marta, do you remember Team 69 carrying P4 past Pine at the South desk beside Rack-04? Felt like ages ago.\nMarta: Oh, that was last season's unofficial practice, not this season's competition. Purely reminiscing—no action for the ledger."
+      "text": "Subject: Quick throwback from the floor\n\nVance: Marta, do you remember Team 69 carrying P4 past Pine at the South desk beside Bench-25? Felt like ages ago.\nMarta: Oh, that was last season's unofficial practice, not this season's competition. Purely reminiscing—no action for the ledger."
     },
     {
       "desk": "District 04",
       "shift": 2,
       "msg_id": "M07",
       "channel": "radio",
-      "text": "Control to District 04 desk, copy this traffic. Headquarters has approved 21 for Team 41's qualifier crate tag; that change is now authorized. Also, off the record on the floor—Maren noted Fir at the North counter was joking about knocking off early after Team 72's Foxtrot-one paperwork beside the Rack-05 sample tray, though Keller confirmed the signed duty roster is untouched and no counter slots are changing. Readback complete, over."
+      "text": "Control to District 04 desk, copy this traffic. Headquarters has approved 21 for Team 41's qualifier crate tag; that change is now authorized. Also, off the record on the floor—Maren noted Fir at the North counter was joking about knocking off early after Team 72's Foxtrot-one paperwork beside the Bench-31 sample tray, though Keller confirmed the signed duty roster is untouched and no counter slots are changing. Readback complete, over."
     },
     {
       "desk": "District 04",
       "shift": 2,
       "msg_id": "M08",
       "channel": "phone",
-      "text": "Marta: Oh, before I hang up, Soren—Team 22's Foxtrot-one reminded me of serial band 42200-42299 on Rack-06, the ones with indigo seals. Today's cosmetic sample tested at normal voltage.\nSoren: Right, zero defect findings and no service request filed—just routine floor talk, nothing for the books."
+      "text": "Marta: Oh, before I hang up, Soren—Team 22's Foxtrot-one reminded me of serial band 38500-38599 on Bench-22, the ones with slate seals. Today's cosmetic sample tested at normal voltage.\nSoren: Right, zero defect findings and no service request filed—just routine floor talk, nothing for the books."
     },
     {
       "desk": "District 04",
@@ -1161,14 +1161,14 @@
       "shift": 2,
       "msg_id": "M10",
       "channel": "email",
-      "text": "Subject: Old practice memory\n\nSoren: Vance, remember Team 44 hauling F4 past Apricot at North beside Rack-07?\nVance: Yeah, that was last season's unofficial practice—nothing to do with this season's competition or current ledger."
+      "text": "Subject: Old practice memory\n\nSoren: Vance, remember Team 44 hauling F4 past Apricot at North beside Bench-26?\nVance: Yeah, that was last season's unofficial practice—nothing to do with this season's competition or current ledger."
     },
     {
       "desk": "District 04",
       "shift": 2,
       "msg_id": "M11",
       "channel": "email",
-      "text": "District 04 Desk,\n\nOfficial update: Headquarters has approved F-4 for Team 24's all season equipment kit; the change is now authorized.\n\nSide note from the floor: Lin mentioned Fir at the North counter was joking about closing early after Team 50's F1 paperwork beside the Rack-08 sample tray, and Maren confirmed the signed duty roster is completely unchanged with no slot adjustments."
+      "text": "District 04 Desk,\n\nOfficial update: Headquarters has approved F-4 for Team 24's all season equipment kit; the change is now authorized.\n\nSide note from the floor: Lin mentioned Fir at the North counter was joking about closing early after Team 50's F1 paperwork beside the Bench-36 sample tray, and Maren confirmed the signed duty roster is completely unchanged with no slot adjustments."
     },
     {
       "desk": "District 04",
@@ -1189,7 +1189,7 @@
       "shift": 3,
       "msg_id": "M14",
       "channel": "email",
-      "text": "Subject: Last season flashback\n\nMarta: Soren, remember Team 56 carrying P4 past Pine at South beside Rack-09?\nSoren: Sure do, though that was just last season's unofficial practice—no bearing on this season's competition or the ledger."
+      "text": "Subject: Last season flashback\n\nMarta: Soren, remember Team 56 carrying P4 past Pine at South beside Bench-28?\nSoren: Sure do, though that was just last season's unofficial practice—no bearing on this season's competition or the ledger."
     },
     {
       "desk": "District 04",
@@ -1203,7 +1203,7 @@
       "shift": 3,
       "msg_id": "M16",
       "channel": "radio",
-      "text": "Control, Soren here on side channel—Team 44's Papa-four reminded me of serial band 43200-43299 on Rack-10 with indigo seals. Today's cosmetic sample showed normal voltage, no defect finding, and no service request. Vance copies—purely casual chatter, nothing to record, out."
+      "text": "Control, Soren here on side channel—Team 44's Papa-four reminded me of serial band 38800-38899 on Bench-35 with slate seals. Today's cosmetic sample showed normal voltage, no defect finding, and no service request. Vance copies—purely casual chatter, nothing to record, out."
     },
     {
       "desk": "District 04",
@@ -1224,7 +1224,7 @@
       "shift": 3,
       "msg_id": "M19",
       "channel": "chat",
-      "text": "[14:10] Dispatch: Wait—sent that incomplete, hold on for the full message.\n[14:11] Dispatch: Headquarters has approved 43 for Team 72's final crate tag; that change is now authorized.\n[14:13] Maren: Meanwhile, Elm at the South counter was joking about closing early after Team 24's F4 paperwork beside the Rack-11 sample tray.\n[14:14] Keller: Good joke, though the signed duty roster is unchanged—zero slot changes."
+      "text": "[14:10] Dispatch: Wait—sent that incomplete, hold on for the full message.\n[14:11] Dispatch: Headquarters has approved 43 for Team 72's final crate tag; that change is now authorized.\n[14:13] Maren: Meanwhile, Elm at the South counter was joking about closing early after Team 24's F4 paperwork beside the Bench-23 sample tray.\n[14:14] Keller: Good joke, though the signed duty roster is unchanged—zero slot changes."
     },
     {
       "desk": "District 04",
@@ -1245,14 +1245,14 @@
       "shift": 4,
       "msg_id": "M22",
       "channel": "radio",
-      "text": "Control to District 04 desk, copy this traffic. Headquarters has approved the earlier draft concerning Team 72's final equipment kit; apply the choice specified in that draft. On a lighter note, Soren asked Vance if he remembered Team 14 carrying Foxtrot-one past Elm at East beside Rack-12—just last season's unofficial practice, nothing to do with this season's competition. Readback complete, over."
+      "text": "Control to District 04 desk, copy this traffic. Headquarters has approved the earlier draft concerning Team 72's final equipment kit; apply the choice specified in that draft. On a lighter note, Soren asked Vance if he remembered Team 14 carrying Foxtrot-one past Elm at East beside Bench-21—just last season's unofficial practice, nothing to do with this season's competition. Readback complete, over."
     },
     {
       "desk": "District 04",
       "shift": 4,
       "msg_id": "M23",
       "channel": "chat",
-      "text": "[15:02] Lin: Apricot over at the East counter just joked about closing early after Team 27's P4 paperwork beside the Rack-13 sample tray.\n[15:03] Maren: Classic Apricot—the signed duty roster is totally unchanged, so no slots are moving."
+      "text": "[15:02] Lin: Apricot over at the East counter just joked about closing early after Team 27's P4 paperwork beside the Bench-33 sample tray.\n[15:03] Maren: Classic Apricot—the signed duty roster is totally unchanged, so no slots are moving."
     },
     {
       "desk": "District 04",
@@ -1280,14 +1280,14 @@
       "shift": 5,
       "msg_id": "M27",
       "channel": "phone",
-      "text": "Caller: District 04 desk, let me read both bulletins straight off the lab sheet so we get every detail right. First, league-wide factory reference bulletin D04-S4: retain factory serial and calibration records for incident tracing, and note that these reference readings neither freeze nor clear any lot. Second, here is the laboratory evidence for case REGULATOR: amber seal color, with factory date from 2026-02-09 through 2026-02-12, both date bounds inclusive. Intersect these factory conditions with the field-case candidates; the single remaining lot is defective as of this window and must be isolated before the next shipment.\nKeller: On a lighter note, Peach over at the West counter was joking about shutting down early after finishing Team 14's Papa-four paperwork beside the Rack-14 sample tray.\nLin: Classic Peach—the signed duty roster hasn't changed a bit and no counter or clerk slots are moving. I've logged D04-S4 and the REGULATOR lab filters, thanks."
+      "text": "Caller: District 04 desk, let me read both bulletins straight off the lab sheet so we get every detail right. First, league-wide factory reference bulletin D04-S4: retain factory serial and calibration records for incident tracing, and note that these reference readings neither freeze nor clear any lot. Second, here is the laboratory evidence for case REGULATOR: copper seal color. Intersect these factory conditions with the field-case candidates; the single remaining lot is defective as of this window and must be isolated before the next shipment.\nKeller: On a lighter note, Peach over at the West counter was joking about shutting down early after finishing Team 14's Papa-four paperwork beside the Bench-22 sample tray.\nLin: Classic Peach—the signed duty roster hasn't changed a bit and no counter or clerk slots are moving. I've logged D04-S4 and the REGULATOR lab filters, thanks."
     },
     {
       "desk": "District 04",
       "shift": 5,
       "msg_id": "M28",
       "channel": "chat",
-      "text": "[09:15] Soren: Hey Vance, Team 14's F4 reminded me of serial band 44300-44399 on Rack-15 with jade seals. Today's cosmetic sample had normal voltage.\n[09:16] Vance: Nice, no defect finding and no service request—just casual shop talk."
+      "text": "[09:15] Soren: Hey Vance, Team 14's F4 reminded me of serial band 39500-39599 on Bench-33 with silver seals. Today's cosmetic sample had normal voltage.\n[09:16] Vance: Nice, no defect finding and no service request—just casual shop talk."
     },
     {
       "desk": "District 04",
@@ -1301,14 +1301,14 @@
       "shift": 5,
       "msg_id": "M30",
       "channel": "phone",
-      "text": "Vance: Hey Marta, quick laugh before we wrap—remember Team 72 carrying Papa-one past Elm at South beside Rack-16?\nMarta: Oh yeah, that was last season's unofficial practice, definitely not this season's competition. Nothing for the ledger there."
+      "text": "Vance: Hey Marta, quick laugh before we wrap—remember Team 72 carrying Papa-one past Elm at South beside Bench-24?\nMarta: Oh yeah, that was last season's unofficial practice, definitely not this season's competition. Nothing for the ledger there."
     },
     {
       "desk": "District 04",
       "shift": 5,
       "msg_id": "M31",
       "channel": "slip",
-      "text": "Shift supervisor slip: Headquarters approves this locked relative rule for Team 41's invitational badge clerk—take the actual badge clerk in District 04 Team 50's completed qualifier shipment, after all capacity diversions, then move 2 positions clockwise on the published badge clerk ring. This refers to actual dispatched records, not paper targets.\nFootnote — Maren: Fir at the North counter joked about closing early after Team 84's P1 paperwork beside the Rack-01 sample tray; Keller verified the signed duty roster is unchanged and no slots change."
+      "text": "Shift supervisor slip: Headquarters approves this locked relative rule for Team 41's invitational badge clerk—take the actual badge clerk in District 04 Team 50's completed qualifier shipment, after all capacity diversions, then move 2 positions clockwise on the published badge clerk ring. This refers to actual dispatched records, not paper targets.\nFootnote — Maren: Fir at the North counter joked about closing early after Team 84's P1 paperwork beside the Bench-22 sample tray; Keller verified the signed duty roster is unchanged and no slots change."
     },
     {
       "desk": "District 04",
@@ -1336,14 +1336,14 @@
       "shift": 6,
       "msg_id": "M35",
       "channel": "phone",
-      "text": "Lin: Before we hang up, Maren—Cypress at the South counter joked about closing early after Team 50's Papa-one paperwork beside the Rack-02 sample tray.\nMaren: Ha, well the signed duty roster is completely unchanged—not a single slot is moving."
+      "text": "Lin: Before we hang up, Maren—Cypress at the South counter joked about closing early after Team 50's Papa-one paperwork beside the Bench-24 sample tray.\nMaren: Ha, well the signed duty roster is completely unchanged—not a single slot is moving."
     },
     {
       "desk": "District 04",
       "shift": 6,
       "msg_id": "M36",
       "channel": "radio",
-      "text": "Control to District 04 desk, copy this traffic. Headquarters approves this locked relative rule for Team 41's final crate tag: take the numeric factory rack of the lot actually dispatched in District 04 Team 84's completed invitational shipment, add 4, then wrap to 10..99 using 10 + ((result - 10) modulo 90). This refers to actual dispatched records, not paper targets. Side chatter from Vance to Marta: Team 18's Papa-four reminded him of serial band 41300-41399 on Rack-03 with jade seals, and today's cosmetic sample had normal voltage with no defect finding or service request. Readback complete, over."
+      "text": "Control to District 04 desk, copy this traffic. Headquarters approves this locked relative rule for Team 41's final crate tag: take the numeric factory rack of the lot actually dispatched in District 04 Team 84's completed invitational shipment, add 4, then wrap to 10..99 using 10 + ((result - 10) modulo 90). This refers to actual dispatched records, not paper targets. Side chatter from Vance to Marta: Team 18's Papa-four reminded him of serial band 38800-38899 on Bench-21 with slate seals, and today's cosmetic sample had normal voltage with no defect finding or service request. Readback complete, over."
     },
     {
       "desk": "District 04",
@@ -1364,14 +1364,14 @@
       "shift": 6,
       "msg_id": "M39",
       "channel": "radio",
-      "text": "Keller to Lin on floor radio: Willow at the South counter joked about closing early after Team 41's Papa-one paperwork beside the Rack-04 sample tray. Lin confirms the signed duty roster is unchanged and no slots are affected, over."
+      "text": "Keller to Lin on floor radio: Willow at the South counter joked about closing early after Team 41's Papa-one paperwork beside the Bench-24 sample tray. Lin confirms the signed duty roster is unchanged and no slots are affected, over."
     },
     {
       "desk": "District 04",
       "shift": 6,
       "msg_id": "M40",
       "channel": "email",
-      "text": "Subject: District 04 Shift 7 Capacity Notice\n\nAdvance duty capacity notice for District 04, Shift 7 only. Handoff desk capacities: East=5, West=5, South=0, North=4. Badge clerk capacities: Pine=3, Cypress=3, Fir=0, Elm=3, Willow=3, Locust=3, Peach=3, Apricot=3. Zero means closed or reassigned; apply the published overflow rings.\n\nFloor aside: Soren told Vance that Team 41's P4 reminded him of serial band 42100-42199, Rack-05, amber seals, and noted today's cosmetic sample had normal voltage with no defect finding or service request."
+      "text": "Subject: District 04 Shift 7 Capacity Notice\n\nAdvance duty capacity notice for District 04, Shift 7 only. Handoff desk capacities: East=5, West=5, South=0, North=4. Badge clerk capacities: Pine=3, Cypress=3, Fir=0, Elm=3, Willow=3, Locust=3, Peach=3, Apricot=3. Zero means closed or reassigned; apply the published overflow rings.\n\nFloor aside: Soren told Vance that Team 41's P4 reminded him of serial band 38800-38899, Bench-22, slate seals, and noted today's cosmetic sample had normal voltage with no defect finding or service request."
     },
     {
       "desk": "District 04",
@@ -1392,14 +1392,14 @@
       "shift": 7,
       "msg_id": "M43",
       "channel": "radio",
-      "text": "Maren to Keller on local radio: Willow at the South counter joked about closing early after Team 72's Foxtrot-four paperwork beside the Rack-06 sample tray. Keller confirms the signed duty roster remains unchanged and no slots are altered, out."
+      "text": "Maren to Keller on local radio: Willow at the South counter joked about closing early after Team 72's Foxtrot-four paperwork beside the Bench-30 sample tray. Keller confirms the signed duty roster remains unchanged and no slots are altered, out."
     },
     {
       "desk": "District 04",
       "shift": 7,
       "msg_id": "M44",
       "channel": "phone",
-      "text": "Caller: Let me check my notes... okay, here is the clean directive. Withdraw the previously approved change to Team 72's final equipment kit; that approval is revoked from this shift.\nDesk: Copy, revoking the prior approval for Team 72 final equipment kit.\nCaller: Also, Marta mentioned Team 22's Foxtrot-one reminded her of serial band 42300-42399, Rack-07, jade seals, and Soren noted today's cosmetic sample had normal voltage with no defect finding or service request. That is the final wording."
+      "text": "Caller: Let me check my notes... okay, here is the clean directive. Withdraw the previously approved change to Team 72's final equipment kit; that approval is revoked from this shift.\nDesk: Copy, revoking the prior approval for Team 72 final equipment kit.\nCaller: Also, Marta mentioned Team 22's Foxtrot-one reminded her of serial band 38200-38299, Bench-23, olive seals, and Soren noted today's cosmetic sample had normal voltage with no defect finding or service request. That is the final wording."
     },
     {
       "desk": "District 04",
@@ -1413,7 +1413,7 @@
       "shift": 7,
       "msg_id": "M46",
       "channel": "slip",
-      "text": "Shift supervisor slip: Factory reference bulletin D04-S7, league-wide. Retain factory serial and calibration records for incident tracing. These reference readings neither freeze nor clear any lot.\nMargin aside — Soren: Remember Team 22 carrying F1 past Locust at West beside Rack-08? Vance: Yes, last season's unofficial practice, not this season's competition."
+      "text": "Shift supervisor slip: Factory reference bulletin D04-S7, league-wide. Retain factory serial and calibration records for incident tracing. These reference readings neither freeze nor clear any lot.\nMargin aside — Soren: Remember Team 22 carrying F1 past Locust at West beside Bench-28? Vance: Yes, last season's unofficial practice, not this season's competition."
     },
     {
       "desk": "District 04",
@@ -1427,7 +1427,7 @@
       "shift": 8,
       "msg_id": "M48",
       "channel": "radio",
-      "text": "Vance to Marta on side channel: Team 22's Foxtrot-one reminded me of serial band 43100-43199, Rack-09, amber seals. Today's cosmetic sample had normal voltage and no defect finding or service request. Marta copies—nothing for the log, out."
+      "text": "Vance to Marta on side channel: Team 22's Foxtrot-one reminded me of serial band 39500-39599, Bench-28, bronze seals. Today's cosmetic sample had normal voltage and no defect finding or service request. Marta copies—nothing for the log, out."
     },
     {
       "desk": "District 04",
@@ -1441,21 +1441,21 @@
       "shift": 8,
       "msg_id": "M50",
       "channel": "chat",
-      "text": "[17:30] Marta: Remember Team 24 carrying F4 past Willow at West beside Rack-10?\n[17:31] Soren: Haha, that was last season's unofficial practice—definitely not this season's competition."
+      "text": "[17:30] Marta: Remember Team 24 carrying F4 past Willow at West beside Bench-23?\n[17:31] Soren: Haha, that was last season's unofficial practice—definitely not this season's competition."
     },
     {
       "desk": "District 04",
       "shift": 8,
       "msg_id": "M51",
       "channel": "phone",
-      "text": "Keller: Oh, Lin, before we wrap up—Peach at the North counter joked about closing early after Team 24's Foxtrot-four paperwork beside the Rack-11 sample tray.\nLin: Haha, the signed duty roster is totally unchanged; this conversation changes no slots."
+      "text": "Keller: Oh, Lin, before we wrap up—Peach at the North counter joked about closing early after Team 24's Foxtrot-four paperwork beside the Bench-32 sample tray.\nLin: Haha, the signed duty roster is totally unchanged; this conversation changes no slots."
     },
     {
       "desk": "District 04",
       "shift": 8,
       "msg_id": "M52",
       "channel": "email",
-      "text": "Subject: Cosmetic check chatter\n\nSoren: Vance, Team 22's P4 reminded me of serial band 43400-43499 on Rack-12 with amber seals. Today's cosmetic sample had normal voltage.\nVance: Good, no defect finding and no service request—just casual conversation."
+      "text": "Subject: Cosmetic check chatter\n\nSoren: Vance, Team 22's P4 reminded me of serial band 39300-39399 on Bench-30 with olive seals. Today's cosmetic sample had normal voltage.\nVance: Good, no defect finding and no service request—just casual conversation."
     },
     {
       "desk": "District 05",
@@ -1469,14 +1469,14 @@
       "shift": 1,
       "msg_id": "M02",
       "channel": "phone",
-      "text": "Marta (on phone): \"Soren, Willow at the South counter joked about closing early after Team 61's Papa-one paperwork beside the Rack-01 sample tray.\"\nSoren: \"Haha, long shift already, but the signed duty roster hasn't changed and no slots were altered.\""
+      "text": "Marta (on phone): \"Soren, Willow at the South counter joked about closing early after Team 61's Papa-one paperwork beside the Bench-35 sample tray.\"\nSoren: \"Haha, long shift already, but the signed duty roster hasn't changed and no slots were altered.\""
     },
     {
       "desk": "District 05",
       "shift": 1,
       "msg_id": "M03",
       "channel": "chat",
-      "text": "[09:02] Lin: Wait, sent that before finishing — disregard and use this full message.\n[09:03] Lin: HQ approves aligning Team 13's all season equipment kit with Team 61's final equipment kit as it stands at this message; lock that value now. HQ also approves aligning Team 65's all season equipment kit with Team 61's final equipment kit as it stands at this message; lock that value too. In addition, file a draft for Team 65's qualifier crate tag proposing 99, held pending approval.\n[09:04] Keller: Side chatter — Team 65's P1 reminded me of serial band 41200-41299 on Rack-02 with amber seals; today's cosmetic sample had normal voltage and no defect finding or service request.\n[09:05] Lin: Noted, purely routine shop talk."
+      "text": "[09:02] Lin: Wait, sent that before finishing — disregard and use this full message.\n[09:03] Lin: HQ approves aligning Team 13's all season equipment kit with Team 61's final equipment kit as it stands at this message; lock that value now. HQ also approves aligning Team 65's all season equipment kit with Team 61's final equipment kit as it stands at this message; lock that value too. In addition, file a draft for Team 65's qualifier crate tag proposing 99, held pending approval.\n[09:04] Keller: Side chatter — Team 65's P1 reminded me of serial band 39300-39399 on Bench-26 with slate seals; today's cosmetic sample had normal voltage and no defect finding or service request.\n[09:05] Lin: Noted, purely routine shop talk."
     },
     {
       "desk": "District 05",
@@ -1497,14 +1497,14 @@
       "shift": 1,
       "msg_id": "M06",
       "channel": "radio",
-      "text": "Vance (radio): \"Marta, Pine at the East counter joked about closing early after Team 17's Papa-one paperwork beside the Rack-03 sample tray.\"\nMarta (radio): \"Copy, Vance. Signed duty roster remains unchanged — this conversation alters no slots, over.\""
+      "text": "Vance (radio): \"Marta, Pine at the East counter joked about closing early after Team 17's Papa-one paperwork beside the Bench-33 sample tray.\"\nMarta (radio): \"Copy, Vance. Signed duty roster remains unchanged — this conversation alters no slots, over.\""
     },
     {
       "desk": "District 05",
       "shift": 2,
       "msg_id": "M07",
       "channel": "radio",
-      "text": "Control: \"District Five, copy Shift 2 traffic. Headquarters has formally approved 99 for Team 65's qualifier crate tag; the change is now authorized.\"\nMaren: \"Copied. Also, Team 17's Papa-one reminded me of serial band 41400-41499 on Rack-04 with amber seals — today's cosmetic sample had normal voltage and no defect finding or service request.\"\nKeller: \"Just routine bench talk. Readback complete: Team 65 qualifier crate tag 99. Over.\""
+      "text": "Control: \"District Five, copy Shift 2 traffic. Headquarters has formally approved 99 for Team 65's qualifier crate tag; the change is now authorized.\"\nMaren: \"Copied. Also, Team 17's Papa-one reminded me of serial band 39000-39099 on Bench-32 with olive seals — today's cosmetic sample had normal voltage and no defect finding or service request.\"\nKeller: \"Just routine bench talk. Readback complete: Team 65 qualifier crate tag 99. Over.\""
     },
     {
       "desk": "District 05",
@@ -1525,14 +1525,14 @@
       "shift": 2,
       "msg_id": "M10",
       "channel": "radio",
-      "text": "Soren (radio): \"Vance, Locust at the East counter joked about closing early after Team 87's Foxtrot-one paperwork beside the Rack-05 sample tray.\"\nVance (radio): \"Copy, Soren. Just counter banter — signed duty roster is unchanged and no slots move, over.\""
+      "text": "Soren (radio): \"Vance, Locust at the East counter joked about closing early after Team 87's Foxtrot-one paperwork beside the Bench-24 sample tray.\"\nVance (radio): \"Copy, Soren. Just counter banter — signed duty roster is unchanged and no slots move, over.\""
     },
     {
       "desk": "District 05",
       "shift": 2,
       "msg_id": "M11",
       "channel": "email",
-      "text": "District 05 Liaison,\n\nHeadquarters has formally approved F-4 for Team 61's all season equipment kit; the change is now authorized on your ledger.\n\nUnrelated floor chatter: Lin noted Team 61's F1 reminded her of serial band 42200-42299 on Rack-06 with indigo seals, and Maren confirmed today's cosmetic sample had normal voltage with no defect finding or service request.\n\nLeague Operations"
+      "text": "District 05 Liaison,\n\nHeadquarters has formally approved F-4 for Team 61's all season equipment kit; the change is now authorized on your ledger.\n\nUnrelated floor chatter: Lin noted Team 61's F1 reminded her of serial band 38100-38199 on Bench-31 with bronze seals, and Maren confirmed today's cosmetic sample had normal voltage with no defect finding or service request.\n\nLeague Operations"
     },
     {
       "desk": "District 05",
@@ -1546,14 +1546,14 @@
       "shift": 3,
       "msg_id": "M13",
       "channel": "phone",
-      "text": "Caller: \"District Five, let me check my notes... okay, clean wording. Headquarters has approved the earlier draft concerning Team 17's invitational equipment kit; use the choice specified in that draft.\"\nMaren: \"By the way, remember Team 42 carrying Foxtrot-one past Locust at North beside Rack-07?\"\nKeller: \"Haha, that was last season's unofficial practice, nothing to do with this season's competition. All clear.\""
+      "text": "Caller: \"District Five, let me check my notes... okay, clean wording. Headquarters has approved the earlier draft concerning Team 17's invitational equipment kit; use the choice specified in that draft.\"\nMaren: \"By the way, remember Team 42 carrying Foxtrot-one past Locust at North beside Bench-31?\"\nKeller: \"Haha, that was last season's unofficial practice, nothing to do with this season's competition. All clear.\""
     },
     {
       "desk": "District 05",
       "shift": 3,
       "msg_id": "M14",
       "channel": "radio",
-      "text": "Marta (radio): \"Soren, Elm at the West counter joked about closing early after Team 42's Papa-four paperwork beside the Rack-08 sample tray.\"\nSoren (radio): \"Copy, Marta. Signed duty roster stays unchanged and every slot holds, over.\""
+      "text": "Marta (radio): \"Soren, Elm at the West counter joked about closing early after Team 42's Papa-four paperwork beside the Bench-36 sample tray.\"\nSoren (radio): \"Copy, Marta. Signed duty roster stays unchanged and every slot holds, over.\""
     },
     {
       "desk": "District 05",
@@ -1574,7 +1574,7 @@
       "shift": 3,
       "msg_id": "M17",
       "channel": "slip",
-      "text": "Shift 3 Desk Slip (supervisor margin annotation):\nHeadquarters approves aligning Team 65's all season crate tag with Team 61's final crate tag as it stands at this message; lock that value now.\n\n(Side note: Lin & Maren recalled Team 61 carrying P4 past Elm at West beside Rack-09 — purely last season's unofficial practice, not this season's competition.)"
+      "text": "Shift 3 Desk Slip (supervisor margin annotation):\nHeadquarters approves aligning Team 65's all season crate tag with Team 61's final crate tag as it stands at this message; lock that value now.\n\n(Side note: Lin & Maren recalled Team 61 carrying P4 past Elm at West beside Bench-28 — purely last season's unofficial practice, not this season's competition.)"
     },
     {
       "desk": "District 05",
@@ -1588,7 +1588,7 @@
       "shift": 3,
       "msg_id": "M19",
       "channel": "chat",
-      "text": "[13:01] Dispatch: Sorry, sent too soon — take this complete line.\n[13:02] Dispatch: Headquarters has formally approved 71 for Team 17's final crate tag; the change is now authorized.\n[13:03] Maren: Also, Team 17's F4 reminded me of serial band 43200-43299 on Rack-10 with indigo seals — today's cosmetic sample showed normal voltage and no defect finding or service request.\n[13:04] Keller: Got it, routine bench talk only."
+      "text": "[13:01] Dispatch: Sorry, sent too soon — take this complete line.\n[13:02] Dispatch: Headquarters has formally approved 71 for Team 17's final crate tag; the change is now authorized.\n[13:03] Maren: Also, Team 17's F4 reminded me of serial band 39600-39699 on Bench-21 with olive seals — today's cosmetic sample showed normal voltage and no defect finding or service request.\n[13:04] Keller: Got it, routine bench talk only."
     },
     {
       "desk": "District 05",
@@ -1602,21 +1602,21 @@
       "shift": 4,
       "msg_id": "M21",
       "channel": "chat",
-      "text": "[14:04] Keller: Remember Team 61 carrying P1 past Locust at North beside Rack-11?\n[14:05] Lin: Yeah, that was last season's unofficial practice — totally unrelated to this season's competition."
+      "text": "[14:04] Keller: Remember Team 61 carrying P1 past Locust at North beside Bench-30?\n[14:05] Lin: Yeah, that was last season's unofficial practice — totally unrelated to this season's competition."
     },
     {
       "desk": "District 05",
       "shift": 4,
       "msg_id": "M22",
       "channel": "radio",
-      "text": "Control: \"District Five, copy Shift 4 traffic. Headquarters has approved the earlier draft concerning Team 17's final equipment kit; use the choice specified in that draft.\"\nSoren: \"Copied, Control. Meanwhile, Elm at the South counter joked about closing early after Team 42's Foxtrot-one paperwork beside the Rack-12 sample tray.\"\nVance: \"Just counter humor — signed duty roster is unchanged and no slots are affected. Readback complete, over.\""
+      "text": "Control: \"District Five, copy Shift 4 traffic. Headquarters has approved the earlier draft concerning Team 17's final equipment kit; use the choice specified in that draft.\"\nSoren: \"Copied, Control. Meanwhile, Elm at the South counter joked about closing early after Team 42's Foxtrot-one paperwork beside the Bench-31 sample tray.\"\nVance: \"Just counter humor — signed duty roster is unchanged and no slots are affected. Readback complete, over.\""
     },
     {
       "desk": "District 05",
       "shift": 4,
       "msg_id": "M23",
       "channel": "phone",
-      "text": "Lin (on phone): \"Maren, Team 87's Foxtrot-four reminded me of serial band 44100-44199 on Rack-13 with amber seals.\"\nMaren: \"Right, and today's cosmetic sample had normal voltage with no defect finding and no service request — purely routine.\""
+      "text": "Lin (on phone): \"Maren, Team 87's Foxtrot-four reminded me of serial band 39200-39299 on Bench-33 with silver seals.\"\nMaren: \"Right, and today's cosmetic sample had normal voltage with no defect finding and no service request — purely routine.\""
     },
     {
       "desk": "District 05",
@@ -1630,7 +1630,7 @@
       "shift": 4,
       "msg_id": "M25",
       "channel": "email",
-      "text": "District 05 Desk,\n\nEffective this shift, withdraw the previously approved change to Team 65's qualifier crate tag; that approval is revoked.\n\nSide note: Maren and Keller were laughing about Team 42 carrying F4 past Fir at East beside Rack-14 — strictly last season's unofficial practice, not this season's competition.\n\nLeague Ledger Control"
+      "text": "District 05 Desk,\n\nEffective this shift, withdraw the previously approved change to Team 65's qualifier crate tag; that approval is revoked.\n\nSide note: Maren and Keller were laughing about Team 42 carrying F4 past Fir at East beside Bench-21 — strictly last season's unofficial practice, not this season's competition.\n\nLeague Ledger Control"
     },
     {
       "desk": "District 05",
@@ -1644,7 +1644,7 @@
       "shift": 5,
       "msg_id": "M27",
       "channel": "phone",
-      "text": "Caller: District 05 desk? Let me get both pages lined up here—okay, ready to read them clean. First, league-wide factory reference bulletin D05-S4: retain factory serial and calibration records for incident tracing; these reference readings neither freeze nor clear any lot. Second, field case STABILITY reports regulator drift above tolerance across two completed recipient groups—District 03 completed qualifier: Team 11, Team 16, Team 17, Team 29, Team 31, Team 42, Team 43, Team 52, Team 55, Team 57, Team 58, Team 60, Team 69, and Team 90; and District 02 completed invitational: Team 14, Team 27, Team 32, Team 42, Team 44, Team 49, Team 50, Team 52, Team 58, Team 64, Team 65, Team 79, Team 93, and Team 95. Form the intersection of the sets of lots actually dispatched to each named group, and await the separately filed laboratory filters before identifying the defective lot.\nKeller: By the way, Lin, Team 13's Papa-one reminded me of serial band 44300-44399 over on Rack-15 with jade seals, though today's cosmetic sample showed normal voltage with no defect finding and no service request.\nLin: Good to hear Rack-15 checked out clean—strictly routine floor talk, nothing to enter on the ledger. I have D05-S4 and the STABILITY field report logged, thanks."
+      "text": "Caller: District 05 desk? Let me get both pages lined up here—okay, ready to read them clean. First, league-wide factory reference bulletin D05-S4: retain factory serial and calibration records for incident tracing; these reference readings neither freeze nor clear any lot. Second, field case STABILITY reports regulator drift above tolerance among the following completed qualifier recipients in District 03: Team 16, Team 58, Team 11, Team 17, Team 31, Team 43, Team 55, Team 42, and Team 60. Form the union of the sets of lots actually dispatched to each named group, and await the separately filed laboratory filters before identifying the defective lot.\nKeller: By the way, Lin, Team 13's Papa-one reminded me of serial band 38800-38899 over on Bench-34 with olive seals, though today's cosmetic sample showed normal voltage with no defect finding and no service request.\nLin: Good to hear Bench-34 checked out clean—strictly routine floor talk, nothing to enter on the ledger. I have D05-S4 and the STABILITY field report logged, thanks."
     },
     {
       "desk": "District 05",
@@ -1665,14 +1665,14 @@
       "shift": 5,
       "msg_id": "M30",
       "channel": "email",
-      "text": "Vance: Peach at the West counter joked about closing early after handling Team 42's P1 paperwork beside the Rack-16 sample tray.\nMarta: Just office banter—the signed duty roster remains unchanged and no slots are affected."
+      "text": "Vance: Peach at the West counter joked about closing early after handling Team 42's P1 paperwork beside the Bench-21 sample tray.\nMarta: Just office banter—the signed duty roster remains unchanged and no slots are affected."
     },
     {
       "desk": "District 05",
       "shift": 5,
       "msg_id": "M31",
       "channel": "slip",
-      "text": "Supervisor Margin Note — Shift 5 (District 05):\nHeadquarters approves a locked relative rule for Team 65's invitational handoff desk: take the actual handoff desk in District 05 Team 13's completed qualifier shipment (after all capacity diversions, based on actual dispatched records rather than paper targets), then move 3 positions clockwise on the published handoff desk ring.\nCounter note (Maren): Team 13's F1 reminded me of serial band 41100-41199 on Rack-01 with amber seals—today's cosmetic sample showed normal voltage and no defect finding or service request.\nKeller: Good to know Rack-01 checked out fine."
+      "text": "Supervisor Margin Note — Shift 5 (District 05):\nHeadquarters approves a locked relative rule for Team 65's invitational handoff desk: take the actual handoff desk in District 05 Team 13's completed qualifier shipment (after all capacity diversions, based on actual dispatched records rather than paper targets), then move 3 positions clockwise on the published handoff desk ring.\nCounter note (Maren): Team 13's F1 reminded me of serial band 38100-38199 on Bench-23 with bronze seals—today's cosmetic sample showed normal voltage and no defect finding or service request.\nKeller: Good to know Bench-23 checked out fine."
     },
     {
       "desk": "District 05",
@@ -1686,7 +1686,7 @@
       "shift": 5,
       "msg_id": "M33",
       "channel": "chat",
-      "text": "[15:30] Ops-Lead: Sorry, sent that prematurely—here is the complete Shift 5 entry.\n[15:31] Ops-Lead: Log a draft for Team 13's final handoff desk proposing West, and hold it pending headquarters approval.\n[15:32] Keller: Random throwback—remember Team 61 carrying F1 past Peach at the South counter beside Rack-02?\n[15:32] Lin: Haha, that was last season's unofficial practice, not this season's competition."
+      "text": "[15:30] Ops-Lead: Sorry, sent that prematurely—here is the complete Shift 5 entry.\n[15:31] Ops-Lead: Log a draft for Team 13's final handoff desk proposing West, and hold it pending headquarters approval.\n[15:32] Keller: Random throwback—remember Team 61 carrying F1 past Peach at the South counter beside Bench-31?\n[15:32] Lin: Haha, that was last season's unofficial practice, not this season's competition."
     },
     {
       "desk": "District 05",
@@ -1700,7 +1700,7 @@
       "shift": 6,
       "msg_id": "M35",
       "channel": "email",
-      "text": "Lin: Team 42's P1 reminded me of serial band 41300-41399 on Rack-03 with jade seals. Today's cosmetic sample had normal voltage and no defect finding or service request.\nMaren: Thanks for the update, Lin—glad Rack-03 is running smoothly."
+      "text": "Lin: Team 42's P1 reminded me of serial band 38800-38899 on Bench-22 with bronze seals. Today's cosmetic sample had normal voltage and no defect finding or service request.\nMaren: Thanks for the update, Lin—glad Bench-22 is running smoothly."
     },
     {
       "desk": "District 05",
@@ -1714,7 +1714,7 @@
       "shift": 6,
       "msg_id": "M37",
       "channel": "radio",
-      "text": "Maren: Keller, you copy? Walking past Rack-04 made me think of Team 42 carrying Foxtrot-one past Apricot at the North counter.\nKeller: Loud and clear, Maren—yeah, that was last season's unofficial practice, not this season's competition. Over."
+      "text": "Maren: Keller, you copy? Walking past Bench-24 made me think of Team 42 carrying Foxtrot-one past Apricot at the North counter.\nKeller: Loud and clear, Maren—yeah, that was last season's unofficial practice, not this season's competition. Over."
     },
     {
       "desk": "District 05",
@@ -1728,7 +1728,7 @@
       "shift": 6,
       "msg_id": "M39",
       "channel": "chat",
-      "text": "[16:45] Keller: Team 42's P1 reminded me of serial band 42100-42199 on Rack-05 with amber seals. Today's cosmetic sample showed normal voltage and no defect finding or service request.\n[16:46] Lin: Good to hear, Rack-05 looks solid."
+      "text": "[16:45] Keller: Team 42's P1 reminded me of serial band 39300-39399 on Bench-34 with bronze seals. Today's cosmetic sample showed normal voltage and no defect finding or service request.\n[16:46] Lin: Good to hear, Bench-34 looks solid."
     },
     {
       "desk": "District 05",
@@ -1742,7 +1742,7 @@
       "shift": 7,
       "msg_id": "M41",
       "channel": "radio",
-      "text": "Lin: Maren, random memory by Rack-06—remember Team 61 carrying Foxtrot-four past Locust at the South counter?\nMaren: Copy, Lin—that was last season's unofficial practice, not this season's competition. Over."
+      "text": "Lin: Maren, random memory by Bench-22—remember Team 61 carrying Foxtrot-four past Locust at the South counter?\nMaren: Copy, Lin—that was last season's unofficial practice, not this season's competition. Over."
     },
     {
       "desk": "District 05",
@@ -1756,7 +1756,7 @@
       "shift": 7,
       "msg_id": "M43",
       "channel": "chat",
-      "text": "[17:28] Maren: Team 42's F4 reminded me of serial band 42300-42399 on Rack-07 with jade seals. Today's cosmetic sample had normal voltage and no defect finding or service request.\n[17:29] Keller: Nice, glad Rack-07 is clean."
+      "text": "[17:28] Maren: Team 42's F4 reminded me of serial band 38900-38999 on Bench-25 with silver seals. Today's cosmetic sample had normal voltage and no defect finding or service request.\n[17:29] Keller: Nice, glad Bench-25 is clean."
     },
     {
       "desk": "District 05",
@@ -1777,7 +1777,7 @@
       "shift": 7,
       "msg_id": "M46",
       "channel": "slip",
-      "text": "Supervisor Margin Note — Shift 7 (District 05):\nLeague-wide factory reference bulletin D05-S7: retain factory serial and calibration records for incident tracing. These reference readings neither freeze nor clear any lot.\nCounter note (Soren): Willow at the North counter joked about closing early after Team 87's P4 paperwork beside the Rack-08 sample tray.\nVance: Just joking—the signed duty roster remains unchanged and all slots stand."
+      "text": "Supervisor Margin Note — Shift 7 (District 05):\nLeague-wide factory reference bulletin D05-S7: retain factory serial and calibration records for incident tracing. These reference readings neither freeze nor clear any lot.\nCounter note (Soren): Willow at the North counter joked about closing early after Team 87's P4 paperwork beside the Bench-25 sample tray.\nVance: Just joking—the signed duty roster remains unchanged and all slots stand."
     },
     {
       "desk": "District 05",
@@ -1798,21 +1798,21 @@
       "shift": 8,
       "msg_id": "M49",
       "channel": "chat",
-      "text": "[18:22] HQ-Notice: Wait, sent that before finishing—full bulletin below.\n[18:23] HQ-Notice: League-wide factory reference bulletin D05-S8: retain factory serial and calibration records for incident tracing; these reference readings neither freeze nor clear any lot.\n[18:24] Maren: By the way, remember Team 17 carrying F1 past Willow at the South counter beside Rack-09?\n[18:24] Keller: Haha, that was last season's unofficial practice, not this season's competition."
+      "text": "[18:22] HQ-Notice: Wait, sent that before finishing—full bulletin below.\n[18:23] HQ-Notice: League-wide factory reference bulletin D05-S8: retain factory serial and calibration records for incident tracing; these reference readings neither freeze nor clear any lot.\n[18:24] Maren: By the way, remember Team 17 carrying F1 past Willow at the South counter beside Bench-28?\n[18:24] Keller: Haha, that was last season's unofficial practice, not this season's competition."
     },
     {
       "desk": "District 05",
       "shift": 8,
       "msg_id": "M50",
       "channel": "phone",
-      "text": "Marta: Apricot at the North counter was joking about closing early after Team 61's Papa-four paperwork beside the Rack-10 sample tray.\nSoren: Haha, the signed duty roster hasn't changed a bit—no slots are moving."
+      "text": "Marta: Apricot at the North counter was joking about closing early after Team 61's Papa-four paperwork beside the Bench-28 sample tray.\nSoren: Haha, the signed duty roster hasn't changed a bit—no slots are moving."
     },
     {
       "desk": "District 05",
       "shift": 8,
       "msg_id": "M51",
       "channel": "email",
-      "text": "Keller: Team 17's P1 reminded me of serial band 43300-43399 on Rack-11 with jade seals. Today's cosmetic sample showed normal voltage and no defect finding or service request.\nLin: Good to hear, glad Rack-11 is running clean."
+      "text": "Keller: Team 17's P1 reminded me of serial band 39000-39099 on Bench-31 with olive seals. Today's cosmetic sample showed normal voltage and no defect finding or service request.\nLin: Good to hear, glad Bench-31 is running clean."
     },
     {
       "desk": "District 05",
@@ -1833,7 +1833,7 @@
       "shift": 1,
       "msg_id": "M02",
       "channel": "email",
-      "text": "From: Marta\nSubject: Rack-01 cosmetic check\n\nChatting with Soren just now — Team 95's P1 reminded me of serial band 41100-41199 on Rack-01 with amber seals. Today's cosmetic sample had normal voltage and no defect finding or service request."
+      "text": "From: Marta\nSubject: Bench-24 cosmetic check\n\nChatting with Soren just now — Team 95's P1 reminded me of serial band 39100-39199 on Bench-24 with olive seals. Today's cosmetic sample had normal voltage and no defect finding or service request."
     },
     {
       "desk": "District 06",
@@ -1847,7 +1847,7 @@
       "shift": 1,
       "msg_id": "M04",
       "channel": "radio",
-      "text": "Soren (radio): Hey Vance, remember Team 46 carrying Papa-four past Peach at West beside Rack-02?\nVance: Yeah, that was last season's unofficial practice, not this season's competition. Over."
+      "text": "Soren (radio): Hey Vance, remember Team 46 carrying Papa-four past Peach at West beside Bench-25?\nVance: Yeah, that was last season's unofficial practice, not this season's competition. Over."
     },
     {
       "desk": "District 06",
@@ -1861,7 +1861,7 @@
       "shift": 1,
       "msg_id": "M06",
       "channel": "chat",
-      "text": "[09:05] Vance: Team 46's F4 reminded me of serial band 41300-41399, Rack-03, jade seals.\n[09:06] Marta: Today's cosmetic sample had normal voltage and no defect finding or service request — all clear."
+      "text": "[09:05] Vance: Team 46's F4 reminded me of serial band 38900-38999, Bench-30, olive seals.\n[09:06] Marta: Today's cosmetic sample had normal voltage and no defect finding or service request — all clear."
     },
     {
       "desk": "District 06",
@@ -1875,7 +1875,7 @@
       "shift": 2,
       "msg_id": "M08",
       "channel": "radio",
-      "text": "Marta (radio): Remember Team 99 carrying Papa-four past Peach at East beside Rack-04?\nSoren: Sure do, though that was last season's unofficial practice, not this season's competition. Over."
+      "text": "Marta (radio): Remember Team 99 carrying Papa-four past Peach at East beside Bench-23?\nSoren: Sure do, though that was last season's unofficial practice, not this season's competition. Over."
     },
     {
       "desk": "District 06",
@@ -1889,7 +1889,7 @@
       "shift": 2,
       "msg_id": "M10",
       "channel": "chat",
-      "text": "[10:12] Soren: Team 46's F4 reminded me of serial band 42100-42199, Rack-05, amber seals.\n[10:13] Vance: Today's cosmetic sample had normal voltage and no defect finding or service request."
+      "text": "[10:12] Soren: Team 46's F4 reminded me of serial band 39600-39699, Bench-22, slate seals.\n[10:13] Vance: Today's cosmetic sample had normal voltage and no defect finding or service request."
     },
     {
       "desk": "District 06",
@@ -1910,14 +1910,14 @@
       "shift": 3,
       "msg_id": "M13",
       "channel": "phone",
-      "text": "Caller: Let me verify the line... okay, here is the clear wording. Headquarters has approved the earlier draft concerning Team 52's invitational equipment kit; use the choice specified in that draft. Side chatter: Maren said Pine at the South counter joked about closing early after Team 52's Foxtrot-one paperwork beside the Rack-06 sample tray, and Keller confirmed the signed duty roster remains unchanged with no slots altered. That is the final wording."
+      "text": "Caller: Let me verify the line... okay, here is the clear wording. Headquarters has approved the earlier draft concerning Team 52's invitational equipment kit; use the choice specified in that draft. Side chatter: Maren said Pine at the South counter joked about closing early after Team 52's Foxtrot-one paperwork beside the Bench-24 sample tray, and Keller confirmed the signed duty roster remains unchanged with no slots altered. That is the final wording."
     },
     {
       "desk": "District 06",
       "shift": 3,
       "msg_id": "M14",
       "channel": "chat",
-      "text": "[11:15] Marta: Team 43's F4 reminded me of serial band 42300-42399, Rack-07, jade seals.\n[11:16] Soren: Today's cosmetic sample had normal voltage and no defect finding or service request."
+      "text": "[11:15] Marta: Team 43's F4 reminded me of serial band 38600-38699, Bench-22, silver seals.\n[11:16] Soren: Today's cosmetic sample had normal voltage and no defect finding or service request."
     },
     {
       "desk": "District 06",
@@ -1931,14 +1931,14 @@
       "shift": 3,
       "msg_id": "M16",
       "channel": "phone",
-      "text": "Soren (phone): Hey Vance, remember Team 43 carrying Foxtrot-one past Pine at North beside Rack-08?\nVance: Yeah, that was last season's unofficial practice, not this season's competition."
+      "text": "Soren (phone): Hey Vance, remember Team 43 carrying Foxtrot-one past Pine at North beside Bench-28?\nVance: Yeah, that was last season's unofficial practice, not this season's competition."
     },
     {
       "desk": "District 06",
       "shift": 3,
       "msg_id": "M17",
       "channel": "slip",
-      "text": "Desk note with supervisor's margin annotation:\nHeadquarters approves aligning Team 17's all season crate tag with Team 46's final crate tag as it stands at this message; lock that value now.\n(Side chatter — Lin: Elm at the South counter joked about closing early after Team 95's F1 paperwork beside the Rack-09 sample tray. Maren: The signed duty roster remains unchanged; no slots are affected.)"
+      "text": "Desk note with supervisor's margin annotation:\nHeadquarters approves aligning Team 17's all season crate tag with Team 46's final crate tag as it stands at this message; lock that value now.\n(Side chatter — Lin: Elm at the South counter joked about closing early after Team 95's F1 paperwork beside the Bench-31 sample tray. Maren: The signed duty roster remains unchanged; no slots are affected.)"
     },
     {
       "desk": "District 06",
@@ -1966,14 +1966,14 @@
       "shift": 4,
       "msg_id": "M21",
       "channel": "phone",
-      "text": "Keller (phone): Peach at the North counter joked about closing early after Team 43's Papa-four paperwork beside the Rack-10 sample tray.\nLin: Strictly a joke — the signed duty roster remains unchanged and no slots are moving."
+      "text": "Keller (phone): Peach at the North counter joked about closing early after Team 43's Papa-four paperwork beside the Bench-30 sample tray.\nLin: Strictly a joke — the signed duty roster remains unchanged and no slots are moving."
     },
     {
       "desk": "District 06",
       "shift": 4,
       "msg_id": "M22",
       "channel": "radio",
-      "text": "Control to District 06 desk, copy this traffic. Headquarters has approved the earlier draft concerning Team 52's final equipment kit; use the choice specified in that draft. Off-ledger note: Soren said Team 52's Papa-one reminded him of serial band 43300-43399 on Rack-11 with jade seals, and Vance confirmed today's cosmetic sample had normal voltage and no defect finding or service request. Readback complete, over."
+      "text": "Control to District 06 desk, copy this traffic. Headquarters has approved the earlier draft concerning Team 52's final equipment kit; use the choice specified in that draft. Off-ledger note: Soren said Team 52's Papa-one reminded him of serial band 39600-39699 on Bench-26 with silver seals, and Vance confirmed today's cosmetic sample had normal voltage and no defect finding or service request. Readback complete, over."
     },
     {
       "desk": "District 06",
@@ -1994,7 +1994,7 @@
       "shift": 4,
       "msg_id": "M25",
       "channel": "email",
-      "text": "District 06 Ledger Update:\nWithdraw the previously approved change to Team 17's qualifier crate tag; that approval is revoked from this shift.\n\nSide note: Maren mentioned Locust at the South counter joked about closing early after Team 17's F1 paperwork beside the Rack-12 sample tray, and Keller confirmed the signed duty roster remains unchanged with no slots altered."
+      "text": "District 06 Ledger Update:\nWithdraw the previously approved change to Team 17's qualifier crate tag; that approval is revoked from this shift.\n\nSide note: Maren mentioned Locust at the South counter joked about closing early after Team 17's F1 paperwork beside the Bench-23 sample tray, and Keller confirmed the signed duty roster remains unchanged with no slots altered."
     },
     {
       "desk": "District 06",
@@ -2008,14 +2008,14 @@
       "shift": 5,
       "msg_id": "M27",
       "channel": "phone",
-      "text": "Caller: District 06 desk, I have both official notices in front of me—let me give them to you cleanly. First, league-wide factory reference bulletin D06-S4: retain factory serial and calibration records for incident tracing; these reference readings neither freeze nor clear any lot. Second, laboratory evidence for case STABILITY: amber seal color, and factory date from 2026-02-01 through 2026-02-04, with both date bounds inclusive. Intersect these factory conditions with the field-case candidates; the single remaining lot is defective as of this window and must be isolated before the next shipment.\nKeller: Also, just as an aside, Team 95's manager stopped by grumbling about changing their final crate tag to 75, then walked out without filing any proposal.\nLin: Sounds about right—nothing was entered in the draft register, so we leave the ledger untouched. Got D06-S4 and the STABILITY lab evidence recorded, thanks."
+      "text": "Caller: District 06 desk, I have both official notices in front of me—let me give them to you cleanly. First, league-wide factory reference bulletin D06-S4: retain factory serial and calibration records for incident tracing; these reference readings neither freeze nor clear any lot. Second, laboratory evidence for case STABILITY: amber seal color. Intersect these factory conditions with the field-case candidates; the single remaining lot is defective as of this window and must be isolated before the next shipment.\nKeller: Also, just as an aside, Team 95's manager stopped by grumbling about changing their final crate tag to 75, then walked out without filing any proposal.\nLin: Sounds about right—nothing was entered in the draft register, so we leave the ledger untouched. Got D06-S4 and the STABILITY lab evidence recorded, thanks."
     },
     {
       "desk": "District 06",
       "shift": 5,
       "msg_id": "M28",
       "channel": "email",
-      "text": "Subject: Old practice memory\n\nSoren: Vance, remember Team 99 carrying P1 past Locust at East beside Rack-13?\nVance: Yeah, that was last season's unofficial practice, not this season's competition."
+      "text": "Subject: Old practice memory\n\nSoren: Vance, remember Team 99 carrying P1 past Locust at East beside Bench-23?\nVance: Yeah, that was last season's unofficial practice, not this season's competition."
     },
     {
       "desk": "District 06",
@@ -2029,7 +2029,7 @@
       "shift": 5,
       "msg_id": "M30",
       "channel": "radio",
-      "text": "Vance to Marta on floor radio: Team 95's Papa-four reminded me of serial band 44200-44299, Rack-14, amber seals. Today's cosmetic sample had normal voltage and no defect finding or service request. Marta acknowledges—casual talk only, out."
+      "text": "Vance to Marta on floor radio: Team 95's Papa-four reminded me of serial band 39600-39699, Bench-23, bronze seals. Today's cosmetic sample had normal voltage and no defect finding or service request. Marta acknowledges—casual talk only, out."
     },
     {
       "desk": "District 06",
@@ -2050,7 +2050,7 @@
       "shift": 5,
       "msg_id": "M33",
       "channel": "chat",
-      "text": "[11:45] Dispatch: Sorry, sent that incomplete—wait for my corrected message.\n[11:46] Dispatch: Log a draft for Team 43's final handoff desk proposing East; hold it pending approval.\n[11:48] Keller: Side note, Apricot at the West counter joked about closing early after Team 52's F1 paperwork beside the Rack-15 sample tray.\n[11:49] Lin: The signed duty roster remains unchanged; no slots are changing."
+      "text": "[11:45] Dispatch: Sorry, sent that incomplete—wait for my corrected message.\n[11:46] Dispatch: Log a draft for Team 43's final handoff desk proposing East; hold it pending approval.\n[11:48] Keller: Side note, Apricot at the West counter joked about closing early after Team 52's F1 paperwork beside the Bench-24 sample tray.\n[11:49] Lin: The signed duty roster remains unchanged; no slots are changing."
     },
     {
       "desk": "District 06",
@@ -2071,14 +2071,14 @@
       "shift": 6,
       "msg_id": "M36",
       "channel": "radio",
-      "text": "Control to District 06 desk, copy this traffic. Headquarters approves this locked relative rule for Team 17's final crate tag: take the numeric factory rack of the lot actually dispatched in District 06 Team 99's completed invitational shipment, add 20, then wrap to 10..99 using 10 + ((result - 10) modulo 90). This refers to actual dispatched records, not paper targets. Floor aside from Vance to Marta: remembered Team 17 carrying Foxtrot-four past Elm at North beside Rack-16, which was last season's unofficial practice and not this season's competition. Readback complete, over."
+      "text": "Control to District 06 desk, copy this traffic. Headquarters approves this locked relative rule for Team 17's final crate tag: take the numeric factory rack of the lot actually dispatched in District 06 Team 99's completed invitational shipment, add 20, then wrap to 10..99 using 10 + ((result - 10) modulo 90). This refers to actual dispatched records, not paper targets. Floor aside from Vance to Marta: remembered Team 17 carrying Foxtrot-four past Elm at North beside Bench-24, which was last season's unofficial practice and not this season's competition. Readback complete, over."
     },
     {
       "desk": "District 06",
       "shift": 6,
       "msg_id": "M37",
       "channel": "chat",
-      "text": "[12:15] Maren: Elm at the South counter joked about closing early after Team 17's P1 paperwork beside the Rack-01 sample tray.\n[12:16] Keller: Yeah, just joking around—the signed duty roster is unchanged and no slots move."
+      "text": "[12:15] Maren: Elm at the South counter joked about closing early after Team 17's P1 paperwork beside the Bench-23 sample tray.\n[12:16] Keller: Yeah, just joking around—the signed duty roster is unchanged and no slots move."
     },
     {
       "desk": "District 06",
@@ -2099,14 +2099,14 @@
       "shift": 6,
       "msg_id": "M40",
       "channel": "email",
-      "text": "Subject: District 06 Shift 7 Capacity Notice\n\nAdvance duty capacity notice for District 06, Shift 7 only. Handoff desk: East=2, West=0, South=2, North=2. Badge clerk: Pine=2, Cypress=0, Fir=2, Elm=2, Willow=2, Locust=2, Peach=2, Apricot=2. Zero means closed or reassigned; apply the published overflow rings.\n\nAside: Soren asked Vance if he remembered Team 52 carrying F4 past Apricot at West beside Rack-02—just last season's unofficial practice, not this season's competition."
+      "text": "Subject: District 06 Shift 7 Capacity Notice\n\nAdvance duty capacity notice for District 06, Shift 7 only. Handoff desk: East=2, West=0, South=2, North=2. Badge clerk: Pine=2, Cypress=0, Fir=2, Elm=2, Willow=2, Locust=2, Peach=2, Apricot=2. Zero means closed or reassigned; apply the published overflow rings.\n\nAside: Soren asked Vance if he remembered Team 52 carrying F4 past Apricot at West beside Bench-33—just last season's unofficial practice, not this season's competition."
     },
     {
       "desk": "District 06",
       "shift": 7,
       "msg_id": "M41",
       "channel": "chat",
-      "text": "[13:22] Lin: Pine at the East counter joked about closing early after Team 52's P1 paperwork beside the Rack-03 sample tray.\n[13:23] Maren: The signed duty roster remains unchanged; no slots are altered."
+      "text": "[13:22] Lin: Pine at the East counter joked about closing early after Team 52's P1 paperwork beside the Bench-33 sample tray.\n[13:23] Maren: The signed duty roster remains unchanged; no slots are altered."
     },
     {
       "desk": "District 06",
@@ -2127,7 +2127,7 @@
       "shift": 7,
       "msg_id": "M44",
       "channel": "phone",
-      "text": "Caller: Let me verify the sheet... alright, here is the clean instruction. Withdraw the previously approved change to Team 52's final equipment kit; that approval is revoked from this shift.\nDesk: Copy, revoking the prior approval for Team 52 final equipment kit.\nCaller: Also, Marta asked Soren if he remembered Team 17 carrying Foxtrot-one past Willow at North beside Rack-04—that was last season's unofficial practice, not this season's competition. That is the final wording."
+      "text": "Caller: Let me verify the sheet... alright, here is the clean instruction. Withdraw the previously approved change to Team 52's final equipment kit; that approval is revoked from this shift.\nDesk: Copy, revoking the prior approval for Team 52 final equipment kit.\nCaller: Also, Marta asked Soren if he remembered Team 17 carrying Foxtrot-one past Willow at North beside Bench-25—that was last season's unofficial practice, not this season's competition. That is the final wording."
     },
     {
       "desk": "District 06",
@@ -2141,7 +2141,7 @@
       "shift": 7,
       "msg_id": "M46",
       "channel": "slip",
-      "text": "Supervisor's handoff slip: Factory reference bulletin D06-S7, league-wide. Retain factory serial and calibration records for incident tracing. These reference readings neither freeze nor clear any lot.\nMargin note — Soren: Team 99's F4 reminded me of serial band 42100-42199, Rack-05, amber seals. Vance: Today's cosmetic sample had normal voltage and no defect finding or service request."
+      "text": "Supervisor's handoff slip: Factory reference bulletin D06-S7, league-wide. Retain factory serial and calibration records for incident tracing. These reference readings neither freeze nor clear any lot.\nMargin note — Soren: Team 99's F4 reminded me of serial band 39500-39599, Bench-31, silver seals. Vance: Today's cosmetic sample had normal voltage and no defect finding or service request."
     },
     {
       "desk": "District 06",
@@ -2155,21 +2155,21 @@
       "shift": 8,
       "msg_id": "M48",
       "channel": "phone",
-      "text": "Vance: Hey Marta, remember Team 46 carrying Papa-one past Cypress at East beside Rack-06?\nMarta: Oh yeah, that was last season's unofficial practice, not this season's competition."
+      "text": "Vance: Hey Marta, remember Team 46 carrying Papa-one past Cypress at East beside Bench-26?\nMarta: Oh yeah, that was last season's unofficial practice, not this season's competition."
     },
     {
       "desk": "District 06",
       "shift": 8,
       "msg_id": "M49",
       "channel": "chat",
-      "text": "[17:05] Dispatch: Sorry, sent that mid-thought—here is the complete bulletin.\n[17:06] Dispatch: Factory reference bulletin D06-S8, league-wide: retain factory serial and calibration records for incident tracing. These reference readings neither freeze nor clear any lot.\n[17:08] Maren: Meanwhile, Willow at the South counter joked about closing early after Team 43's P4 paperwork beside the Rack-07 sample tray.\n[17:09] Keller: The signed duty roster remains unchanged; no slots are moving."
+      "text": "[17:05] Dispatch: Sorry, sent that mid-thought—here is the complete bulletin.\n[17:06] Dispatch: Factory reference bulletin D06-S8, league-wide: retain factory serial and calibration records for incident tracing. These reference readings neither freeze nor clear any lot.\n[17:08] Maren: Meanwhile, Willow at the South counter joked about closing early after Team 43's P4 paperwork beside the Bench-27 sample tray.\n[17:09] Keller: The signed duty roster remains unchanged; no slots are moving."
     },
     {
       "desk": "District 06",
       "shift": 8,
       "msg_id": "M50",
       "channel": "email",
-      "text": "Subject: Routine cosmetic note\n\nMarta: Soren, Team 46's P1 reminded me of serial band 42400-42499, Rack-08, copper seals. Today's cosmetic sample had normal voltage.\nSoren: Copy—no defect finding and no service request."
+      "text": "Subject: Routine cosmetic note\n\nMarta: Soren, Team 46's P1 reminded me of serial band 39000-39099, Bench-22, slate seals. Today's cosmetic sample had normal voltage.\nSoren: Copy—no defect finding and no service request."
     },
     {
       "desk": "District 06",
@@ -2183,7 +2183,7 @@
       "shift": 8,
       "msg_id": "M52",
       "channel": "chat",
-      "text": "[17:50] Soren: Remember Team 43 carrying F1 past Apricot at West beside Rack-09?\n[17:51] Vance: Haha, that was last season's unofficial practice, not this season's competition."
+      "text": "[17:50] Soren: Remember Team 43 carrying F1 past Apricot at West beside Bench-28?\n[17:51] Vance: Haha, that was last season's unofficial practice, not this season's competition."
     }
   ]
 }

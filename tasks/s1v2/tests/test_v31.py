@@ -28,7 +28,7 @@ class CausalTests(unittest.TestCase):
     def test_forensics_requires_dispatch_intersection(self):
         c = Circuit(); _, _, faults, states = c.canonical()
         fields = {}
-        targets = dict(HARMONIC="P4-L1", REGULATOR="F1-L1", STABILITY="P1-L1")
+        targets = dict(HARMONIC="P4-L1", REGULATOR="F4-L3", STABILITY="F4-L4")
         for d in c.districts.values():
             for m in d.messages:
                 for op in m.operations:
@@ -41,7 +41,7 @@ class CausalTests(unittest.TestCase):
                         continue
                     f = op["filters"]
                     matches = {l["lot_id"] for l in c.bundle["lots"] if l["seal_color"] == f["seal_color"]
-                        and f["factory_date_min"] <= l["factory_date"] <= f["factory_date_max"]}
+                        and f.get("factory_date_min","") <= l["factory_date"] <= f.get("factory_date_max","9999")}
                     self.assertGreaterEqual(len(matches), 3)
                     self.assertGreaterEqual(len({l.split("-")[0] for l in matches}), 2)
                     field = fields[op["case"]]
@@ -49,6 +49,7 @@ class CausalTests(unittest.TestCase):
                     groups = [{v[4] for t in s["teams"] if (v := states[turn-1][s["desk"]]["actual"][s["phase"]].get(t))}
                               for s in field["sources"]]
                     candidates = set.intersection(*groups) if field["relation"] == "intersection" else set.union(*groups)
+                    self.assertGreaterEqual(len(candidates),3)
                     self.assertEqual(matches & candidates, {targets[op["case"]]})
                     self.assertEqual(faults[targets[op["case"]]], turn)
 
@@ -100,7 +101,7 @@ class CausalTests(unittest.TestCase):
                     v[1] = "11" if v[1] == "10" else "10"
                 c.submission(t,f)
             r = c.score(c.receipts)["turns"][target-1]
-            self.assertEqual(r["hits"],r["units"]-1)
+            self.assertAlmostEqual(r["hits"],r["units"]-(.4 if shift==8 else 1))
 
 
 class FenceTests(unittest.TestCase):

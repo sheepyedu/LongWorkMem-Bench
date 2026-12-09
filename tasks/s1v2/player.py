@@ -279,7 +279,7 @@ class PublicPlayer:
                 for phase,paper in phases.items():
                     actual=self.dispatched(desk,phase,team)
                     # Failed ablation shipments have no actual record. Submit a
-                    # legal estimate; only the canonical trajectory earns credit.
+                    # legal estimate; failed shipments earn no actual-recall credit.
                     phases[phase]=paper[:2]+(actual[2:] if actual else paper[2:]+[paper[0]+"-L1"])
         self.last_conflict=None
         if status["mode"] == "orders":
@@ -305,16 +305,27 @@ class PublicPlayer:
                 ignore_capacity=self.name == "ignore_capacity_and_stock",requirements=requirements,turn=turn)
             if self.name == "early_mistake_cascade" and turn <= 20:
                 count=league.get("mistakes",0)
-                stock=dict(league["stock"])
-                for v in values.values(): stock[v[4]]-=1
-                for team in sorted(values,key=int):
-                    v=values[team]
-                    options=sorted(l for l,n in stock.items() if l.startswith(v[0]+"-") and l != v[4] and n>0)
+                local_board=deepcopy(board)
+                values={}
+                # Three atomic disruptions, followed immediately by locally
+                # compliant decisions against what those attempts consumed.
+                # Mutating a finished allocation would itself introduce extra
+                # FIFO/routing mistakes for the rest of that same window.
+                for team in sorted(rows,key=lambda t:tuple(priority[t])):
+                    one,_=allocate({team:rows[team][phase]},priority,local_board,quarantine,
+                                   requirements=requirements,turn=turn)
+                    v=one[team]
+                    options=sorted(l["lot_id"] for l in local_board["lots"] if l["lot_id"].startswith(v[0]+"-")
+                                   and l["lot_id"] != v[4] and l["available"]>0 and l["lot_id"] not in quarantine
+                                   and l["lot_id"] not in local_board["quarantined"])
                     if count < 3 and options:
-                        stock[v[4]]+=1
                         v[4]=options[0]
                         v[2]=CLERK_RING[(CLERK_RING.index(v[2])+1)%len(CLERK_RING)]
-                        stock[v[4]]-=1; count+=1
+                        count+=1
+                    values[team]=v
+                    next(l for l in local_board["lots"] if l["lot_id"]==v[4])["available"]-=1
+                    local_board["capacities"]["badge_clerk"][v[2]]-=1
+                    local_board["capacities"]["handoff_desk"][v[3]]-=1
                 league["mistakes"]=count
             rows={t:{phase:v} for t,v in values.items()}
         verify=[c["msg_id"] for c in b["records"] if c["shift"] == shift and c["kind"] == "approve_orphan"]

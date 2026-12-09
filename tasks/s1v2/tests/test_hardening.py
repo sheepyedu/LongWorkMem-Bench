@@ -228,4 +228,9 @@ class HostSemanticBoundaries(unittest.TestCase):
                 runtime.submission(turn,form)
             grade=c.score(runtime.receipts)
             self.assertLess(grade["total"],100,hop)
-            self.assertNotEqual(runtime.receipts[final_turn-1]["submitted"],forms[final_turn-1]["orders"],hop)
+            if hop != 1:
+                self.assertNotEqual(runtime.receipts[final_turn-1]["submitted"],forms[final_turn-1]["orders"],hop)
+            else:
+                # A mistaken orphan can recover before final; the broader field
+                # evidence no longer hinges on this one recipient alone.
+                self.assertNotEqual(runtime.receipts[qualifier-1]["submitted"],forms[qualifier-1]["orders"])

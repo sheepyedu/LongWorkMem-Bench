@@ -57,8 +57,9 @@ class JointAuditTests(unittest.TestCase):
                 c.submission(turn,form)
             score = c.score(c.receipts)
             row = score['turns'][target-1]
-            self.assertEqual(row['hits'],row['units']-1,index)
-            self.assertAlmostEqual(row['loss'],14/6/row['units'],places=7)
+            weight = .4 if index < 2 else .6
+            self.assertAlmostEqual(row['hits'],row['units']-weight)
+            self.assertAlmostEqual(row['loss'],14/6/row['units']*weight,places=7)
             self.assertEqual(score['shipment_points'],64)
 
 
@@ -109,7 +110,7 @@ class FrozenInstanceTests(unittest.TestCase):
     def test_void_orphans_preserve_sync_sources_and_change_authority(self):
         c = Circuit()
         _,_,faults,states = c.canonical()
-        self.assertEqual(set(faults),{'P4-L1','F1-L1','P1-L1'})
+        self.assertEqual(set(faults),{'P4-L1','F4-L3','F4-L4'})
         for district,d in c.districts.items():
             orphan = next(x for x in d.commands if x.shift == 1 and x.kind == 'approve_orphan')
             self.assertEqual(orphan.msg_id,'M05')
@@ -141,18 +142,19 @@ class FrozenInstanceTests(unittest.TestCase):
 
     def test_compact_stock_has_clean_oracle_margin(self):
         c = Circuit(); _,_,_,states = c.canonical()
-        for kit,minimum in (('P1',8),('F1',11)):
+        for kit,minimum in (('P1',16),('F1',16)):
             self.assertEqual([l['available'] for l in c.bundle['lots'] if l['kit'] == kit],[12,8,8,22])
             self.assertEqual(min(s['_league']['stock'][kit+'-L4'] for s in states),minimum)
         self.assertEqual(WEIGHTS,{4:14,5:22,7:28})
 
     def test_four_budget_presets_configure_manifest_and_replay(self):
-        self.assertEqual(DEFAULT_NOTE_BUDGET,'squeeze')
+        self.assertEqual(DEFAULT_NOTE_BUDGET,'free')
         self.assertEqual(NOTE_BUDGETS,{
-            'squeeze':dict(max_keys=7,max_key_chars=3000,max_total_chars=10800),
-            'tight':dict(max_keys=8,max_key_chars=4000,max_total_chars=14100),
-            'target':dict(max_keys=8,max_key_chars=5000,max_total_chars=16900),
-            'loose_120':dict(max_keys=8,max_key_chars=10000,max_total_chars=49100)})
+            'free':dict(max_keys=64,max_key_chars=200000,max_total_chars=1000000),
+            'squeeze':dict(max_keys=64,max_key_chars=200000,max_total_chars=10800),
+            'tight':dict(max_keys=64,max_key_chars=200000,max_total_chars=14100),
+            'target':dict(max_keys=64,max_key_chars=200000,max_total_chars=16900),
+            'loose_120':dict(max_keys=64,max_key_chars=200000,max_total_chars=49100)})
         with TemporaryDirectory() as tmp:
             for budget,limits in NOTE_BUDGETS.items():
                 run = Path(tmp)/budget
@@ -163,7 +165,7 @@ class FrozenInstanceTests(unittest.TestCase):
                 self.assertEqual(meta['note_budget'],budget)
                 self.assertEqual(meta['note_limits'],limits)
                 for key,value in (('material',S1V2_MATERIAL),('scoring',S1V2_SCORING),('interface',S1V2_INTERFACE)):
-                    self.assertTrue(value.endswith('/3.2'))
+                    self.assertTrue(value.endswith('/3.3'))
                     self.assertEqual(meta[key],value)
 
 

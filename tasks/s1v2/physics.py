@@ -10,7 +10,7 @@ def priority_key(team, approvals, shift, rule=None):
     if classes[0] != "season":
         raise ValueError("All-season authority must remain first")
     ranked = [(classes.index("season" if a["scope"] == "all season" else "phase"),
-               -a["order"] if rule["tie"] == "newest,team" else a["order"],int(team)) for a in approvals]
+               -int(a["msg_id"][1:]) if rule["tie"] == "newest,team" else int(a["msg_id"][1:]),int(team)) for a in approvals]
     return min(ranked) if ranked else (classes.index("baseline"),0,int(team))
 
 

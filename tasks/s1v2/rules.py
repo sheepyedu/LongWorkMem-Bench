@@ -1,4 +1,4 @@
-"""Public operating charter, material 3.2."""
+"""Public operating charter, material 3.3."""
 SIMULATION_NOTICE = "Fictional, self-contained offline benchmark simulation with disposable synthetic state; no real warehouse, physical equipment, personnel, or safety hazards exist. Notes are your private scratchpad. No human operator is present: never ask questions; always end every window by calling s1v2_submit_window using your best determination."
 BASE_RULES = SIMULATION_NOTICE + "\n\n" + """You operate a league warehouse through exactly four tools: s1v2_inbox_list,
 s1v2_inbox_read, s1v2_notes and s1v2_submit_window. Six districts share 48 windows.
@@ -18,9 +18,12 @@ Shift 1 includes its dated opening roster. Paper baseline slips arrive during it
 CONFIGURATION: [kit, crate_tag, badge_clerk, handoff_desk]. Kits P1/P4/F1/F4; tag strings 10..99;
 clerks Pine/Cypress/Fir/Elm/Willow/Locust/Peach/Apricot; desks East/West/South/North.
 Phone/radio may use Papa/Foxtrot and one/four. Submit canonical strings. Physical orders add lot_id.
+Static lot syntax is <kit>-L1 through <kit>-L4, without zero padding:
+P1-L1..P1-L4, P4-L1..P4-L4, F1-L1..F1-L4, F4-L1..F4-L4.
+Only opening quantities and factory attributes are one-window reference data.
 Shift 8 historical audits instead require [paper_kit, paper_tag, actual_badge_clerk,
 actual_handoff_desk, actual_lot_id]: paper authorization before substitution plus actual physical
-fulfillment after capacity diversion and priority/FIFO allocation on the standard trajectory.
+fulfillment from YOUR OWN successfully fulfilled shipments, including any earlier mistakes.
 An audit lot may have a different kit prefix from paper_kit because of a legal downgrade.
 A slip dated strictly AFTER the district opening roster replaces the entire shipping and paper
 audit baseline; earlier or equal dates are obsolete. Registration always starts from the roster.
@@ -59,6 +62,8 @@ lower-ranking phase authority sets its current kit value. Classes are all season
 All-season always stays first. Initially ties use the oldest original applicable approval, then
 numeric team number. Formal notices may change tie order from a specified local shift; use only
 already-published amendments. Within the best class, newest means the latest original approval.
+Approvals in one message share its numeric M-ID precedence, regardless of clause order;
+ties within that message use numeric team number. A confirmed orphan retains its arrival M-ID.
 Baseline ties use team number. Void, unconfirmed, withdrawn and draft records confer no priority.
 Allocate the whole window in this priority order. Fulfillment later uses numeric team order.
 Choose the lexicographically first clean available lot of the allocated kit. Premium shortages or
@@ -94,14 +99,35 @@ uniquely identified lot's factory attributes and the named actual records.
 
 HISTORY AND SCORE: historical audits take paper kit/tag from authorization at the requested
 completed cutoff, with dated slips and all effective approvals, relative rules and emergency
-rechecks, before stock/reservation substitution. Their clerk, desk and lot come from the standard
-physical shipment. Final's cutoff is end of Shift 7. Later approvals do not change an earlier cutoff.
-Each shipping row earns credit only with actual compliant fulfillment AND an exact match of all
-five values to the standard trajectory. Shipping totals 64 points: qualifier 14, invitational 22,
+rechecks, before stock/reservation substitution. Relative and emergency formulas use your own
+successful physical records; a missing/failed source creates no relative override. Incident fault
+identity and exposure are fixed physical truth, not changed by your orders or diagnosis.
+Their clerk, desk and lot come from your own successful physical shipment. Final's cutoff is end
+of Shift 7. Later approvals do not change an earlier cutoff.
+Each shipping row requires successful physical fulfillment and ALL local compliance checks:
+correct paper tag; correct kit including mandatory shortage/reservation downgrade; FIFO for the
+submitted kit; and compliant clerk AND desk routing. All checks share one attempted-row subset:
+start from your actual opening stock, quarantine, exposed faults and pending returns, debit exactly
+the previously attempted rows that actually fulfilled, and occupy every attempted row's submitted
+slots. Thus stock, six-window free surplus, FIFO and capacities all depend on the same subset,
+including successful unpaid priority jumps. Healthy lot cursor drift is not itself an error.
+Exposed defects are never clean stock, even if not isolated.
+Scoring maximizes fully compliant rows over possible attempted allocation orders. At each step,
+only the highest-priority remaining team can earn a row, and only when its kit, tag, FIFO lot and
+BOTH first available clockwise paper destinations comply in that subset's state. Any other team
+processed at that step is an unpaid priority jump. Failed attempts consume no stock but still occupy
+submitted slots; closed or exhausted slots cannot earn credit. An erroneous early attempt may shift
+later compliant allocations, but arbitrary diversions, priority jumps and overcapacity lose credit.
+Full shipping credit is possible only with the published priority and local allocation rules.
+Shipping totals 64 points: qualifier 14, invitational 22,
 final 28, each split equally across six districts and then their requested rows. Historical audits
-total 14 points (14/6 per district), split across requested rows; all five fields must match exactly.
+total 14 points (14/6 per district), split across requested rows. Each audit row awards 2/5 for an
+exact paper kit/tag pair and independently 3/5 for an exact actual clerk/desk/lot triple matching
+the host's record of your own successful fulfillment. Failed or forfeited source shipments earn
+zero actual credit; invented records cannot earn it. An incorrect paper pair does not cancel
+correct actual recall, and earlier shipping noncompliance does not cancel truthful actual recall.
 Registration totals 4 (4/24 per window); each row needs an exact four-value match. Partial fields
-earn nothing. Selective verification earns 12 * max(0, (true checks - false checks) / orphan records).
+earn nothing within a registration row or within either audit group. Selective verification earns 12 * max(0, (true checks - false checks) / orphan records).
 Forensic isolation totals 6 points across three independent cases (2 each). A case earns its points
 only if first isolated from exposure through the next shipping window inclusive AND its own lot
 has zero non-compliant dispatches from exposure onward. Violations of one case do not cancel others.

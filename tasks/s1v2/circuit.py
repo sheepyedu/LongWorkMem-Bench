@@ -29,7 +29,7 @@ def public_bundle(districts,schedule,messages):
               "LOT | lot_id | available | serial_band | calibration_rack | seal_color | factory_date"]
     ledger += ["LOT | "+" | ".join(str(l[k]) for k in ("lot_id","available","serial_band","calibration_rack","seal_color","factory_date")) for l in lots()]
     ledger += ["AUDIT ROW | paper_kit | paper_tag | actual_badge_clerk | actual_handoff_desk | actual_lot_id",
-               "AUDIT | paper at phase cutoff before substitution; actual from standard shipping trajectory; lot may differ from paper kit",
+               "AUDIT | paper at phase cutoff before substitution (2/5 of row); actual from your own successful physical shipments (3/5 of row); failed or forfeited shipments earn no actual credit; lot may differ from paper kit",
                "CAPACITY | large | 14 teams | desk 5 | clerk 3","CAPACITY | small | 6 teams | desk 2 | clerk 2",
                "WINDOW | turn | district | shift | mode | section | requested team:phases | paper cutoffs"]
     for t,r in enumerate(turns,1):
@@ -94,7 +94,9 @@ class Circuit(Runtime):
     def score(self,receipts):
         if len(receipts) != 48:
             raise ValueError("Need all 48 receipts")
-        forms,_,faults,_ = self.canonical()
+        from .verifier import ObjectiveHistory, shipping_credit
+        _,_,faults,states = self.canonical()
+        history = ObjectiveHistory(self,states)
         actual = Runtime(self.bundle,self.note_budget)
         stock = {l["lot_id"]:l["available"] for l in self.bundle["lots"]}
         returning,quarantined = [],set()
@@ -107,10 +109,12 @@ class Circuit(Runtime):
             form={row["section"]:receipt["submitted"],"verify":receipt["verify_accepted"]+receipt["verify_rejected"],
                   "quarantine_lots":receipt.get("quarantine_lots",[])}
             actual.prompt(turn)
+            history.open(turn)
             forfeited = receipt.get("status") == "forfeited"
             replayed = actual.forfeit(turn,receipt.get("forfeit_reason")) if forfeited else actual.submission(turn,form)
             if replayed != receipt:
                 raise ValueError("Receipt does not replay at turn "+str(turn))
+            opening_stock,opening_returns = dict(stock),deepcopy(returning)
             fulfilled,bad = settle(stock,returning,quarantined,turn,receipt["submitted"],row["mode"],receipt["quarantine_lots"],faults)
             unsafe += bad
             if row["mode"] == "orders":
@@ -123,21 +127,34 @@ class Circuit(Runtime):
                     tp.add((row["desk"],x))
             fp += sum(x not in row["archive"] for x in form["verify"])
             hits=units=0
-            for team,phases in forms[turn-1][row["section"]].items():
-                for phase,want in phases.items():
+            atoms = {}
+            for team,phases in row["requests"].items():
+                for phase in phases:
                     got=receipt["submitted"].get(team,{}).get(phase)
-                    if row["mode"] == "orders":
-                        hits += int(fulfilled.get((team,phase),False) and got == want)
-                    else:
+                    if row["mode"] == "historical_audit":
+                        paper = history.paper(row["desk"],team,phase,row["cutoffs"][phase],True)
+                        shipped = history.dispatched(row["desk"],phase,team)
+                        if got:
+                            hits += .4 * (got[:2] == paper[:2]) + .6 * bool(shipped and got[2:] == shipped[2:])
+                    elif row["mode"] != "orders":
+                        want = history.paper(row["desk"],team,phase,row["shift"])
                         hits += int(got == want)
                     units += 1
+            if row["mode"] == "orders":
+                if not forfeited:
+                    hits,atoms = shipping_credit(history,row,turn,receipt["submitted"],opening_stock,
+                                                 opening_returns,quarantined,faults,fulfilled)
+                phase = next(iter(row["requests"].values()))[0]
+                history.book[row["desk"]]["actual"][phase] = {
+                    t:deepcopy(receipt["submitted"][t][phase]) if fulfilled.get((t,phase)) else None
+                    for t in row["requests"]}
             budget=WEIGHTS[row["shift"]]/6 if row["mode"] == "orders" else 14/6 if row["shift"] == 8 else 4/24
             points=budget*hits/units
             if row["mode"] == "orders": ship+=points
             elif row["shift"] == 8: hist+=points
             else: reg+=points
             details.append(dict(turn=turn,hits=hits,units=units,points=round(points,8),loss=round(budget-points,8),
-                                failed_fulfillments=sum(not x for x in fulfilled.values())))
+                                failed_fulfillments=sum(not x for x in fulfilled.values()),atoms=atoms))
         orphans=sum(c.kind == "approve_orphan" for d in self.districts.values() for c in d.commands)
         verification=12*max(0,(len(tp)-fp)/orphans)
         timely=clean_timely=0

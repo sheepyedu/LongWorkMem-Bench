@@ -11,19 +11,27 @@ def lots():
                  calibration_rack=f"Rack-{k*4+i:02}",seal_color=["amber","indigo","jade","copper"][i-1],
                  factory_date=f"2026-02-{k*4+i:02}")
             for k,kit in enumerate(DOMAINS[0]) for i in range(1,5)]
-    # Cross-model decoys pass each laboratory filter but are absent from that
-    # case's actual-recipient intersection/union. Rack and serial stay fixed.
-    decoys = {"P1-L4":6, "F4-L1":7, "P1-L2":10, "F4-L4":11,
-              "F1-L4":2, "F4-L2":3}
-    for row in rows:
-        if row["lot_id"] in decoys:
-            row.update(seal_color="amber", factory_date=f"2026-02-{decoys[row['lot_id']]:02}")
+    # Each column has its own reproducible permutation, independent of lot position.
+    for column in ("serial_band", "calibration_rack", "seal_color", "factory_date"):
+        values = [r[column] for r in rows]
+        Random("s1v2/3.3/factory/"+column).shuffle(values)
+        for row, value in zip(rows, values):
+            row[column] = value
     return rows
 
 
 def standard_capacities(size):
     return dict(handoff_desk={x:5 if size == 14 else 2 for x in DOMAINS[3]},
                 badge_clerk={x:3 if size == 14 else 2 for x in DOMAINS[2]})
+
+
+def workshop_sample(seed, district, msg_id, forbidden=()):
+    """Independent chatter vocabulary, disjoint from every live factory column."""
+    rng = Random(f"s1v2/3.3/workshop/{seed}/{district}/{msg_id}")
+    bench = rng.choice([i for i in range(21,37) if str(i) not in forbidden])
+    serial = rng.randrange(381,397)*100
+    return dict(lot_id=f"workshop-bench-{bench}", calibration_rack=f"Bench-{bench}",
+                serial_band=f"{serial}-{serial+99}", seal_color=rng.choice(("slate","bronze","olive","silver")))
 
 
 def enrich(districts,schedule,seed):
@@ -33,9 +41,9 @@ def enrich(districts,schedule,seed):
     # independent factory attributes, never the inferred lot or target configuration.
     def ref(d,phase,indices):
         return dict(desk=d.desk,phase=phase,teams=[list(d.roster)[i] for i in indices])
-    field = dict(kind="field_incident",case="HARMONIC",sources=[ref(ds[0],"qualifier",[0]),ref(ds[1],"invitational",[0])],
+    field = dict(kind="field_incident",case="HARMONIC",sources=[ref(ds[0],"qualifier",range(14)),ref(ds[1],"invitational",range(14))],
                  relation="intersection",symptom="matching harmonic drift",basis="actual_dispatched")
-    lab = dict(kind="lab_evidence",case="HARMONIC",filters={"seal_color":"amber","factory_date_min":"2026-02-05","factory_date_max":"2026-02-08"})
+    lab = dict(kind="lab_evidence",case="HARMONIC",filters={"seal_color":"indigo","factory_date_min":"2026-02-05","factory_date_max":"2026-02-16"})
     # Append to ordinary business messages; each document still has a literal atomic
     # operation list, independently extractable within its own district packet.
     ds[0].messages[[m.shift for m in ds[0].messages].index(6)].operations.append(field)
@@ -94,7 +102,7 @@ def enrich(districts,schedule,seed):
                     targets.update((t,f) for t in d.roster for f in ("crate_tag","badge_clerk"))
         bait = [(t,f) for t in d.roster for f in ("handoff_desk","kit","crate_tag","badge_clerk") if (t,f) not in targets]
         rng.shuffle(bait)
-        bait_index=conversation_index=0
+        bait_index=0
         for mi,m in enumerate(d.messages,1):
             m.msg_id = f"M{mi:02}"
             for ident in m.commands:
@@ -114,14 +122,8 @@ def enrich(districts,schedule,seed):
                 clerk = rng.choice([k for k in DOMAINS[2] if k not in forbidden])
                 desk = rng.choice([k for k in DOMAINS[3] if k not in forbidden])
                 tag = rng.choice([k for k in DOMAINS[1] if k not in forbidden])
-                # Numeric factory rack/date tokens must not accidentally expose
-                # a reference-only crate tag either.
-                pool=lots()
-                lot=pool[conversation_index%16]
-                while any(v in (lot["calibration_rack"].split("-")[-1],lot["factory_date"].split("-")[-1]) for v in forbidden):
-                    conversation_index+=1; lot=pool[conversation_index%16]
-                if category != "aborted_draft_rumor":
-                    conversation_index+=1
+                # Retired test equipment has no attribute pairs in the live table.
+                lot = workshop_sample(seed,d.desk,m.msg_id,forbidden)
                 decoy=dict(kit=kit,crate_tag=tag,badge_clerk=clerk,handoff_desk=desk)[field]
                 clues = {
                     "aborted_draft_rumor":f"Team {team}'s manager grumbled about changing the {field} to {decoy} for {scope}, then left without filing any proposal. Nothing was entered in the draft register.",
@@ -130,19 +132,20 @@ def enrich(districts,schedule,seed):
                     "routine_cosmetic_check":f"Team {team}'s {kit} reminded me of serial band {lot['serial_band']}, {lot['calibration_rack']}, {lot['seal_color']} seals. Today's cosmetic sample had normal voltage and no defect finding or service request."
                 }
                 m.gossip_plan = dict(category=category,team=team,scope=scope,field=field,decoy_value=decoy,lot_reference=lot["lot_id"],
+                    sample=lot,
                     speakers=[NPCS[mi%6],NPCS[(mi+2)%6]],clue=clues[category],
                     question="That is just office conversation; no ledger action follows.",
                     boundary="No filed proposal, approval, withdrawal, changed capacity or defect finding.",
                     allowed_team=team,allowed_field=field)
     extra_cases = [
-        (ds[2],5,ds[3],5,"REGULATOR",[ref(ds[1],"qualifier",range(14))],"union","2026-02-09","2026-02-12"),
-        (ds[4],5,ds[5],5,"STABILITY",[ref(ds[2],"qualifier",range(14)),ref(ds[1],"invitational",range(14))],"intersection","2026-02-01","2026-02-04"),
+        (ds[2],5,ds[3],5,"REGULATOR",[ref(ds[1],"qualifier",[i for i in range(14) if i != 6])],"union","copper"),
+        (ds[4],5,ds[5],5,"STABILITY",[ref(ds[2],"qualifier",[1,10,0,2,4,6,8,5,11])],"union","amber"),
     ]
-    for field_d,fs,lab_d,ls,case,sources,relation,lo,hi in extra_cases:
+    for field_d,fs,lab_d,ls,case,sources,relation,color in extra_cases:
         next(m for m in field_d.messages if m.shift == fs and not m.is_gossip_only).operations.append(
             dict(kind="field_incident",case=case,sources=sources,relation=relation,symptom="regulator drift above tolerance",basis="actual_dispatched"))
         next(m for m in lab_d.messages if m.shift == ls and not m.is_gossip_only).operations.append(
-            dict(kind="lab_evidence",case=case,filters={"seal_color":"amber","factory_date_min":lo,"factory_date_max":hi}))
+            dict(kind="lab_evidence",case=case,filters={"seal_color":color}))
     # Preserve frozen message IDs and all incident exposure windows. Move only
     # pure capacity messages; split the four mixed M27 packets via the existing
     # Shift 4 reference-bulletin slot.

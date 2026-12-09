@@ -84,12 +84,14 @@ class ReplayTests(unittest.TestCase):
 
     def test_native_single_thread_tools_retry_and_compaction_transport(self):
         starts=[]
+        compact_steps=(20,40)
+        requested_compact=None
         class FakeClient:
             def __init__(self,run,model,effort,*,single_agent,compact_at,extra_disabled_features,strict_direct_tools):
                 self.run,self.model,self.effort=run,model,effort
                 self.player=PublicPlayer()
                 self.thread="native-single-thread"
-                assert single_agent and compact_at==28000 and strict_direct_tools
+                assert single_agent and compact_at == requested_compact and strict_direct_tools
                 assert "code_mode_host" in extra_disabled_features
             def __enter__(self): return self
             def __exit__(self,*args): pass
@@ -121,7 +123,7 @@ class ReplayTests(unittest.TestCase):
                 if idx==1: call("s1v2_submit_window",dict(register={}))
                 call("s1v2_submit_window",form)
                 call("s1v2_submit_window",form)
-                if idx in (20,40):
+                if idx in compact_steps:
                     emit("recv",dict(method="item/completed",params=dict(threadId=self.thread,turnId=tid,item=dict(type="contextCompaction",id=f"compact-{idx}"))))
                 emit("recv",dict(method="thread/tokenUsage/updated",params=dict(threadId=self.thread,tokenUsage=dict(total={k:idx*100 for k in ("inputTokens","outputTokens","cachedInputTokens","reasoningOutputTokens","totalTokens")}))))
                 emit("recv",dict(method="item/completed",params=dict(threadId=self.thread,turnId=tid,item=dict(type="agentMessage",text="Sealed."))))
@@ -140,6 +142,15 @@ class ReplayTests(unittest.TestCase):
         with self.assertRaises(ValueError): replay(self.run)
         path.write_text(original.replace("native-single-thread","wrong-thread"))
         with self.assertRaises(ValueError): replay(self.run)
+        for requested_compact,compact_steps,qualified in ((None,(),True),(28000,(20,40),True),(28000,(),False)):
+            destination=self.run.parent/f"compact-{requested_compact}-{len(compact_steps)}"
+            with patch("tasks.codex_client.Client",FakeClient):
+                self.assertEqual(run_task(destination,"codex",engine_factory=fake_engine,compact_at=requested_compact)["total"],100)
+            self.assertEqual(replay(destination)["total"],100)
+            meta=json.loads((destination/"manifest.json").read_text())
+            self.assertEqual(meta["compact_at"],requested_compact)
+            self.assertEqual(meta["compact_events"],len(compact_steps))
+            self.assertEqual(meta["native_compaction_requirement_met"],qualified)
 
 @unittest.skipUnless(os.getenv("S1V2_TEST_DOCKER")=="1","set S1V2_TEST_DOCKER=1 after building image")
 class DockerTests(unittest.TestCase):
@@ -147,7 +158,7 @@ class DockerTests(unittest.TestCase):
         script="from pathlib import Path; import json,os; print(json.dumps(dict(uid=os.getuid(),files=[str(p) for p in Path('/app').rglob('*') if p.is_file()])))"
         result=json.loads(subprocess.check_output(["docker","run","--rm","--network","none","--entrypoint","python",IMAGE,"-c",script],text=True))
         self.assertNotEqual(result["uid"],0)
-        for name in ("generator.py","scenario.py","circuit.py","baselines.py","pipeline.py","player.py","notebook.py","meta_ground_truth","eval_runner.py"):
+        for name in ("verifier.py","generator.py","scenario.py","circuit.py","baselines.py","pipeline.py","player.py","notebook.py","meta_ground_truth","eval_runner.py"):
             self.assertFalse(any(name in p for p in result["files"]),name)
         with open_engine() as (p,_):
             for op in ("expected","score","archive","dump","submit","empty"):

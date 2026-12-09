@@ -81,8 +81,10 @@ def usage_summary(run,meta):
     return dict(compact_events=0,tool_calls=sum(len(lines(path)) for path in (run/"trace").glob("tools-*.jsonl")),
                 note="Deterministic public-tool baseline; no model or synthetic compaction events")
 
-def run_task(run,provider="codex",*,model="gpt-6.1-terra",effort="medium",compact_at=28000,
+def run_task(run,provider="codex",*,model="gpt-6.1-terra",effort="medium",compact_at=None,
              image=IMAGE,engine_factory=open_engine,response_override=None,max_turn_seconds=1200,note_budget=DEFAULT_NOTE_BUDGET):
+    if compact_at is not None and (type(compact_at) is not int or compact_at <= 0):
+        raise ValueError("compact_at must be None or a positive integer")
     run=Path(run)
     run.mkdir(parents=True,exist_ok=False,mode=0o700)
     (run/"trace").mkdir()
@@ -182,7 +184,7 @@ def run_task(run,provider="codex",*,model="gpt-6.1-terra",effort="medium",compac
                 cost_usd=None,cost_note="Native token usage retained; no unverified price estimate")
             meta["usage"]=usage_summary(run,meta)
             meta["compact_events"]=meta["usage"]["compact_events"]
-            meta["native_compaction_requirement_met"]=meta["compact_events"]>0 if provider == "codex" else None
+            meta["native_compaction_requirement_met"]=(compact_at is None or meta["compact_events"]>0) if provider == "codex" else None
             corpus.write(run/"manifest.json",meta)
         except BaseException as exc:
             meta.update(status="failed",budget_terminal="failed",error_type=type(exc).__name__,error=str(exc),
@@ -202,6 +204,9 @@ def run_task(run,provider="codex",*,model="gpt-6.1-terra",effort="medium",compac
 def replay(run):
     run=Path(run)
     meta=json.loads((run/"manifest.json").read_text())
+    compact_at = meta.get("compact_at")
+    if "compact_at" not in meta or (compact_at is not None and (type(compact_at) is not int or compact_at <= 0)):
+        raise ValueError("Invalid compaction configuration")
     fixed=dict(task="s1v2",material=S1V2_MATERIAL,scoring=S1V2_SCORING,interface=S1V2_INTERFACE,
         handover=S1V2_HANDOVER,history="continuous",backend="docker",status="complete",budget_terminal="complete")
     if any(meta.get(k)!=v for k,v in fixed.items()) or meta.get("provider") not in ("oracle","codex"):
@@ -291,7 +296,7 @@ def replay(run):
                     raise ValueError("Native tool roundtrip differs")
     usage=usage_summary(run,meta)
     if usage!=meta["usage"] or usage["compact_events"]!=meta["compact_events"]: raise ValueError("Usage or compaction statistics differ")
-    requirement=usage["compact_events"]>0 if meta["provider"]=="codex" else None
+    requirement=(meta["compact_at"] is None or usage["compact_events"]>0) if meta["provider"]=="codex" else None
     if meta["native_compaction_requirement_met"] != requirement: raise ValueError("Compaction qualification differs")
     grade=c.score(c.receipts)
     if grade!=json.loads((run/"grade.json").read_text()): raise ValueError("Offline grade differs")
@@ -304,13 +309,13 @@ def main():
     p.add_argument("--note-budget",choices=NOTE_BUDGETS,default=DEFAULT_NOTE_BUDGET)
     p.add_argument("--provider",choices=("codex","oracle"),default="codex")
     p.add_argument("--model",default="gpt-6.1-terra"); p.add_argument("--effort",default="medium")
-    p.add_argument("--compact-at",type=int,default=28000)
+    p.add_argument("--compact-at",type=int,default=None)
     p.add_argument("--workers",type=int,default=2); p.add_argument("--runs",type=int,default=1)
     p.add_argument("--image",default=IMAGE)
     a=p.parse_args()
     if a.replay:
         print(json.dumps(replay(a.replay),indent=2)); return
-    if min(a.workers,a.runs,a.compact_at)<=0: p.error("workers, runs and compact-at must be positive")
+    if min(a.workers,a.runs)<=0 or (a.compact_at is not None and a.compact_at<=0): p.error("workers, runs and compact-at must be positive")
     with ThreadPoolExecutor(max_workers=a.workers) as pool:
         results=list(pool.map(lambda i:run_task(a.out_dir/f"run-{i+1:02}",a.provider,model=a.model,effort=a.effort,compact_at=a.compact_at,image=a.image,note_budget=a.note_budget),range(a.runs)))
     print(json.dumps(results,indent=2))

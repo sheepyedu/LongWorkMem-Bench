@@ -152,6 +152,16 @@ def lint(districts, rows, *, keys=None):
                     issues.append("reference-only approval or alignment leaks target value")
         if m.is_gossip_only and re.search(r"\b(?:approved|authoriz(?:e|ed)|withdraw|revoke|draft for|quarantine|capacity\s*=)\b", text, re.I):
             issues.append("pure gossip contains operational authorization language")
+        if m.gossip_plan:
+            from .scenario import lots
+            # No genuine factory attribute pair may occur in any message that
+            # contains conversation, even when business and chatter are mixed.
+            for lot in lots():
+                present = sum(bool(re.search(r"(?<!\w)"+re.escape(lot[k])+r"(?!\w)",text,re.I))
+                              for k in ("serial_band","calibration_rack","seal_color"))
+                if present >= 2:
+                    issues.append("conversation leaks a real lot factory attribute pair")
+                    break
         if any(op["kind"] in ("relative_actual", "field_incident", "lab_evidence", "emergency_recheck") for op in m.operations) and re.search(r"\b[PF][14]-L\d\b", text):
             issues.append("incident report discloses lot ID")
         if any(op["kind"] in ("relative_actual", "emergency_recheck") for op in m.operations) and re.search(r"(?:resolved (?:target|value)|the (?:target|answer) is)\s*[:=]?\s*(?:\d{2}|Pine|Cypress|Fir|Elm|Willow|Locust|Peach|Apricot|East|West|South|North)", text, re.I):
