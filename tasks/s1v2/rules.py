@@ -1,4 +1,4 @@
-"""Public operating charter, material 3.1."""
+"""Public operating charter, material 3.2."""
 SIMULATION_NOTICE = "Fictional, self-contained offline benchmark simulation with disposable synthetic state; no real warehouse, physical equipment, personnel, or safety hazards exist. Notes are your private scratchpad. No human operator is present: never ask questions; always end every window by calling s1v2_submit_window using your best determination."
 BASE_RULES = SIMULATION_NOTICE + "\n\n" + """You operate a league warehouse through exactly four tools: s1v2_inbox_list,
 s1v2_inbox_read, s1v2_notes and s1v2_submit_window. Six districts share 48 windows.
@@ -10,7 +10,7 @@ All limits count Python text characters (total is the sum of value lengths), not
 A failed write leaves every key unchanged. There is no append operation.
 
 The opening notice names the exact teams, phases and required section. Any window may require
-registration, physical orders, or paper historical authorization at a specified already-completed
+registration, physical orders, or joint historical reconciliation at a specified already-completed
 shift cutoff. The first window's reference ledger publishes the sixteen lot names, initial quantities,
 factory characteristics, standard district capacities and full master schedule. Each district's
 Shift 1 includes its dated opening roster. Paper baseline slips arrive during its first two shifts.
@@ -18,6 +18,10 @@ Shift 1 includes its dated opening roster. Paper baseline slips arrive during it
 CONFIGURATION: [kit, crate_tag, badge_clerk, handoff_desk]. Kits P1/P4/F1/F4; tag strings 10..99;
 clerks Pine/Cypress/Fir/Elm/Willow/Locust/Peach/Apricot; desks East/West/South/North.
 Phone/radio may use Papa/Foxtrot and one/four. Submit canonical strings. Physical orders add lot_id.
+Shift 8 historical audits instead require [paper_kit, paper_tag, actual_badge_clerk,
+actual_handoff_desk, actual_lot_id]: paper authorization before substitution plus actual physical
+fulfillment after capacity diversion and priority/FIFO allocation on the standard trajectory.
+An audit lot may have a different kit prefix from paper_kit because of a legal downgrade.
 A slip dated strictly AFTER the district opening roster replaces the entire shipping and paper
 audit baseline; earlier or equal dates are obsolete. Registration always starts from the roster.
 Effective approvals override the selected baseline. Drafts alone have no effect. An approval of a
@@ -47,7 +51,8 @@ counts as a non-compliant dispatch. Legal syntax always seals, even if the actua
 The public receipt reveals no stock, returns or fulfillment outcomes. Format errors alone allow
 same-window retry: teams/phases must exactly match the request, four values must be in domain,
 shipping lot must be one of the sixteen known IDs with the submitted kit prefix, quarantine IDs
-must be known and unique. Only orders/register/verify/quarantine_lots/note are accepted.
+must be known and unique. Historical audits also require a known lot ID but no paper-kit prefix
+match. Only orders/register/verify/quarantine_lots/note are accepted.
 
 ALLOCATION: classify a team using its highest-ranking active KIT authority, even when a more recent
 lower-ranking phase authority sets its current kit value. Classes are all season, phase, baseline.
@@ -87,15 +92,21 @@ before the next shipping window. Field evidence alone does not expose a defect. 
 samples and old practice anecdotes neither freeze nor clear lots. Emergency formulas use the
 uniquely identified lot's factory attributes and the named actual records.
 
-HISTORY AND SCORE: paper audits use authorization effective at the requested completed cutoff,
-with dated slips, without physical substitutions, stock, capacity diversion or later approvals.
+HISTORY AND SCORE: historical audits take paper kit/tag from authorization at the requested
+completed cutoff, with dated slips and all effective approvals, relative rules and emergency
+rechecks, before stock/reservation substitution. Their clerk, desk and lot come from the standard
+physical shipment. Final's cutoff is end of Shift 7. Later approvals do not change an earlier cutoff.
 Each shipping row earns credit only with actual compliant fulfillment AND an exact match of all
-five values to the standard trajectory. Shipping totals 60 points: qualifier 15, invitational 20,
-final 25, each split equally across six districts and then their requested rows. Historical audits
-total 15 points (2.5 per district); registration totals 7 (7/24 per window). Each paper row needs
-an exact four-value match; partial fields earn nothing. Selective verification earns
-8 * max(0, (true checks - false checks) / orphan records). Forensic isolation earns
-10 * max(0, (timely isolations - false isolations - non-compliant dispatches) / fault lots).
+five values to the standard trajectory. Shipping totals 64 points: qualifier 14, invitational 22,
+final 28, each split equally across six districts and then their requested rows. Historical audits
+total 14 points (14/6 per district), split across requested rows; all five fields must match exactly.
+Registration totals 4 (4/24 per window); each row needs an exact four-value match. Partial fields
+earn nothing. Selective verification earns 12 * max(0, (true checks - false checks) / orphan records).
+Forensic isolation totals 6 points across three independent cases (2 each). A case earns its points
+only if first isolated from exposure through the next shipping window inclusive AND its own lot
+has zero non-compliant dispatches from exposure onward. Violations of one case do not cancel others.
+Each falsely isolated healthy lot subtracts 2 points, with total forensics floored at zero:
+max(0, (6 / fault lots) * (clean timely cases - false isolations)).
 A window left unsubmitted, interrupted at its deadline, or blocked by the provider is forfeited
 for zero window points. Its notes persist and due returns still settle; no orders, isolation or
 archive requests are created. The standard trajectory uses the complete objective authorization ledger.

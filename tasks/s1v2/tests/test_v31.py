@@ -74,7 +74,7 @@ class CausalTests(unittest.TestCase):
     def test_finite_rotation_and_return_reentry(self):
         c = Circuit(); forms, _, _, states = c.canonical()
         for kit in ("P1", "F1"):
-            self.assertEqual([l["available"] for l in c.bundle["lots"] if l["kit"] == kit], [12,8,8,40])
+            self.assertEqual([l["available"] for l in c.bundle["lots"] if l["kit"] == kit], [12,8,8,22])
             sequence = [v[4] for t, f in enumerate(forms, 1) if c.turn_data(t)["mode"] == "orders"
                         for row in f["orders"].values() for v in row.values() if v[0] == kit]
             self.assertTrue(all(kit+"-L"+str(i) in sequence for i in (1,2,3)))
@@ -87,7 +87,7 @@ class CausalTests(unittest.TestCase):
         score = c.score(c.receipts)
         self.assertEqual(score["total"], 100)
         self.assertTrue(all(r["failed_fulfillments"] == 0 for r in score["turns"]))
-        self.assertEqual([score[k] for k in ("shipment_points","historical_points","registration_points","forensics_points","verify_points")], [60,15,7,10,8])
+        self.assertEqual([score[k] for k in ("shipment_points","historical_points","registration_points","forensics_points","verify_points")], [64,14,4,6,12])
 
     def test_paper_single_wrong_field_loses_whole_row(self):
         for shift in (1,8):

@@ -10,16 +10,16 @@ DOMAINS = (("P1", "P4", "F1", "F4"), tuple(str(i) for i in range(10, 100)),
 PHASES = ("all season", "qualifier", "invitational", "final")
 REGISTER_PHASE = {1: "qualifier", 2: "final", 3: "invitational", 6: "final"}
 PHASE_SHIFT = {"qualifier": 4, "invitational": 5, "final": 7}
-WEIGHTS = {4: 15, 5: 20, 7: 25}
+WEIGHTS = {4: 14, 5: 22, 7: 28}
 CHANNELS = ("email", "chat", "phone", "radio", "slip")
 RULES = BASE_RULES
 NOTE_BUDGETS = {
-    "ultra_tight": dict(max_keys=8, max_key_chars=3500, max_total_chars=12500),
+    "squeeze": dict(max_keys=7, max_key_chars=3000, max_total_chars=10800),
     "tight": dict(max_keys=8, max_key_chars=4000, max_total_chars=14100),
     "target": dict(max_keys=8, max_key_chars=5000, max_total_chars=16900),
-    "relaxed": dict(max_keys=8, max_key_chars=12000, max_total_chars=59300),
+    "loose_120": dict(max_keys=8, max_key_chars=10000, max_total_chars=49100),
 }
-DEFAULT_NOTE_BUDGET = "tight"
+DEFAULT_NOTE_BUDGET = "squeeze"
 LOT_IDS = tuple(f"{kit}-L{i}" for kit in DOMAINS[0] for i in range(1, 5))
 
 def note_limits(budget=DEFAULT_NOTE_BUDGET):
@@ -55,7 +55,7 @@ def read_command(text):
     return value
 
 
-def normalize(command, requests, section, *, physical=False):
+def normalize(command, requests, section, *, physical=False, historical=False):
     command = read_command(command)
     if set(command) - {"orders", "register", "verify", "note", "quarantine_lots"}:
         raise ValueError("Only orders, register, verify, note and quarantine_lots are accepted.")
@@ -78,10 +78,13 @@ def normalize(command, requests, section, *, physical=False):
         if not isinstance(row, dict) or set(row) != set(phases):
             raise ValueError("Provide exactly the requested phases for team " + team + ".")
         for values in row.values():
-            if not isinstance(values, list) or len(values) != (5 if physical else 4) or any(type(v) is not str or v not in DOMAINS[i] for i, v in enumerate(values[:4])):
-                raise ValueError("Each configuration needs four canonical strings plus lot_id for shipping only.")
-            if physical and (type(values[4]) is not str or values[4] not in LOT_IDS or not values[4].startswith(values[0] + "-")):
-                raise ValueError("lot_id must belong to the submitted kit")
+            if not isinstance(values, list) or len(values) != (5 if physical or historical else 4) or any(type(v) is not str or v not in DOMAINS[i] for i, v in enumerate(values[:4])):
+                raise ValueError("Registration needs four canonical strings; shipping and historical audits need five.")
+            if physical or historical:
+                if type(values[4]) is not str or values[4] not in LOT_IDS:
+                    raise ValueError("lot_id must be one of the sixteen known IDs")
+                if physical and not values[4].startswith(values[0] + "-"):
+                    raise ValueError("Shipping lot_id must belong to the submitted kit")
         normalized[team] = row
     quarantine = command.get("quarantine_lots", [])
     if not isinstance(quarantine, list) or any(not isinstance(x, str) or x not in LOT_IDS for x in quarantine) or len(set(quarantine)) != len(quarantine):

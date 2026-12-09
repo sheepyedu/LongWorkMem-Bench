@@ -7,6 +7,7 @@ This is a text format, not byte compression or an opaque encoding.
 from copy import deepcopy
 import json
 from .schema import FIELDS
+from .physics import CLERK_RING,DESK_RING
 
 KINDS=dict(D="draft",P="approve_paired",R="approve_ref_only",O="approve_orphan",
            W="withdraw",S="sync_from_team",X="relative_actual",E="emergency_recheck")
@@ -17,12 +18,14 @@ VALUES=dict(Pi="Pine",Cy="Cypress",Fi="Fir",El="Elm",Wi="Willow",Lo="Locust",Pe=
             N="North",E="East",S="South",W="West")
 COLUMNS=("kind","team","scope","field","value","shift","msg_id","archive")
 MAPS={"kind":KINDS,"scope":PHASES,"field":FIELDS_SHORT,"archive":ARCHIVE}
-LEGEND=dict(kind=KINDS,phase=PHASES,field=FIELDS_SHORT,archive=ARCHIVE,values=VALUES,
-    rows="semicolon; cells=space; -=absent; *=all roster teams",
-    records="shift -> kind team scope field value message_number [archive]; msg_id=M+number; original order",
-    roster="team kit tag clerk desk",slips="date -> team kit tag clerk desk",
-    actual="team kit tag clerk desk lot_number; lot_id=kit-L+number",schedule="turn district shift teams phases cutoffs",
-    lots="lot available serial_band rack seal date",returning="due lot count")
+LEGEND=dict(zip(("kind","phase","field","archive","values"),
+    (";".join(k+"="+v for k,v in mapping.items()) for mapping in (KINDS,PHASES,FIELDS_SHORT,ARCHIVE,VALUES))),
+    rows="; rows, space cells, -=absent, *=roster",
+    records="shift: kind team phase field value M-number [archive]; ordered",
+    roster="team kit tag clerk desk",slips="date: roster rows",
+    actual="roster row + L-number",schedule="turn district shift teams phases cutoffs",
+    lots="lot stock serial rack seal date",returning="due lot count",
+    capacities="shift: [desk slots N E S W, clerk slots Pi Cy Fi El Wi Lo Pe Ap]")
 
 def rows(values):
     return ";".join(" ".join(next((k for k,v in VALUES.items() if v == x),str(x)) for x in row) for row in values)
@@ -37,6 +40,8 @@ def encode(name,book):
     b=deepcopy(book)
     if name == "_league":
         b["legend"]=LEGEND
+        b["rules"]={s:{k:v for k,v in rule.items() if k not in ("kind","effective_shift")}
+                    for s,rule in b["rules"].items()}
         b["lots"]=rows([l["lot_id"],b["stock"][l["lot_id"]],l["serial_band"],l["calibration_rack"],l["seal_color"],l["factory_date"]] for l in b["lots"])
         del b["stock"]
         b["schedule"]=rows([r["turn"],r["desk"].split()[-1],r["shift"],
@@ -46,6 +51,9 @@ def encode(name,book):
         b["returning"]=rows(b["returning"])
         b["standard_capacities"]={k:[next(iter(v["handoff_desk"].values())),next(iter(v["badge_clerk"].values()))] for k,v in b["standard_capacities"].items()}
     else:
+        b["capacities"]={shift:[[caps["handoff_desk"][v] for v in DESK_RING],
+                                [caps["badge_clerk"][v] for v in CLERK_RING]]
+                         for shift,caps in b.get("capacities",{}).items()}
         b["date"]=b["roster"]["date"]
         b["roster"]=rows([t,*v] for t,v in b["roster"]["teams"].items())
         slips={}
@@ -66,6 +74,7 @@ def decode(name,text):
     b=json.loads(text)
     if name == "_league":
         b.pop("legend")
+        b["rules"]={s:dict(rule,kind="allocation_rule",effective_shift=int(s)) for s,rule in b["rules"].items()}
         b["lots"]=[dict(lot_id=l,available=int(n),serial_band=serial,calibration_rack=rack,seal_color=seal,factory_date=date) for l,n,serial,rack,seal,date in cells(b["lots"])]
         b["stock"]={l["lot_id"]:l["available"] for l in b["lots"]}
         schedule=[]
@@ -79,6 +88,9 @@ def decode(name,text):
         b["returning"]=[[int(due),lot,int(n)] for due,lot,n in cells(b["returning"])]
         b["standard_capacities"]={k:dict(handoff_desk={x:v[0] for x in DESK_RING},badge_clerk={x:v[1] for x in CLERK_RING}) for k,v in b["standard_capacities"].items()}
     else:
+        b["capacities"]={shift:dict(handoff_desk=dict(zip(DESK_RING,caps[0])),
+                                    badge_clerk=dict(zip(CLERK_RING,caps[1])))
+                         for shift,caps in b.get("capacities",{}).items()}
         b["roster"]=dict(date=b.pop("date"),teams={t:config(v) for t,*v in cells(b["roster"])})
         b["slips"]={t:dict(date=date,values=config(v)) for date,table in b["slips"].items() for t,*v in cells(table)}
         b["records"]=[dict(shift=int(shift),**{k:(VALUES.get(v,v) if k == "value" else MAPS.get(k,{}).get(v,v)) for k,v in zip([k for k in COLUMNS if k != "shift"],row) if v != "-"}) for shift,table in b["records"].items() for row in cells(table)]

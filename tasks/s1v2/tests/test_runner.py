@@ -62,7 +62,7 @@ class ReplayTests(unittest.TestCase):
             ("trace/tools-1.jsonl",lambda x:x.replace('"turn": 1','"turn": 2',1)),
             ("manifest.json",lambda x:json.dumps({**json.loads(x),"compact_events":3})),
             ("manifest.json",lambda x:json.dumps({**json.loads(x),"sessions":[]})),
-            ("manifest.json",lambda x:json.dumps({**json.loads(x),"note_budget":"relaxed"})),
+            ("manifest.json",lambda x:json.dumps({**json.loads(x),"note_budget":"loose_120"})),
             ("manifest.json",lambda x:json.dumps({**json.loads(x),"note_limits":{"max_keys":999}})),
             ("materials/corpus.json",lambda x:x+" ")]
         for name,mutate in cases:

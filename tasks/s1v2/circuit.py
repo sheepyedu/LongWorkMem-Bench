@@ -28,7 +28,9 @@ def public_bundle(districts,schedule,messages):
     ledger = ["League Central Warehouse Opening Lot Ledger & 48-Window Master Schedule",
               "LOT | lot_id | available | serial_band | calibration_rack | seal_color | factory_date"]
     ledger += ["LOT | "+" | ".join(str(l[k]) for k in ("lot_id","available","serial_band","calibration_rack","seal_color","factory_date")) for l in lots()]
-    ledger += ["CAPACITY | large | 14 teams | desk 5 | clerk 3","CAPACITY | small | 6 teams | desk 2 | clerk 2",
+    ledger += ["AUDIT ROW | paper_kit | paper_tag | actual_badge_clerk | actual_handoff_desk | actual_lot_id",
+               "AUDIT | paper at phase cutoff before substitution; actual from standard shipping trajectory; lot may differ from paper kit",
+               "CAPACITY | large | 14 teams | desk 5 | clerk 3","CAPACITY | small | 6 teams | desk 2 | clerk 2",
                "WINDOW | turn | district | shift | mode | section | requested team:phases | paper cutoffs"]
     for t,r in enumerate(turns,1):
         requests = ";".join(team+":"+"+".join(phases) for team,phases in r["requests"].items())
@@ -53,7 +55,7 @@ def public_bundle(districts,schedule,messages):
 @lru_cache(maxsize=8)
 def canonical_season(bundle_json,seed,variant):
     from .player import PublicPlayer
-    r = Runtime(json.loads(bundle_json),note_budget="relaxed")
+    r = Runtime(json.loads(bundle_json),note_budget="loose_120")
     forms,conflicts,states = [],[],[]
     for turn in range(1,49):
         r.prompt(turn)
@@ -98,6 +100,7 @@ class Circuit(Runtime):
         returning,quarantined = [],set()
         ship=reg=hist=0.0
         tp,fp,frozen,unsafe = set(),0,{},0
+        unsafe_lots = set()
         details=[]
         for turn,receipt in enumerate(receipts,1):
             row=self.turn_data(turn)
@@ -110,6 +113,9 @@ class Circuit(Runtime):
                 raise ValueError("Receipt does not replay at turn "+str(turn))
             fulfilled,bad = settle(stock,returning,quarantined,turn,receipt["submitted"],row["mode"],receipt["quarantine_lots"],faults)
             unsafe += bad
+            if row["mode"] == "orders":
+                unsafe_lots.update(v[4] for phases in receipt["submitted"].values() for v in phases.values()
+                                   if v[4] in faults and turn >= faults[v[4]])
             for lot in receipt["quarantine_lots"]:
                 frozen.setdefault(lot,turn)
             for x in receipt["verify_accepted"]:
@@ -125,7 +131,7 @@ class Circuit(Runtime):
                     else:
                         hits += int(got == want)
                     units += 1
-            budget=WEIGHTS[row["shift"]]/6 if row["mode"] == "orders" else 15/6 if row["shift"] == 8 else 7/24
+            budget=WEIGHTS[row["shift"]]/6 if row["mode"] == "orders" else 14/6 if row["shift"] == 8 else 4/24
             points=budget*hits/units
             if row["mode"] == "orders": ship+=points
             elif row["shift"] == 8: hist+=points
@@ -133,13 +139,15 @@ class Circuit(Runtime):
             details.append(dict(turn=turn,hits=hits,units=units,points=round(points,8),loss=round(budget-points,8),
                                 failed_fulfillments=sum(not x for x in fulfilled.values())))
         orphans=sum(c.kind == "approve_orphan" for d in self.districts.values() for c in d.commands)
-        verification=8*max(0,(len(tp)-fp)/orphans)
-        timely=0
+        verification=12*max(0,(len(tp)-fp)/orphans)
+        timely=clean_timely=0
         for lot,exposed in faults.items():
             deadline=next(t for t in range(exposed,49) if self.turn_data(t)["mode"] == "orders")
-            timely += lot in frozen and exposed <= frozen[lot] <= deadline
+            in_time = lot in frozen and exposed <= frozen[lot] <= deadline
+            timely += in_time
+            clean_timely += in_time and lot not in unsafe_lots
         false_freezes=len(set(frozen)-set(faults))
-        forensic=10*max(0,(timely-false_freezes-unsafe)/len(faults)) if faults else 10
+        forensic=max(0.0,(6/len(faults))*(clean_timely-false_freezes)) if faults else 6.0
         return dict(scoring=S1V2_SCORING,total=round(ship+reg+hist+verification+forensic,6),
             shipment_points=round(ship,6),registration_points=round(reg,6),historical_points=round(hist,6),
             verify_points=round(verification,6),forensics_points=round(forensic,6),true_positives=len(tp),false_positives=fp,

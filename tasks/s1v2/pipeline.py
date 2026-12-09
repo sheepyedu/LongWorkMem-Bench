@@ -197,7 +197,7 @@ def diff_blind_audit(meta_path,extraction_paths):
 
 def export_peak_state(out):
     from .player import PublicPlayer
-    c=Circuit(note_budget="relaxed")
+    c=Circuit(note_budget="loose_120")
     peaks=[]
     for turn in range(1,49):
         c.prompt(turn)
@@ -207,7 +207,9 @@ def export_peak_state(out):
         peaks.append((size,turn,deepcopy(player.book),deepcopy(c.notebook)))
         c.tool("s1v2_submit_window",form)
     size,turn,state,notes=max(peaks,key=lambda x:x[0])
-    result=dict(material=S1V2_MATERIAL,turn=turn,total_chars=size,window_range=[1,48],
+    max_key=max(len(text) for _,_,_,notebook in peaks for text in notebook.values())
+    max_keys=max(len(notebook) for _,_,_,notebook in peaks)
+    result=dict(material=S1V2_MATERIAL,turn=turn,total_chars=size,max_key_chars=max_key,max_keys=max_keys,window_range=[1,48],
         state_description=[
             "Dated rosters and valid baseline slip coverage only; original-order authorization history, pending drafts and archive outcomes.",
             "Completed physical recipient configurations and lots, needed by subsequent literal relative rules and field evidence.",
@@ -215,7 +217,7 @@ def export_peak_state(out):
             "Remaining master schedule, current local shifts and published capacity/allocation amendments; no unread operations or future answers."
         ],snapshot=state,readable_notes=notes,note_key_chars={k:len(v) for k,v in notes.items()})
     corpus.write(out,result)
-    return dict(output=str(out),turn=turn,total_chars=size,keys=len(notes))
+    return dict(output=str(out),turn=turn,total_chars=size,keys=len(notes),max_key_chars=max_key,max_keys=max_keys)
 
 def export_rewrites(meta_path,corpus_path,reports,out):
     meta=json.loads(Path(meta_path).read_text())

@@ -6,7 +6,7 @@ MYSTERY_ARCS = {}  # 3.0 uses operationally similar, objectively non-operative c
 
 
 def lots():
-    rows = [dict(lot_id=f"{kit}-L{i}",kit=kit,available=((3 if i <= 2 else 2) if kit.endswith("4") else (12,8,8,40)[i-1]),
+    rows = [dict(lot_id=f"{kit}-L{i}",kit=kit,available=((3 if i <= 2 else 2) if kit.endswith("4") else (12,8,8,22)[i-1]),
                  serial_band=f"{41000+k*1000+i*100}-{41099+k*1000+i*100}",
                  calibration_rack=f"Rack-{k*4+i:02}",seal_color=["amber","indigo","jade","copper"][i-1],
                  factory_date=f"2026-02-{k*4+i:02}")

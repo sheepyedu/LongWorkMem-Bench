@@ -137,7 +137,7 @@ def generate(seed=S1V2_SEED, variant=S1V2_VARIANT):
         b = draft(1,4,"qualifier","crate_tag",choice("crate_tag"))
         msg(1,[cmd(1,"sync_from_team",1,"all season","kit","P4",source=premium_p),cmd(1,"sync_from_team",3,"all season","kit","P4",source=premium_p),a])
         msg(1,[cmd(1,"sync_from_team",2,"all season","kit","F4",source=premium_f),cmd(1,"sync_from_team",4,"all season","kit","F4",source=premium_f),b])
-        msg(1,[cmd(1,"approve_orphan",0,"all season","kit","P4",status="confirmed")])
+        msg(1,[cmd(1,"approve_orphan",0,"all season","kit","P4",status="void" if di in (2,5) else "confirmed")])
         ba = approve(2,b,paired=True); msg(2,[ba])
         c = draft(2,3,"invitational","kit",choice("kit")); msg(2,[c])
         msg(2,[cmd(2,"approve_orphan",5,"all season","kit","F4",status="confirmed" if di%2 == 0 else "void")])
@@ -186,7 +186,7 @@ def generate(seed=S1V2_SEED, variant=S1V2_VARIANT):
             selected=candidates[:rng.randint(2,3)]
             d.register[s]={team:(["invitational","final"] if s == 6 else [p]) for team in selected}
         d.orders = {s:{team:[p] for team in t} for s,p in ((4,"qualifier"),(5,"invitational"),(7,"final"))}
-        d.cutoffs={"qualifier":4,"invitational":5} if di%2 == 0 else {"invitational":5,"final":6}
+        d.cutoffs={"qualifier":4,"invitational":5} if di%2 == 0 else {"invitational":5,"final":7}
         d.orders[8] = {team:list(d.cutoffs) for team in t}
         # Semantic command order is message order, including same-message order.
         by = {c.cmd_id:c for c in d.commands}

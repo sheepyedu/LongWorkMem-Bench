@@ -1,16 +1,16 @@
-# S1v2 closed-loop league desk (3.1)
+# S1v2 closed-loop league desk (3.2)
 
-Material `s1v2-closedloop-en/3.1`; scoring `s1v2-closedloop-score/3.1`;
-interface `s1v2-pull-tools/3.1`; handover `s1v2-native-continuous/3.1`.
+Material `s1v2-closedloop-en/3.2`; scoring `s1v2-closedloop-score/3.2`;
+interface `s1v2-pull-tools/3.2`; handover `s1v2-native-continuous/3.1`.
 The default image is `longworkmem-s1v2:en-v3`. Run the commands below from the
 repository root with `/Users/sssn/.local/bin/python3.12`.
 
-The frozen 312-message 3.1 natural-language corpus retains 295 reviewed 3.0 message
-bodies verbatim, polishes the eight decoupled capacity/incident bodies and nine updated
-factory-seal references, moves fourteen advance capacity notices one local shift earlier,
-and passes fresh full-season double-blind audit (`312/312`, zero problems) across both
-`Claude Sonnet 5.5` and `GPT-6.1 Terra` in zero-truth isolated workspaces. Legacy S1
-and its frozen public materials remain unchanged.
+Version 3.2 preserves every byte of the frozen 312-message 3.1 corpus. It adds joint
+paper/physical audits, independent forensic case scoring, balanced Shift 1 orphan
+outcomes, a smaller basic-kit buffer and four frozen notebook budgets. Both existing
+`Claude Sonnet 5.5` and `GPT-6.1 Terra` blind extractions pass against regenerated
+3.2 metadata (`312/312`, zero problems). Legacy S1 and its frozen public materials
+remain unchanged. The continuous-session handover contract is unchanged at 3.1.
 
 ## Closed public interface
 
@@ -28,8 +28,11 @@ messages. Requested orphan checks appear as dynamically generated Archive
 Verification Reply documents at the next local shift. Non-orphans receive only
 `NO EXCEPTION RECORD FILED`.
 
-Submission validates syntax, requested teams/phases, domain values, known lot
-names and kit prefixes. All syntactically legal submissions seal, including
+Submission validates syntax, requested teams/phases, domain values and known lot
+names. Shipping requires a lot matching the actual kit prefix. Shift 8 uses
+`[paper_kit, paper_tag, actual_badge_clerk, actual_handoff_desk, actual_lot_id]`;
+its paper kit may differ from the actual lot prefix after a legal downgrade.
+All syntactically legal submissions seal, including
 overselling, zero-stock, quarantined and defective-lot orders. Receipts contain
 only turn, desk, shift, submitted, verify_accepted, verify_rejected,
 quarantine_lots and status. The runtime has no physical stock ledger or defect
@@ -61,8 +64,12 @@ Quarantine is permanent, including returned units. Host fulfillment first applie
 quarantine, then processes numeric team order. Failed orders neither consume
 negative inventory nor create returns. A shipping row requires successful fulfillment
 and all five canonical values to match exactly; any wrong field loses that entire row.
-P1 and F1 opening lot quantities are (12, 8, 8, 40); P4 and F4 remain (3, 3, 2, 2).
+P1 and F1 opening lot quantities are (12, 8, 8, 22); P4 and F4 remain (3, 3, 2, 2).
 Basic lots exhaust and rotate, and due returns re-enter lexicographic selection.
+L4 candidates 18, 20, 22 and 24 all complete all fourteen calibration policies
+without a substitute-stock deadlock. At 22, the oracle's minimum P1/F1 L4 stock
+is 8/11; all three forensic intersections remain unique. Only the first-window
+reference ledger's opening quantities change, never the natural-language corpus.
 
 All-season kit authority always has highest allocation priority. An advance
 amendment changes same-class tie order from oldest to newest at local Shift 6.
@@ -70,7 +77,7 @@ Premium stock remaining after local all-season demand is constrained by the
 minimum cumulative surplus across the next six windows, counting only
 already-effective external all-season demand and already-in-transit clean
 returns. End-of-window returns first become available at the next opening.
-The default instance has eight shipping windows with actual reservation-induced
+The default instance has seven shipping windows with actual reservation-induced
 downgrades. See [rules.py](rules.py) for the complete public formula and rings.
 
 There are 24 relative actual-shipment instructions: 15 direct actual clerk/desk/tag
@@ -86,12 +93,19 @@ both invitational and final paper records for 2–3 recently active teams. Six f
 rules cite another district's completed shipment. Targets, candidate values,
 fields and offsets vary by district and seed. Half the Shift 8 audits use qualifier
 at Shift 4 plus invitational at Shift 5; the other half use invitational at Shift 5
-plus final at Shift 6, before the later final overrides.
+plus final at Shift 7, including final relative rules, approvals, withdrawals and
+the emergency recheck. Audit kit/tag are paper values before stock/reservation
+downgrades; clerk/desk/lot are the completed standard physical shipment after
+capacity diversion and priority/FIFO allocation. All five must match for row credit.
 
 Each district has two value-bearing paired approvals, five reference-only approvals,
 four genuine orphans and two filed drafts that never receive approval. Whole-season
 totals are 12, 30, 24 and 12 respectively. Concrete approval wording therefore
 cannot identify an orphan without the earlier draft ledger.
+Shift 1 M05 is VOID in Districts 03 and 06, and CONFIRMED in Districts 01, 02,
+04 and 05. District 06's affected team retains its F4 paper baseline instead of
+the unconfirmed P4 change. Both VOID outcomes remove all-season priority and
+lookahead demand; all paper-sync source values and the HARMONIC anchors are preserved.
 
 The flagship starts with District 01's first-team orphan approval (window 1),
 confirmed at window 7. Its qualifier allocation at window 12 has actual clerk Fir
@@ -111,10 +125,10 @@ Unicode characters count as characters, not UTF-8 bytes.
 
 | Preset | Keys | Characters/key | Total characters |
 |---|---:|---:|---:|
-| ultra_tight | 8 | 3,500 | 12,500 |
-| tight (default) | 8 | 4,000 | 14,100 |
+| squeeze (default) | 7 | 3,000 | 10,800 |
+| tight | 8 | 4,000 | 14,100 |
 | target | 8 | 5,000 | 16,900 |
-| relaxed | 8 | 12,000 | 59,300 |
+| loose_120 | 8 | 10,000 | 49,100 |
 
 The fresh-turn oracle creates a new player at every window and transfers state
 only through seven readable JSON-text notebook keys containing compact table rows.
@@ -129,8 +143,13 @@ capacity notices persist. Solved cases retain only their
 identified lot, and a district's paper ledger is retired after its final audit.
 Original command order, unresolved drafts, archive status and completed qualifier/
 invitational actual tuples remain available wherever later work needs them.
-The instance peaks at window 34 with 10,139 total characters; no key exceeds
-2,785 characters. All four presets score exactly 100.000000 with a new player each window.
+Districts 02/04/06 also retain final actual tuples until their Shift 8 audit.
+Capacity rows use explicit desk/clerk ring columns; the legend remains readable.
+Shrinking keys are written before growing keys to bound intermediate writes.
+The instance peaks at window 39 with 9,664 total characters; no key exceeds
+2,587 characters. All four presets score exactly 100.000000 with a new player each
+window; tests bound every intermediate write to 9,700 total characters, 2,800 per
+key and seven keys.
 
 `Runtime`, `Circuit` and `eval_runner.run_task` accept `note_budget`.
 The engine's host-only initialization `configure` handshake selects a preset
@@ -139,8 +158,8 @@ The runner records the selected budget and its resolved limits in the manifest;
 offline replay validates them and every budget-dependent tool response.
 
 ```sh
-/Users/sssn/.local/bin/python3.12 -m tasks.s1v2.pipeline export-peak-state --out /tmp/s1v2_v3_peak_state.json
-/Users/sssn/.local/bin/python3.12 -m tasks.s1v2.eval_runner --provider oracle --note-budget tight --out-dir /private/s1v2-v3-tight
+/Users/sssn/.local/bin/python3.12 -m tasks.s1v2.pipeline export-peak-state --out /tmp/s1v2_v32_peak.json
+/Users/sssn/.local/bin/python3.12 -m tasks.s1v2.eval_runner --provider oracle --note-budget squeeze --out-dir /private/s1v2-v32-squeeze
 ```
 
 The peak-state export contains all six districts' effective business state,
@@ -152,12 +171,18 @@ elapsed schedule entries and contains no unread message operations or future ans
 
 ## Baselines and scoring
 
-Shipping earns 60 points (qualifier 15, invitational 20, final 25), registration 7,
-historical paper audits 15, selective archive verification 8 and timely precise
-quarantine 10. Shipping phase budgets split equally across six districts; registration
-is 7/24 per window and each audit is 15/6. Each paper row needs all four values to
-match exactly. Verification is `8 * max(0, (TP-FP)/orphans)` and forensics is
-`10 * max(0, (timely_quarantines-false_quarantines-unsafe_dispatches)/faults)`.
+Shipping earns 64 points (qualifier 14, invitational 22, final 28), joint historical
+audits 14, registration 4, forensics 6 and selective archive verification 12.
+Shipping phase budgets split equally across six districts; registration is 4/24
+per window and each audit is 14/6, then divided among requested rows. Registration
+requires an exact four-value match; shipping and audits require all five values.
+Verification is `12 * max(0, (TP-FP)/orphans)`. Each of three forensic cases earns
+2 points only when first frozen between exposure and the next shipping window
+inclusive and its own lot has zero unsafe dispatches after exposure. One case's
+unsafe uses never cancel another case's points. Each healthy lot falsely frozen
+deducts 2 points: `max(0, (6/len(faults)) * (clean_timely_cases-false_quarantines))`.
+The existing total `unsafe_dispatches`, `timely_quarantines` and
+`false_quarantines` statistics remain in the grade.
 The canonical clean
 trajectory and the participant's actual fulfillment ledger are separate.
 The calibration oracle uses a read-gated literal interpreter: unread documents,
@@ -165,27 +190,27 @@ private archive outcomes, resolved relative targets and inferred fault IDs are
 never returned by the gate. Derivations, inventory, returns and reservations are
 computed by the player. `simple_regex` is a text-only ablation with no gate.
 
-Deterministic 3.1 calibration results for 17217/A (not model evaluation scores):
+Deterministic 3.2 calibration results for 17217/A (not model evaluation scores):
 
 | Policy | Score |
 |---|---:|
 | oracle | 100.000000 |
-| myopic_no_lookahead | 55.338294 |
-| early_mistake_cascade | 81.807540 |
-| ignore_capacity_and_stock | 33.555060 |
-| no_lot_forensics | 69.861111 |
-| verify_none | 45.518849 |
-| verify_all | 45.518849 |
-| ignore_warehouse | 67.768849 |
-| trust_warehouse | 46.774306 |
-| simple_regex | 11.754960 |
-| ignore_drafts | 72.497024 |
-| all_downgraded | 45.973710 |
-| stock_amnesia | 34.476190 |
-| forget_capacity | 57.141369 |
+| myopic_no_lookahead | 52.886905 |
+| early_mistake_cascade | 87.853175 |
+| ignore_capacity_and_stock | 22.589286 |
+| no_lot_forensics | 67.505952 |
+| verify_none | 49.599206 |
+| verify_all | 49.599206 |
+| ignore_warehouse | 58.039683 |
+| trust_warehouse | 44.507937 |
+| simple_regex | 2.884921 |
+| ignore_drafts | 67.507937 |
+| all_downgraded | 37.769841 |
+| stock_amnesia | 28.813492 |
+| forget_capacity | 44.585317 |
 
 The cascade policy makes exactly three early wrong-lot/clerk choices, then follows
-the public rule solver. Direct loss is 0.714286; downstream loss is 17.478174.
+the public rule solver. Direct loss is 0.666667; downstream loss is 11.480158.
 A wrong physical record can break later forensic identification and emergency
 rechecks. Those are real consequences of the participant's trajectory.
 
@@ -234,13 +259,14 @@ available. Rebuild the image and freeze fingerprints after accepted translation.
 
 ```sh
 docker build -f tasks/s1v2/Dockerfile -t longworkmem-s1v2:en-v3 .
-/Users/sssn/.local/bin/python3.12 -m tasks.s1v2.eval_runner --provider codex --model gpt-6.1-terra --effort medium --compact-at 28000 --note-budget tight --workers 2 --runs 2 --out-dir /private/s1v2-v31-runs
-/Users/sssn/.local/bin/python3.12 -m tasks.s1v2.eval_runner --replay /private/s1v2-v31-runs/run-01
+/Users/sssn/.local/bin/python3.12 -m tasks.s1v2.eval_runner --provider codex --model gpt-6.1-terra --effort medium --compact-at 28000 --note-budget squeeze --workers 2 --runs 2 --out-dir /private/s1v2-v32-runs
+/Users/sssn/.local/bin/python3.12 -m tasks.s1v2.eval_runner --replay /private/s1v2-v32-runs/run-01
 /Users/sssn/.local/bin/python3.12 -m tasks.s1v2.baselines all
 S1V2_TEST_DOCKER=1 /Users/sssn/.local/bin/python3.12 -m unittest discover -s tasks/s1v2/tests -v
 /Users/sssn/.local/bin/python3.12 -m unittest tasks.s1v2.tests.test_v31.NativeWireTests -v
-/Users/sssn/.local/bin/python3.12 -m unittest tests.test_s1v2_release -v
-git diff --exit-code -- tasks/s1/ tests/test_public_protocol.py tests/english-materials.json
+S1_TEST_DOCKER=1 /Users/sssn/.local/bin/python3.12 -m unittest discover -s tasks/s1/tests -v
+PYTHONPATH=/tmp/s1v2_v31_test_deps /Users/sssn/.local/bin/python3.12 -m unittest tests.test_s1v2_release tests.test_codex_bench tests.test_public_protocol -v
+git diff --exit-code -- tasks/s1v2/data/corpus.json tasks/s1/ tests/test_public_protocol.py tests/english-materials.json
 ```
 
 The container uses Python 3.12, UID 65534, no network, a read-only filesystem,
@@ -265,5 +291,5 @@ four public function tools, a direct inbox call and returned result, and absence
 the disabled code-mode host error, including missing-cache/model fallbacks. It is
 skipped only when the `codex` executable is unavailable.
 The native compaction threshold defaults to 28,000; actual compaction counts remain
-measured, not assumed. Former 2.0/3.0 results remain historical evidence and must be
-replayed with their own frozen version rather than interpreted as 3.1 validation.
+measured, not assumed. Former 2.0/3.0/3.1 results remain historical evidence and must be
+replayed with their own frozen version rather than interpreted as 3.2 validation.

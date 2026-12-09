@@ -84,9 +84,15 @@ class MemoryBoundaries(unittest.TestCase):
                 for turn in range(1,49):
                     runtime.prompt(turn)
                     player=PublicPlayer("oracle")
-                    form=player.answer(runtime.tool)
+                    def bounded_tool(name,args):
+                        result=runtime.tool(name,args)
+                        self.assertLessEqual(sum(map(len,runtime.notebook.values())),9700)
+                        return result
+                    form=player.answer(bounded_tool)
                     usage=runtime.tool("s1v2_notes",dict(action="list"))
                     peak=max(peak,usage["total_chars"])
+                    self.assertLessEqual(len(usage["keys"]),7)
+                    self.assertLessEqual(max(usage["keys"].values()),2800)
                     self.assertLessEqual(usage["total_chars"],NOTE_BUDGETS[budget]["max_total_chars"])
                     for text in runtime.notebook.values():
                         self.assertTrue(text.isprintable())
@@ -100,12 +106,12 @@ class MemoryBoundaries(unittest.TestCase):
                         else:
                             self.assertTrue(all(v["date"] > b["roster"]["date"] for v in b["slips"].values()))
                             restored=notebook.decode(name,notebook.encode(name,b))
-                            for field in ("roster","slips","actual"):
-                                self.assertEqual(restored[field],b[field])
+                            for field in ("roster","slips","actual","capacities"):
+                                self.assertEqual(restored[field],b.get(field,{}))
                             self.assertEqual([{k:r[k] for k in notebook.COLUMNS if k in r} for r in b["records"]],restored["records"])
                     runtime.tool("s1v2_submit_window",form)
             self.assertEqual(c.score(runtime.receipts)["total"],100.000000,budget)
-            self.assertLessEqual(peak,12500)
+            self.assertLessEqual(peak,9700)
 
     def test_runtime_host_return_and_receipt_byte_identity(self):
         c=Circuit(); runtime=Runtime(c.bundle)

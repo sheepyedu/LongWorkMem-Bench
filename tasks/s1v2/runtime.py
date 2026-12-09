@@ -28,7 +28,8 @@ class Runtime:
         r = self.turn_data(turn)
         requests = "; ".join(f"Team {t}: {', '.join(p)}" for t,p in r["requests"].items())
         cutoff = "; paper cutoffs: " + ", ".join(f"{p}=end of Shift {s}" for p,s in r.get("cutoffs", {}).items()) if r["mode"] == "historical_audit" else ""
-        return f"Window {turn}/48 — {r['desk']} — Shift {r['shift']} — {r['mode']}{cutoff}. Submit {r['section']}: {requests}."
+        contract = " Rows: [paper_kit, paper_tag, actual_badge_clerk, actual_handoff_desk, actual_lot_id]." if r["mode"] == "historical_audit" else ""
+        return f"Window {turn}/48 — {r['desk']} — Shift {r['shift']} — {r['mode']}{cutoff}. Submit {r['section']}: {requests}." + contract
 
     def _current(self):
         if self.opened is None:
@@ -120,7 +121,8 @@ class Runtime:
         if turn != self.next_turn:
             raise ValueError("Submission is not for the current turn")
         r = self.turn_data(turn)
-        form = deepcopy(normalize(command, r["requests"], r["section"], physical=r["mode"] == "orders"))
+        form = deepcopy(normalize(command, r["requests"], r["section"], physical=r["mode"] == "orders",
+                                  historical=r["mode"] == "historical_audit"))
         verify = form["verify"]
         self.pending[(r["desk"], r["shift"]+1)] = [dict(msg_id=x, status=r["archive"].get(x, "NO EXCEPTION RECORD FILED").upper()) for x in verify[:2]]
         receipt = dict(turn=turn, desk=r["desk"], shift=r["shift"], submitted=form[r["section"]],

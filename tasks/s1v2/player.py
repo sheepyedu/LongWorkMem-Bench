@@ -245,9 +245,16 @@ class PublicPlayer:
             self.book[name]=notebook.decode(name,text)
 
     def save_notes(self,tool):
+        previous=tool("s1v2_notes",dict(action="list"))["keys"]
+        writes=[]
         for name,original in self.book.items():
             key="league" if name == "_league" else name.replace("District ","district_")
-            tool("s1v2_notes",dict(action="write",key=key,text=notebook.encode(name,original)))
+            text=notebook.encode(name,original)
+            writes.append((len(text)-previous.get(key,0),key,text))
+        # Release obsolete state before growing other keys, so intermediate
+        # writes never exceed the larger of the old and new complete notebook.
+        for _,key,text in sorted(writes):
+            tool("s1v2_notes",dict(action="write",key=key,text=text))
 
     def answer(self,tool):
         self.load_notes(tool)
@@ -267,6 +274,13 @@ class PublicPlayer:
         quarantine=[] if self.name == "no_lot_forensics" else sorted(set(league["faults"])-set(league["quarantined"]))
         teams=b["roster"]["teams"] if status["teams"] == "*" else status["teams"]
         rows={t:{p:self.paper(desk,t,p,status["cutoffs"].get(p,shift),status["section"] == "orders") for p in status["phases"]} for t in teams}
+        if status["mode"] == "historical_audit":
+            for team,phases in rows.items():
+                for phase,paper in phases.items():
+                    actual=self.dispatched(desk,phase,team)
+                    # Failed ablation shipments have no actual record. Submit a
+                    # legal estimate; only the canonical trajectory earns credit.
+                    phases[phase]=paper[:2]+(actual[2:] if actual else paper[2:]+[paper[0]+"-L1"])
         self.last_conflict=None
         if status["mode"] == "orders":
             phase=next(iter(next(iter(rows.values()))))
@@ -316,7 +330,9 @@ class PublicPlayer:
         for date,lot,n in league["returning"]:
             due[date,lot]+=n
         league["returning"]=[[date,lot,n] for (date,lot),n in sorted(due.items())]
-        if status["mode"] == "orders" and phase != "final":
+        if status["mode"] == "orders" and (phase != "final" or any(
+                r["desk"] == desk and r["mode"] == "historical_audit" and phase in r["phases"]
+                for r in league["schedule"])):
             b["actual"][phase]={t:v if fulfilled[(t,phase)] else None for t,ps in rows.items() for _,v in ps.items()}
         league["turn"]=turn+1
         league["schedule"]=[r for r in league["schedule"] if r["turn"] > turn]
@@ -325,5 +341,6 @@ class PublicPlayer:
             # No local paper requests remain after the audit. Physical histories
             # remain available for other districts' later actual references.
             b["records"]=[]; b["slips"]={}; b["roster"]["teams"]={}
+            b["actual"].pop("final",None)  # No later physical reference uses final.
         self.save_notes(tool)
         return {status["section"]:rows,"verify":verify,"quarantine_lots":quarantine}
