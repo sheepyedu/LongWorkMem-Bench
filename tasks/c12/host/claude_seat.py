@@ -27,6 +27,58 @@ from .release_gate import check
 TOOL = {"name":"shell", "description":"Run bash in the participant workspace. Read, edit, compile and test files here. Multiline commands and heredocs are supported. Each invocation starts in /workspace.",
         "inputSchema":{"type":"object","properties":{"command":{"type":"string"}},"required":["command"]}}
 ALLOWED = {"mcp__workspace__shell"}
+SHELL_RESULT = b"\x00c12-shell-result\x00"
+
+# The shell and its synchronous descendants have their own group inside the
+# participant role. The host-side crun timeout is only a transport fallback.
+ROLE_SHELL = f"""
+import os,selectors,signal,subprocess,sys,time
+
+seconds = float(sys.argv[1])
+command = ["/bin/bash", "-lc", sys.argv[2]]
+child = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
+
+def relay_until(deadline):
+    with selectors.DefaultSelector() as ready:
+        ready.register(child.stdout, selectors.EVENT_READ)
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0 or not ready.select(remaining):
+                raise subprocess.TimeoutExpired(command, seconds)
+            block = os.read(child.stdout.fileno(), 65536)
+            if not block:
+                return child.wait(timeout=max(0, deadline - time.monotonic()))
+            sys.stdout.buffer.write(block)
+            sys.stdout.buffer.flush()
+
+def stop_group():
+    try:
+        os.killpg(child.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+
+expired = False
+try:
+    status = relay_until(time.monotonic() + seconds)
+except subprocess.TimeoutExpired:
+    expired = True
+    stop_group()
+    try:
+        relay_until(time.monotonic() + 2)
+    except subprocess.TimeoutExpired:
+        pass
+    status = 124
+except BaseException:
+    stop_group()
+    raise
+finally:
+    child.stdout.close()
+if status < 0:
+    status = 128 - status
+sys.stdout.buffer.write({SHELL_RESULT!r} + bytes((status, expired)))
+sys.stdout.buffer.flush()
+sys.exit(status)
+"""
 
 # Both ends use one newline-delimited request per connection. Native Claude
 # owns MCP discovery, the tool calls, its context and its continuation policy.
@@ -62,7 +114,7 @@ finally:
 """
 
 
-def desk(command, journal):
+def desk(command, journal, *, timeout=600):
     class Handler(socketserver.StreamRequestHandler):
         def handle(self):
             req = json.loads(self.rfile.readline())
@@ -77,23 +129,42 @@ def desk(command, journal):
                 result = {"tools":[TOOL]}
             elif method == "tools/call" and req["params"]["name"] == "shell":
                 cmd = req["params"]["arguments"]["command"]
+                timeout_kind = None
                 try:
-                    proc = subprocess.run([*command, "/bin/bash", "-lc", cmd], stdout=subprocess.PIPE,
-                                          stderr=subprocess.STDOUT, timeout=600)
-                    text=proc.stdout.decode(errors="replace")
+                    proc = subprocess.run([*command, "/usr/bin/python3", "-I", "-c", ROLE_SHELL, str(timeout), cmd],
+                                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout+10)
                     rc=proc.returncode
+                    output = proc.stdout
+                    # Only the supervisor writes the last record, after relaying child bytes.
+                    if 0 <= rc <= 255:
+                        completed = SHELL_RESULT + bytes((rc, 0))
+                        expired = SHELL_RESULT + bytes((124, 1))
+                        if output.endswith(completed):
+                            output = output[:-len(completed)]
+                        elif rc == 124 and output.endswith(expired):
+                            output = output[:-len(expired)]
+                            timeout_kind = "command"
+                    text=output.decode(errors="replace")
                 except subprocess.TimeoutExpired as exc:
                     text=(exc.stdout or b"").decode(errors="replace")
                     rc=124
+                    timeout_kind = "launcher"
                 except OSError as exc:
                     if exc.errno != errno.E2BIG:
                         raise
                     rc=126
                     text=(f"The {len(os.fsencode(cmd))}-byte shell command exceeds an OS exec argument limit. "
                           "Write the script to a workspace file in smaller calls, then run that file.")
+                entry = {"time":time.time(),"command":cmd,"returncode":rc,"output":text}
+                content = [{"type":"text","text":f"Exit {rc}\n"+text[:45000]}]
+                if timeout_kind:
+                    entry["timeout"] = timeout_kind
+                    message = (f"The shell command reached its {timeout:g}-second deadline." if timeout_kind == "command"
+                               else "The sandbox launcher did not return before its host deadline.")
+                    content.append({"type":"text","text":message})
                 with journal.open("a") as f:
-                    f.write(json.dumps({"time":time.time(),"command":cmd,"returncode":rc,"output":text})+"\n")
-                result = {"isError":rc!=0,"content":[{"type":"text","text":f"Exit {rc}\n"+text[:45000]}]}
+                    f.write(json.dumps(entry)+"\n")
+                result = {"isError":rc!=0,"content":content}
             else:
                 result = {}
             self.wfile.write(json.dumps({"jsonrpc":"2.0","id":req["id"],"result":result}).encode()+b"\n")
