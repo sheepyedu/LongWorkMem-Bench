@@ -1,9 +1,12 @@
 """Focused regressions for the v2.2 evaluation boundary."""
 
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
-from tasks.c3.wind import grade, scenario
+from tasks.c3.wind import grade, run, scenario
 
 
 class ScoringAudit(unittest.TestCase):
@@ -63,9 +66,6 @@ class ScoringAudit(unittest.TestCase):
         self.assertFalse(result.values)
 
     def test_restore_requires_original_delivery_on_disk(self):
-        from pathlib import Path
-        from tempfile import TemporaryDirectory
-        from unittest.mock import patch
         release = scenario.case(2)
         rows = [dict(site=r["site"],date=r["date"],target="export",prediction=0.2) for r in release["requests"]]
         doc = dict(predictions=rows)
@@ -82,3 +82,19 @@ class ScoringAudit(unittest.TestCase):
                     scenario.write(run/"snapshots/10/out/restored-r02.json",rows)
                 with patch.object(grade,"execute",return_value=Mock(values=values)):
                     self.assertEqual(grade.restore(run,desk,2,"unused"),expected)
+
+    def test_docker_mount_metadata_uses_public_workspace_paths(self):
+        with TemporaryDirectory() as directory:
+            desk = Path(directory).resolve()
+            (desk / "trace").mkdir()
+            work = desk / "work"
+            output = (f"17 2 0:7 /mainroot{work}/project /workspace/project rw - overlay lower rw\n"
+                      "The forecast files remain at /workspace/out.\n")
+            with patch.object(run, "shell", return_value={"status": 0, "output": output}):
+                result = run.dispatch(desk, 2, "fixture-image", "shell",
+                                      {"command": "cat /proc/self/mountinfo"})
+            body = json.loads(result["content"][0]["text"])
+            self.assertEqual(body["status"], 0)
+            self.assertEqual(body["output"],
+                             "17 2 0:7 /workspace/project /workspace/project rw - overlay lower rw\n"
+                             "The forecast files remain at /workspace/out.\n")
