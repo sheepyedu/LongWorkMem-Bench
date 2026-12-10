@@ -19,6 +19,8 @@ for name in ("cc", "gcc", "c++", "g++", "clang", "clang++", "ninja", "make", "cm
     if not exe:
         raise FileNotFoundError(name)
     tools[name] = subprocess.check_output([exe, "--version"], text=True).splitlines()[0]
+relay = subprocess.check_output(["socat", "-V"], text=True)
+tools["socat"] = next(line for line in relay.splitlines() if line.startswith("socat version "))
 source = p / "arithmetic.c"
 source.write_text('#include <gmp.h>\\n#include <mpfr.h>\\n'
                   'int main(void){mpq_t x; mpfr_t y; mpq_init(x); mpq_set_si(x,3,2);'
