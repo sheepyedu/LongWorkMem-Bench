@@ -54,6 +54,11 @@ Run the host-only exact differential control against the pinned SymPy installati
 
 The generator emits sparse rational polynomial DAGs with signed evaluation points and six operations. A separate coefficient evaluator computes the exact expected rational. The verifier-side fuzz_worker receives the input case only; host/fuzz_transport.py communicates with a separately launched worker and classifies process failure independently from an exception result. The private extreme-value batch covers 500-digit integer identities, removable singularities near zero, infinite and indeterminate quantities and complex principal branches.
 
+Install `sympy==1.13.1` and `mpmath==1.3.0` in the host virtual environment
+that launches `tasks.c12.host.grade_oci`. The isolated host processes for
+simplification and equation checking ignore `PYTHONPATH`. The scorer checks
+the installed versions before opening an evaluation directory.
+
 ### Frontier control
 
 Install symengine==0.13.0, sympy==1.13.1 and mpmath==1.3.0 in a host-private virtual environment. Keep this environment outside both role root filesystems. Run:
