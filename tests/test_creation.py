@@ -12,6 +12,25 @@ from urllib.request import ProxyHandler, Request, build_opener
 
 
 class TestCreation(unittest.TestCase):
+    def test_explicitly_rejected_unavailable_claude_tool_leaves_no_receipt(self):
+        from tasks.creation.audit import _claude_receipts
+
+        tool_result = {"type": "tool_result", "tool_use_id": "rejected", "is_error": True,
+                       "content": "<tool_use_error>Error: No such tool available: mcp</tool_use_error>"}
+        events = [
+            {"type": "system", "subtype": "init", "session_id": "s", "model": "qwen", "tools": []},
+            {"type": "assistant", "message": {"content": [
+                {"type": "tool_use", "name": "mcp", "id": "rejected", "input": {}},
+            ]}},
+            {"type": "user", "message": {"content": [tool_result]}},
+            {"type": "result", "is_error": False},
+        ]
+        receipts, _ = _claude_receipts(events, "s", "qwen", {})
+        self.assertEqual(sum(receipts.values()), 0)
+        tool_result.update(is_error=False, content="{}")
+        with self.assertRaisesRegex(ValueError, "unexpected native Claude Code tool invocation"):
+            _claude_receipts(events, "s", "qwen", {})
+
     def test_native_claude_image_receipt_matches_mcp_journal(self):
         from collections import Counter
         from tasks.creation.audit import _claude_receipts, _value_hash

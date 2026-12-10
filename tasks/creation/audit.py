@@ -225,7 +225,7 @@ def _claude_receipts(events, session, model, specs):
     final = [event for event in events if event.get("type") == "result"]
     if len(final) != 1 or final[0].get("is_error"):
         raise ValueError("missing successful native Claude Code result")
-    calls, results = {}, {}
+    calls, results, rejected, unavailable = {}, {}, {}, {}
     for event in events:
         if event.get("type") not in ("assistant", "user"):
             continue
@@ -233,10 +233,14 @@ def _claude_receipts(events, session, model, specs):
             if item["type"] == "tool_use":
                 name, identifier = item["name"], item["id"]
                 call = (name.removeprefix("mcp__creation__"), item["input"])
-                if name not in allowed or calls.get(identifier, call) != call:
+                if calls.get(identifier, call) != call:
                     raise ValueError("unexpected native Claude Code tool invocation")
                 calls[identifier] = call
-            elif item["type"] == "tool_result" and not item.get("is_error"):
+                if name not in allowed:
+                    unavailable[identifier] = name
+            elif item["type"] == "tool_result" and item.get("is_error"):
+                rejected[item["tool_use_id"]] = content(item["content"])
+            elif item["type"] == "tool_result":
                 parts = item["content"]
                 rendered = content(parts)
                 images = [block for block in parts if block.get("type") == "image"] if isinstance(parts, list) else []
@@ -255,6 +259,10 @@ def _claude_receipts(events, session, model, specs):
                 results[item["tool_use_id"]] = rendered, value
     if not results.keys() <= calls.keys():
         raise ValueError("native Claude Code tool result has no matching call")
+    for identifier, name in unavailable.items():
+        expected = f"<tool_use_error>Error: No such tool available: {name}</tool_use_error>"
+        if identifier in results or rejected.get(identifier) != expected:
+            raise ValueError("unexpected native Claude Code tool invocation")
     return (Counter(_value_hash((*calls[identifier], value)) for identifier, (_, value) in results.items()),
             [rendered for rendered, _ in results.values()])
 
