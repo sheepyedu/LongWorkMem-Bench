@@ -1,10 +1,11 @@
 """One native Claude Code session with the participant shell in its own crun role."""
 import argparse
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import socketserver
 import sqlite3
 import subprocess
@@ -93,13 +94,27 @@ def desk(command, journal):
     return Handler
 
 
+def _raise_sigterm(signum, _frame):
+    raise SystemExit(128 + signum)
+
+
+@contextmanager
+def _watchdog_interrupt():
+    previous = signal.signal(signal.SIGTERM, _raise_sigterm)
+    try:
+        yield
+    finally:
+        signal.signal(signal.SIGTERM, previous)
+
+
 def run(a, key):
     out = a.output.resolve()
     out.mkdir(mode=0o700,parents=True,exist_ok=False)
     (out/"trace").mkdir()
     start=time.monotonic()
     db=out/"intake.db"
-    with TemporaryDirectory(prefix="c12-cc-") as tmp, ExitStack() as stack:
+    # Keep the handler installed until both OCI roles and host services unwind.
+    with _watchdog_interrupt(), TemporaryDirectory(prefix="c12-cc-") as tmp, ExitStack() as stack:
         bundle=Path(tmp)
         bundle.chmod(0o711)
         public=bundle/"public"
