@@ -46,9 +46,9 @@ def main(run):
     key=os.environ["ARK_API_KEY"]
     with tempfile.TemporaryDirectory(prefix="rankdesk-client-") as temp:
         client=Path(temp);(client/"desk").mkdir()
-        docker("run","-d","--name",name,"--network","none","--cap-drop=ALL","--security-opt","no-new-privileges",
+        docker("run","-d","--init","--name",name,"--network","none","--cap-drop=ALL","--security-opt","no-new-privileges",
                "--cpus","1","--memory","1250m","--memory-swap","1250m","--pids-limit","128","-e","OPENBLAS_NUM_THREADS=1",
-               "-e","OMP_NUM_THREADS=1","--entrypoint","sh",IMAGE,"-c","sleep 172800",stdout=subprocess.DEVNULL)
+               "-e","OMP_NUM_THREADS=1","--entrypoint","sleep",IMAGE,"infinity",stdout=subprocess.DEVNULL)
         try:
             m["image"]=subprocess.check_output(["docker","inspect","--format","{{.Image}}",name],text=True).strip()
             with Gateway(key,run,model=MODEL,url=URL,allowed=ALLOWED,timeout=600,private_markers=("anchor-files.json","anchor90-linux-arm64.tar.gz","judge90.py","scorecard.json","workloads.csv")) as g:
