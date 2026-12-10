@@ -87,7 +87,7 @@ def call(run, config, name, args):
         if not picture or picture.stat().st_size > 180_000:
             raise ValueError("Render the view at 256 px before requesting a visual response")
         manifest = json.loads((run / "manifest.json").read_bytes())
-        if manifest["runtime"]["harness"] not in ("codex", "dsh"):
+        if manifest["runtime"]["harness"] not in ("codex", "dsh", "claude-code"):
             return {"path": str(picture.relative_to(work))}
         image_bytes = picture.read_bytes()
         if not image_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
