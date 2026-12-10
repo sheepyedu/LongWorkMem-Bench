@@ -237,11 +237,26 @@ def _claude_receipts(events, session, model, specs):
                     raise ValueError("unexpected native Claude Code tool invocation")
                 calls[identifier] = call
             elif item["type"] == "tool_result" and not item.get("is_error"):
-                results[item["tool_use_id"]] = content(item["content"])
+                parts = item["content"]
+                rendered = content(parts)
+                images = [block for block in parts if block.get("type") == "image"] if isinstance(parts, list) else []
+                if images:
+                    if len(images) != 1 or any(block.get("type") not in {"image", "text"} for block in parts):
+                        raise ValueError("unexpected native Claude Code image receipt")
+                    if any(not re.fullmatch(r"\[Image: source: [^\r\n]+\]", block.get("text", ""))
+                           for block in parts if block.get("type") == "text"):
+                        raise ValueError("unexpected native Claude Code image annotation")
+                    source = images[0]["source"]
+                    if source.get("type") != "base64" or not source["media_type"].startswith("image/"):
+                        raise ValueError("native Claude Code image receipt is not inline")
+                    value = {"type": "image", "mimeType": source["media_type"], "data": source["data"]}
+                else:
+                    value = json.loads(rendered)
+                results[item["tool_use_id"]] = rendered, value
     if not results.keys() <= calls.keys():
         raise ValueError("native Claude Code tool result has no matching call")
-    return Counter(_value_hash((*calls[identifier], json.loads(result)))
-                   for identifier, result in results.items()), results.values()
+    return (Counter(_value_hash((*calls[identifier], value)) for identifier, (_, value) in results.items()),
+            [rendered for rendered, _ in results.values()])
 
 
 def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools, faults):

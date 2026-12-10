@@ -12,6 +12,31 @@ from urllib.request import ProxyHandler, Request, build_opener
 
 
 class TestCreation(unittest.TestCase):
+    def test_native_claude_image_receipt_matches_mcp_journal(self):
+        from collections import Counter
+        from tasks.creation.audit import _claude_receipts, _value_hash
+
+        name = "mcp__creation__read_preview"
+        image = {"type": "image", "mimeType": "image/png", "data": "eA=="}
+        events = [
+            {"type": "system", "subtype": "init", "session_id": "s", "model": "qwen", "tools": [name]},
+            {"type": "assistant", "message": {"content": [
+                {"type": "tool_use", "name": name, "id": "t", "input": {"view": 0}},
+            ]}},
+            {"type": "user", "message": {"content": [
+                {"type": "tool_result", "tool_use_id": "t", "content": [
+                    {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": "eA=="}},
+                    {"type": "text", "text": "[Image: source: /bench/reply.png]"},
+                ]},
+            ]}},
+            {"type": "result", "is_error": False},
+        ]
+        receipts, annotations = _claude_receipts(events, "s", "qwen", {"read_preview"})
+        self.assertEqual(receipts, Counter({_value_hash(("read_preview", {"view": 0}, image)): 1}))
+        self.assertEqual(annotations, ["[Image: source: /bench/reply.png]"])
+        wrong = {**image, "data": "eQ=="}
+        self.assertNotEqual(receipts, Counter({_value_hash(("read_preview", {"view": 0}, wrong)): 1}))
+
     def test_native_messages_preserves_tool_images_and_chat_audit(self):
         from tasks.w1.gateway import Gateway, QWEN4
 
