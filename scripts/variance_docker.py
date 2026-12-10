@@ -6,9 +6,11 @@ from pathlib import Path
 import subprocess
 import sys
 
-# Every handled flag is an option already used by one of the six task runners.
+# Value-bearing options used by the managed Docker benchmark runners.
 VALUES = {"--user", "--tmpfs", "-e", "-v", "-w", "--network", "--memory",
-          "--pids-limit", "--cidfile", "--entrypoint", "--cap-drop", "--security-opt"}
+          "--pids-limit", "--cidfile", "--entrypoint", "--cap-drop", "--security-opt",
+          "--env", "--volume", "--workdir", "--mount", "--name", "--platform",
+          "--log-driver"}
 
 
 def parse(args):
@@ -17,19 +19,20 @@ def parse(args):
     entry = None
     i = 0
     while i < len(args) and args[i].startswith("-"):
-        option = args[i]
+        option, equal, value = args[i].partition("=")
         i += 1
-        value = None
-        if option in VALUES:
+        if not equal and option in VALUES:
             value = args[i]
             i += 1
+        elif not equal:
+            value = None
         if option == "--user":
             user = value
         elif option == "--entrypoint":
-            entry = [value]
+            entry = [value] if value else []
         elif (option, value) not in (("--cap-drop", "ALL"), ("--security-opt", "no-new-privileges")):
-            flags.append(option)
-            if value is not None:
+            flags.append(f"{option}={value}" if equal else option)
+            if value is not None and not equal:
                 flags.append(value)
     return flags, user, entry, args[i], args[i+1:]
 
@@ -37,7 +40,8 @@ def parse(args):
 def main():
     docker = os.environ.get("LWM_DOCKER_CLI") or str(Path(__file__).with_name("docker-board"))
     args = sys.argv[1:]
-    if args and args[0] == "run" and "--cap-drop" in args and "--security-opt" in args:
+    options = {argument.split("=", 1)[0] for argument in args}
+    if args and args[0] == "run" and {"--cap-drop", "--security-opt"} <= options:
         flags, user, entry, image, command = parse(args[1:])
         config = json.loads(subprocess.check_output(
             [docker, "image", "inspect", "-f", "{{json .Config}}", image]
