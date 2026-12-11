@@ -56,6 +56,16 @@ jobs:
       - name: Verify and install the frozen C10 v3.2 kit
         working-directory: c10-v3.2
         run: |
+          sudo python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("/etc/docker/daemon.json")
+          config = json.loads(path.read_text()) if path.exists() else {}
+          config.setdefault("features", {})["containerd-snapshotter"] = True
+          path.write_text(json.dumps(config) + "\n")
+          PY
+          sudo systemctl restart docker
+          docker info --format '{{json .DriverStatus}}'
           assets="$RUNNER_TEMP/c10-release-assets"
           mkdir "$assets"
           release=https://github.com/sheepyedu/LongWorkMem-Bench/releases/download/c10-v3.2
@@ -64,5 +74,6 @@ jobs:
           done
           (cd "$assets" && sha256sum -c SHA256SUMS)
           docker load -i "$assets/c10-3.2-linux-arm64-images.tar.gz"
+          docker image inspect --format '{{.RepoTags}} {{.Id}} {{.Architecture}}' lwm-chaos:dev postgres:15-alpine
           python3 -m scripts.c10_review.kit install \
             "$assets/c10-3.2-host.tar.gz" "$RUNNER_TEMP/c10-release-installed"
