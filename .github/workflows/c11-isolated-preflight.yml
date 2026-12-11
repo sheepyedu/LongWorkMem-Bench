@@ -1,0 +1,67 @@
+name: C11 isolated capability preflight
+on:
+  push:
+    branches:
+      - diagnostic/c11-ubuntu-perf-20261212
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Inspect isolated runner
+        run: |
+          set -eu
+          uname -srmo
+          df -h /
+          nproc
+          docker version --format 'client={{.Client.Version}} server={{.Server.Version}}'
+          docker info --format 'driver={{.Driver}} cgroup={{.CgroupVersion}}'
+          cat /sys/fs/cgroup/cgroup.controllers
+      - name: Build original pinned referee and seat
+        run: |
+          set -eu
+          sed -e 's|FROM rust:|FROM public.ecr.aws/docker/library/rust:|' -e 's|FROM gcc:|FROM public.ecr.aws/docker/library/gcc:|' tasks/c11/orbitcraft/Dockerfile > /tmp/c11-Dockerfile
+          docker build --target referee -f /tmp/c11-Dockerfile -t orbitcraft-referee:2 tasks/c11/orbitcraft
+          docker build --target seat -f /tmp/c11-Dockerfile -t orbitcraft-seat:2 tasks/c11/orbitcraft
+          docker image inspect orbitcraft-seat:2 orbitcraft-referee:2 --format '{{.Id}}'
+          df -h /
+      - name: Verify actual memory and swap isolation
+        run: |
+          set -eu
+          cid=$(docker create --network none --cpus 1 --cpuset-cpus 0 --memory 1g --memory-swap 1g --entrypoint sleep orbitcraft-seat:2 120)
+          trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
+          docker start "$cid" >/dev/null
+          values=$(docker inspect --format '{{.HostConfig.Memory}} {{.HostConfig.MemorySwap}}' "$cid")
+          limits=$(docker exec "$cid" sh -c 'cat /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory.swap.max' | tr '\n' ' ' | sed 's/ $//')
+          printf 'hostconfig_memory_swap=%s kernel_memory_swap=%s\n' "$values" "$limits"
+          test "$values" = '1073741824 1073741824'
+          test "$limits" = '1073741824 0'
+      - name: Run original and candidate profiler controls
+        run: |
+          set -eu
+          mkdir -p /tmp/c11-preflight/good /tmp/c11-preflight/bad
+          chmod 755 /tmp/c11-preflight /tmp/c11-preflight/good /tmp/c11-preflight/bad
+          printf '{}\n' > /tmp/c11-preflight/mission
+          cat > /tmp/c11-preflight/solve.cc <<'SRC'
+          #include <chrono>
+          __attribute__((noinline)) void work() {
+              volatile unsigned long x=0;
+              auto end=std::chrono::steady_clock::now()+std::chrono::seconds(3);
+              while (std::chrono::steady_clock::now()<end) x++;
+          }
+          int main() { work(); }
+          SRC
+          g++ -g -O0 -fno-omit-frame-pointer /tmp/c11-preflight/solve.cc -o /tmp/c11-preflight/good/solve
+          cp /tmp/c11-preflight/good/solve /tmp/c11-preflight/bad/solve
+          chmod 755 /tmp/c11-preflight/good/solve
+          chmod 700 /tmp/c11-preflight/bad/solve
+          export PYTHONDONTWRITEBYTECODE=1
+          PROBE_PHASE=original python3 .github/c11-preflight/probe.py
+          test "$(sha256sum .github/c11-preflight/measurement-patched.py | cut -d' ' -f1)" = 30114ae6edc8ccfee20bda90ddcd3151c6fb9c43192780819444ccb84b18a444
+          cp .github/c11-preflight/measurement-patched.py tasks/c11/orbitcraft/host/measurement.py
+          PROBE_PHASE=patched python3 .github/c11-preflight/probe.py
