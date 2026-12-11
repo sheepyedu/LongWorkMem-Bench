@@ -16,7 +16,8 @@ from visual import render
 
 def dispatch(operation, args):
     if operation in {"scene", "export"}:
-        report, poses = examine(args["poses"], exercise=args.get("exercise", False))
+        report, poses = examine(args["poses"], exercise=args.get("exercise", False),
+                                allow_studio=args.get("allow_studio", False))
         return compare(Path("/workspace/exports/lamp.glb"), poses) if operation == "export" else report
     if operation == "hierarchy":
         return {"objects": {obj.name: dict(type=obj.type, parent=obj.parent.name if obj.parent else None)

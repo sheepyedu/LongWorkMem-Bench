@@ -288,6 +288,12 @@ def main():
         edit_action(rig,"POSE_READ",yaw=8 if name=="wrong-read-pose" else 25)
     if index==6:
         upgrade(root,rig,objects,name)
+    if index==7 and name in ("studio-floor","studio-intrusion"):
+        if name=="studio-floor":
+            bpy.ops.mesh.primitive_plane_add(size=1.4,location=(0,0,-.001))
+        else:
+            bpy.ops.mesh.primitive_cube_add(size=.08,location=(.1,.1,.04))
+        bpy.context.object.name="Studio backdrop"
     if index==8 and name=="terminal-regression":
         edit_action(rig,"POSE_WORK",lower=16,upper=35,shade_abs=-50)
     if rig:

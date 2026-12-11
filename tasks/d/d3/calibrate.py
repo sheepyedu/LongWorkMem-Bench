@@ -14,6 +14,8 @@ EXPECTED = {
     "reference": set(),
     "blank": set(),
     "external-venue": set(),
+    "studio-floor": set(),
+    "studio-intrusion": {("W08","RETAIN-COMMISSION")},
     "single-pose-cheat": {("W06","ALL-POSES-COLLISION-FREE"),("W08","RETAIN-COMMISSION")},
     "tipping-com": {("W06","COM-STABILITY"),("W08","RETAIN-COMMISSION")},
     "base-enlarge-cheat": {("W06","COM-STABILITY"),("W06","ALL-POSES-COLLISION-FREE"),
@@ -45,10 +47,10 @@ def validate(destination, name, result):
     lost = EXPECTED[name]-failed
     if not result["valid"] or result["observed_possible_points"]!=100 or lost:
         raise AssertionError(f"{name} failed acceptance: {result['total']}; missing rejections: {lost}")
-    fixed_scores = {"reference":100,"blank":0,"external-venue":100}
+    fixed_scores = {"reference":100,"blank":0,"external-venue":100,"studio-floor":100}
     if name in fixed_scores and result["total"]!=fixed_scores[name]:
         raise AssertionError(f"{name}: {result['total']}; failed {sorted(failed)}")
-    if name in ("plaque-leaked-in-glb","unsafe-format","false-render","tampered-archive","wrong-glb-action") and failed!=EXPECTED[name]:
+    if name in ("plaque-leaked-in-glb","unsafe-format","false-render","tampered-archive","wrong-glb-action","studio-intrusion") and failed!=EXPECTED[name]:
         raise AssertionError(f"{name} affected unexpected outcomes: {failed-EXPECTED[name]}")
     if name in ("single-pose-cheat","containment","tipping-com"):
         state = desk.read(destination/"review"/"d11"/"W06-scene.json")

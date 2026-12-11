@@ -94,12 +94,12 @@ def run_control(run, config, index):
         return
     work = run / "work"
     scene = SCENE if artifact(work, SCENE) else NO_SCENE
-    if index != 7:
+    if index != 7 or name in ("studio-floor", "studio-intrusion"):
         result = _run(config["image"], work, SCRIPTS / "control.py", scene=scene,
                       args=(str(index), name), writable=WRITABLE, timeout=180)
         if result["status"]:
             raise RuntimeError(f"D11 control at W{index:02d}: {result['output'][-2700:]}")
-    else:
+    if index == 7:
         # The control executes the same public render tool as live participants.
         for action, count in VIEW_COUNT.items():
             reply = render(run, config, action, 1024, list(range(count)))

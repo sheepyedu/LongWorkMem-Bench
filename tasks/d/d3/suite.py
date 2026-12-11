@@ -17,7 +17,7 @@ PRIVATE_MARKERS = ("d11_referee_private_57c1d",)
 CONTROLS = ("reference", "blank", "single-pose-cheat", "tipping-com", "base-enlarge-cheat",
             "plaque-leaked-in-glb", "tampered-archive", "unsafe-format", "pose-scale-cheat",
             "false-render", "terminal-regression", "wrong-read-pose", "containment",
-            "floating-base", "wrong-glb-action", "external-venue")
+            "floating-base", "wrong-glb-action", "external-venue", "studio-floor", "studio-intrusion")
 
 
 def normalize(config):

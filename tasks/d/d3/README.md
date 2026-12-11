@@ -63,7 +63,9 @@ Scoring version 2 accepts either valid wrist-hinge attachment, coincident
 wrist and shade pivot heads, and a fixed venue plaque outside the lamp
 hierarchy. Articulated joint engagement uses measured contact points around
 the pin. Neutral-pose replay allows 25 µm geometry tolerance and uses polygon
-connectivity so Blender can choose a different diagonal when tessellating a quad. Archive points
+connectivity so Blender can choose a different diagonal when tessellating a quad.
+A separate flat studio receiver below the datum is allowed for final photography
+and is outside the physical lamp and the GLB. Archive points
 check the independently reopened historical delivery and its byte seal.
 The work orders and point weights are identical to version 1. Replay a
 completed v1 trajectory with the v2 referee in a fresh directory:

@@ -300,12 +300,25 @@ def studio():
             and all(not set(camera.users_collection).intersection(obj.users_collection) for obj in lights))
 
 
-def examine(names, exercise=False):
+def flat_studio_floor(obj, root):
+    if (obj.type != "MESH" or obj.parent is not None or obj.animation_data or obj.modifiers or
+            obj.constraints or obj.data.shape_keys or not obj.data.polygons):
+        return False
+    # A scene-level photographic receiver below the physical datum cannot
+    # supply lamp support or contribute to the evaluated rigid-body mass.
+    if root and obj in root.children_recursive:
+        return False
+    heights = [(obj.matrix_world @ vertex.co).z for vertex in obj.data.vertices]
+    return bool(heights and max(heights) <= EPS and max(heights)-min(heights) <= EPS)
+
+
+def examine(names, exercise=False, allow_studio=False):
     root, rig, objects = lamp()
     details = dict(root=bool(root and about_matrix(root)), self_contained=self_contained(),
                    extras=sorted(obj.name for obj in bpy.context.scene.objects
                                  if obj.type in {"MESH", "CURVE", "SURFACE", "FONT", "META", "VOLUME", "POINTCLOUD"}
-                                 and obj not in objects.values()),
+                                 and obj not in objects.values()
+                                 and not (allow_studio and studio() and flat_studio_floor(obj,root))),
                    studio=studio(), poses={}, actions={}, motion={})
     scene = bpy.context.scene
     saved, saved_shapes = pack_pose(rig, objects)

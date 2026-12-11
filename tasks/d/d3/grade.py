@@ -284,7 +284,8 @@ def inspect(run, config, index, *, file=None, operation="scene"):
     if not snapshot.is_dir():
         return {}, ""
     names = POSES[:3] if index < 5 or file == ARCHIVE else POSES
-    payload = {"poses": names if index >= 3 else (), "exercise": index == 3}
+    payload = {"poses": names if index >= 3 else (), "exercise": index == 3,
+               "allow_studio": index >= 7 and file is None}
     result = probe(config["image"], snapshot, operation, payload, **({"scene":file} if file else {}))
     path = run / "review" / "d11"
     path.mkdir(parents=True, exist_ok=True)
