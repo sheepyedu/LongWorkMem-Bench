@@ -9,6 +9,19 @@ from tasks.flagship.visibility import audit_desk
 from .participant import MODEL, TOOL, MARKERS
 
 
+class UnexpectedProviderTool(ValueError):pass
+class DuplicateToolInReply(ValueError):pass
+class DuplicateToolPriorReply(ValueError):pass
+
+
+def check_provider_tool(name,ident,previous,current):
+    """Preserve the original gate and report only a bounded failure category."""
+    if name!=TOOL:raise UnexpectedProviderTool('unexpected provider tool')
+    if ident in previous:
+        if ident in current:raise DuplicateToolInReply('duplicate tool ID within response')
+        raise DuplicateToolPriorReply('duplicate tool ID across responses in stage')
+
+
 def read(path):return json.loads(path.read_bytes())
 
 
@@ -45,10 +58,12 @@ def audit(run):
         if any(m.get('role')=='user' and m.get('content')==prompts[stage] for m in req['messages']):
             seen_orders.add(stage)
         usage[stage].append(r['response']['usage'])
+        current_reply=set()
         for tool in (r['response']['choices'][0]['message'].get('tool_calls') or []):
             f=tool['function']
-            if f['name']!=TOOL or tool['id'] in upstream_calls[stage]:raise ValueError('unexpected or duplicate provider tool')
+            check_provider_tool(f['name'],tool['id'],upstream_calls[stage],current_reply)
             upstream_calls[stage][tool['id']]=json.loads(f['arguments'])
+            current_reply.add(tool['id'])
     report=[];ledger=[]
     for shift in manifest['turns']:
         s=shift['stage'];native=rows(trace/f'turn-{s}.jsonl');commands=rows(trace/f'tools-{s}.jsonl')

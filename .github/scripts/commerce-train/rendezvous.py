@@ -85,7 +85,7 @@ def main():
     p.add_argument('--run-id',required=True,type=int);p.add_argument('--run-attempt',required=True,type=int);p.add_argument('--timeout',type=int,default=900)
     p.add_argument('--trial',choices=TRIALS,default='trial-01')
     a=p.parse_args()
-    if not HEAD.fullmatch(a.operator_head) or a.run_id<1 or a.run_attempt<1 or not 1<=a.timeout<=1800:raise ValueError('invalid local identity')
+    if not HEAD.fullmatch(a.operator_head) or a.run_id<1 or a.run_attempt<1 or not 1<=a.timeout<=5400:raise ValueError('invalid local identity')
     deadline=time.monotonic()+a.timeout;token=os.environ.get('GITHUB_TOKEN')
     while True:
         try:

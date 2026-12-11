@@ -19,7 +19,7 @@ ADAPTER='54d7519397bff9ea493649eeac0c4696a0f078d8'
 PATCHES={'tasks/w1/gateway.py':'fdeac01bea7b2135260b1b372c8d03c128869f1cb3ababb1de0eb91ce491449e',
          'scripts/c10_claude/participant.py':'5727790ad606f332dd2501e89439d02a82537af48ec36d204f90d4c3cc2e898b',
          'scripts/c10_claude/resume.py':'7199541b26b77908dc26c0da729d4e3ceed0f0c8ae088694ec29058e9877759c',
-         'scripts/c10_claude/audit.py':'ee1aaf0cf027350adb47890e06e1fcc5068a41ab3a2ea9c4484598a3e301c159'}
+         'scripts/c10_claude/audit.py':'6706cc84233c90ee39bea4f250c53d43586f15fde0d308262a8afc1dd6cb339a'}
 
 
 def sha(path):
@@ -84,6 +84,8 @@ FRAME_NAMES = {
     'scripts/c10_claude/audit.py': 'audit',
 }
 EXCEPTION_NAMES = {
+    'UnexpectedProviderTool': 'unexpected_tool', 'DuplicateToolInReply': 'duplicate_in_reply',
+    'DuplicateToolPriorReply': 'duplicate_prior_reply',
     'CalledProcessError': 'child', 'PermissionError': 'permission', 'FileNotFoundError': 'missing',
     'ModuleNotFoundError': 'dependency', 'TimeoutExpired': 'timeout', 'ValueError': 'value',
     'RuntimeError': 'runtime', 'TypeError': 'type', 'AttributeError': 'attribute',

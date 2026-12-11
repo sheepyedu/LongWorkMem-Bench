@@ -26,7 +26,7 @@ finish() {
 }
 trap finish EXIT
 python3 "$support/rendezvous.py" --output "$tmp" --operator-head "$C10_OPERATOR_COMMIT" \
-  --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" --trial trial-03 --timeout 1800
+  --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" --trial trial-03 --timeout 5400
 unset GITHUB_TOKEN
 printf 'c10-controller %s\n' "$(cut -d' ' -f1,2 "$tmp/host.pub")" > "$tmp/known-hosts"
 stage=relay_auth
