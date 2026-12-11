@@ -1,0 +1,37 @@
+name: Stop duplicate C9 qualification
+on:
+  push:
+    branches: [codex/lwm-c9-ops-cancel-48851818675]
+    paths: [.github/workflows/c9-cancel-duplicate.yml]
+permissions:
+  actions: write
+jobs:
+  stop-duplicate:
+    if: github.repository == 'sheepyedu/LongWorkMem-Bench'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify and stop the duplicate qualification
+        run: |
+          python3 - <<'PY'
+          import json
+          import subprocess
+          target = "repos/sheepyedu/LongWorkMem-Bench/actions/runs/48851818675"
+          run = json.loads(subprocess.check_output(["gh", "api", target]))
+          expected = {
+              "id": 48851818675,
+              "head_sha": "5d115e1c363e0432cc5b496bdc619c37f64dcb10",
+              "head_branch": "codex/c9-native-arm-qualification",
+              "name": "C9 native ARM author admission",
+              "event": "pull_request",
+          }
+          if any(run.get(key) != value for key, value in expected.items()):
+              raise SystemExit("Exact duplicate workflow identity did not match")
+          if run["status"] in {"queued", "in_progress", "waiting", "requested", "pending"}:
+              subprocess.run(["gh", "api", "--method", "POST", target + "/cancel"], check=True)
+              print("Cancellation requested for run 48851818675")
+          else:
+              print("Duplicate workflow is already terminal")
+          PY
