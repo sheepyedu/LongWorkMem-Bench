@@ -36,6 +36,22 @@ class SignatureTests(unittest.TestCase):
 
 
 class MonitorTests(unittest.IsolatedAsyncioTestCase):
+    async def test_bootstrap_and_warm_use_eighteen_second_caps(self):
+        expiry=int(time.time())+60
+        old={'hostname':'one.pinggy.link','transport_port':12345,'port':23456,'generation':1,'expires_at':expiry}
+        new={'hostname':'two.pinggy.link','transport_port':12346,'port':23456,'generation':2,'expires_at':expiry}
+        class Proxy:
+            target=23456
+            async def switch(self,lease):return True
+            async def warm_backup(self,lease):return True
+        actual_wait_for=asyncio.wait_for;timeouts=[]
+        async def record(awaitable,timeout):
+            timeouts.append(timeout)
+            return await actual_wait_for(awaitable,timeout)
+        with patch.object(lease_proxy.asyncio,'wait_for',record):
+            await lease_proxy.bootstrap(Proxy(),new|{'leases':[new,old]})
+        self.assertEqual(timeouts,[18,18])
+
     async def test_openssh_command_uses_pinned_known_hosts_path(self):
         class Process:
             def __init__(self):self.returncode=None

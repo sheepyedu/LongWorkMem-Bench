@@ -13,6 +13,8 @@ import subprocess
 import time
 
 HOST=re.compile(r'[a-z0-9-]+(?:\.[a-z0-9-]+)*\.pinggy(?:-free)?\.link\Z')
+INITIAL_CANDIDATE_TIMEOUT=18
+DISCOVERY_TIMEOUT=15
 
 
 def parse_lease(obj,target,*,now=None,standby=False):
@@ -220,17 +222,17 @@ async def bootstrap(proxy,address,discovery=None):
     ordered=sorted(candidates.values(),key=lambda x:x.generation,reverse=True)
     for index,lease in enumerate(ordered):
         try:
-            await asyncio.wait_for(proxy.switch(lease),timeout=8)
+            await asyncio.wait_for(proxy.switch(lease),timeout=INITIAL_CANDIDATE_TIMEOUT)
             for backup in ordered[index+1:]:
                 try:
-                    if await asyncio.wait_for(proxy.warm_backup(backup),timeout=8):break
+                    if await asyncio.wait_for(proxy.warm_backup(backup),timeout=INITIAL_CANDIDATE_TIMEOUT):break
                 except (OSError,ValueError,TimeoutError,asyncio.IncompleteReadError,asyncio.LimitOverrunError):pass
             return
         except (OSError,ValueError,TimeoutError,asyncio.IncompleteReadError,asyncio.LimitOverrunError):pass
     if discovery is not None:
         try:
-            lease=await asyncio.wait_for(discovery(None),timeout=15)
-            await asyncio.wait_for(proxy.switch(lease),timeout=8)
+            lease=await asyncio.wait_for(discovery(None),timeout=DISCOVERY_TIMEOUT)
+            await asyncio.wait_for(proxy.switch(lease),timeout=INITIAL_CANDIDATE_TIMEOUT)
             return
         except (OSError,ValueError,TimeoutError,KeyError,subprocess.SubprocessError):pass
     raise RuntimeError('no initial authenticated lease available')

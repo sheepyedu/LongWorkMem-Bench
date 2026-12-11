@@ -1,5 +1,8 @@
 import json
 import importlib.util
+import socket
+import struct
+import time
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -123,4 +126,29 @@ class Tests(unittest.TestCase):
                 self.assertEqual(len(receipt['relay_request_id']),32);self.assertEqual(len(receipt['relay_epoch']),32)
                 self.assertEqual(calls,['qwen4-35b-a3b'])
             finally:service.shutdown();service.server_close()
+        upstream.shutdown();upstream.server_close();thread.join()
+
+    def test_disconnected_client_does_not_trigger_double_error(self):
+        accepted=Event();release=Event()
+        class Upstream(BaseHTTPRequestHandler):
+            def log_message(self,*args):pass
+            def do_POST(self):
+                self.rfile.read(int(self.headers['Content-Length']));accepted.set();release.wait(3)
+                body=b'{"model":"qwen4-35b-a3b"}'
+                self.send_response(200);self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
+        upstream=ThreadingHTTPServer(('127.0.0.1',0),Upstream);thread=Thread(target=upstream.serve_forever,daemon=True);thread.start()
+        with TemporaryDirectory() as tmp:
+            service=model_service(Path(tmp),upstream.server_port,'trial-01',transactional=True);errors=[]
+            service.handle_error=lambda *args:errors.append('handler_error')
+            try:
+                opener=build_opener(ProxyHandler({}))
+                with opener.open(f'http://127.0.0.1:{service.server_port}/relay/epoch',timeout=3) as response:epoch=json.load(response)['epoch']
+                body=b'{"model":"qwen4-35b-a3b","stream":false}'
+                sock=socket.create_connection(('127.0.0.1',service.server_port),timeout=3)
+                request=(b'POST /v1/chat/completions HTTP/1.1\r\nHost: localhost\r\nContent-Length: '+str(len(body)).encode()+
+                         b'\r\nX-Relay-Epoch: '+epoch.encode()+b'\r\nX-Relay-Request-Id: '+b'a'*32+b'\r\n\r\n'+body)
+                sock.sendall(request);self.assertTrue(accepted.wait(3))
+                sock.setsockopt(socket.SOL_SOCKET,socket.SO_LINGER,struct.pack('ii',1,0));sock.close();release.set()
+                time.sleep(.2);self.assertEqual(errors,[])
+            finally:release.set();service.shutdown();service.server_close()
         upstream.shutdown();upstream.server_close();thread.join()

@@ -140,6 +140,8 @@ def model_service(root, base_port, trial, listen_port=0, task="C7", probe=None, 
                     self.respond(status,answer,{'X-Relay-Outcome':outcome,'X-Relay-Epoch':ledger.epoch})
                 else:
                     status,answer=produce(raw);self.respond(status,answer)
+            except (BrokenPipeError, ConnectionResetError):
+                return
             except (OSError, ValueError, TypeError, KeyError):
                 self.send_error(400)
 
