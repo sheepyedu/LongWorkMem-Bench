@@ -48,3 +48,21 @@ jobs:
               test -r /work/DELIVERY.md
               cc --version
             '
+      - uses: actions/checkout@v4
+        with:
+          ref: bd27468ed8b1f552e6505d42dea563924ba1ffd7
+          path: c10-v3.2
+          persist-credentials: false
+      - name: Verify and install the frozen C10 v3.2 kit
+        working-directory: c10-v3.2
+        run: |
+          assets="$RUNNER_TEMP/c10-release-assets"
+          mkdir "$assets"
+          release=https://github.com/sheepyedu/LongWorkMem-Bench/releases/download/c10-v3.2
+          for name in SHA256SUMS c10-3.2-host.tar.gz c10-3.2-linux-arm64-images.tar.gz; do
+            curl --fail --location --retry 3 "$release/$name" -o "$assets/$name"
+          done
+          (cd "$assets" && sha256sum -c SHA256SUMS)
+          docker load -i "$assets/c10-3.2-linux-arm64-images.tar.gz"
+          python3 -m scripts.c10_review.kit install \
+            "$assets/c10-3.2-host.tar.gz" "$RUNNER_TEMP/c10-release-installed"
