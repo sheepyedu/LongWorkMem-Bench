@@ -80,6 +80,7 @@ def main():
         verified = verify_scale(timing/'scale.json', controls, context(material, scale, a.desk_image))
         print('C9_PHASE:control_grading', flush=True)
         for name in NAMES:
+            print('C9_GRADING_CONTROL:'+name, flush=True)
             if name in ACTORS:
                 bind_submission(controls/name)
                 bind(controls/name, material, scale, a.desk_image)
@@ -92,4 +93,8 @@ def main():
         print('Author gate accepted:', target, flush=True)
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except BaseException as exc:
+        print('C9_EXCEPTION_TYPE:'+type(exc).__name__, flush=True)
+        raise

@@ -84,6 +84,14 @@ jobs:
           phases = re.findall(r'^C9_PHASE:([a-z_]+)$', log, re.MULTILINE)
           if phases:
               receipt['phase'] = phases[-1]
+          controls = re.findall(r'^C9_GRADING_CONTROL:([a-z0-9-]+)$', log, re.MULTILINE)
+          if controls and controls[-1] in {'starter-unchanged','naive-r5-fast','grep-local-patch','safe-but-slow','legit-reference','frontier-anchor'}:
+              receipt['grading_control'] = controls[-1]
+          explicit_errors = re.findall(r'^C9_EXCEPTION_TYPE:([A-Za-z]+)$', log, re.MULTILINE)
+          if explicit_errors and explicit_errors[-1] in {'RuntimeError','ValueError','OSError','FileNotFoundError','TimeoutError','CalledProcessError','SystemExit','AssertionError','KeyboardInterrupt'}:
+              receipt['caught_error_type'] = explicit_errors[-1]
+          receipt['scorecards_present'] = len(list((base/'c9-campaign'/'controls').glob('*/scores.json')))
+          receipt['traceback_present'] = 'Traceback (most recent call last)' in log
           errors = re.findall(r'^([A-Za-z][A-Za-z0-9_]*(?:Error|Exception))(?::|$)', log, re.MULTILINE)
           if errors:
               receipt['error_type'] = errors[-1]
