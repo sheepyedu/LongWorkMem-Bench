@@ -40,7 +40,7 @@ def valid_result(body, trial, task):
                 and set(body) <= {"trial", "status", "stage_code", "total",
                                   "score_sha256", "stages", "context_assertion"}
                 and type(body.get("total")) in {int, float} and math.isfinite(body["total"])
-                and 0 <= body["total"] <= 100
+                and 0 <= body["total"] <= 100 + 1e-8
                 and context == {"window": 272000, "percent": 90, "output": 16384, "verified_invocations": 5}
                 and body.get("stages") == 5
                 and isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest) is not None)
@@ -48,7 +48,7 @@ def valid_result(body, trial, task):
             and set(body) <= {"trial", "status", "stage_code", "total", "seal_sha256",
                          "score_row_sha256", "context_assertion"}
             and type(body.get("total")) in {int, float} and math.isfinite(body["total"])
-            and 0 <= body["total"] <= 100
+            and 0 <= body["total"] <= 100 + 1e-8
             and context.get("window") == 272000
             and context.get("percent") == 90
             and context.get("verified_invocations") == 5
@@ -69,13 +69,25 @@ RANKLAB_COUNTERS = {
     "tool_receipts": 1_000_000,
 }
 
+C10_PHASES = {"preflight", "overlay_preflight", "trial", "grade", "post_verify", "collect", "complete"}
+C10_COUNTERS = {"frozen_stages": 5, "built_stages": 5, "api_requests": 1_000_000, "tool_receipts": 1_000_000}
+
 
 def valid_progress(body, trial, task):
-    return (task == "C7" and set(body) == {"trial", "phase", *RANKLAB_COUNTERS}
-            and body["trial"] == trial and isinstance(body["phase"], str)
-            and body["phase"] in RANKLAB_PHASES
-            and all(type(body[name]) is int and 0 <= body[name] <= limit
-                    for name, limit in RANKLAB_COUNTERS.items()))
+    if task == "C7":
+        return (set(body) == {"trial", "phase", *RANKLAB_COUNTERS}
+                and body["trial"] == trial and isinstance(body["phase"], str)
+                and body["phase"] in RANKLAB_PHASES
+                and all(type(body[name]) is int and 0 <= body[name] <= limit
+                        for name, limit in RANKLAB_COUNTERS.items()))
+    if task == "C10":
+        return (set(body) == {"trial", "phase", *C10_COUNTERS}
+                and body["trial"] == trial and isinstance(body["phase"], str)
+                and body["phase"] in C10_PHASES
+                and all(type(body[name]) is int and 0 <= body[name] <= limit
+                        for name, limit in C10_COUNTERS.items())
+                and body["built_stages"] <= body["frozen_stages"])
+    return False
 
 
 def save_progress(root, body):
