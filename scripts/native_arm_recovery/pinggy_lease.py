@@ -42,6 +42,13 @@ class Lease:
                 "generation": self.generation, "expires_at": self.started_at + LEASE_SECONDS}
 
 
+def advertised_addresses(leases,http_port,*,now=None):
+    """Exclude expired leases from new discovery without stopping draining processes."""
+    current=time.time() if now is None else now
+    return [lease.address(http_port) for lease in reversed(leases)
+            if lease.started_at + LEASE_SECONDS > current]
+
+
 def stop(process):
     if process.poll() is None:
         process.terminate()
@@ -120,7 +127,7 @@ async def main(args):
         while not (root / "stop").exists():
             tick = time.monotonic()
             leases = [lease for lease in leases if lease.process.poll() is None]
-            available = [lease.address(http.server_port) for lease in reversed(leases)]
+            available = advertised_addresses(leases,http.server_port)
             warm_standby = len(leases) < args.minimum_live_leases
             rotate = 0 < len(leases) < MAX_LIVE_LEASES and time.time() - leases[-1].started_at >= args.rotate_after
             if tick >= next_try and (warm_standby or rotate):
@@ -135,7 +142,7 @@ async def main(args):
                 else:
                     leases.append(lease)
                     generation += 1
-                    available = [item.address(http.server_port) for item in reversed(leases)]
+                    available = advertised_addresses(leases,http.server_port)
                     save(root / "address.json", {**available[0], "leases": available, "transport": "tcp",
                          "host_key": host_key.export_public_key().decode().strip(), "trial": args.trial})
                     print("Lease generation ready:", generation, flush=True)

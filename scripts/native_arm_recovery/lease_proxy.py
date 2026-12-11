@@ -17,7 +17,7 @@ INITIAL_CANDIDATE_TIMEOUT=18
 DISCOVERY_TIMEOUT=15
 
 
-def parse_lease(obj,target,*,now=None,standby=False):
+def parse_lease(obj,target,*,now=None,standby=False,allow_expired=False):
     if not isinstance(obj,dict):raise ValueError('invalid lease')
     if not {'hostname','transport_port','port'}<=obj.keys():raise ValueError('incomplete lease')
     if standby and not {'generation','expires_at'}<=obj.keys():raise ValueError('incomplete standby lease')
@@ -25,8 +25,9 @@ def parse_lease(obj,target,*,now=None,standby=False):
     if not isinstance(host,str) or not HOST.fullmatch(host):raise ValueError('invalid relay hostname')
     if any(type(x) is not int or not 1024<x<65536 for x in (external,port)):raise ValueError('invalid port')
     if port!=target or type(generation) is not int or not 1<=generation<=2**31-1:raise ValueError('invalid target or generation')
-    if expiry is not None and (type(expiry) is not int or expiry <= (int(time.time()) if now is None else now)):
-        raise ValueError('invalid expiry')
+    if expiry is not None:
+        if type(expiry) is not int:raise ValueError('invalid expiry')
+        if not allow_expired and expiry <= (int(time.time()) if now is None else now):raise ValueError('expired lease')
     return Lease(host,external,port,generation,expiry)
 
 
@@ -46,6 +47,21 @@ class Channel:
     process:object
     inflight:int=0
     retiring:bool=False
+
+
+def advertised(rows,target,known,*,now=None):
+    """Validate every member, then discard only nominally expired leases."""
+    current=int(time.time()) if now is None else now
+    seen={};valid=[]
+    for row,standby in rows:
+        lease=parse_lease(row,target,now=current,standby=standby,allow_expired=True)
+        previous=seen.get(lease.generation)
+        if previous is not None and previous!=lease:raise ValueError('conflicting advertised generation')
+        previous=known.get(lease.generation)
+        if previous is not None and previous!=lease:raise ValueError('conflicting known generation')
+        seen[lease.generation]=lease
+        if lease.expires_at is None or lease.expires_at>current:valid.append(lease)
+    return valid
 
 
 async def probe(port):
@@ -179,12 +195,13 @@ class Proxy:
             ch=self.current
             if ch is None:continue
             try:
-                data=await probe(ch.port);candidates=[]
+                data=await probe(ch.port);rows=[]
                 standby=data.get('standby')
-                if standby is not None:candidates.append(parse_lease(standby,self.target,standby=True))
+                if standby is not None:rows.append((standby,True))
                 leases=data.get('leases',[])
                 if not isinstance(leases,list) or len(leases)>4:raise ValueError('invalid lease list')
-                candidates.extend(parse_lease(x,self.target,standby=True) for x in leases)
+                rows.extend((x,True) for x in leases)
+                candidates=advertised(rows,self.target,self.known_leases)
                 for lease in sorted(candidates,key=lambda x:x.generation,reverse=True):
                     if lease.generation>ch.lease.generation:
                         await self.switch(lease);break
@@ -212,13 +229,7 @@ async def bootstrap(proxy,address,discovery=None):
     """Try every advertised initial lease before relying on signed discovery."""
     rows=address.get('leases',[])
     if not isinstance(rows,list) or len(rows)>4:raise ValueError('invalid initial lease list')
-    candidates={}
-    for row in [address,*rows]:
-        try:lease=parse_lease(row,proxy.target)
-        except (ValueError,TypeError,KeyError):continue
-        prior=candidates.get(lease.generation)
-        if prior is not None and prior!=lease:raise ValueError('conflicting initial generation')
-        candidates[lease.generation]=lease
+    candidates={lease.generation:lease for lease in advertised([(address,False),*((row,True) for row in rows)],proxy.target,{})}
     ordered=sorted(candidates.values(),key=lambda x:x.generation,reverse=True)
     for index,lease in enumerate(ordered):
         try:

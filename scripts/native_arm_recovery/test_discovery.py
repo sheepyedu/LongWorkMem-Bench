@@ -2,14 +2,19 @@ import asyncio
 import json
 from pathlib import Path
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import time
+import types
 import unittest
 from unittest.mock import patch
 
 import lease_proxy
 import signed_discovery as d
 import signed_publish
+
+with patch.dict(sys.modules,{'asyncssh':types.ModuleType('asyncssh')}):
+    import pinggy_lease
 
 
 class SignatureTests(unittest.TestCase):
@@ -36,6 +41,51 @@ class SignatureTests(unittest.TestCase):
 
 
 class MonitorTests(unittest.IsolatedAsyncioTestCase):
+    async def test_stale_member_does_not_block_valid_new_generation(self):
+        now=int(time.time())
+        old={'hostname':'one.pinggy.link','transport_port':12345,'port':23456,'generation':1,'expires_at':now-1}
+        current={'hostname':'two.pinggy.link','transport_port':12346,'port':23456,'generation':2,'expires_at':now+60}
+        fresh={'hostname':'three.pinggy.link','transport_port':12347,'port':23456,'generation':3,'expires_at':now+60}
+        class Process:
+            def __init__(self):self.returncode=None
+            def terminate(self):self.returncode=0
+            async def wait(self):return 0
+        proxy=lease_proxy.Proxy(Path('/key'),Path('/known'),'pinned',23456,interval=.01)
+        async def connect(lease):
+            ch=lease_proxy.Channel(lease,34560+lease.generation,Process());proxy.channels.add(ch);return ch
+        async def check(_):return {'ready':True,'standby':fresh,'leases':[fresh,current,old]}
+        proxy.connect=connect
+        try:
+            await proxy.switch(lease_proxy.parse_lease(current,23456))
+            with patch.object(lease_proxy,'probe',check):
+                task=asyncio.create_task(proxy.monitor())
+                try:
+                    for _ in range(100):
+                        if proxy.current.lease.generation==3:break
+                        await asyncio.sleep(.01)
+                    self.assertEqual(proxy.current.lease.generation,3)
+                finally:task.cancel();await asyncio.gather(task,return_exceptions=True)
+        finally:await proxy.close()
+
+    def test_stale_member_still_requires_valid_target_and_no_collision(self):
+        now=int(time.time())
+        old={'hostname':'one.pinggy.link','transport_port':12345,'port':23456,'generation':1,'expires_at':now-1}
+        fresh={'hostname':'three.pinggy.link','transport_port':12347,'port':23456,'generation':3,'expires_at':now+60}
+        self.assertEqual([x.generation for x in lease_proxy.advertised([(old,True),(fresh,True)],23456,{},now=now)],[3])
+        with self.assertRaises(ValueError):
+            lease_proxy.advertised([(old|{'port':23457},True),(fresh,True)],23456,{},now=now)
+        with self.assertRaises(ValueError):
+            lease_proxy.advertised([(old|{'generation':3},True),(fresh,True)],23456,{},now=now)
+
+    def test_controller_excludes_expired_but_does_not_stop_draining(self):
+        class Process:
+            def terminate(self):raise AssertionError('must not stop draining process')
+        now=5000
+        stale=pinggy_lease.Lease(Process(),'one.pinggy.link',12345,now-pinggy_lease.LEASE_SECONDS,1)
+        fresh=pinggy_lease.Lease(Process(),'two.pinggy.link',12346,now-1,2)
+        addresses=pinggy_lease.advertised_addresses([stale,fresh],23456,now=now)
+        self.assertEqual([x['generation'] for x in addresses],[2])
+
     async def test_bootstrap_and_warm_use_eighteen_second_caps(self):
         expiry=int(time.time())+60
         old={'hostname':'one.pinggy.link','transport_port':12345,'port':23456,'generation':1,'expires_at':expiry}
