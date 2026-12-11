@@ -14,7 +14,7 @@ finish() {
 import json, math, re, sys
 from pathlib import Path
 root=Path(sys.argv[1]); stage=sys.argv[2]; partial=[]
-out={'trial':'trial-02','status':'failed','stage_code':stage if stage in {'relay','probe','trial','receipt'} else 'unknown'}
+out={'trial':'trial-03','status':'failed','stage_code':stage if stage in {'relay','probe','trial','receipt'} else 'unknown'}
 try:
     result=json.loads((root/'trial/result.json').read_text())
     candidate=result.get('partial_seal_sha256',[])
@@ -26,7 +26,7 @@ try:
              'trial_unknown','trial_no_diagnostic'} | {f'rebuild_{n}' for n in range(1,6)}
     safe_code=isinstance(code,str) and (code in allowed or re.fullmatch(r'trial_http_[45][0-9][0-9]',code))
     if result.get('status')=='failed' and safe_code:
-        out={'trial':'trial-02','status':'failed','stage_code':code}
+        out={'trial':'trial-03','status':'failed','stage_code':code}
     elif result.get('status')=='complete' and code=='complete':
         total=result.get('total');context=result.get('context_assertion')
         seals=result.get('seal_sha256'); scores=result.get('score_row_sha256')
@@ -34,11 +34,11 @@ try:
         if (type(total) in (int,float) and math.isfinite(total) and 0<=total<=100.00000001
             and context=={'window':272000,'percent':90,'verified_invocations':5}
             and valid_hashes(seals,5) and valid_hashes(scores,35)):
-            out={'trial':'trial-02','status':'complete','stage_code':'complete','total':total,
+            out={'trial':'trial-03','status':'complete','stage_code':'complete','total':total,
                  'seal_sha256':seals,'score_row_sha256':scores,'context_assertion':context}
 except (OSError,ValueError,TypeError):pass
 (root/'receipt.json').write_text(json.dumps(out)+'\n')
-(root/'partial.json').write_text(json.dumps({'trial':'trial-02','sealed_stages':len(partial),'seal_sha256':partial})+'\n')
+(root/'partial.json').write_text(json.dumps({'trial':'trial-03','sealed_stages':len(partial),'seal_sha256':partial})+'\n')
 print('RankLab outcome',out['status'],'stage',out['stage_code'])
 PY
   if test -s "$tmp/receipt.json"; then
