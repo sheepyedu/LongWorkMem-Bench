@@ -166,7 +166,7 @@ if __name__ == "__main__":
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    parser.add_argument("--task", choices=("C7", "C9", "C10"), required=True)
+    parser.add_argument("--task", choices=("C7", "C9", "C10", "C11"), required=True)
     parser.add_argument("--trial", required=True)
     parser.add_argument("--model-port", required=True, type=int)
     parser.add_argument("--rotate-after", type=int, default=DEFAULT_ROTATE_AFTER)

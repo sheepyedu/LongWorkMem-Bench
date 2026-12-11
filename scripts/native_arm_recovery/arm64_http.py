@@ -19,7 +19,10 @@ def valid_result(body, trial, task):
     if body["status"] == "failed":
         return set(body) <= {"trial", "status", "stage_code"}
     context = body.get("context_assertion")
-    if task == "C9":
+    if task in {"C9", "C11"}:
+        expected_context = {"window": 272000, "percent": 90, "verified_invocations": 5}
+        if task == "C11":
+            expected_context["output"] = 8192
         digest_keys = ("certificate_sha256", "score_sha256")
         required = {"trial", "status", "stage_code", "total", "sealed_stages",
                     "certificate_sha256", "score_sha256", "context_assertion"}
@@ -27,7 +30,8 @@ def valid_result(body, trial, task):
                 and type(body["total"]) in {int, float} and math.isfinite(body["total"])
                 and 0 <= body["total"] <= 100
                 and type(body["sealed_stages"]) is int and 0 <= body["sealed_stages"] <= 5
-                and context == {"window": 272000, "percent": 90, "verified_invocations": 5}
+                and (task == "C9" or body["sealed_stages"] == 5)
+                and context == expected_context
                 and all(isinstance(body[key], str) and re.fullmatch(r"[0-9a-f]{64}", body[key])
                         for key in digest_keys))
     if task == "C10":
@@ -36,7 +40,7 @@ def valid_result(body, trial, task):
                 and set(body) <= {"trial", "status", "stage_code", "total",
                                   "score_sha256", "stages", "context_assertion"}
                 and type(body.get("total")) in {int, float} and math.isfinite(body["total"])
-                and 0 <= body["total"] <= 100 + 1e-8
+                and 0 <= body["total"] <= 100
                 and context == {"window": 272000, "percent": 90, "output": 16384, "verified_invocations": 5}
                 and body.get("stages") == 5
                 and isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest) is not None)
@@ -44,7 +48,7 @@ def valid_result(body, trial, task):
             and set(body) <= {"trial", "status", "stage_code", "total", "seal_sha256",
                          "score_row_sha256", "context_assertion"}
             and type(body.get("total")) in {int, float} and math.isfinite(body["total"])
-            and 0 <= body["total"] <= 100 + 1e-8
+            and 0 <= body["total"] <= 100
             and context.get("window") == 272000
             and context.get("percent") == 90
             and context.get("verified_invocations") == 5
