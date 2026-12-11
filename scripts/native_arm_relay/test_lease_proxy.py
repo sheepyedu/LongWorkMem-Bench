@@ -70,3 +70,17 @@ class Tests(unittest.IsolatedAsyncioTestCase):
         finally:
             release.set();listener.close();await listener.wait_closed();await proxy.close()
             oldserver.close();newserver.close();await oldserver.wait_closed();await newserver.wait_closed()
+
+class ReceiptTests(unittest.TestCase):
+    def test_c9_completed_receipt_requires_verified_grade_and_context(self):
+        from arm64_http import valid_result
+        receipt = {
+            "trial":"trial-01", "status":"complete", "stage_code":"complete", "total":0.0,
+            "sealed_stages":4, "certificate_sha256":"a"*64, "score_sha256":"b"*64,
+            "context_assertion":{"window":272000, "percent":90, "verified_invocations":5},
+        }
+        self.assertTrue(valid_result(receipt,"trial-01","C9"))
+        for change in ({"total":True}, {"total":101}, {"sealed_stages":6}, {"score_sha256":"bad"}):
+            self.assertFalse(valid_result({**receipt,**change},"trial-01","C9"))
+        self.assertFalse(valid_result(receipt,"trial-02","C9"))
+        self.assertFalse(valid_result(receipt,"trial-01","C10"))

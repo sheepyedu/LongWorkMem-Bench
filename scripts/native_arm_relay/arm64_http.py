@@ -16,6 +16,17 @@ def valid_result(body, trial, task):
     if body["status"] == "failed":
         return set(body) <= {"trial", "status", "stage_code"}
     context = body.get("context_assertion")
+    if task == "C9":
+        digest_keys = ("certificate_sha256", "score_sha256")
+        required = {"trial", "status", "stage_code", "total", "sealed_stages",
+                    "certificate_sha256", "score_sha256", "context_assertion"}
+        return (set(body) == required and stage == "complete"
+                and type(body["total"]) in {int, float} and math.isfinite(body["total"])
+                and 0 <= body["total"] <= 100
+                and type(body["sealed_stages"]) is int and 0 <= body["sealed_stages"] <= 5
+                and context == {"window": 272000, "percent": 90, "verified_invocations": 5}
+                and all(isinstance(body[key], str) and re.fullmatch(r"[0-9a-f]{64}", body[key])
+                        for key in digest_keys))
     if task == "C10":
         digest = body.get("score_sha256")
         return (isinstance(context, dict)
