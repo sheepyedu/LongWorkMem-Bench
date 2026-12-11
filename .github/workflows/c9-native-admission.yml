@@ -121,6 +121,14 @@ jobs:
                   except ValueError: continue
                   if kind in {'RuntimeError','ValueError','OSError','FileNotFoundError','TimeoutError','CalledProcessError','ConnectionError','PermissionError'}:
                       kinds.append(kind)
+                  message = str(json.loads(row).get('error', ''))
+                  if kind == 'CalledProcessError':
+                      values = re.findall(r'returned non-zero exit status (\d+)', message)
+                      if values:
+                          receipt.setdefault('subprocess_exit_codes', []).append(int(values[-1]))
+                      commands = [x for x in ('run','create','start','inspect','exec','cp','build','image','network','volume') if re.search(r"['\"]" + x + r"['\"]", message)]
+                      if commands:
+                          receipt.setdefault('subprocess_categories', []).extend(commands)
           if kinds:
               receipt['technical_error_types'] = sorted(set(kinds))
           if grade.is_file():
