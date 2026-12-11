@@ -117,7 +117,8 @@ async def main(args):
             counts["response_bytes"] += response_bytes
 
     http = model_service(root, args.model_port, args.trial, task=args.task, probe=probe, observe=observe,
-                         transactional=args.transactional)
+                         transactional=args.transactional,
+                         reservation=root / "allow-model" if args.await_slot else None)
     ssh = await start_ssh(root, http.server_port, host_key)
     leases = []
     next_try = 0
@@ -172,6 +173,7 @@ if __name__ == "__main__":
     parser.add_argument("--rotate-after", type=int, default=DEFAULT_ROTATE_AFTER)
     parser.add_argument("--minimum-live-leases", type=int, choices=(1, 2), default=2)
     parser.add_argument("--transactional", action="store_true", help="enable bounded same-epoch request deduplication")
+    parser.add_argument("--await-slot", action="store_true", help="defer model traffic until allow-model exists")
     args = parser.parse_args()
     if not 15 <= args.rotate_after < LEASE_SECONDS - 600:
         parser.error("rotation must allow the original channel to drain")

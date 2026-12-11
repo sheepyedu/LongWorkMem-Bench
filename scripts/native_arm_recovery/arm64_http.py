@@ -75,7 +75,15 @@ C10_COUNTERS = {"frozen_stages": 5, "built_stages": 5, "api_requests": 1_000_000
 
 def valid_progress(body, trial, task):
     if task == "C7":
-        return (set(body) == {"trial", "phase", *RANKLAB_COUNTERS}
+        legacy={"trial", "phase", *RANKLAB_COUNTERS}
+        fields=set(body)
+        extra=fields-legacy
+        tool_ok=(not extra or (extra=={"tool_active","tool_seconds"}
+                 and type(body["tool_active"]) is bool and type(body["tool_seconds"]) is int
+                 and 0<=body["tool_seconds"]<=86400
+                 and (not body["tool_active"] or body.get("phase")=="trial")
+                 and (body["tool_active"] or body["tool_seconds"]==0)))
+        return (fields>=legacy and tool_ok
                 and body["trial"] == trial and isinstance(body["phase"], str)
                 and body["phase"] in RANKLAB_PHASES
                 and all(type(body[name]) is int and 0 <= body[name] <= limit
@@ -98,11 +106,15 @@ def save_progress(root, body):
     os.replace(stream.name, root / "progress.json")
 
 
-def model_service(root, base_port, trial, listen_port=0, task="C7", probe=None, observe=None, transactional=False):
+def model_service(root, base_port, trial, listen_port=0, task="C7", probe=None, observe=None,
+                  transactional=False, reservation=None):
     upstream = f"http://127.0.0.1:{base_port}"
     if transactional:
         from ledger import Ledger
         ledger = Ledger()
+
+    def ready():
+        return reservation is None or reservation.is_file()
 
     class Service(BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -112,7 +124,7 @@ def model_service(root, base_port, trial, listen_port=0, task="C7", probe=None, 
             if self.path == "/relay/epoch" and transactional:
                 self.respond(200, json.dumps({'epoch':ledger.epoch}).encode())
             elif self.path == "/probe":
-                body = {"ready": True}
+                body = {"ready": ready()}
                 if probe is not None:
                     body.update(probe())
                 self.respond(200, json.dumps(body).encode())
@@ -142,6 +154,9 @@ def model_service(root, base_port, trial, listen_port=0, task="C7", probe=None, 
                 if (self.path != "/v1/chat/completions"
                         or request.get("model") != "qwen4-35b-a3b" or request.get("stream")):
                     return self.send_error(400)
+                if not ready():
+                    return self.respond(503, b'{"error":"trial awaiting capacity"}')
+
                 def produce(payload):
                     outbound = Request(upstream + self.path, payload, headers={"Content-Type": "application/json"})
                     try:
