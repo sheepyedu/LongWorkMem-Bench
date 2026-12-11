@@ -67,7 +67,7 @@ jobs:
           export PYTHONPATH="$GITHUB_WORKSPACE/tasks/c9"
           set +e
           timeout --signal=TERM 345m python3 scripts/c9_admission/qualify_frozen.py \
-            "$RUNNER_TEMP/edition" "$RUNNER_TEMP/c9-campaign" --workers 2 --repeats 2 \
+            "$RUNNER_TEMP/edition" "$RUNNER_TEMP/c9-campaign" --workers 1 --repeats 2 \
             >"$RUNNER_TEMP/c9-admission-private.log" 2>&1
           status=$?
           set -e
@@ -114,6 +114,16 @@ jobs:
               parts.append(name.read_text(errors='replace'))
           joined = '\n'.join(parts).lower()
           receipt['diagnostic_flags'] = [k for k, v in allowed.items() if v.lower() in joined]
+          image_lines = [line for line in parts[0].splitlines() if 'no such image' in line.lower()]
+          missing_ids = re.findall(r'sha256:[0-9a-f]{64}', '\n'.join(image_lines))
+          if missing_ids:
+              missing_id = missing_ids[-1]
+              receipt['missing_image_sha256'] = missing_id
+              seals = []
+              for record in campaign.glob('controls/*/releases/r*/receipt.json'):
+                  try: seals.append(json.loads(record.read_text()).get('image'))
+                  except (ValueError, OSError): pass
+              receipt['missing_image_was_sealed'] = missing_id in seals
           kinds = []
           for name in campaign.rglob('technical.jsonl') if campaign.exists() else ():
               for row in name.read_text(errors='replace').splitlines():
