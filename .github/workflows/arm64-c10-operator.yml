@@ -1,4 +1,4 @@
-name: Commercial Train native ARM64 trial 03 independent
+name: Commercial Train native ARM64 trial 04 independent
 on:
   pull_request:
     paths:
