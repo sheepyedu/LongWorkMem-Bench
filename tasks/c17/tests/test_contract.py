@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -26,6 +27,21 @@ class PublicContract(unittest.TestCase):
             manifest.write_text(json.dumps(data,separators=(",",":")))
             b=capture(source,root/"second",1)
             self.assertEqual(a,b)
+
+    def test_capture_allows_the_build_user_to_read_under_restrictive_umask(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "src"
+            populate(source)
+            target = root / "sealed"
+            original_umask = os.umask(0o077)
+            try:
+                capture(source, target, 1)
+            finally:
+                os.umask(original_umask)
+            self.assertEqual(target.stat().st_mode & 0o777, 0o755)
+            self.assertEqual((target / "node").stat().st_mode & 0o777, 0o755)
+            self.assertEqual((target / "node/node.go").stat().st_mode & 0o444, 0o444)
 
     def test_replacing_locked_dependency_is_detected(self):
         with TemporaryDirectory() as temporary:
