@@ -60,7 +60,7 @@ jobs:
           cp /tmp/c11-preflight/good/solve /tmp/c11-preflight/bad/solve
           chmod 755 /tmp/c11-preflight/good/solve
           chmod 700 /tmp/c11-preflight/bad/solve
-          export PYTHONDONTWRITEBYTECODE=1
+          export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD"
           PROBE_PHASE=original python3 .github/c11-preflight/probe.py
           test "$(sha256sum .github/c11-preflight/measurement-patched.py | cut -d' ' -f1)" = 30114ae6edc8ccfee20bda90ddcd3151c6fb9c43192780819444ccb84b18a444
           cp .github/c11-preflight/measurement-patched.py tasks/c11/orbitcraft/host/measurement.py
