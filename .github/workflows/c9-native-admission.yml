@@ -39,6 +39,9 @@ jobs:
           PY
           sudo systemctl restart docker
           test "$(docker info --format '{{.CgroupVersion}}')" = 2
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ripgrep
+          rg --version | head -1
       - name: Retrieve and verify the frozen edition
         shell: bash
         run: |
