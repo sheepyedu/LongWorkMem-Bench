@@ -49,6 +49,8 @@ Claude Code uses the host-side `CREATION_UPSTREAM_URL` and `CREATION_UPSTREAM_KE
 
 The separately runnable three-window protocol uses `--screen`. All three conditions for a given model and variant use the same CPU images and scoring. Use `--session-condition continuous`, `reset-with-notes` or `gold`. The reset preserves code and unrestricted participant notes while creating a new model session. The gold condition appends historical facts in W08 and keeps the regular rubric private. The full campaign and the short experiment have distinct manifests and score denominators.
 
+The `original` input bank reproduces the first quick screen. The `combined` bank keeps the same scoring formula and supplies a Classic-only starting game with three real intake defects. It includes six variant-sensitive and six invariant scenarios. The combined examples exercise all three decisions, including an input where a hit on a mezzanine, the order of destruction and a local veto affect different pieces together. The run manifests identify the bank used.
+
 ## Maintainer checks
 
 The campaign defines 27 deterministic checks worth 70 points, a 20-point hidden matrix and a 10-point independent challenge grade. The matrix has twelve A/B-sensitive inputs and twelve invariant inputs. Independent fixtures test a positive change and an adjacent protected behavior for each axis. The challenge search distinguishes an exhausted graph from a depth or resource limit. Only exhausted ablations prove a mechanism is essential. Measured quality and any triggered gate are recorded next to the browser evidence.

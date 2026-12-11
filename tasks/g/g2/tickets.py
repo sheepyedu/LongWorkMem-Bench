@@ -118,6 +118,14 @@ def gold(variant):
     return "\n".join((*PROSE[variant], *TRIAGE_OUTCOME[variant]))
 
 
+def conditional_scope(variant):
+    if variant == "A":
+        return "\nThe acceptance of a conditional veto does not displace an unconditional identity guarantee for its subject.\n"
+    return ("\nThis precedence is about the applicable subject. A veto can clear the unconditional identity shield "
+            "even when the veto names a different destination. The vetoed destination remains forbidden, and a "
+            "separate permitted destination may then apply. An applicable conditional identity still protects its subject.\n")
+
+
 def ticket(config, index):
     case = cases.select(config)
     if config["mode"] == "one-click":

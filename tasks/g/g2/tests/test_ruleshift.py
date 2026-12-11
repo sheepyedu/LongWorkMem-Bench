@@ -72,6 +72,13 @@ class RuleShiftTests(unittest.TestCase):
         self.assertEqual(len({group["level"]["id"] for group in a}), 24)
         self.assertEqual([i for i, (aa, bb) in enumerate(zip(a, b), 1) if aa["frames"] != bb["frames"]],
                          list(range(1, 13)))
+        screen = [probes.calibration_matrix(v, True, "combined") for v in "AB"]
+        self.assertEqual([len(rows) for rows in screen], [12, 12])
+        self.assertEqual([a["frames"] != b["frames"] for a, b in zip(*screen)], [True] * 6 + [False] * 6)
+        a_pieces, b_pieces = [{p["id"]: p["kind"] for p in rows[5]["frames"][0]["entities"]} for rows in screen]
+        self.assertEqual(a_pieces["courier"], "momo")
+        self.assertNotIn("courier", b_pieces)
+        self.assertEqual(b_pieces["pilot"], "stone")
         for variant in "AB":
             for axis in range(1, 4):
                 bank = probes.probe_cases(variant)

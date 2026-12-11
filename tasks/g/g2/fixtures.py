@@ -227,6 +227,21 @@ def relay_sentence(shift):
     return level, actions
 
 
+def combined_trial(season=True):
+    return room("night-inspection", [
+        ("momo is you and melt", "ember is hot"),
+        ("momo is momo", "momo is stone", "momo has key"),
+        ("momo on pool is float", "pool is sink"),
+        ("momo on pool is not wall", "key is push"),
+        ("stone is banner", "wall is tele and swap"),
+    ], [
+        P("courier", "momo", 6, 2), P("pilot", "momo", 7, 2), P("witness", "momo", 8, 6),
+        P("pool-a", "pool", 6, 3), P("pool-b", "pool", 7, 3), P("kiln", "ember", 6, 3),
+        P("relay-a", "wall", 5, 1), P("relay-b", "wall", 5, 4), P("relay-c", "wall", 5, 7),
+        P("letter-a", "wall", 5, 1, text=True), P("letter-b", "pool", 5, 4, text=True),
+    ], season=season), ["right", "wait", "undo", "undo", "right", "left", "wait"]
+
+
 def matrix():
     affected = [
         heat(column=3), *(upper_gallery(c) for c in (4, 6)),

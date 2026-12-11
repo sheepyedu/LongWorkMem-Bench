@@ -64,12 +64,19 @@ def probe_cases(variant):
     return {name: [record(*room, variant) for room in group] for name, group in rooms.items()}
 
 
-def calibration_matrix(variant, screen=False):
+def calibration_matrix(variant, screen=False, screen_bank="original"):
     groups = [record(level, actions, variant) for level, actions in f.matrix()]
     if variant == "B":
         for i, col in ((8, 1), (9, 3)):
             groups[i]["rejectedRoute"] = {"id": "courier", "col": col}
-    return groups[:6] + groups[12:18] if screen else groups
+    if not screen:
+        return groups
+    if screen_bank == "original":
+        return groups[:6] + groups[12:18]
+    joint = [record(*f.combined_trial(season), variant) for season in (True, False)]
+    return [groups[i] for i in (1, 4, 6, 8, 10)] + joint[:1] + [
+        groups[i] for i in (12, 13, 18, 20, 21)
+    ] + joint[1:]
 
 
 def repair_starters(variant):

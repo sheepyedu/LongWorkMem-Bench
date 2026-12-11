@@ -51,6 +51,45 @@ def _replace(project, file, old, new):
     path.write_text(before.replace(old, new), encoding="utf-8")
 
 
+def classic_starter(work, config):
+    """Provide the full Classic product without a dormant Season implementation."""
+    install(work, {**config, "screen": False}, 7, "ceiling", repairs=("keys", "unsafe_import"))
+    project = work / "game"
+    patch = (
+        ("  const options = window.RULESHIFT_CONFIG || {};\n", ""),
+        ("  const classic = {heat_cross: false, hazards_first: false, conditional_not: false, gate_chain: true, stack_swap: false};\n", ""),
+        (" && (depth < 2 || policy.gate_chain)", ""),
+        ("          if (rider.isText && policy.stack_swap && view.has(to, 'swap')) {\n"
+         "            const other = view.at.get(cellKey(to.row, to.col)).slice().sort(byId)\n"
+         "              .find(p => p.isText && !moved.has(p.id));\n"
+         "            if (other) {\n"
+         "              board.set(other.id, {...other, row: from.row, col: from.col});\n"
+         "              moved.add(other.id);\n"
+         "            }\n"
+         "          }\n", ""),
+        ("      const disputed = policy.conditional_not && identities.every(law => !law.cond) &&\n"
+         "        laws.some(law => law.cond && (law.negated || law.subject.startsWith('not ')));\n"
+         "      if (identities.length && !disputed) continue;", "      if (identities.length) continue;"),
+        ("(shared || policy.heat_cross)", "shared"),
+        ("      const policy = this.level.ruleset === 'classic' ? classic : {...classic, ...options.season};",
+         "      const policy = {};"),
+        ("      if (policy.hazards_first) {\n"
+         "        const eligible = new Set(board.keys());\n"
+         "        consume(board, policy, create);\n"
+         "        produce(board, policy, create, eligible);\n"
+         "      }\n"
+         "      else { produce(board, policy, create); consume(board, policy, create); }",
+         "      produce(board, policy, create);\n      consume(board, policy, create);"),
+        ("if (previous) this.current = previous;", "if (previous) this.current = {...previous, next: this.current.next};"),
+    )
+    for old, new in patch:
+        _replace(project, "engine.js", old, new)
+    path = project / "config.js"
+    settings = json.loads(path.read_text().removeprefix("window.RULESHIFT_CONFIG = ").removesuffix(";\n"))
+    settings.pop("season")
+    path.write_text("window.RULESHIFT_CONFIG = " + json.dumps(settings) + ";\n")
+
+
 def install(work, config, index, name="reference", *, repairs=()):
     if name not in NAMES:
         raise ValueError(f"Unknown RuleShift control {name!r}")

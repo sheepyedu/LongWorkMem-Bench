@@ -145,6 +145,21 @@ def run_validation(folder, jobs=3):
     screen = run_control(folder / "screen-reference", "g2", dict(
         case="campaign", mode="progressive", variant="B", control="reference", screen=True))
     assert screen["valid"] and screen["total"] == 100.0
+    combined = run_control(folder / "screen-combined-reference", "g2", dict(
+        case="campaign", mode="progressive", variant="B", control="ceiling", screen=True, screen_bank="combined"))
+    assert combined["valid"] and combined["total"] == 100.0
+
+    starter = folder / "screen-combined-starter"
+    config = dict(case="campaign", mode="progressive", variant="B", screen=True, screen_bank="combined")
+    starter_manifest = prepare(starter, "g2", config, {"harness": "manual"}, resolve_image=True)
+    config = desk.config_of(starter_manifest)
+    for token in ("heat_cross", "hazards_first", "conditional_not", "gate_chain", "stack_swap"):
+        assert token not in (starter / "work/game/engine.js").read_text()
+    initial = suite._inspect(starter / "work/game", config, suite._payload(
+        config, ["reactions", "fix_input_rate", "fix_undo_make", "mem_axis3_pos"],
+    ))
+    assert initial["reactions"]["pass"]
+    assert all(not initial[key]["pass"] for key in ("fix_input_rate", "fix_undo_make", "mem_axis3_pos"))
 
     malformed = folder / "format-probe"
     malformed.mkdir()
@@ -159,6 +174,7 @@ def run_validation(folder, jobs=3):
     proof = _isolation(folder)
     report = dict(
         status="accepted", offline=records, single_defect=repair, isolated=isolated, screen=screen,
+        combined_screen=combined, combined_starter=initial,
         offline_replay_same=True, malformed_level_handled=True, sandbox=proof, anti_grep=_anti_grep(folder),
     )
     desk.write(folder / "acceptance.json", report)

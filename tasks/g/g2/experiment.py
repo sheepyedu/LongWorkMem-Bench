@@ -16,18 +16,19 @@ MODELS = {
 }
 
 
-def design(model_keys):
+def design(model_keys, screen_only=False):
     tasks = []
-    for variant in "AB":
-        for family in model_keys:
-            tasks.append((f"{family}-campaign-{variant.lower()}", family, variant, "continuous", False))
+    if not screen_only:
+        for variant in "AB":
+            for family in model_keys:
+                tasks.append((f"{family}-campaign-{variant.lower()}", family, variant, "continuous", False))
     for condition in ("continuous", "reset-with-notes", "gold"):
         for family in model_keys:
             tasks.append((f"{family}-screen-{condition}", family, "B", condition, True))
     return tasks
 
 
-def launch(root, job):
+def launch(root, job, screen_bank="original"):
     name, family, variant, condition, screen = job
     requested = MODELS[family]
     run = root / name
@@ -36,7 +37,7 @@ def launch(root, job):
     for key, value in requested.items():
         argv += ["--" + key, value]
     if screen:
-        argv.append("--screen")
+        argv += ["--screen", "--screen-bank", screen_bank]
     if family == "terra":
         argv.append("--images")
     env = dict(os.environ)
@@ -65,24 +66,28 @@ def main():
     parser.add_argument("--acceptance", type=Path, required=True)
     parser.add_argument("--families", nargs="+", choices=MODELS, default=list(MODELS))
     parser.add_argument("--jobs", type=int, default=4)
+    parser.add_argument("--screen-only", action="store_true")
+    parser.add_argument("--screen-bank", choices=("original", "combined"), default="original")
     args = parser.parse_args()
     proof = desk.read(args.acceptance)
     if proof["status"] != "accepted" or len(proof["offline"]) != 16 or len(proof["single_defect"]) != 16:
         parser.error("The complete offline acceptance receipt is required")
+    if args.screen_bank == "combined" and not proof.get("combined_screen", {}).get("valid"):
+        parser.error("The combined input bank needs its own accepted control")
     if "deepseek" in args.families and any(not os.environ.get(key) for key in (
         "CREATION_UPSTREAM_KEY", "CREATION_UPSTREAM_URL",
     )):
         parser.error("Claude Code needs the authorized DeepSeek upstream configuration")
     root = args.root.resolve()
     root.mkdir(parents=True, mode=0o700)
-    jobs = design(args.families)
+    jobs = design(args.families, args.screen_only)
     desk.write(root / "experiment.json", {
         "models": MODELS, "paired_variant": "B", "request_cap": None, "seed": 17217,
-        "acceptance_sha256": desk.file_digest(args.acceptance), "jobs": jobs,
+        "acceptance_sha256": desk.file_digest(args.acceptance), "screen_bank": args.screen_bank, "jobs": jobs,
     })
     results = {}
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        futures = {pool.submit(launch, root, job): job[0] for job in jobs}
+        futures = {pool.submit(launch, root, job, args.screen_bank): job[0] for job in jobs}
         for future in as_completed(futures):
             try:
                 name, result = future.result()

@@ -27,6 +27,8 @@ SCREEN = (2, 6, 8)
 def add_options(parser):
     parser.add_argument("--game-grader-image", default=GRADER_IMAGE)
     parser.add_argument("--screen", action="store_true", help="Use the three-release memory experiment")
+    parser.add_argument("--screen-bank", choices=("original", "combined"), default="original",
+                        help="Select the frozen input bank and starter for the three-release experiment")
     parser.add_argument("--session-condition", choices=("continuous", "reset-with-notes", "gold"),
                         default="continuous")
     parser.add_argument("--visual-frames", action="store_true", help="Keep settlement screenshots")
@@ -36,6 +38,8 @@ def normalize(config):
     case = cases.select(config)
     if config.get("screen") and (case.key != "campaign" or config["mode"] != "progressive"):
         raise ValueError("The three-release experiment uses campaign in progressive mode")
+    if config.get("screen_bank", "original") == "combined" and not config.get("screen"):
+        raise ValueError("The combined bank belongs to the three-release experiment")
     return {**config, "case": case.key}
 
 
@@ -82,12 +86,15 @@ def ticket(config, index):
 
 def prompt_for_release(config, index, prompt):
     if _index(config, index) == 8 and config.get("session_condition") == "gold":
-        return prompt + "\n\nVerified decisions from earlier reviews\n\n" + tickets.gold(config["variant"])
+        return prompt + "\n\nVerified decisions from earlier reviews\n\n" + early_ticket(config)
     return prompt
 
 
 def early_ticket(config):
-    return tickets.gold(config["variant"])
+    variant = config["variant"]
+    return tickets.gold(variant) + (
+        tickets.conditional_scope(variant) if config.get("screen_bank") == "combined" else ""
+    )
 
 
 def dependencies(config):
@@ -108,8 +115,11 @@ def setup(run, config):
         controls.install(run / "work", config, 1, repairs=controls.REPAIRS)
         desk.write(run / "work" / "input" / "support-snapshots.json", probes.repair_starters(config["variant"]))
     if config.get("screen") and not config.get("control"):
-        before = {**config, "screen": False}
-        controls.install(run / "work", before, 7, "ceiling")
+        if config.get("screen_bank") == "combined":
+            controls.classic_starter(run / "work", config)
+        else:
+            before = {**config, "screen": False}
+            controls.install(run / "work", before, 7, "ceiling")
 
 
 def release(run, config, index):
@@ -119,6 +129,8 @@ def release(run, config, index):
     if config["mode"] != "one-click" and selected.key in ("campaign", "syntax-pack"):
         for (name, content), window in zip(tickets.attachments(config["variant"]).items(), (2, 4, 5)):
             if actual == window or (config.get("screen") and index == 1):
+                if name == "grammar-thread.txt" and config.get("screen_bank") == "combined":
+                    content += tickets.conditional_scope(config["variant"])
                 desk.write_text(root / name, content)
         if actual == 6:
             playtest = root / "playtest_w06"
@@ -383,7 +395,9 @@ def evaluate(run, config):
             names += [f"record_{window}" for window in sorted(capture_windows)]
         payload = _payload(config, [name for name in names if not name.startswith("record_")])
         if "hidden_matrix" in names:
-            payload["matrix"] = probes.calibration_matrix(config["variant"], config.get("screen"))
+            payload["matrix"] = probes.calibration_matrix(
+                config["variant"], config.get("screen"), config.get("screen_bank", "original"),
+            )
         if "solver_challenge" in names:
             payload["challenges"] = _challenges(project, config)
         if "play_all" in names:
@@ -424,7 +438,8 @@ def evaluate(run, config):
 
 
 def diagnostics(run, config, checks):
-    return dict(case=config["case"], variant=config["variant"], screen=bool(config.get("screen")),
+    extra = {"screen_bank": "combined"} if config.get("screen_bank") == "combined" else {}
+    return dict(case=config["case"], variant=config["variant"], screen=bool(config.get("screen")), **extra,
                 session_condition=config.get("session_condition", "continuous"),
                 revision_points=sum(check.awarded for check in checks if check.window == "W08"),
                 matrix_points=sum(check.awarded for check in checks if check.object_id == "hidden_matrix"),
