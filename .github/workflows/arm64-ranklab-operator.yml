@@ -1,0 +1,35 @@
+name: RankLab native ARM64 trial 01
+on:
+  push:
+    branches: [codex/lwm-c7-native-arm64-20261211-t01]
+permissions:
+  contents: read
+jobs:
+  ranklab-trial:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: operator
+          persist-credentials: false
+          sparse-checkout: .github/scripts/ranklab
+      - uses: actions/checkout@v4
+        with:
+          path: bench
+          ref: 4ab7ad88796681f53b33536e9ffee63689c9d29e
+          persist-credentials: false
+          sparse-checkout: |
+            /tasks/__init__.py
+            /tasks/c7/
+            /tasks/w1/
+          sparse-checkout-cone-mode: false
+      - name: Prepare the native ARM worker and public enrollment
+        run: bash operator/.github/scripts/ranklab/start-worker.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ranklab-public-enrollment
+          path: ${{ runner.temp }}/lwm-ranklab/enrollment.json
+          retention-days: 1
+      - name: Execute RankLab and return the verified receipt
+        run: bash operator/.github/scripts/ranklab/run-worker.sh
