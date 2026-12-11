@@ -1,3 +1,32 @@
+ ____  ______        __
+|  _ \/ ___\ \      / /
+| | | \___ \\ \ /\ / / 
+| |_| |___) |\ V  V /  
+|____/|____/  \_/\_/   
+                       
+
+Welcome to PAI DSW!
+
+Default python environment: (files in site_packages_path will be committed in image)
+╭────────────────────────┬─────────────────────────────────────────┬───────────────────╮
+│ path                   │ site_packages_path                      │ commit_to_image   │
+├────────────────────────┼─────────────────────────────────────────┼───────────────────┤
+│ /usr/local/bin/python3 │ /usr/local/lib/python3.11/site-packages │ yes               │
+╰────────────────────────┴─────────────────────────────────────────┴───────────────────╯
+
+Mounted datasets: (mount_path is where you could access dataset in dsw instance, files in mount_path will not be committed in image)
+╭────────┬───────────┬────────────────┬────────────────────────────────────────┬───────────────────╮
+│ type   │ name      │ mount_path     │ dataset_info                           │ commit_to_image   │
+├────────┼───────────┼────────────────┼────────────────────────────────────────┼───────────────────┤
+│ BMCPFS │ workspace │ /mnt/workspace │ cpfs-03001u70faecthn4bkib9:/           │ no                │
+├────────┼───────────┼────────────────┼────────────────────────────────────────┼───────────────────┤
+│ BMCPFS │           │ /mnt/data/     │ cpfs-03001u70faecthn4bkib9:/           │ no                │
+├────────┼───────────┼────────────────┼────────────────────────────────────────┼───────────────────┤
+│ OSS    │           │ /mnt/oss/      │ oss://ai-pai-jyy-beijing-oss/skillRSI/ │ no                │
+╰────────┴───────────┴────────────────┴────────────────────────────────────────┴───────────────────╯
+
+Hint: 使用内置的 pai-dsw connect 命令可进入到运行中 DLC 任务的 Pod 内，用于问题排查，Agent 内可以结合 /pai-dsw-connect skill 使用。
+
 #!/bin/bash
 set -euo pipefail
 umask 077
@@ -46,7 +75,7 @@ python3 "$support/trial.py" mark --repo "$GITHUB_WORKSPACE/bench" --edition "$RU
   --campaign "$RUNNER_TEMP/c9-campaign" --marker "$tmp/admission-marker.json"
 stage=rendezvous
 python3 "$support/rendezvous.py" --output "$tmp" --operator-head "$OPERATOR_COMMIT" \
-  --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" --trial "$trial_id"
+  --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" --trial "$trial_id" --timeout 1800
 unset GITHUB_TOKEN
 stage=relay
 printf 'ranklab-controller %s\n' "$(cut -d' ' -f1,2 "$tmp/host.pub")" > "$tmp/known-hosts"

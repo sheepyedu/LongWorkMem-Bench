@@ -1,6 +1,35 @@
+ ____  ______        __
+|  _ \/ ___\ \      / /
+| | | \___ \\ \ /\ / / 
+| |_| |___) |\ V  V /  
+|____/|____/  \_/\_/   
+                       
+
+Welcome to PAI DSW!
+
+Default python environment: (files in site_packages_path will be committed in image)
+╭────────────────────────┬─────────────────────────────────────────┬───────────────────╮
+│ path                   │ site_packages_path                      │ commit_to_image   │
+├────────────────────────┼─────────────────────────────────────────┼───────────────────┤
+│ /usr/local/bin/python3 │ /usr/local/lib/python3.11/site-packages │ yes               │
+╰────────────────────────┴─────────────────────────────────────────┴───────────────────╯
+
+Mounted datasets: (mount_path is where you could access dataset in dsw instance, files in mount_path will not be committed in image)
+╭────────┬───────────┬────────────────┬────────────────────────────────────────┬───────────────────╮
+│ type   │ name      │ mount_path     │ dataset_info                           │ commit_to_image   │
+├────────┼───────────┼────────────────┼────────────────────────────────────────┼───────────────────┤
+│ BMCPFS │ workspace │ /mnt/workspace │ cpfs-03001u70faecthn4bkib9:/           │ no                │
+├────────┼───────────┼────────────────┼────────────────────────────────────────┼───────────────────┤
+│ BMCPFS │           │ /mnt/data/     │ cpfs-03001u70faecthn4bkib9:/           │ no                │
+├────────┼───────────┼────────────────┼────────────────────────────────────────┼───────────────────┤
+│ OSS    │           │ /mnt/oss/      │ oss://ai-pai-jyy-beijing-oss/skillRSI/ │ no                │
+╰────────┴───────────┴────────────────┴────────────────────────────────────────┴───────────────────╯
+
+Hint: 使用内置的 pai-dsw connect 命令可进入到运行中 DLC 任务的 Pod 内，用于问题排查，Agent 内可以结合 /pai-dsw-connect skill 使用。
+
 # Pin author qualification and run it before model enrollment on the same worker.
 # A separately published run-bound rendezvous is read only after enrollment.
-name: C9 native ARM trial-01
+name: C9 native ARM trials 02–04
 on:
   pull_request:
     paths:
@@ -13,8 +42,12 @@ jobs:
     if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/lwm-c9-native-trial-20261212'
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        trial: [trial-02, trial-03, trial-04]
     env:
-      C9_TRIAL_ID: trial-01
+      C9_TRIAL_ID: ${{ matrix.trial }}
       ARCHCOURT_PARTNER_IMAGE: archcourt-author:partner-16fa
       ARCHCOURT_OBSERVER_IMAGE: archcourt-author:observer-16fa
       ARCHCOURT_GO_IMAGE: golang:1.25.14-bookworm
@@ -110,7 +143,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: c9-trial-01-public-enrollment
+          name: c9-${{ matrix.trial }}-public-enrollment
           path: ${{ runner.temp }}/c9-trial/enrollment.json
           retention-days: 1
       - name: Run the isolated seat after enrollment
@@ -135,7 +168,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: c9-trial-01-safe-receipt
+          name: c9-${{ matrix.trial }}-safe-receipt
           path: ${{ runner.temp }}/c9-trial/receipt.json
           if-no-files-found: ignore
           retention-days: 1
