@@ -2,7 +2,10 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import math
+import os
 import re
+from tempfile import NamedTemporaryFile
+import time
 from threading import Thread
 from urllib.error import HTTPError
 from urllib.request import ProxyHandler, Request, build_opener
@@ -50,6 +53,35 @@ def valid_result(body, trial, task):
                     for key, count in (("seal_sha256", 5), ("score_row_sha256", 35))))
 
 
+
+RANKLAB_PHASES = {
+    "preflight", "build_runtime", "build_participant", "trial", "rebuild",
+    "calibration", "grade", "scores", "recompute", "collect", "complete",
+}
+RANKLAB_COUNTERS = {
+    "sealed_stages": 5,
+    "graded_units": 35,
+    "api_requests": 1_000_000,
+    "tool_receipts": 1_000_000,
+}
+
+
+def valid_progress(body, trial, task):
+    return (task == "C7" and set(body) == {"trial", "phase", *RANKLAB_COUNTERS}
+            and body["trial"] == trial and isinstance(body["phase"], str)
+            and body["phase"] in RANKLAB_PHASES
+            and all(type(body[name]) is int and 0 <= body[name] <= limit
+                    for name, limit in RANKLAB_COUNTERS.items()))
+
+
+def save_progress(root, body):
+    observation = {**body, "received_at_epoch": int(time.time())}
+    with NamedTemporaryFile(dir=root, mode="w", delete=False) as stream:
+        json.dump(observation, stream)
+        stream.write("\n")
+    os.replace(stream.name, root / "progress.json")
+
+
 def model_service(root, base_port, trial, listen_port=0, task="C7", probe=None, observe=None):
     upstream = f"http://127.0.0.1:{base_port}"
 
@@ -69,13 +101,16 @@ def model_service(root, base_port, trial, listen_port=0, task="C7", probe=None, 
         def do_POST(self):
             try:
                 length = int(self.headers.get("Content-Length", "0"))
-                limit = 8192 if self.path == "/result" else 8 << 20
+                limit = 8192 if self.path in {"/result", "/progress"} else 8 << 20
                 if not 0 < length <= limit:
                     return self.send_error(413)
                 raw = self.rfile.read(length)
                 request = json.loads(raw)
                 if not isinstance(request, dict):
                     return self.send_error(400)
+                if self.path == "/progress" and valid_progress(request, trial, task):
+                    save_progress(root, request)
+                    return self.respond(200, b'{"recorded":true}')
                 if self.path == "/result" and valid_result(request, trial, task):
                     try:
                         with (root / "result.json").open("xb") as output:

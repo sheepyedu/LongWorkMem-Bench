@@ -1,8 +1,8 @@
 # Native ARM benchmark relay
 
-The C7 and C10 operators can serve one benchmark trial through a restricted SSH forward. Each trial uses its own server identity and enrolled runner key. The SSH service permits a single loopback destination. The HTTP handler serves the readiness probe, the matching Qwen chat endpoint, and the validated trial receipt.
+The C7, C9 and C10 operators can serve one benchmark trial through a restricted SSH forward. Each trial uses its own server identity and enrolled runner key. The SSH service permits a single loopback destination. The HTTP handler serves the readiness probe, the matching Qwen chat endpoint, and the validated trial receipt.
 
-The controller opens a new raw TCP lease before the current one expires. Its authenticated probe advertises the next address. The runner verifies the new port through the same pinned SSH host key before switching. Existing sockets continue on their original connection. Controller telemetry contains only HTTP status counts and byte totals.
+The controller opens a new raw TCP lease before the current one expires. Its authenticated probe advertises the next address. The runner verifies the new port through the same pinned SSH host key before switching. Existing sockets continue on their original connection. Controller telemetry contains HTTP status counts and byte totals. A RankLab worker can also send its current phase and bounded receipt counts over the same authenticated connection.
 
 Start the controller with a private directory containing an ephemeral `provider.key`. It writes the public endpoint description and host key. Enroll the ephemeral `runner.pub` from the intended verified workflow run. Start the runner proxy with the endpoint description, the enrolled runner private key, and the pinned known-hosts file.
 

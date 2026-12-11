@@ -84,3 +84,14 @@ class ReceiptTests(unittest.TestCase):
             self.assertFalse(valid_result({**receipt,**change},"trial-01","C9"))
         self.assertFalse(valid_result(receipt,"trial-02","C9"))
         self.assertFalse(valid_result(receipt,"trial-01","C10"))
+
+class ProgressTests(unittest.TestCase):
+    def test_progress_accepts_only_the_enrolled_trial_and_bounded_counts(self):
+        from arm64_http import valid_progress
+        report = {"trial":"trial-01", "phase":"grade", "sealed_stages":5,
+                  "graded_units":17, "api_requests":231, "tool_receipts":220}
+        self.assertTrue(valid_progress(report,"trial-01","C7"))
+        for update in ({"trial":"trial-02"}, {"phase":"untrusted"}, {"graded_units":36},
+                       {"tool_receipts":True}, {"extra":"private"}):
+            self.assertFalse(valid_progress({**report,**update},"trial-01","C7"))
+        self.assertFalse(valid_progress(report,"trial-01","C10"))
