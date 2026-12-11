@@ -1,0 +1,177 @@
+name: C11 native trial matrix
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/c11-native-matrix.yml'
+permissions:
+  contents: read
+jobs:
+  trial:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/c11-native-matrix-20261212'
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        trial: [trial-02, trial-03, trial-04]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      C11_TRIAL_ID: ${{ matrix.trial }}
+    defaults:
+      run:
+        working-directory: bench
+    steps:
+      - name: Checkout operator
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: operator
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          sparse-checkout: .github/scripts/c11-trial
+      - name: Checkout exact provider source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: bench
+          ref: 65b0ab80c1d66d37b91c2aa0ed3962e8ab28488e
+          persist-credentials: false
+      - name: Verify provider file identities and runner
+        run: |
+          set -eu
+          test "$(git hash-object tasks/c11/orbitcraft/claude.py)" = 56cc3264f355bf8fb52f1c38d34176c90c3b32b0
+          test "$(git hash-object tasks/w1/gateway.py)" = 7de89490f479e42e04b6b38162909412bf333010
+          uname -srmo
+          df -h /
+          docker version --format 'client={{.Client.Version}} server={{.Server.Version}}'
+          docker info --format 'driver={{.Driver}} cgroup={{.CgroupVersion}}'
+      - name: Build original pinned images
+        run: |
+          set -eu
+          sed -e 's|FROM rust:|FROM public.ecr.aws/docker/library/rust:|' -e 's|FROM gcc:|FROM public.ecr.aws/docker/library/gcc:|' tasks/c11/orbitcraft/Dockerfile > /tmp/c11-Dockerfile
+          docker build --target referee -f /tmp/c11-Dockerfile -t orbitcraft-referee:2 tasks/c11/orbitcraft
+          docker build --target seat -f /tmp/c11-Dockerfile -t orbitcraft-seat:2 tasks/c11/orbitcraft
+          docker image inspect orbitcraft-seat:2 orbitcraft-referee:2 --format '{{.Id}}'
+      - name: Check actual seat isolation
+        run: |
+          set -eu
+          cid=$(docker create --network none --cpus 1 --cpuset-cpus 0 --memory 1g --memory-swap 1g --entrypoint sleep orbitcraft-seat:2 120)
+          trap 'docker rm -f "$cid" >/dev/null 2>&1 || true' EXIT
+          docker start "$cid" >/dev/null
+          values=$(docker inspect --format '{{.HostConfig.Memory}} {{.HostConfig.MemorySwap}}' "$cid")
+          limits=$(docker exec "$cid" sh -c 'cat /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory.swap.max' | tr '\n' ' ' | sed 's/ $//')
+          printf 'hostconfig=%s kernel=%s\n' "$values" "$limits"
+          test "$values" = '1073741824 1073741824'
+          test "$limits" = '1073741824 0'
+      - name: Verify original and patched profiler on same worker
+        run: |
+          set -eu
+          mkdir -p /tmp/c11-preflight/good /tmp/c11-preflight/bad
+          chmod 755 /tmp/c11-preflight /tmp/c11-preflight/good /tmp/c11-preflight/bad
+          printf '{}\n' > /tmp/c11-preflight/mission
+          cat > /tmp/c11-preflight/solve.cc <<'SRC'
+          #include <chrono>
+          __attribute__((noinline)) void work() {
+              volatile unsigned long x=0;
+              auto end=std::chrono::steady_clock::now()+std::chrono::seconds(3);
+              while (std::chrono::steady_clock::now()<end) x++;
+          }
+          int main() { work(); }
+          SRC
+          g++ -g -O0 -fno-omit-frame-pointer /tmp/c11-preflight/solve.cc -o /tmp/c11-preflight/good/solve
+          cp /tmp/c11-preflight/good/solve /tmp/c11-preflight/bad/solve
+          chmod 755 /tmp/c11-preflight/good/solve
+          chmod 700 /tmp/c11-preflight/bad/solve
+          export PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD"
+          PROBE_PHASE=original python3 ../operator/.github/scripts/c11-trial/probe.py
+          cp tasks/c11/orbitcraft/host/measurement.py /tmp/c11-measurement-original.py
+          test "$(sha256sum ../operator/.github/scripts/c11-trial/measurement-patched.py | cut -d' ' -f1)" = 30114ae6edc8ccfee20bda90ddcd3151c6fb9c43192780819444ccb84b18a444
+          cp ../operator/.github/scripts/c11-trial/measurement-patched.py tasks/c11/orbitcraft/host/measurement.py
+          PROBE_PHASE=patched python3 ../operator/.github/scripts/c11-trial/probe.py
+          cp /tmp/c11-measurement-original.py tasks/c11/orbitcraft/host/measurement.py
+          git diff --exit-code -- tasks/c11/orbitcraft/host/measurement.py
+      - name: Install exact author requirements
+        run: |
+          set -eu
+          python3 -m venv /tmp/c11-venv
+          /tmp/c11-venv/bin/python -m pip install -r tasks/c11/orbitcraft/author/requirements.txt
+      - name: Original prepare calibrate controls and admit
+        run: |
+          set -eu
+          export PATH="/tmp/c11-venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1
+          root="$RUNNER_TEMP/c11-author"
+          mkdir -p "$root"
+          for phase in prepare calibrate controls admit; do
+            start=$(date +%s)
+            printf 'phase=%s status=started\n' "$phase"
+            set +e
+            timeout 20500 python -m tasks.c11.orbitcraft.author.prepare "$phase" "$root" > "/tmp/c11-$phase.log" 2>&1
+            rc=$?
+            set -e
+            elapsed=$(( $(date +%s) - start ))
+            logsha=$(sha256sum "/tmp/c11-$phase.log" | cut -d' ' -f1)
+            printf 'phase=%s exit=%s seconds=%s log_sha256=%s\n' "$phase" "$rc" "$elapsed" "$logsha"
+            if [ "$phase" = controls ]; then
+              python -c 'import json,pathlib; p=pathlib.Path(__import__("os").environ["RUNNER_TEMP"])/"c11-author/grades"; [print("control=%s score=%s" % (f.parent.name,json.loads(f.read_text())["score"])) for f in sorted(p.glob("*/grade.json"))]'
+            fi
+            test "$rc" = 0 || exit "$rc"
+          done
+          python -c 'from pathlib import Path; from tasks.c11.orbitcraft.host.admission import verify_admission; p=Path(__import__("os").environ["RUNNER_TEMP"])/"c11-author"; r=verify_admission(p/"acceptance/admission.json",p/"deck-locked",p/"vault",p/"verify"); print("admission_sha256="+r["sha256"])'
+      - name: Prepare native client and enrollment
+        run: |
+          set -eu
+          umask 077
+          tmp="$RUNNER_TEMP/c11-trial"
+          mkdir -p "$tmp"
+          /tmp/c11-venv/bin/python -m pip install --quiet --target "$tmp/deps" websockets==15.0.1
+          npm install --silent --prefix "$tmp/claude" @anthropic-ai/claude-code@2.1.341
+          python3 - <<'PY'
+          import hashlib,os
+          from pathlib import Path
+          p=Path(os.environ['GITHUB_WORKSPACE'])/'operator/.github/scripts/c11-trial'
+          rows=[('rendezvous.py','d07a08426c8c07802b3424259984627b914e379f88569cac8aeacdba15f1dae4','1<=a.timeout<=1800','1<=a.timeout<=5400'),
+                ('run-trial.sh','e1b0600f7137b3b1f82e0dcd1f30f58d60f02c70de1d24728430164c9a6854f3','--trial "$trial_id"','--trial "$trial_id" --timeout 5400')]
+          for name,digest,old,new in rows:
+              f=p/name; raw=f.read_bytes()
+              if hashlib.sha256(raw).hexdigest()!=digest: raise ValueError('operator source identity differs')
+              text=raw.decode()
+              if text.count(old)!=1: raise ValueError('ambiguous timeout patch')
+              f.write_text(text.replace(old,new))
+          PY
+          ssh-keygen -q -t ed25519 -N '' -f "$tmp/runner.key"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'c11-trial'
+          data={'trial':os.environ['C11_TRIAL_ID'],'commit':os.environ['OPERATOR_COMMIT'],'run_id':int(os.environ['GITHUB_RUN_ID']),'run_attempt':int(os.environ['GITHUB_RUN_ATTEMPT']),'runner_key':(p/'runner.key.pub').read_text().split()[:2]}
+          (p/'enrollment.json').write_text(json.dumps(data)+'\n')
+          PY
+        env:
+          OPERATOR_COMMIT: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c11-${{ matrix.trial }}-public-enrollment
+          path: ${{ runner.temp }}/c11-trial/enrollment.json
+          retention-days: 1
+      - name: Await enrollment and run the seat
+        env:
+          OPERATOR_COMMIT: ${{ github.event.pull_request.head.sha }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          export PATH="/tmp/c11-venv/bin:$PATH"
+          bash "$GITHUB_WORKSPACE/operator/.github/scripts/c11-trial/run-trial.sh"
+      - name: Prepare stage-filtered fallback
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'c11-trial';p.mkdir(exist_ok=True)
+          f=p/'receipt.json'
+          if not f.exists():f.write_text(json.dumps({'trial':os.environ['C11_TRIAL_ID'],'status':'failed','stage_code':'preflight'})+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c11-${{ matrix.trial }}-safe-receipt
+          path: ${{ runner.temp }}/c11-trial/receipt.json
+          if-no-files-found: ignore
+          retention-days: 1
