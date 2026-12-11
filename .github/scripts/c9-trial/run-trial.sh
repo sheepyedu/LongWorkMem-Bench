@@ -7,10 +7,11 @@ trial_id="${C9_TRIAL_ID:-trial-01}"
 case "$trial_id" in trial-01|trial-02|trial-03|trial-04) ;; *) exit 2;; esac
 export PATH="$tmp/claude/node_modules/.bin:$PATH" PYTHONPATH="$tmp/deps"
 mkdir -p "$tmp"
-stage=admission; lease_pid=
+stage=admission; lease_pid=; heartbeat_pid=
 finish() {
   rc=$?
   trap - EXIT
+  if test -n "$heartbeat_pid"; then kill "$heartbeat_pid" 2>/dev/null || true; wait "$heartbeat_pid" 2>/dev/null || true; fi
   python3 - "$tmp" "$stage" "$trial_id" <<'PY'
 import json,math,re,sys
 from pathlib import Path
@@ -34,7 +35,7 @@ public={k:v for k,v in out.items() if k!='total'}
 print('C9 outcome',out['status'],'stage',out['stage_code'])
 PY
   if test -s "$tmp/private-receipt.json"; then
-    curl --noproxy '*' --fail --silent --max-time 30 --header 'Content-Type: application/json' \
+    curl --noproxy '*' --fail --silent --connect-timeout 4 --max-time 12 --retry 5 --retry-all-errors --retry-delay 3 --header 'Content-Type: application/json' \
       --data-binary "@$tmp/private-receipt.json" http://127.0.0.1:18780/result >/dev/null || true
   fi
   if test -n "$lease_pid"; then kill "$lease_pid" 2>/dev/null || true; wait "$lease_pid" 2>/dev/null || true; fi
@@ -69,6 +70,8 @@ stage=probe
 curl --noproxy '*' --fail --silent --max-time 8 http://127.0.0.1:18780/probe >/dev/null
 stage=trial
 export C9_API_KEY=authenticated-loopback
+python3 "$support/c9_heartbeat.py" --trial "$trial_id" --run-root "$tmp/trial" &
+heartbeat_pid=$!
 python3 "$support/trial.py" run --repo "$GITHUB_WORKSPACE/bench" --edition "$RUNNER_TEMP/edition" \
   --campaign "$RUNNER_TEMP/c9-campaign" --marker "$tmp/admission-marker.json" --trial "$tmp/trial" \
   --url http://127.0.0.1:18780/v1/chat/completions --model qwen4-35b-a3b
