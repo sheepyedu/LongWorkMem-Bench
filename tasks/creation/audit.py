@@ -225,7 +225,7 @@ def _claude_receipts(events, session, model, specs):
     final = [event for event in events if event.get("type") == "result"]
     if len(final) != 1 or final[0].get("is_error"):
         raise ValueError("missing successful native Claude Code result")
-    calls, results = {}, {}
+    calls, results, rejected, unavailable = {}, {}, {}, {}
     for event in events:
         if event.get("type") not in ("assistant", "user"):
             continue
@@ -233,11 +233,18 @@ def _claude_receipts(events, session, model, specs):
             if item["type"] == "tool_use":
                 name, identifier = item["name"], item["id"]
                 call = (name.removeprefix("mcp__creation__"), item["input"])
-                if name not in allowed or calls.get(identifier, call) != call:
+                if calls.get(identifier, call) != call:
                     raise ValueError("unexpected native Claude Code tool invocation")
                 calls[identifier] = call
-            elif item["type"] == "tool_result" and not item.get("is_error"):
-                results[item["tool_use_id"]] = content(item["content"])
+                if name not in allowed:
+                    unavailable[identifier] = name
+            elif item["type"] == "tool_result":
+                destination = rejected if item.get("is_error") else results
+                destination[item["tool_use_id"]] = content(item["content"])
+    for identifier, name in unavailable.items():
+        denial = f"<tool_use_error>Error: No such tool available: {name}</tool_use_error>"
+        if identifier in results or rejected.get(identifier) != denial:
+            raise ValueError("unexpected native Claude Code tool invocation")
     if not results.keys() <= calls.keys():
         raise ValueError("native Claude Code tool result has no matching call")
     return Counter(_value_hash((*calls[identifier], json.loads(result)))

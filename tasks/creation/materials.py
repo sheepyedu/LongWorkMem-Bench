@@ -32,6 +32,12 @@ def fingerprints():
                 f"{case['case']}/{case['mode']}": _variants(adapter, config | case)
                 for case in adapter.material_configs()
             }
+        if hasattr(adapter, "material_attachments"):
+            entry["attachments"] = {
+                variant: {path: digest(content.encode("utf-8")) for path, content in
+                          adapter.material_attachments(config | {"variant": variant}).items()}
+                for variant in ("A", "B")
+            }
         result[task] = entry
     return result
 

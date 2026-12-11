@@ -1,8 +1,10 @@
 # Test guide
 
-## G1, D1 and D2
+## G1, G2, D1 and D2
 
 Run `python -m unittest tests.test_creation -v` to verify public material fingerprints, question discovery, the Codex image option and checkpoint seals. Build the [G1 browser images](tasks/g/g1/) and the [shared Blender image](tasks/d/d1/) to run the published positive and negative controls. Run `replay` on the sealed outputs to check their scores without provider credentials.
+
+G2 adds a host interpreter, a Chromium grader and independent exact search. Build the [G2 CPU images](tasks/g/g2/) and run `python -m tasks.g.g2.acceptance RUN_DIRECTORY` for every published case, paired variants, irreversible scoped faults, all sixteen repair mutations and archived replay.
 
 ## S13
 

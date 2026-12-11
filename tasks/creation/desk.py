@@ -15,7 +15,7 @@ import tempfile
 from tasks.c1.runstate import freeze
 from tasks.protocol import PROTOCOL, PUBLIC_SEED, PUBLIC_VARIANT
 
-TASKS = ("g1", "d1", "d2")
+TASKS = ("g1", "d1", "d2", "g2")
 REPO = Path(__file__).resolve().parents[2]
 DATA = REPO.parent / "data"
 EVIDENCE_DIRS = ("player-evidence", "receipts", "milestones")
@@ -220,6 +220,8 @@ def release(run, manifest):
         receipt = (adapter.early_ticket(config) if hasattr(adapter, "early_ticket")
                    else "\n\n".join(adapter.ticket(config, n) for n in range(1, index)))
         prompt = f"Verified earlier work orders for this isolated window:\n\n{receipt}\n\nCurrent work order:\n\n{ticket}"
+    if hasattr(adapter, "prompt_for_release"):
+        prompt = adapter.prompt_for_release(config, index, prompt)
     write_text(run / "work" / "input" / "ticket.md", ticket)
     write_text(run / "trace" / f"prompt-{index}.txt", prompt)
     manifest["turn"] = index

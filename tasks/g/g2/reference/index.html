@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RuleShift</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="config.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="ui.js"></script>
+</head>
+<body>
+  <main>
+    <div class="header">
+      <h1>RuleShift</h1>
+      <span id="where"></span>
+      <span id="edition" aria-live="polite"></span>
+    </div>
+    <div id="toolbar" data-region="controls"></div>
+    <nav id="levels" aria-label="Rooms"></nav>
+    <section class="desk">
+      <div id="board" role="grid" aria-label="Puzzle room" data-region="board"></div>
+      <aside>
+        <h2 id="side-title">Active rules</h2>
+        <div id="rules" data-region="rules-hud"></div>
+        <div id="palette" data-region="palette" hidden></div>
+      </aside>
+    </section>
+    <p id="outcome" data-result hidden></p>
+    <p id="feedback" role="status"></p>
+    <details id="transfer">
+      <summary>Import and export</summary>
+      <label for="payload" id="field-label">Saved position or recording (JSON)</label>
+      <textarea id="payload" rows="4" data-region="save-json" spellcheck="false"></textarea>
+      <div id="transfer-actions"></div>
+    </details>
+    <footer>Arrow keys or WASD to move · Space to wait · Z to undo · R to restart</footer>
+  </main>
+</body>
+</html>
