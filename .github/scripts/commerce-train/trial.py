@@ -127,10 +127,18 @@ def main():
     trial.mkdir(parents=True,exist_ok=False);private=trial/'private';private.mkdir();stage='preflight'
     def save(obj):
         (trial/'result.json').write_text(json.dumps(obj,indent=2)+'\n')
+    def record_phase(phase):
+        try:
+            tmp=private/'progress-phase.tmp';tmp.write_text(json.dumps({'phase':phase})+'\n')
+            os.replace(tmp,private/'progress-phase.json')
+        except OSError:
+            pass
     def run(label,cmd,env):
+        record_phase(label)
         with (private/(label+'.log')).open('wb') as f:
             subprocess.run(cmd,cwd=trial,env=env,stdout=f,stderr=subprocess.STDOUT,check=True,umask=0o022)
     try:
+        record_phase('preflight')
         loopback_url(args.url)
         if not args.model or not os.environ.get(args.key_env):raise ValueError('missing model or credential')
         if platform.system()!='Linux' or platform.machine() not in ('aarch64','arm64'):raise ValueError('native ARM64 required')
@@ -156,7 +164,7 @@ def main():
         stage='trial';run(stage,[sys.executable,'-m','scripts.c10_claude.participant','run',str(freeze),str(trial/'run'),str(trial/'client')],env)
         stage='grade';run(stage,[sys.executable,'-m','scripts.c10_claude.grade',str(freeze),str(trial/'run')],env)
         stage='post_verify';run(stage,[sys.executable,'-c',check,str(repo),str(freeze)],env)
-        stage='collect';save(collect(trial,args.model))
+        stage='collect';record_phase(stage);save(collect(trial,args.model));record_phase('complete')
     except Exception:
         save({'status':'failed','stage_code':failure_stage(private,stage)});sys.exit(1)
 
