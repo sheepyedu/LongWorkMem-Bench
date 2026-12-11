@@ -43,6 +43,10 @@ def launch(root, job):
     if family == "terra":
         for key in ("CREATION_UPSTREAM_KEY", "CREATION_UPSTREAM_URL"):
             env.pop(key, None)
+    else:
+        for key in tuple(env):
+            if key.lower() in ("http_proxy", "https_proxy", "all_proxy", "no_proxy"):
+                env.pop(key)
     print(f"{name} | running", flush=True)
     with (root / f"{name}.log").open("x") as log:
         proc = subprocess.run(argv, cwd=desk.REPO, env=env, stdout=log, stderr=subprocess.STDOUT, check=False)
