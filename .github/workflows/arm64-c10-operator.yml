@@ -1,4 +1,4 @@
-name: Commercial Train native ARM64 trial 03 hosted-runner retry
+name: Commercial Train native ARM64 trial 03 enrollment recovery
 on:
   pull_request:
     paths:
@@ -48,6 +48,9 @@ jobs:
           path: ${{ runner.temp }}/lwm-c10/enrollment.json
           retention-days: 1
       - name: Execute Commercial Train and return the verified receipt
+        env:
+          C10_OPERATOR_COMMIT: ${{ github.event.pull_request.head.sha }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: bash operator/.github/scripts/commerce-train/run-worker.sh
       - uses: actions/upload-artifact@v4
         if: always()

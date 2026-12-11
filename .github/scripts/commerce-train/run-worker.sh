@@ -25,11 +25,14 @@ finish() {
   exit "$rc"
 }
 trap finish EXIT
-printf 'c10-controller %s\n' "$(cut -d' ' -f1,2 "$support/host.pub")" > "$tmp/known-hosts"
+python3 "$support/rendezvous.py" --output "$tmp" --operator-head "$C10_OPERATOR_COMMIT" \
+  --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" --trial trial-03 --timeout 1800
+unset GITHUB_TOKEN
+printf 'c10-controller %s\n' "$(cut -d' ' -f1,2 "$tmp/host.pub")" > "$tmp/known-hosts"
 stage=relay_auth
 ready=
 for _ in $(seq 1 12); do
-  python3 "$recovery/lease_proxy.py" --address "$support/address.json" \
+  python3 "$recovery/lease_proxy.py" --address "$tmp/address.json" \
     --key "$tmp/runner.key" --known-hosts "$tmp/known-hosts" \
     --host-key-alias c10-controller --listen-port 18780 >>"$tmp/ssh.log" 2>&1 &
   candidate=$!
