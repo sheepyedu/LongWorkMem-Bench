@@ -96,7 +96,11 @@ def main():
         bindir=private/'bin';bindir.mkdir();wrapper=bindir/'claude'
         wrapper.write_text('''#!/usr/bin/env python3\nimport json, os, sys\nreal = %r\natt = %r\nif "-p" in sys.argv:\n    settings = json.loads(sys.argv[sys.argv.index("--settings") + 1])\n    data = {"window":settings.get("autoCompactWindow"), "percent":os.environ.get("CLAUDE_AUTOCOMPACT_PCT_OVERRIDE"), "output":os.environ.get("CLAUDE_CODE_MAX_OUTPUT_TOKENS")}\n    if data != {"window":272000, "percent":"90", "output":"16384"}: sys.exit(98)\n    with open(att, "a") as f: f.write(json.dumps(data) + "\\n")\nos.environ["CLAUDE_CODE_MAX_CONTEXT_TOKENS"] = "272000"\nos.environ["CLAUDE_CODE_AUTO_COMPACT_WINDOW"] = "272000"\nos.execv(real, [real] + sys.argv[1:])\n''' % (real,str(private/'context.jsonl')))
         wrapper.chmod(0o700)
-        env=os.environ.copy();env.update(PATH=str(bindir)+os.pathsep+env['PATH'],PYTHONPATH=str(overlay),PYTHONDONTWRITEBYTECODE='1',
+        env=os.environ.copy()
+        import_path = [str(overlay)]
+        if env.get('PYTHONPATH'):
+            import_path.append(env['PYTHONPATH'])
+        env.update(PATH=str(bindir)+os.pathsep+env['PATH'],PYTHONPATH=os.pathsep.join(import_path),PYTHONDONTWRITEBYTECODE='1',
             LWM_C10_PROVIDER='qwen',LWM_C10_CHAT_URL=args.url,LWM_C10_MODEL=args.model,LWM_C10_KEY_ENV=args.key_env)
         stage='overlay_preflight'
         check="from pathlib import Path;from tasks.c10.train.pilot import ROOT,verify,read; import scripts.c10_claude.grade as g; import sys; assert ROOT==Path(sys.argv[1]); assert Path(g.__file__).resolve()==Path(sys.argv[1])/'scripts/c10_claude/grade.py'; verify(read(sys.argv[2]))"

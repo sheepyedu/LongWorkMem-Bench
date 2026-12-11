@@ -5,7 +5,9 @@ test "$(uname -m)" = aarch64
 test "$(nproc)" -ge 4
 tmp="$RUNNER_TEMP/lwm-c10"
 mkdir "$tmp"
-python3 -m pip install --quiet --target "$tmp/deps" websockets==15.0.1
+python3 -m pip install --quiet --only-binary=:all: --target "$tmp/deps" \
+  websockets==15.0.1 numpy==1.26.4 scipy==1.12.0
+PYTHONPATH="$tmp/deps:$GITHUB_WORKSPACE/bench" python3 -c 'import scripts.c10_claude.grade'
 npm install --silent --prefix "$tmp/claude" @anthropic-ai/claude-code@2.1.341
 "$tmp/claude/node_modules/.bin/claude" --version
 sudo python3 - <<'PY2'
