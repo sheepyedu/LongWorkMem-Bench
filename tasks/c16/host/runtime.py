@@ -1,3 +1,32 @@
+ ____  ______        __
+|  _ \/ ___\ \      / /
+| | | \___ \\ \ /\ / / 
+| |_| |___) |\ V  V /  
+|____/|____/  \_/\_/   
+                       
+
+Welcome to PAI DSW!
+
+Default python environment: (files in site_packages_path will be committed in image)
+╭────────────────────────┬─────────────────────────────────────────┬───────────────────╮
+│ path                   │ site_packages_path                      │ commit_to_image   │
+├────────────────────────┼─────────────────────────────────────────┼───────────────────┤
+│ /usr/local/bin/python3 │ /usr/local/lib/python3.11/site-packages │ yes               │
+╰────────────────────────┴─────────────────────────────────────────┴───────────────────╯
+
+Mounted datasets: (mount_path is where you could access dataset in dsw instance, files in mount_path will not be committed in image)
+╭────────┬───────────┬────────────────┬────────────────────────────────────────┬───────────────────╮
+│ type   │ name      │ mount_path     │ dataset_info                           │ commit_to_image   │
+├────────┼───────────┼────────────────┼────────────────────────────────────────┼───────────────────┤
+│ BMCPFS │ workspace │ /mnt/workspace │ cpfs-03001u70faecthn4bkib9:/           │ no                │
+├────────┼───────────┼────────────────┼────────────────────────────────────────┼───────────────────┤
+│ BMCPFS │           │ /mnt/data/     │ cpfs-03001u70faecthn4bkib9:/           │ no                │
+├────────┼───────────┼────────────────┼────────────────────────────────────────┼───────────────────┤
+│ OSS    │           │ /mnt/oss/      │ oss://ai-pai-jyy-beijing-oss/skillRSI/ │ no                │
+╰────────┴───────────┴────────────────┴────────────────────────────────────────┴───────────────────╯
+
+Hint: 使用内置的 pai-dsw connect 命令可进入到运行中 DLC 任务的 Pod 内，用于问题排查，Agent 内可以结合 /pai-dsw-connect skill 使用。
+
 """Clean-room compiler, measured process runner and bounded submission capture."""
 
 from dataclasses import dataclass
@@ -280,7 +309,10 @@ class Runtime:
             proc=subprocess.run(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                                 timeout=budget+20,text=True)
         except subprocess.TimeoutExpired:
-            subprocess.run([self.docker,"rm","-f",name],check=False,capture_output=True,timeout=15)
+            try:
+                subprocess.run([self.docker,"rm","-f",name],check=False,capture_output=True,timeout=15)
+            except subprocess.TimeoutExpired:
+                return Result("infrastructure",70,"Docker cleanup timed out after the container deadline")
             return Result("resource_limit",124,"container deadline reached",wall=budget)
         errors=proc.stderr[-4500:]
         if proc.returncode in (124,137) and not proc.stdout.strip():
