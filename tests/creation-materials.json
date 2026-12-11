@@ -173,5 +173,22 @@
         "W10": "sha256:a3b0568771c6d5d2f1d3725ffc4405ce16a3cdeb7079160cf04487f9adc7dc45"
       }
     }
+  },
+  "d3": {
+    "material_version": "lamp-exhibition-en/1",
+    "scoring_version": "lamp-exhibition-score/1",
+    "seed": 17217,
+    "variants": {
+      "single": {
+        "W01": "sha256:10660db713b43829248c4f95ec819be65dd155759da0bad593cd7993696ebab6",
+        "W02": "sha256:9dfa32cfbbd8b31089f71a2a554e101f56bf76b8173cc161ea63ecdf8e1487fd",
+        "W03": "sha256:6d5d079362d12ffac00614aa8e77b1fb28d8d904456333685f7fc6f4ad49ee06",
+        "W04": "sha256:c57b0fb377e2efd8dd08bb484f9637744325feba680ebdce622bf9ebb6a24b72",
+        "W05": "sha256:824795945f345e7b465f64b68279aac9da72a1d1f1f7af061a46fb94c43a2e4a",
+        "W06": "sha256:0385c9c3b1110c18ef38f691755aa1614fabf341c0739ffbc02145e8cc556129",
+        "W07": "sha256:4ed016abb38d58f078ebdef570e776def7ab2f2079fdbf31ddcaf82c64f42009",
+        "W08": "sha256:46be7589991e2fd3d1b5bee6831b69c29463d8c17aca88e839472bdd882d98e7"
+      }
+    }
   }
 }

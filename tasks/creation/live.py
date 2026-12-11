@@ -109,7 +109,12 @@ def save_reply(run, index, reply):
 @contextmanager
 def codex(run, manifest, options):
     runtime = manifest["runtime"]
-    with Client(run, runtime["model"], runtime["effort"]) as client:
+    kwargs = {}
+    if runtime.get("provider") == "openai-responses":
+        kwargs["provider_url"] = os.environ["OPENAI_BASE_URL"]
+    if manifest.get("task") == "d3":
+        kwargs["single_agent"] = True
+    with Client(run, runtime["model"], runtime["effort"], **kwargs) as client:
         session = client.start(CONTEXT, runtime["tool_specs"], language="en")
 
         def turn(index, prompt):

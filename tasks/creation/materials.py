@@ -9,7 +9,7 @@ from .desk import TASKS, digest, suite
 
 def _variants(adapter, config):
     arms = {}
-    for variant in ("A", "B"):
+    for variant in getattr(adapter, "VARIANTS", ("A", "B")):
         arm = config | {"variant": variant}
         arms[variant] = {
             window: digest(adapter.ticket(arm, index).encode("utf-8"))

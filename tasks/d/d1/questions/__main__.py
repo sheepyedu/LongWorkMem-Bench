@@ -22,8 +22,8 @@ def main():
     parser.add_argument("action", choices=("list", "preview", "answer", "control"))
     parser.add_argument("question", nargs="?", choices=tuple(QUESTIONS))
     parser.add_argument("run", nargs="?", type=Path)
-    parser.add_argument("--variant", choices=("A", "B"), default="A")
-    parser.add_argument("--harness", choices=("codex", "dsh"), default="codex")
+    parser.add_argument("--variant", choices=("A", "B", "single"))
+    parser.add_argument("--harness", choices=("codex", "dsh", "claude-code"), default="codex")
     parser.add_argument("--model")
     parser.add_argument("--effort")
     parser.add_argument("--images", action="store_true", help="Enable visual tool responses during an answer run")
@@ -46,7 +46,11 @@ def main():
         parser.error("--stop-after must be positive")
     question = QUESTIONS[args.question]
     run = args.run.resolve()
-    config = dict(case=question.code, mode="progressive", backend="b0", variant=args.variant)
+    adapter = desk.suite(question.task)
+    variants = getattr(adapter, "VARIANTS", ("A", "B"))
+    if args.variant is not None and args.variant not in variants:
+        parser.error(f"{question.code} only supports {', '.join(variants)}")
+    config = dict(case=question.code, mode="progressive", backend="b0", variant=args.variant or variants[0])
     if args.images:
         config["images"] = True
     on_seal = checkpoint if args.checkpoints else None
@@ -55,7 +59,7 @@ def main():
         parser.error("--start needs --prefix-run")
     if prefix is not None:
         count = len(desk.suite(question.task).windows(config))
-        start = args.start if args.start is not None else (8 if question.task == "d2" else count)
+        start = args.start if args.start is not None else getattr(adapter, "ISOLATED_WINDOW", 8 if question.task == "d2" else count)
         config.update(mode="isolated-turn", start=start)
     if args.action == "preview":
         manifest = prepare(run, question.task, config, {"harness": "manual"}, prefix=prefix)
@@ -72,6 +76,12 @@ def main():
         result = run_live(run, question.task, config, harness="codex", model=args.model or CODEX_MODEL,
                           effort=args.effort or "low", provider="codex-account",
                           stop_after=args.stop_after, prefix=prefix, on_seal=on_seal)
+    elif args.harness == "claude-code":
+        if not args.model:
+            parser.error("--model is required with Claude Code")
+        result = run_live(run, question.task, config, harness="claude-code", model=args.model,
+                          effort=args.effort or "low", stop_after=args.stop_after,
+                          prefix=prefix, on_seal=on_seal)
     else:
         from dotenv import dotenv_values
 

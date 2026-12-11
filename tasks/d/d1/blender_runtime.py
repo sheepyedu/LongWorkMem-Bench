@@ -91,14 +91,14 @@ def inspect(image, work, operation, payload, scene=SCENE):
         return {"result": json.loads(report.read_text())}
 
 
-def execute(image, work, source, open_existing=True):
+def execute(image, work, source, open_existing=True, *, writable=WRITABLE):
     if not isinstance(source, str) or not source or len(source) > 150_000:
         raise ValueError("Expected Blender Python source of at most 150,000 characters")
     with mounted_temporary_directory(prefix="lwm-blender-script-") as directory:
         script = directory / "agent.py"
         script.write_text(source)
         scene = SCENE if open_existing and artifact(work, SCENE) else NO_SCENE
-        return _run(image, work, script, scene=scene, writable=WRITABLE, timeout=120)
+        return _run(image, work, script, scene=scene, writable=writable, timeout=120)
 
 
 def turntable(image, work, destination, *, root=None, resolution=1024, view=None, timeout=1200):
