@@ -1,4 +1,4 @@
-name: RankLab native ARM64 trial-04 transport recovery
+name: RankLab native ARM64 trials 01–02 measured retries
 on:
   pull_request:
     paths:
@@ -10,7 +10,18 @@ jobs:
   ranklab-trial:
     if: (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/lwm-c7-native-arm64-20261211-t01')
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 350
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - trial: trial-01
+            target: '41673'
+          - trial: trial-02
+            target: '40999'
+    env:
+      C7_TRIAL_ID: ${{ matrix.trial }}
+      RANKLAB_LEASE_TARGET: ${{ matrix.target }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,7 +41,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: arm-recovery
-          ref: a0b5a678dcd96f433079a9c5b3f8d2bb4fb6e94c
+          ref: c0b8628fa42a6f97b44c522c2b3a28a1c46a3b79
           persist-credentials: false
           sparse-checkout: scripts/native_arm_recovery
       - name: Prepare the native ARM worker and public enrollment
@@ -39,7 +50,7 @@ jobs:
         run: bash operator/.github/scripts/ranklab/start-forward.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: ranklab-public-enrollment
+          name: ranklab-${{ matrix.trial }}-public-enrollment
           path: ${{ runner.temp }}/lwm-ranklab/enrollment.json
           retention-days: 1
       - name: Execute RankLab and return the verified receipt
@@ -51,7 +62,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ranklab-safe-receipt
+          name: ranklab-${{ matrix.trial }}-safe-receipt
           path: |
             ${{ runner.temp }}/lwm-ranklab/receipt.json
             ${{ runner.temp }}/lwm-ranklab/partial.json

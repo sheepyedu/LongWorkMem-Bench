@@ -15,7 +15,9 @@ import os
 from pathlib import Path
 import sys
 tmp = Path(sys.argv[1])
-receipt = {"commit": os.environ["RANKLAB_OPERATOR_COMMIT"],
+trial = os.environ["C7_TRIAL_ID"]
+if trial not in {"trial-01", "trial-02"}: raise ValueError("Unsupported C7 retry identity")
+receipt = {"trial": trial, "commit": os.environ["RANKLAB_OPERATOR_COMMIT"],
            "run_id": int(os.environ["GITHUB_RUN_ID"]),
            "run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
            "runner_key": (tmp/"runner.key.pub").read_text().split()[:2]}
