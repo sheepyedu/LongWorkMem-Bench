@@ -1,0 +1,32 @@
+name: Cancel one superseded C9 diagnostic
+on:
+  push:
+    branches: [coord/c9-cancel-control-48851577796]
+    paths: [.github/workflows/c9-cancel-diagnostic.yml]
+permissions:
+  actions: write
+  contents: read
+jobs:
+  cancel-diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const {owner, repo} = context.repo;
+            const run_id = 48851577796;
+            const {data: run} = await github.rest.actions.getWorkflowRun({owner, repo, run_id});
+            if (owner !== 'sheepyedu' || repo !== 'LongWorkMem-Bench' ||
+                run.id !== run_id || run.head_branch !== 'codex/c9-native-arm-qualification' ||
+                run.head_sha !== '136aa417f9b4d8d1956a950b057debc4cfb5e06a' ||
+                run.name !== 'C9 native ARM author admission' ||
+                !run.path.startsWith('.github/workflows/c9-native-admission.yml')) {
+              throw new Error('Superseded diagnostic identity mismatch');
+            }
+            if (run.status === 'completed') {
+              core.info('Diagnostic already completed');
+              return;
+            }
+            await github.rest.actions.cancelWorkflowRun({owner, repo, run_id});
+            core.info('Cancelled the superseded unpatched C9 diagnostic');
