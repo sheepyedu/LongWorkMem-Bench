@@ -3,6 +3,8 @@ set -euo pipefail
 umask 077
 support="$GITHUB_WORKSPACE/operator/.github/scripts/ranklab"
 tmp="$RUNNER_TEMP/lwm-ranklab"
+recovery="$GITHUB_WORKSPACE/arm-recovery/scripts/native_arm_recovery"
+test -f "$recovery/c7_live.py"
 export PATH="$tmp/claude/node_modules/.bin:$PATH"
 export PYTHONPATH="$tmp/deps"
 stage=relay
@@ -43,7 +45,7 @@ except (OSError,ValueError,TypeError):pass
 print('RankLab outcome',out['status'],'stage',out['stage_code'])
 PY
   if test -s "$tmp/receipt.json"; then
-    curl --noproxy '*' --fail --silent --max-time 30 \
+    curl --noproxy '*' --fail --silent --connect-timeout 4 --max-time 15 --retry 6 --retry-all-errors --retry-delay 3 \
       --header 'Content-Type: application/json' --data-binary "@$tmp/receipt.json" \
       http://127.0.0.1:18780/result >/dev/null || true
   fi
@@ -55,11 +57,15 @@ trap finish EXIT
 printf 'ranklab-controller %s\n' "$(cut -d' ' -f1,2 "$support/host.pub")" > "$tmp/known-hosts"
 ready=
 for _ in $(seq 1 60); do
-  python3 "$support/lease_proxy.py" --address "$support/address.json" \
+  LWM_C7_DISCOVERY_GITHUB_TOKEN="$RANKLAB_DISCOVERY_TOKEN" \
+  python3 "$recovery/lease_proxy.py" --address "$support/address.json" \
     --key "$tmp/runner.key" --known-hosts "$tmp/known-hosts" \
-    --host-key-alias ranklab-controller --listen-port 18780 >>"$tmp/lease.log" 2>&1 &
+    --host-key-alias ranklab-controller --listen-port 18780 \
+    --discover-trial trial-04 --discover-run-id "$GITHUB_RUN_ID" \
+    --discover-attempt "$GITHUB_RUN_ATTEMPT" --discover-head "$RANKLAB_OPERATOR_COMMIT" \
+    --discover-host-key "$support/host.pub" >>"$tmp/lease.log" 2>&1 &
   lease_pid=$!
-  for _ in $(seq 1 25); do
+  for _ in $(seq 1 50); do
     if curl --noproxy '*' --fail --silent --max-time 2 http://127.0.0.1:18780/probe >/dev/null; then ready=1; break; fi
     if ! kill -0 "$lease_pid" 2>/dev/null; then break; fi
     sleep 1
@@ -73,7 +79,9 @@ done
 test "$ready" = 1
 stage=probe
 curl --noproxy '*' --fail --silent --max-time 8 http://127.0.0.1:18780/probe >/dev/null
+unset RANKLAB_DISCOVERY_TOKEN
 export C7_API_KEY=authenticated-loopback
+export LWM_C7_RECOVERY_ROOT="$recovery"
 stage=trial
 python3 "$support/heartbeat.py" --trial trial-04 --run-root "$tmp/trial" \
     --url http://127.0.0.1:18780/progress >"$tmp/heartbeat.log" 2>&1 &

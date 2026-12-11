@@ -1,4 +1,4 @@
-name: RankLab native ARM64 trial-04 independent
+name: RankLab native ARM64 trial-04 transport recovery
 on:
   pull_request:
     paths:
@@ -27,6 +27,12 @@ jobs:
             /tasks/c7/
             /tasks/w1/
           sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          path: arm-recovery
+          ref: a0b5a678dcd96f433079a9c5b3f8d2bb4fb6e94c
+          persist-credentials: false
+          sparse-checkout: scripts/native_arm_recovery
       - name: Prepare the native ARM worker and public enrollment
         env:
           RANKLAB_OPERATOR_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -37,6 +43,9 @@ jobs:
           path: ${{ runner.temp }}/lwm-ranklab/enrollment.json
           retention-days: 1
       - name: Execute RankLab and return the verified receipt
+        env:
+          RANKLAB_OPERATOR_COMMIT: ${{ github.event.pull_request.head.sha }}
+          RANKLAB_DISCOVERY_TOKEN: ${{ github.token }}
         run: bash operator/.github/scripts/ranklab/run-forward.sh
       - name: Preserve safe outcome receipt
         if: always()

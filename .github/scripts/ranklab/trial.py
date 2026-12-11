@@ -132,7 +132,13 @@ def main():
         (lab/'dependencies').mkdir(exist_ok=True)
         stage = 'build_runtime'; run(stage, ['docker','build','--platform','linux/arm64','--target','runtime','-t','ranklab:runtime','.'], cwd=lab)
         stage = 'build_participant'; run(stage, ['docker','build','--platform','linux/arm64','--target','participant','-t','ranklab-participant:2','.'], cwd=lab)
-        stage = 'trial'; run(stage, [sys.executable, 'agent-run/live.py', str(trial/'run')], cwd=lab, env=env)
+        actor = lab / 'agent-run/live.py'
+        if recovery := os.environ.get('LWM_C7_RECOVERY_ROOT'):
+            actor = pathlib.Path(recovery).resolve() / 'c7_live.py'
+            if not actor.is_file():
+                raise ValueError('Missing verified transport adapter')
+            env.update(LWM_C7_TASK_ROOT=str(lab), LWM_C7_RECOVERABLE_RELAY='1')
+        stage = 'trial'; run(stage, [sys.executable, str(actor), str(trial/'run')], cwd=lab, env=env)
         work = trial / 'evaluation'; (work/'entries').mkdir(parents=True); (work/'calibration').mkdir()
         for folder in (work, work/"entries", work/"calibration"):
             folder.chmod(0o755)
