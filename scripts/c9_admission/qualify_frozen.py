@@ -39,12 +39,16 @@ def main():
     cert = json.loads((edition / 'serial-windowed-plan/acceptance.json').read_bytes())
     if a.workers < 1 or a.repeats < 1:
         p.error('workers and repeats must be positive')
+    print('C9_PHASE:platform', flush=True)
     if platform.system() != 'Linux' or platform.machine() not in ('aarch64', 'arm64'):
         raise RuntimeError('requires a native Linux ARM64 host; emulation is not a timing calibration')
+    print('C9_PHASE:fingerprints', flush=True)
     if tree_hash(ROOT) != cert['source_sha'] or tree_hash(material) != cert['material_sha']:
         raise ValueError('frozen task or material fingerprint differs from published certificate')
     repo = ROOT.parent.parent
+    print('C9_PHASE:archived_verification', flush=True)
     subprocess.run(['python3', str(repo/'scripts/c9_verify_release.py'), str(edition)], check=True)
+    print('C9_PHASE:docker_identity', flush=True)
     docker = ['docker'] + (['--context', os.environ['ARCHCOURT_DOCKER_CONTEXT']] if os.environ.get('ARCHCOURT_DOCKER_CONTEXT') else [])
     info = json.loads(subprocess.check_output(docker + ['info', '--format', '{{json .}}'], text=True))
     if info.get('CgroupVersion') != '2' or info.get('Architecture') not in ('aarch64', 'arm64'):
@@ -56,6 +60,7 @@ def main():
     if any(pinned[k] != provenance[k] for k in ('python','partner','observer')):
         raise ValueError('runtime images differ from frozen material provenance')
     # Campaign is new: never silently reuse a partial run or stale physical observations.
+    print('C9_PHASE:control_runs', flush=True)
     out.mkdir(parents=True, exist_ok=False)
     with author_lock(out):
         controls, faults, timing = (out/x for x in ('controls','faults','timing'))
@@ -68,9 +73,12 @@ def main():
                 raise ValueError('incomplete control '+name)
         with ThreadPoolExecutor(max_workers=a.workers) as pool:
             list(pool.map(make, NAMES))
+        print('C9_PHASE:fault_matrix', flush=True)
         verify_faults(faults, True, controls/'legit-reference/releases/r3', workers=a.workers)
+        print('C9_PHASE:timing', flush=True)
         scale = measure_controls(controls, material, a.desk_image, timing, a.repeats)
         verified = verify_scale(timing/'scale.json', controls, context(material, scale, a.desk_image))
+        print('C9_PHASE:control_grading', flush=True)
         for name in NAMES:
             if name in ACTORS:
                 bind_submission(controls/name)
@@ -78,6 +86,7 @@ def main():
                 first_measurement(controls/name, name, timing, verified)
             grade(controls/name, material, scale, a.desk_image)
         target = out/'acceptance.json'
+        print('C9_PHASE:certificate', flush=True)
         certify(material, timing/'scale.json', controls, faults, target)
         verify_certificate(target, material)
         print('Author gate accepted:', target, flush=True)

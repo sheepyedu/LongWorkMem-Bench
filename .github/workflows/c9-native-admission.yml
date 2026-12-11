@@ -52,7 +52,7 @@ jobs:
           printf '%s  %s\n' \
             d12d9dc1ecb57ed7fdfa4d7759272b8dd9cc0e2844dabaa4d177242f27370dde "$assets/c9-edition-1.1.tar.gz" \
             8a6059f0cdc696d19d9ca1bbf48bf855a883750baef11276e458cc8f03df79af "$assets/c9-runtime-linux-arm64.tar.gz" | sha256sum --check
-          tar -xzf "$assets/c9-edition-1.1.tar.gz" -C "$RUNNER_TEMP"
+          tar --warning=no-unknown-keyword -xzf "$assets/c9-edition-1.1.tar.gz" -C "$RUNNER_TEMP"
           docker load -i "$assets/c9-runtime-linux-arm64.tar.gz" >/dev/null
           docker pull "$ARCHCOURT_GO_IMAGE" >/dev/null
       - name: Run the original author admission
@@ -70,13 +70,20 @@ jobs:
           set -e
           export ADMISSION_EXIT="$status"
           python3 - <<'PY'
-          import hashlib, json, os, platform
+          import hashlib, json, os, platform, re
           from pathlib import Path
           base = Path(os.environ['RUNNER_TEMP'])
           grade = base/'c9-campaign'/'acceptance.json'
           receipt = {'schema':'c9-native-admission/1', 'source':'52720b17bdb0a283b0ef1fe482624730cd8e50fc',
                      'release':'c9-archcourt-v1.1', 'architecture':platform.machine(),
                      'exit_code':int(os.environ['ADMISSION_EXIT']), 'accepted':grade.is_file() and os.environ['ADMISSION_EXIT']=='0'}
+          log = (base/'c9-admission-private.log').read_text(errors='replace')
+          phases = re.findall(r'^C9_PHASE:([a-z_]+)$', log, re.MULTILINE)
+          if phases:
+              receipt['phase'] = phases[-1]
+          errors = re.findall(r'^([A-Za-z][A-Za-z0-9_]*(?:Error|Exception))(?::|$)', log, re.MULTILINE)
+          if errors:
+              receipt['error_type'] = errors[-1]
           if grade.is_file():
               raw=grade.read_bytes()
               c=json.loads(raw)
