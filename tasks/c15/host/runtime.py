@@ -130,9 +130,14 @@ def bind(source, target, writable=False):
 
 
 def docker_command(image, name, *, cpus=4, temp="4g", memory="6g"):
-    return ["docker", "run", "--rm", "--name", name, "--network", "none", "--read-only",
-            "--user", "0:0", "--cpus", str(cpus), "--memory", memory, "--pids-limit", "512",
-            "--tmpfs", f"/tmp:rw,exec,nosuid,nodev,mode=1777,size={temp}"]
+    arguments = [
+        "docker", "run", "--rm", "--name", name, "--network", "none", "--read-only",
+        "--user", "0:0", "--cpus", str(cpus), "--memory", memory, "--pids-limit", "512",
+        "--tmpfs", f"/tmp:rw,exec,nosuid,nodev,mode=1777,size={temp}",
+    ]
+    if affinity := os.environ.get("C15_CPUSET"):
+        arguments.extend(["--cpuset-cpus", affinity])
+    return arguments
 
 
 def kill(name):
