@@ -29,6 +29,32 @@ done
 (cd "$tmp/release" && sha256sum -c SHA256SUMS)
 docker load -i "$tmp/release/c10-3.2-linux-arm64-images.tar.gz"
 (cd "$GITHUB_WORKSPACE/bench" && python3 -m scripts.c10_review.kit install "$tmp/release/c10-3.2-host.tar.gz" "$tmp/frozen")
+support="$GITHUB_WORKSPACE/operator/.github/scripts/commerce-train"
+if PYTHONPATH="$tmp/deps:$GITHUB_WORKSPACE/bench" python3 "$support/native-probe.py" \
+    "$tmp/frozen/freeze.json" "$tmp" >"$tmp/native-workshop.log" 2>&1; then
+  cat "$tmp/native-workshop-receipt.json"
+else
+  python3 - "$tmp" <<'PY3'
+from pathlib import Path
+import json
+import sys
+
+root=Path(sys.argv[1])
+file=root/"native-workshop-receipt.json"
+result=json.loads(file.read_text()) if file.exists() else {"status":"failed","stage":"load_probe"}
+with (root/"native-workshop.log").open('rb') as log:
+    log.seek(max(0,log.seek(0,2)-65536))
+    errors=log.read().lower()
+known={b"no such image":"image_reference",b"permission denied":"permission",
+       b"no space left on device":"storage",b"read-only file system":"read_only",
+       b"cannot connect to the docker daemon":"daemon",b"invalid reference format":"reference_format",
+       b"module not found":"dependency",b"modulenotfounderror":"dependency"}
+result["environment_signals"]=sorted({name for text,name in known.items() if text in errors})
+file.write_text(json.dumps(result)+"\n")
+print(json.dumps(result))
+PY3
+  exit 78
+fi
 ssh-keygen -q -t ed25519 -N '' -f "$tmp/runner.key"
 python3 - "$tmp" <<'PY'
 import json

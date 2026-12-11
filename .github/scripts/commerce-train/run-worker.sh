@@ -20,31 +20,26 @@ finish() {
   exit "$rc"
 }
 trap finish EXIT
-readarray -t endpoint < <(python3 "$support/public-receipt.py" --endpoint "$support/address.json")
-test "${#endpoint[@]}" = 3
-host="${endpoint[0]}"
-port="${endpoint[1]}"
-if test "${endpoint[2]}" = websocket; then
-  transport_args=(-o "ProxyCommand=python3 $support/arm64-ssh-relay.py client $host")
-else
-  transport_args=(-p "${endpoint[2]}")
-fi
 printf 'c10-controller %s\n' "$(cut -d' ' -f1,2 "$support/host.pub")" > "$tmp/known-hosts"
 stage=relay_auth
 ready=
-for _ in $(seq 1 40); do
-  if ssh -F /dev/null -C -f -N -i "$tmp/runner.key" \
-      "${transport_args[@]}" \
-      -o "UserKnownHostsFile=$tmp/known-hosts" -o GlobalKnownHostsFile=/dev/null \
-      -o HostKeyAlias=c10-controller -o StrictHostKeyChecking=yes \
-      -o BatchMode=yes -o IdentitiesOnly=yes -o IdentityAgent=none \
-      -o ConnectTimeout=18 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 \
-      -o ExitOnForwardFailure=yes -L "127.0.0.1:18780:127.0.0.1:$port" \
-      benchmark@"$host" >>"$tmp/ssh.log" 2>&1; then
-    ready=1
-    break
-  fi
-  sleep 8
+for _ in $(seq 1 30); do
+  python3 "$support/lease_proxy.py" --address "$support/address.json" \
+    --key "$tmp/runner.key" --known-hosts "$tmp/known-hosts" \
+    --host-key-alias c10-controller --listen-port 18780 >>"$tmp/ssh.log" 2>&1 &
+  candidate=$!
+  for _ in $(seq 1 14); do
+    if ! kill -0 "$candidate" 2>/dev/null; then break; fi
+    if curl --noproxy '*' --fail --silent --max-time 4 http://127.0.0.1:18780/probe >/dev/null; then
+      ready=1
+      break
+    fi
+    sleep 1
+  done
+  if test "$ready" = 1; then break; fi
+  kill -TERM "$candidate" 2>/dev/null || true
+  wait "$candidate" 2>/dev/null || true
+  sleep 5
 done
 test "$ready" = 1
 stage=relay_probe
