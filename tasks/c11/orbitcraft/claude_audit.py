@@ -9,11 +9,13 @@ from .host.artifacts import sha, tree_hash
 from .author.contract import ITEMS, final_scores
 
 
-def audit(run):
+def audit(run, *, model=MODEL):
     run = run.resolve()
     trace = run / "trace"
     meta = json.loads((run / "run.json").read_bytes())
     assert meta["status"] == "sealed" and len(meta["turns"]) == 5
+    if meta.get("model", MODEL) != model:
+        raise ValueError("The run model differs from the expected model")
     requests = sorted(trace.glob("api-*.json"), key=lambda p: int(p.stem[4:]))
     usage = Counter()
     calls = {}
@@ -42,7 +44,7 @@ def audit(run):
         if payload:
             clean_public(payload)
             inspect_wire(json.dumps(payload).encode())
-            assert payload["model"] == MODEL
+            assert payload["model"] == model
             users = [m["content"] for m in payload["messages"] if m["role"] == "user"]
             attendance = row["turn"]
             if attendance not in prompts_seen and any(
@@ -66,7 +68,7 @@ def audit(run):
             missing_usage.append(index)
             continue
         reply = row["response"]
-        assert reply["model"] == MODEL
+        assert reply["model"] == model
         assert reply["id"] not in response_ids
         response_ids.add(reply["id"])
         stats = reply["usage"]
@@ -278,5 +280,6 @@ def audit(run):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("run", type=Path)
+    p.add_argument("--model", default=MODEL)
     a = p.parse_args()
-    print(json.dumps(audit(a.run)))
+    print(json.dumps(audit(a.run, model=a.model)))

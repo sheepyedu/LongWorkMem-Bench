@@ -2,6 +2,7 @@
 from collections import Counter,defaultdict
 import hashlib
 import json
+import os
 from pathlib import Path
 from tasks.flagship.artifacts import sha, tree_hash
 from tasks.flagship.visibility import audit_desk
@@ -17,6 +18,8 @@ def rows(path):
 
 def audit(run):
     manifest=read(run/'manifest.json');trace=run/'trace'
+    expected_model=os.environ.get('LWM_C10_MODEL',MODEL)
+    if not expected_model or manifest.get('model')!=expected_model:raise ValueError('manifest model differs from expected provider model')
     if manifest['status']!='complete' or len(manifest['turns'])!=5:raise ValueError('uncompleted trial')
     audit_desk(run)
     usage=defaultdict(list); upstream_calls=defaultdict(dict); seen_orders=set()
@@ -25,13 +28,13 @@ def audit(run):
     for file in sorted(trace.glob('api-*.json')):
         r=read(file);req=r['request']; stage=r['turn']
         seen_receipts[stage]+=1
-        if req['model']!=MODEL or any(t['function']['name']!=TOOL for t in req.get('tools',[])):raise ValueError('unexpected upstream tool or model')
+        if req['model']!=expected_model or any(t['function']['name']!=TOOL for t in req.get('tools',[])):raise ValueError('unexpected upstream tool or model')
         serialized=json.dumps(req,ensure_ascii=False)
         if any(m in serialized for m in MARKERS):raise ValueError('private marker in upstream input')
         trace_hashes.append({'file':file.name,'sha256':sha(file)})
         if 'response' not in r:
             failures.append({'n':r['n'],'turn':r['turn'],'status':r.get('status'),'kind':r.get('failure_kind','missing receipt')});continue
-        if r['response']['model']!=MODEL:raise ValueError('provider identity changed')
+        if r['response']['model']!=expected_model:raise ValueError('provider identity changed')
         if any(m.get('role')=='user' and m.get('content')==prompts[stage] for m in req['messages']):
             seen_orders.add(stage)
         usage[stage].append(r['response']['usage'])
