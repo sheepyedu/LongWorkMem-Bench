@@ -110,6 +110,18 @@ class RuleShiftTests(unittest.TestCase):
         self.assertEqual(solver.challenge(fixtures.cheese("easy"), "B")["quality"], 0)
         self.assertEqual(solver.solve(fixtures.challenge("bounded", 1), "B", max_nodes=1).status, "search_limit")
 
+    def test_challenge_certificate_budget_has_distinct_evidence(self):
+        level = fixtures.challenge("certificate", 1)
+        self.assertEqual(solver.solve(level, "B", certify=True, max_certificate_edges=1).status,
+                         "certificate_limit")
+        row = solver.challenge(level, "B", verified=True)
+        self.assertEqual(row["gate"], "ready")
+        self.assertEqual(row["certificate_edges"], len(row["branches"]))
+        self.assertEqual(len(row["required_mechanics"]), 3)
+        for mechanics in row["required_mechanics"]:
+            self.assertTrue(mechanics)
+            self.assertTrue(all(row["ablations"][key]["status"] == "exhausted" for key in mechanics))
+
     def test_quality_anchors_and_gate_multiplier(self):
         anchors = scenario.MATRIX_ANCHORS
         self.assertEqual([scenario.scaled_quality(x, anchors) for x in anchors], [0.0, 0.85, 1.0])

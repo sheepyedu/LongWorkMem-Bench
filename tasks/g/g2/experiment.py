@@ -9,6 +9,8 @@ import sys
 
 from tasks.creation import desk
 
+from .suite import SCORE_EDITIONS
+
 MODELS = {
     "terra": {"harness": "codex", "model": "gpt-6.1-terra", "effort": "high", "provider": "codex-account"},
     "deepseek": {"harness": "claude-code", "model": "deepseek-v4-1-flash-261017",
@@ -28,12 +30,12 @@ def design(model_keys, screen_only=False):
     return tasks
 
 
-def launch(root, job, screen_bank="original"):
+def launch(root, job, screen_bank="original", score_edition="frozen"):
     name, family, variant, condition, screen = job
     requested = MODELS[family]
     run = root / name
     argv = [sys.executable, "-m", "tasks.g.g2.run", "live", str(run), "--case", "campaign",
-            "--variant", variant, "--session-condition", condition]
+            "--variant", variant, "--session-condition", condition, "--score-edition", score_edition]
     for key, value in requested.items():
         argv += ["--" + key, value]
     if screen:
@@ -72,6 +74,9 @@ def main():
     proof = desk.read(args.acceptance)
     if proof["status"] != "accepted" or len(proof["offline"]) != 16 or len(proof["single_defect"]) != 16:
         parser.error("The complete offline acceptance receipt is required")
+    edition = proof.get("scoring_edition", "frozen")
+    if not isinstance(edition, str) or edition not in SCORE_EDITIONS:
+        parser.error("The acceptance receipt specifies an unknown scoring edition")
     if args.screen_bank == "combined" and not proof.get("combined_screen", {}).get("valid"):
         parser.error("The combined input bank needs its own accepted control")
     if "deepseek" in args.families and any(not os.environ.get(key) for key in (
@@ -83,11 +88,12 @@ def main():
     jobs = design(args.families, args.screen_only)
     desk.write(root / "experiment.json", {
         "models": MODELS, "paired_variant": "B", "request_cap": None, "seed": 17217,
-        "acceptance_sha256": desk.file_digest(args.acceptance), "screen_bank": args.screen_bank, "jobs": jobs,
+        "acceptance_sha256": desk.file_digest(args.acceptance), "screen_bank": args.screen_bank,
+        "score_edition": edition, "jobs": jobs,
     })
     results = {}
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        futures = {pool.submit(launch, root, job, args.screen_bank): job[0] for job in jobs}
+        futures = {pool.submit(launch, root, job, args.screen_bank, edition): job[0] for job in jobs}
         for future in as_completed(futures):
             try:
                 name, result = future.result()

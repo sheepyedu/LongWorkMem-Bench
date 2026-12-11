@@ -26,7 +26,7 @@ curl -fsSL https://registry.npmjs.org/playwright-core/-/playwright-core-1.58.2.t
   -o "$build/playwright-core-1.58.2.tgz"
 docker pull mcr.microsoft.com/playwright:v1.58.2-noble
 docker build --network none --target participant -t lwm-g2-ruleshift:1 "$build"
-docker build --network none --target grader -t lwm-g2-ruleshift-grader:1 -t lwm-g2-ruleshift-grader:2 "$build"
+docker build --network none --target grader -t lwm-g2-ruleshift-grader:1 -t lwm-g2-ruleshift-grader:2 -t lwm-g2-ruleshift-grader:3 "$build"
 ```
 
 The participant image has the offline preview tool. The scorer image runs separately on read-only sealed game snapshots and alone contains the Chromium inspector. Node performs host assertions outside the document. The independent Python oracle and search run on the host. Never add them, private fixtures or reports to a participant mount. A visual-capable Codex run can use `--images` to read the preview PNG. Both harnesses can use DOM and console evidence through the offline desk.
@@ -37,14 +37,16 @@ Use a fresh local directory with regular filesystem semantics. The examples assu
 
 ```sh
 python -m unittest tests.test_creation tasks.g.g2.tests.test_ruleshift -v
-python -m tasks.g.g2.acceptance /path/to/offline-acceptance --jobs 3
+python -m tasks.g.g2.acceptance /path/to/offline-acceptance --score-edition frozen --jobs 3
 python -m tasks.g.g2.acceptance /path/to/gameplay-acceptance --score-edition gameplay --jobs 3
+python -m tasks.g.g2.acceptance /path/to/verified-acceptance --score-edition verified --jobs 3
 python -m tasks.g.g2.run live /path/to/campaign-a --case campaign --variant A \
   --harness codex --model gpt-6.1-terra --effort high --images
 python -m tasks.g.g2.run live /path/to/campaign-b --case campaign --variant B \
   --harness claude-code --model deepseek-v4-1-flash-261017
 python -m tasks.g.g2.run replay /path/to/campaign-a
 python -m tasks.g.g2.regrade /path/to/campaign-a /path/to/campaign-a-gameplay
+python -m tasks.g.g2.regrade /path/to/campaign-a /path/to/campaign-a-verified --score-edition verified
 ```
 
 Claude Code uses the host-side `CREATION_UPSTREAM_URL` and `CREATION_UPSTREAM_KEY` configuration for the loopback gateway. Use the team-approved credential source. Keep the host logs and run directory outside the participant workspace. The runner freezes each work order, snapshot and host capture and records native tool receipts.
@@ -62,3 +64,5 @@ The ordinary reference uses one interpretation per occupied word cell, passes ev
 Run deliverables include `manifest.json`, `checks.csv`, `grade.json`, `audit.json`, `browser-evidence/`, `player-evidence/`, `snapshots/`, `sealed-evidence/` and the native `trace/`. Experimental interpretation uses the measured paired gaps, tool and state evidence and replay outcomes together. The benchmark permits writing notes and searching all currently available desk files.
 
 The gameplay scoring edition treats facing as visual information in rooms whose word inventory has no MOVE. Rooms that can activate MOVE still compare facing along with the other state fields. Replaying a participant's own earlier recording still checks the full originally captured hash. Use `--score-edition gameplay` for a new run under this edition or `regrade` to produce a separately named audit copy of a completed run with the original score preserved.
+
+New runs default to `--score-edition verified` for extended verification of complex challenge rooms. The oracle explores up to 5,000 positions within its search budget. The browser checks branches through the shortest solution, reuses shared input prefixes with ordinary undo and replays a divergent branch from its initial layout. Evidence distinguishes search limits, certificate limits, exhausted graphs and legal depths. The history check also opens an import dialog when the history fields are behind the public import command. The version preserves the weights and quality anchors. The experiment launcher uses the edition recorded in its offline acceptance receipt.

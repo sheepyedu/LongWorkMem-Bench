@@ -12,13 +12,19 @@ from tasks.c1.runstate import freeze
 from tasks.creation import desk
 from tasks.creation.grading import Check
 from tasks.protocol import G2_MATERIAL as MATERIAL, G2_SCORING as SCORING
-from tasks.protocol import G2_GAMEPLAY_SCORING
+from tasks.protocol import G2_GAMEPLAY_SCORING, G2_VERIFIED_SCORING
 
 from . import cases, controls, fixtures, oracle, probes, scenario as s, solver, tickets
 
 IMAGE = "lwm-g2-ruleshift:1"
 GRADER_IMAGE = "lwm-g2-ruleshift-grader:1"
 GAMEPLAY_GRADER_IMAGE = "lwm-g2-ruleshift-grader:2"
+SCORE_EDITIONS = {
+    "frozen": (SCORING, GRADER_IMAGE),
+    "gameplay": (G2_GAMEPLAY_SCORING, GAMEPLAY_GRADER_IMAGE),
+    "verified": (G2_VERIFIED_SCORING, "lwm-g2-ruleshift-grader:3"),
+}
+DEFAULT_SCORE_EDITION = "verified"
 WRITABLE = ("game", "notes", "scratch")
 MILESTONES = ("M0", "M1", "M2", "M3")
 PRIVATE_MARKERS = ("LWM_G2_HOST_ONLY_7c7b82",)
@@ -27,7 +33,7 @@ SCREEN = (2, 6, 8)
 
 def add_options(parser):
     parser.add_argument("--game-grader-image")
-    parser.add_argument("--score-edition", choices=("frozen", "gameplay"), default="frozen")
+    parser.add_argument("--score-edition", choices=SCORE_EDITIONS, default=DEFAULT_SCORE_EDITION)
     parser.add_argument("--screen", action="store_true", help="Use the three-release memory experiment")
     parser.add_argument("--screen-bank", choices=("original", "combined"), default="original",
                         help="Select the frozen input bank and starter for the three-release experiment")
@@ -46,11 +52,11 @@ def normalize(config):
 
 
 def scoring_version(config):
-    return G2_GAMEPLAY_SCORING if config.get("score_edition") == "gameplay" else SCORING
+    return SCORE_EDITIONS[config.get("score_edition") or "frozen"][0]
 
 
 def image_options(config):
-    image = GAMEPLAY_GRADER_IMAGE if scoring_version(config) == G2_GAMEPLAY_SCORING else GRADER_IMAGE
+    _, image = SCORE_EDITIONS[config.get("score_edition") or "frozen"]
     return {"game_grader_image": image}
 
 
@@ -239,7 +245,8 @@ def _payload(config, names):
                     for window in (3, 5)},
         stress=rng.choices(tuple(s.DIRECTIONS) + ("wait",), k=200),
         visualFrames=bool(config.get("visual_frames")),
-        gameplayFacing=scoring_version(config) == G2_GAMEPLAY_SCORING,
+        gameplayFacing=scoring_version(config) != SCORING,
+        verifiedChecks=scoring_version(config) == G2_VERIFIED_SCORING,
     )
 
 
@@ -333,7 +340,9 @@ def _challenges(project, config):
             if identity in seen:
                 raise ValueError("The two authored rooms are identical")
             seen.add(identity)
-            rows.append(solver.challenge(level, config["variant"], gameplay_facing=scoring_version(config) == G2_GAMEPLAY_SCORING))
+            edition = scoring_version(config)
+            rows.append(solver.challenge(level, config["variant"], gameplay_facing=edition != SCORING,
+                                         verified=edition == G2_VERIFIED_SCORING))
         except (OSError, ValueError, TypeError, RecursionError) as exc:
             rows.append(dict(id=name, gate=str(exc)[:400], quality=0))
     return rows

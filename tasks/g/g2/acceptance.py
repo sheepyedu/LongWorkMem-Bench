@@ -187,7 +187,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--jobs", type=int, default=3)
-    parser.add_argument("--score-edition", choices=("frozen", "gameplay"), default="frozen")
+    parser.add_argument("--score-edition", choices=suite.SCORE_EDITIONS, default=suite.DEFAULT_SCORE_EDITION)
     args = parser.parse_args()
     report = run_validation(args.folder.resolve(), args.jobs, args.score_edition)
     print(json.dumps({"status": report["status"], "controls": len(report["offline"]),

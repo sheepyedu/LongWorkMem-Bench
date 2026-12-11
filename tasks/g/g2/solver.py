@@ -9,6 +9,8 @@ from . import oracle, scenario as s
 MAX_NODES = 5000
 MAX_SECONDS = 7.0
 MAX_CERTIFICATE_EDGES = 1500
+VERIFIED_SECONDS = 30.0
+ACTIONS = ("right", "down", "left", "up", "wait")
 
 
 @dataclass(frozen=True)
@@ -28,7 +30,7 @@ class Search:
 
 
 def solve(raw, variant, *, disabled=(), permissive=False, max_depth=None, max_nodes=MAX_NODES, certify=False,
-          gameplay_facing=False):
+          gameplay_facing=False, max_seconds=None, max_certificate_edges=MAX_CERTIFICATE_EDGES):
     level = oracle.parse_level(raw)
     initial = oracle.Board(level.pieces)
     uses_move = any(p.text and p.kind == "move" for p in level.pieces)
@@ -43,7 +45,7 @@ def solve(raw, variant, *, disabled=(), permissive=False, max_depth=None, max_no
     queue = deque([(first, initial)])
     edges = []
     expanded, horizon = 0, False
-    deadline = monotonic() + MAX_SECONDS
+    deadline = monotonic() + (MAX_SECONDS if max_seconds is None else max_seconds)
 
     def path_to(location):
         path = []
@@ -62,10 +64,10 @@ def solve(raw, variant, *, disabled=(), permissive=False, max_depth=None, max_no
             continue
         expanded += 1
         prefix = path_to(location) if certify else None
-        for action in ("right", "down", "left", "up", "wait"):
+        for action in ACTIONS:
             after = oracle.transition(level, current, action, variant, disabled, permissive=permissive)
             if certify:
-                if len(edges) >= MAX_CERTIFICATE_EDGES:
+                if len(edges) >= max_certificate_edges:
                     return Search("certificate_limit", None, expanded)
                 frame = oracle.state(level, after, range(depth + 1))
                 edges.append({"actions": (*prefix, action), "hash": oracle.state_hash(
@@ -91,28 +93,38 @@ def level_identity(level):
     return parsed.grid, tuple(sorted((p.kind, p.text, p.row, p.col, p.direction) for p in parsed.pieces))
 
 
-def challenge(raw, variant, *, gameplay_facing=False):
-    full = solve(raw, variant, max_depth=35, certify=True, gameplay_facing=gameplay_facing)
+def challenge(raw, variant, *, gameplay_facing=False, verified=False):
+    seconds = VERIFIED_SECONDS if verified else MAX_SECONDS
+    certificate_edges = MAX_NODES * len(ACTIONS) if verified else MAX_CERTIFICATE_EDGES
+    full = solve(raw, variant, max_depth=35, certify=True, gameplay_facing=gameplay_facing,
+                 max_seconds=seconds, max_certificate_edges=certificate_edges)
     row = dict(search=full.json(), ablations={}, permissive=None, quality=0.0, gate="depth",
                frames=[], branches=[], level=raw)
     if full.depth is None or full.depth < 10:
+        if verified and full.depth is None:
+            row["gate"] = full.status
         return row
     required = []
+    required_mechanics = []
     for group in s.ABLATED_GROUPS:
         probes = {}
         for mechanism in group:
             if not any(piece.get("isText") and piece.get("kind") == mechanism for piece in raw["entities"]):
                 continue
-            test = solve(raw, variant, disabled=(mechanism,))
+            test = solve(raw, variant, disabled=(mechanism,), max_seconds=seconds)
             probes[mechanism] = test.json()
         row["ablations"].update(probes)
-        if any(item["status"] == "exhausted" for item in probes.values()):
+        essential = [mechanism for mechanism, item in probes.items() if item["status"] == "exhausted"]
+        if essential:
             required.append(group[0])
-    permissive = solve(raw, variant, permissive=True, max_depth=max(0, full.depth - 3))
+            required_mechanics.append(essential)
+    permissive = solve(raw, variant, permissive=True, max_depth=max(0, full.depth - 3), max_seconds=seconds)
     shortcut = permissive.depth is not None
     row.update(permissive=permissive.json(), required=required,
                quality=quality(full.depth, required) if not shortcut else 0.0,
                gate="shortcut" if shortcut else ("ready" if permissive.status != "search_limit" else "search_limit"))
+    if verified:
+        row.update(required_mechanics=required_mechanics, certificate_edges=len(full.edges))
     if row["gate"] == "ready":
         row["frames"] = oracle.replay(raw, full.actions, variant)
         row["branches"] = list(full.edges)

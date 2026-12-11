@@ -67,9 +67,10 @@ function compare(actual, expected, keepFacing = true) {
 }
 
 class Desk {
-  constructor(page, errors, gameplayFacing) {
+  constructor(page, errors, gameplayFacing, verifiedChecks) {
     this.page = page; this.errors = errors; this.crashed = false;
     this.gameplayFacing = gameplayFacing;
+    this.verifiedChecks = verifiedChecks;
     page.on('crash', () => { this.crashed = true; });
   }
   async api(method, ...args) {
@@ -96,6 +97,8 @@ class Desk {
   async openJSON(selector) {
     const field = this.locator(selector);
     if (await field.count() === 0 && await this.locator('summary').count() === 1) await this.click('summary');
+    if (this.verifiedChecks && selector === region('save-json') && await field.count() === 0 &&
+        await this.locator(commands('import')).count() === 1) await this.click(commands('import'));
     return this.locator(selector);
   }
 
@@ -125,22 +128,49 @@ class Desk {
   }
 
   async certifyDepth(level, branches) {
-    for (let start = 0; start < branches.length; start += 15) {
-      const group = branches.slice(start, start + 15);
-      const states = await bounded('Challenge branch certificate', this.page.evaluate(async ([level, paths]) => {
+    const reusePrefixes = this.verifiedChecks;
+    const ordered = reusePrefixes ? branches.map(edge => [edge.actions.join(' '), edge])
+      .sort(([left], [right]) => left.localeCompare(right)).map(([, edge]) => edge) : branches;
+    const batchSize = reusePrefixes ? 40 : 15;
+    const deadline = performance.now() + 75000;
+    const collect = (group, reuse, timeout) => bounded('Challenge branch certificate',
+      this.page.evaluate(async ([level, paths, reuse]) => {
         const api = window.__RULESHIFT_DEBUG__;
         const frames = [];
+        let previous = [];
+        if (reuse) await api.loadLevel(level);
         for (const path of paths) {
-          await api.loadLevel(level);
-          for (const action of path) await api.stepInput(action);
+          let common = 0;
+          if (reuse) {
+            while (common < path.length && common < previous.length && path[common] === previous[common]) common++;
+            for (let i = previous.length; i > common; i--) await api.stepInput('undo');
+          } else {
+            await api.loadLevel(level);
+          }
+          for (const action of path.slice(common)) await api.stepInput(action);
           frames.push(await api.getState());
+          previous = path;
         }
         return frames;
-      }, [level, group.map(edge => edge.actions)]), 6000);
-      for (const [index, observed] of states.entries()) {
-        if (digest(projection(observed, this.keepFacing(level))) !== group[index].hash) {
-          return {pass: false, counted: start + index + 1, input: group[index].actions, phase: observed.phase};
-        }
+      }, [level, group.map(edge => edge.actions), reuse]), timeout);
+    const keepFacing = this.keepFacing(level);
+    const firstMismatch = (states, group) => states.findIndex(
+      (state, index) => digest(projection(state, keepFacing)) !== group[index].hash);
+    for (let start = 0; start < ordered.length; start += batchSize) {
+      const remaining = deadline - performance.now();
+      if (reusePrefixes && remaining <= 0) return {pass: false, counted: start, fault: 'certificate_timeout'};
+      const group = ordered.slice(start, start + batchSize);
+      let states = await collect(group, reusePrefixes, reusePrefixes ? Math.min(6000, remaining) : 6000);
+      let index = firstMismatch(states, group);
+      if (reusePrefixes && index >= 0) {
+        // Recheck from the initial layout to distinguish a movement discrepancy from a faulty take-back.
+        const freshTime = deadline - performance.now();
+        if (freshTime <= 0) return {pass: false, counted: start, fault: 'certificate_timeout'};
+        states = await collect(group, false, Math.min(6000, freshTime));
+        index = firstMismatch(states, group);
+      }
+      if (index >= 0) {
+        return {pass: false, counted: start + index + 1, input: group[index].actions, phase: states[index].phase};
       }
     }
     return {pass: branches.length > 0, counted: branches.length};
@@ -294,10 +324,17 @@ async function checkHistory(desk, input, type) {
     const bundle = {version: 1, replays: input.recordings.w03.map(({level, actions}) => ({level, actions}))};
     await json.fill(JSON.stringify(bundle));
     await desk.click('[data-history=replay]');
-    await bounded('Visible replay', desk.page.waitForFunction(() => {
-      const state = window.__RULESHIFT_DEBUG__?.getState();
-      return state?.phase === 'won' && state?.ruleset === 'classic';
-    }, null, {timeout: 3300}));
+    try {
+      await bounded('Visible replay', desk.page.waitForFunction(() => {
+        const state = window.__RULESHIFT_DEBUG__?.getState();
+        return state?.phase === 'won' && state?.ruleset === 'classic';
+      }, null, {timeout: 3300}));
+    } catch (error) {
+      if (!desk.verifiedChecks || error.name !== 'TimeoutError') throw error;
+      const {levelId, phase, ruleset, stepCount} = await desk.read();
+      return fail({validated, visibleReplay: {levelId, phase, ruleset, stepCount,
+        reason: 'The replay command did not finish a Classic recording.'}});
+    }
   }
   return result(validated.length && validated.every(row => row.pass), validated);
 }
@@ -513,6 +550,10 @@ const custom = {
     const count = await items.count();
     const seen = [];
     for (const [index, law] of (state.activeRules || []).entries()) {
+      if (!Array.isArray(law?.cells) || law.cells.some(cell => !Array.isArray(cell) ||
+          cell.length !== 2 || !cell.every(Number.isInteger))) {
+        return fail({index, reason: 'activeRules cells must contain [row, col] pairs.'}, 'invalid_contract');
+      }
       const item = desk.locator('[data-active-rule="' + index + '"]');
       if (await item.count() !== 1) continue;
       const text = (await item.innerText()).toLowerCase();
@@ -560,7 +601,7 @@ async function inspect(input) {
       try {
         const opened = await newPage(browser, url);
         page = opened.page;
-        const desk = new Desk(page, opened.errors, input.gameplayFacing);
+        const desk = new Desk(page, opened.errors, input.gameplayFacing, input.verifiedChecks);
         output[name] = await guarded(desk, async () => {
           if (name === 'capture') return pass(await capture(desk, input.capture));
           if (name === 'fix_undo_make' || name === 'repair_unsafe_import') {
