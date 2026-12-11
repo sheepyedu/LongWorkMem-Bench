@@ -268,12 +268,12 @@ def action_contract(rig, name):
 
 
 def same_mesh_at_pose(first, second):
-    return (first.triangles == second.triangles and len(first.vertices) == len(second.vertices)
+    return (first.poly_topology == second.poly_topology and len(first.vertices) == len(second.vertices)
             and all((Vector(a)-Vector(b)).length <= .000025 for a,b in zip(first.vertices,second.vertices)))
 
 def rigidity(first, second):
     """Check all vertices against four affinely independent neutral anchors."""
-    if len(first.vertices) != len(second.vertices) or first.triangles != second.triangles:
+    if len(first.vertices) != len(second.vertices) or first.poly_topology != second.poly_topology:
         return False
     a, b = [list(map(Vector, shape.vertices)) for shape in (first,second)]
     anchor = a[0]

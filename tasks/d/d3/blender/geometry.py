@@ -125,6 +125,7 @@ def opaque_emitter(data):
 class Shape:
     vertices: list
     triangles: list
+    poly_topology: str
     bounds: list
     volume: float
     center: list | None
@@ -168,7 +169,8 @@ class Shape:
                 a, b, c = (Vector(vertices[i]) for i in face.vertices)
                 key = str(used.index(face.material_index))
                 areas[key] = areas.get(key, 0.0) + (b-a).cross(c-a).length / 2
-            return cls(vertices, triangles, box(vertices), volume, center, *topology_errors,
+            connectivity = digest([list(poly.vertices) for poly in mesh.polygons])
+            return cls(vertices, triangles, connectivity, box(vertices), volume, center, *topology_errors,
                        uv_stats(mesh.uv_layers.active, mesh), list(props.values()),
                        [mat.name if mat else "" for mat in mats.values()], areas,
                        not obj.hide_render and not obj.hide_viewport and all(
