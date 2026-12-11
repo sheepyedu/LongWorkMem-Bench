@@ -9,7 +9,7 @@ DNS_LABELS = r"[a-z0-9-]+(?:\.[a-z0-9-]+)*"
 FALLBACK = {"relay_config", "relay_auth", "relay_probe", "trial"}
 DRIVER_STAGES = {"preflight", "overlay_preflight", "trial", "grade", "post_verify", "collect"}
 FAILURE_DETAIL = re.compile(
-    r"(?:trial|grade)_(?:(?:desk|artifact|delivery|pg|freeze|claude|gateway|participant|grade)_\d{1,5}_)?"
+    r"(?:trial|grade)_(?:(?:desk|artifact|delivery|pg|freeze|claude|gateway|participant|grade|audit)_\d{1,5}_)?"
     r"(?:child|permission|missing|dependency|timeout|value|runtime|type|attribute|assertion|storage|key|connection|http|os)"
 )
 CONTEXT = {"window": 272000, "percent": 90, "output": 16384, "verified_invocations": 5}
