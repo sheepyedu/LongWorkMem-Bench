@@ -13,12 +13,31 @@ from uuid import uuid4
 from tasks.c8.claude import native_client, mcp_config
 from tasks.s4.tools import broker
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import Gateway, MODEL
+from tasks.w1.gateway import Gateway, MODEL, RetryableResponseError
 from .codex import BRIEFS, CONTEXT, PRIVATE, save, window_prompt
 from .flow import Trial
 from .office import specs
 from .release import validate_freeze
 from .world import TICKETS
+
+
+def inspect_compaction_reply(payload, reply):
+    """Reject an empty native auto-compaction response without altering it."""
+    messages = payload.get("messages") or []
+    if not messages or messages[-1].get("role") != "user":
+        return
+    body = messages[-1].get("content")
+    if not isinstance(body, str) or not body.startswith(
+        "CRITICAL: Respond with TEXT ONLY. Do NOT call any tools."
+    ) or "Your task is to create a detailed summary of the conversation so far" not in body:
+        return
+    choices = reply.get("choices") or []
+    if len(choices) != 1:
+        return
+    choice = choices[0]
+    msg = choice.get("message") or {}
+    if choice.get("finish_reason") == "stop" and not msg.get("content") and not msg.get("tool_calls"):
+        raise RetryableResponseError("Empty native compaction response")
 
 
 def live(run, freeze, materials, runtime, images):
@@ -69,6 +88,7 @@ def live(run, freeze, materials, runtime, images):
                     allowed=allowed,
                     private_markers=(key, token, *PRIVATE),
                     inspect_body=inspect,
+                    inspect_result=inspect_compaction_reply,
                     timeout=600,
                     bypass_proxy=True,
                     stream_upstream=True,

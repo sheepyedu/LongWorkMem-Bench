@@ -76,9 +76,12 @@ def anthropic(reply, reasoning):
     blocks = []
     if obj.get("content"):
         blocks.append({"type": "text", "text": obj["content"]})
+    analysis = obj.get("reasoning_content")
+    if analysis is None:
+        analysis = obj.get("reasoning")
     for t in obj.get("tool_calls") or []:
-        if "reasoning_content" in obj:
-            reasoning[t["id"]] = obj["reasoning_content"]
+        if analysis is not None:
+            reasoning[t["id"]] = analysis
         args = json.loads(t["function"]["arguments"])
         blocks.append({"type": "tool_use", "id": t["id"], "name": t["function"]["name"], "input": args})
     usage = reply["usage"]
@@ -130,7 +133,7 @@ def collect_chat_stream(response):
                 raise ValueError("Unexpected additional chat choice")
             finish = choice.get("finish_reason") or finish
             delta = choice.get("delta", {})
-            for key in ("content", "reasoning_content"):
+            for key in ("content", "reasoning_content", "reasoning"):
                 if delta.get(key):
                     message[key] = message.get(key, "") + delta[key]
             for item in delta.get("tool_calls") or []:
@@ -147,19 +150,24 @@ def collect_chat_stream(response):
     return result
 
 
+class RetryableResponseError(ValueError):
+    """A completed upstream receipt that should be retried by the native client."""
+
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args):
         return None
 
 
 class Gateway:
-    def __init__(self, key, run: Path, limit=None, *, allowed=OFFICE_TOOLS, private_markers=(), model=MODEL, url=URL, timeout=180, direct_response=False, stream_upstream=False, inspect_body=None, inspect_reply=None, bypass_proxy=False):
+    def __init__(self, key, run: Path, limit=None, *, allowed=OFFICE_TOOLS, private_markers=(), model=MODEL, url=URL, timeout=180, direct_response=False, stream_upstream=False, inspect_body=None, inspect_reply=None, bypass_proxy=False, inspect_result=None):
         if limit is not None and (type(limit) is not int or limit < 1):
             raise ValueError("experiment request budget must be positive")
         self.allowed = frozenset(allowed)
         self.private_markers = tuple(private_markers)
         self.inspect_body = inspect_body
         self.inspect_reply = inspect_reply
+        self.inspect_result = inspect_result
         self.token = secrets.token_hex(32)
         self.turn, self.count, self.limit = 0, 0, limit
         self.budget_exhausted = False
@@ -241,6 +249,8 @@ class Gateway:
                     if gw.inspect_reply is not None:
                         gw.inspect_reply(reply)
                     record["response"] = reply
+                    if gw.inspect_result is not None:
+                        gw.inspect_result(payload, reply)
                     try:
                         message = anthropic(reply, gw.reasoning)
                     except json.JSONDecodeError:
@@ -258,6 +268,8 @@ class Gateway:
                     status = getattr(exc, "code", 502)
                     detail = exc.read(1000).decode(errors="replace") if isinstance(exc, urllib.error.HTTPError) else str(exc)
                     detail = detail.replace(gw.key, "[redacted]")
+                    if isinstance(exc, RetryableResponseError):
+                        record["failure_kind"] = "retryable_response"
                     record.setdefault("failure_kind", "transport_timeout" if isinstance(exc, TimeoutError) else "gateway_or_upstream_error")
                     record.update(end=time.time(), error=detail, status=status)
                     prefix.with_suffix(".json").write_text(json.dumps(record, ensure_ascii=False))
