@@ -8,6 +8,10 @@ import sys
 DNS_LABELS = r"[a-z0-9-]+(?:\.[a-z0-9-]+)*"
 FALLBACK = {"relay_config", "relay_auth", "relay_probe", "trial"}
 DRIVER_STAGES = {"preflight", "overlay_preflight", "trial", "grade", "post_verify", "collect"}
+FAILURE_DETAIL = re.compile(
+    r"(?:trial|grade)_(?:(?:desk|artifact|delivery|pg|freeze|claude|gateway|participant|grade)_\d{1,5}_)?"
+    r"(?:child|permission|missing|dependency|timeout|value|runtime|type|attribute|assertion|storage|key|connection|http|os)"
+)
 CONTEXT = {"window": 272000, "percent": 90, "output": 16384, "verified_invocations": 5}
 
 
@@ -35,7 +39,7 @@ def safe_receipt(root, stage):
     if not isinstance(result, dict):
         return out
     code = result.get("stage_code")
-    if result.get("status") == "failed" and isinstance(code, str) and code in DRIVER_STAGES:
+    if result.get("status") == "failed" and isinstance(code, str) and (code in DRIVER_STAGES or FAILURE_DETAIL.fullmatch(code)):
         out["stage_code"] = code
         return out
     total, digest = result.get("total"), result.get("score_sha256")

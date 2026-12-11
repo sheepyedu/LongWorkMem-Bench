@@ -8,6 +8,7 @@ import math
 import os
 from pathlib import Path
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -69,6 +70,52 @@ def collect(trial,model):
             'stages':5,'context_assertion':{'window':272000,'percent':90,'output':16384,'verified_invocations':5}}
 
 
+
+FRAME_NAMES = {
+    'tasks/flagship/desk.py': 'desk',
+    'tasks/flagship/artifacts.py': 'artifact',
+    'tasks/c10/train/provider.py': 'delivery',
+    'tasks/c10/host/pg.py': 'pg',
+    'tasks/c10/train/pilot.py': 'freeze',
+    'tasks/w1/claude.py': 'claude',
+    'tasks/w1/gateway.py': 'gateway',
+    'scripts/c10_claude/participant.py': 'participant',
+    'scripts/c10_claude/grade.py': 'grade',
+}
+EXCEPTION_NAMES = {
+    'CalledProcessError': 'child', 'PermissionError': 'permission', 'FileNotFoundError': 'missing',
+    'ModuleNotFoundError': 'dependency', 'TimeoutExpired': 'timeout', 'ValueError': 'value',
+    'RuntimeError': 'runtime', 'TypeError': 'type', 'AttributeError': 'attribute',
+    'AssertionError': 'assertion', 'BuildStorageError': 'storage', 'KeyError': 'key',
+    'ConnectionError': 'connection', 'HTTPError': 'http', 'OSError': 'os',
+}
+
+
+def failure_stage(private, stage):
+    if stage not in {'trial','grade'}:
+        return stage
+    try:
+        with (private / (stage + '.log')).open('rb') as stream:
+            stream.seek(max(0, stream.seek(0, 2) - 65536))
+            recent = stream.read().decode(errors='replace')
+    except OSError:
+        return stage
+    _, marker, trace = recent.rpartition('Traceback (most recent call last):')
+    if not marker:
+        return stage
+    source = ''
+    for path, line in re.findall(r'^  File "([^"\n]+)", line (\d{1,5}), in ', trace, re.MULTILINE):
+        for approved, label in FRAME_NAMES.items():
+            if path.endswith('/' + approved):
+                source = f'{label}_{line}'
+                break
+    for line in reversed(trace.splitlines()):
+        label = EXCEPTION_NAMES.get(line.split(':', 1)[0].rsplit('.', 1)[-1])
+        if label:
+            return '_'.join(filter(None, (stage, source, label)))
+    return stage
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--repo',type=Path,required=True)
@@ -110,7 +157,7 @@ def main():
         stage='post_verify';run(stage,[sys.executable,'-c',check,str(repo),str(freeze)],env)
         stage='collect';save(collect(trial,args.model))
     except Exception:
-        save({'status':'failed','stage_code':stage});sys.exit(1)
+        save({'status':'failed','stage_code':failure_stage(private,stage)});sys.exit(1)
 
 
 if __name__=='__main__':main()
