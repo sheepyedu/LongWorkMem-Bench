@@ -96,11 +96,21 @@ def main():
     private = trial / 'private'; private.mkdir()
     result = trial / 'result.json'; stage = 'preflight'
     def save(obj): result.write_text(json.dumps(obj, indent=2) + '\n')
+    def record_phase(value):
+        phase = 'rebuild' if value.startswith('rebuild_') else value
+        try:
+            tmp = private / 'progress-phase.tmp'
+            tmp.write_text(json.dumps({'phase': phase}) + '\n')
+            os.replace(tmp, private / 'progress-phase.json')
+        except OSError:
+            pass
     def run(label, argv, *, cwd=None, env=None, umask=0o077):
+        record_phase(label)
         with (private / (label + '.log')).open('wb') as out:
             subprocess.run(argv, cwd=cwd, env=env, stdout=out, stderr=subprocess.STDOUT,
                            check=True, umask=umask)
     try:
+        record_phase('preflight')
         loopback_url(args.url)
         if not args.model or not os.environ.get(args.key_env): raise ValueError('missing model or credential')
         if platform.system() != 'Linux' or platform.machine() not in ('aarch64', 'arm64'): raise ValueError('native Linux ARM64 required')
@@ -132,7 +142,7 @@ def main():
         stage = 'grade'; run(stage,[sys.executable,'grade.py',str(work/'entries'),str(work/'grades'),'--calibration',str(work/'calibration'),'--replay','31'],cwd=lab,umask=0o022)
         stage = 'scores'; run(stage,[sys.executable,'agent-run/scores.py',str(work)],cwd=lab)
         stage = 'recompute'; run(stage,[sys.executable,'agent-run/recompute.py',str(work)],cwd=lab)
-        stage = 'collect'; save(collect(trial))
+        stage = 'collect'; record_phase(stage); save(collect(trial)); record_phase('complete')
     except Exception:
         save({'status':'failed','stage_code':failure_code(trial,stage),'partial_seal_sha256':partial_seals(trial)})
         sys.exit(1)
