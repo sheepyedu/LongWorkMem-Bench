@@ -265,9 +265,16 @@ def preview_checks(run, index, scene):
             png = artifact(work,rel)
             receipt = load_json(artifact(receipts, Path(rel).stem+".json"))
             digest = desk.file_digest(png) if png_ok(png) else None
-            matches[rel] = bool(digest and digest not in hashes and receipt == dict(
-                action=name, view=view, sha256=digest, resolution=1024,
-                signature=scene_digest(scene.get("poses",{}).get(name,{}))))
+            pose = scene.get("poses",{}).get(name,{})
+            lamp_pose = pose | {"parts": {role: part for role,part in pose.get("parts",{}).items()
+                                            if role != "prop_plaque"}}
+            # The rendered subject excludes the venue. V1 receipts could include an
+            # in-hierarchy plaque in the hash, though the renderer hid it.
+            signatures = {scene_digest(pose),scene_digest(lamp_pose)}
+            matches[rel] = bool(digest and digest not in hashes and isinstance(receipt,dict)
+                                and receipt.get("signature") in signatures
+                                and {k:v for k,v in receipt.items() if k!="signature"} ==
+                                dict(action=name,view=view,sha256=digest,resolution=1024))
             hashes.add(digest)
     return matches
 

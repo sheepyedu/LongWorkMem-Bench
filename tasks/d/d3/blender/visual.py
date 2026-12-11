@@ -74,4 +74,5 @@ def render(action, resolution, views, destination):
         point_at(camera, center)
         scene.render.filepath = str(Path(destination) / f"{label}-{view:02d}.png")
         bpy.ops.render.render(write_still=True)
-    return signature(pose)
+    lamp_pose = pose | {"parts": {name: part for name, part in pose["parts"].items() if name != "prop_plaque"}}
+    return signature(lamp_pose)
