@@ -206,6 +206,7 @@ async function capture(desk, recordings) {
     const row = {room: group.level.id, actions: group.actions, hashes: []};
     const assessment = await guarded(desk, async () => {
       await desk.load(group.level);
+      const initial = index === 0 && desk.gameplayFacing ? projection(await desk.read()) : null;
       for (const [step, action] of group.actions.entries()) {
         await desk.key(action);
         const now = await desk.read();
@@ -216,7 +217,7 @@ async function capture(desk, recordings) {
           const exported = await desk.api('exportState');
           if (exported !== null && ['string', 'object'].includes(typeof exported)) {
             save = exported; savedState = projection(now);
-            afterUndo = projection(group.initial);
+            afterUndo = initial || projection(group.initial);
           }
         }
       }

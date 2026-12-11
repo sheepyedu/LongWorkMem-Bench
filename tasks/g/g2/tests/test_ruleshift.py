@@ -141,6 +141,15 @@ class RuleShiftTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "regular JSON"):
                 suite._level(game, "lesson-1")
 
+    def test_regrade_undo_uses_original_played_state(self):
+        old = {"savedState": {"phase": "playing"}, "afterUndo": {"z": 0}, "save": {"version": 1}}
+        captured = {"savedState": {"phase": "playing"}, "afterUndo": {"z": 1}}
+        new = suite._legacy_after_undo(old, captured)
+        self.assertEqual(new["afterUndo"], {"z": 1})
+        self.assertEqual(new["save"], old["save"])
+        self.assertEqual(old["afterUndo"], {"z": 0})
+        self.assertEqual(suite._legacy_after_undo(old, {"savedState": {"phase": "stalled"}}), old)
+
     def test_screen_and_gold_are_control_specific(self):
         config = dict(mode="progressive", case="campaign", variant="B", screen=True)
         self.assertEqual(suite.windows(config), ["W02", "W06", "W08"])

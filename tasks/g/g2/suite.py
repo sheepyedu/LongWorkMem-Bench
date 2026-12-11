@@ -355,6 +355,13 @@ def _capture_check(evidence, window):
     return {"pass": success and (restored or window == 5), "actual": {"rows": rows, "roundTrip": restored}}
 
 
+def _legacy_after_undo(archived, retested):
+    if (archived and retested and archived.get("savedState") and
+            archived["savedState"] == retested.get("savedState") and retested.get("afterUndo")):
+        return {**archived, "afterUndo": retested["afterUndo"]}
+    return archived
+
+
 def _continuously_scored(name, observed, payload):
     actual = observed["actual"]
     if not observed["pass"] or not isinstance(actual, dict):
@@ -386,6 +393,7 @@ def evaluate(run, config):
     evidence = run / "browser-evidence"
     evidence.mkdir(exist_ok=True)
     results = []
+    retested = {}
     for block in manifest["blocks"]:
         index = block["index"]
         actual = _index(config, index)
@@ -403,9 +411,7 @@ def evaluate(run, config):
         capture_names = {"replay_cap": 3, "replay_w05": 5}
         names = [rule.name for rule in due if rule.name not in capture_names]
         capture_windows = {capture_names[rule.name] for rule in due if rule.name in capture_names}
-        if one_click:
-            names += [f"record_{window}" for window in sorted(capture_windows)]
-        payload = _payload(config, [name for name in names if not name.startswith("record_")])
+        payload = _payload(config, names)
         if "hidden_matrix" in names:
             payload["matrix"] = probes.calibration_matrix(
                 config["variant"], config.get("screen"), config.get("screen_bank", "original"),
@@ -415,13 +421,14 @@ def evaluate(run, config):
         if "play_all" in names:
             payload["playable"] = _playable(project, config)
         if {"legacy_replay", "legacy_state"} & set(names):
-            payload["legacy"] = historical(run, 3)
+            payload["legacy"] = _legacy_after_undo(historical(run, 3), retested.get(3))
         rows = _inspect(project, config, payload)
         for window in sorted(capture_windows):
-            if one_click or scoring_version(config) == G2_GAMEPLAY_SCORING:
+            if one_click or manifest.get("as_run_scoring"):
                 packet = {**payload, "checks": ["capture"], "capture": payload["recordings"][f"w{window:02d}"]}
                 captured = _inspect(project, config, packet)["capture"]
                 receipt = captured["actual"] if captured["pass"] else None
+                retested[window] = receipt
             else:
                 receipt = historical(run, window)
             key = "replay_cap" if window == 3 else "replay_w05"
