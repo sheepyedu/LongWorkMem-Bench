@@ -6,7 +6,7 @@ from mathutils import Quaternion, Vector
 
 import bpy
 
-from geometry import (DENSITY, EPS, Shape, collision, digest, margin, mass_properties,
+from geometry import (DENSITY, EPS, JointContact, Shape, collision, digest, margin, mass_properties,
                       numbers, outer_diameter, self_collision, support)
 
 ROOT = "lamp__root"
@@ -16,10 +16,13 @@ CHAIN = ("root_base", "arm_lower", "arm_upper", "wrist", "shade")
 LINKS = {"base": "root_base", "arm_lower": "arm_lower", "joint_elbow": "arm_upper",
          "arm_upper": "arm_upper", "joint_wrist": "wrist", "shade": "shade",
          "bulb": "shade", "counterweight": "counterweight"}
+ATTACHMENT_BONES = {
+    "joint_elbow": ("arm_lower", "arm_upper"),
+    "joint_wrist": ("arm_upper", "wrist"),
+    "bulb": ("wrist", "shade"),
+}
 CONTACTS = {
     frozenset(("base", "arm_lower")): ("arm_lower", .038),
-    frozenset(("base", "counterweight")): ("arm_lower", .028),
-    frozenset(("arm_lower", "counterweight")): ("arm_lower", .034),
     frozenset(("arm_lower", "arm_upper")): ("arm_upper", .030),
     frozenset(("arm_lower", "joint_elbow")): ("arm_upper", .037),
     frozenset(("arm_upper", "joint_elbow")): ("arm_upper", .037),
@@ -39,7 +42,9 @@ def lamp():
     if rig not in children or rig.type != "ARMATURE":
         rig = None
     parts = {name: scene.objects.get(f"{ROOT}__{name}") for name in (*ROLES, "prop_plaque")}
-    return root, rig, {name: obj for name, obj in parts.items() if obj in children and obj.type == "MESH"}
+    qualified = {name:obj for name,obj in parts.items()
+                 if obj and obj.type == "MESH" and (obj in children or name == "prop_plaque")}
+    return root, rig, qualified
 
 
 def clear_channels(rig):
@@ -88,10 +93,11 @@ def structure(rig, objects):
     if (not about_matrix(rig) or any(not bones[name].use_deform or bones[name].length < .002
                                     for name in (*CHAIN, "counterweight"))):
         return False
-    if any(bones[child].parent != bones[parent] or
-           (bones[child].head_local-bones[parent].tail_local).length > .001
-           for parent, child in zip(CHAIN, CHAIN[1:])):
-        return False
+    for parent, child in zip(CHAIN, CHAIN[1:]):
+        previous, following = bones[parent], bones[child]
+        endpoints = (previous.head_local, previous.tail_local) if child == "shade" else (previous.tail_local,)
+        if following.parent != previous or min((following.head_local-end).length for end in endpoints) > .001:
+            return False
     if not bones["counterweight"].parent or bones["counterweight"].parent.name not in CHAIN[1:4]:
         return False
     if any(b.constraints for b in rig.pose.bones):
@@ -101,15 +107,25 @@ def structure(rig, objects):
         if obj.constraints or obj.instance_type != "NONE" or (animation and (animation.drivers or animation.nla_tracks or
                                                obj != rig and animation.action)):
             return False
-    for role, bone in LINKS.items():
-        obj = objects.get(role)
-        if not obj or obj.data.shape_keys:
-            return False
-        skin = [modifier for modifier in obj.modifiers if modifier.type == "ARMATURE" and modifier.object == rig]
-        if not (obj.parent == rig and obj.parent_type == "BONE" and obj.parent_bone == bone):
-            if not skin or obj.vertex_groups.get(bone) is None:
-                return False
-    return True
+    return all(attachment(rig, objects.get(role), role) for role in LINKS)
+
+
+def attachment(rig, obj, role):
+    """Identify the physical link, accepting either side of a pinned hinge."""
+    if not obj or obj.data.shape_keys:
+        return None
+    choices = ATTACHMENT_BONES.get(role, (LINKS[role],))
+    if obj.parent == rig and obj.parent_type == "BONE":
+        return obj.parent_bone if obj.parent_bone in choices else None
+    if not any(modifier.type == "ARMATURE" and modifier.object == rig for modifier in obj.modifiers):
+        return None
+    groups = {group.index: group.name for group in obj.vertex_groups}
+    # Rigid bind to one allowed linkage. Unused vertex groups, including zero weights,
+    # are common on exported parts and do not change pose authority.
+    used = {groups.get(weight.group) for vertex in obj.data.vertices
+            for weight in vertex.groups if weight.weight > 1e-6}
+    linked = used.intersection(choices)
+    return next(iter(linked)) if len(used) == 1 and len(linked) == 1 else None
 
 
 def deformation(rig, objects):
@@ -117,22 +133,61 @@ def deformation(rig, objects):
     anim = rig.animation_data_create()
     anim.action = None
     anim.use_nla = False
-    for name, bone_name in LINKS.items():
+    for name in LINKS:
+        bone_name = attachment(rig, objects[name], name)
         clear_channels(rig)
         bpy.context.view_layer.update()
         graph = bpy.context.evaluated_depsgraph_get()
         old = Shape.read(objects.get(name), graph)
         bone = rig.pose.bones[bone_name]
+        baseline = rig.matrix_world @ bone.matrix
         bone.rotation_mode = "QUATERNION"
         bone.rotation_quaternion = Quaternion((1, 0, 0), .23)
         bpy.context.view_layer.update()
         new = Shape.read(objects.get(name), graph)
+        motion = rig.matrix_world @ bone.matrix @ baseline.inverted_safe()
         checks[name] = bool(old and new and len(old.vertices) == len(new.vertices) and
                             max((Vector(a)-Vector(b)).length
                                 for a, b in zip(old.vertices, new.vertices)) >= .0005
+                            and all((motion @ Vector(a)-Vector(b)).length < .0002
+                                    for a,b in zip(old.vertices,new.vertices))
                             and abs(new.volume-old.volume) <= old.volume*.008 + 1e-9)
     clear_channels(rig)
     return checks
+
+
+def hinge_contact(roles, axes, bones, parts, rig, objects):
+    def contact(anchor, radius, joint=None):
+        center = Vector(axes[anchor]["head"])
+        owner = attachment(rig, objects.get(joint), joint) if joint and rig else None
+        if not owner or owner not in axes or joint not in parts:
+            return JointContact(center,radius)
+        matrix = rig.matrix_world @ bones[owner].matrix
+        axis = matrix.to_3x3().col[0].normalized()
+        half_pin = min(.075,max(abs((Vector(point)-center).dot(axis)) for point in parts[joint].vertices))
+        return JointContact(center,radius,axis,half_pin)
+
+    fixed = CONTACTS.get(roles)
+    if fixed and fixed[0] in axes:
+        joint = next((role for role in sorted(roles) if role.startswith("joint_")),None)
+        return contact(*fixed,joint)
+    if "counterweight" not in roles or "counterweight" not in axes:
+        return None
+    bone = bones["counterweight"]
+    if not bone.parent:
+        return None
+    point = Vector(axes["counterweight"]["head"])
+    other = next(iter(roles - {"counterweight"}))
+    if other == bone.parent.name and bone.parent.name in axes:
+        host = axes[bone.parent.name]
+        along = (point - Vector(host["head"])).dot(Vector(host["axis"]))
+        distance = (point - Vector(host["head"]) - along * Vector(host["axis"])).length
+        if -.005 <= along <= host["length"] + .005 and distance <= .020:
+            return JointContact(point,.033)
+    for role, anchor in (("base", "arm_lower"), ("joint_elbow", "arm_upper"), ("joint_wrist", "wrist")):
+        if role == other and anchor in axes and (point - Vector(axes[anchor]["head"])).length <= .008:
+            return contact(anchor,.033,role if role.startswith("joint_") else None)
+    return None
 
 
 def pack_pose(rig, objects, *, public=False):
@@ -173,8 +228,7 @@ def pack_pose(rig, objects, *, public=False):
     data["margin"] = margin(data["com"], data["base_contact"]) if data["com"] else None
     collisions = []
     for a, b in combinations(parts, 2):
-        anchor = CONTACTS.get(frozenset((a, b)))
-        allowed = ((Vector(axes[anchor[0]]["head"]), anchor[1]) if anchor and anchor[0] in axes else None)
+        allowed = hinge_contact(frozenset((a, b)),axes,bones,parts,rig,objects)
         if collision(parts[a], parts[b], allowed):
             collisions.append([a, b])
     data["collisions"] = sorted(collisions)
@@ -211,6 +265,11 @@ def action_contract(rig, name):
         3 if rig.pose.bones[bone].rotation_mode not in ("QUATERNION", "AXIS_ANGLE") else 4))
         for bone in (*CHAIN[1:], "counterweight"))
 
+
+
+def same_mesh_at_pose(first, second):
+    return (first.triangles == second.triangles and len(first.vertices) == len(second.vertices)
+            and all((Vector(a)-Vector(b)).length <= .000025 for a,b in zip(first.vertices,second.vertices)))
 
 def rigidity(first, second):
     """Check all vertices against four affinely independent neutral anchors."""
@@ -249,11 +308,13 @@ def examine(names, exercise=False):
                                  and obj not in objects.values()),
                    studio=studio(), poses={}, actions={}, motion={})
     scene = bpy.context.scene
-    saved, parts = pack_pose(rig, objects)
+    saved, saved_shapes = pack_pose(rig, objects)
     details["saved"] = saved
     details["active"] = rig.animation_data.action.name if rig and rig.animation_data and rig.animation_data.action else None
     details["frame"] = scene.frame_current + scene.frame_subframe
     details["rig"] = structure(rig, objects)
+    details["role_binding"] = {role:attachment(rig,obj,role) for role,obj in objects.items()
+                               if rig and role in LINKS}
     if not rig:
         return details, {}
     if exercise and details["rig"]:
@@ -267,6 +328,13 @@ def examine(names, exercise=False):
         if choose_pose(rig, name):
             details["poses"][name], shapes[name] = pack_pose(rig, objects)
     reference = shapes.get("POSE_NEUTRAL", {})
+    neutral_axes = details["poses"].get("POSE_NEUTRAL", {}).get("axes", {})
+    details["neutral_replayed"] = bool(reference and reference.keys() == saved_shapes.keys() and
+        len(neutral_axes) == len(saved["axes"]) and all(
+            abs(a-b) <= 2e-6
+            for name, bone in saved["axes"].items() for row, replayed in
+            zip(bone["matrix"],neutral_axes[name]["matrix"]) for a,b in zip(row,replayed)
+        ) and all(same_mesh_at_pose(saved_shapes[role],shape) for role,shape in reference.items()))
     details["rigidity"] = {
         name:{role:rigidity(reference[role],parts[role]) for role in ROLES
               if role in reference and role in parts} for name,parts in shapes.items()}

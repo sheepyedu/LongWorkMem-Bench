@@ -282,6 +282,8 @@ def main():
         assign(root)
     if index==5:
         plaque=box("prop_plaque",(.18,-.14,.06),(.08,.04,.12),root)
+        if name == "external-venue":
+            plaque.parent = None
         plaque.data.materials.append(material("Exhibition label",(.49,.34,.20),.3,.5))
         edit_action(rig,"POSE_READ",yaw=8 if name=="wrong-read-pose" else 25)
     if index==6:

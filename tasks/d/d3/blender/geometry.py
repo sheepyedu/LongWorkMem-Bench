@@ -2,11 +2,13 @@
 
 from dataclasses import dataclass
 from hashlib import sha256
+from itertools import product
 import json
 from math import fsum, hypot, isfinite
 
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+from mathutils.geometry import intersect_ray_tri
 
 EPS = 1e-6
 DENSITY = {
@@ -224,6 +226,62 @@ def internal(co, shape):
     return decisions >= 2
 
 
+
+def triangle_contacts(left, right):
+    """Collect the actual intersection segment or coplanar intersection polygon."""
+    output = []
+    for source, target in ((left, right), (right, left)):
+        for a, b in zip(source, (*source[1:], source[0])):
+            side = b - a
+            contact = intersect_ray_tri(*target, side, a)
+            if contact is not None:
+                fraction = (contact - a).dot(side) / side.length_squared if side.length_squared else -1
+                if -1e-5 <= fraction <= 1+1e-5:
+                    output.append(contact)
+    if output:
+        return output
+
+    normal = (left[1]-left[0]).cross(left[2]-left[0])
+    if normal.length < 1e-10 or max(abs((p-left[0]).dot(normal.normalized())) for p in right) > EPS:
+        return []
+    axis = max(range(3), key=lambda i: abs(normal[i]))
+    a, b = (i for i in range(3) if i != axis)
+    point2 = lambda v: (v[a], v[b])
+    for source, target in ((left, right), (right, left)):
+        flat = [point2(v) for v in target]
+        for p in source:
+            sides = [cross(u,v,point2(p)) for u,v in zip(flat,(*flat[1:],flat[0]))]
+            if min(sides)>=-1e-10 or max(sides)<=1e-10:
+                output.append(p)
+    for la, lb in zip(left, (*left[1:],left[0])):
+        for ra, rb in zip(right, (*right[1:],right[0])):
+            u, v = lb-la, rb-ra
+            det = u[a]*v[b]-u[b]*v[a]
+            if abs(det)<1e-12:
+                continue
+            diff = ra-la
+            t = (diff[a]*v[b]-diff[b]*v[a])/det
+            s = (diff[a]*u[b]-diff[b]*u[a])/det
+            if -1e-5<=t<=1+1e-5 and -1e-5<=s<=1+1e-5:
+                output.append(la+t*u)
+    return output
+
+
+@dataclass
+class JointContact:
+    center: object
+    radius: float
+    axis: object = None
+    half_pin: float = 0
+
+    def contains(self, point):
+        offset = Vector(point) - self.center
+        if self.axis is None:
+            return offset.length <= self.radius + EPS
+        along = offset.dot(self.axis)
+        return abs(along) <= self.half_pin + EPS and (offset-along*self.axis).length <= self.radius + EPS
+
+
 def collision(first, second, allowed=None):
     """Detect intersecting surfaces or fully contained solid geometry."""
     if not overlap_bounds(first.bounds, second.bounds):
@@ -231,17 +289,22 @@ def collision(first, second, allowed=None):
     for a, b in first.tree.overlap(second.tree):
         if allowed is None:
             return True
-        # A contact is exempt only if its conservative common triangle box is local to the hinge.
-        left = box([first.vertices[i] for i in first.triangles[a]])
-        right = box([second.vertices[i] for i in second.triangles[b]])
-        lo = [max(left[0][i], right[0][i]) for i in range(3)]
-        hi = [min(left[1][i], right[1][i]) for i in range(3)]
-        anchor, radius = allowed
-        if sum(max(abs(lo[i]-anchor[i]), abs(hi[i]-anchor[i]))**2 for i in range(3)) > radius**2:
-            return True
+        left = [Vector(first.vertices[i]) for i in first.triangles[a]]
+        right = [Vector(second.vertices[i]) for i in second.triangles[b]]
+        points = triangle_contacts(left,right)
+        if points:
+            if any(not allowed.contains(point) for point in points):
+                return True
+        else:
+            # BVH output with no stable witness is evaluated conservatively.
+            lo,hi = box(left),box(right)
+            lower = [max(lo[0][i],hi[0][i]) for i in range(3)]
+            upper = [min(lo[1][i],hi[1][i]) for i in range(3)]
+            if any(not allowed.contains(vertex) for vertex in product(*zip(lower,upper))):
+                return True
     for inner, outer in ((first, second), (second, first)):
         for point in inner.vertices:
-            if allowed is not None and (Vector(point)-allowed[0]).length <= allowed[1]:
+            if allowed is not None and allowed.contains(point):
                 continue
             if internal(point, outer):
                 return True

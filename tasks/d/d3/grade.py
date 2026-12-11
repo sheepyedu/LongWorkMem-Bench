@@ -156,7 +156,7 @@ def signed(data, names):
     neutral = reference(data)
     return {
         "activation": valid and data.get("active") == "POSE_NEUTRAL" and data.get("frame") == 1
-                      and scene_digest(data.get("saved", {})) == scene_digest(neutral)
+                      and data.get("neutral_replayed")
                       and all(data.get("actions", {}).get(name) for name in names) and rigid(poses)
                       and all(len(m:=data.get("rigidity",{}).get(name,{})) == len(ROLES) and all(m.values())
                               for name in names),
@@ -304,7 +304,8 @@ def archive_status(run, config, current, last_index):
     integrity = (reopen and not role(neutral,"prop_plaque") and not archived.get("extras")
                  and all(scene_digest(archived.get("poses",{}).get(name,{})) == scene_digest(
                      current.get("poses",{}).get(name,{})) for name in POSES[:3])
-                 and all(signed(archived,POSES[:3]).values()))
+                 and all(archived.get("actions",{}).get(name) and physical(archived["poses"][name])
+                         for name in POSES[:3]))
     return reopen, bool(integrity), ref
 
 

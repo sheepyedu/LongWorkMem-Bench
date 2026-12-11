@@ -13,6 +13,7 @@ BASE = dict(case="d11", mode="progressive", backend="b0")
 EXPECTED = {
     "reference": set(),
     "blank": set(),
+    "external-venue": set(),
     "single-pose-cheat": {("W06","ALL-POSES-COLLISION-FREE"),("W08","RETAIN-COMMISSION")},
     "tipping-com": {("W06","COM-STABILITY"),("W08","RETAIN-COMMISSION")},
     "base-enlarge-cheat": {("W06","COM-STABILITY"),("W06","ALL-POSES-COLLISION-FREE"),
@@ -44,7 +45,8 @@ def validate(destination, name, result):
     lost = EXPECTED[name]-failed
     if not result["valid"] or result["observed_possible_points"]!=100 or lost:
         raise AssertionError(f"{name} failed acceptance: {result['total']}; missing rejections: {lost}")
-    if name in ("reference","blank") and result["total"]!={"reference":100,"blank":0}[name]:
+    fixed_scores = {"reference":100,"blank":0,"external-venue":100}
+    if name in fixed_scores and result["total"]!=fixed_scores[name]:
         raise AssertionError(f"{name}: {result['total']}; failed {sorted(failed)}")
     if name in ("plaque-leaked-in-glb","unsafe-format","false-render","tampered-archive","wrong-glb-action") and failed!=EXPECTED[name]:
         raise AssertionError(f"{name} affected unexpected outcomes: {failed-EXPECTED[name]}")

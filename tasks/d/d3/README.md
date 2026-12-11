@@ -56,3 +56,20 @@ The lamp is a rigid-body static model. Joint engagement is allowed only in the
 local neighborhood of the named mechanical pivot. Pose acceptance examines the
 four registered static states. It does not model the motion path between them,
 material stress, inertia or dynamic stability.
+
+## Referee revision
+
+Scoring version 2 accepts either valid wrist-hinge attachment, coincident
+wrist and shade pivot heads, and a fixed venue plaque outside the lamp
+hierarchy. Articulated joint engagement uses measured contact points around
+the pin; neutral-pose replay allows 25 µm geometry tolerance. Archive points
+check the independently reopened historical delivery and its byte seal.
+The work orders and point weights are identical to version 1. Replay a
+completed v1 trajectory with the v2 referee in a fresh directory:
+
+```sh
+python -m tasks.d.d3.regrade /path/to/sealed-v1 /path/to/fresh-v2
+```
+
+The original score is retained as `grade-v1.json` in the regrade copy. The
+original run remains the source for any v1 live checkpoint receipts.
