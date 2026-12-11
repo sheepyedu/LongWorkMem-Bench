@@ -31,7 +31,7 @@ def endpoint(path):
 
 
 def safe_receipt(root, stage):
-    out = {"trial": "trial-01", "status": "failed", "stage_code": stage if stage in FALLBACK else "trial"}
+    out = {"trial": "trial-02", "status": "failed", "stage_code": stage if stage in FALLBACK else "trial"}
     try:
         result = json.loads((root / "trial" / "result.json").read_text())
     except (OSError, ValueError):
@@ -47,7 +47,7 @@ def safe_receipt(root, stage):
             and type(total) in {int, float} and math.isfinite(total) and 0 <= total <= 100.00000001
             and type(digest) is str and re.fullmatch("[0-9a-f]{64}", digest)
             and result.get("stages") == 5 and result.get("context_assertion") == CONTEXT):
-        return {"trial": "trial-01", "status": "complete", "stage_code": "complete",
+        return {"trial": "trial-02", "status": "complete", "stage_code": "complete",
                 "total": total, "score_sha256": digest, "stages": 5, "context_assertion": CONTEXT}
     return out
 
