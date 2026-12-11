@@ -84,6 +84,22 @@ jobs:
           errors = re.findall(r'^([A-Za-z][A-Za-z0-9_]*(?:Error|Exception))(?::|$)', log, re.MULTILINE)
           if errors:
               receipt['error_type'] = errors[-1]
+          workspace = Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          frames = []
+          for name, number in re.findall(r'File "([^"]+)", line (\d+)', log):
+              try:
+                  relative = Path(name).resolve().relative_to(workspace)
+              except ValueError:
+                  continue
+              if relative.suffix == '.py' and relative.is_file():
+                  frames.append({'file':str(relative), 'line':int(number)})
+          if frames:
+              receipt['public_frames'] = frames[-8:]
+          missing = re.findall(r"FileNotFoundError:.*?'([^']+)'", log)
+          if missing:
+              name = Path(missing[-1]).name
+              known = {'docker','python3','c9_verify_release.py','acceptance.json','scale.json'}
+              receipt['missing_kind'] = name if name in known else 'other'
           if grade.is_file():
               raw=grade.read_bytes()
               c=json.loads(raw)
