@@ -1,0 +1,50 @@
+name: Native ARM64 benchmark preflight
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/native-arm64-preflight.yml'
+      - 'tasks/c7/**'
+      - 'scripts/c10_claude/**'
+
+permissions:
+  contents: read
+
+jobs:
+  native-arm64:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: tasks/c7
+      - name: Verify native architecture and the C10 memory counter
+        run: |
+          test "$(uname -m)" = aarch64
+          test "$(nproc)" -ge 4
+          test "$(docker info --format '{{.CgroupVersion}}')" = 2
+          docker run --rm --platform linux/arm64 --network none --cpus 2 \
+            --memory 512m --memory-swap 512m ubuntu:24.04 sh -ec '
+              test "$(uname -m)" = aarch64
+              test "$(cat /sys/fs/cgroup/memory.max)" = 536870912
+              test -r /sys/fs/cgroup/memory.peak
+              cat /sys/fs/cgroup/memory.peak
+            '
+      - name: Build and verify the official C7 Docker targets
+        run: |
+          mkdir -p tasks/c7/dependencies
+          docker build --platform linux/arm64 --target runtime -t ranklab:runtime tasks/c7
+          docker build --platform linux/arm64 --target participant -t ranklab-participant:2 tasks/c7
+          docker run --rm --network none --cpus 1 ranklab:runtime python -c '
+          import platform
+          import scipy
+          assert platform.machine() == "aarch64"
+          assert scipy.__version__ == "1.15.3"
+          '
+          docker run --rm --network none --cpus 1 ranklab-participant:2 sh -ec '
+              test -w /work
+              test -r /work/DELIVERY.md
+              cc --version
+            '
