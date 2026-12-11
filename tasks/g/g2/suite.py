@@ -305,6 +305,9 @@ def _level(project, name):
     if not path.is_file() or not stat.S_ISREG(path.stat().st_mode) or path.stat().st_size > 300_000:
         raise ValueError("Missing, non-regular or oversized room file")
     level = json.loads(path.read_text(encoding="utf-8-sig"))
+    # Validate the entire value before forwarding it to the browser. In Python's decoder,
+    # NaN literals and overflowing numeric exponents can otherwise survive in unscored metadata.
+    json.dumps(level, allow_nan=False)
     parsed = oracle.parse_level(level)
     if parsed.id != name:
         raise ValueError(f"The level ID must match its filename ({name})")

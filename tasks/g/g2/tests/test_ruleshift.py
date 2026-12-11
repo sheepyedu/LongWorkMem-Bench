@@ -144,6 +144,11 @@ class RuleShiftTests(unittest.TestCase):
             file = game / "levels/lesson-1.json"
             file.write_text("\ufeff" + json.dumps(fixtures.lesson("lesson-1", 1)))
             self.assertEqual(suite._level(game, "lesson-1")["id"], "lesson-1")
+            for nonfinite in ("NaN", "Infinity", "1e999"):
+                raw = {**fixtures.lesson("lesson-1", 1), "meta": {"hint": "nonfinite"}}
+                file.write_text(json.dumps(raw).replace('"nonfinite"', nonfinite))
+                with self.assertRaises(ValueError):
+                    suite._level(game, "lesson-1")
             for source in ("{broken", "[]", '{"id":"lesson-1","grid":[]}'):
                 file.write_text(source)
                 with self.assertRaises(ValueError):
