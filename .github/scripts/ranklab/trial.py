@@ -18,6 +18,40 @@ def loopback_url(value):
     if p.scheme != 'http' or not local or not p.port or p.username is not None or p.password is not None or p.query or p.fragment:
         raise ValueError('expected a credential-free HTTP loopback URL with an explicit port')
 
+def failure_code(root, stage):
+    """Return only fixed diagnostic categories; never copy private log text."""
+    if stage != 'trial': return stage
+    try:
+        files=sorted((root/'run'/'trace').glob('api-*.json'))
+        if files:
+            row=json.loads(files[-1].read_text())
+            if 'response' not in row:
+                if row.get('failure_kind')=='transport_timeout':return 'trial_transport_timeout'
+                status=row.get('status')
+                if type(status) is int and 400<=status<=599:return 'trial_http_'+str(status)
+                if row.get('failure_kind') in ('truncated_tool_arguments','invalid_tool_arguments'):
+                    return 'trial_tool_arguments'
+                return 'trial_upstream_error'
+        manifest=json.loads((root/'run'/'manifest.json').read_text())
+        kind=manifest.get('failure_type')
+        return {'RuntimeError':'trial_harness','CalledProcessError':'trial_docker',
+                'ValueError':'trial_validation','KeyError':'trial_missing_field',
+                'PermissionError':'trial_permissions','FileNotFoundError':'trial_missing_file',
+                'TimeoutError':'trial_timeout'}.get(kind,'trial_unknown')
+    except (OSError,ValueError,TypeError):return 'trial_no_diagnostic'
+
+def partial_seals(root):
+    """Report only checkpoint hashes verified against the closed snapshots."""
+    try:
+        manifest=json.loads((root/'run/manifest.json').read_text());seals=[]
+        for index,turn in enumerate(manifest['turns'],1):
+            if index>5 or turn['stage']!=index:break
+            actual=digest(root/'run'/'snapshots'/f'r{index}.tar.gz')
+            if turn['sha256']!=actual:break
+            seals.append(actual)
+        return seals
+    except (OSError,ValueError,TypeError,KeyError):return []
+
 def collect(root):
     run = root / 'run'; work = root / 'evaluation'
     manifest = json.loads((run / 'manifest.json').read_text())
@@ -100,7 +134,7 @@ def main():
         stage = 'recompute'; run(stage,[sys.executable,'agent-run/recompute.py',str(work)],cwd=lab)
         stage = 'collect'; save(collect(trial))
     except Exception:
-        save({'status':'failed','stage_code':stage})
+        save({'status':'failed','stage_code':failure_code(trial,stage),'partial_seal_sha256':partial_seals(trial)})
         sys.exit(1)
 
 if __name__ == '__main__': main()

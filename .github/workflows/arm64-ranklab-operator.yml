@@ -1,4 +1,4 @@
-name: RankLab native ARM64 trial 01
+name: RankLab native ARM64 trial 02
 on:
   pull_request:
     paths:
@@ -38,3 +38,13 @@ jobs:
           retention-days: 1
       - name: Execute RankLab and return the verified receipt
         run: bash operator/.github/scripts/ranklab/run-forward.sh
+      - name: Preserve safe outcome receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ranklab-safe-receipt
+          path: |
+            ${{ runner.temp }}/lwm-ranklab/receipt.json
+            ${{ runner.temp }}/lwm-ranklab/partial.json
+          if-no-files-found: ignore
+          retention-days: 1
