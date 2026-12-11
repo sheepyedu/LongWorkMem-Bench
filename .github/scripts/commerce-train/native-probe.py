@@ -9,10 +9,10 @@ from tasks.c10.train.pilot import read, verify
 from tasks.c10.train.provider import Train
 from tasks.flagship.desk import Workshop
 
-FRAMES = {"pg.py", "desk.py", "artifacts.py", "pilot.py", "provider.py"}
+FRAMES = {"pg.py", "desk.py", "artifacts.py", "pilot.py", "provider.py", "deployment.py"}
 ERRORS = {
     "CalledProcessError", "BuildStorageError", "FileNotFoundError", "PermissionError",
-    "RuntimeError", "TypeError", "ValueError", "KeyError", "OSError", "AssertionError",
+    "RuntimeError", "TypeError", "ValueError", "KeyError", "OSError", "AssertionError", "CandidateError",
 }
 DOCKER_ACTIONS = {"run", "exec", "cp", "image", "inspect", "volume", "container"}
 CONFIG = Path(sys.argv[1])

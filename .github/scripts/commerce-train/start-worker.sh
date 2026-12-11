@@ -28,10 +28,10 @@ for name in SHA256SUMS c10-3.2-host.tar.gz c10-3.2-linux-arm64-images.tar.gz; do
 done
 (cd "$tmp/release" && sha256sum -c SHA256SUMS)
 docker load -i "$tmp/release/c10-3.2-linux-arm64-images.tar.gz"
-(cd "$GITHUB_WORKSPACE/bench" && python3 -m scripts.c10_review.kit install "$tmp/release/c10-3.2-host.tar.gz" "$tmp/frozen")
+(umask 022; cd "$GITHUB_WORKSPACE/bench" && python3 -m scripts.c10_review.kit install "$tmp/release/c10-3.2-host.tar.gz" "$tmp/frozen")
 support="$GITHUB_WORKSPACE/operator/.github/scripts/commerce-train"
-if PYTHONPATH="$tmp/deps:$GITHUB_WORKSPACE/bench" python3 "$support/native-probe.py" \
-    "$tmp/frozen/freeze.json" "$tmp" >"$tmp/native-workshop.log" 2>&1; then
+if (umask 022; PYTHONPATH="$tmp/deps:$GITHUB_WORKSPACE/bench" python3 "$support/native-probe.py" \
+    "$tmp/frozen/freeze.json" "$tmp") >"$tmp/native-workshop.log" 2>&1; then
   cat "$tmp/native-workshop-receipt.json"
 else
   python3 - "$tmp" <<'PY3'

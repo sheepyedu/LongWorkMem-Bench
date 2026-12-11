@@ -128,7 +128,7 @@ def main():
         (trial/'result.json').write_text(json.dumps(obj,indent=2)+'\n')
     def run(label,cmd,env):
         with (private/(label+'.log')).open('wb') as f:
-            subprocess.run(cmd,cwd=trial,env=env,stdout=f,stderr=subprocess.STDOUT,check=True)
+            subprocess.run(cmd,cwd=trial,env=env,stdout=f,stderr=subprocess.STDOUT,check=True,umask=0o022)
     try:
         loopback_url(args.url)
         if not args.model or not os.environ.get(args.key_env):raise ValueError('missing model or credential')
