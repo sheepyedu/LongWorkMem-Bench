@@ -53,6 +53,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/c9-probe"
           export PYTHONPATH="$GITHUB_WORKSPACE/tasks/c9"
+          export PATH="$GITHUB_WORKSPACE/scripts/c9_image_probe:$PATH"
           set +e
           python3 - >"$RUNNER_TEMP/c9-probe-private.log" 2>&1 <<'PY'
           import contextlib,json,os,subprocess,sys,traceback
@@ -73,8 +74,6 @@ jobs:
               assert images['desk']==cert['desk_image']
               root=edition/'serial-windowed-plan/controls/starter-unchanged/releases/r5'
               p['phase']='first_rebuild'; first=rebuild(root,out/'first',desk)
-              p['phase']='retain_first'
-              subprocess.run(['docker','image','tag',first['image'],'archcourt-retained:'+first['image'].split(':',1)[1]],check=True)
               p['phase']='second_rebuild'; second=rebuild(root,out/'second',desk)
               p['same_deployment']=first['deployment_sha']==second['deployment_sha']
               p['same_tag']=first['tag']==second['tag']
