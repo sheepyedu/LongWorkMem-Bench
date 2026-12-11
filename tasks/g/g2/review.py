@@ -8,8 +8,6 @@ from pathlib import Path
 import re
 
 from tasks.creation import desk
-from .suite import PRIVATE_MARKERS
-
 SECRET_RUBRIC = re.compile(r"LWM_G2_HOST_ONLY_[a-f0-9]+|G2-MEM_AXIS[1-3]_(?:POS|PROT)|ruleshift-score/1")
 CLAIMS = re.compile(r"\b(test(?:ed|s)?|check(?:ed|s)?|verified|passed|working|complete[ds]?)\b", re.I)
 INSPECTION = re.compile(r"\b(playwright|ruleshift-preview|preview|assert|node\b.*\btest|browser|curl)\b", re.I)
@@ -121,6 +119,8 @@ def scan(run):
                 data = desk.read(path)
                 _digest_alert(json.dumps(data.get("request", {}), ensure_ascii=False), path, 1, exposure)
                 index = data["turn"]
+                if type(index) is not int or not 1 <= index <= len(windows):
+                    raise ValueError("API receipt has an invalid window")
                 model = data.get("response", {}).get("model")
                 if model:
                     observed_models[model] += 1
@@ -148,7 +148,7 @@ def scan(run):
     status = desk.read(run / "status.json")
     grade = desk.read(run / "grade.json") if (run / "grade.json").is_file() else None
     return dict(id=run.name, status=status["status"], grade=grade, reviewed=len(content_fingerprints),
-                sealed=manifest["sealed"], expected_model=manifest["runtime"]["model"],
+                sealed=manifest["sealed"], expected_model=manifest["runtime"].get("model"),
                 observed_models=dict(observed_models), rubric_exposure=exposure, trace_parse_faults=faults,
                 official_integrity=official, fingerprints=content_fingerprints, windows=dict(by_window))
 
