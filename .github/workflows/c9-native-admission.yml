@@ -1,0 +1,97 @@
+name: C9 native ARM author admission
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/c9-native-admission.yml'
+      - 'scripts/c9_admission/**'
+
+permissions:
+  contents: read
+
+jobs:
+  author-admission:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 360
+    env:
+      ARCHCOURT_PARTNER_IMAGE: archcourt-author:partner-16fa
+      ARCHCOURT_OBSERVER_IMAGE: archcourt-author:observer-16fa
+      ARCHCOURT_GO_IMAGE: golang:1.25.14-bookworm
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check frozen source and native Docker
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:tasks/c9)" = 47bc7bde0a8e1d4bea68714cc8653f4f800729be
+          test "$(uname -m)" = aarch64
+          test "$(nproc)" -ge 4
+          sudo python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path('/etc/docker/daemon.json')
+          data = json.loads(path.read_text()) if path.exists() else {}
+          data.setdefault('features', {})['containerd-snapshotter'] = True
+          path.write_text(json.dumps(data) + '\n')
+          PY
+          sudo systemctl restart docker
+          test "$(docker info --format '{{.CgroupVersion}}')" = 2
+      - name: Retrieve and verify the frozen edition
+        shell: bash
+        run: |
+          set -euo pipefail
+          assets="$RUNNER_TEMP/c9-release-assets"
+          mkdir "$assets"
+          release=https://github.com/sheepyedu/LongWorkMem-Bench/releases/download/c9-archcourt-v1.1
+          for name in c9-edition-1.1.tar.gz c9-runtime-linux-arm64.tar.gz; do
+            curl --fail --location --retry 3 "$release/$name" -o "$assets/$name"
+          done
+          printf '%s  %s\n' \
+            d12d9dc1ecb57ed7fdfa4d7759272b8dd9cc0e2844dabaa4d177242f27370dde "$assets/c9-edition-1.1.tar.gz" \
+            8a6059f0cdc696d19d9ca1bbf48bf855a883750baef11276e458cc8f03df79af "$assets/c9-runtime-linux-arm64.tar.gz" | sha256sum --check
+          tar -xzf "$assets/c9-edition-1.1.tar.gz" -C "$RUNNER_TEMP"
+          docker load -i "$assets/c9-runtime-linux-arm64.tar.gz" >/dev/null
+          docker pull "$ARCHCOURT_GO_IMAGE" >/dev/null
+      - name: Run the original author admission
+        id: admission
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/c9-receipt"
+          export PYTHONPATH="$GITHUB_WORKSPACE/tasks/c9"
+          set +e
+          timeout --signal=TERM 345m python3 scripts/c9_admission/qualify_frozen.py \
+            "$RUNNER_TEMP/edition" "$RUNNER_TEMP/c9-campaign" --workers 2 --repeats 2 \
+            >"$RUNNER_TEMP/c9-admission-private.log" 2>&1
+          status=$?
+          set -e
+          export ADMISSION_EXIT="$status"
+          python3 - <<'PY'
+          import hashlib, json, os, platform
+          from pathlib import Path
+          base = Path(os.environ['RUNNER_TEMP'])
+          grade = base/'c9-campaign'/'acceptance.json'
+          receipt = {'schema':'c9-native-admission/1', 'source':'52720b17bdb0a283b0ef1fe482624730cd8e50fc',
+                     'release':'c9-archcourt-v1.1', 'architecture':platform.machine(),
+                     'exit_code':int(os.environ['ADMISSION_EXIT']), 'accepted':grade.is_file() and os.environ['ADMISSION_EXIT']=='0'}
+          if grade.is_file():
+              raw=grade.read_bytes()
+              c=json.loads(raw)
+              receipt.update(certificate_sha256=hashlib.sha256(raw).hexdigest(),
+                             controls=len(c.get('controls',{})), fault_families=len(c.get('mutation_matrix',{})),
+                             source_sha=c.get('source_sha'), material_sha=c.get('material_sha'))
+          (base/'c9-receipt'/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          print(json.dumps(receipt))
+          PY
+          test "$status" -eq 0
+      - name: Upload sanitized admission receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c9-native-admission-receipt
+          path: ${{ runner.temp }}/c9-receipt/receipt.json
+          if-no-files-found: ignore
+          retention-days: 7
