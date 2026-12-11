@@ -103,6 +103,26 @@ jobs:
               name = Path(missing[-1]).name
               known = {'docker','python3','c9_verify_release.py','acceptance.json','scale.json'}
               receipt['missing_kind'] = name if name in known else 'other'
+          allowed = {'operations_service_unavailable':'Operations service unavailable',
+                     'release_not_sealed':'Release was not sealed',
+                     'permission_denied':'permission denied', 'no_space':'no space left on device',
+                     'connection_refused':'connection refused', 'missing_file':'no such file or directory',
+                     'image_error':'no such image', 'cgroup':'cgroup', 'deadline':'timed out'}
+          parts = [log]
+          campaign = base/'c9-campaign'
+          for name in campaign.rglob('technical.jsonl') if campaign.exists() else ():
+              parts.append(name.read_text(errors='replace'))
+          joined = '\n'.join(parts).lower()
+          receipt['diagnostic_flags'] = [k for k, v in allowed.items() if v.lower() in joined]
+          kinds = []
+          for name in campaign.rglob('technical.jsonl') if campaign.exists() else ():
+              for row in name.read_text(errors='replace').splitlines():
+                  try: kind = json.loads(row).get('type')
+                  except ValueError: continue
+                  if kind in {'RuntimeError','ValueError','OSError','FileNotFoundError','TimeoutError','CalledProcessError','ConnectionError','PermissionError'}:
+                      kinds.append(kind)
+          if kinds:
+              receipt['technical_error_types'] = sorted(set(kinds))
           if grade.is_file():
               raw=grade.read_bytes()
               c=json.loads(raw)
