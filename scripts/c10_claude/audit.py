@@ -13,7 +13,10 @@ def read(path):return json.loads(path.read_bytes())
 
 
 def rows(path):
-    return [json.loads(line) for line in path.open()] if path.exists() else []
+    if not path.exists():
+        return []
+    with path.open() as stream:
+        return [json.loads(line) for line in stream]
 
 
 def audit(run):
@@ -26,19 +29,26 @@ def audit(run):
     failures=[];trace_hashes=[]; seen_receipts=Counter()
     prompts={s:(trace/f'prompt-{s}.txt').read_text() for s in range(1,6)}
     for file in sorted(trace.glob('api-*.json')):
-        r=read(file);req=r['request']; stage=r['turn']
+        r=read(file);stage=r['turn']
         seen_receipts[stage]+=1
+        trace_hashes.append({'file':file.name,'sha256':sha(file)})
+        req=r.get('request')
+        if req is None:
+            if r.get('status') == 200 or 'response' in r:
+                raise ValueError('successful provider receipt has no upstream request')
+            failures.append({'n':r['n'],'turn':stage,'status':r.get('status'),
+                             'kind':r.get('failure_kind','request not forwarded')})
+            continue
         if req['model']!=expected_model or any(t['function']['name']!=TOOL for t in req.get('tools',[])):raise ValueError('unexpected upstream tool or model')
         serialized=json.dumps(req,ensure_ascii=False)
         if any(m in serialized for m in MARKERS):raise ValueError('private marker in upstream input')
-        trace_hashes.append({'file':file.name,'sha256':sha(file)})
         if 'response' not in r:
             failures.append({'n':r['n'],'turn':r['turn'],'status':r.get('status'),'kind':r.get('failure_kind','missing receipt')});continue
         if r['response']['model']!=expected_model:raise ValueError('provider identity changed')
         if any(m.get('role')=='user' and m.get('content')==prompts[stage] for m in req['messages']):
             seen_orders.add(stage)
         usage[stage].append(r['response']['usage'])
-        for tool in r['response']['choices'][0]['message'].get('tool_calls',[]):
+        for tool in (r['response']['choices'][0]['message'].get('tool_calls') or []):
             f=tool['function']
             if f['name']!=TOOL or tool['id'] in upstream_calls[stage]:raise ValueError('unexpected or duplicate provider tool')
             upstream_calls[stage][tool['id']]=json.loads(f['arguments'])
@@ -84,9 +94,11 @@ def audit(run):
         if sha(run/'artifacts'/(shift['source']+'.tar.gz'))!=shift['source']:raise ValueError('source changed')
         if shift['binary'] and tree_hash(run/f'releases/r{s}')!=shift['binary']:raise ValueError('binary changed')
         use=usage[s]
+        cached=[(u.get('prompt_tokens_details') or {}).get('cached_tokens') for u in use]
         report.append(dict(stage=s,requests=len(use),native_shell_requests=len(calls),executed=len(commands),rejected=rejected,
             nonzero=sum(r['exit']!=0 for r in commands),input=sum(u['prompt_tokens'] for u in use),
-            cached=sum(u['prompt_tokens_details']['cached_tokens'] for u in use),output=sum(u['completion_tokens'] for u in use),
+            cached=sum(n for n in cached if n is not None),cache_usage_receipts=sum(n is not None for n in cached),
+            output=sum(u['completion_tokens'] for u in use),
             max_input=max(u['prompt_tokens'] for u in use),native_compactions=len(compacts),summary=final[0],intermediate_statements=texts,
             source=shift['source'],binary=shift['binary']))
         for i,r in enumerate(commands,1):
