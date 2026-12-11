@@ -27,7 +27,8 @@ class Search:
                     depth=self.depth, nodes=self.nodes)
 
 
-def solve(raw, variant, *, disabled=(), permissive=False, max_depth=None, max_nodes=MAX_NODES, certify=False):
+def solve(raw, variant, *, disabled=(), permissive=False, max_depth=None, max_nodes=MAX_NODES, certify=False,
+          gameplay_facing=False):
     level = oracle.parse_level(raw)
     initial = oracle.Board(level.pieces)
     uses_move = any(p.text and p.kind == "move" for p in level.pieces)
@@ -67,7 +68,9 @@ def solve(raw, variant, *, disabled=(), permissive=False, max_depth=None, max_no
                 if len(edges) >= MAX_CERTIFICATE_EDGES:
                     return Search("certificate_limit", None, expanded)
                 frame = oracle.state(level, after, range(depth + 1))
-                edges.append({"actions": (*prefix, action), "hash": oracle.state_hash(frame)})
+                edges.append({"actions": (*prefix, action), "hash": oracle.state_hash(
+                    frame, keep_facing=uses_move or not gameplay_facing,
+                )})
             follow = key(after)
             if follow in parents or after.phase == "stalled":
                 continue
@@ -88,8 +91,8 @@ def level_identity(level):
     return parsed.grid, tuple(sorted((p.kind, p.text, p.row, p.col, p.direction) for p in parsed.pieces))
 
 
-def challenge(raw, variant):
-    full = solve(raw, variant, max_depth=35, certify=True)
+def challenge(raw, variant, *, gameplay_facing=False):
+    full = solve(raw, variant, max_depth=35, certify=True, gameplay_facing=gameplay_facing)
     row = dict(search=full.json(), ablations={}, permissive=None, quality=0.0, gate="depth",
                frames=[], branches=[], level=raw)
     if full.depth is None or full.depth < 10:

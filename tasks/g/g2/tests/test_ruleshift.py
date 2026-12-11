@@ -92,8 +92,11 @@ class RuleShiftTests(unittest.TestCase):
         after["entities"].reverse()
         after["muted"] = True
         self.assertEqual(oracle.state_hash(state), oracle.state_hash(after))
-        after["entities"][0]["col"] += 1
+        after["entities"][0]["dir"] = "up" if after["entities"][0]["dir"] != "up" else "down"
         self.assertNotEqual(oracle.state_hash(state), oracle.state_hash(after))
+        self.assertEqual(oracle.state_hash(state, keep_facing=False), oracle.state_hash(after, keep_facing=False))
+        after["entities"][0]["col"] += 1
+        self.assertNotEqual(oracle.state_hash(state, keep_facing=False), oracle.state_hash(after, keep_facing=False))
 
     def test_challenges_require_three_independently_ablated_groups(self):
         for variant in "AB":

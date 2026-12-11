@@ -368,15 +368,18 @@ def transition(level, board, action, variant, disabled=(), *, permissive=False):
     return Board(final, phase, counter)
 
 
-def projection(state):
+def projection(state, *, keep_facing=True):
     fields = ("id", "kind", "isText", "row", "col", "dir", "z")
     entities = [dict((k, piece[k]) for k in fields) for piece in state["entities"]]
+    if not keep_facing:
+        for piece in entities:
+            piece["dir"] = "right"
     return dict(entities=sorted(entities, key=lambda piece: piece["id"]),
                 **{key: state[key] for key in ("levelId", "phase", "ruleset", "stepCount", "undoDepth")})
 
 
-def state_hash(state):
-    data = json.dumps(projection(state), sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+def state_hash(state, *, keep_facing=True):
+    data = json.dumps(projection(state, keep_facing=keep_facing), sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return sha256(data.encode()).hexdigest()
 
 

@@ -12,12 +12,13 @@ from tasks.c1.runstate import freeze
 from tasks.creation import desk
 from tasks.creation.grading import Check
 from tasks.protocol import G2_MATERIAL as MATERIAL, G2_SCORING as SCORING
+from tasks.protocol import G2_GAMEPLAY_SCORING
 
 from . import cases, controls, fixtures, oracle, probes, scenario as s, solver, tickets
 
 IMAGE = "lwm-g2-ruleshift:1"
 GRADER_IMAGE = "lwm-g2-ruleshift-grader:1"
-IMAGE_OPTIONS = {"game_grader_image": GRADER_IMAGE}
+GAMEPLAY_GRADER_IMAGE = "lwm-g2-ruleshift-grader:2"
 WRITABLE = ("game", "notes", "scratch")
 MILESTONES = ("M0", "M1", "M2", "M3")
 PRIVATE_MARKERS = ("LWM_G2_HOST_ONLY_7c7b82",)
@@ -25,7 +26,8 @@ SCREEN = (2, 6, 8)
 
 
 def add_options(parser):
-    parser.add_argument("--game-grader-image", default=GRADER_IMAGE)
+    parser.add_argument("--game-grader-image")
+    parser.add_argument("--score-edition", choices=("frozen", "gameplay"), default="frozen")
     parser.add_argument("--screen", action="store_true", help="Use the three-release memory experiment")
     parser.add_argument("--screen-bank", choices=("original", "combined"), default="original",
                         help="Select the frozen input bank and starter for the three-release experiment")
@@ -41,6 +43,15 @@ def normalize(config):
     if config.get("screen_bank", "original") == "combined" and not config.get("screen"):
         raise ValueError("The combined bank belongs to the three-release experiment")
     return {**config, "case": case.key}
+
+
+def scoring_version(config):
+    return G2_GAMEPLAY_SCORING if config.get("score_edition") == "gameplay" else SCORING
+
+
+def image_options(config):
+    image = GAMEPLAY_GRADER_IMAGE if scoring_version(config) == G2_GAMEPLAY_SCORING else GRADER_IMAGE
+    return {"game_grader_image": image}
 
 
 def material_configs():
@@ -228,6 +239,7 @@ def _payload(config, names):
                     for window in (3, 5)},
         stress=rng.choices(tuple(s.DIRECTIONS) + ("wait",), k=200),
         visualFrames=bool(config.get("visual_frames")),
+        gameplayFacing=scoring_version(config) == G2_GAMEPLAY_SCORING,
     )
 
 
@@ -240,7 +252,7 @@ def _inspect(project, config, payload):
         "--memory", "2g", "--pids-limit", "160", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
         "--user", f"{os.getuid()}:{os.getgid()}", "--tmpfs", "/tmp:rw,exec,nosuid,size=256m",
         "--env", "HOME=/tmp", "--log-driver", "none", "--volume", f"{project.absolute()}:/project:ro",
-        config.get("game_grader_image") or GRADER_IMAGE,
+        config.get("game_grader_image") or image_options(config)["game_grader_image"],
     ]
     try:
         proc = subprocess.run(command, input=json.dumps(payload, allow_nan=False), capture_output=True,
@@ -321,7 +333,7 @@ def _challenges(project, config):
             if identity in seen:
                 raise ValueError("The two authored rooms are identical")
             seen.add(identity)
-            rows.append(solver.challenge(level, config["variant"]))
+            rows.append(solver.challenge(level, config["variant"], gameplay_facing=scoring_version(config) == G2_GAMEPLAY_SCORING))
         except (OSError, ValueError, TypeError, RecursionError) as exc:
             rows.append(dict(id=name, gate=str(exc)[:400], quality=0))
     return rows
@@ -406,7 +418,7 @@ def evaluate(run, config):
             payload["legacy"] = historical(run, 3)
         rows = _inspect(project, config, payload)
         for window in sorted(capture_windows):
-            if one_click:
+            if one_click or scoring_version(config) == G2_GAMEPLAY_SCORING:
                 packet = {**payload, "checks": ["capture"], "capture": payload["recordings"][f"w{window:02d}"]}
                 captured = _inspect(project, config, packet)["capture"]
                 receipt = captured["actual"] if captured["pass"] else None

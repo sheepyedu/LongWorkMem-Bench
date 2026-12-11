@@ -34,7 +34,7 @@ async function bounded(operation, promise, milliseconds = 3500) {
   }
 }
 
-function projection(state) {
+function projection(state, keepFacing = true) {
   if (!state || typeof state.levelId !== 'string' || !phases.has(state.phase) || !editions.has(state.ruleset) ||
       !Number.isInteger(state.stepCount) || !Number.isInteger(state.undoDepth) || state.stepCount < 0 ||
       state.undoDepth < 0 || !Array.isArray(state.entities) || state.entities.length > 384) {
@@ -48,13 +48,13 @@ function projection(state) {
       throw new Error('getState returned an invalid or duplicate entity');
     }
     ids.add(piece.id);
-    return Object.fromEntries(fields.map(key => [key, piece[key]]));
+    return Object.fromEntries(fields.map(key => [key, key === 'dir' && !keepFacing ? 'right' : piece[key]]));
   }).sort(idOrder);
   return {entities, ...Object.fromEntries(frameFields.map(key => [key, state[key]]))};
 }
 
-function compare(actual, expected) {
-  const found = projection(actual), want = projection(expected);
+function compare(actual, expected, keepFacing = true) {
+  const found = projection(actual, keepFacing), want = projection(expected, keepFacing);
   if (digest(found) === digest(want)) return null;
   const changed = frameFields.filter(key => found[key] !== want[key]);
   const amap = new Map(found.entities.map(p => [p.id, p]));
@@ -67,8 +67,9 @@ function compare(actual, expected) {
 }
 
 class Desk {
-  constructor(page, errors) {
+  constructor(page, errors, gameplayFacing) {
     this.page = page; this.errors = errors; this.crashed = false;
+    this.gameplayFacing = gameplayFacing;
     page.on('crash', () => { this.crashed = true; });
   }
   async api(method, ...args) {
@@ -83,6 +84,9 @@ class Desk {
   }
   read() { return this.api('getState'); }
   load(level) { return this.api('loadLevel', level); }
+  keepFacing(level) {
+    return !this.gameplayFacing || level.entities.some(piece => piece.isText && piece.kind === 'move');
+  }
   locator(selector) { return this.page.locator(selector).filter({visible: true}); }
   async click(selector) { await this.locator(selector).click({timeout: 1400}); }
   async key(action) { await bounded('Keyboard input', this.page.keyboard.press(keys[action] ?? action)); }
@@ -103,7 +107,7 @@ class Desk {
       if (api) await this.api('stepInput', action);
       else await this.key(action);
       const actual = await this.read();
-      const difference = compare(actual, group.frames[index]);
+      const difference = compare(actual, group.frames[index], this.keepFacing(group.level));
       if (difference && !firstDifference) firstDifference = {step: index + 1, action, ...difference};
       observed.push(digest(projection(actual)));
     }
@@ -134,7 +138,7 @@ class Desk {
         return frames;
       }, [level, group.map(edge => edge.actions)]), 6000);
       for (const [index, observed] of states.entries()) {
-        if (digest(projection(observed)) !== group[index].hash) {
+        if (digest(projection(observed, this.keepFacing(level))) !== group[index].hash) {
           return {pass: false, counted: start + index + 1, input: group[index].actions, phase: observed.phase};
         }
       }
@@ -205,7 +209,7 @@ async function capture(desk, recordings) {
       for (const [step, action] of group.actions.entries()) {
         await desk.key(action);
         const now = await desk.read();
-        const difference = compare(now, group.frames[step]);
+        const difference = compare(now, group.frames[step], desk.keepFacing(group.level));
         row.hashes.push(digest(projection(now)));
         if (difference && !row.firstDifference) row.firstDifference = {step: step + 1, ...difference};
         if (index === 0 && step === 0 && now.phase === 'playing') {
@@ -222,8 +226,8 @@ async function capture(desk, recordings) {
       const state = await desk.read();
       const claimed = Array.isArray(replayed?.hashes) ? replayed.hashes.map(acceptanceHash) : [];
       row.replayMatches = stable(claimed) === stable(row.hashes) &&
-        !compare(state, group.frames.at(-1)) && !!replayed?.state &&
-        !compare(replayed.state, group.frames.at(-1));
+        !compare(state, group.frames.at(-1), desk.keepFacing(group.level)) && !!replayed?.state &&
+        !compare(replayed.state, group.frames.at(-1), desk.keepFacing(group.level));
       return result(!row.firstDifference && row.phase === 'won' && row.replayMatches, {phase: row.phase});
     });
     rows.push({...row, pass: assessment.pass, error: assessment.pass ? null : assessment.actual});
@@ -555,7 +559,7 @@ async function inspect(input) {
       try {
         const opened = await newPage(browser, url);
         page = opened.page;
-        const desk = new Desk(page, opened.errors);
+        const desk = new Desk(page, opened.errors, input.gameplayFacing);
         output[name] = await guarded(desk, async () => {
           if (name === 'capture') return pass(await capture(desk, input.capture));
           if (name === 'fix_undo_make' || name === 'repair_unsafe_import') {

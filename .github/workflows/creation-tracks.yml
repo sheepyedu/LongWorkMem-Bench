@@ -73,8 +73,9 @@ jobs:
             -o "$build/playwright-core-1.58.2.tgz"
           docker pull mcr.microsoft.com/playwright:v1.58.2-noble
           docker build --network none --target participant -t lwm-g2-ruleshift:1 "$build"
-          docker build --network none --target grader -t lwm-g2-ruleshift-grader:1 "$build"
+          docker build --network none --target grader -t lwm-g2-ruleshift-grader:1 -t lwm-g2-ruleshift-grader:2 "$build"
       - run: python -m tasks.g.g2.acceptance "$RUNNER_TEMP/ruleshift-acceptance" --jobs 3
+      - run: python -m tasks.g.g2.acceptance "$RUNNER_TEMP/ruleshift-gameplay" --score-edition gameplay --jobs 3
   blender:
     runs-on: ubuntu-latest
     timeout-minutes: 40
