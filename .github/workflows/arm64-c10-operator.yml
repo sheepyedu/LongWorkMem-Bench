@@ -1,4 +1,4 @@
-name: Commercial Train native ARM64 trial 01
+name: Commercial Train native ARM64 trial 01 attempt 02
 on:
   pull_request:
     paths:
@@ -33,3 +33,10 @@ jobs:
           retention-days: 1
       - name: Execute Commercial Train and return the verified receipt
         run: bash operator/.github/scripts/commerce-train/run-worker.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c10-review-receipt
+          path: ${{ runner.temp }}/lwm-c10/receipt.json
+          retention-days: 7
+          if-no-files-found: ignore
