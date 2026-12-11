@@ -70,13 +70,15 @@ def _isolation(folder):
     reply = live.execute(run, suite, desk.config_of(manifest), """
         set -eu
         test -r input/ticket.md
-        ! touch input/write-test 2>/dev/null
+        if touch input/write-test 2>/dev/null; then exit 14; fi
         test ! -e /var/run/docker.sock
         test ! -e /workspace/../host-canary
         test ! -e /opt/ruleshift/inspect.cjs
         test ! -e /project
         test ! -e /root/.codex/auth.json
         test -z "${CREATION_UPSTREAM_KEY:-}"
+        test -z "${OPENAI_API_KEY:-}${ANTHROPIC_API_KEY:-}${DEEPSEEK_API_KEY:-}"
+        test "$(awk -F: 'NR > 2 {gsub(/ /, "", $1); print $1}' /proc/net/dev)" = lo
         grep -E '^(CapEff|CapBnd|NoNewPrivs):' /proc/self/status
         test "$(grep '^CapEff:' /proc/self/status | tr -dc '0-9a-f' | tail -c 16)" = 0000000000000000
         printf '%s\n' workspace-isolated
