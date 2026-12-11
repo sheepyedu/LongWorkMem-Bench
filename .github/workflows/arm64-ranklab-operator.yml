@@ -1,4 +1,4 @@
-name: RankLab native ARM64 trial 02
+name: RankLab native ARM64 trial-02 independent
 on:
   pull_request:
     paths:
