@@ -2,8 +2,9 @@
 
 import argparse
 import csv
+import os
 from pathlib import Path
-from shutil import copytree
+from shutil import copy2, copytree
 
 from tasks.creation import desk
 from tasks.creation.grading import grade
@@ -18,6 +19,14 @@ def awards(run):
                 for row in csv.DictReader(stream) if float(row["weight"])}
 
 
+def copy_trace_file(source, destination):
+    try:
+        os.link(source, destination)
+    except OSError:
+        return copy2(source, destination)
+    return destination
+
+
 def regrade(source, destination, grader=GAMEPLAY_GRADER_IMAGE):
     original = desk.load(source, "g2")
     if original["status"] != "complete":
@@ -25,7 +34,10 @@ def regrade(source, destination, grader=GAMEPLAY_GRADER_IMAGE):
     desk.verify(source, original)
     original_grade = desk.read(source / "grade.json")
     before = awards(source)
-    copytree(source, destination, symlinks=True)
+    copytree(source, destination, symlinks=True,
+             ignore=lambda root, _: ["trace"] if Path(root) == source else [])
+    # The evaluator reads the sealed native trace and writes its reports alongside it.
+    copytree(source / "trace", destination / "trace", symlinks=True, copy_function=copy_trace_file)
     manifest = desk.read(destination / "manifest.json")
     manifest["as_run_scoring"] = {
         "version": manifest["scoring_version"], "image": manifest["config"]["game_grader_image"],
