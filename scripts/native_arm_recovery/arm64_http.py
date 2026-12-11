@@ -74,6 +74,9 @@ C10_COUNTERS = {"frozen_stages": 5, "built_stages": 5, "api_requests": 1_000_000
 
 
 def valid_progress(body, trial, task):
+    if task == "C9":
+        from c9_progress import valid_progress as valid_c9_progress
+        return valid_c9_progress(body, trial)
     if task == "C7":
         legacy={"trial", "phase", *RANKLAB_COUNTERS}
         fields=set(body)
