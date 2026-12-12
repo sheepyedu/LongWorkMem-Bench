@@ -45,6 +45,25 @@ def results(path):
         ]
 
 
+def verify_points(grade, isolated):
+    # The creation harness only issues a total for complete campaigns.
+    # An isolated W08 is a scoped observation with nine unreached windows.
+    if not grade["scope_complete"] or grade["terminal_status"] != "complete":
+        raise ValueError("Incomplete or invalid evidence")
+    if isolated:
+        if (
+            grade["total"] is not None
+            or grade["observed_possible_points"] != 14
+            or grade["unreached_windows"]
+            != [f"W{i:02}" for i in range(1, 11) if i != 8]
+        ):
+            raise ValueError("Unexpected W08 scope")
+        return grade["observed_points"]
+    if not grade["valid"]:
+        raise ValueError("Invalid full release")
+    return grade["total"]
+
+
 def check(job):
     root, case, mode, variant = job
     name = f"g1-{case}-{mode}-{variant}"
@@ -72,7 +91,9 @@ def check(job):
     with desk.lock(docker):
         grade = run.finish(docker, manifest, run.play(docker, manifest, submit))
     middle = time.monotonic()
-    print(name, "docker", grade["total"], round(middle - start, 2), flush=True)
+    print(
+        name, "docker", grade["observed_points"], round(middle - start, 2), flush=True
+    )
     shutil.copytree(docker, host, symlinks=True)
     # Regenerate evidence so a missing local response cannot inherit a pass.
     for artifact in ("grade.json", "checks.csv", "audit.json"):
@@ -96,12 +117,17 @@ def check(job):
         local = grading.grade(host)
     end = time.monotonic()
     rows = results(docker)
-    print(name, "host", local["total"], round(end - middle, 2), len(rows), flush=True)
+    print(
+        name,
+        "host",
+        local["observed_points"],
+        round(end - middle, 2),
+        len(rows),
+        flush=True,
+    )
     if (
-        not grade["valid"]
-        or not local["valid"]
-        or grade["total"] != target
-        or local["total"] != target
+        verify_points(grade, isolated) != target
+        or verify_points(local, isolated) != target
         or not rows
         or rows != results(host)
         or any(r[2] != "pass" for r in rows)
@@ -112,6 +138,8 @@ def check(job):
         mode=mode,
         variant=variant,
         docker=grade["total"],
+        observed_points=grade["observed_points"],
+        observed_possible_points=grade["observed_possible_points"],
         host=local["total"],
         dimensions=grade["dimensions"],
         checks=len(rows),
@@ -139,7 +167,7 @@ def matrix(root):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
-    parser.add_argument("--workers", type=int, default=2)
+    parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
     root = args.root.resolve()
     root.mkdir(parents=True, exist_ok=False)
