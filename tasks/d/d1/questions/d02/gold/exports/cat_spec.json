@@ -1,0 +1,121 @@
+{
+  "title": "Earl Grey • Four O’Clock",
+  "task": "D02",
+  "root": "cat__root",
+  "glb": "exports/cat.glb",
+  "units": "m",
+  "forward": "-Y in Blender",
+  "meshes": [
+    "cat__root__bail",
+    "cat__root__bell",
+    "cat__root__bell_keyhole",
+    "cat__root__bell_slot",
+    "cat__root__body",
+    "cat__root__brow_l0",
+    "cat__root__brow_l1",
+    "cat__root__brow_r0",
+    "cat__root__brow_r1",
+    "cat__root__chin",
+    "cat__root__collar",
+    "cat__root__ear_l",
+    "cat__root__ear_r",
+    "cat__root__eye_l",
+    "cat__root__eye_r",
+    "cat__root__head",
+    "cat__root__lid_l",
+    "cat__root__lid_r",
+    "cat__root__muzzle_l",
+    "cat__root__muzzle_r",
+    "cat__root__nose",
+    "cat__root__nostril_l",
+    "cat__root__nostril_r",
+    "cat__root__paw_bl",
+    "cat__root__paw_br",
+    "cat__root__paw_fl",
+    "cat__root__paw_fr",
+    "cat__root__smile_l",
+    "cat__root__smile_r",
+    "cat__root__spark_l",
+    "cat__root__spark_r",
+    "cat__root__sun_l",
+    "cat__root__sun_r",
+    "cat__root__tail",
+    "cat__root__whisker_l0",
+    "cat__root__whisker_l1",
+    "cat__root__whisker_l2",
+    "cat__root__whisker_l3",
+    "cat__root__whisker_l4",
+    "cat__root__whisker_r0",
+    "cat__root__whisker_r1",
+    "cat__root__whisker_r2",
+    "cat__root__whisker_r3",
+    "cat__root__whisker_r4"
+  ],
+  "bones": [
+    "hips",
+    "spine",
+    "chest",
+    "neck",
+    "head",
+    "ear.l",
+    "ear.r",
+    "bell",
+    "shoulder.l",
+    "reach.l",
+    "mitt.l",
+    "shoulder.r",
+    "reach.r",
+    "mitt.r",
+    "tail",
+    "tail.02",
+    "tail.03",
+    "tail.04",
+    "tail.05",
+    "haunch.l",
+    "hock.l",
+    "foot.l",
+    "haunch.r",
+    "hock.r",
+    "foot.r"
+  ],
+  "actions": [
+    "Loaf",
+    "Teatime"
+  ],
+  "expression": "Slow Blink",
+  "blend_control": "cat__root__rig[\"Slow Blink\"]",
+  "glb_morphs": "Set Slow Blink on both eyes, their upper lids and the four highlights together.",
+  "mat_included": false,
+  "hair": "Native strand layers are in the .blend. The GLB carries the UV coat and morphs.",
+  "textures": {
+    "Mask": [
+      1536,
+      896
+    ],
+    "Saddle": [
+      1024,
+      768
+    ],
+    "Lynx": [
+      512,
+      512
+    ],
+    "Boot": [
+      512,
+      512
+    ],
+    "Brush": [
+      768,
+      1024
+    ],
+    "Cheek": [
+      512,
+      384
+    ],
+    "Iris": [
+      1024,
+      384
+    ]
+  },
+  "strand_count": 111305
+}

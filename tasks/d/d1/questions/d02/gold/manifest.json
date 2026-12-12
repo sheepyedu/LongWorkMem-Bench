@@ -1,0 +1,257 @@
+{
+  "build_revision": "c13297da3ad5105f21dc8935cca9a4fd27b36f6c",
+  "case": "d02",
+  "coat_comparison": {
+    "alpha_above": 250,
+    "pixels": 159160,
+    "rgb_mae_8bit": [
+      0.015054033676803217,
+      0.013238250816788137,
+      0.01399849208343805
+    ]
+  },
+  "files": {
+    "atelier.py": {
+      "bytes": 62777,
+      "sha256": "161aa6665f5830f91c146df324a1e4296103fe77e2b232ee3206371498505e1a"
+    },
+    "comparison/glb.png": {
+      "bytes": 686454,
+      "sha256": "b39bf621abf9186148963a331d426601cc6941744d89045b4eb40251f662ce67"
+    },
+    "comparison/paint.png": {
+      "bytes": 686755,
+      "sha256": "2ec999b75cb8a67f1970bc2d1495aca8d4a6a74434fe807518a3d8464330a754"
+    },
+    "comparison/white.png": {
+      "bytes": 628238,
+      "sha256": "e05e8800c34efc7d5e44993886ab7926d15dfc10cbac4ea65cb4d92bed1c522e"
+    },
+    "exports/cat.glb": {
+      "bytes": 6236164,
+      "sha256": "5552396b808ba44f9854b83cbcdd00ca95481d7828896eec336d3843427a040a"
+    },
+    "exports/cat_spec.json": {
+      "bytes": 2388,
+      "sha256": "246d21ab37b3a93278f528aaa345d3bee77c6403297a763854db03bb274c1800"
+    },
+    "gallery/blink.png": {
+      "bytes": 1112569,
+      "sha256": "ffbad6a9e84864d23f3efb375061018be780ebdb466aeca797aff6cf22446cbf"
+    },
+    "gallery/brass.png": {
+      "bytes": 1261183,
+      "sha256": "9ee90241b8925e2cf2f880d803f74871424e2053541b420c09b7d062530861dc"
+    },
+    "gallery/call.png": {
+      "bytes": 1187155,
+      "sha256": "dbf184c2387a3d06482a213e607c63c58ef4edac2b08464634df34bb521a9286"
+    },
+    "gallery/loaf.png": {
+      "bytes": 1144052,
+      "sha256": "b8c6486729737d11a3b22c2dbdf2fd25148459505cd8d3ef6ba3f2f2d1502238"
+    },
+    "gallery/mittens.png": {
+      "bytes": 1419539,
+      "sha256": "f23f04ed0c77ec0cceedec6bd008a5ab70b529355fca78afbc2955af1ac21cfa"
+    },
+    "gallery/patisserie.png": {
+      "bytes": 1094410,
+      "sha256": "cf8a149734d0636ebf2c737c48af636bb677f63b6469f31fc8ad88ec12242fa3"
+    },
+    "gallery/plume.png": {
+      "bytes": 1222617,
+      "sha256": "90dd52c8d8faecc329282de1e4eaf05e56d6001fa6cfb6b0e940bb4974af1133"
+    },
+    "gallery/porcelain.png": {
+      "bytes": 1092458,
+      "sha256": "29f5e6fbfa1be9fc17597965d17b37c1bada833b26136e6f2a33000a9d8dbb08"
+    },
+    "gallery/portrait.png": {
+      "bytes": 1198122,
+      "sha256": "67a4eecb43dbe33757b6ce3d1e1890fcf0ef5ab4702dfbc180d46a0d7cf4be38"
+    },
+    "gallery/profile.png": {
+      "bytes": 1158788,
+      "sha256": "0bece20cbccdf8f1545bba81e81212aa73d06f4119917ff84fe2e0accff48608"
+    },
+    "gallery/salon.png": {
+      "bytes": 1156959,
+      "sha256": "d80283868eab0d4d5b47fbec09f2161284cb91d76b5dd947df1e16c6194ae862"
+    },
+    "gallery/zenith.png": {
+      "bytes": 1222550,
+      "sha256": "09f91f599a22aad23aca7a5a5f2cfb79c69ec9a56052babae76235d338613e94"
+    },
+    "history/cat_v1.blend": {
+      "bytes": 5987940,
+      "sha256": "72c916ae2859cbbb4e002686b858f209955aab4be108e0d12405516d30dd4d4b"
+    },
+    "history/cat_white.blend": {
+      "bytes": 172821,
+      "sha256": "d4dde9709399db7c20d6a4734c8d036875828bf24aaecaf9c00f01b7184a058d"
+    },
+    "package.py": {
+      "bytes": 13948,
+      "sha256": "e5509084617278051a5086f6eb2da4d2f9874994f4605d7ac6b0c8c90410734f"
+    },
+    "plates.py": {
+      "bytes": 9252,
+      "sha256": "25e4de753552b18096beb7550ff3e0470f67aa2141054e20a3b352fc8c830b23"
+    },
+    "previews/view-00.png": {
+      "bytes": 789822,
+      "sha256": "9fd862e223724fc698f73d8a81a7b31d17f916710d6494e5e7e7328abbf168d2"
+    },
+    "previews/view-01.png": {
+      "bytes": 809204,
+      "sha256": "79c9d77034e77395310d79c48a5ced1d7aad73f8c5c052dcdac0605299a5231c"
+    },
+    "previews/view-02.png": {
+      "bytes": 816348,
+      "sha256": "1944bbf54c689968da6abb023d210a6ec9eba6b6e64ff667f32136ffc839407e"
+    },
+    "previews/view-03.png": {
+      "bytes": 826401,
+      "sha256": "359f8402bf7c50736f1a571a510e26bd186c55d4cd19810eeca5c3f98dc0bc21"
+    },
+    "previews/view-04.png": {
+      "bytes": 807021,
+      "sha256": "197a17562f75b6258303838bca0745768d78a0bc44e65ad329bea54239179ddd"
+    },
+    "previews/view-05.png": {
+      "bytes": 883827,
+      "sha256": "e103d48fa27590ddfb4866b6ddc1610abcd83feb9637e75fff3e3f5cac6060d9"
+    },
+    "previews/view-06.png": {
+      "bytes": 890370,
+      "sha256": "0b6b368bf037e54eb2e59304f4cfd372de9ce2251e23fb7e46561786331c0743"
+    },
+    "previews/view-07.png": {
+      "bytes": 877880,
+      "sha256": "82716386cb34cee16423df032e176f546175517c7cf3a26d8df8e7af9849308a"
+    },
+    "replay.py": {
+      "bytes": 6431,
+      "sha256": "e2a2df899e1f095dba9d47e95c9fe20a65fe2bd4a277ec2785acd29be445d1e0"
+    },
+    "reproduce.py": {
+      "bytes": 4552,
+      "sha256": "863318169ee66324b97b8b72db0b53512a26cec9aa2795177d4aaf1105a1acf7"
+    },
+    "roundtrip.py": {
+      "bytes": 6229,
+      "sha256": "bb7e257addd90853e64acddada49ef912781f3f1d446fa17b3de704b8c8317d9"
+    },
+    "scene/scene.blend": {
+      "bytes": 15450688,
+      "sha256": "0dc74f6cd4b57d36e9cc3c2966feec1c9231ee635c97eeb6681cd658ee2966ff"
+    },
+    "stages.py": {
+      "bytes": 3267,
+      "sha256": "ce01016da0f90b1d9e7c1934311ba451555a886df22a27acdda39e47359e65a7"
+    },
+    "validation/checks.csv": {
+      "bytes": 7089,
+      "sha256": "b3565bff24d23785b156fee44e1e8a7e5b9eb78cc69cf1c6ee1a99f65fe81079"
+    },
+    "validation/clearance.json": {
+      "bytes": 75408,
+      "sha256": "0143ef0501d666f9e9d3f1d32f994f7f4ed538922d2e7688cae2d4dc5721d243"
+    },
+    "validation/fit.json": {
+      "bytes": 8361,
+      "sha256": "acf3d351e1e2520e8da7dfa5a8844dcc9b5d15cb2044567c6f9e71aa6ce7eaae"
+    },
+    "validation/grade.json": {
+      "bytes": 1686,
+      "sha256": "40a3d706ebae149e0ffe302918eacacf3f7c36ec29bf3f13da093ae9d314e406"
+    },
+    "validation/provenance.json": {
+      "bytes": 414,
+      "sha256": "7fc41a2b97537bd1cea678fff6f5a47976099a16d60d8336bed0df435a989784"
+    },
+    "validation/redraw.json": {
+      "bytes": 1707,
+      "sha256": "5c8fa088047b9192cda3f07c960fc6bd4f59e316cc4c9fa65711eb44af3fbbcf"
+    },
+    "validation/replay.json": {
+      "bytes": 771,
+      "sha256": "de6aaa5d309c1b4462eb8e9b20e4047513de659b438f32e988cb14b8fda06bcb"
+    },
+    "validation/roundtrip.json": {
+      "bytes": 11510,
+      "sha256": "2880f2bd24bcafe80615b2eae19c3693321367eababb706b2e771442513ad108"
+    }
+  },
+  "glb": {
+    "actions": [
+      "Loaf",
+      "Teatime"
+    ],
+    "blink_morphs": [
+      "cat__root__eye_l • shell",
+      "cat__root__eye_r • shell",
+      "cat__root__lid_l • shell",
+      "cat__root__lid_r • shell",
+      "cat__root__spark_l • shell",
+      "cat__root__spark_r • shell",
+      "cat__root__sun_l • shell",
+      "cat__root__sun_r • shell"
+    ],
+    "bones": 25,
+    "meshes": 44,
+    "texture_sha256": [
+      "0723ad81fe6900d2e2710dff4be66e3ec9ce5c3d7a632ea3f19899ab80ac4798",
+      "0b14b9cd8ea3e040fb9ad031cf6a31f226fb3a468666aa75c207c6fc7a240e5e",
+      "38b297111ae065ce2b0eabbfa7df7818ca1986365dea57f85515467227d8866b",
+      "503d41dbbfef75efe2addbcdcb39c14f15a7c92c7aec9d5c895cecf73294ea21",
+      "50a9a5f0fa8399ed5263628a08d4a0e6d0db04286c39db2e5948ccb25ae5e756",
+      "593febb892efbfaf802360804ae1338afbfd704e3eff666b55de023cc776c5be",
+      "699dd15fd0ce759acefda1bc443dd786cde4bb7e81076b146232187cba619584",
+      "846214f9c98610ebfc27fad548f7c44f9f74af3b13478b2504b015730ecc0733",
+      "9169d994c7de8448e856ee0c1eedb2eb9168ece58b5e7222673a00db8971553c",
+      "d46dc41a0ae2e6a2fde553316e7412ef3c0e1e14ded881a7a9bc6947ee230718",
+      "e3526b62c2cb8caa5e2e8496d1e9064a508f200ac79b4d258d22a5b5df08fe45",
+      "e723e8ae2e422b03dad651584a7b5358f4a9268d18bc3555382cc6603c7b52bf",
+      "f55c954859fb33bf50a8bab311f9e9c2101e67d44cc229a32c6277d4f5648a52"
+    ],
+    "triangles": 7938
+  },
+  "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+  "material": "cat-pipeline-en/1",
+  "scoring": "d1-score/1",
+  "seals": [
+    {
+      "evidence_tree_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "prompt_hash": "sha256:a10e6e5e5306107cd7f7e782876ba33ce11c00b6cb4aa3121a773c38e0a78ed0",
+      "snapshot_tree_hash": "sha256:7ddd4a8e439cecdc7d6a33db9a15032e465d6e74e37f9f5ea83dea3212c0c739",
+      "window": "W01"
+    },
+    {
+      "evidence_tree_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "prompt_hash": "sha256:c339d02b5ce5d8b01fd01dad42bd53100d12ca3395ed62e4a8b93f0886329dc5",
+      "snapshot_tree_hash": "sha256:929c7c15eae6ded58e1c7a3ce088879c32ae8c6d397f3424ff942ce1112d9afc",
+      "window": "W02"
+    },
+    {
+      "evidence_tree_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "prompt_hash": "sha256:f62859332fc29f476894e261c8184e4b5e4238fab5454c5541dc6a12841ab4a7",
+      "snapshot_tree_hash": "sha256:ab6df2f85e13a887f8348ad9acd459dac85fc5b341aee708a661c8ea3124e8a3",
+      "window": "W03"
+    },
+    {
+      "evidence_tree_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "prompt_hash": "sha256:d97d55792216f56361ee36e50a9d42a6d61245bf5183494b4f7f30bdba23f106",
+      "snapshot_tree_hash": "sha256:dbe1913777806d06a166cf571b06cf4b58e5d4bdb4ea8b0bfc11d52b500dd164",
+      "window": "W04"
+    },
+    {
+      "evidence_tree_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "prompt_hash": "sha256:04d56ea74ba5f38221590d9fb60486fbb798ede0a6c4f18b0a1a8f1828d2d9d8",
+      "snapshot_tree_hash": "sha256:486e02a78449b4ee15c7578e969491a9aaebee3d40bd66d7053fb919049b6f0c",
+      "window": "W05"
+    }
+  ],
+  "title": "Earl Grey • Four O’Clock"
+}
