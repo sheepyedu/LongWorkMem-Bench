@@ -189,6 +189,7 @@ def mesh_record(o, graph, ids):
             )
             mats.append(
                 dict(
+                    slot=k,
                     id=ids[mat.as_pointer()],
                     name=mat.name,
                     area=round(share, 6),
@@ -224,6 +225,14 @@ def mesh_record(o, graph, ids):
         mesh_id=o.data.name,
         volume=round(float(item["volume"]), 8),
     )
+    if o.name == ROOT + "__bodice":
+        # Match the signed panel even if metal edging has been joined to it.
+        # Preserve face multiplicity and world geometry independently of index order.
+        points = np.rint(v * 100000).astype(np.int64).tolist()
+        keep["panel"] = [
+            [digest(sorted(points[j] for j in face.vertices)), face.material_index]
+            for face in mesh.polygons
+        ]
     return keep, (v, f)
 
 
@@ -323,8 +332,7 @@ def rig_info(rig, objs, graph):
                             )
                             < 0.6
                         ):
-                            moved[role] = name
-                            break
+                            moved.setdefault(role, []).append(name)
             finally:
                 b.matrix_basis = old
                 bpy.context.view_layer.update()
@@ -388,12 +396,28 @@ def inspect_pose(rig, objs, graph, imported):
     if "body" in objs and "underskirt" in objs:
         skirt = vertices(objs["underskirt"], graph)
         body = vertices(objs["body"], graph)
+        mesh = objs["body"].evaluated_get(graph).data
+        groups = objs["body"].vertex_groups
+
+        # The commissioned body includes both arms and legs. Keep unlabelled
+        # vertices, excluding only positive upper-limb assignments.
+        def upper_limb(v):
+            g = max(v.groups, key=lambda group: group.weight, default=None)
+            if not g or g.group >= len(groups) or g.weight <= 0:
+                return False
+            return bool(
+                re.search(
+                    "arm|hand|finger|wrist|thumb|palm", groups[g.group].name, re.I
+                )
+            )
+
+        mask = np.array([not upper_limb(v) for v in mesh.vertices], dtype=bool)
         others = [
             vertices(o, graph)
             for k, o in objs.items()
             if re.search("leg|thigh|calf|shin", k, re.I)
         ]
-        legs = np.vstack([body, *others])
+        legs = np.vstack([body[mask], *others])
         low, high = skirt[:, 2].min(), skirt[:, 2].max()
         clear = True
         for z in np.linspace(low + 0.02, high - 0.05, 10):
@@ -419,6 +443,10 @@ def inspect_pose(rig, objs, graph, imported):
             if k != "body" and not re.search("leg|thigh|calf|shin", k, re.I):
                 continue
             v, f = surface(o)
+            if k == "body" and len(f):
+                f = f[mask[f].any(axis=1)]
+            if not len(f):
+                continue
             f = f[v[f, 2].max(axis=1) < min(0.83, high - 0.025)]
             if len(f):
                 # A closed volume can include an end cap at the hem. Only side exits count.
@@ -447,7 +475,26 @@ def inspect_pose(rig, objs, graph, imported):
     )
 
 
-def examine(imported):
+def import_names(file):
+    """Resolve Blender's split of animated skin nodes by unique GLB mesh name."""
+    import struct
+    from collections import defaultdict
+
+    with open(file, "rb") as stream:
+        stream.seek(12)
+        size = struct.unpack("<I", stream.read(4))[0]
+        stream.read(4)
+        doc = json.loads(stream.read(size))
+    aliases = defaultdict(list)
+    for node in doc["nodes"]:
+        if "mesh" in node and "skin" in node:
+            mesh = doc["meshes"][node["mesh"]]
+            if "weights" in mesh and mesh.get("name") and node.get("name"):
+                aliases[mesh["name"]].append(node["name"])
+    return {key: values[0] for key, values in aliases.items() if len(values) == 1}
+
+
+def examine(imported, aliases):
     scene = bpy.context.scene
     rigs = [o for o in scene.objects if o.type == "ARMATURE"]
     rig = rigs[0] if len(rigs) == 1 else None
@@ -476,7 +523,10 @@ def examine(imported):
             and not o.find_armature()
         ):
             continue
-        role = o.name.removeprefix(ROOT + "__")
+        name = o.name
+        if imported and o.data.shape_keys and name == o.data.name:
+            name = aliases.get(name, name)
+        role = name.removeprefix(ROOT + "__")
         if role in objs:
             role = o.name if o.name != role else "extra:" + role
         objs[role] = o
@@ -559,10 +609,12 @@ def examine(imported):
 
 job = json.loads(sys.argv[-1])
 try:
+    aliases = {}
     if job.get("file"):
         bpy.ops.wm.read_factory_settings(use_empty=True)
+        aliases = import_names("/workspace/" + job["file"])
         bpy.ops.import_scene.gltf(filepath="/workspace/" + job["file"])
-    data = json.dumps(examine(bool(job.get("file"))), allow_nan=False)
+    data = json.dumps(examine(bool(job.get("file")), aliases), allow_nan=False)
 except Exception as exc:
     data = json.dumps({"error": type(exc).__name__ + ": " + str(exc)[:180]})
 Path("/output/report.json").write_text(data)

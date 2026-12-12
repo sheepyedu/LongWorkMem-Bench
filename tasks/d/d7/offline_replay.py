@@ -104,11 +104,20 @@ def inside():
     )
 
 
-def compare(run):
+def compare(run, review=None):
     import PIL
 
-    manifest = desk.load(run, "d7")
-    review = run
+    if review:
+        from .regrade import verified_source
+
+        manifest = verified_source(run)
+        if desk.read(review / "grade.json")["source"][
+            "manifest.json"
+        ] != desk.file_digest(run / "manifest.json"):
+            raise ValueError("Review belongs to a different run")
+    else:
+        manifest = desk.load(run, "d7")
+        review = run
     desk.verify(run, manifest)
     if manifest["sealed"] != 8:
         raise ValueError("Expected all eight windows")
@@ -183,8 +192,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", nargs="?", type=Path)
     parser.add_argument("--inside", action="store_true")
+    parser.add_argument("--review", type=Path)
     args = parser.parse_args()
     if args.inside:
         inside()
     else:
-        print(json.dumps(compare(args.run.resolve()), indent=2))
+        print(json.dumps(compare(args.run.resolve(), args.review), indent=2))

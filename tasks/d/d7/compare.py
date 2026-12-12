@@ -36,8 +36,13 @@ def load_run(run):
     return manifest
 
 
-def compare(long_run, short_run, *, diagnostic=False):
-    long, short = [load_run(p) for p in (long_run, short_run)]
+def compare(long_run, short_run, *, diagnostic=False, review_v1=False):
+    loader = load_run
+    if review_v1:
+        from .regrade import verified_source
+
+        loader = verified_source
+    long, short = [loader(p) for p in (long_run, short_run)]
     if (
         long["mode"] != "progressive"
         or short["targets"] != [6]
@@ -105,7 +110,20 @@ if __name__ == "__main__":
     parser.add_argument(
         "--diagnostic", action="store_true", help="Label a nonqualifying W05 explicitly"
     )
+    parser.add_argument(
+        "--review-v1",
+        action="store_true",
+        help="Verify a sealed score/1 pair and recompute the two W06 observations under score/2",
+    )
     args = parser.parse_args()
     print(
-        json.dumps(compare(args.long, args.short, diagnostic=args.diagnostic), indent=2)
+        json.dumps(
+            compare(
+                args.long,
+                args.short,
+                diagnostic=args.diagnostic,
+                review_v1=args.review_v1,
+            ),
+            indent=2,
+        )
     )

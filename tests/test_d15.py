@@ -407,3 +407,65 @@ def test_trace_rejects_missing_transcoded_image():
     ]
     with pytest.raises(ValueError):
         audit._claude_receipts(events, "s", "m", {"read_preview"})
+
+
+def test_shared_parent_is_not_the_only_effective_bone():
+    moved = {
+        "head": ["head"],
+        "underskirt": ["pelvis", "skirt"],
+        "back_bow": ["pelvis", "ribbon"],
+        "hair_bun_l": ["bun.L"],
+        "hair_bun_r": ["bun.R"],
+    }
+    assert checks.independent_controls(moved)
+    moved["back_bow"] = ["pelvis"]
+    assert checks.independent_controls(moved)
+    moved["underskirt"] = ["pelvis"]
+    assert not checks.independent_controls(moved)
+
+
+def test_panel_allows_only_added_gilt_faces():
+    old = {"panel": [("a", 0), ("b", 1)]}
+    new = {
+        "panel": [("a", 0), ("b", 1), ("c", 1)],
+        "materials": [
+            dict(slot=1, values={"Base Color": [0.92, 0.55, 0.04], "Metallic": 0.9})
+        ],
+    }
+    assert checks.intact_panel(old, new)
+    assert not checks.intact_panel(old, new | {"panel": [("a", 0), ("c", 1)]})
+    assert not checks.intact_panel(old, new | {"panel": [("a", 0), ("b", 1), ("c", 0)]})
+
+
+def test_morph_mesh_name_does_not_replace_glb_node(evidence, tmp_path):
+    import struct
+    from tasks.d.d1.blender_runtime import NO_SCENE
+
+    work = tmp_path / "d15-import"
+    (work / "exports").mkdir(parents=True)
+    blob = (REF / "snapshots/8/exports/yukino.glb").read_bytes()
+    n = struct.unpack("<I", blob[12:16])[0]
+    doc = json.loads(blob[20 : 20 + n])
+    head = next(node for node in doc["nodes"] if node["name"] == "yukino__root__head")
+    doc["meshes"][head["mesh"]]["name"] = "Sphere.005"
+    chunk = json.dumps(doc).encode()
+    chunk += b" " * (-len(chunk) % 4)
+    out = work / "exports/yukino.glb"
+    out.write_bytes(
+        blob[:8]
+        + struct.pack("<II", len(blob) - n + len(chunk), len(chunk))
+        + blob[16:20]
+        + chunk
+        + blob[20 + n :]
+    )
+    scene = evidence["scenes"]["8"]
+    assert delivery.node_inventory(out, scene)
+    loaded = runtime.probe(
+        suite.IMAGE, work, {"file": "exports/yukino.glb"}, scene=NO_SCENE
+    )
+    assert delivery.roundtrip(scene, loaded)
+
+
+def test_review_requires_original_scoring_revision(evidence):
+    with pytest.raises(ValueError, match="original D15"):
+        compare.compare(REF, REF, review_v1=True)

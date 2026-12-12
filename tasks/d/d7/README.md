@@ -1,6 +1,6 @@
 # D7 · D15 Yukino Crystal
 
-One English eight-window commission, material `yukino-sheet-en/1`, scoring `yukino-sheet-score/1`. [Source and license status](../../../docs/design/d13-d16/README.md) apply to the pinned sheet and all seven PNG regions. Open licensing is unconfirmed. Keep the run private, and verify rights before further distribution. There is no paired 3D truth or calibrated side elevation.
+One English eight-window commission, material `yukino-sheet-en/1`, scoring `yukino-sheet-score/2`. [Source and license status](../../../docs/design/d13-d16/README.md) apply to the pinned sheet and all seven PNG regions. Open licensing is unconfirmed. Keep the run private, and verify rights before further distribution. There is no paired 3D truth or calibrated side elevation.
 
 ## Offline acceptance
 
@@ -54,3 +54,11 @@ python -m tasks.d.d1.questions answer d15 "$RUN/d15-live-flash" --images --harne
 ```
 
 For each isolated run supply a fresh path and append --prefix-run LONG to the matching command. Replay via tasks.d.d7.run replay and tasks.d.d7.offline_replay. Keep trace, manifest, checks.csv, review/d15/evidence.json, context-audit.json and grade.json together. For a separate offline diagnostic use `python -m tasks.d.d7.panel RUN OUT --judge module:callable --judge-id ID` with an offline reviewer. The shared visual_review function receives seven anonymous frames, the sheet followed by four neutral and two posed images. Its receipt is outside the main score.
+
+## Sealed-run review
+
+The original freeze uses score revision 1. Revision 2 retains the orders, points and physical tolerances. For each weighted part all effective bone candidates enter a one-to-one assignment. Posed leg checks exclude arm and hand vertices identified by their dominant group in the combined body mesh. An added metallic border can accompany a retained bodice when every original polygon remains and every additional polygon uses gold. The closed, outward, UV and back-panel checks still apply.
+
+Use `python -m tasks.d.d7.regrade LONG NEW_DIRECTORY` on a complete, audited revision 1 run or an isolated W06. Each row must have the same identity, weight and expected result. For the full run, follow with `python -m tasks.d.d7.offline_replay LONG --review NEW_DIRECTORY`. For a matched recheck use `python -m tasks.d.d7.compare LONG SHORT --review-v1`. It verifies the original pair and measures both sixth windows again. Keep the two reports together. Recheck all six controls before interpreting any difference.
+
+For a skinned GLB with facial animation, a clean Blender import may use the mesh datablock name on the morph object. Review resolves a unique morph mesh reference back to the verified GLB node name, then repeats the deformation, UV, geometry and PBR checks.

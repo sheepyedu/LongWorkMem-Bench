@@ -1,5 +1,6 @@
 """Pure checks on Blender evidence. Use actual inventories for conservation."""
 
+from collections import Counter
 import re
 from math import dist
 from .tickets import PARTS, ROOT
@@ -228,6 +229,30 @@ def expressions(s):
     )
 
 
+def independent_controls(moved):
+    """Match one effective bone to each of the five tested roles.
+
+    An ancestor may deform several parts. A shared first result in sorted
+    vertex-group order must not hide other successful motion probes.
+    """
+    owner = {}
+
+    def assign(role, seen):
+        candidates = moved.get(role, [])
+        for name in [candidates] if isinstance(candidates, str) else candidates:
+            if name in seen:
+                continue
+            seen.add(name)
+            if name not in owner or assign(owner[name], seen):
+                owner[name] = role
+                return True
+        return False
+
+    return all(
+        assign(role, set()) for role in ("head", "underskirt", "back_bow", *BUNS)
+    )
+
+
 def rig(s):
     r = s.get("rig", {})
     return dict(
@@ -236,7 +261,7 @@ def rig(s):
         and r.get("parented", 0) >= 21,
         skin={"head", "body", "underskirt", "back_bow", *BUNS}
         <= r.get("skin", {}).keys(),
-        effective=len(set(r.get("moved", {}).values())) >= 5,
+        effective=independent_controls(r.get("moved", {})),
         expressions=expressions(s),
         neutral=bool(
             r.get("neutral") and all(not k["value"] for k in s.get("keys", {}).values())
@@ -268,11 +293,28 @@ def removed(s):
     )
 
 
+def intact_panel(old, new):
+    if old.get("geo") and old["geo"] == new.get("geo"):
+        return True
+    if not old.get("panel") or not new.get("panel"):
+        return False
+    original = Counter(key for key, _ in old["panel"])
+    after = Counter(key for key, _ in new["panel"])
+    metal_slots = {
+        m["slot"]
+        for m in new["materials"]
+        if m["values"].get("Base Color")
+        and gold(m["values"], *m["values"]["Base Color"])
+    }
+    untrimmed = Counter(key for key, slot in new["panel"] if slot not in metal_slots)
+    return original <= after and untrimmed <= original
+
+
 def bodice(s, w5):
     b = part(s, "bodice")
     return dict(
         removed=removed(s) and all(present(w5, k) for k in WINTER),
-        existing=bool(b.get("geo") and b["geo"] == part(w5, "bodice").get("geo")),
+        existing=intact_panel(part(w5, "bodice"), b),
         intact=bool(b.get("solid") and b.get("visible") and b.get("uv")),
         back=s.get("bodice", {}).get("rear_hits", 0) >= 6
         and s.get("bodice", {}).get("rear_span", 0) > 0.045
