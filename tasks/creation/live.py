@@ -1,6 +1,6 @@
 """Adapt the existing model transports to a single offline creative desk."""
 
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 import json
 import os
 import shlex
@@ -118,12 +118,19 @@ def codex(run, manifest, options):
     kwargs = {}
     if runtime.get("provider") == "openai-responses":
         kwargs["provider_url"] = os.environ["OPENAI_BASE_URL"]
-    if manifest.get("task") in ("d3", "d4", "d9"):
+    if manifest.get("task") in ("d3", "d4", "d5", "d9"):
         kwargs["single_agent"] = True
     if "window_tools" in runtime:
         kwargs["mcp_command"] = [sys.executable, "-m", "tasks.creation.run", "serve", str(run),
                                  "--task", manifest["task"]]
-    with Client(run, runtime["model"], runtime["effort"], **kwargs) as client:
+    with ExitStack() as stack:
+        if manifest.get("task") == "d5" and "provider_url" in kwargs:
+            from tasks.codex_provider import restricted_endpoint
+            from tasks.d.d5.transport import recorder
+            kwargs["provider_url"] = stack.enter_context(restricted_endpoint(
+                kwargs["provider_url"], run / "trace", runtime["model"], runtime["tool_specs"],
+                inspect_body=recorder(run, manifest)))
+        client = stack.enter_context(Client(run, runtime["model"], runtime["effort"], **kwargs))
         session = client.start(runtime.get("context", CONTEXT), runtime["tool_specs"], language="en")
 
         def turn(index, prompt):
@@ -186,7 +193,7 @@ def claude(run, manifest, options):
     env = {name: value for name in ("DOCKER_HOST", "DOCKER_CONTEXT", "DOCKER_CONFIG")
            if (value := os.environ.get(name))}
     session = str(uuid4())
-    with TemporaryDirectory(prefix="creation-claude-") as directory, Gateway(
+    with TemporaryDirectory(prefix="d13-claude-" if manifest.get("task") == "d5" else "creation-claude-") as directory, Gateway(
         key, run, runtime["request_cap"], model=runtime["model"], url=url,
         allowed=allowed, private_markers=(PRIVATE_MARKER, *manifest["private_markers"]), timeout=600,
     ) as gateway:

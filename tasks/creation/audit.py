@@ -225,7 +225,8 @@ def _receipt_hash(entry):
     return _value_hash((name,args,result))
 
 
-def _claude_receipts(events, session, model, specs):
+def _claude_receipts(events, session, model, specs, originals=()):
+    originals = list(originals)
     initial = [event for event in events if event.get("type") == "system" and event.get("subtype") == "init"]
     allowed = {f"mcp__creation__{name}" for name in specs}
     if (len(initial) != 1 or initial[0].get("session_id") != session or
@@ -249,18 +250,23 @@ def _claude_receipts(events, session, model, specs):
                     unavailable[identifier] = name
             elif item["type"] == "tool_result":
                 destination = rejected if item.get("is_error") else results
-                blocks = item["content"]
-                if isinstance(blocks,list) and any(b.get("type")=="image" and b.get("source",{}).get("data") for b in blocks):
-                    destination[item["tool_use_id"]] = '{"type":"image","data":"native"}'
+                parts = item["content"]
+                if destination is results and isinstance(parts, list) and len(parts) == 1 and parts[0].get("type") == "image":
+                    source = parts[0]["source"]
+                    value = dict(type="image", data=source["data"], mimeType=source["media_type"])
+                    if "read_reference" in specs:
+                        from tasks.d.d5.receipts import original_preview
+                        value = original_preview(calls[item["tool_use_id"]], value, originals)
+                    destination[item["tool_use_id"]] = json.dumps(value)
                 else:
-                    destination[item["tool_use_id"]] = content(blocks)
+                    destination[item["tool_use_id"]] = content(parts)
     for identifier, name in unavailable.items():
         denial = f"<tool_use_error>Error: No such tool available: {name}</tool_use_error>"
         if identifier in results or rejected.get(identifier) != denial:
             raise ValueError("unexpected native Claude Code tool invocation")
     if not (results.keys() | rejected.keys()) <= calls.keys():
         raise ValueError("native Claude Code tool result has no matching call")
-    return Counter(_receipt_hash((*calls[identifier], json.loads(result)))
+    return Counter((_receipt_hash if "canvas_view" in specs or "read_own_concept" in specs else _value_hash)((*calls[identifier], json.loads(result)))
                    for identifier, result in results.items()), results.values()
 
 
@@ -337,8 +343,8 @@ def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools,
                 faults.append(f"{window}: {exc}")
         if harness == "claude-code" and block.get("snapshot_tree_hash"):
             try:
-                native, returned = _claude_receipts(events, session, runtime.get("model"), current)
-                if native != Counter(_receipt_hash(receipt) for receipt in raw_tools[window]):
+                native, returned = _claude_receipts(events, session, runtime.get("model"), current, raw_tools[window])
+                if native != Counter((_receipt_hash if stage else _value_hash)(receipt) for receipt in raw_tools[window]):
                     raise ValueError("tool journal differs from native Claude Code receipts")
                 for body in returned:
                     if any(marker in body for marker in markers):

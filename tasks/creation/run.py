@@ -13,7 +13,7 @@ from .grading import grade
 def prepare(run, task, config, runtime, *, prefix=None, resolve_image=False):
     adapter = desk.suite(task)
     config = {key: value for key, value in config.items() if value is not None}
-    if task in ("d1", "d2", "d3", "d4", "d9"):
+    if task in ("d1", "d2", "d3", "d4", "d5", "d9"):
         config.setdefault("backend", "b0")
     config.update(desk.image_config(adapter, config, pin=resolve_image))
     runtime = {
@@ -86,7 +86,7 @@ def run_live(run, task, config, *, harness, model, effort="low", provider="deeps
         provider = "codex-account"
     runtime = dict(harness=harness, model=model, provider=provider, effort=effort,
                    max_tokens=max_tokens, request_cap=request_cap, stop_after=stop_after,
-                   requires_images=harness == "dsh" and bool(config.get("images")))
+                   requires_images=(harness == "dsh" or task == "d5") and bool(config.get("images")))
     manifest = prepare(run, task, config, runtime, prefix=prefix, resolve_image=True)
     options = dict(providers=providers, max_tokens=max_tokens)
     with desk.lock(run):
