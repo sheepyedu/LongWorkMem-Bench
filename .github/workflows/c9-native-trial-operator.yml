@@ -1,6 +1,6 @@
 # Pin author qualification and run it before model enrollment on the same worker.
 # A separately published run-bound rendezvous is read only after enrollment.
-name: C9 native ARM trial 04 parallel qualification
+name: C9 native ARM trial 01 encrypted standby
 on:
   pull_request:
     paths:
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        trial: [trial-04]
+        trial: [trial-01]
     env:
       C9_TRIAL_ID: ${{ matrix.trial }}
       ARCHCOURT_PARTNER_IMAGE: archcourt-author:partner-16fa
