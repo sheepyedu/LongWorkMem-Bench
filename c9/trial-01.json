@@ -5,11 +5,11 @@
   "run_attempt": 1,
   "operator_head": "00bcfadfb9f6a0011585dfcabf42740aefa00b68",
   "lease": {
-    "hostname": "qqkes-39-106-221-103.run.pinggy-free.link",
-    "transport_port": 46543,
+    "hostname": "oiypo-39-106-221-103.run.pinggy-free.link",
+    "transport_port": 38379,
     "port": 45203,
-    "generation": 3,
-    "expires_at": 1797067371,
+    "generation": 4,
+    "expires_at": 1797068615,
     "transport": "tcp"
   },
   "host_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJhral9in5OvPHR12VPih8dELqRF9RB5OPqyoHloQUvy"
