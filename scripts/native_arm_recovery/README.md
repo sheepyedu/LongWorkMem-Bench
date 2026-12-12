@@ -21,3 +21,9 @@ python3 "$OPERATOR/scripts/native_arm_recovery/c7_live.py" "$TRIAL/run"
 Supply the same C7 model, URL, key-variable name, 272000/90 compaction settings and Claude wrapper as before. Start the controller with `--transactional` and use the same trial's authenticated SSH forwarding. For signed discovery also pass `--discover-trial`, `--discover-run-id`, `--discover-attempt`, `--discover-head` and `--discover-host-key` to `lease_proxy.py`; all five are required together. The optional `LWM_C7_DISCOVERY_GITHUB_TOKEN` is limited to a no-redirect read of the fixed repository API. Allow a per-trial startup window of at least 75 seconds for two initial candidates plus signed discovery; each candidate, including an independently warmed backup, has an 18-second cap. These instructions do not authorize a workflow run or a model trial.
 
 From this directory, run `python3 -m unittest -v test_recovery test_discovery`. Tests use synthetic payloads and cover concurrent deduplication, lost responses, capacity and unknown-outcome failures, model identity, private gateway receipts, newest/older bootstrap, warm fallback and local SSH signatures. They do not prove the combined stack with live Pinggy rotation, remote metadata publication, Claude Code or real inference.
+
+## Hosted receipt deadline
+
+Use `receipt_observation.observation_deadline` to keep the controller available through the hosted job's configured timeout and a 180 second receipt window. Supply the job's recorded, timezone-aware start time and its configured timeout in minutes. When the job start time is unavailable, allow the full configured timeout from local admission before waiting for the receipt. Compare the returned deadline against `time.monotonic()`.
+
+Run `python3 -m unittest -v test_receipt_observation` to check both deadline paths and the late-admission regression.
