@@ -190,5 +190,24 @@
         "W08": "sha256:46be7589991e2fd3d1b5bee6831b69c29463d8c17aca88e839472bdd882d98e7"
       }
     }
+  },
+  "d4": {
+    "material_version": "blindbox-family-en/1",
+    "scoring_version": "blindbox-family-score/1",
+    "seed": 17217,
+    "variants": {
+      "single": {
+        "W01": "sha256:5b2a0f48c9173b55495c2763c4b27bd939dd4174056b78d7e43076da6fb5de9a",
+        "W02": "sha256:23e47d8126ea0f507928d4041df30d257d01b5cbe167599f74d84a3b2d93f4bb",
+        "W03": "sha256:b7aa6f446c71abcc8b69a9adc075b07aada5e2f436a01598266cba9553993c95",
+        "W04": "sha256:17bbe944c4f6d15d20140a27bcc50285a52281257622283871d823207e76ceda",
+        "W05": "sha256:c303d754b2260b2e27571f9721d6b3ad0ee48ca195b5120ec64c70bcc4fd9e24",
+        "W06": "sha256:3497761b80a77ae81027648dee9a96b16887c4e06088a996e08e37ab00217dd6",
+        "W07": "sha256:ef5045576d74b857dbf8593b4560a7977036e993cdac4df9fc1ea800e49772cc",
+        "W08": "sha256:8e71ed40d9ad2ae642dfe33b4e249ca15075927ae023a44eb3c5a15bf3eb81c1",
+        "W09": "sha256:47bb911385e1dfa9d30e0c59cdfbf6ddadbe2f8c734879596a40312393c5067a",
+        "W10": "sha256:e34c037f7a86a614bfff5f13f71797de09ae0369d1f989c39cee6b2dda24ed60"
+      }
+    }
   }
 }

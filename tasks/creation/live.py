@@ -112,7 +112,7 @@ def codex(run, manifest, options):
     kwargs = {}
     if runtime.get("provider") == "openai-responses":
         kwargs["provider_url"] = os.environ["OPENAI_BASE_URL"]
-    if manifest.get("task") == "d3":
+    if manifest.get("task") in ("d3", "d4"):
         kwargs["single_agent"] = True
     with Client(run, runtime["model"], runtime["effort"], **kwargs) as client:
         session = client.start(CONTEXT, runtime["tool_specs"], language="en")

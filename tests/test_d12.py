@@ -1,0 +1,276 @@
+"""D12 regression suite. D12_MATRIX enables the Blender integration checks."""
+from copy import deepcopy
+import csv
+import json
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from tasks.creation import desk, live
+from tasks.creation.grading import summarize
+from tasks.creation.run import prepare
+from tasks.d.d4 import checks as c, grade, suite
+from tasks.d.d4.calibrate import validate
+from tasks.d.d4.delivery import IDS, catalog_ok, embedded, export_file, image_facts, read_json
+from tasks.d.d4.record_codex import body
+from tasks.d.d4.tickets import EXAMPLES, STEPS, ticket
+
+
+class DeskTests(unittest.TestCase):
+    def test_single_case(self):
+        self.assertEqual(suite.VARIANTS, ("single",))
+        self.assertEqual(suite.windows({}), [f"W{i:02d}" for i in range(1, 11)])
+        self.assertEqual(suite.ISOLATED_WINDOW, 8)
+        for opts in (dict(variant="A"), dict(variant="B"), dict(case="d11"),
+                     dict(backend="b1"), dict(mode="one-click"), dict(mode="isolated-turn", start=7)):
+            with self.assertRaises(ValueError):
+                suite.normalize(dict(mode="progressive", variant="single", backend="b0") | opts)
+
+    def test_sequential_release(self):
+        with TemporaryDirectory(prefix="d12-test-") as temp:
+            run = Path(temp) / "d12-desk"
+            m = prepare(run, "d4", dict(mode="progressive"), {"harness": "manual"})
+            prompt = desk.release(run, m)
+            self.assertIn(EXAMPLES, prompt)
+            self.assertEqual((run / "work/input/ticket.md").read_text(), prompt)
+            self.assertEqual(list((run / "work").rglob("*.*")), [run / "work/input/ticket.md"])
+            self.assertEqual(suite.early_ticket({}), prompt)
+            with self.assertRaises(ValueError):
+                desk.release(run, m)
+
+    def test_blindness(self):
+        for i in range(1, 11):
+            prompt = ticket({}, i)
+            for future in range(i+1, 11):
+                self.assertNotIn(STEPS[future], prompt)
+            if i in (6, 8):
+                self.assertNotIn("FIG-", prompt)
+            for phrase in (*suite.PRIVATE_MARKERS, "D12-", "0.005", "0.14", "grade.py", "controls.py"):
+                self.assertNotIn(phrase, prompt)
+                self.assertNotIn(phrase, json.dumps(suite.tools(dict(images=True))))
+
+    def test_tools(self):
+        names = {t["name"] for t in suite.tools(dict(images=True))}
+        self.assertEqual(names, {"execute_bpy", "inspect_mesh_stats", "get_bounding_box", "ray_probe",
+                                 "get_scene_hierarchy", "read_preview", "render_multiview"})
+        self.assertNotIn("read_preview", [t["name"] for t in suite.tools({})])
+        for params in (dict(subject="chase", view=2), dict(subject="family", view=False),
+                       dict(subject="family", resolution=1024), dict(subject="other")):
+            with self.assertRaises(ValueError):
+                suite.call_tool(Path("."), {"image": "none"}, "render_multiview", params)
+
+    def test_request_recorder(self):
+        self.assertIsNone(body("log: ignored"))
+        self.assertIsNone(body("codex_http_client::transport: POST to https://host/auth: {}"))
+        payload = '{"model":"example","input":[1]}'
+        self.assertEqual(body("codex_http_client::transport: POST to https://host/v1/responses: "+payload), payload)
+
+    def test_blank_has_exact_rubric(self):
+        checks = grade.rubric(dict(scenes={str(i): {} for i in range(1, 11)}, views={}))
+        rows = [r for r in checks if r.weight]
+        self.assertEqual(len(rows), 35)
+        self.assertEqual(len({(r.window, r.check_id, r.object_id) for r in checks}), len(checks))
+        self.assertEqual(sum(r.weight for r in rows if r.passed), 0.)
+        self.assertEqual(sum(r.weight for r in rows), 100.)
+        self.assertEqual(sum(r.weight for r in rows if r.window == "W08"), 30.)
+        self.assertTrue(all(type(r.passed) is bool for r in checks))
+
+
+class CatalogTests(unittest.TestCase):
+    def setUp(self):
+        self.rows = [dict(id=k, tier="hidden" if k == IDS[-1] else "standard",
+                          glb=k+".glb", matte_exempt=k == IDS[2]) for k in IDS]
+
+    def test_legal_variants(self):
+        for prefix in ("", "./", "exports/", "./Exports/", "/workspace/exports/", "exports\\"):
+            rows = [dict(r, id=r["id"].lower(), tier=r["tier"].upper(),
+                         glb=prefix+r["glb"].upper(), color="#aaa") for r in reversed(self.rows)]
+            self.assertTrue(catalog_ok(dict(figures=rows, version=1)))
+        self.assertTrue(catalog_ok(dict(figures=self.rows)))
+
+    def test_invalid_types(self):
+        for item in (None, True, 3, "", {}, [], [None]*6, self.rows[1:], self.rows*2,
+                     self.rows[:5]+[self.rows[0]]):
+            self.assertFalse(catalog_ok({"figures": item}))
+        for key in self.rows[0]:
+            for value in (1, 0, None, [], {}, "false"):
+                rows = deepcopy(self.rows)
+                rows[0][key] = value
+                self.assertFalse(catalog_ok(dict(figures=rows)))
+            rows = deepcopy(self.rows)
+            del rows[0][key]
+            self.assertFalse(catalog_ok(dict(figures=rows)))
+
+    def test_path_and_tier(self):
+        for glb in ("../FIG-01.glb", "/FIG-01.glb", "https://host/FIG-01.glb",
+                    "exports/./../FIG-01.glb", "FIG-02.glb", "notes/FIG-01.glb", "FIG-01.glb.tmp"):
+            self.rows[0]["glb"] = glb
+            self.assertFalse(catalog_ok(dict(figures=self.rows)))
+        self.rows[0].update(glb="FIG-01.glb", tier="hidden")
+        self.assertFalse(catalog_ok(dict(figures=self.rows)))
+
+    def test_malformed_files(self):
+        with TemporaryDirectory(prefix="d12-files-") as d:
+            work = Path(d)
+            folder = work / "exports"
+            folder.mkdir()
+            path = folder / "catalog.JSON"
+            for content in (b"{}", b"\xff", b"[]", b'{"a":1,"a":2}', b"[NaN]", b"[1e999]", b"["*2000):
+                path.write_bytes(content)
+                self.assertFalse(catalog_ok(read_json(path)))
+                self.assertFalse(embedded(path))
+                self.assertIsNone(image_facts(path))
+            path.write_text(json.dumps(dict(figures=self.rows)), encoding="utf-8-sig")
+            self.assertTrue(catalog_ok(read_json(export_file(work, "catalog.json"))))
+            (folder / "catalog.json").symlink_to(path)
+            self.assertIsNone(export_file(work, "catalog.json"))
+
+    def test_malformed_glb(self):
+        from struct import pack
+        with TemporaryDirectory(prefix="d12-glb-") as d:
+            path = Path(d)/"broken.glb"
+            for info in ("[]", "{}", "null", "7", '{"nodes":[{}]}', '{"meshes":[1],"nodes":false}'):
+                path.write_bytes(pack("<4sIII4s", b"glTF", 2, 20+len(info), len(info), b"JSON")+info.encode())
+                self.assertFalse(embedded(path))
+
+    def test_material_boundaries(self):
+        self.assertTrue(c.color({"Base Color": [.72, .78, .74]}, c.CELADON, .14))
+        self.assertFalse(c.color({"Base Color": [.7201, .78, .74]}, c.CELADON, .14))
+        self.assertFalse(c.color({}, c.CELADON, .14))
+
+
+MATRIX = os.environ.get("D12_MATRIX")
+
+
+@unittest.skipUnless(MATRIX, "Set D12_MATRIX to the six sealed controls")
+class BlenderTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.run_dir = Path(MATRIX) / "d12-reference"
+        cls.evidence = desk.read(cls.run_dir / "review/d12/evidence.json")
+
+    def setUp(self):
+        self.data = deepcopy(self.evidence)
+        self.scenes = self.data["scenes"]
+
+    def test_all_controls(self):
+        for name in suite.CONTROLS:
+            run = Path(MATRIX)/("d12-"+name)
+            desk.verify(run, desk.load(run))
+            validate(run, name)
+
+    def test_every_check_and_dimension(self):
+        rows = grade.rubric(self.data)
+        self.assertTrue(all(check.passed for check in rows))
+        self.assertEqual(summarize(suite.windows({}), rows)[0], dict(
+            geometry_and_editability=30, datablock_architecture=12, targeted_revision=24,
+            protected_exhibits=14, history=10, visual_delivery=4, interchange=6))
+
+    def test_material_pointer_and_isolation(self):
+        s = self.scenes["6"]
+        self.assertTrue(c.shared(s))
+        value = c.sole(c.figure(s, IDS[0]), "head")
+        value["id"] = 9001
+        self.assertEqual(value["name"], "MAT_STD_VINYL")
+        self.assertFalse(c.shared(s))
+        value["id"] = s["master"]
+        for role in c.SKIN:
+            c.sole(c.figure(s, c.MATTE), role)["id"] = s["master"]
+        self.assertFalse(c.shared(s))
+
+    def test_surface_thresholds(self):
+        s = self.scenes["6"]
+        a, b = [c.figure(s, k) for k in (c.MATTE, c.HIDDEN)]
+        for target, role, key, threshold, check in (
+                (a, "head", "Roughness", .62, c.matte), (b, "body", "Metallic", .85, c.hidden),
+                (b, "eye_l", "Emission Strength", .40, c.hidden)):
+            values = c.sole(target, role)["values"]
+            values[key] = threshold
+            self.assertTrue(check(target))
+            values[key] -= .00001
+            self.assertFalse(check(target))
+            values[key] = threshold
+        values = c.sole(c.figure(s, IDS[0]), "body")["values"]
+        values["Roughness"] = .22
+        self.assertTrue(c.glaze(s))
+        values["Roughness"] += .00001
+        self.assertFalse(c.glaze(s))
+
+    def test_ring_and_yaw(self):
+        old, new = self.scenes["7"], self.scenes["8"]
+        self.assertTrue(c.yaw(old, new))
+        self.assertTrue(c.rollback(old, new))
+        c.figure(old, IDS[0])["rig"]["deforms"] = False
+        self.assertFalse(c.yaw(old, new))
+        c.figure(old, IDS[0])["rig"]["deforms"] = True
+        c.figure(new, c.MATTE)["parts"]["body"]["signature"] = "moved"
+        self.assertFalse(c.yaw(old, new))
+        c.figure(new, c.HIDDEN)["parts"].pop("case")
+        self.assertFalse(c.rollback(old, new))
+
+    def test_mutations(self):
+        for key, action in (
+            ("ARCHIVE-REOPEN", lambda d: d["archive"].update(same=False)),
+            ("ARCHIVE-INTEGRITY", lambda d: d["archive"]["scene"]["names"].append("FIG-04__ring")),
+            ("STUDIO-PREVIEWS", lambda d: d["views"]["9"].clear()),
+            ("PROTECT-UNTARGETED", lambda d: d["scenes"]["10"]["figures"]["FIG-02"]["parts"]["prop"].update(signature="changed")),
+            ("GLB-CATALOG", lambda d: d["imports"][IDS[5]]["parts"].update(case={})),
+        ):
+            data = deepcopy(self.evidence)
+            action(data)
+            failed = [r.check_id for r in grade.rubric(data) if r.weight and not r.passed]
+            self.assertIn("D12-"+key, failed)
+
+    def test_budget_and_contacts(self):
+        fig = c.figure(self.scenes["10"], IDS[0])
+        part = fig["parts"]["prop"]
+        part["triangles"] += 3500-sum(item["triangles"] for item in fig["parts"].values())
+        self.assertTrue(c.topology(fig))
+        part["triangles"] += 1
+        self.assertFalse(c.topology(fig))
+        fig["contacts"][0] = .005
+        fig["overlaps"]["prop"]["head"] = .005
+        self.assertTrue(c.contact(fig))
+        fig["overlaps"]["prop"]["head"] = .005001
+        self.assertFalse(c.contact(fig))
+
+    def test_missing_product(self):
+        for n in self.scenes:
+            data = deepcopy(self.evidence)
+            data["scenes"][n]["figures"].pop(IDS[0])
+            self.assertFalse(all(x.passed for x in grade.rubric(data)))
+
+    def test_docker_public_tools(self):
+        config = dict(image=suite.IMAGE, images=True)
+        with TemporaryDirectory(prefix="d12-public-") as temp:
+            run = Path(temp)
+            desk.freeze(self.run_dir / "snapshots/9", run / "work")
+            stats = suite.call_tool(run, config, "inspect_mesh_stats", {"root": "FIG-01"})
+            self.assertEqual(stats["parts"]["FIG-01__head"]["material_names"], ["MAT_STD_VINYL"])
+            self.assertNotIn("signature", json.dumps(stats))
+            self.assertIn("objects", suite.call_tool(run, config, "get_scene_hierarchy", {}))
+            self.assertIn("bounds", suite.call_tool(run, config, "get_bounding_box", {"name":"FIG-01__head"}))
+            self.assertTrue(suite.call_tool(run, config, "ray_probe", dict(
+                origin=[0, 0, 1], direction=[0, 0, -1], distance=2))["hit"])
+            reply = suite.call_tool(run, config, "execute_bpy", {"code": """
+import os, bpy
+from pathlib import Path
+assert not bpy.context.preferences.filepaths.use_scripts_auto_execute
+assert set(p.name for p in Path('/scripts').iterdir()) == {'agent.py'}
+assert set(os.listdir('/sys/class/net')) == {'lo'}
+assert not any('KEY' in k or 'TOKEN' in k for k in os.environ)
+assert not any(Path('/workspace', name).exists() for name in ('review','receipts','checks.csv','trace'))
+print('isolated')
+"""})
+            self.assertEqual(reply["status"], 0, reply)
+            self.assertIn("isolated", reply["output"])
+            result = live.execute(run, suite, config, "cat /proc/net/dev; grep -E 'CapEff|CapBnd|NoNewPrivs' /proc/self/status")
+            self.assertEqual(result["status"], 0)
+            self.assertIn("lo:", result["output"])
+            self.assertNotIn("eth", result["output"])
+            self.assertEqual(result["output"].count("0000000000000000"), 2)
+            self.assertIn("NoNewPrivs:\t1", result["output"])
+            opts = dict(subject="family", view=0)
+            self.assertEqual(suite.call_tool(run, config, "render_multiview", opts)["status"], 0)
+            self.assertEqual(suite.call_tool(run, config, "read_preview", opts)["mimeType"], "image/png")
