@@ -22,6 +22,7 @@ SALON = "05 • Tea atelier"
 PALETTE = {
     "Study": ("dcdbd2", 0.71),
     "Milk": ("fbeedd", 0.72),
+    "Ruff": ("faf0de", 0.61),
     "Oat": ("ecd8be", 0.76),
     "Shade": ("a88a74", 0.79),
     "Seal": ("463239", 0.70),
@@ -74,8 +75,7 @@ def material(key):
     m.use_nodes = True
     shader = m.node_tree.nodes.get("Principled BSDF")
     m.diffuse_color = (*linear(h), 1)
-    if key not in SLIPS:
-        shader.inputs["Base Color"].default_value = m.diffuse_color
+    shader.inputs["Base Color"].default_value = m.diffuse_color
     shader.inputs["Roughness"].default_value = r
     shader.inputs["Metallic"].default_value = metal[0] if metal else 0
     return m
@@ -374,7 +374,11 @@ BRUSH = [
 
 
 def trunk():
-    axial("body", FORM, BACK, 24, "Saddle", "spine", v=[(q[0] + 192) / 447 for q in BACK[1:-1]])
+    # Separate the fine throat silk from the denser guard coat on the back.
+    def coat(band, _index):
+        return "Ruff" if band < 4 else "Saddle"
+
+    axial("body", FORM, BACK, 24, coat, "spine", v=[(q[0] + 192) / 447 for q in BACK[1:-1]])
     loops = []
     for z, x, y, w, h in SKULL[1:-1]:
         ring = []
@@ -799,6 +803,35 @@ def tint(key, u, v):
     return np.clip(col, 0, 1)
 
 
+def glaze(key, image, normal):
+    """Build the final UV shader on the material used for the coloured maquette."""
+    tree = material(key).node_tree
+    tree.nodes.clear()
+    output = tree.nodes.new("ShaderNodeOutputMaterial")
+    output.location = (360, 60)
+    bsdf = tree.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Roughness"].default_value = PALETTE[key][1]
+    paint = tree.nodes.new("ShaderNodeTexImage")
+    paint.image = image
+    paint.location = (-560, 270)
+    tree.links.new(paint.outputs["Color"], bsdf.inputs["Base Color"])
+    tree.links.new(bsdf.outputs["BSDF"], output.inputs["Surface"])
+    if normal is None:
+        bsdf.inputs["Coat Weight"].default_value = 0.68
+        bsdf.inputs["Coat Roughness"].default_value = 0.12
+    else:
+        bsdf.inputs["Sheen Weight"].default_value = 0.27 if key == "Ruff" else 0.15
+        bsdf.inputs["Sheen Roughness"].default_value = 0.48 if key == "Ruff" else 0.62
+        relief = tree.nodes.new("ShaderNodeTexImage")
+        relief.image = normal
+        relief.location = (-640, -140)
+        decode = tree.nodes.new("ShaderNodeNormalMap")
+        decode.location = (-325, -180)
+        tree.links.new(relief.outputs["Color"], decode.inputs["Color"])
+        tree.links.new(decode.outputs["Normal"], bsdf.inputs["Normal"])
+    tree.nodes.active = paint
+
+
 def finish():
     for k, (w, h) in TEXTURES.items():
         u = (np.arange(w, dtype=np.float32)[None, :] + 0.5) / w
@@ -810,17 +843,8 @@ def finish():
         image.pixels.foreach_set(rgba.ravel())
         image.update()
         image.pack()
-        m = material(k)
-        tree = m.node_tree
-        paint = tree.nodes.new("ShaderNodeTexImage")
-        paint.image = image
-        paint.location = (-560, 270)
-        tree.nodes.active = paint
-        bsdf = tree.nodes["Principled BSDF"]
-        tree.links.new(paint.outputs["Color"], bsdf.inputs["Base Color"])
+        normal = None
         if k != "Iris":
-            bsdf.inputs["Sheen Weight"].default_value = 0.15
-            bsdf.inputs["Sheen Roughness"].default_value = 0.62
             # glTF uses tangent normals. Feeding a height map to a Bump node
             # would make the 4.2 exporter reuse the colour image as a normal map.
             grain = colors.mean(axis=-1)
@@ -833,17 +857,10 @@ def finish():
             normal.pixels.foreach_set(rgba.ravel())
             normal.update()
             normal.pack()
-            relief = tree.nodes.new("ShaderNodeTexImage")
-            relief.image = normal
-            relief.location = (-640, -140)
-            decode = tree.nodes.new("ShaderNodeNormalMap")
-            decode.location = (-325, -180)
-            tree.links.new(relief.outputs["Color"], decode.inputs["Color"])
-            tree.links.new(decode.outputs["Normal"], bsdf.inputs["Normal"])
-            tree.nodes.active = paint
-        else:
-            bsdf.inputs["Coat Weight"].default_value = 0.68
-            bsdf.inputs["Coat Roughness"].default_value = 0.12
+        glaze(k, image, normal)
+        if k == "Saddle":
+            # The satin bib and guard coat share a continuous painted surface.
+            glaze("Ruff", image, normal)
 
 
 def illuminate(name, pos, target, color, power, w, h=None):

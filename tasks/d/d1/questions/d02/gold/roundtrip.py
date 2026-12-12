@@ -60,7 +60,8 @@ def palette():
         mat = next(m for m in ob.data.materials if m.name == name)
         shader = next(node for node in mat.node_tree.nodes if node.type == "BSDF_PRINCIPLED")
         im = shader.inputs["Base Color"].links[0].from_node.image
-        assert im.name.startswith(name) and not im.colorspace_settings.is_data
+        image_key = "Saddle" if name == "Ruff" else name
+        assert im.name.startswith(image_key) and not im.colorspace_settings.is_data
         if name != "Iris":
             decode = shader.inputs["Normal"].links[0].from_node
             assert decode.type == "NORMAL_MAP"
@@ -71,6 +72,17 @@ def palette():
         return [round(float(a), 6) for a in im.pixels[i : i + 3]]
 
     points = {"body": albedo("body", "Saddle", 0.62, 0.45), "mask": albedo("head", "Mask", 0.556, 0.7)}
+    points["bib"] = albedo("body", "Ruff", 0.56, 0.11)
+    body = bpy.data.objects[PREFIX + "body"].data
+    used = {body.materials[p.material_index].name for p in body.polygons}
+    assert used == {"Ruff", "Saddle"}
+    roughness = {
+        mat.name: next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        .inputs["Roughness"]
+        .default_value
+        for mat in body.materials
+    }
+    assert roughness["Ruff"] < roughness["Saddle"]
     for tag in ("fl", "fr", "bl", "br"):
         points[tag] = albedo("paw_" + tag, "Boot", 0.50, 0.215)
     for side in ("l", "r"):
