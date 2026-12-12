@@ -147,6 +147,24 @@ class RuleShiftTests(unittest.TestCase):
                     self.assertEqual(repeated[-2]["phase"], "playing")
                     self.assertEqual(oracle.state_hash(repeated[-3]), oracle.state_hash(repeated[-1]))
 
+    def test_mode_ui_waits_for_the_selected_lesson_and_rejects_inert_controls(self):
+        inspector = Inspector(Mock(), {"lessonIDs": ["lesson-1"], "keys": {"level": {"id": "practice"}}})
+        practice = {"levelId": "practice", "ruleset": "season"}
+        with (
+            patch("tasks.g.g2.inspect_native.sleep"),
+            patch.object(inspector, "node", side_effect=lambda name: {"text": name}),
+            patch.object(inspector, "point"),
+            patch.object(inspector, "change") as change,
+            patch.object(inspector, "read") as read,
+        ):
+            read.side_effect = [practice, {"levelId": "lesson-1", "ruleset": "season"},
+                                practice, {"levelId": "lesson-1", "ruleset": "classic"}]
+            self.assertTrue(inspector.mode_ui()["pass"])
+            self.assertEqual([c.args[0]["ruleset"] for c in change.call_args_list], ["classic", "season"])
+            read.side_effect = None
+            read.return_value = practice
+            self.assertFalse(inspector.mode_ui()["pass"])
+
     def test_native_paste_replaces_a_populated_field_via_cut(self):
         session = Mock()
         field = "field:save-json"
@@ -154,7 +172,8 @@ class RuleShiftTests(unittest.TestCase):
         with (
             patch.object(inspector, "layout", return_value={field: {}}),
             patch.object(inspector, "point"),
-            patch.object(inspector, "node", side_effect=[{"text": '{}{"version": 1}'}, {"text": '{"version":1}'}]),
+            patch("tasks.g.g2.inspect_native.sleep"),
+            patch.object(inspector, "node", side_effect=[{"text": '{}{"version": 1}'}] * 7 + [{"text": '{"version":1}'}]),
         ):
             inspector.write_field(field, {"version": 1})
         self.assertEqual(session.mock_calls, [

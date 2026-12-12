@@ -123,12 +123,12 @@ class Inspector:
         frame(state)
         return state
 
-    def read_after_input(self, field, expected):
+    def read_after_input(self, field, expected, **also):
         # X11 and the application's stdin are independent queues. A request can
         # overtake the preceding physical event. Never send a second input.
         state = self.read()
         for _ in range(6):
-            if state[field] == expected:
+            if state.get(field) == expected and all(state.get(k) == value for k, value in also.items()):
                 break
             sleep(0.02)
             state = self.read()
@@ -149,6 +149,12 @@ class Inspector:
 
     def node(self, name, layout=None):
         elements = self.layout() if layout is None else layout
+        if layout is None:
+            for _ in range(6):
+                if name in elements:
+                    break
+                sleep(0.02)
+                elements = self.layout()
         if name not in elements:
             raise ProtocolError(f"Missing visible control or region {name}")
         node = elements[name]
@@ -175,14 +181,17 @@ class Inspector:
             self.point("import")
         self.point(field)
         payload = value if isinstance(value, str) else json.dumps(value, ensure_ascii=True)
-        self.session.paste(payload)
-        if matches_field_value(self.node(field).get("text"), payload):
-            return
-        # Native fields can offer cut and paste without a Select All shortcut.
-        self.session.press("Ctrl+x")
-        self.session.paste(payload)
-        if not matches_field_value(self.node(field).get("text"), payload):
-            raise ProtocolError(f"The field {field} did not accept the supplied JSON")
+        for attempt in range(2):
+            if attempt:
+                # Some native fields offer cut and paste without Select All.
+                self.session.press("Ctrl+x")
+            self.session.paste(payload)
+            for poll in range(7):
+                if poll:
+                    sleep(0.02)
+                if matches_field_value(self.node(field).get("text"), payload):
+                    return
+        raise ProtocolError(f"The field {field} did not accept the supplied JSON")
 
     def play(self, actions):
         for action in actions:
@@ -346,11 +355,11 @@ class Inspector:
         self.change(self.packet["keys"]["level"])
         before = self.read()
         self.play(["d", "w", "a", "s", "space"])
-        progress = self.read()
+        progress = self.read_after_input("stepCount", 5)
         self.play(["z", "r"])
-        reset = self.read()
+        reset = self.read_after_input("stepCount", 0)
         self.point("mute")
-        muted = self.read().get("muted")
+        muted = self.read_after_input("muted", not before.get("muted")).get("muted")
         self.session.restart()
         same = self.read().get("muted") == muted
         return result(progress["stepCount"] == 5 and reset["stepCount"] == 0 and type(muted) is bool and
@@ -431,7 +440,7 @@ class Inspector:
                 self.api("importState", save)
                 exactly = difference(self.read(), saved) is None
                 self.session.press("undo")
-                restored = exactly and difference(self.read(), after_undo) is None
+                restored = exactly and difference(self.read_after_input("stepCount", 0), after_undo) is None
             except ProtocolError:
                 pass
         return result(True, dict(rows=rows, save=save, savedState=saved, afterUndo=after_undo, restored=restored))
@@ -449,9 +458,11 @@ class Inspector:
             reply = self.session.game.call("importState", invalid, expect=False)
             preserved &= not reply["ok"] and before == oracle.state_hash(self.read())
         self.session.press("undo")
-        undo = difference(self.read(), old["afterUndo"]) is None
+        undone = self.read_after_input("stepCount", old["afterUndo"]["stepCount"])
+        undo = difference(undone, old["afterUndo"]) is None
         self.session.press(old["rows"][0]["actions"][0])
-        continues = difference(self.read(), old["savedState"]) is None
+        saved = old["savedState"]
+        continues = difference(self.read_after_input("stepCount", saved["stepCount"]), saved) is None
         self.change(dict(self.packet["keys"]["level"], ruleset="season"))
         self.point("mode:season")
         self.write_field("field:save-json", old["save"])
@@ -459,7 +470,8 @@ class Inspector:
         if "history:import" in self.layout():
             control = "history:import"
         self.point(control)
-        visible = difference(self.read(), old["savedState"]) is None
+        reopened = self.read_after_input("levelId", saved["levelId"], stepCount=saved["stepCount"])
+        visible = difference(reopened, saved) is None
         return result(delta is None and preserved and undo and continues and visible,
                       dict(difference=delta, preserved=preserved, undoMatches=undo, continues=continues, visibleImport=visible))
 
@@ -501,16 +513,20 @@ class Inspector:
         return result(False, {"validation": validation, "visibleReplay": {k: actual[k] for k in FRAME_FIELDS}})
 
     def mode_ui(self):
-        room = "level:" + self.packet["lessonIDs"][0]
-        self.point("mode:season")
-        self.point(room)
-        season = self.read()["ruleset"]
-        self.point("mode:classic")
-        self.point(room)
-        classic = self.read()["ruleset"]
-        labels = [str(self.node("mode:" + mode).get("text", "")).lower() for mode in ("classic", "season")]
-        return result((classic, season) == ("classic", "season") and "classic" in labels[0] and "season" in labels[1],
-                      dict(classic=classic, season=season, labels=labels))
+        lesson = self.packet["lessonIDs"][0]
+        observed = {}
+        labels = {}
+        # A previous check may have left an import dialogue open. Start each
+        # interaction in a distinct room under the opposite edition.
+        for mode, initial in (("season", "classic"), ("classic", "season")):
+            self.change(dict(self.packet["keys"]["level"], ruleset=initial))
+            labels[mode] = str(self.node("mode:" + mode).get("text", "")).lower()
+            self.point("mode:" + mode)
+            self.point("level:" + lesson)
+            state = self.read_after_input("levelId", lesson, ruleset=mode)
+            observed[mode] = (state["levelId"], state["ruleset"])
+        return result(all(observed[m] == (lesson, m) and m in labels[m] for m in observed),
+                      dict(opened=observed, labels=labels))
 
     def stress_200(self):
         self.change(self.packet["keys"]["level"])

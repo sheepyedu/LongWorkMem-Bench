@@ -43,7 +43,13 @@ def _record(folder, item):
     if not result["valid"]:
         raise AssertionError(f"{name}: invalid control evidence")
     print(f"{name}: {result['total']}", flush=True)
-    return name, {"grade": result, "checks": _scores(folder / name)}
+    checks = _scores(folder / name)
+    if control in ("reference", "ceiling"):
+        for key, (status, _, window) in checks.items():
+            if status == "fail":
+                evidence = desk.read(folder / name / "native-evidence" / f"{window}.json")
+                print(f"{name} {window} {key}: {str(evidence.get(key[3:].lower()))[:800]}", flush=True)
+    return name, {"grade": result, "checks": checks}
 
 
 def _repair_probe(folder, name):
