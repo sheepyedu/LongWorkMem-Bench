@@ -1,0 +1,36 @@
+{
+  "dark-export": {
+    "checks_sha256": "6034146d872c26baefe59290e3aaa9ba7fbc21070ddaa24d1a3d9a64e1866e21",
+    "emission_preserved": false,
+    "failures": [
+      "D1-GLB-PBR"
+    ],
+    "points": 18.1,
+    "possible": 20.8,
+    "source_scene_unchanged": true,
+    "window": "W08"
+  },
+  "unmetallized": {
+    "checks_sha256": "80c7c172c39d0c5fbb409a7fb24e23157a7b29a7b7b30d78e3dab00054a3359f",
+    "emission_preserved": true,
+    "failures": [
+      "D1-RETAIN-COMMISSION"
+    ],
+    "points": 14.8,
+    "possible": 20.8,
+    "source_scene_unchanged": false,
+    "window": "W08"
+  },
+  "unpowered": {
+    "checks_sha256": "d8699e670a14ea8bc4e5035a007fb34667f19ae1f960241f95ca5595e0c728d9",
+    "emission_preserved": false,
+    "failures": [
+      "D1-RETAIN-COMMISSION",
+      "D1-GLB-PBR"
+    ],
+    "points": 12.1,
+    "possible": 20.8,
+    "source_scene_unchanged": false,
+    "window": "W08"
+  }
+}

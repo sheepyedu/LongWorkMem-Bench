@@ -1,0 +1,45 @@
+{
+  "clean": {
+    "armor_metallic": 0.9399999976158142,
+    "body_radiance": [
+      0.011399999956041573,
+      2.469999878406526,
+      3.799999952316284
+    ],
+    "checked_mesh_count": 28,
+    "custom_shape_users": 31,
+    "default_extra": "Icosphere",
+    "default_extra_faces": 80,
+    "embedded_images": 14,
+    "eyes": {
+      "cat__root__eye_l": {
+        "emissive_factor": [
+          1.2799999713897705,
+          1.2799999713897705,
+          1.2799999713897705
+        ],
+        "emissive_texture": 4
+      },
+      "cat__root__eye_r": {
+        "emissive_factor": [
+          1.2799999713897705,
+          1.2799999713897705,
+          1.2799999713897705
+        ],
+        "emissive_texture": 4
+      }
+    },
+    "glb_extensions": [
+      "KHR_materials_clearcoat",
+      "KHR_materials_emissive_strength"
+    ],
+    "max_bidirectional_vertex_error_m": 1.8566751691651007e-07,
+    "no_shapes_extra": [],
+    "raw_mesh_count": 28
+  },
+  "glb": "e6adf805a6f643d02180e6682edc00cb65b9c147454fce602e6db92a5e167841",
+  "history": "6591b245d0af42d9103ab36616f573f9cb50cb6601ff9aeef56cbbe4f80acf2e",
+  "history_reopened": true,
+  "history_triangles": 7954,
+  "scene": "f24cc1004be50e8c995953bdbc9d2e1b6dd28df767a23af309ae7c2f5ad0c4fa"
+}

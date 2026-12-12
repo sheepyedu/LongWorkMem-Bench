@@ -1,0 +1,124 @@
+{
+  "action": "Alert",
+  "bones": [
+    "pelvis",
+    "spine",
+    "ribs",
+    "neck",
+    "head",
+    "ear_l",
+    "ear_r",
+    "upper_l",
+    "forearm_l",
+    "front_l",
+    "upper_r",
+    "forearm_r",
+    "front_r",
+    "thigh_l",
+    "tibia_l",
+    "hock_l",
+    "hind_l",
+    "thigh_r",
+    "tibia_r",
+    "hock_r",
+    "hind_r",
+    "tail",
+    "tail.01",
+    "tail.02",
+    "tail.03",
+    "tail.04",
+    "tail.05",
+    "tail.06",
+    "tail.07",
+    "tail.08",
+    "tail.09"
+  ],
+  "displacement_mm": {
+    "bell": 0.0,
+    "body": 22.37527,
+    "cheek_l": 64.00091,
+    "cheek_r": 56.51627,
+    "chest": 0.0,
+    "collar": 0.0,
+    "ear_l": 82.37148,
+    "ear_r": 54.17596,
+    "eye_l": 70.37698,
+    "eye_r": 64.5549,
+    "haunch_l": 0.0,
+    "haunch_r": 0.0,
+    "head": 66.51299,
+    "hip_l": 0.0,
+    "hip_r": 0.0,
+    "muzzle": 66.08725,
+    "nose": 68.546,
+    "paw_bl": 0.0,
+    "paw_br": 0.0,
+    "paw_fl": 0.0,
+    "paw_fr": 0.0,
+    "reader_l": 69.77776,
+    "reader_r": 51.59345,
+    "shoulder_l": 0.0,
+    "shoulder_r": 0.0,
+    "tail": 81.36455,
+    "whiskers_l": 104.04739,
+    "whiskers_r": 99.84514
+  },
+  "neutral_error_m": 0.0,
+  "clearance": [
+    {
+      "t": 0.0,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    },
+    {
+      "t": 0.1,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    },
+    {
+      "t": 0.2,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    },
+    {
+      "t": 0.3,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    },
+    {
+      "t": 0.4,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    },
+    {
+      "t": 0.5,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    },
+    {
+      "t": 0.6,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    },
+    {
+      "t": 0.7,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    },
+    {
+      "t": 0.8,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    },
+    {
+      "t": 0.9,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    },
+    {
+      "t": 1.0,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    }
+  ]
+}

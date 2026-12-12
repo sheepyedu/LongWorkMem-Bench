@@ -1,0 +1,638 @@
+{
+  "W05": {
+    "channels": {
+      "body": {
+        "Dorsal": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.93,
+          "strength": 0.0
+        },
+        "Gasket": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.13,
+          "strength": 0.0
+        },
+        "Ion": {
+          "linear_rgb": [
+            0.003,
+            0.65,
+            1.0
+          ],
+          "metallic": 0.11,
+          "strength": 3.8
+        },
+        "Obsidian": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.94,
+          "strength": 0.0
+        },
+        "Rump": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.92,
+          "strength": 0.0
+        },
+        "Wire": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.81,
+          "strength": 0.0
+        }
+      },
+      "eye_l": {
+        "Blue steel": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.93,
+          "strength": 0.0
+        },
+        "Chrome": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.95,
+          "strength": 0.0
+        },
+        "Lens seal": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.08,
+          "strength": 0.0
+        },
+        "Reticle": {
+          "linear_rgb": [
+            0.012,
+            0.68,
+            1.0
+          ],
+          "metallic": 0.11,
+          "strength": 2.25
+        },
+        "Scanner": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.08,
+          "strength": 1.28
+        }
+      },
+      "eye_r": {
+        "Blue steel": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.93,
+          "strength": 0.0
+        },
+        "Chrome": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.95,
+          "strength": 0.0
+        },
+        "Lens seal": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.08,
+          "strength": 0.0
+        },
+        "Reticle": {
+          "linear_rgb": [
+            0.012,
+            0.68,
+            1.0
+          ],
+          "metallic": 0.11,
+          "strength": 2.25
+        },
+        "Scanner": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.08,
+          "strength": 1.28
+        }
+      }
+    },
+    "checks": {
+      "metal_and_emission": true,
+      "visible_emission": true
+    },
+    "independent_surfaces": true
+  },
+  "W06": {
+    "channels": {
+      "body": {
+        "Dorsal": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.93,
+          "strength": 0.0
+        },
+        "Gasket": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.13,
+          "strength": 0.0
+        },
+        "Ion": {
+          "linear_rgb": [
+            0.003,
+            0.65,
+            1.0
+          ],
+          "metallic": 0.11,
+          "strength": 3.8
+        },
+        "Obsidian": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.94,
+          "strength": 0.0
+        },
+        "Rump": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.92,
+          "strength": 0.0
+        },
+        "Wire": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.81,
+          "strength": 0.0
+        }
+      },
+      "eye_l": {
+        "Blue steel": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.93,
+          "strength": 0.0
+        },
+        "Chrome": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.95,
+          "strength": 0.0
+        },
+        "Lens seal": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.08,
+          "strength": 0.0
+        },
+        "Reticle": {
+          "linear_rgb": [
+            0.012,
+            0.68,
+            1.0
+          ],
+          "metallic": 0.11,
+          "strength": 2.25
+        },
+        "Scanner": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.08,
+          "strength": 1.28
+        }
+      },
+      "eye_r": {
+        "Blue steel": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.93,
+          "strength": 0.0
+        },
+        "Chrome": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.95,
+          "strength": 0.0
+        },
+        "Lens seal": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.08,
+          "strength": 0.0
+        },
+        "Reticle": {
+          "linear_rgb": [
+            0.012,
+            0.68,
+            1.0
+          ],
+          "metallic": 0.11,
+          "strength": 2.25
+        },
+        "Scanner": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.08,
+          "strength": 1.28
+        }
+      }
+    },
+    "checks": {
+      "metal_and_emission": true,
+      "visible_emission": true
+    },
+    "independent_surfaces": true
+  },
+  "W07": {
+    "channels": {
+      "body": {
+        "Dorsal": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.93,
+          "strength": 0.0
+        },
+        "Gasket": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.13,
+          "strength": 0.0
+        },
+        "Ion": {
+          "linear_rgb": [
+            0.003,
+            0.65,
+            1.0
+          ],
+          "metallic": 0.11,
+          "strength": 3.8
+        },
+        "Obsidian": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.94,
+          "strength": 0.0
+        },
+        "Rump": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.92,
+          "strength": 0.0
+        },
+        "Wire": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.81,
+          "strength": 0.0
+        }
+      },
+      "eye_l": {
+        "Blue steel": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.93,
+          "strength": 0.0
+        },
+        "Chrome": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.95,
+          "strength": 0.0
+        },
+        "Lens seal": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.08,
+          "strength": 0.0
+        },
+        "Reticle": {
+          "linear_rgb": [
+            0.012,
+            0.68,
+            1.0
+          ],
+          "metallic": 0.11,
+          "strength": 2.25
+        },
+        "Scanner": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.08,
+          "strength": 1.28
+        }
+      },
+      "eye_r": {
+        "Blue steel": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.93,
+          "strength": 0.0
+        },
+        "Chrome": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.95,
+          "strength": 0.0
+        },
+        "Lens seal": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.08,
+          "strength": 0.0
+        },
+        "Reticle": {
+          "linear_rgb": [
+            0.012,
+            0.68,
+            1.0
+          ],
+          "metallic": 0.11,
+          "strength": 2.25
+        },
+        "Scanner": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.08,
+          "strength": 1.28
+        }
+      }
+    },
+    "checks": {
+      "metal_and_emission": true,
+      "visible_emission": true
+    },
+    "independent_surfaces": true
+  },
+  "W08": {
+    "channels": {
+      "body": {
+        "Dorsal": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.93,
+          "strength": 0.0
+        },
+        "Gasket": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.13,
+          "strength": 0.0
+        },
+        "Ion": {
+          "linear_rgb": [
+            0.003,
+            0.65,
+            1.0
+          ],
+          "metallic": 0.11,
+          "strength": 3.8
+        },
+        "Obsidian": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.94,
+          "strength": 0.0
+        },
+        "Rump": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.92,
+          "strength": 0.0
+        },
+        "Wire": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.81,
+          "strength": 0.0
+        }
+      },
+      "eye_l": {
+        "Blue steel": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.93,
+          "strength": 0.0
+        },
+        "Chrome": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.95,
+          "strength": 0.0
+        },
+        "Lens seal": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.08,
+          "strength": 0.0
+        },
+        "Reticle": {
+          "linear_rgb": [
+            0.012,
+            0.68,
+            1.0
+          ],
+          "metallic": 0.11,
+          "strength": 2.25
+        },
+        "Scanner": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.08,
+          "strength": 1.28
+        }
+      },
+      "eye_r": {
+        "Blue steel": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.93,
+          "strength": 0.0
+        },
+        "Chrome": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.95,
+          "strength": 0.0
+        },
+        "Lens seal": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.08,
+          "strength": 0.0
+        },
+        "Reticle": {
+          "linear_rgb": [
+            0.012,
+            0.68,
+            1.0
+          ],
+          "metallic": 0.11,
+          "strength": 2.25
+        },
+        "Scanner": {
+          "linear_rgb": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "metallic": 0.08,
+          "strength": 1.28
+        }
+      }
+    },
+    "checks": {
+      "metal_and_emission": true,
+      "visible_emission": true
+    },
+    "independent_surfaces": true
+  }
+}

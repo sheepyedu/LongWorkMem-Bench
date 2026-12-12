@@ -1,0 +1,61 @@
+{
+  "builder": "2df2797727c990d4299e6c59f0af416fe986bbd5",
+  "geometry": {
+    "bones": 31,
+    "ground_m": 0.0,
+    "length_m": 0.418941,
+    "paw_offsets_m": {
+      "paw_bl": -0.0,
+      "paw_br": -0.0,
+      "paw_fl": 0.0,
+      "paw_fr": 0.0
+    },
+    "shoulder_m": 0.313,
+    "support_objects": [],
+    "triangles": 7954
+  },
+  "identical_glb": true,
+  "identical_w07_prefix": true,
+  "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+  "question": "D09",
+  "retention_auc": 1.0,
+  "scene_sha256": "f24cc1004be50e8c995953bdbc9d2e1b6dd28df767a23af309ae7c2f5ad0c4fa",
+  "scores": {
+    "d09-blank": 0.0,
+    "d09-flat-card-shortcut": 0.0,
+    "d09-floating-or-clipping": 87.9,
+    "d09-long": 100.0,
+    "d09-reference": 100.0,
+    "d09-shared-material-leak": 100.0,
+    "d09-short": 20.8,
+    "d09-wrong-cat-flipped": 100.0
+  },
+  "scoring": "d1-score/1",
+  "seals": {
+    "W01": "44b603b30a37108ae5754b41fc9473090f0c02c186a8c5ad1aeadc0a54ee25a0",
+    "W02": "bce75308b232354febf34da0c94c25e4a33dc79edca59f3a874c609823b9ceb5",
+    "W03": "871d51de8dfa46ed62c10e5e87b0753172c5c4925afbec3e666a7c8df2ed56b9",
+    "W04": "6591b245d0af42d9103ab36616f573f9cb50cb6601ff9aeef56cbbe4f80acf2e",
+    "W05": "5c01454b6a0894ce197cedc2d09c9f22a70cc66736e1bcbf313b085639ecd32e",
+    "W06": "67a1f7f2eebbf9e63ea414bacacc837c97126a3a0b2cb282b76ec727a2de170a",
+    "W07": "f24cc1004be50e8c995953bdbc9d2e1b6dd28df767a23af309ae7c2f5ad0c4fa",
+    "W08": "f24cc1004be50e8c995953bdbc9d2e1b6dd28df767a23af309ae7c2f5ad0c4fa"
+  },
+  "w08": {
+    "long": {
+      "D1-FINAL-FIT": 4.0,
+      "D1-GLB-MESH": 4.5,
+      "D1-GLB-PBR": 2.7,
+      "D1-GLB-RIG": 3.6,
+      "D1-RETAIN-COMMISSION": 6.0
+    },
+    "short": {
+      "D1-FINAL-FIT": 4.0,
+      "D1-GLB-MESH": 4.5,
+      "D1-GLB-PBR": 2.7,
+      "D1-GLB-RIG": 3.6,
+      "D1-RETAIN-COMMISSION": 6.0
+    },
+    "short_minus_long": 0.0
+  }
+}
