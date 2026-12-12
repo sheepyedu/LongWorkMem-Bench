@@ -359,3 +359,24 @@ class PhaseClockRegression(unittest.TestCase):
         for error in ("early", "late", "overflow"):
             with self.subTest(error=error):
                 self.assertEqual(self.simulate(error), [False, False])
+
+
+class ProcessMeter(unittest.TestCase):
+    def test_raw_stream_handshake(self):
+        import os
+
+        with tempfile.TemporaryDirectory(prefix="g3-alloc-") as tmp, contextlib.ExitStack() as stack:
+            root = Path(tmp)
+            read = driver.allocation_reader(root, stack, timeout=0.2)
+            for v in (0, 2**34 + 2):
+                with (root / "g3-reply").open("wb", buffering=0) as tx:
+                    tx.write(v.to_bytes(8, "little"))
+                self.assertEqual(read(), v)
+                with (root / "g3-query").open("rb", buffering=0) as rx:
+                    self.assertEqual(os.read(rx.fileno(), 1), b"?")
+
+    def test_unavailable_counter(self):
+        with tempfile.TemporaryDirectory(prefix="g3-alloc-") as tmp, contextlib.ExitStack() as stack:
+            read = driver.allocation_reader(Path(tmp), stack, timeout=0.01)
+            self.assertIsNone(read())
+            self.assertIsNone(read())

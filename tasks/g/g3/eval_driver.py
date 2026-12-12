@@ -5,6 +5,7 @@ import io
 import json
 import math
 import os
+import select
 import selectors
 import signal
 import stat
@@ -251,12 +252,41 @@ class Pipe:
         return False
 
 
+def allocation_reader(folder, stack, timeout=2):
+    """Read the CLR allocation counter without relying on Console.In interception."""
+    ports = []
+    for name in ("g3-query", "g3-reply"):
+        path = folder / name
+        os.mkfifo(path, 0o600)
+        fd = os.open(path, os.O_RDWR | os.O_NONBLOCK | os.O_CLOEXEC)
+        stack.callback(os.close, fd)
+        ports.append(fd)
+    query, reply = ports
+    enabled = True
+
+    def read():
+        nonlocal enabled
+        if not enabled:
+            return None
+        os.write(query, b"?")
+        if select.select([reply], [], [], timeout)[0]:
+            data = os.read(reply, 8)
+            if len(data) == 8:
+                return int.from_bytes(data, "little")
+        # Without a suitable CLR hook the old reader can still provide observations.
+        enabled = False
+        return None
+
+    return read
+
+
 @contextlib.contextmanager
 def session(snapshot, image, meter=None):
     dist = snapshot / "dist"
     launch = command(dist)
     name = "g3-eval-" + uuid.uuid4().hex[:16]
-    with tempfile.TemporaryDirectory(prefix="g3-frame-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="g3-frame-") as tmp, contextlib.ExitStack() as stack:
+        counter = allocation_reader(Path(tmp), stack) if image and meter else None
         # Local execution is reserved for rechecking a trusted reference compiled by the author.
         if image is None:
             name = None
@@ -275,6 +305,7 @@ def session(snapshot, image, meter=None):
         try:
             pipe = Pipe(proc, name)
             pipe.out = Path(tmp)
+            pipe.allocations = counter
             yield pipe
         finally:
             stop(proc, name)

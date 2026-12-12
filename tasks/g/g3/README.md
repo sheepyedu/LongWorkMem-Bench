@@ -50,3 +50,7 @@ Only campaign stages are standalone. In endless mode, sector rotation during the
 ### Review 1.4
 
 A stationary piercing shot can legally hit for the first time when a preceding bomb's transition protection expires. A new phase beginning on that later frame obscures the original timer. Retain the stationary burst and inspect its locked state through frame 70. Exercise the same burst again with vertical shot speed −8, still on the core at contact and well clear before protection ends. Verify the timer, phase and HP through frame 74 on that independent flight. The same two phase boundaries and weights apply. The review includes the preceding three corrections.
+
+### Review 1.5
+
+The read-line hook observes applications using Console.In. A legal StreamReader opened directly over standard input does not pass through it. The upgraded startup hook samples the process allocation counter on request via a pair of bounded-lifetime local FIFOs in the measurement directory. The worker blocks during the timed workload. The counter includes setup, JSON and loop allocations. Keep the original read-line counter as a fallback and keep game-reported loop bytes separate. The fresh observation goes to replay-performance.json. Nothing replaces the original samples or changes their scoring. All preceding review corrections apply.

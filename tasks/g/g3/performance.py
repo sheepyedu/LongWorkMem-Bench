@@ -28,7 +28,7 @@ def curve(q, base, ref, ceil):
 
 
 def build_meter(root, image):
-    directory = root / "g3-meter"
+    directory = root / "g3-meter-v15"
     if (directory / "Meter.dll").exists():
         return directory
     directory.mkdir(exist_ok=True)
@@ -103,10 +103,12 @@ def measure(root, snapshot, image, repeats=2):
             if n:
                 thread.start()
             c.err.clear()
+            begin = c.allocations() if c.allocations else None
             try:
                 t = time.monotonic()
                 data = c.rpc("stress_bench", **req, timeout=65)
                 elapsed = time.monotonic() - t
+                end = c.allocations() if begin is not None else None
             finally:
                 done.set()
                 if n:
@@ -115,6 +117,7 @@ def measure(root, snapshot, image, repeats=2):
             if c.state() != initial:
                 raise Fault("stress changed active state")
             deltas = re.findall(f"managedDelta={c.calls-1}:([0-9]+)".encode(), c.err)
+            streams = end is not None and end >= begin
             if not expected.items() <= data.items() or any(isinstance(data[k], bool) for k in expected):
                 raise Fault("stress workload mismatch")
             if type(data.get("allocatedBytes")) not in (int, float) or data["allocatedBytes"] < 0:
@@ -126,7 +129,8 @@ def measure(root, snapshot, image, repeats=2):
                     seconds=elapsed,
                     reported=data["allocatedBytes"],
                     hash=data["hash"],
-                    measured=int(deltas[0]) if deltas else None,
+                    measured=(end - begin) if streams else (int(deltas[0]) if deltas else None),
+                    counter="process" if streams else ("reader" if deltas else None),
                     rssKiB=readings,
                 )
             )
