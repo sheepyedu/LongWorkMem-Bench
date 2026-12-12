@@ -145,7 +145,7 @@
   },
   "d2": {
     "material_version": "cat-cafe-en/1",
-    "scoring_version": "d2-score/1",
+    "scoring_version": "d2-score/2",
     "seed": 17217,
     "variants": {
       "A": {
