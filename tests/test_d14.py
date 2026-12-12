@@ -106,7 +106,7 @@ def test_transport_transcode():
         *[dict(type=m["role"], message=m) for m in msgs],
         dict(type="result", is_error=False),
     ]
-    hashes, _ = _claude_receipts(events, "s", MODEL, tools)
+    hashes, _ = _claude_receipts(events, "s", MODEL, tools, host_images=True)
     original = dict(type="image", mimeType="image/png", data="AAAA")
     assert hashes[_receipt_hash((tools[0], use["input"], original), tools)] == 1
     assert hashes[_receipt_hash((tools[0], {"region": "front"}, original), tools)] == 0
