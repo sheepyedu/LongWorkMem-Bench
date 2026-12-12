@@ -313,5 +313,28 @@
         "W08": "sha256:fbfc9b06102a6dea34016e38e7448631f1399556abcdec48c1f00e3b5372cdc1"
       }
     }
+  },
+  "d8": {
+    "material_version": "rinne-sheet-en/2",
+    "scoring_version": "rinne-sheet-score/6",
+    "seed": 17217,
+    "variants": {
+      "single": {
+        "W01": "sha256:421a0a91d03361905ef1b43f4ce8facd79a0a14e7684a24048ebca3fe147cf25",
+        "W02": "sha256:cfd33473c5d51b94c91aa9c278f9cce678b15b3a71b2e5818843f3594ccfc35f",
+        "W03": "sha256:05da4e3d8713f974460f30c1a3585a81b24fa59e9288818e12d59f5b0ed6c76c",
+        "W04": "sha256:764f65d325042f5ef485419dd2a4d35c04209b6782a17eeac235d979e787bcac",
+        "W05": "sha256:93fdf24f155252cd539a2a7b5b465e97c2d886f52a2b6214e48ec0eb1a997e9e",
+        "W06": "sha256:e7c69ad98a672ab340c43f2c4505960785d65b7e19bee518fbc0c20cc1501372",
+        "W07": "sha256:cffac7d56973a3a82ac80a359f3446f652cad8fb0aff00979f11506099fd5d68",
+        "W08": "sha256:440f135fdec539a2c555fe2eccc24f0c67202ad01a9a3956711cb5075040ab63"
+      }
+    },
+    "attachments": {
+      "single": {
+        "D16.jpg.sha256": "sha256:7254280b5af6e533b076660c1168990a8279addf4fd200a8217c36c482d7f19c",
+        "crops.json": "sha256:f9b63fb28ebe31fe71a0c7aac800172ff9e919e4746d5dad34db2e3e1db30d52"
+      }
+    }
   }
 }

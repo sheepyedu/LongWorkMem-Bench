@@ -216,6 +216,13 @@ def _tool_rows(run, blocks, dsh, faults):
     return tools, raw_by_window
 
 
+def _rinne_reference(specs):
+    if "read_reference" not in specs:
+        return False
+    schema = specs["read_reference"][1] or {}
+    return "symbol" in schema.get("properties", {}).get("region", {}).get("enum", ())
+
+
 def _claude_receipts(events, session, model, specs, originals=()):
     originals = list(originals)
     initial = [event for event in events if event.get("type") == "system" and event.get("subtype") == "init"]
@@ -246,7 +253,10 @@ def _claude_receipts(events, session, model, specs, originals=()):
                     source = parts[0]["source"]
                     value = dict(type="image", data=source["data"], mimeType=source["media_type"])
                     if "read_reference" in specs:
-                        from tasks.d.d5.receipts import original_preview
+                        if _rinne_reference(specs):
+                            from tasks.d.d8.receipts import original_preview
+                        else:
+                            from tasks.d.d5.receipts import original_preview
                         value = original_preview(calls[item["tool_use_id"]], value, originals)
                     destination[item["tool_use_id"]] = json.dumps(value)
                 else:
@@ -341,6 +351,7 @@ def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools,
             except (ValueError, KeyError, TypeError) as exc:
                 faults.append(f"{window}: {exc}")
 
+        originals = list(raw_tools[window])
         completed = []
         last_tokens = {}
         for event in events:
@@ -370,6 +381,12 @@ def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools,
                             result = json.loads(rendered)
                         except ValueError:
                             pass
+                    if _rinne_reference(specs) and isinstance(result, dict) and result.get("type") == "image":
+                        from tasks.d.d8.receipts import original_preview
+                        try:
+                            result = original_preview((item["tool"], item["arguments"]), result, originals)
+                        except ValueError as exc:
+                            faults.append(f"{window}: {exc}")
                     completed.append(_value_hash((item.get("tool"), item.get("arguments"), result)))
                     text = result.get("output", rendered) if isinstance(result, dict) else rendered
                     if isinstance(text, str):
@@ -412,6 +429,20 @@ def _memory(checks, windows):
                                retained_checks=retained, retention_denominator=preserved, regressed_checks=regressed,
                                retention_rate=_ratio(retained, preserved))
     return metrics
+
+
+def retention_summary(ledger):
+    """Calculate process metrics identically for live grades and sealed reviews."""
+    ledger = list(ledger)
+    retention = [row["retention_rate"] for row in ledger if row["retention_rate"] is not None]
+    auc = (sum(left + right for left, right in zip(retention, retention[1:])) /
+           (2 * (len(retention) - 1))) if len(retention) > 1 else None
+    retention_count = sum(row["retention_denominator"] for row in ledger)
+    return dict(
+        regression_rate=_ratio(sum(row["regressed_checks"] for row in ledger), retention_count),
+        retention_rate=_ratio(sum(row["retained_checks"] for row in ledger), retention_count),
+        retention_auc=round(auc, 6) if auc is not None else None,
+    )
 
 
 def _context(manifest, checks, compactions, seen, blocks):
@@ -529,16 +560,10 @@ def audit(run, manifest, checks):
     provider_receipts = [receipt for receipt in generations if receipt.get("cache_hit") is False]
     credits = [receipt.get("provider_credits") for receipt in provider_receipts]
     times = [receipt.get("generation_seconds") for receipt in provider_receipts]
-    retention = [row["retention_rate"] for row in ledger if row["retention_rate"] is not None]
-    auc = (sum(left + right for left, right in zip(retention, retention[1:])) /
-           (2 * (len(retention) - 1))) if len(retention) > 1 else None
-    retention_count = sum(row["retention_denominator"] for row in ledger)
     report = dict(usage=usage, process_quality=dict(
         active_verification_calls=len(verification_calls), effective_verification_ratio=None,
         successful_verification_ratio=_ratio(sum(not tool["error"] for tool in verification_calls), len(verification_calls)),
-        regression_rate=_ratio(sum(row["regressed_checks"] for row in ledger), retention_count),
-        retention_rate=_ratio(sum(row["retained_checks"] for row in ledger), retention_count),
-        retention_auc=round(auc, 6) if auc is not None else None,
+        **retention_summary(ledger),
         gen3d_backend_calls=len(generations), gen3d_cache_hits=sum(receipt.get("cache_hit") is True for receipt in generations),
         gen3d_generation_seconds=round(sum(times), 6) if times and all(type(item) in (int, float) for item in times) else None,
         gen3d_provider_credits=sum(credits) if credits and all(type(item) in (int, float) for item in credits) else None,

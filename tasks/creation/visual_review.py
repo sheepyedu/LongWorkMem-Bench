@@ -10,6 +10,14 @@ from statistics import StatisticsError, correlation, mean
 from .desk import file_digest, read, write
 
 RUBRICS = {
+    "d16": {
+        "anatomy": "Compare the full figure, arms, hands, short hair and face with the supplied sheet.",
+        "costume": "Look for the paired off-shoulder sleeves, four lacings, double hem and strapped heels.",
+        "accessories": "Compare the three crimson rosettes, layered bows, wing tips and paired silver pendants.",
+        "finishes": "Contrast patent shoes and cloth while preserving the ice palette.",
+        "pose": "Assess hand contact and graceful two-sided lift in the last two views.",
+        "presentation": "Look for clear full views without sheet borders or distractions.",
+    },
     "g1": {
         "legibility": "Distinguish defenders, actors, energy and stage state.",
         "layout": "Read the board, controls and action feedback without visual obstruction.",
@@ -34,7 +42,7 @@ def score_review(task, judge_id, judge, frames):
     frames = [path.resolve(strict=True) for path in frames]
     if len(set(frames)) != len(frames) or any(path.suffix.lower() not in (".png", ".jpg", ".jpeg") for path in frames):
         raise ValueError("Use distinct PNG or JPEG visual evidence")
-    rubric = "g1" if task == "g1" else "3d"
+    rubric = task if task in ("g1", "d16") else "3d"
     criteria = RUBRICS[rubric]
     module, name = judge.split(":", 1)
     evaluator = getattr(import_module(module), name)
@@ -72,7 +80,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subcommands = parser.add_subparsers(dest="command", required=True)
     review = subcommands.add_parser("review")
-    review.add_argument("--task", required=True, choices=("g1", "d1", "d2"))
+    review.add_argument("--task", required=True, choices=("g1", "d1", "d2", "d16"))
     review.add_argument("--judge", required=True, help="Operator-supplied module:callable")
     review.add_argument("--judge-id", required=True)
     review.add_argument("--out", required=True, type=Path)
