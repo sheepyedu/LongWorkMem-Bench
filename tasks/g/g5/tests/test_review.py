@@ -251,3 +251,32 @@ class Review(unittest.TestCase):
                 dict(mp=590, lock=13, enemies=[dict(hp=5000, slow=slow)]),
             ]
             self.assertEqual(probes.skill(c, 0, 7), slow == 75)
+
+    def test_phase_needs_a_wall_and_a_free_start(self):
+        for position, ok in [((4, 2), True), ((5, 3), False)]:
+            c = MagicMock()
+            c.state.side_effect = [
+                dict(enemies=[dict(hp=10, elite=["phase"])]),
+                dict(walls=[[2, 2], [3, 3], [4, 4], [5, 5], [6, 6], [7, 7],
+                            [8, 8], [9, 9], [10, 10]]),
+                dict(walls=[[4, 2]]),
+                dict(enemies=[dict(hp=50, x=position[0], y=position[1])]),
+            ]
+            self.assertIs(probes.elite(c, 13), ok)
+            self.assertEqual(c.start.call_args.kwargs, {"zone": 2})
+            self.assertEqual(c.step.call_count, 1)
+            self.assertEqual(c.act.call_args.args[0]["x"], 5)
+        c = MagicMock()
+        c.state.side_effect = [
+            dict(enemies=[dict(hp=10, elite=["phase"])]),
+            *[dict(walls=[]) for _ in range(20)],
+        ]
+        self.assertFalse(probes.elite(c, 13))
+        c.step.assert_not_called()
+
+    def test_multiplayer_premature_kill_is_a_failed_trial(self):
+        c = MagicMock()
+        for dead in ([], [dict(hp=0)]):
+            c.state.return_value = dict(penalty=0, hp=536, enemies=dead)
+            self.assertIs(probes.difficulty(c, 0, 8), False)
+        c.step.assert_not_called()

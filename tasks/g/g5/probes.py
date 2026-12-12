@@ -271,12 +271,19 @@ def elite(c, i):
             return t["enemies"][0]["hp"] > 2
         return t["hp"] < 1000 or t["lock"] > 0
     if k == "phase":
-        c.start()
-        x, y = next((x, y) for x, y in play(c)["walls"] if x > 1 and y > 1 and x < 18 and y < 10)
-        c.act(spawn(50, hostile=True, x=x + 1, y=y + 1, elite=[k]))
-        c.step(8)
-        e = play(c)["enemies"][0]
-        return (e["x"], e["y"]) == (x, y)
+        # W08 promises traversable rooms, not a wall at a specific location in room one.
+        # Select geometry before attempting the action. Never retry a failed crossing.
+        for zone in range(1, 21):
+            c.start(zone=zone)
+            walls = [tuple(cell) for cell in play(c)["walls"]]
+            for x, y in walls:
+                if not (1 < x < 18 and 1 < y < 10) or (x + 1, y + 1) in walls:
+                    continue
+                c.act(spawn(50, hostile=True, x=x + 1, y=y + 1, elite=[k]))
+                c.step(8)
+                mobs = play(c)["enemies"]
+                return len(mobs) == 1 and (mobs[0]["x"], mobs[0]["y"]) == (x, y)
+        return False
     # W08 specifies the triggers only. Compare immediately, before any enemy turn.
     if k in ("nova", "sparkback"):
         c.act(strike(4))
@@ -335,7 +342,7 @@ def difficulty(c, i, player):
     if s["penalty"] != (0, 40, 100)[i] or s["hp"] != 500 + 36 // (i + 1):
         return False
     if player > 1:
-        if s["enemies"][0]["max_hp"] != 60 * (player + 1):
+        if len(s["enemies"]) != 1 or s["enemies"][0]["max_hp"] != 60 * (player + 1):
             return False
         c.step(15)
         c.act(strike(2000))
