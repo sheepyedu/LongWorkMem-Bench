@@ -57,6 +57,18 @@ sealed class Canvas
             int x = (int)e.x, y = (int)e.y;
             for (int j = 0; j < 16; j++) Box(x - 16 + j, y - 6 + j, 33 - 2 * j, 1, e.kind == "elite" ? 0xbc65ff : 0xeb535d);
             Disc(x, y, 4, 0xffdb83);
+            if (w.fleet != null)
+            {
+                int type = Array.IndexOf(Squadron.Monsters,e.kind);
+                if (type >= 0) {
+                    int color = 0x73eafa + 0xc0500*type;
+                    Disc(x,y,11+type%4,color,10+type%4);
+                    for (int i=0; i<=type; i++) Box(x-10+i*2,y-12-i%3*2,1,5,color);
+                }
+                if (e.burn>0) Disc(x,y,17,0xff7533,16);
+                if (e.slow>0) Disc(x,y,19,0x64dcff,18);
+                if (e.mark!="") Box(x-4,y+7,9,3,0xff69c1);
+            }
         }
         foreach (var a in w.lasers)
         {
@@ -79,10 +91,13 @@ sealed class Canvas
             int x = (int)a.x, y = (int)a.y;
             Disc(x, y, 7, 0x2ebbbc); Disc(x, y, 4, 0xdaffff); Box(x - 1, y + 7, 3, 5, 0x15efff);
         }
+        int[] paint = [0x30dae1,0x9ee67c,0xffc645,0x8bc4ff,0xc88cff,0xfff794,0xff703c,0x50f69a];
+        int model = w.fleet == null ? 0 : Array.IndexOf(Squadron.Names,w.fleet.Lead.fighter);
         for (int y = -20; y <= 14; y++)
         {
             int span = y < 0 ? 3 + y / 9 : 18 - Math.Abs(y - 8) * 2;
-            Box(px - span, py + y, 2 * span + 1, 1, 0x30dae1);
+            if (model>0) span += y<0 ? model*(y+20)/10 : (model%4-2)*3;
+            Box(px - span, py + y, 2 * span + 1, 1, paint[model]);
         }
         Box(px - 3, py - 11, 7, 25, 0xd2feff); Box(px - 2, py + 15, 5, 5 + w.frame % 5, 0x238cff);
         foreach (var a in w.enemyBullets)
@@ -105,6 +120,23 @@ sealed class Canvas
         for (int i = 0; i < p.hp; i++) Box(20 + i * 22, 611, 18, 14, 0xff6776);
         for (int i = 0; i < p.shield; i++) Box(163 + i * 18, 611, 14, 14, 0x4edbff);
         Digits(310, 611, p.weaponLv, 2, 0xffbb5f); Digits(405, 611, p.bombs, 2, 0xb1f3ff);
+        if (w.fleet is { } fleet)
+        {
+            for (int i=0;i<4;i++)
+            {
+                int x=10+116*i;
+                var a = fleet.slots[i];
+                Box(x,632,110,5, i == fleet.active ? 0xf5fcff : 0x46557e);
+                Box(x,632,a.heat,3,0xf84d3b);
+                Box(x,601,a.mastery*15,4,paint[Array.IndexOf(Squadron.Names,a.fighter)]);
+                Box(x+92,601,a.weaponLv*4,4,0xffcd44);
+            }
+            Box(10,35,fleet.level*12+fleet.xp,4,0x9af8ce);
+            Box(240,35,3*fleet.sync,4,0xff93bf);
+            Box(338,35,2*fleet.reserve,4,0xb698ff);
+            Box(180,54,4*fleet.Lead.charge,4,0xffaa38);
+            Box(10,54,fleet.tagCd*5,4,0xf4f5ce);
+        }
         using var file = File.Create(path);
         file.Write(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 });
         static byte[] Word(uint value) { byte[] buf = new byte[4]; BinaryPrimitives.WriteUInt32BigEndian(buf, value); return buf; }

@@ -6,6 +6,7 @@ import time
 from tasks.creation import desk
 
 from .eval_driver import Fault
+from .fleet_probes import attempt, convoy
 from .flights import KITS, tour
 from .performance import curve
 from .probes import encounter, exploit, tech
@@ -66,7 +67,9 @@ def adversary(c, seed, kit):
     clean = (
         a["grazeCount"] == b["grazeCount"] == 1 and not farm,
         len(edge["enemyBullets"]) == 1 and sum(m["blockCount"] for m in edge["wingmen"]) == 0,
-        boss.get("coreHp") == 660 and boss.get("phaseIndex") == 2 and boss.get("invincibleMs", 0) > 0,
+        boss.get("coreHp") == 660
+        and boss.get("phaseIndex") == 2
+        and boss.get("invincibleMs", 0) > 0,
     )
     return sum(clean) / 3, dict(clean=clean, laser=farm, skipped=skipped, gate=skipped or farm)
 
@@ -82,6 +85,7 @@ def gauntlet(c, folder):
             a, regular = standard(c, seed, kit)
             b, close = close_flight(c, seed, kit)
             d, hostile = adversary(c, seed, kit)
+            fleet = attempt(convoy, c, seed, index)
             veto |= hostile["gate"]
             rows.append(
                 dict(
@@ -90,7 +94,8 @@ def gauntlet(c, folder):
                     standard=regular,
                     focus=close,
                     adversary=hostile,
-                    q=0.45 * a + 0.35 * b + 0.2 * d,
+                    convoy=fleet,
+                    q=0.4 * (0.45 * a + 0.35 * b + 0.2 * d) + 0.6 * fleet["credit"],
                 )
             )
         desk.write(folder / "flights.json", rows)

@@ -54,7 +54,7 @@ class Protocol(unittest.TestCase):
                 inputs=[[0, 1]],
             )
         )
-        self.assertFalse(v.is_valid(dict(cmd="step", frames=1, input=64)))
+        self.assertFalse(v.is_valid(dict(cmd="step", frames=1, input=16384)))
 
     def test_ledger(self):
         self.assertEqual(len(set(r[1] for r in rubric.TABLE)), 24)
@@ -70,14 +70,14 @@ class Protocol(unittest.TestCase):
     def test_registration(self):
         self.assertIs(desk.suite("g3"), suite)
         self.assertEqual(suite.VARIANTS, ("single",))
-        self.assertEqual(len(suite.windows({})), 10)
+        self.assertEqual(len(suite.windows({})), 50)
         self.assertEqual(len(suite.dependencies({})), 4)
         for arm in ("A", "B"):
             with self.assertRaises(ValueError):
                 suite.normalize(dict(mode="progressive", variant=arm))
 
     def test_public_footprint(self):
-        for idx in range(1, 11):
+        for idx in range(1, 51):
             text = tickets.ticket({}, idx)
             for marker in suite.PRIVATE_MARKERS + (
                 "anchors.json",
@@ -86,7 +86,7 @@ class Protocol(unittest.TestCase):
                 "API_KEY",
             ):
                 self.assertNotIn(marker, text)
-            for n in range(idx + 1, 11):
+            for n in range(suite.chapter(idx) + 1, 11):
                 self.assertNotIn(f"W{n:02d}", text)
 
     def test_expiration(self):
@@ -94,11 +94,11 @@ class Protocol(unittest.TestCase):
             r = Path(t)
             p = r / "work/input/telemetry_w06"
             p.parent.mkdir(parents=True)
-            suite.release(r, {}, 5)
+            suite.release(r, {}, 25)
             self.assertFalse(p.exists())
-            suite.release(r, {}, 6)
+            suite.release(r, {}, 26)
             self.assertEqual(len(list(p.iterdir())), 7)
-            suite.release(r, {}, 7)
+            suite.release(r, {}, 31)
             self.assertFalse(p.exists())
 
     def test_casing_and_save(self):
@@ -190,7 +190,7 @@ for line in sys.stdin:
     def test_corrupt_candidate_preserves_denominator(self):
         with tempfile.TemporaryDirectory(prefix="g3-fault-") as d:
             run = Path(d)
-            desk.write(run / "manifest.json", dict(blocks=[{"index": i} for i in range(1, 11)]))
+            desk.write(run / "manifest.json", dict(blocks=[{"index": i} for i in range(1, 51)]))
             with patch.object(performance, "grade", side_effect=driver.Fault("no binary")):
                 result = rubric.evaluate(run, dict(image="g3-tests"))
             self.assertEqual(sum(r.weight for r in result), 100)

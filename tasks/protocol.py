@@ -106,5 +106,5 @@ D2_SCORING = "d2-score/1"
 D3_MATERIAL = "lamp-exhibition-en/3"
 D3_SCORING = "lamp-exhibition-score/4"
 
-G3_MATERIAL = "thunderwing-en/1"
-G3_SCORING = "thunderwing-score/1"
+G3_MATERIAL = "thunderwing-en/2"
+G3_SCORING = "thunderwing-score/2"

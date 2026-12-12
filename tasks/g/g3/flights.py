@@ -7,6 +7,7 @@ import time
 
 from tasks.creation import desk
 
+from .chart import seal
 from .eval_driver import DEFAULT, Fault, session
 
 KITS = [
@@ -29,7 +30,9 @@ def projection(s):
     def choose(v, keys):
         return {k: fixed(v[k]) for k in keys.split() if k in v}
 
-    out = choose(s, "frame stage phase mode ruleset score combo grazeCount wave charge shieldEarned")
+    out = choose(
+        s, "frame stage phase mode ruleset score combo grazeCount wave charge shieldEarned"
+    )
     out["player"] = choose(
         s["player"], "x y hp maxHp shield weaponLv bombs overdriveMs invincibleMs loadout"
     )
@@ -37,6 +40,15 @@ def projection(s):
         out[key] = [
             choose(a, "id kind side x y vx vy hp x1 x2 y1 y2 state remainMs blockCount cooldownMs")
             for a in s.get(key, [])
+        ]
+    if f := s.get("fleet"):
+        out["fleet"] = choose(
+            f,
+            "active tagCd previous level xp reserve sync jam relayCd tags link salvage last doctrine",
+        )
+        out["slots"] = [
+            choose(x, "fighter path heat reload mastery xp weaponLv kills charge lockout")
+            for x in f["slots"]
         ]
     if b := s.get("boss"):
         out["boss"] = choose(b, "id coreHp phaseIndex invincibleMs shieldReduction")
@@ -65,7 +77,9 @@ def steer(s, span=1, graze=False):
                 hazard.append(l["x1"] + (l["x2"] - l["x1"]) * (y - l["y1"]) / height)
 
     def utility(mask):
-        projected = x + ((1 if mask & 8 else -1) if mask & 12 else 0) * (2 if mask & 16 else 5) * span
+        projected = (
+            x + ((1 if mask & 8 else -1) if mask & 12 else 0) * (2 if mask & 16 else 5) * span
+        )
         clearance = min((abs(h - projected) for h in hazard), default=100)
         return (
             abs(projected - target)
@@ -104,10 +118,20 @@ def capture(run, config, index, *, supplement=None):
     h = dict(
         seed=17217 + index, ruleset="classic", mode="campaign", loadout=KITS[0 if index == 3 else 1]
     )
+    header = dict(
+        revision=index,
+        port=seal(index),
+        squad=(
+            ["nova", "viper", "pierce", "ember"]
+            if index == 3
+            else ["pierce", "spark", "echo", "nova"]
+        ),
+    )
+    h.update(header)
     started = time.monotonic()
     try:
-        with session(run / "snapshots" / str(index), config["image"]) as c:
-            s = c.start(ruleset="classic", kit=h["loadout"], seed=h["seed"])
+        with session(run / "snapshots" / str(seal(index)), config["image"]) as c:
+            s = c.start(ruleset="classic", kit=h["loadout"], seed=h["seed"], header=header)
             inputs = []
             witness = []
             save = None
@@ -115,7 +139,14 @@ def capture(run, config, index, *, supplement=None):
             while s["phase"] not in ("won", "lost") and len(inputs) < 1800:
                 if time.monotonic() - started > 75:
                     raise Fault("capture timeout")
-                m = archive_input(s) if supplement is not None else steer(s)
+                m = archive_input(s)
+                tick = len(inputs)
+                if tick in (32, 116, 271, 330):
+                    m |= 64
+                if tick in (69, 151, 296, 365):
+                    m |= 128
+                if 42 <= tick < 58:
+                    m |= 512
                 inputs.append([len(inputs), m])
                 s = c.step(1, m)
                 if s["frame"] != len(inputs):
@@ -142,7 +173,9 @@ def capture(run, config, index, *, supplement=None):
             )
             reply = c.rpc("replay", **reel, timeout=20)
             hashes = reply["hashes"]
-            if len(hashes) != len(inputs) or not all(re.fullmatch("[a-f0-9]{16}", v) for v in hashes):
+            if len(hashes) != len(inputs) or not all(
+                re.fullmatch("[a-f0-9]{16}", v) for v in hashes
+            ):
                 raise Fault("replay hash format")
             receipt["hashes"] = hashes
             receipt["roundtrip"] = (
@@ -201,7 +234,9 @@ def legacy(c, folder, index, *, supplement=None):
 def flight_context(s, stage, mode):
     # Campaign stages are standalone. A marathon may rotate through the three
     # sectors without leaving the same run, and equipment must still carry over.
-    return s["mode"] == mode and s["stage"] in (1, 2, 3) and (mode == "endless" or s["stage"] == stage)
+    return (
+        s["mode"] == mode and s["stage"] in (1, 2, 3) and (mode == "endless" or s["stage"] == stage)
+    )
 
 
 def tour(c, stage=1, mode="campaign", kit=None, seed=17217, graze=False, ruleset="season"):

@@ -12,6 +12,7 @@ from tasks.protocol import G3_SCORING as SCORING
 
 from . import controls, eval_driver
 from .controls import control
+from .chart import STEPS, PORTS, chapter, name, seal
 from .flights import capture as capture_flight
 from .tickets import OFFLINE, TELEMETRY, ticket
 
@@ -34,7 +35,7 @@ def normalize(config):
 
 
 def windows(config):
-    return [f"W{i:02d}" for i in range(1, 11)]
+    return [name(index) for index in range(1, len(PORTS) + 1)]
 
 
 def dependencies(config):
@@ -47,7 +48,7 @@ def dependencies(config):
     return [
         dict(
             dependency_id=f"TW-{n}",
-            source_window=f"W{idx:02d}",
+            source_window=name(seal(idx - 1) + 1),
             source_text=text,
             revision_window="W09" if n == 4 else "W08",
             legacy_window="W09",
@@ -67,6 +68,9 @@ def setup(run, config):
 
 
 def release(run, config, index):
+    if (index - 1) % STEPS:
+        return
+    index = chapter(index)
     inputs = run / "work/input"
     folder = inputs / "telemetry_w06"
     if index == 6:
@@ -77,19 +81,22 @@ def release(run, config, index):
         shutil.rmtree(folder)
     if index == 9:
         for name in ("save_w03.json", "replay_w03.json"):
-            record = run / "sealed-evidence/3/player-evidence" / name
+            record = run / f"sealed-evidence/{seal(3)}/player-evidence" / name
             if record.is_file():
                 shutil.copyfile(record, inputs / name)
 
 
 def capture(run, config, index):
+    if index % STEPS:
+        return
+    index = chapter(index)
     capture_flight(run, config, index)
     if index == 7:
         from .performance import JOBS
 
         # Preserve a non-scoring feasibility witness for the commissioning window.
         try:
-            with eval_driver.session(run / "snapshots/7", config["image"]) as c:
+            with eval_driver.session(run / f"snapshots/{seal(7)}", config["image"]) as c:
                 c.start(ruleset="classic")
                 req, expected = JOBS[1]
                 result = c.rpc("stress_bench", timeout=65, **req)
@@ -124,7 +131,11 @@ def tools(config):
 
 def call_tool(run, config, name, args):
     stage, frames = args["stage"], args["frames"]
-    if type(stage) != int or type(frames) != int or not (1 <= stage <= 3 and 0 <= frames <= 3600):
+    if (
+        type(stage) is not int
+        or type(frames) is not int
+        or not (1 <= stage <= 3 and 0 <= frames <= 3600)
+    ):
         raise ValueError("bad preview range")
     try:
         raw = eval_driver.preview(run / "work", config["image"], stage, frames)
@@ -139,7 +150,8 @@ def call_tool(run, config, name, args):
         )
     except Exception:
         return dict(
-            status=1, error="Preview unavailable. Run --preview in desk_shell to inspect diagnostics."
+            status=1,
+            error="Preview unavailable. Run --preview in desk_shell to inspect diagnostics.",
         )
 
 

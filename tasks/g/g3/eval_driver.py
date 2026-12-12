@@ -46,7 +46,10 @@ def number(s):
 def decode(data):
     try:
         value = json.loads(
-            data.decode("utf-8-sig"), parse_constant=number, parse_float=number, object_pairs_hook=clean
+            data.decode("utf-8-sig"),
+            parse_constant=number,
+            parse_float=number,
+            object_pairs_hook=clean,
         )
         if not isinstance(value, dict):
             raise ValueError("not an object")
@@ -61,7 +64,10 @@ combo charge shieldEarned player wingmen boss enemies enemyBullets playerBullets
 x y x1 x2 y1 y2 width height coreRadius grazeRadius hp maxHp shield maxShield weaponLv overdriveMs
 invincibleMs bombs loadout fighter armor sub wingman side blockCount cooldownMs id kind vx vy radius
 damage phaseIndex maxPhases coreHp coreMaxHp shieldReduction parts destroyed remainMs bullets frames
-updates pairs pierceHits laserHits allocatedBytes sandbox""".split()
+updates pairs pierceHits laserHits allocatedBytes sandbox
+revision port route threat waveTick fleet active tagCd previous level xp reserve sync jam relayCd tags link
+salvage last doctrine slots path heat reload mastery kills lockout owner mark source rank age reward guard
+slow burn elite relay affinity routeRow""".split()
 KEYS = {k.lower(): k for k in NAMES}
 
 
@@ -225,8 +231,19 @@ class Pipe:
     def step(self, n=1, mask=0):
         return self.rpc("step", frames=n, input=mask)["state"]
 
-    def start(self, stage=1, mode="campaign", ruleset="season", seed=17217, kit=None, **override):
-        self.rpc("init", seed=seed, mode=mode, ruleset=ruleset, loadout=kit or DEFAULT)
+    def start(
+        self,
+        stage=1,
+        mode="campaign",
+        ruleset="season",
+        seed=17217,
+        kit=None,
+        header=None,
+        **override,
+    ):
+        self.rpc(
+            "init", seed=seed, mode=mode, ruleset=ruleset, loadout=kit or DEFAULT, **(header or {})
+        )
         self.rpc("load_stage", stage=stage, override=override)
         return self.state()
 

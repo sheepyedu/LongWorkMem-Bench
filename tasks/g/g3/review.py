@@ -1,4 +1,4 @@
-"""Replay-only review of a completed 1.0 trace on a fresh copy, never in the original run."""
+"""Replay-only review of a completed fleet trace on a fresh copy, never in the original run."""
 
 import shutil
 import sys
@@ -8,11 +8,13 @@ from tasks.creation import desk, grading
 
 from .acceptance import table
 
-REVISION = "thunderwing-score/1.5"
+from .suite import MATERIAL, SCORING as REVISION
 
 
 def review(source, target):
     baseline = desk.load(source, "g3")
+    if baseline["material_version"] != MATERIAL or baseline["scoring_version"] != REVISION:
+        raise ValueError("Use the original release checkout to review an earlier task")
     desk.verify(source, baseline)
     initial = desk.read(source / "grade.json")
     if not initial["valid"]:
@@ -20,7 +22,6 @@ def review(source, target):
     original = table(source)
     shutil.copytree(source, target, symlinks=True)
     manifest = desk.load(target, "g3")
-    manifest["config"]["archive_review"] = True
     manifest["scoring_version"] = REVISION
     result = grading.grade(target, manifest)
     updated = table(target)

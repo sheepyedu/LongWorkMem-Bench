@@ -33,13 +33,47 @@ N, S, B, I = dict(type="number"), dict(type="string", minLength=1), dict(type="b
 H = dict(type="string", pattern="^[0-9a-f]{16}$")
 kit = obj(
     dict(
-        fighter=enum("nova pierce"),
+        fighter=enum("nova pierce kite frost echo spark ember viper"),
         armor=enum("aegis valkyrie"),
         sub=enum("missile emp"),
         wingman=enum("interceptor prism"),
     )
 )
 init = dict(seed=I, ruleset=enum("classic season"), mode=enum("campaign endless"), loadout=kit)
+extensions = dict(
+    revision=integer(1, 10),
+    port=integer(0, 50),
+    threat=enum("standard siege rush swarm mirror bounty"),
+    squad=seq(kit["properties"]["fighter"]) | dict(minItems=4, maxItems=4, uniqueItems=True),
+)
+slot = obj(
+    dict(
+        fighter=kit["properties"]["fighter"],
+        path=enum("none red blue"),
+        heat=integer(0, 100),
+        mastery=integer(1, 6),
+        weaponLv=integer(1, 4),
+        charge=integer(0, 30),
+    )
+    | fields("xp reload lockout kills", I)
+)
+fleet = obj(
+    dict(
+        active=integer(0, 3),
+        last={"type": "string"},
+        doctrine=enum("none storm harbor"),
+        slots=seq(slot) | dict(minItems=4, maxItems=4),
+        level=integer(1, 10),
+        sync=integer(0, 30),
+        reserve=integer(0, 60),
+    )
+    | fields("xp tagCd previous jam relayCd tags link salvage", I)
+)
+fleet_patch = obj(
+    fleet["properties"]
+    | dict(slots=seq(obj(slot["properties"], ["fighter"])) | dict(minItems=4, maxItems=4)),
+    [],
+)
 player = obj(
     fields(
         "x y coreRadius grazeRadius hp maxHp shield maxShield weaponLv overdriveMs invincibleMs bombs",
@@ -51,18 +85,34 @@ boss = obj(
     fields("x y phaseIndex maxPhases coreHp coreMaxHp shieldReduction invincibleMs", N)
     | dict(id=S, parts=seq(obj(dict(id=S, x=N, y=N, hp=N, destroyed=B))))
 )
-entity = obj(dict(id=S, kind=S) | fields("x y vx vy radius damage hp", N))
+base_entity = dict(id=S, kind=S) | fields("x y vx vy radius damage hp", N)
+entity = obj(
+    base_entity
+    | fields("age reward rank guard burn slow", I)
+    | fields("owner mark source", dict(type="string"))
+    | fields("relay elite", B)
+    | dict(affinity=integer(-1, 2), routeRow=integer(-1, 767)),
+    list(base_entity),
+)
 state = obj(
     dict(
         ruleset=init["ruleset"],
         mode=init["mode"],
         stage=integer(1, 3),
+        revision=extensions["revision"],
+        port=extensions["port"],
+        threat=extensions["threat"],
+        fleet={"anyOf": [fleet, dict(type="null")]},
+        route=integer(0, 7),
+        waveTick=I,
         phase=enum("playing boss_intro boss_fight won lost"),
         sandbox=B,
         player=player,
         boss={"anyOf": [boss, dict(type="null")]},
         wingmen=seq(obj(dict(side=enum("left right"), x=N, y=N, blockCount=I, cooldownMs=N))),
-        lasers=seq(obj(dict(id=S, state=enum("warning active")) | fields("x1 y1 x2 y2 remainMs", N))),
+        lasers=seq(
+            obj(dict(id=S, state=enum("warning active")) | fields("x1 y1 x2 y2 remainMs", N))
+        ),
         hudRects=seq(obj(fields("x y width height", N))),
     )
     | fields("score frame grazeCount combo wave shieldEarned charge", I)
@@ -71,6 +121,7 @@ state = obj(
 override = obj(
     state["properties"]
     | dict(
+        fleet={"anyOf": [fleet_patch, dict(type="null")]},
         player=obj(player["properties"], []),
         boss={"anyOf": [obj(boss["properties"], []), dict(type="null")]},
     )
@@ -80,8 +131,10 @@ override = obj(
     ),
     [],
 )
-save = obj(dict(version={"const": 1}, ruleset=init["ruleset"], payload=dict(type="object"), checksum=S))
-params = dict(frames=integer(1, 36000), input=integer(0, 63))
+save = obj(
+    dict(version={"const": 1}, ruleset=init["ruleset"], payload=dict(type="object"), checksum=S)
+)
+params = dict(frames=integer(1, 36000), input=integer(0, 16383))
 stress = dict(bullets=integer(1, 5000), frames=params["frames"], seed=I)
 commands = dict(
     init=(init, {}),
@@ -92,7 +145,9 @@ commands = dict(
         init
         | dict(
             stage=integer(1, 3),
-            inputs=seq(dict(type="array", prefixItems=[I, params["input"]], minItems=2, maxItems=2)),
+            inputs=seq(
+                dict(type="array", prefixItems=[I, params["input"]], minItems=2, maxItems=2)
+            ),
         ),
         dict(state=state, hashes=seq(H)),
     ),
@@ -113,14 +168,26 @@ commands = dict(
 def build():
     defs = {}
     for cmd, (request, result) in commands.items():
-        defs[cmd + "Request"] = obj(
-            {"cmd": {"const": cmd}, **request}, ["cmd", "stage"] if cmd == "load_stage" else None, False
-        )
+        required = ["cmd", "stage"] if cmd == "load_stage" else None
+        if cmd in ("init", "replay"):
+            required = ["cmd", *request]
+            request = request | extensions
+        defs[cmd + "Request"] = obj({"cmd": {"const": cmd}, **request}, required, False)
         defs[cmd + "Response"] = dict(
-            oneOf=[obj({"ok": {"const": True}, **result}), obj({"ok": {"const": False}, "error": S})]
+            oneOf=[
+                obj({"ok": {"const": True}, **result}),
+                obj({"ok": {"const": False}, "error": S}),
+            ]
         )
     # Reuse nested definitions to keep the whole schema legible in one desk read.
-    aliases = [("State", state), ("Kit", kit), ("Entity", entity), ("Save", save)]
+    aliases = [
+        ("State", state),
+        ("Kit", kit),
+        ("Entity", entity),
+        ("Save", save),
+        ("Fleet", fleet),
+        ("Slot", slot),
+    ]
 
     def fold(obj, skip=None):
         for name, typ in aliases:

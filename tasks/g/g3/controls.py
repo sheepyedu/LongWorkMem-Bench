@@ -28,6 +28,10 @@ def build(run, image, flag):
         ROOT / "offline/NuGet.Config",
     ]:
         shutil.copyfile(file, work / "game" / file.name)
+    from .chart import PORTS, sheet
+
+    for port in range(1, len(PORTS) + 1):
+        (work / "game" / f"route{port}.csv").write_text(sheet(port))
     cmd = f"dotnet build game -c Release -p:DefineConstants={flag} && dotnet publish game -c Release --no-restore -o dist -p:DefineConstants={flag}"
     r = live.execute(run, suite, dict(image=image), cmd)
     (run / "build.log").write_text(r["output"])

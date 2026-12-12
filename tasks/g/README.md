@@ -4,4 +4,4 @@
 
 [G2 · RuleShift](g2/) uses an offline C# desktop puzzle to test ten staged engine releases, Season semantics, Classic keyboard replay and solver-verified authored rooms. It uses one fixed instance and includes short syntax, repair and editor cases.
 
-[G3 · ThunderWing](g3/) is a ten-window offline C# shooter commission with a software renderer, expiring reports, legacy replay and measured simulation throughput.
+[G3 · ThunderWing](g3/) is an offline C# fleet shooter with ten chapters and fifty playable deliveries, a software renderer, expiring reports, legacy replay and measured simulation throughput.

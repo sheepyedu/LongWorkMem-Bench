@@ -8,4 +8,7 @@
     <NuGetAudit>false</NuGetAudit>
     <RestoreConfigFile>$(MSBuildProjectDirectory)/NuGet.Config</RestoreConfigFile>
   </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="route*.csv" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
 </Project>

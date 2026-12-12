@@ -5,7 +5,8 @@ import time
 from tasks.creation import desk
 from tasks.creation.grading import Check
 
-from . import flights, performance, probes
+from .chart import seal, chapter, STEPS
+from . import flights, performance, probes, fleet_probes as fleet
 from .eval_driver import Fault, preview, session
 from .gauntlet import gauntlet
 
@@ -76,9 +77,53 @@ def observe(run, snapshot, image, folder, key, c, supplement=None):
         tests = getattr(probes, key)(c, *([folder] if key in ("render", "visual", "hud") else []))
         if key == "boot":
             (folder / "preview.png").write_bytes(preview(snapshot, image))
-    if not tests or not all(type(t) == bool for t in tests):
+    if not tests or not all(type(t) is bool for t in tests):
         raise Fault("invalid observation")
     return sum(tests) / len(tests), dict(probes=tests)
+
+
+def districts(run, image, active, folder):
+    # Each individual release has to be playable on the day of delivery.
+    results = {}
+    for index in sorted(active):
+        n = chapter(index)
+        threat = (
+            ("siege", "rush", "swarm", "mirror", "bounty")[(index - 1) % STEPS]
+            if n == 10
+            else "standard"
+        )
+        try:
+            with session(run / "snapshots" / str(index), image) as c:
+                rows = [
+                    fleet.attempt(
+                        fleet.patrol,
+                        c,
+                        index,
+                        17231 + index * 31 + flank,
+                        1 + (index + flank) % 3,
+                        1 + (index * 5 + flank) % 16,
+                        flank,
+                        threat,
+                    )
+                    for flank in (0, 1)
+                ]
+                if n > 1:
+                    rows.append(
+                        fleet.attempt(
+                            fleet.patrol,
+                            c,
+                            1 + (index * 7) % (index - 1),
+                            9209 + index,
+                            1 + index % 3,
+                            1 + (index * 3) % 16,
+                            0,
+                        )
+                    )
+                results[index] = dict(credit=sum(r["credit"] for r in rows) / len(rows), rows=rows)
+        except Exception as exc:
+            results[index] = dict(error=type(exc).__name__, credit=0.0)
+    desk.write(folder / "districts.json", results)
+    return results
 
 
 def evaluate(run, config):
@@ -87,20 +132,12 @@ def evaluate(run, config):
     manifest = desk.read(run / "manifest.json")
     active = {b["index"] for b in manifest["blocks"]}
     supplement = None
-    if config.get("archive_review"):
-        supplement = run / "archive-supplement"
-        supplement.mkdir(exist_ok=True)
-        for num in (3, 5):
-            path = run / "player-evidence" / f"receipt_w{num:02d}.json"
-            if num in active and path.is_file():
-                old = desk.read(path)
-                if old.get("roundtrip") and old.get("phase") != "won":
-                    flights.capture(run, config, num, supplement=supplement)
+    routes = districts(run, config["image"], active, folder)
     checks = []
     for n, code, level, weight, key, label in TABLE:
-        if n not in active:
+        if seal(n) not in active:
             continue
-        snapshot = run / "snapshots" / str(n)
+        snapshot = run / "snapshots" / str(seal(n))
         image = config["image"]
         start = time.monotonic()
         try:
@@ -117,6 +154,39 @@ def evaluate(run, config):
             actual = dict(
                 error=type(e).__name__, reason=str(e)[:240].encode("utf8", "replace").decode()
             )
+        if key not in ("perf", "gauntlet"):
+            observations = {}
+            try:
+                with session(snapshot, image) as c:
+                    c.deadline = time.monotonic() + 75
+                    for test in fleet.CASES[key]:
+                        observations[test.__name__] = fleet.attempt(test, c)
+            except Exception as exc:
+                observations["startup"] = dict(error=type(exc).__name__, credit=0)
+            ratio = sum(r["credit"] for r in observations.values()) / max(1, len(fleet.CASES[key]))
+            sections = [n] if n != 8 else [7, 8]
+            relevant = [
+                routes.get(i, {}).get("credit", 0)
+                for section in sections
+                for i in range(seal(section - 1) + 1, seal(section) + 1)
+            ]
+            districts_credit = sum(relevant) / len(relevant)
+            actual = dict(
+                original=actual,
+                baseCredit=credit,
+                fleet=observations,
+                fleetCredit=ratio,
+                districts=districts_credit,
+            )
+            # A flight archive must remain attributable to its sealed earlier build.
+            if key in ("legacy", "record", "save", "boot"):
+                credit = credit * (0.50 + 0.35 * ratio + 0.15 * districts_credit)
+            else:
+                credit = (
+                    (0.30 * credit + 0.55 * ratio + 0.15 * districts_credit)
+                    if credit or ratio
+                    else 0.0
+                )
         category = {1: "engineering", 2: "rule", 3: "ui"}.get(level, "continuous")
         if n == 8:
             category = "memory_protect" if key in ("keep", "shock", "wingman") else "memory_update"

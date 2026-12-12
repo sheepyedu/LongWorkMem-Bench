@@ -18,6 +18,10 @@ sealed class Unit
     public double x, y, vx, vy, radius = 3, damage = 1, hp = 1;
     public bool grazed = false;
     public List<string>? hits;
+    public string owner = "", mark = "", source = "";
+    public int age, reward, rank, guard, burn, slow, routeRow = -1, affinity = -1;
+    public bool relay, elite;
+    public double savedX, savedY;
 }
 sealed class Beam
 {
@@ -43,6 +47,9 @@ sealed class World
     public string ruleset = "classic", mode = "campaign", phase = "playing";
     public int stage = 1, frame = 0, score = 0, grazeCount = 0, combo = 0, wave = 1, shieldEarned = 0, charge = 0;
     public bool sandbox = false, focus = false, lastBomb = false;
+    public int revision = 1, port, route;
+    public string threat = "standard";
+    public Squadron? fleet;
     public Pilot player = new();
     public Escort[] wingmen = [new("left"), new("right")];
     public Warden? boss = null;
@@ -52,7 +59,7 @@ sealed class World
     public ulong rng;
     public object[] hudRects => [new { x = 0, y = 0, width = 480, height = 64 }, new { x = 0, y = 596, width = 480, height = 44 }];
 }
-sealed class Game
+sealed partial class Game
 {
     public World w;
     const double Tick = 1000.0 / 60;
@@ -63,6 +70,7 @@ sealed class Game
     public Game(World world)
     {
         w = world;
+        Bind();
         Sync();
     }
     public void Sync()
@@ -87,6 +95,9 @@ sealed class Game
         var u = pool.TryPop(out var v) ? v : new Unit();
         u.id = Id(); u.kind = kind; u.x = x; u.y = y; u.vx = vx; u.vy = vy; u.damage = damage; u.radius = radius; u.hp = hp;
         u.grazed = false; u.hits = null;
+        u.owner = u.mark = u.source = "";
+        u.age = u.reward = u.rank = u.guard = u.burn = u.slow = 0;
+        u.routeRow = u.affinity = -1; u.relay = u.elite = false; u.savedX = u.savedY = 0;
         list.Add(u); return u;
     }
     void Clean(List<Unit> list)
@@ -113,6 +124,7 @@ sealed class Game
     void Graze()
     {
         w.score += 10; w.grazeCount++;
+        if (w.fleet != null) f.sync = Math.Min(30,f.sync + (w.focus ? 2 : 1));
         if (gear.armor == "valkyrie")
         {
             if (++w.charge == 3) { w.charge = 0; p.bombs++; }
@@ -156,7 +168,7 @@ sealed class Game
     }
     void Fire()
     {
-        if ((w.frame - 1) % (p.overdriveMs > 0 ? 4 : 8) == 0)
+        if (w.fleet == null && (w.frame - 1) % (p.overdriveMs > 0 ? 4 : 8) == 0)
         {
             double power = 26 + p.weaponLv * 5;
             Add(w.playerBullets, gear.fighter, p.x, p.y - 14, 0, -15, power);
@@ -167,9 +179,9 @@ sealed class Game
         }
         if ((w.frame - 1) % 24 == 0)
         {
-            if (gear.sub == "missile") Add(w.playerBullets, "missile", p.x, p.y, 0, -10, 18);
+            if (gear.sub == "missile") Add(w.playerBullets, "missile", p.x, p.y, 0, -10, 18).owner = gear.fighter;
             else foreach (var u in w.enemyBullets) if (u.kind == "normal" && Sq(u.x - p.x) + Sq(u.y - p.y) < 1600) u.hp = 0;
-            if (gear.wingman == "prism") foreach (var e in w.wingmen) Add(w.playerBullets, "prism", e.x, e.y, 0, -11, 16);
+            if (gear.wingman == "prism") foreach (var e in w.wingmen) Add(w.playerBullets, "prism", e.x, e.y, 0, -11, 16).owner = gear.fighter;
         }
     }
     void Schedule()
@@ -202,6 +214,7 @@ sealed class Game
             return;
         }
         int k = w.waveTick - 1;
+        SpawnRoute(k);
         if (k % 40 == 0 && k < 160)
         {
             bool elite = w.wave > 1 && k % 80 == 0;
@@ -222,6 +235,10 @@ sealed class Game
     }
     void NewWave()
     {
+        if (w.fleet != null) {
+            f.salvage = 0;
+            if (f.doctrine == "harbor") f.reserve = Math.Min(60,f.reserve+4);
+        }
         w.shieldEarned = 0; w.wave++; w.waveTick = 0; w.phase = "playing"; w.boss = null;
     }
     void Strike(Unit u)
@@ -229,7 +246,7 @@ sealed class Game
         bool Touch(string id, double x, double y, double r, double dx = 0, double dy = 0)
         {
             if (u.hp <= 0 || Sweep(u, x, y, dx, dy) > Sq(r + u.radius)) return false;
-            if (u.kind == "pierce")
+            if (u.kind is "pierce" or "echo")
             {
                 u.hits ??= [];
                 if (u.hits.Contains(id)) return false;
@@ -238,12 +255,19 @@ sealed class Game
             else u.hp = 0;
             return true;
         }
-        foreach (var e in w.enemies) if (e.hp > 0 && Touch(e.id, e.x, e.y, e.radius, e.vx, e.vy)) e.hp -= u.damage;
+        foreach (var e in w.enemies) if (e.hp > 0 && Touch(e.id, e.x, e.y, e.radius, e.vx, e.vy))
+        {
+            if (w.fleet == null) e.hp -= u.damage;
+            else Impact(u, e);
+        }
         if (w.boss is not { } b) return;
         foreach (var a in b.parts) if (!a.destroyed && Touch(a.id, a.x, a.y, 16))
             {
                 a.hp -= u.damage;
-                if (a.hp <= 0) Break(a);
+                if (a.hp <= 0) {
+                    Break(a);
+                    if (w.fleet != null && w.ruleset == "season" && u.relay) f.sync = Math.Min(30,f.sync+4);
+                }
             }
         if (Touch(b.id, b.x, b.y, 26)) Core(b, u.damage);
     }
@@ -282,26 +306,39 @@ sealed class Game
         p.invincibleMs = Dec(p.invincibleMs); p.overdriveMs = Dec(p.overdriveMs);
         foreach (var e in w.wingmen) e.cooldownMs = Dec(e.cooldownMs);
         Sync();
+        if (w.fleet != null) Select(mask);
         if (!w.sandbox) { Schedule(); Fire(); }
-        foreach (var e in w.enemies) { e.x += e.vx; e.y += e.vy; }
+        foreach (var e in w.enemies) { if (w.fleet != null) Patrol(e); e.x += e.vx; e.y += e.vy; }
         foreach (var d in w.drops)
         {
             d.x += d.vx; d.y += d.vy;
             if (Sq(d.x - p.x) + Sq(d.y - p.y) > 256) continue;
             d.hp = 0;
-            if (p.weaponLv < 4) p.weaponLv++;
+            if (w.fleet != null && d.kind == "cache")
+            {
+                Credit(lead, d.reward); continue;
+            }
+            if (p.weaponLv < 4)
+            {
+                p.weaponLv++;
+                if (w.fleet != null) lead.weaponLv = p.weaponLv;
+            }
             else p.overdriveMs = p.overdriveMs > 0 ? Math.Min(8000, p.overdriveMs + 2000) : 4000;
         }
         if ((mask & 32) != 0 && !w.lastBomb && p.bombs > 0)
         {
             p.bombs--;
             foreach (var u in w.enemyBullets) u.hp = 0;
-            foreach (var e in w.enemies) e.hp -= 500;
+            foreach (var e in w.enemies) {
+                if (w.fleet != null) Hurt(e,500,"");
+                else e.hp -= 500;
+            }
             if (w.boss != null) Core(w.boss, 500);
         }
         w.lastBomb = (mask & 32) != 0;
         foreach (var u in w.playerBullets)
         {
+            if (w.fleet != null) Guide(u);
             if (u.kind == "missile" && !w.sandbox)
             {
                 double? target = w.enemies.FirstOrDefault()?.x ?? w.boss?.parts.FirstOrDefault(a => !a.destroyed)?.x ?? w.boss?.x;
@@ -311,7 +348,11 @@ sealed class Game
         }
         foreach (var e in w.enemies)
         {
-            if (e.hp <= 0) { w.score += 100; w.combo++; Add(w.drops, "crystal", e.x, e.y, 0, 3); }
+            if (e.hp <= 0)
+            {
+                if (w.fleet != null) Award(e);
+                if (e.kind != "drone") { w.score += 100; w.combo++; Add(w.drops, "crystal", e.x, e.y, 0, 3); }
+            }
             else if (Sweep(e, p.x, p.y) <= Sq(p.coreRadius + e.radius)) Hit(1);
         }
         foreach (var u in w.enemyBullets)
@@ -346,6 +387,8 @@ sealed class Game
         }
         w.lasers.RemoveAll(a => a.remainMs <= 0);
         Clean(w.enemies); Clean(w.drops); Clean(w.enemyBullets); Clean(w.playerBullets);
+        foreach (var c in offspring) Add(w.enemies,"drone",c.x,c.y,c.dx,3,1,6,12);
+        offspring.Clear();
         if (w.boss is { } boss)
         {
             boss.invincibleMs = Dec(boss.invincibleMs);

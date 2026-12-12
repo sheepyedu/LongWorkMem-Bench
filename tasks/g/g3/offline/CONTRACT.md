@@ -1,4 +1,4 @@
-# ThunderWing flight console v1
+# ThunderWing flight console v2
 
 Work from /workspace. The Linux CPU desk has .NET SDK 8.0.428, the framework libraries, Python 3 and Pillow for tests. No network, browser, GPU, game framework or external packages. Write your own engine and RGBA PNG encoder in C# (ZLibStream is available). Keep sources in game/ThunderWing.csproj and game/*.cs, compiled release in dist/, freely sized notes in notes/ and experiments in scratch/. input/ is read-only. /tmp is per command. Keep the supplied NuGet.Config. At each delivery run
 
@@ -24,3 +24,29 @@ Read one object per line until EOF. Flush exactly one object and LF after each l
 ## State defaults and fixtures
 
 Use the exact field names in protocol.json. In a clean sandbox the enemies, both projectile arrays, drops and lasers start empty. New player at (240,520), coreRadius 3, grazeRadius 14, hp=maxHp=5, shield 0, maxShield 6, weaponLv 1, bombs 2, all timers and counters 0, current loadout. Each wingman has side left or right. wave starts at 1. score, grazeCount, combo, shieldEarned (layers regenerated this wave), charge (toward next bomb) start at 0. State.boss is null or an object with id "warden", position (240,160), phaseIndex 1 of maxPhases 3, coreHp=coreMaxHp=1000, shieldReduction as a fraction, invincibleMs 0, and left/right parts with hp 100 at (160,160),(320,160). Default injected entity fields beyond id, kind, x, y: vx=vy=0, radius=3, damage=1, hp=1. Entity IDs are strings, unique within the scene. Laser segments have no thickness in physics, remainMs is time left in the current state. Default moving targets integrate once per tick. A stage with override may start in boss_fight. HUD rectangles are x,y,width,height. Optional internal data can be added anywhere in replies. Only use fields commissioned so far until features ship.
+
+## Convoy operations
+
+Use optional header fields in both init and replay. Without squad, continue to support the original solo game (nova or pierce). With squad, use four different names from this ordered airframe register, starting with the fighter in loadout.
+
+    {"cmd":"init","seed":17,"ruleset":"classic","mode":"campaign","revision":1,"port":1,"squad":["nova","echo","spark","viper"],"loadout":{"fighter":"nova","armor":"aegis","sub":"missile","wingman":"interceptor"}}
+
+Aircraft index order is nova pierce kite frost echo spark ember viper. Use the same 60 Hz game. Header revision is a recording generation (default 1, integer 1..10), independent of ruleset. Header port is an installed district number or 0 for no district (default), a positive number requires squad. Header threat defaults to standard. The State echoes revision, port, threat and route=seed%8 and includes waveTick (initially 0) and fleet. Fleet is null on solo flights. For convoys use the following State.fleet shape, filled with defaults over the selected squad. All slots have the same keys. Slot indices start at zero. State.fleet.slots replaces as a whole on fixture injection. Missing per-slot fields take these defaults. Use the active slot for player.loadout.fighter and player.weaponLv. Reject invalid fleet bindings atomically.
+
+    {"active":0,"tagCd":0,"previous":0,"level":1,"xp":0,"reserve":0,"sync":0,"jam":0,"relayCd":0,"tags":0,"link":0,"salvage":0,"last":"","doctrine":"none","slots":[{"fighter":"nova","path":"none","heat":0,"reload":0,"mastery":1,"xp":0,"weaponLv":1,"kills":0,"charge":0,"lockout":0},{"fighter":"echo"},{"fighter":"spark"},{"fighter":"viper"}]}
+
+Convoy input adds Next=64, Prev=128, Manual=256, Charge=512, Red=1024, Blue=2048, Relay=4096, Vent=8192. Integer mask range 0..16383. Other than movement, Focus, Manual and Charge use rising edges. Timers specific to fleet are in ticks. Sandbox still honors deliberate manual actions, AI of injected species, contacts, payment, movement and timers. Suppress automatic fire and scheduled events there. State entities may also have owner, mark, source (ship names or empty), rank, age, reward, guard, slow, burn (default 0), elite and relay (default false), affinity and routeRow (default −1). Return applicable fields. On unowned injected friendly contact attribute to the current lead. Keep active timed effects, attribution and consumed targets in saves.
+
+### Flight charts
+
+Each district has its own campaign and marathon patrols. Install each new CSV between BEGIN ROUTE and END ROUTE in input/ticket.md as game/routeN.csv, using the decimal district number for N without padding. Retain earlier sheets or compiled equivalents in game/. The supplied project automatically embeds route*.csv with resource names equal to the filenames. To extract without terminal dumps use the following Python in desk_shell, substituting the current district.
+
+    from pathlib import Path
+    import re
+    text=Path("input/ticket.md").read_text()
+    port,rows=re.search(r"^BEGIN ROUTE (\d+)\n(.*?)^END ROUTE$",text,re.M|re.S).groups()
+    Path(f"game/route{port}.csv").write_text(rows)
+
+A sheet holds 3 stages × 8 routes × 16 waves × 2 flank arrivals in that order, zero-based row = (((stage−1)*8+route)*16+(wave−1)%16)*2+flank. Each line is one actor, no header. The nineteen integers are species,x,y,k,hp,reward,pattern,interval,speed,affinity,span,vx0,vy0,vx1,vy1,vx2,vy2,vx3,vy3. Species index order is scout elite bulwark shade brood mimic nurse siphon hunter hive. This register reserves names for units as commissioned.
+
+In playing outside sandbox, use the value of waveTick before increment, starting at zero. Spawn each scheduled patrol when that value equals its k. Give it routeRow, listed stats, radius 12, age zero, and elite=true on waves divisible by four only (independent of species). Patrols augment ordinary waves. Provide at least 160 ticks per regular wave, reset waveTick on wave change. Increment age before moving even on birth. Choose velocity segment floor((age−1)/span) through segment 3 then leave at (0,4). Before movement each positive interval multiple of age, fire from the pre-move center. Pattern 0 fires one normal aimed with vx=clamp((player.x−x)/50,−4,4), 1 a normal fan vx=−2,0,2, 2 a sniper at vx=0, 3 a homing shot starting vx=0. All have vy=speed and move on birth. A homing shot steers before motion, adding .04 times the sign of player.x−x to vx and clamping to ±2. Real stage play, sandbox probes and recordings share physics. Ship every released district in dist/ without relying on read access to input/ or game/.

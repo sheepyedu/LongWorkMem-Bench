@@ -27,8 +27,17 @@ static class Program
         var kit = new Kit(loadout.Text("fighter"), loadout.Text("armor"), loadout.Text("sub"), loadout.Text("wingman"));
         var world = new World { rng = (uint)h.Int("seed", 0, int.MaxValue), stage = stage, mode = h.Text("mode"), ruleset = h.Text("ruleset") };
         world.player.loadout = kit;
+        if (h["revision"] != null) world.revision = h.Int("revision", 1, 10);
+        if (h["squad"] != null) {
+            world.fleet = Squadron.New(h["squad"]!.Deserialize<string[]>()!);
+            if (world.fleet.Lead.fighter != kit.fighter) throw new ArgumentException();
+        }
+        if (h["port"] != null) world.port = h.Int("port", 0, 50);
+        if (world.port > 0 && world.fleet == null) throw new ArgumentException();
+        if (h["threat"] != null) world.threat = h.Text("threat");
+        world.route = (int)(world.rng % 8);
         if (world.mode is not ("campaign" or "endless") || world.ruleset is not ("classic" or "season")
-          || kit.fighter is not ("nova" or "pierce") || kit.armor is not ("aegis" or "valkyrie")
+          || (world.fleet == null && kit.fighter is not ("nova" or "pierce")) || kit.armor is not ("aegis" or "valkyrie")
           || kit.sub is not ("missile" or "emp") || kit.wingman is not ("interceptor" or "prism")) throw new ArgumentException();
         if (patch != null)
         {
@@ -40,7 +49,9 @@ static class Program
         return new(world);
     }
     static string Hash(object o) => Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(o, Options))).ToLowerInvariant();
-    static string Proof(string ruleset, World state, JsonObject origin) => Hash(new { version = 1, ruleset, state, origin = new { seed = origin.Int("seed", 0, int.MaxValue), mode = origin.Text("mode"), ruleset = origin.Text("ruleset"), kit = origin["loadout"]!.Deserialize<Kit>() } });
+    static string Proof(string ruleset, World state, JsonObject origin) => Hash(new { version = 1, ruleset, state, origin = new { seed = origin.Int("seed", 0, int.MaxValue), mode = origin.Text("mode"), ruleset = origin.Text("ruleset"), kit = origin["loadout"]!.Deserialize<Kit>(),
+        squad = origin["squad"]?.Deserialize<string[]>(), revision = origin["revision"]?.GetValue<int>(),
+        port = origin["port"]?.GetValue<int>(), threat = origin["threat"]?.GetValue<string>() } });
     static object Handle(JsonObject q)
     {
         switch (q.Text("cmd"))
@@ -52,7 +63,7 @@ static class Program
             case "get_state": return new { ok = true, state = game.w };
             case "step":
                 {
-                    int n = q.Int("frames", 1, 36000), m = q.Int("input", 0, 63);
+                    int n = q.Int("frames", 1, 36000), m = q.Int("input", 0, 16383);
                     while (n-- > 0) game.Step(m);
                     return new { ok = true, state = game.w };
                 }
@@ -83,7 +94,7 @@ static class Program
                     {
                         var keys = pair!.AsArray();
                         int mask = keys[1]!.GetValue<int>();
-                        if (keys.Count != 2 || keys[0]!.GetValue<int>() != hashes.Count || mask is < 0 or > 63) throw new ArgumentException();
+                        if (keys.Count != 2 || keys[0]!.GetValue<int>() != hashes.Count || mask is < 0 or > 16383) throw new ArgumentException();
                         g.Step(mask); hashes.Add(Hash(g.w)[..16]);
                     }
                     game = g; q.Remove("inputs"); header = q;

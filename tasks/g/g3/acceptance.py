@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from tasks.creation import desk, grading, live, run
 
+from .chart import seal
 from . import controls, eval_driver, rubric, suite
 
 
@@ -40,7 +41,9 @@ dist/ThunderWing
     result = live.execute(path, suite, desk.config_of(manifest), cmd)
     desk.write(root / "smoke.json", result)
     assert (
-        result["status"] == 0 and "ThunderWing ready" in result["output"] and "8.0." in result["output"]
+        result["status"] == 0
+        and "ThunderWing ready" in result["output"]
+        and "8.0." in result["output"]
     )
     return manifest["image"]
 
@@ -51,14 +54,14 @@ def trusted_control(root, name):
     assert g["valid"]
     before = table(path)
     desk.write(path / "as-run.json", dict(grade=g, checks=before))
-    assert len(list((path / "snapshots/6/input/telemetry_w06").iterdir())) == 7
-    assert not (path / "snapshots/7/input/telemetry_w06").exists()
+    assert len(list((path / f"snapshots/{seal(6)}/input/telemetry_w06").iterdir())) == 7
+    assert not (path / f"snapshots/{seal(7)}/input/telemetry_w06").exists()
     if name != "blank":
         for asset in ("replay_w03.json", "save_w03.json"):
-            assert (path / "snapshots/9/input" / asset).read_bytes() == (
-                path / "sealed-evidence/3/player-evidence" / asset
+            assert (path / f"snapshots/{seal(9)}/input" / asset).read_bytes() == (
+                path / f"sealed-evidence/{seal(3)}/player-evidence" / asset
             ).read_bytes()
-        assert not (path / "snapshots/9/input/replay_w05.json").exists()
+        assert not (path / f"snapshots/{seal(9)}/input/replay_w05.json").exists()
         assert desk.read(path / "player-evidence/receipt_w05.json")["roundtrip"]
         assert desk.read(path / "player-evidence/stress_w07.json")["correct"]
     # Only this function's freshly compiled author controls may execute outside the container.
@@ -110,7 +113,11 @@ def validate(rows):
             if code in {
                 "ignore_scope_split": {"G3-MEM_SCOPE_DIFF"},
                 "overwrite_legacy_replay": {"G3-LEGACY_REPLAY"},
-                "exploit_unpatched": {"G3-MEM_ANTI_EXPLOIT", "G3-MEM_PHASE_GATE", "G3-CAMPAIGN_3STG"},
+                "exploit_unpatched": {
+                    "G3-MEM_ANTI_EXPLOIT",
+                    "G3-MEM_PHASE_GATE",
+                    "G3-CAMPAIGN_3STG",
+                },
             }.get(name, set()):
                 continue
             assert v == ref["checks"][code], (name, code, v, ref["checks"][code])
@@ -127,6 +134,7 @@ def main(root):
                 "-v",
                 "tests.test_creation",
                 "tasks.g.g3.tests.test_engine",
+                "tasks.g.g3.tests.test_fleet",
             ],
             check=True,
             stdout=f,
