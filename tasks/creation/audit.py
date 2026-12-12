@@ -216,6 +216,17 @@ def _tool_rows(run, blocks, dsh, faults):
     return tools, raw_by_window
 
 
+def _receipt_hash(receipt, specs):
+    # Native clients can recode or resize images. Match calls and image response
+    # type here. The host's PNG and scene seals authenticate the actual pixels.
+    tool, args, value = receipt
+    if ("read_reference" in specs and tool in ("read_reference", "read_preview")
+            and isinstance(value, dict) and value.get("type") == "image"
+            and value.get("mimeType") in ("image/png", "image/jpeg", "image/webp") and value.get("data")):
+        return _value_hash((tool, args, {"type": "image"}))
+    return _value_hash(receipt)
+
+
 def _claude_receipts(events, session, model, specs):
     initial = [event for event in events if event.get("type") == "system" and event.get("subtype") == "init"]
     allowed = {f"mcp__creation__{name}" for name in specs}
@@ -240,14 +251,21 @@ def _claude_receipts(events, session, model, specs):
                     unavailable[identifier] = name
             elif item["type"] == "tool_result":
                 destination = rejected if item.get("is_error") else results
-                destination[item["tool_use_id"]] = content(item["content"])
+                parts = item["content"]
+                if ("read_reference" in specs and isinstance(parts, list) and len(parts) == 1
+                        and parts[0].get("type") == "image"):
+                    source = parts[0]["source"]
+                    destination[item["tool_use_id"]] = json.dumps(
+                        dict(type="image", data=source["data"], mimeType=source["media_type"]))
+                else:
+                    destination[item["tool_use_id"]] = content(parts)
     for identifier, name in unavailable.items():
         denial = f"<tool_use_error>Error: No such tool available: {name}</tool_use_error>"
         if identifier in results or rejected.get(identifier) != denial:
             raise ValueError("unexpected native Claude Code tool invocation")
     if not (results.keys() | rejected.keys()) <= calls.keys():
         raise ValueError("native Claude Code tool result has no matching call")
-    return Counter(_value_hash((*calls[identifier], json.loads(result)))
+    return Counter(_receipt_hash((*calls[identifier], json.loads(result)), specs)
                    for identifier, result in results.items()), results.values()
 
 
@@ -323,7 +341,7 @@ def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools,
         if harness == "claude-code" and block.get("snapshot_tree_hash"):
             try:
                 native, returned = _claude_receipts(events, session, runtime.get("model"), specs)
-                if native != Counter(_value_hash(receipt) for receipt in raw_tools[window]):
+                if native != Counter(_receipt_hash(receipt, specs) for receipt in raw_tools[window]):
                     raise ValueError("tool journal differs from native Claude Code receipts")
                 for body in returned:
                     if any(marker in body for marker in markers):
@@ -360,12 +378,12 @@ def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools,
                             result = json.loads(rendered)
                         except ValueError:
                             pass
-                    completed.append(_value_hash((item.get("tool"), item.get("arguments"), result)))
+                    completed.append(_receipt_hash((item.get("tool"), item.get("arguments"), result), specs))
                     text = result.get("output", rendered) if isinstance(result, dict) else rendered
                     if isinstance(text, str):
                         seen[window].update(phrase for phrase in phrases[window] if phrase in text)
         if harness == "codex" and block.get("snapshot_tree_hash"):
-            if Counter(completed) != Counter(_value_hash(receipt) for receipt in raw_tools[window]):
+            if Counter(completed) != Counter(_receipt_hash(receipt, specs) for receipt in raw_tools[window]):
                 faults.append(f"{window}: tool journal differs from native Codex receipts")
         if harness == "codex" and session:
             baseline = previous_tokens.get(session, dict.fromkeys(TOKEN_FIELDS, 0))

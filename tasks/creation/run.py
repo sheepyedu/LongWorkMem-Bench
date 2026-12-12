@@ -13,7 +13,7 @@ from .grading import grade
 def prepare(run, task, config, runtime, *, prefix=None, resolve_image=False):
     adapter = desk.suite(task)
     config = {key: value for key, value in config.items() if value is not None}
-    if task in ("d1", "d2", "d3", "d4"):
+    if task in ("d1", "d2", "d3", "d4", "d6"):
         config.setdefault("backend", "b0")
     config.update(desk.image_config(adapter, config, pin=resolve_image))
     runtime = {
@@ -70,6 +70,8 @@ def end_after_error(run, manifest, exc):
 
 def run_live(run, task, config, *, harness, model, effort="low", provider="deepseek-official",
              providers=None, max_tokens=None, request_cap=None, stop_after=None, prefix=None, on_seal=None):
+    if task == "d6" and not config.get("images"):
+        raise ValueError("D14 live runs require --images")
     if not model:
         raise ValueError("A live run requires a model")
     if config.get("control"):
@@ -80,7 +82,7 @@ def run_live(run, task, config, *, harness, model, effort="low", provider="deeps
         provider = "codex-account"
     runtime = dict(harness=harness, model=model, provider=provider, effort=effort,
                    max_tokens=max_tokens, request_cap=request_cap, stop_after=stop_after,
-                   requires_images=harness == "dsh" and bool(config.get("images")))
+                   requires_images=(harness == "dsh" or task == "d6") and bool(config.get("images")))
     manifest = prepare(run, task, config, runtime, prefix=prefix, resolve_image=True)
     options = dict(providers=providers, max_tokens=max_tokens)
     with desk.lock(run):
@@ -150,7 +152,7 @@ def main(task=None):
     parser.add_argument("--provider", default="deepseek-official")
     parser.add_argument("--providers", type=Path)
     parser.add_argument("--max-tokens", type=int)
-    parser.add_argument("--images", action="store_true", help="Enable image tool responses on Codex or require them on DSH")
+    parser.add_argument("--images", action="store_true", help="Enable image tool responses with a compatible client")
     parser.add_argument("--request-cap", type=int, help="Experimental Claude Code gateway request cap")
     parser.add_argument("--stop-after", type=int, help="Experimental last window to attempt")
     parser.add_argument("--reason", choices=("early_exit", "budget_stopped", "interrupted"))

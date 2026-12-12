@@ -112,7 +112,7 @@ def codex(run, manifest, options):
     kwargs = {}
     if runtime.get("provider") == "openai-responses":
         kwargs["provider_url"] = os.environ["OPENAI_BASE_URL"]
-    if manifest.get("task") in ("d3", "d4"):
+    if manifest.get("task") in ("d3", "d4", "d6"):
         kwargs["single_agent"] = True
     with Client(run, runtime["model"], runtime["effort"], **kwargs) as client:
         session = client.start(CONTEXT, runtime["tool_specs"], language="en")
@@ -174,7 +174,7 @@ def claude(run, manifest, options):
     env = {name: value for name in ("DOCKER_HOST", "DOCKER_CONTEXT", "DOCKER_CONFIG")
            if (value := os.environ.get(name))}
     session = str(uuid4())
-    with TemporaryDirectory(prefix="creation-claude-") as directory, Gateway(
+    with TemporaryDirectory(prefix="d14-claude-" if manifest["task"] == "d6" else "creation-claude-") as directory, Gateway(
         key, run, runtime["request_cap"], model=runtime["model"], url=url,
         allowed=allowed, private_markers=(PRIVATE_MARKER, *manifest["private_markers"]), timeout=600,
     ) as gateway:
@@ -243,6 +243,8 @@ def serve(run, task):
                     raise ValueError("There is no active work order")
                 value = dispatch(run, manifest, params["name"], params.get("arguments", {}))
                 result = {"content": [{"type": "text", "text": json.dumps(value, ensure_ascii=False)}]}
+                if task == "d6" and params["name"] in ("read_reference", "read_preview") and value.get("type") == "image":
+                    result = {"content": [value]}
             elif method == "ping":
                 result = {}
             else:

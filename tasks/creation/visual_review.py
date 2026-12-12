@@ -10,6 +10,13 @@ from statistics import StatisticsError, correlation, mean
 from .desk import file_digest, read, write
 
 RUBRICS = {
+    "d6": {
+        "silhouette": "Compare the four neutral views to the first frame, Kiki's original sheet. Check proportions, layered ears and full S-tail.",
+        "details": "Look for the flower pupils, chest emblem, cuffs, sole patterns and articulated mechanical joints.",
+        "palette": "Check white shell, graphite, coral and sky-cyan placement against the sheet and readability of the energized accents.",
+        "pose": "Check the final two hero views for expressive lift, balance and clipping.",
+        "presentation": "Judge readable lighting, coherent forms and framing across all views.",
+    },
     "g1": {
         "legibility": "Distinguish defenders, actors, energy and stage state.",
         "layout": "Read the board, controls and action feedback without visual obstruction.",
@@ -34,7 +41,11 @@ def score_review(task, judge_id, judge, frames):
     frames = [path.resolve(strict=True) for path in frames]
     if len(set(frames)) != len(frames) or any(path.suffix.lower() not in (".png", ".jpg", ".jpeg") for path in frames):
         raise ValueError("Use distinct PNG or JPEG visual evidence")
-    rubric = "g1" if task == "g1" else "3d"
+    if task == "d6":
+        from tasks.d.d6.references import SHA
+        if len(frames) != 7 or file_digest(frames[0]) != SHA:
+            raise ValueError("Supply D14.png followed by four neutral and two hero images")
+    rubric = task if task in ("g1", "d6") else "3d"
     criteria = RUBRICS[rubric]
     module, name = judge.split(":", 1)
     evaluator = getattr(import_module(module), name)
@@ -72,7 +83,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subcommands = parser.add_subparsers(dest="command", required=True)
     review = subcommands.add_parser("review")
-    review.add_argument("--task", required=True, choices=("g1", "d1", "d2"))
+    review.add_argument("--task", required=True, choices=("g1", "d1", "d2", "d6"))
     review.add_argument("--judge", required=True, help="Operator-supplied module:callable")
     review.add_argument("--judge-id", required=True)
     review.add_argument("--out", required=True, type=Path)
