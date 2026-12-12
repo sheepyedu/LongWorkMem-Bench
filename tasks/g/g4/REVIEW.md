@@ -8,6 +8,12 @@
 
 The first two revisions carried the same version strings. Use their Git identities to distinguish the historical ledgers. All three evaluations of each native submission use the same 18 sealed snapshots, original tickets, player evidence and runtime image. The two clients never received en/2. See [paired results](../../../rollout/g/g4/) for the scores and references to the private archives.
 
+## Release provenance
+
+The public branch starts with `d3490b82f79446e7c9e14f53390dc7965eca6450` on upstream `9dd0c7b6552a32dc9cf458afdc51f42429865eb8`. Its Git tree `26691f48684d08c6569baaf67e708bf0eba6d15d` is identical to review head `85023a4984822e9edfae63ff1df43ee4913f865f`. The complete review history is retained in `g4-release-history.bundle`. This preserves the three historical versions in the table and the original gold measurements. The [private inventory](../../../rollout/g/g4/ARTIFACTS.md) records the bundle and prerequisites.
+
+The verifier checks the public commit directly, with the same referee files as the original score/2 run. Use a clone with the public base commit available. The final documentation, publication evidence and verifier pin do not change the task fingerprint, engine, reference, checks or scoring implementation.
+
 ## Original review
 
 * W03 verifies both a restored deck and a consumed mason. A separate bridge entity was unspecified at this handoff.

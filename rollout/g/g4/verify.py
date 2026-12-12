@@ -156,6 +156,27 @@ def scoring(summary):
         result["matrix"]["passed"] == 48 and len(result["commanders"]["rounds"]) == 6,
         "gold",
     )
+    public = data(proof / "g4-public.json")
+    require(public["review"] == summary["publicReferee"], "public verifier pin")
+    for key in (
+        "total",
+        "host",
+        "delta",
+        "repeat",
+        "image",
+        "dimensions",
+        "scoring_version",
+    ):
+        require(public[key] == result[key], key)
+    require(
+        public["performance"]["official"]["key"]
+        == result["performance"]["official"]["key"],
+        "same executable and anchors",
+    )
+    require(
+        public["matrix"]["passed"] == 48 and public["commanders"]["credit"] == 1,
+        "public scenarios",
+    )
     soak = data(proof / "g4-soak.json")
     require(soak["count"] == 128 and not soak["leak"], "soak")
     for group in result["performance"].values():

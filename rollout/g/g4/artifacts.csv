@@ -33,3 +33,7 @@ Host,/root/orca/workspaces/CPU-DEV/g4-redchrono/.g4-run/g4-gold-stage1/g4-gold-s
 Host,/root/orca/workspaces/CPU-DEV/g4-redchrono/.g4-run/g4-gold-stage1/g4-gold.bundle,2251961,a907dae92c93d4e3710b73a5eee1b56d5827e319d7041ae979ea54f284bfa363
 Host,/root/orca/workspaces/CPU-DEV/g4-redchrono/.g4-run/g4-release-stage2/g4-release-evidence.tar.zst,14335773,48ee42dd36f0358ff639ff6abd1ade783f31bb34fe81986050cf5c5a33dcbc59
 Host,/root/orca/workspaces/CPU-DEV/g4-redchrono/.g4-run/g4-release-stage2/g4-release-task.tar.zst,2274435,664c1a861fa35162a3f52a88776867d573d9db18170cf8b90641550d48c439d1
+OSS,/mnt/oss/CPU-DEV/work/g4-redchrono/g4-redchrono-release-faf4836f/g4-release-history.bundle,2784208,612cde6e09d26da0baaa5c2e09c3f79cbce5c210070e5a8d98a88c3df26bd7f8
+Host,/root/orca/workspaces/CPU-DEV/g4-redchrono/.g4-run/g4-release-stage2/g4-release-history.bundle,2784208,612cde6e09d26da0baaa5c2e09c3f79cbce5c210070e5a8d98a88c3df26bd7f8
+OSS,/mnt/oss/CPU-DEV/results/g4-redchrono-release-faf4836f/g4-public-proof.tar.zst,2992824,36dd1f18bedb98f24505bfafb6790631b5a2def0acd1ee944e98795aac578e6b
+Host,/root/orca/workspaces/CPU-DEV/g4-redchrono/.g4-run/g4-release-stage2/g4-public-proof.tar.zst,2992824,36dd1f18bedb98f24505bfafb6790631b5a2def0acd1ee944e98795aac578e6b

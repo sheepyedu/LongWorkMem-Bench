@@ -37,6 +37,10 @@ All 200 historical control awards agree. Only the independently timed performanc
 
 The separate [gold executable](../../../tasks/g/g4/gold/) earned **100.00** on its initial container run, a sealed repeat and the host replay. Its 300-unit workload took 0.24 seconds of process CPU at the median. All 48 matrix cases passed. All three commanders passed on each of six maps. The 32,400 archived tick digests agreed on both newly generated and preexisting histories.
 
+## Source provenance
+
+The public code commit `d3490b82f79446e7c9e14f53390dc7965eca6450` has the exact file tree of the complete review branch at `85023a4984822e9edfae63ff1df43ee4913f865f`. The [review notes](../../../tasks/g/g4/REVIEW.md) map historical IDs to their archive. The [independent public build receipt](../../../tasks/g/g4/gold/proof/g4-public.json) checks the published referee and executable.
+
 ## Public trace index
 
 [The window ledger](windows.csv) contains the delivery and usage counters for all 36 handoffs. Records are numbered in scan order. Window zero indicates client setup. `line` is local to its private source file. Event digests cover the bytes the audit scanned. Request and tool digests use the UTF-8 encoding of the decoded JSON value with sorted keys, compact separators and unescaped Unicode. They can differ from a digest of the containing log line.

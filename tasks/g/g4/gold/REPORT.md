@@ -15,7 +15,11 @@ This is a retrospective evaluation of a single author release. It measures the f
 
 [Build and run](README.md) · [Score evidence](proof/g4-score.json) · [CSV](proof/g4-checks.csv) · [Repeated battles](proof/g4-soak.json) · [Frame hashes](proof/g4-frames.json)
 
-The engine, eight example command streams and six PNG files are unchanged from the [first release](https://github.com/sheepyedu/LongWorkMem-Bench/tree/f42c7f13c3f63e91e968b8d6121422d4b199e321/tasks/g/g4/gold). A fresh offline publish produced the same executable tree. All 25 awards also agree with the first release. The [native run report](../../../../rollout/g/g4/) evaluates the two separate historical submissions.
+The engine, eight example command streams and six PNG files are unchanged from the first release at `f42c7f13c3f63e91e968b8d6121422d4b199e321` in the archived review history. A fresh offline publish produced the same executable tree. All 25 awards also agree with the first release. The [native run report](../../../../rollout/g/g4/) evaluates the two separate historical submissions.
+
+### Independent public release check
+
+A second build pinned to public commit `d3490b82f79446e7c9e14f53390dc7965eca6450` produced the same five files byte for byte. The [public receipt](proof/g4-public.json) records 100.00 on both container runs and 100.00 on the host, with identical awards on every row. All three CPU medians were 0.24 s. The 48 scenarios took 0.76427 s and the three commanders across six maps took 0.91187 s in this run. The table below preserves the original review measurements.
 
 ## Measurement protocol
 

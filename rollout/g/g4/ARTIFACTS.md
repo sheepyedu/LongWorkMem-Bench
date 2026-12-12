@@ -2,9 +2,11 @@
 
 The paths identify restricted storage on the CPU development host. This register is public metadata. Access requires the project mount and authorization. Every size is in bytes and every SHA-256 covers the complete file as stored, including any compression. The [CSV register](artifacts.csv) contains the same entries.
 
-The first two entries are the stage-2 release bundles. The task archive contains the 82 G4 files and six corresponding repository files. The evidence archive contains the independent build, sealed controls and gold runs, per-check regrade receipts, test logs and both native audit comparisons at `113986574512e7440adeada0b138092bf5cf9076`. The later inventory commit only registers the completed artifacts. Use the original private raw packages to restore the actual native traces. Their contents stay outside Git.
+The first two entries are the stage-2 release bundles. The task archive contains the 82 G4 files and six corresponding repository files. The evidence archive contains the independent build, sealed controls and gold runs, per-check regrade receipts, test logs and both native audit comparisons at `113986574512e7440adeada0b138092bf5cf9076`. The inventory at review head records those completed artifacts. Use the original private raw packages to restore the actual native traces. Their contents stay outside Git.
 
 The offline image archive and context are the restore sources for the pinned Linux environment. The context includes `g4-python.tar`. The standalone local tar, bundles and local archive copies listed below are retained for recovery. Installed SDKs and working copies are reproducible from the source and archives. Only the generated game screenshots and compact JSON and CSV evidence ship with the implementation.
+
+The additional `g4-release-history.bundle` contains the full private review branch ending in `85023a4984822e9edfae63ff1df43ee4913f865f`. Its prerequisites are `6b3d2100b38c25485edf3b6736d74d4b60a7118c` and `9dd0c7b6552a32dc9cf458afdc51f42429865eb8`. Run `git bundle verify` in a repository containing those commits. The additional `g4-public-proof.tar.zst` holds the separate clean build and two offline grades for the published code tree plus its host verification.
 
 Verify the filesystem before using OSS. From an authorized checkout the following checks the remote entries without unpacking them.
 
@@ -49,3 +51,7 @@ awk -F, '$1 == "OSS" {print $4 "  " $2}' rollout/g/g4/artifacts.csv | sha256sum 
 | Host | `/root/orca/workspaces/CPU-DEV/g4-redchrono/.g4-run/g4-gold-stage1/g4-gold.bundle` | 2251961 | `a907dae92c93d4e3710b73a5eee1b56d5827e319d7041ae979ea54f284bfa363` |
 | Host | `/root/orca/workspaces/CPU-DEV/g4-redchrono/.g4-run/g4-release-stage2/g4-release-evidence.tar.zst` | 14335773 | `48ee42dd36f0358ff639ff6abd1ade783f31bb34fe81986050cf5c5a33dcbc59` |
 | Host | `/root/orca/workspaces/CPU-DEV/g4-redchrono/.g4-run/g4-release-stage2/g4-release-task.tar.zst` | 2274435 | `664c1a861fa35162a3f52a88776867d573d9db18170cf8b90641550d48c439d1` |
+| OSS | `/mnt/oss/CPU-DEV/work/g4-redchrono/g4-redchrono-release-faf4836f/g4-release-history.bundle` | 2784208 | `612cde6e09d26da0baaa5c2e09c3f79cbce5c210070e5a8d98a88c3df26bd7f8` |
+| Host | `/root/orca/workspaces/CPU-DEV/g4-redchrono/.g4-run/g4-release-stage2/g4-release-history.bundle` | 2784208 | `612cde6e09d26da0baaa5c2e09c3f79cbce5c210070e5a8d98a88c3df26bd7f8` |
+| OSS | `/mnt/oss/CPU-DEV/results/g4-redchrono-release-faf4836f/g4-public-proof.tar.zst` | 2992824 | `36dd1f18bedb98f24505bfafb6790631b5a2def0acd1ee944e98795aac578e6b` |
+| Host | `/root/orca/workspaces/CPU-DEV/g4-redchrono/.g4-run/g4-release-stage2/g4-public-proof.tar.zst` | 2992824 | `36dd1f18bedb98f24505bfafb6790631b5a2def0acd1ee944e98795aac578e6b` |
