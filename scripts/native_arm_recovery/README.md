@@ -27,3 +27,5 @@ From this directory, run `python3 -m unittest -v test_recovery test_discovery`. 
 Use `receipt_observation.observation_deadline` to keep the controller available through the hosted job's configured timeout and a 180 second receipt window. Supply the job's recorded, timezone-aware start time and its configured timeout in minutes. When the job start time is unavailable, allow the full configured timeout from local admission before waiting for the receipt. Compare the returned deadline against `time.monotonic()`.
 
 Run `python3 -m unittest -v test_receipt_observation` to check both deadline paths and the late-admission regression.
+
+When a worker pins a loopback destination, start the controller with the matching `--listen-port` and build the signed lease with `signed_publish.lease_from_address`. The helper checks the port reported by the controller. A controller replacement for the same enrollment can seed the previous lease number using `--initial-generation` after the earlier request epoch has been resolved.

@@ -17,7 +17,56 @@ with patch.dict(sys.modules,{'asyncssh':types.ModuleType('asyncssh')}):
     import pinggy_lease
 
 
+class BoundRelayTests(unittest.IsolatedAsyncioTestCase):
+    async def test_replacement_uses_pinned_port_and_advances_generation(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            key = types.SimpleNamespace(
+                write_private_key=lambda _path: None,
+                export_public_key=lambda: b"ssh-ed25519 example",
+            )
+            http = types.SimpleNamespace(server_port=35277, shutdown=lambda: None, server_close=lambda: None)
+
+            async def closed():
+                pass
+
+            ssh = types.SimpleNamespace(get_port=lambda: 32500, close=lambda: None, wait_closed=closed)
+
+            async def start_ssh(directory, port, host_key):
+                self.assertEqual((directory, port, host_key), (root, 35277, key))
+                return ssh
+
+            async def open_lease(directory, ssh_port, launch, generation):
+                self.assertEqual((directory, ssh_port, launch, generation), (root, 32500, 1, 3))
+                (root / "stop").touch()
+                return pinggy_lease.Lease(
+                    types.SimpleNamespace(poll=lambda: 0), "relay.pinggy-free.link", 12345, int(time.time()), generation
+                )
+
+            args = types.SimpleNamespace(
+                directory=root, model_port=18701, trial="trial-04", listen_port=35277, initial_generation=2,
+                task="C7", transactional=True, await_slot=True, minimum_live_leases=2, rotate_after=2400
+            )
+            with patch.object(pinggy_lease.asyncssh, "generate_private_key", return_value=key, create=True), \
+                 patch.object(pinggy_lease, "model_service", return_value=http) as service, \
+                 patch.object(pinggy_lease, "start_ssh", start_ssh), \
+                 patch.object(pinggy_lease, "open_lease", open_lease):
+                await pinggy_lease.main(args)
+            self.assertEqual(service.call_args.kwargs["listen_port"], 35277)
+            published=json.loads((root / "address.json").read_text())
+            self.assertEqual((published["port"], published["generation"]), (35277, 3))
+
+
 class SignatureTests(unittest.TestCase):
+    def test_worker_lease_uses_the_actual_bound_port(self):
+        address = {"hostname": "relay.pinggy-free.link", "transport_port": 12345, "port": 38185,
+                   "generation": 2, "expires_at": int(time.time()) + 300, "trial": "trial-04"}
+        with self.assertRaises(ValueError):
+            signed_publish.lease_from_address(address, target=35277)
+        lease = signed_publish.lease_from_address({**address, "port": 35277}, target=35277)
+        self.assertEqual(lease["port"], 35277)
+        self.assertNotIn("trial", lease)
+
     def test_signed_identity_tamper_and_replay(self):
         with TemporaryDirectory() as temp:
             root=Path(temp);key=root/'id'

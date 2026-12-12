@@ -8,6 +8,16 @@ from lease_proxy import parse_lease
 from signed_discovery import NAMESPACE,TRIALS,canonical
 
 
+def lease_from_address(address, *, target):
+    """Build signed lease fields from the actual controller address."""
+    if not isinstance(address, dict):
+        raise ValueError("invalid controller address")
+    names = ("hostname", "transport_port", "port", "generation", "expires_at")
+    lease = {name: address.get(name) for name in names}
+    parse_lease(lease, target, standby=True)
+    return lease
+
+
 def sign(host_private_key,payload,*,target):
     if not isinstance(payload,dict) or set(payload)!={'schema','trial','run_id','run_attempt','operator_head','lease'}:
         raise ValueError('invalid signed payload')

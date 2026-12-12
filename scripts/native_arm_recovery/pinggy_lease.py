@@ -99,7 +99,7 @@ async def main(args):
         host_key = asyncssh.generate_private_key("ssh-ed25519")
         host_key.write_private_key(key_path)
     (root / "host.pub").write_bytes(host_key.export_public_key())
-    generation = 0
+    generation = args.initial_generation
     available = []
     counts = Counter()
     lock = Lock()
@@ -116,7 +116,8 @@ async def main(args):
             counts["request_bytes"] += request_bytes
             counts["response_bytes"] += response_bytes
 
-    http = model_service(root, args.model_port, args.trial, task=args.task, probe=probe, observe=observe,
+    http = model_service(root, args.model_port, args.trial, listen_port=args.listen_port,
+                         task=args.task, probe=probe, observe=observe,
                          transactional=args.transactional,
                          reservation=root / "allow-model" if args.await_slot else None)
     ssh = await start_ssh(root, http.server_port, host_key)
@@ -137,11 +138,13 @@ async def main(args):
             warm_standby = len(leases) < args.minimum_live_leases
             rotate = 0 < len(leases) < MAX_LIVE_LEASES and time.time() - leases[-1].started_at >= args.rotate_after
             if tick >= next_try and (warm_standby or rotate):
+                if generation >= 2**31 - 1:
+                    raise RuntimeError("Relay lease generation limit reached")
                 launch += 1
                 try:
                     lease = await open_lease(root, ssh.get_port(), launch, generation + 1)
                 except (OSError, ValueError, RuntimeError) as error:
-                    if generation == 0:
+                    if generation == args.initial_generation:
                         initial_lease_failures += 1
                         if initial_lease_failures >= 4:
                             raise
@@ -177,11 +180,18 @@ if __name__ == "__main__":
     parser.add_argument("--task", choices=("C7", "C9", "C10", "C11"), required=True)
     parser.add_argument("--trial", required=True)
     parser.add_argument("--model-port", required=True, type=int)
+    parser.add_argument("--listen-port", type=int, default=0, help="bind the worker's pinned loopback port")
+    parser.add_argument("--initial-generation", type=int, default=0,
+                        help="last published generation when replacing a relay for the same worker")
     parser.add_argument("--rotate-after", type=int, default=DEFAULT_ROTATE_AFTER)
     parser.add_argument("--minimum-live-leases", type=int, choices=(1, 2), default=2)
     parser.add_argument("--transactional", action="store_true", help="enable bounded same-epoch request deduplication")
     parser.add_argument("--await-slot", action="store_true", help="defer model traffic until allow-model exists")
     args = parser.parse_args()
+    if args.listen_port != 0 and not 1024 < args.listen_port < 65536:
+        parser.error("listen port must be zero or an unprivileged TCP port")
+    if not 0 <= args.initial_generation < 2**31 - 1:
+        parser.error("initial generation is outside the supported range")
     if not 15 <= args.rotate_after < LEASE_SECONDS - 600:
         parser.error("rotation must allow the original channel to drain")
     asyncio.run(main(args))
