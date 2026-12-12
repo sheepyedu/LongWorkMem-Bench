@@ -1,4 +1,4 @@
-name: RankLab native ARM64 trials 01–02 canonical host pins
+name: RankLab native ARM64 trial 04 standby
 on:
   pull_request:
     paths:
@@ -15,10 +15,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - trial: trial-01
-            target: '43129'
-          - trial: trial-02
-            target: '46609'
+          - trial: trial-04
+            target: '37743'
     env:
       C7_TRIAL_ID: ${{ matrix.trial }}
       RANKLAB_LEASE_TARGET: ${{ matrix.target }}

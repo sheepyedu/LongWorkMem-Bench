@@ -3,7 +3,7 @@ set -euo pipefail
 umask 077
 test "$(uname -m)" = aarch64
 test "$(nproc)" -ge 4
-case "${C7_TRIAL_ID:-}" in trial-01|trial-02) ;; *) exit 2;; esac
+case "${C7_TRIAL_ID:-}" in trial-01|trial-02|trial-04) ;; *) exit 2;; esac
 pin_file="$GITHUB_WORKSPACE/operator/.github/scripts/ranklab/$C7_TRIAL_ID.pub"
 pin=$(< "$pin_file")
 if [[ ! $pin =~ ^ssh-ed25519\ [A-Za-z0-9+/]{68}$ ]]; then
@@ -24,7 +24,7 @@ from pathlib import Path
 import sys
 tmp = Path(sys.argv[1])
 trial = os.environ["C7_TRIAL_ID"]
-if trial not in {"trial-01", "trial-02"}: raise ValueError("Unsupported C7 retry identity")
+if trial not in {"trial-01", "trial-02", "trial-04"}: raise ValueError("Unsupported C7 retry identity")
 receipt = {"trial": trial, "commit": os.environ["RANKLAB_OPERATOR_COMMIT"],
            "run_id": int(os.environ["GITHUB_RUN_ID"]),
            "run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
