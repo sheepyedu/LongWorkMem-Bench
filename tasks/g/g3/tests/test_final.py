@@ -112,6 +112,28 @@ class FinalDesk(unittest.TestCase):
         ):
             self.assertTrue(gauntlet.adversary(c, 1, driver.DEFAULT)[1]["gate"])
 
+    def test_startup_preamble_and_late_reply(self):
+        from .test_engine import stub
+
+        with stub(
+            """import time
+print('g3-ready')
+input()
+print('{"ok":true}')
+input()
+time.sleep(0.25)
+print('{"ok":true}')"""
+        ) as c:
+            c.await_container()
+            self.assertTrue(c.rpc("get_state")["ok"])
+            with self.assertRaisesRegex(driver.Fault, "response timeout"):
+                c.rpc("step", timeout=0.03)
+            with self.assertRaisesRegex(driver.Fault, "session closed"):
+                c.rpc("get_state")
+        with stub("print('other')") as c:
+            with self.assertRaisesRegex(driver.Fault, "startup failed"):
+                c.await_container()
+
     def test_material_scope(self):
         self.assertEqual(len(suite.material_attachments({})), 11)
         self.assertEqual(review.REVISION, suite.SCORING)

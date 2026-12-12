@@ -172,12 +172,31 @@ class Pipe:
         self.name = name
         self.buffer = bytearray()
         self.err = bytearray()
+        self.timed_out = False
         self.calls = 0
         self.deadline = time.monotonic() + 510
         for fp in (proc.stdin, proc.stdout, proc.stderr):
             os.set_blocking(fp.fileno(), False)
 
+    def await_container(self, timeout=30):
+        """Consume only the operator launcher's preamble, before the game can read stdin."""
+        marker = b"g3-ready\n"
+        deadline = time.monotonic() + timeout
+        with selectors.DefaultSelector() as sel:
+            sel.register(self.proc.stdout, selectors.EVENT_READ)
+            while marker:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0 or not sel.select(remaining):
+                    raise Fault("container startup timeout")
+                chunk = os.read(self.proc.stdout.fileno(), len(marker))
+                if not chunk or not marker.startswith(chunk):
+                    raise Fault("container startup failed")
+                marker = marker[len(chunk) :]
+        self.deadline = time.monotonic() + 510
+
     def line(self, data, timeout):
+        if self.timed_out:
+            raise Fault("session closed after response timeout")
         deadline = min(self.deadline, time.monotonic() + timeout)
         pending = memoryview(data + b"\n")
         with selectors.DefaultSelector() as sel:
@@ -187,6 +206,7 @@ class Pipe:
             while True:
                 remaining = deadline - time.monotonic()
                 if remaining <= 0:
+                    self.timed_out = True
                     raise Fault("response timeout")
                 for key, _ in sel.select(remaining):
                     try:
@@ -322,7 +342,13 @@ def session(snapshot, image, meter=None):
             name = None
             argv = launch
         else:
-            argv = prefix(name, image, dist, tmp, meter) + launch
+            # Keep image inspection and Docker scheduling out of the game's
+            # response budget. Only this fixed command emits the preamble.
+            argv = (
+                prefix(name, image, dist, tmp, meter)
+                + ["/bin/sh", "-c", 'echo g3-ready && exec "$@"', "g3-launch"]
+                + launch
+            )
         proc = subprocess.Popen(
             argv + ["--eval-stdio"],
             stdin=-1,
@@ -334,6 +360,8 @@ def session(snapshot, image, meter=None):
         )
         try:
             pipe = Pipe(proc, name)
+            if image is not None:
+                pipe.await_container()
             pipe.out = Path(tmp)
             pipe.allocations = counter
             yield pipe
