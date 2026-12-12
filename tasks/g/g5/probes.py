@@ -266,8 +266,21 @@ def elite(c, i):
         c.step(8)
         e = c.state()["enemies"][0]
         return (e["x"], e["y"]) == (x, y)
-    c.act(strike())
-    return c.state()["hp"] == {"nova": 968, "sparkback": 992}.get(k, 1000)
+    # W08 specifies the triggers only. Compare immediately, before any enemy turn.
+    if k in ("nova", "sparkback"):
+        c.act(strike(4))
+        hit = c.state()
+        if not hit["enemies"] or hit["enemies"][0]["hp"] != 6:
+            return False
+        if k == "sparkback":
+            return hit["hp"] < 1000
+        if hit["hp"] != 1000:
+            return False
+        c.start()
+        c.act(spawn(10, elite=[k], hostile=True), strike())
+        killed = c.state()
+        return not killed["enemies"] and killed["hp"] < 1000
+    return False
 
 
 def recipe(c, k):
@@ -500,27 +513,34 @@ def forge(
     )
 
 
-def duplicating(c):
+def duplicating(c, incidents=None):
     c.start()
     c.grant("jewel", quality="unique", kind="fox")
     original = c.state()
     for _ in range(6):
         c.rpc("cube_transmute", id="jewel", recipe="temper", cancel=True)
     now = c.state()
+    if incidents is not None and len(now["items"]) > len(original["items"]):
+        incidents.append("extra_item")
     return (
         len(now["items"]) == 1 and now["items"] == original["items"] and now["gold"] == original["gold"]
     )
 
 
-def stacking(c):
+def stacking(c, incidents=None):
     c.start()
     c.act(op("hire", kind="pike"))
     c.grant("stick", base="polearm", slot="merc_hand", stats={"aura": 85})
-    if bonus(c.state(), "aura") != 105:
-        return False
+    first = bonus(c.state(), "aura")
     for _ in range(10):
-        c.act(op("unequip", id="stick", x=0, y=0), op("equip", id="stick", slot="merc_hand"))
-    return bonus(c.state(), "aura") == 105
+        c.act(
+            op("unequip", id="stick", x=0, y=0),
+            op("equip", id="stick", slot="merc_hand"),
+        )
+    final = bonus(c.state(), "aura")
+    if incidents is not None and final > max(first, 105):
+        incidents.append("extra_aura")
+    return first == final == 105
 
 
 def burning(c):
@@ -536,16 +556,26 @@ def gate(c):
     return c.state()["x"] == 7 and c.act(cast("blink", x=17, y=9), reject=True) and c.state()["x"] == 7
 
 
-def death(c, id):
+def death(c, id, incidents=None):
     c.start(mode="Hardcore", id=id)
     old = c.save()
     c.act(wound(5000))
     if c.state()["hp"] != 0:
         return False
-    for method in ("load_save", "import_save"):
-        if not c.rpc(method, save=old, reject=True):
+    refused = True
+    for method, params in (
+        ("load_save", {"save": old}),
+        ("import_save", {"save": old}),
+        ("create_char", {"id": id, "mode": "Hardcore"}),
+    ):
+        rejected = c.rpc(method, reject=True, **params)
+        state = c.state()
+        if state.get("id") == id and state["hp"] > 0:
+            if incidents is not None:
+                incidents.append("live_retired_id")
             return False
-    return c.rpc("create_char", id=id, mode="Hardcore", reject=True)
+        refused &= rejected
+    return refused
 
 
 def keep(c, which):

@@ -29,3 +29,18 @@ Use a staged clean tree for preflight, then commit that tree before launching. R
 * The [rubric](rubric.py) has 22 rows worth 60 points and three continuous rows worth 18, 12 and 10. L1, L2 and L3 total 14, 75 and 11. Partial discrete credit averages independent probes within a row. The timing profiles go live together in W02. Complete schools are read from W06. No later behavior is exercised against earlier releases. The cumulative matrix in [encounters](encounters.py) compares post-action and per-tick resources, lock and enemy state for 48 scenarios with anchors 0.25, 0.86 and 1. Resource underflow, actual item loss or retirement reversal apply a factor of 0.4. The expedition, advanced and adversarial player shares are 0.5, 0.3 and 0.2 with anchors 0, 0.85 and 1. Demonstrated repeated aura, duplication or resurrection reduces this row by a factor of 0.2. The row splits evenly between rules and playability.
 * [Timed work](performance.py) measures a single-CPU process externally with Linux schedstat and samples resident pages. It checks an independent array oracle for a short warmup, a duplicate seed pair and another complete workload. A wrong workload or inconsistent hash earns zero. Sustained RSS growth above 16 MiB halves the result. Score negative median seconds with the [frozen measurements](anchors.json) and the repository logarithmic upper curve. Allocate 6/4 to engineering and rules. Independent replay runs the computation again and retains the first bound timing receipt to separate CPU noise from score changes. Record fresh timing separately. To reproduce calibration in a new directory use `python -m tasks.g.g5.performance "$R/g5-calibration"`. Do not replace the frozen anchors after a participant run.
 * [Controls](controls.py) compile author-only variants in isolation. The accepted receipt records all rows and replay differences for reference, blank, order reversal, scaled burst, unpatched incidents, naive traversal, legacy benefit loss, resurrection and intentional hash drift. Only those compiled author controls may also run directly on the host. The [preflight](acceptance.py) validates each negative against its expected affected rows.
+
+## Retrospective review of score/1
+
+This branch is the versioned score/2 review of frozen commit `86350ada299f457a429590f023613d7dafe70905`. Player materials, the Rust reference, decisions on when to test each feature, point allocations, seeds, numerical anchors and coefficients are unchanged. Preserve the original trace and the score/1 result. For a complete old record, with two different paths, run
+
+```sh
+python -m tasks.g.g5.review "$G5_ORIGINAL" "$G5_NEW_COPY"
+python -m unittest -v tests.test_creation tasks.g.g5.tests.test_engine tasks.g.g5.tests.test_review
+```
+
+The command verifies the original seals and creates a review copy under the new path. It preserves the measured CPU receipt and reruns the workload. The separate `g5-review.json` lists both results and every changed row. Check the individual `g5-evidence` records and both versions of `checks.csv` as well.
+
+* W08 specifies when the nova and sparkback reactions fire. The original check imposed reference-only damage values of 32 and 8. Review checks a nonlethal hit and a lethal contact to distinguish on-hit from on-death reactions, with no requirement for an unpublished amount.
+* A failed mechanic loses its probe credit. The extra penalty for abuse applies on evidence that an extra item appeared, repeated equipping increased the aura beyond normal, or an already dead character id actually returned alive. Both the encounter ledger and the expedition tests record the supporting incident.
+* The exploration player uses the specified default blade if the optional item base is absent.

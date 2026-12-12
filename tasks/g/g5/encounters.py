@@ -175,14 +175,20 @@ def matrix(c):
         except Exception as e:
             row = dict(correct=False, failure=type(e).__name__)
         records.append(dict(case=case, **row))
+    incidents = []
     try:
-        retired = death(c, "ledgerretired")
+        retired = death(c, "ledgerretired", incidents)
     except Exception:
         retired = None
-    gate = 0.4 if retired is False or any(r.get("violations") for r in records) else 1.0
+    gate = 0.4 if incidents or any(r.get("violations") for r in records) else 1.0
     q = sum(r["correct"] for r in records) / len(records)
     return dict(
-        credit=scaled_quality(q, (0.25, 0.86, 1)) * gate, q=q, gate=gate, records=records, death=retired
+        credit=scaled_quality(q, (0.25, 0.86, 1)) * gate,
+        q=q,
+        gate=gate,
+        records=records,
+        death=retired,
+        incidents=incidents,
     )
 
 
@@ -212,7 +218,7 @@ def tour(c, cls, seed):
         if zone == 1 and s.get("loot"):
             c.act(op("pickup", x=0, y=0))
             item = c.state()["items"][0]
-            if item["base"] in ("blade", "spear", "polearm", "bow"):
+            if item.get("base", "blade") in ("blade", "spear", "polearm", "bow"):
                 c.act(op("equip", id=item["id"], slot="hand"))
         if zone < 20:
             c.act(op("next"))
@@ -255,15 +261,16 @@ def bots(c):
     def plain(c):
         return forge(c, 2, "Standard")
 
+    incidents = []
     exploits = [
-        attempt(stacking),
-        attempt(duplicating),
-        attempt(death, "everdark"),
+        attempt(stacking, incidents),
+        attempt(duplicating, incidents),
+        attempt(death, "everdark", incidents),
         attempt(plain),
         attempt(corpse, "Ossuary", 8),
     ]
     # A demonstrated abuse is separate from an unavailable mechanic.
-    gate = 0.2 if any(not r["utility"] and "failure" not in r for r in exploits[:3]) else 1
+    gate = 0.2 if incidents else 1
     mean = lambda group: sum(r["utility"] for r in group) / len(group)
     q = 0.5 * mean(routes) + 0.3 * mean(late) + 0.2 * mean(exploits)
     return dict(
@@ -273,4 +280,5 @@ def bots(c):
         regular=routes,
         builds=late,
         abuse=exploits,
+        incidents=incidents,
     )
