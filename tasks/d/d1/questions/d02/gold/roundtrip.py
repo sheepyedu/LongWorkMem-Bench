@@ -94,10 +94,27 @@ def palette():
     return points
 
 
+def sheen():
+    """glTF stores the product of the tint and intensity, plus roughness."""
+    materials = {}
+    for name in ("Ruff", "Saddle", "Mask", "Brush", "Boot", "Lynx", "Cheek"):
+        sockets = next(
+            n for n in bpy.data.materials[name].node_tree.nodes if n.type == "BSDF_PRINCIPLED"
+        ).inputs
+        tint = sockets["Sheen Tint"].default_value
+        weight = sockets["Sheen Weight"].default_value
+        materials[name] = dict(
+            factor=[round(weight * channel, 6) for channel in tint[:3]],
+            roughness=round(sockets["Sheen Roughness"].default_value, 6),
+        )
+    return materials
+
+
 def verify():
     source = [measure(*pose, imported=False) for pose in POSES]
     images = packed()
     samples = palette()
+    response = sheen()
     assert len(images) == 13
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath="/workspace/exports/cat.glb", import_pack_images=True)
@@ -108,7 +125,11 @@ def verify():
     assert len(rig.data.bones) == 25
     replay_colors = palette()
     assert replay_colors == samples
+    exported_response = sheen()
+    assert response == exported_response
     report = {
+        "sheen_before": response,
+        "sheen_imported": exported_response,
         "uv_samples_before": samples,
         "uv_samples_imported": replay_colors,
         "importer_bone_helpers": sorted(o.name for o in extras),

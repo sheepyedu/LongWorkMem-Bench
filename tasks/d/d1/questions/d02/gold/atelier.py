@@ -1728,6 +1728,15 @@ def handoff():
             ob.select_set(True)
     bpy.context.view_layer.objects.active = root
     glb = files / "cat.glb"
+    # glTF has one sheen colour factor. Blender 4.2 writes Tint, but
+    # only uses Weight as an on/off switch. Fold the scalar into Tint in
+    # this transient export process. The signed .blend stays untouched.
+    for name in ("Ruff", "Saddle", "Mask", "Brush", "Boot", "Lynx", "Cheek"):
+        sockets = material(name).node_tree.nodes["Principled BSDF"].inputs
+        tint = sockets["Sheen Tint"].default_value
+        weight = sockets["Sheen Weight"].default_value
+        tint[:3] = tuple(channel * weight for channel in tint[:3])
+        sockets["Sheen Weight"].default_value = 1.0
     bpy.ops.export_scene.gltf(
         filepath=str(glb),
         export_format="GLB",

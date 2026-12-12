@@ -8,14 +8,23 @@ from pathlib import Path
 from shutil import copyfile
 import struct
 
-from PIL import Image
+from PIL import Image, ImageChops, ImageStat
 
 from plates import PLATES
 
 HERE = Path(__file__).resolve().parent
-SCRIPTS = ("atelier.py", "plates.py", "reproduce.py", "replay.py", "roundtrip.py", "package.py")
+SCRIPTS = (
+    "atelier.py",
+    "plates.py",
+    "reproduce.py",
+    "replay.py",
+    "roundtrip.py",
+    "stages.py",
+    "package.py",
+)
 PREVIEWS = [f"previews/view-{i:02d}.png" for i in range(8)]
 STILLS = [f"gallery/{name}.png" for name in PLATES]
+STAGES = ["comparison/white.png", "comparison/paint.png", "comparison/glb.png"]
 HISTORY = {"history/cat_white.blend": 1, "history/cat_v1.blend": 3}
 FINAL = ["scene/scene.blend", "exports/cat.glb", "exports/cat_spec.json"]
 RESULTS = [
@@ -26,8 +35,17 @@ RESULTS = [
     "roundtrip.json",
     "redraw.json",
     "fit.json",
+    "provenance.json",
 ]
-PUBLIC = [*SCRIPTS, *PREVIEWS, *STILLS, *HISTORY, *FINAL, *(f"validation/{name}" for name in RESULTS)]
+PUBLIC = [
+    *SCRIPTS,
+    *PREVIEWS,
+    *STILLS,
+    *STAGES,
+    *HISTORY,
+    *FINAL,
+    *(f"validation/{name}" for name in RESULTS),
+]
 
 
 def check(valid, message):
@@ -62,10 +80,21 @@ def inventory(folder):
 def image_hash(path):
     with Image.open(path) as image:
         check(image.format == "PNG" and image.size == (1024, 1024), str(path))
-        if path.name.startswith("view-"):
+        if path.name.startswith("view-") or path.parent.name == "comparison":
             check(image.mode == "RGBA" and image.getchannel("A").getextrema() == (0, 255), str(path))
         check(max(hi - lo for lo, hi in image.convert("RGB").getextrema()) > 50, str(path))
         return sha(image.convert("RGBA").tobytes())
+
+
+def reflectance(folder):
+    """Compare the textured sculpt and imported GLB without the native hair."""
+    with Image.open(folder / STAGES[1]) as paint, Image.open(folder / STAGES[2]) as imported:
+        mask = ImageChops.darker(paint.getchannel("A"), imported.getchannel("A"))
+        mask = mask.point(lambda value: 255 if value > 250 else 0)
+        delta = ImageChops.difference(paint.convert("RGB"), imported.convert("RGB"))
+        stats = ImageStat.Stat(delta, mask)
+        check(stats.count[0] > 0 and max(stats.mean) < 1, "Unexpected colour shift in the clean GLB")
+        return dict(alpha_above=250, pixels=stats.count[0], rgb_mae_8bit=stats.mean)
 
 
 def glb_details(path, spec):
@@ -192,10 +221,17 @@ def verify(folder):
     details = glb_details(folder / "exports/cat.glb", read(folder / "exports/cat_spec.json"))
     check(manifest["glb"] == details, "GLB metadata")
     check(
-        len({image_hash(folder / name) for name in PREVIEWS + STILLS}) == len(PREVIEWS + STILLS),
+        len({image_hash(folder / name) for name in PREVIEWS + STILLS + STAGES})
+        == len(PREVIEWS + STILLS + STAGES),
         "Duplicate image",
     )
     results = folder / "validation"
+    proof = read(results / "provenance.json")
+    check((proof["view"], proof["samples"], proof["resolution"]) == (1, 16, 1024), "Comparison camera")
+    check(
+        proof["inputs"] == {str(i): manifest["seals"][i - 1]["snapshot_tree_hash"] for i in (1, 3, 5)},
+        "Comparison sources",
+    )
     grade = read(results / "grade.json")
     check(
         grade["valid"]
@@ -237,6 +273,12 @@ def verify(folder):
     )
     glb = read(results / "roundtrip.json")
     check(
+        glb["sheen_before"] == glb["sheen_imported"] and len(glb["sheen_before"]) == 7,
+        "Sheen factors changed",
+    )
+    check(glb["uv_samples_before"] == glb["uv_samples_imported"], "Colour samples changed")
+    check(manifest["coat_comparison"] == reflectance(folder), "Comparison error changed")
+    check(
         glb["texture_bytes_identical"] and glb["texture_sha256"] == details["texture_sha256"],
         "Packed images",
     )
@@ -249,7 +291,7 @@ def verify(folder):
     for name, record in redraw.items():
         check(record["rgba_sha256"] == record["replay_rgba_sha256"] == image_hash(folder / name), name)
     print(
-        f"D02 verified: {len(PUBLIC)} files, 8 turntable views, {len(STILLS)} plates, {details['triangles']} triangles"
+        f"D02 verified: {len(PUBLIC)} files, 8 turntable views, {len(STILLS)} plates, 3 comparison images, {details['triangles']} triangles"
     )
 
 
@@ -276,6 +318,9 @@ def assemble(out, dest):
         include(snapshots / str(index) / "scene/scene.blend", name)
     for name in FINAL + PREVIEWS:
         include(snapshots / "5" / name, name)
+    for name in STAGES:
+        include(out / "d02-stages" / Path(name).name, name)
+    include(out / "d02-stages/provenance.json", "validation/provenance.json")
     for name in STILLS:
         include(out / "d02-gallery" / Path(name).name, name)
     for name in ("grade.json", "checks.csv"):
@@ -304,6 +349,7 @@ def assemble(out, dest):
             for b in m["blocks"]
         ],
         files=inventory(dest),
+        coat_comparison=reflectance(dest),
         glb=glb_details(dest / "exports/cat.glb", read(dest / "exports/cat_spec.json")),
     )
     write(dest / "manifest.json", manifest)
