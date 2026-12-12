@@ -76,6 +76,7 @@ def lights():
     center = (0, 0.14, 0.107)
     light("Daylight", (-0.56, -0.54, 0.92), center, 20, 0.64, (1, 0.86, 0.73))
     light("Softbox", (0.58, -0.42, 0.56), center, 9, 0.3, (0.69, 0.91, 1), "RECTANGLE", 0.62)
-    light("Strip", (0.21, 0.81, 0.65), center, 14, 0.84, (1, 0.82, 0.68), "RECTANGLE", 0.21)
+    # Keep the reflected source outside the clear lid in the fixed family view.
+    light("Strip", (-0.20, 0.81, 0.65), center, 14, 0.56, (1, 0.82, 0.68), "RECTANGLE", 0.26)
     light("Rim", (-0.61, 0.48, 0.48), center, 9, 0.15, (0.65, 0.82, 1), "RECTANGLE", 0.66)
     light("Bounce", (0, -0.61, 0.17), center, 1.65, 0.65, (1, 0.78, 0.76), "RECTANGLE", 0.18)
