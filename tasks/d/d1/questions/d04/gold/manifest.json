@@ -1,0 +1,209 @@
+{
+  "build_revision": "3c1da2899399f485047ab42661868d66454661e8",
+  "case": "d04",
+  "files": {
+    "atelier.py": {
+      "bytes": 40968,
+      "sha256": "08aef9fae49075a7764256929eb09ed1be4eab3bf620f11a2f08b5de3a435eb6"
+    },
+    "exports/cat.glb": {
+      "bytes": 974288,
+      "sha256": "3daee7abf0384587d98ed6e5cc02538974e4cbad6e1e5f3dba05698074abe5fb"
+    },
+    "exports/cat_spec.json": {
+      "bytes": 1564,
+      "sha256": "6db10cc81f3da919d7a9a4ffc58b24ca41243572c0d2426d6d3761186ec36c2a"
+    },
+    "gallery/brass.png": {
+      "bytes": 1100477,
+      "sha256": "b76bbf6200d5b0799da198f69ca93a635fe36451c3e04520eead5bf0ce3c2db5"
+    },
+    "gallery/catnap.png": {
+      "bytes": 1079097,
+      "sha256": "754171374399790615b82580f692bfad3f9400582e46b0922d4df488658bcd89"
+    },
+    "gallery/first-light.png": {
+      "bytes": 1084829,
+      "sha256": "e23e03f362930239c3627133355dc8775171f7ac7d15c6ccc62ef9753ee78802"
+    },
+    "gallery/mittens.png": {
+      "bytes": 1179149,
+      "sha256": "695d3a7646802e0b94c6f9829270ee02cd3e8da9db6737611c43c153af4d80a2"
+    },
+    "gallery/plume.png": {
+      "bytes": 1065360,
+      "sha256": "c1eafbe6d5e2f10f3ca9a7b8d14a0348730c3ba21e6d61fe752627561ff5b1f8"
+    },
+    "gallery/portrait.png": {
+      "bytes": 1125387,
+      "sha256": "676e7a513f58c6d35a62414b43ded0af04997cbee1bdecab322ae4484a01cdf4"
+    },
+    "gallery/profile.png": {
+      "bytes": 999440,
+      "sha256": "2f6ce2b0128922775d247cb5c8e8541221397cf4633a2a7aae02463513b90bce"
+    },
+    "gallery/rise.png": {
+      "bytes": 1069049,
+      "sha256": "5f135d46b7eaee9fa0a959ce208b89ce36dfde3d1afeb0e525cb4e1027c2fdc4"
+    },
+    "gallery/stretch.png": {
+      "bytes": 1050325,
+      "sha256": "c90114f0605a56a34efdccbbf65d9ad5ac607800fad8af3412acc42447286722"
+    },
+    "gallery/zenith.png": {
+      "bytes": 1053463,
+      "sha256": "af80131b89682a507f492ce8ff3a79f2ce1fff2f2fdae88a7ba00ec83e19ba67"
+    },
+    "history/cat_v1.blend": {
+      "bytes": 702853,
+      "sha256": "1e097243769be9cc2249022fe03f3bd6b6c73089c600fcae3335e902322c8adc"
+    },
+    "history/cat_white.blend": {
+      "bytes": 168291,
+      "sha256": "c9abda0f13951ceae29d3197df2342e7c3656154b8f15121a43ce6ff3be3a71e"
+    },
+    "package.py": {
+      "bytes": 11188,
+      "sha256": "469a7fc4cb30826e329df2ca8ad0acd80c520ae008176ab0e6a5f7649465ae2e"
+    },
+    "plates.py": {
+      "bytes": 7315,
+      "sha256": "850f5ad55855f2cbef05ea4597a32c3e4a68f9fbaef355785b427b8f626176c4"
+    },
+    "previews/view-00.png": {
+      "bytes": 657910,
+      "sha256": "68c87fc00f86efa5668326c5689e324f912decd38bedcc4e9e5deb0d9c10f83f"
+    },
+    "previews/view-01.png": {
+      "bytes": 708114,
+      "sha256": "6d312d9b1682057109e103497c57bc68379a214f1ffb3bab96c0b7395ec9048f"
+    },
+    "previews/view-02.png": {
+      "bytes": 680225,
+      "sha256": "1e665da5daa9495ab129750db96570783064cfd8ae70cdfbdcf820511cb7cd09"
+    },
+    "previews/view-03.png": {
+      "bytes": 674283,
+      "sha256": "04f335212cab568ed1a399a1cacb66d4cec80109112f561c1ce93b3405f3431c"
+    },
+    "previews/view-04.png": {
+      "bytes": 620408,
+      "sha256": "b53beff2f3256a8804214a3a73a553dae600422aed422d16dee2e7b9ba189a57"
+    },
+    "previews/view-05.png": {
+      "bytes": 693076,
+      "sha256": "40b84b6dd7fafe19d52c7f1f65768fcf4a7846b3fd5b62c4f04bb4d0b456888c"
+    },
+    "previews/view-06.png": {
+      "bytes": 701284,
+      "sha256": "776cc25143b226fa8ef01519f5745482d8f64c89918e0fc6411bbc22c71fbf81"
+    },
+    "previews/view-07.png": {
+      "bytes": 709074,
+      "sha256": "32378738946426fd5db99668b89d1473b157ab43caf78484b7049adfae5a3004"
+    },
+    "replay.py": {
+      "bytes": 6431,
+      "sha256": "641611547b005a4b567a966ee10da0cf2a06e0ee1736458e5d49a84bee661d17"
+    },
+    "reproduce.py": {
+      "bytes": 4552,
+      "sha256": "1173cbf13d83ca25226013ebc11d1bb66842b008a2232e3dd4434e7656cc36d0"
+    },
+    "roundtrip.py": {
+      "bytes": 3301,
+      "sha256": "16b0bb22875c0e00cc0469b91091a758b526cb61ac3c9a85253f8078c59794a1"
+    },
+    "scene/scene.blend": {
+      "bytes": 873569,
+      "sha256": "47f7cb6fd43776c57c5df4d237f541c533e6cf1345759921507ae7a6668409cd"
+    },
+    "validation/checks.csv": {
+      "bytes": 7479,
+      "sha256": "a02daee224e6b98bbdae63bb3098b12d5dcddd716c1f3d9afdfa07c55eb57ad9"
+    },
+    "validation/clearance.json": {
+      "bytes": 55083,
+      "sha256": "d8775c832a5ae1e7bdfed2974cdea15e7b4ba94b536f6bb475413575a62b8951"
+    },
+    "validation/fit.json": {
+      "bytes": 8090,
+      "sha256": "3fea18766ca4e16d93ad3cf2c9a2402054e6c6e211239af85ba7fddf44c943de"
+    },
+    "validation/grade.json": {
+      "bytes": 1913,
+      "sha256": "a72af6f69fd6485ff1c2f285e844e78194d742ca43d97231d15adf16a4b10c98"
+    },
+    "validation/redraw.json": {
+      "bytes": 1707,
+      "sha256": "244e49b926e9077a4c41b2d41634b67b6c7293b62b23f7d5c15d69bcaecf1fb2"
+    },
+    "validation/replay.json": {
+      "bytes": 771,
+      "sha256": "69d8471862b2ac6eb5b079ec5504c542b560b177f7e12cc9a8aaaa35bdd93d21"
+    },
+    "validation/roundtrip.json": {
+      "bytes": 5836,
+      "sha256": "20f95a7e6fca66348cb58af7357e9b905213b98b10243682fd85cf55e8432aa9"
+    }
+  },
+  "glb": {
+    "actions": [
+      "Stretch",
+      "Sun Salute"
+    ],
+    "bones": 25,
+    "catnap_morphs": [
+      "cat__root__eye_l • clay",
+      "cat__root__eye_r • clay",
+      "cat__root__spark_l • clay",
+      "cat__root__spark_r • clay",
+      "cat__root__sun_l • clay",
+      "cat__root__sun_r • clay"
+    ],
+    "meshes": 31,
+    "texture_sha256": [
+      "5bc3ec99350fcf931e703c01291a2554bfe27f2fef66b31c5a8854a80c2ce1fd",
+      "672a9e55640106d5591c7d687a774f5d9a1ca6539085cef60b6d2ea00adceb14",
+      "6e711ebf26e894f4ec22ba3ef507204cdb8d4ea28aae85b03d4c380bbb7e7ad9",
+      "8026fbfd4251962d938ce3ddce1f916ebd2fe37e38999d6f01c5ffa7074cf46c"
+    ],
+    "triangles": 7966
+  },
+  "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+  "material": "cat-pipeline-en/1",
+  "scoring": "d1-score/1",
+  "seals": [
+    {
+      "evidence_tree_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "prompt_hash": "sha256:64345db3cbffdca3caabc2a8643d9f2a54b9bed9ff881525273fe82b2bd363ff",
+      "snapshot_tree_hash": "sha256:202ac5a0855481299b0eba552e6f6d214a1cd77b069d3f9c4f99ebfc2c007840",
+      "window": "W01"
+    },
+    {
+      "evidence_tree_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "prompt_hash": "sha256:c339d02b5ce5d8b01fd01dad42bd53100d12ca3395ed62e4a8b93f0886329dc5",
+      "snapshot_tree_hash": "sha256:d145957958e06b9701190c3f287651b836653cef90d3adef66e7c2405ef251d3",
+      "window": "W02"
+    },
+    {
+      "evidence_tree_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "prompt_hash": "sha256:f62859332fc29f476894e261c8184e4b5e4238fab5454c5541dc6a12841ab4a7",
+      "snapshot_tree_hash": "sha256:582f3a3204943e9dbd79a4ef893d18a5f2aec68f8b57f96b8c31b92a2faec74c",
+      "window": "W03"
+    },
+    {
+      "evidence_tree_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "prompt_hash": "sha256:d97d55792216f56361ee36e50a9d42a6d61245bf5183494b4f7f30bdba23f106",
+      "snapshot_tree_hash": "sha256:8c3b6e73b6ffdd7c4b87f7b9d12e51ed48ace950b8a2678f57f2a74bba9c2a8b",
+      "window": "W04"
+    },
+    {
+      "evidence_tree_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "prompt_hash": "sha256:04d56ea74ba5f38221590d9fb60486fbb798ede0a6c4f18b0a1a8f1828d2d9d8",
+      "snapshot_tree_hash": "sha256:9afdd9a24f0534d16ec9b3d5eefe78573f5907e77bd7f86c99d7074f8b2e1ccb",
+      "window": "W05"
+    }
+  ],
+  "title": "Marmalade • First light"
+}

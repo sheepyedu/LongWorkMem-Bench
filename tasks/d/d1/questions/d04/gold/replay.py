@@ -137,6 +137,19 @@ def replay(out, blender):
             == digest(short / "snapshots/5/exports/cat.glb"),
         ),
     )
+    with TemporaryDirectory(prefix="d04-reimport-", dir=out) as tmp:
+        script = Path(shutil.copy(Path(__file__).with_name("roundtrip.py"), tmp))
+        check(
+            digest(full / "snapshots/4/scene/scene.blend")
+            == digest(full / "snapshots/5/scene/scene.blend"),
+            "W05 edited the neutral scene",
+        )
+        result = runtime._run(
+            long_m["image"], full / "snapshots/5", script, output=Path(tmp), prefix="d04-clean"
+        )
+        check(not result["status"], result["output"][-700:])
+        shutil.copyfile(Path(tmp) / "roundtrip.json", out / "d04-roundtrip.json")
+    desk.verify(full, long_m)
     desk.write(out / "d04-replay.json", replay_log)
 
 
