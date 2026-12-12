@@ -142,12 +142,12 @@ def cheeks():
     for side, s in SIDES:
         for i in range(6):
             x = 90 + 5 * sin(i * 1.5)
-            z = 449 - i * 18
+            z = 449 - i * 16.5
             y = -269 + 4 * i
             points = [
                 (s * x, y, z),
                 (s * (127 + 5 * sin(i)), y + 12, z - 12),
-                (s * (158 + 12 * sin(i * 0.92)), y + 63, z - 38 - i * 5),
+                (s * (158 + 10 * sin(i * 0.92) + 2 * i), y + 62, z - 33),
             ]
             p.tube(
                 points,
@@ -158,9 +158,9 @@ def cheeks():
                 flat=0.59,
             )
         for i in range(4):
-            z = 427 - 28 * i
+            z = 440 - 23 * i
             p.tube(
-                [(s * 95, -198, z + 23), (s * 134, -194, z), (s * (145 + i * 3), -144, z - 50 - i * 8)],
+                [(s * 95, -198, z + 23), (s * 140, -202, z), (s * (157 + i * 7), -176, z - 32 - i * 3)],
                 [31, 28, 1.6],
                 "Guard ash" if i < 3 else "Fawn locks",
                 5,

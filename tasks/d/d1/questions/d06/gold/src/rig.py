@@ -71,8 +71,10 @@ def weights(name, v):
         # Fourteen vertices on each section at half-joint intervals.
         return curve((v.index // 14) * 0.5, *[(i + 0.5, link(i)) for i in range(len(BRUSH) - 1)])
     if name == "body":
-        if y < -65 and z > 205:
-            return curve(z, (205, "chest"), (294, "neck"), (409, "head"))
+        if v.index >= len(TRUNK) * 16:
+            # Keep the compression band stationary. Let the upper neck follow the skull.
+            h = THROAT[v.index // 16 - len(TRUNK)][0]
+            return curve(h, (-151, "chest"), (-36, "neck"), (34, "neck"), (127, "head"))
         return curve(y, (-98, "chest"), (47, "spine"), (196, "pelvis"))
     if name in ("collar", "bell", "ruff"):
         return {"neck": 1}
@@ -149,7 +151,9 @@ def rigging():
     assert min(motion["head"], motion["tail"]) > 10
     assert all(motion[k] < 0.01 for k in motion if k.startswith("paw_"))
     assert now["tail"][:, 2].min() >= DECK * 0.001 - 0.00001
+    rotations = {p.name: p.rotation_quaternion.copy() for p in rig.pose.bones}
     rig.animation_data_clear()
+    contacts = clearance_sweep(rig, rotations)
     for p in rig.pose.bones:
         p.matrix_basis = Matrix.Identity(4)
     neutral = sample()
@@ -158,8 +162,38 @@ def rigging():
     receipt = dict(
         action=action.name,
         displacement_mm=motion,
+        clearance=contacts,
         neutral_error_m=residual,
         bones=list(rig.data.bones.keys()),
     )
     Path("/workspace/exports/pose.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print("D06 POSE", json.dumps(receipt))
+
+
+def clearance_sweep(rig, rotations):
+    """Check both poses and in-betweens on the actually deformed triangular surfaces."""
+    from mathutils import Quaternion
+    from mathutils.bvhtree import BVHTree
+
+    parts = {o.name[len(N) :]: o for o in character()}
+    result = []
+    for k in range(11):
+        for p in rig.pose.bones:
+            p.rotation_quaternion = Quaternion().slerp(rotations[p.name], k / 10)
+        bpy.context.view_layer.update()
+        deps = bpy.context.evaluated_depsgraph_get()
+        trees = {key: BVHTree.FromObject(o, deps) for key, o in parts.items()}
+        # The bail must connect. Only the base of the tail enters the torso.
+        joined = trees["collar"].overlap(trees["bell"])
+        assert joined
+        for name in ("collar", "bell", "tail"):
+            for other, tree in trees.items():
+                if name == other or {name, other} == {"collar", "bell"}:
+                    continue
+                hits = trees[name].overlap(tree)
+                if name == "tail" and other == "body":
+                    assert hits and all(i < 14 * 6 for i, _ in hits)
+                else:
+                    assert not hits, (k, name, other, len(hits))
+        result.append(dict(t=k / 10, bail_contacts=len(joined), unwanted_hits=0))
+    return result
