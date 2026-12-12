@@ -61,6 +61,12 @@ def dependencies(config):
     ]
 
 
+def material_attachments(config):
+    return {
+        f"offline/{p.name}": p.read_text() for p in sorted(OFFLINE.iterdir()) if p.is_file()
+    } | {f"telemetry_w06/{name}": body for name, body in TELEMETRY.items()}
+
+
 def setup(run, config):
     for src in OFFLINE.iterdir():
         sub = "game" if src.suffix in (".Config", ".csproj") else "input"

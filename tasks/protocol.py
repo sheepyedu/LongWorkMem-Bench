@@ -110,5 +110,5 @@ D4_SCORING = "blindbox-family-score/3"
 D5_MATERIAL = "fox-sheet-en/1"
 D5_SCORING = "fox-sheet-score/1"
 
-G3_MATERIAL = "thunderwing-en/2"
-G3_SCORING = "thunderwing-score/2"
+G3_MATERIAL = "thunderwing-en/3"
+G3_SCORING = "thunderwing-score/3"

@@ -7,7 +7,7 @@ from collections import defaultdict
 from PIL import Image, ImageChops
 
 from .chart import FOES, chart
-from .eval_driver import DEFAULT
+from .eval_driver import DEFAULT, Fault
 from .probes import beam, entity, grazer, shot
 
 CASES = defaultdict(list)
@@ -24,13 +24,15 @@ def case(*keys):
     return add
 
 
-def attempt(f, *args):
+def attempt(f, *args, strict_pipe=False):
     try:
         values = list(f(*args))
         if not values or not all(type(x) is bool for x in values):
             raise ValueError("nonboolean observation")
         return dict(tests=values, credit=sum(values) / len(values))
     except Exception as exc:
+        if strict_pipe and isinstance(exc, (Fault, OSError, TimeoutError)):
+            raise
         return dict(error=type(exc).__name__, reason=str(exc)[:120], credit=0.0)
 
 
@@ -267,7 +269,11 @@ def returning(c):
         enemies=[foe(), foe(ident="b", x=220), foe(ident="a", x=260)],
         playerBullets=[ordnance("spark")],
     )
-    yield [a["hp"] for a in c.step()["enemies"]] == [80, 100, 90]
+    yield sorted((a["id"], a["hp"]) for a in c.step()["enemies"]) == [
+        ("a", 90),
+        ("b", 100),
+        ("foe", 80),
+    ]
 
 
 @case("pierce", "swept")
@@ -315,12 +321,16 @@ def swarm(c):
         ("drone", -2, 12),
         ("drone", 2, 12),
     ]
-    yield c.step(1, 32)["score"] == 100
+    yield c.step(1, 32)["score"] == s["score"]
     setup(c, enemies=[foe("hive", age=29), foe("hunter", "h", x=193)])
     s = c.step()["enemies"]
     yield any(a["kind"] == "drone" for a in s) and next(a for a in s if a["id"] == "h")["x"] == 196
     setup(c, enemies=[foe("nurse", age=14), foe(ident="b", x=210), foe(ident="a", x=270)])
-    yield [a["hp"] for a in c.step()["enemies"]] == [100, 100, 106]
+    yield sorted((a["id"], a["hp"]) for a in c.step()["enemies"]) == [
+        ("a", 106),
+        ("b", 100),
+        ("foe", 100),
+    ]
     setup(c, enemies=[foe("siphon", age=19, y=420)], fleet=dict(sync=12))
     f = c.step()["fleet"]
     yield (f["jam"], f["sync"]) == (12, 9)

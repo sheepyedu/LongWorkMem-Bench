@@ -9,6 +9,7 @@ import select
 import selectors
 import signal
 import stat
+import struct
 import subprocess
 import tempfile
 import time
@@ -92,10 +93,16 @@ def image_bytes(path):
         raw = f.read(4 * 1024**2 + 1)
     if len(raw) > 4 * 1024**2 or not raw.startswith(b"\x89PNG\r\n\x1a\n"):
         raise Fault("invalid PNG")
-    im = Image.open(io.BytesIO(raw), formats=["PNG"])
-    if im.size != (480, 640) or im.mode != "RGBA":
+    if raw[16:26] != struct.pack(">IIBB", 480, 640, 8, 6):
         raise Fault("wrong framebuffer")
-    im.verify()
+    try:
+        with Image.open(io.BytesIO(raw), formats=["PNG"]) as im:
+            im.verify()
+        # verify() checks chunk CRCs but does not inflate the pixels.
+        with Image.open(io.BytesIO(raw), formats=["PNG"]) as im:
+            im.load()
+    except (OSError, ValueError, SyntaxError, struct.error) as exc:
+        raise Fault("unreadable framebuffer") from exc
     return raw
 
 
@@ -258,15 +265,18 @@ class Pipe:
     def clean_exit(self):
         self.proc.stdin.close()
         deadline = time.monotonic() + 3
+        streams = {self.proc.stdout, self.proc.stderr}
         while time.monotonic() < deadline:
-            for fp in (self.proc.stdout, self.proc.stderr):
+            for fp in tuple(streams):
                 try:
                     chunk = os.read(fp.fileno(), 65536)
                 except BlockingIOError:
                     continue
                 if fp is self.proc.stdout and chunk.strip():
                     return False
-            if self.proc.poll() is not None:
+                if not chunk:
+                    streams.remove(fp)
+            if not streams and self.proc.poll() is not None:
                 return self.proc.returncode == 0
             time.sleep(0.01)
         return False

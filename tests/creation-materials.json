@@ -315,12 +315,12 @@
     }
   },
   "g3": {
-    "material_version": "thunderwing-en/2",
-    "scoring_version": "thunderwing-score/2",
+    "material_version": "thunderwing-en/3",
+    "scoring_version": "thunderwing-score/3",
     "seed": 17217,
     "variants": {
       "single": {
-        "W01.1": "sha256:7096a4d247441ca889f8c886440b1acd615eadd2be1f9ed1796c172b5322032f",
+        "W01.1": "sha256:1f3755bb875e16e32ff326343fc06189ca5ed08977ef61a32e4057dd0220c352",
         "W01.2": "sha256:59fa8411ef01ebe3cfe5c2bddf9404917001df109eabb6c7d4bb7f5baf003fe6",
         "W01.3": "sha256:a542d994eb726a93fcf41f724d84414f732289fc08276a2120046d0aafbef6b2",
         "W01.4": "sha256:cf3d8431fe3b876f9b9cd0236afb56b1e3953278c4cd2c1c130299d1f222bf4b",
@@ -333,17 +333,17 @@
         "W03.1": "sha256:799d8a5a855050267246c7b0463453b56d849948b8a5eb2dc4b1e7590f6c3aa9",
         "W03.2": "sha256:76fbdf939e17444e213d78e0da0d889575615fb9edc1156982c9b9ddd567df28",
         "W03.3": "sha256:40254d40ab7d6782c1457cbeb3679701c8bdc2240c26350dc99e0af732307ead",
-        "W03.4": "sha256:c9bbdc3dc4427a8ade45c8d63e12c25a651d64231393ee84089d96d0269fd15e",
+        "W03.4": "sha256:359b479576dacdd50dd5e25d6e256dce2ec2f230d51f7245ee20ce2a5c9f7517",
         "W03": "sha256:082da9147f6e6de7cf4e229f21df457de3ae6ca4d3e841c14717f73e59be3bf4",
         "W04.1": "sha256:faa00311c97bdf00759042b13569c8642f51f9fbb4ae54f1eac523e61149c909",
         "W04.2": "sha256:8e5c3ab428cb5482a81d56b294295ef1c773e09773ec94054b5c95ea282c6aab",
         "W04.3": "sha256:0277b4f265c632dbf737e9275ebef4cd77f14a7b7587360fdde536e76dd598df",
         "W04.4": "sha256:aaf7d8f271b98c5418d204b8498cb830bfbbb44a597fcc0a2caa953a62c9304b",
         "W04": "sha256:5ab91873f2d82be030121119e02afd0c3a7d77de8e7fbcb8c1b9b0d44006a1eb",
-        "W05.1": "sha256:7c2240cbb5fdd9b0e829cc41283f201a28a4ffd61ba2d9a19a0dda8fe0a75739",
+        "W05.1": "sha256:e6f9f0eb61d49cb19d3f0f70977efe42b7acea274c5135973a1ec60bb1795aec",
         "W05.2": "sha256:67911842306767bebac64926560a0c879dea0b5a69515ad460010f71b46d5e9d",
         "W05.3": "sha256:790e134b775015f1d1ee7c74c6f122ce80bcb6be7057f14c771b0068cea59636",
-        "W05.4": "sha256:39430fcd068a759ac9250db53256b76e855c11ca28fcdba34f3d1f945c7c0733",
+        "W05.4": "sha256:6ea2d69578f3b9d18d60b7dc747e7b03df81bf7ad2d2f06b1d151d3b901efb3a",
         "W05": "sha256:d59b88b685ee46c9431c88905edde167f6215d88f9db39e1f28fdfb5e9005bd3",
         "W06.1": "sha256:9cf0f61cd7a94a5890cdd5849447334f112484fdea84bfcd32faf0307f78caa3",
         "W06.2": "sha256:ab15b526d6c339ddba42577642bec564bccb4a4e9baf26af19fb50a53a3ead25",
@@ -370,6 +370,21 @@
         "W10.3": "sha256:87ce8d3222ff780f918c4f7b5010c82da0d472e00a72e2a1e257277213216303",
         "W10.4": "sha256:bb32f5fa8b16c4ed3b4f23063382d8be5ca124f9fb1125825fa5daa607065999",
         "W10": "sha256:e697216f01b7da6897f4ced44d1e2df8498096592cc4ca1618150a9e62d94660"
+      }
+    },
+    "attachments": {
+      "single": {
+        "offline/CONTRACT.md": "sha256:34bcbb6230ee05088881458c5a97cbe190b1f391d6f90081859c2d4745c16a9c",
+        "offline/NuGet.Config": "sha256:3eb413f39fb8791745d58c6769618f9ada15a480caca042d72838817c4b7c359",
+        "offline/ThunderWing.csproj": "sha256:01318b91507355dc6e92d12d38c864e85c4197373d5a5d7ce1207324e995a740",
+        "offline/protocol.json": "sha256:8f2d1b53ca0526a3040f32313660dc09cfffe22ac631e6a1d02fcdc94f27e182",
+        "telemetry_w06/pier.txt": "sha256:9e5fda0801f1a76e1f089329ee1235a7bf258f64715ec87bc561ee683299b0e6",
+        "telemetry_w06/lift.txt": "sha256:4436e3cb55f1f6481b1c911d84e0bd4824f716826ce8592d563d93e80929e481",
+        "telemetry_w06/rail.txt": "sha256:036c1eaec7d3bc6427c7d1ec6b3fedaa3b66697b041a94d3314a4708b8b5bf43",
+        "telemetry_w06/lace.txt": "sha256:aca1393389e026b05a172f3be3c27a03462d24fe1c0190c821bd91a9b8a5fc7a",
+        "telemetry_w06/needle.csv": "sha256:feb175ab391d8028d97b8d2eba9fb062bf767048cdfbd2b34a0d726bcce36c95",
+        "telemetry_w06/echo.csv": "sha256:08351eba672875515a3832ea5fe8c04b2c5c9830fef5515aed3d780df1159498",
+        "telemetry_w06/postcard.csv": "sha256:4ab2cbf5047f421c5cebe4fb1af92db92acde50744632a1b5c12ff417daa697f"
       }
     }
   }

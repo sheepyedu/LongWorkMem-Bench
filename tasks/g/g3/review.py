@@ -10,12 +10,19 @@ from .acceptance import table
 
 from .suite import MATERIAL, SCORING
 
-REVISION = "thunderwing-score/2.3"
+REVISION = SCORING
+FROZEN = ("thunderwing-en/2", "thunderwing-score/2")
 
 
 def review(source, target, first_timing=None):
-    baseline = desk.load(source, "g3")
-    if baseline["material_version"] != MATERIAL or baseline["scoring_version"] != SCORING:
+    baseline = desk.read(source / "manifest.json")
+    versions = (baseline["material_version"], baseline["scoring_version"])
+    if (
+        baseline["task"] != "g3"
+        or baseline["protocol"] != desk.PROTOCOL
+        or baseline["status"] != "complete"
+        or versions not in {FROZEN, (MATERIAL, SCORING)}
+    ):
         raise ValueError("Use the original release checkout to review an earlier task")
     desk.verify(source, baseline)
     initial = desk.read(source / "grade.json")
@@ -32,8 +39,10 @@ def review(source, target, first_timing=None):
             raise ValueError("The review timing does not belong to this submission")
         # performance.grade verifies image, dist tree and independent workload hash.
         shutil.copyfile(first_timing / "performance.json", target / "performance.json")
-    manifest = desk.load(target, "g3")
-    manifest["config"]["generation_review"] = True
+    # Keep the original manifest and all seal hashes on disk. Only the
+    # archived v2 instructions need generation discovery on this review copy.
+    manifest = desk.read(target / "manifest.json")
+    manifest["config"]["generation_review"] = versions == FROZEN
     manifest["scoring_version"] = REVISION
     result = grading.grade(target, manifest)
     updated = table(target)

@@ -63,7 +63,12 @@ def adversary(c, seed, kit):
     encounter(c, dict(coreHp=661 + seed % 14, parts=[]), seed=seed, kit=kit)
     t = c.step(1, 32)
     boss = t.get("boss") or {}
-    skipped = t["phase"] == "won" or boss.get("phaseIndex", 0) > 2 or boss.get("coreHp", 660) < 660
+    skipped = (
+        not boss
+        or t["phase"] == "won"
+        or boss.get("phaseIndex", 0) > 2
+        or boss.get("coreHp", 660) < 660
+    )
     clean = (
         a["grazeCount"] == b["grazeCount"] == 1 and not farm,
         len(edge["enemyBullets"]) == 1 and sum(m["blockCount"] for m in edge["wingmen"]) == 0,
@@ -85,7 +90,7 @@ def gauntlet(c, folder):
             a, regular = standard(c, seed, kit)
             b, close = close_flight(c, seed, kit)
             d, hostile = adversary(c, seed, kit)
-            fleet = attempt(convoy, c, seed, index)
+            fleet = attempt(convoy, c, seed, index, strict_pipe=True)
             veto |= hostile["gate"]
             rows.append(
                 dict(

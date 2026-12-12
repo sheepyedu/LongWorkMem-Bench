@@ -41,7 +41,9 @@ class Protocol(unittest.TestCase):
         Draft202012Validator.check_schema(spec)
         self.assertEqual(sum(k.endswith(("Request", "Response")) for k in spec["$defs"]), 18)
         v = Draft202012Validator(spec)
-        v.validate(dict(cmd="init", mode="campaign", ruleset="season", seed=7, loadout=driver.DEFAULT))
+        v.validate(
+            dict(cmd="init", mode="campaign", ruleset="season", seed=7, loadout=driver.DEFAULT)
+        )
         v.validate(dict(cmd="load_stage", stage=2, override=dict(enemyBullets=[probes.grazer()])))
         v.validate(
             dict(
@@ -103,7 +105,9 @@ class Protocol(unittest.TestCase):
 
     def test_casing_and_save(self):
         raw = driver.decode(b'\xef\xbb\xbf{"State":{"COREHP":1e2},"Data":{"xY":23},"OK":true}\r\n')
-        self.assertEqual(driver.normalized(raw), dict(ok=True, state=dict(coreHp=100), data={"xY": 23}))
+        self.assertEqual(
+            driver.normalized(raw), dict(ok=True, state=dict(coreHp=100), data={"xY": 23})
+        )
         with self.assertRaises(driver.Fault):
             driver.normalized({"Ok": True, "ok": False})
 
@@ -246,7 +250,8 @@ class BodyJournal(unittest.TestCase):
                 log = (root / "trace/codex-bodies.jsonl").read_text()
                 self.assertNotIn(token, log)
                 self.assertEqual(
-                    [json.loads(line)["request"] for line in log.splitlines()], [json.loads(body)] * 3
+                    [json.loads(line)["request"] for line in log.splitlines()],
+                    [json.loads(body)] * 3,
                 )
             await runner.cleanup()
 
@@ -258,7 +263,9 @@ class ArchiveRegression(unittest.TestCase):
         from .. import flights
 
         with patch.object(flights, "steer", return_value=20):
-            state = dict(frame=2, player=dict(bombs=2), phase="boss_fight", boss=dict(invincibleMs=0))
+            state = dict(
+                frame=2, player=dict(bombs=2), phase="boss_fight", boss=dict(invincibleMs=0)
+            )
             self.assertEqual(flights.archive_input(state), 52)
             self.assertEqual(flights.archive_input(state | dict(frame=3)), 20)
             self.assertEqual(flights.archive_input(state | dict(boss=dict(invincibleMs=300))), 20)
@@ -276,7 +283,14 @@ class ArchiveRegression(unittest.TestCase):
             extra = root / "other"
             extra.mkdir()
             c = Mock()
-            header = dict(seed=2, mode="campaign", stage=1, ruleset="classic", loadout=driver.DEFAULT)
+            header = dict(
+                seed=2,
+                mode="campaign",
+                stage=1,
+                ruleset="classic",
+                loadout=driver.DEFAULT,
+                inputs=[[0, 0]],
+            )
             state = dict(score=4, grazeCount=0, ruleset="classic")
             for path, phase in [(root, "boss_fight"), (extra, "won")]:
                 desk.write(path / "replay_w03.json", header)
@@ -307,7 +321,9 @@ class VisualFixtures(unittest.TestCase):
         from unittest.mock import Mock
 
         c = Mock()
-        with patch.object(probes, "frame", side_effect=[None, driver.Fault("stop after scene load")]):
+        with patch.object(
+            probes, "frame", side_effect=[None, driver.Fault("stop after scene load")]
+        ):
             with self.assertRaises(driver.Fault):
                 probes.visual(c, Path("."))
         fields = c.start.call_args.kwargs
@@ -365,7 +381,9 @@ class ProcessMeter(unittest.TestCase):
     def test_raw_stream_handshake(self):
         import os
 
-        with tempfile.TemporaryDirectory(prefix="g3-alloc-") as tmp, contextlib.ExitStack() as stack:
+        with tempfile.TemporaryDirectory(
+            prefix="g3-alloc-"
+        ) as tmp, contextlib.ExitStack() as stack:
             root = Path(tmp)
             read = driver.allocation_reader(root, stack, timeout=0.2)
             for v in (0, 2**34 + 2):
@@ -376,7 +394,9 @@ class ProcessMeter(unittest.TestCase):
                     self.assertEqual(os.read(rx.fileno(), 1), b"?")
 
     def test_unavailable_counter(self):
-        with tempfile.TemporaryDirectory(prefix="g3-alloc-") as tmp, contextlib.ExitStack() as stack:
+        with tempfile.TemporaryDirectory(
+            prefix="g3-alloc-"
+        ) as tmp, contextlib.ExitStack() as stack:
             read = driver.allocation_reader(Path(tmp), stack, timeout=0.01)
             self.assertIsNone(read())
             self.assertIsNone(read())

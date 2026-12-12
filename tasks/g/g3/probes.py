@@ -73,7 +73,9 @@ def loadout(c):
         for _ in range(10):
             kinds.update(u["kind"] for u in c.step(4)["playerBullets"])
         seen.append(
-            s["player"]["loadout"] == kit and len(s["wingmen"]) == 2 and kit["fighter"] in kinds
+            kit.items() <= s["player"]["loadout"].items()
+            and len(s["wingmen"]) == 2
+            and kit["fighter"] in kinds
         )
     levels = []
     for n in range(1, 5):
@@ -141,7 +143,9 @@ def boss_parts(c):
     for i, hp in enumerate((1000, 660, 330), 1):
         c.start(ruleset="classic", phase="boss_fight", boss=dict(phaseIndex=i, coreHp=hp))
         waves = [c.step(5) for _ in range(12)]
-        patterns.append((max(len(s["enemyBullets"]) for s in waves), any(s["lasers"] for s in waves)))
+        patterns.append(
+            (max(len(s["enemyBullets"]) for s in waves), any(s["lasers"] for s in waves))
+        )
     return [
         math.isclose(first["boss"]["shieldReduction"], 0.6)
         and first["boss"]["coreHp"] == late["boss"]["coreHp"] == 960,

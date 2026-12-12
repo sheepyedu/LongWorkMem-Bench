@@ -43,16 +43,14 @@ SPLIT = {"gauntlet": (("L2", 3), ("L3", 17)), "perf": (("L1", 8), ("L2", 7))}
 def observe(run, snapshot, image, folder, key, c, supplement=None):
     evidence = supplement or run / "player-evidence"
     if key == "perf":
-        return performance.grade(run, snapshot, image, independent=supplement is not None)
+        return performance.grade(run, snapshot, image, independent=True)
     if key == "gauntlet":
         return gauntlet(c, folder)
     if key == "record":
         r = desk.read(evidence / "receipt_w03.json")
-        win = r
         tests = [
-            win.get("phase") == "won"
-            and win.get("patterns") == [1, 2, 3]
-            and win.get("roundtrip") is True
+            r.get("phase") == "won"
+            and r.get("patterns") == [1, 2, 3]
             and r.get("roundtrip") is True,
             r.get("saveOK") is True,
         ]
@@ -166,8 +164,7 @@ def evaluate(run, config):
                 with session(snapshot, image) as c:
                     c.classic_generation = versions.get(seal(n))
                     c.reel_generation = versions.get(seal(3), 3)
-                    if config.get("generation_review"):
-                        c.delivery_chapter = n
+                    c.delivery_chapter = n
                     c.deadline = time.monotonic() + 75
                     for test in fleet.CASES[key]:
                         observations[test.__name__] = fleet.attempt(test, c)

@@ -133,7 +133,11 @@ def measure(root, snapshot, image, repeats=2, *, independent=False):
                 isinstance(data[k], bool) for k in expected
             ):
                 raise Fault("stress workload mismatch")
-            if type(data.get("allocatedBytes")) not in (int, float) or data["allocatedBytes"] < 0:
+            if (
+                type(data.get("allocatedBytes")) not in (int, float)
+                or data["allocatedBytes"] < 0
+                or int(data["allocatedBytes"]) != data["allocatedBytes"]
+            ):
                 raise Fault("invalid allocation sample")
             rss.extend(readings)
             results.append(

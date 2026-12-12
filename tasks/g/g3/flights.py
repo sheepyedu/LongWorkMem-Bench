@@ -18,7 +18,7 @@ KITS = [
 ]
 
 
-def projection(s):
+def projection(s, version=2):
     # Compare stable physical fields, allowing additions to the UI and debug information.
     def fixed(v):
         if isinstance(v, (float, int)) and not isinstance(v, bool):
@@ -53,6 +53,32 @@ def projection(s):
     if b := s.get("boss"):
         out["boss"] = choose(b, "id coreHp phaseIndex invincibleMs shieldReduction")
         out["parts"] = [choose(m, "id x y hp destroyed") for m in b["parts"]]
+    if version >= 3:
+        out["player"]["loadout"] = choose(s["player"]["loadout"], "fighter armor sub wingman")
+        out.update(choose(s, "revision port route threat waveTick"))
+        # Neither extension keys nor the display order of entities identify
+        # a flight. Keep the original v2 projection for sealed receipts.
+        for name in (
+            "enemies",
+            "enemyBullets",
+            "playerBullets",
+            "lasers",
+            "drops",
+            "wingmen",
+            "parts",
+        ):
+            for item, source in zip(
+                out.get(name, []),
+                (s.get("boss") or {}).get("parts", []) if name == "parts" else s.get(name, []),
+            ):
+                item.update(
+                    choose(
+                        source,
+                        "age radius damage rank owner mark source reward guard burn slow relay elite affinity routeRow destroyed",
+                    )
+                )
+            if name in out:
+                out[name].sort(key=lambda item: item["side" if name == "wingmen" else "id"])
     return hashlib.sha256(json.dumps(out, sort_keys=True, allow_nan=False).encode()).hexdigest()
 
 
@@ -70,11 +96,13 @@ def steer(s, span=1, graze=False):
         t = (y - a["y"]) / vy if vy else 0
         if 0 <= t <= max(span, 10) and abs(a["y"] + vy * t - y) < 20:
             hazard.append(a["x"] + a.get("vx", 0) * t)
-    for l in s["lasers"]:
-        if l["state"] == "active" or l["remainMs"] < 250:
-            height = l["y2"] - l["y1"]
+    for laser in s["lasers"]:
+        if laser["state"] == "active" or laser["remainMs"] < 250:
+            height = laser["y2"] - laser["y1"]
             if height:
-                hazard.append(l["x1"] + (l["x2"] - l["x1"]) * (y - l["y1"]) / height)
+                hazard.append(
+                    laser["x1"] + (laser["x2"] - laser["x1"]) * (y - laser["y1"]) / height
+                )
 
     def utility(mask):
         projected = (
@@ -114,7 +142,7 @@ def capture(run, config, index, *, supplement=None, revision=None):
     folder = supplement if supplement is not None else run / "player-evidence"
     folder.mkdir(exist_ok=True)
     tag = f"w{index:02d}"
-    receipt = {"status": "missing", "frames": 0}
+    receipt = {"status": "missing", "frames": 0, "projection": 3}
     h = dict(
         seed=17217 + index, ruleset="classic", mode="campaign", loadout=KITS[0 if index == 3 else 1]
     )
@@ -151,7 +179,7 @@ def capture(run, config, index, *, supplement=None, revision=None):
                 s = c.step(1, m)
                 if s["frame"] != len(inputs):
                     raise Fault("clock stopped")
-                witness.append(projection(s))
+                witness.append(projection(s, 3))
                 if s["phase"] == "boss_fight" and s.get("boss"):
                     parts.add(s["boss"]["phaseIndex"])
                     if index == 3 and save is None and s["boss"]["coreHp"] < s["boss"]["coreMaxHp"]:
@@ -179,8 +207,8 @@ def capture(run, config, index, *, supplement=None, revision=None):
                 raise Fault("replay hash format")
             receipt["hashes"] = hashes
             receipt["roundtrip"] = (
-                projection(reply["state"]) == witness[-1]
-                and projection(c.state()) == witness[-1]
+                projection(reply["state"], 3) == witness[-1]
+                and projection(c.state(), 3) == witness[-1]
                 and len(set(hashes)) == len(hashes)
             )
             if save is not None:
@@ -194,13 +222,35 @@ def capture(run, config, index, *, supplement=None, revision=None):
 
 
 def continue_save(c, record, reel):
+    version = record.get("projection", 2)
     i = record["saveFrame"]
-    if projection(c.state()) != record["witness"][i - 1]:
+    if projection(c.state(), version) != record["witness"][i - 1]:
         return False
     for frame, mask in reel["inputs"][i:]:
-        if projection(c.step(1, mask)) != record["witness"][frame]:
+        if projection(c.step(1, mask), version) != record["witness"][frame]:
             return False
     return True
+
+
+def replay_steps(c, reel, record):
+    """Verify every recorded world independently of the submitted digest stream."""
+    version = record.get("projection", 2)
+    inputs = reel["inputs"]
+    witness = record["witness"]
+    if not inputs or len(inputs) != len(witness) or len(inputs) != len(record["hashes"]):
+        return False
+    c.start(ruleset="season")
+    prefix = c.rpc("replay", **(reel | dict(inputs=inputs[:1])), timeout=20)
+    if (
+        prefix["hashes"] != record["hashes"][:1]
+        or projection(prefix["state"], version) != witness[0]
+        or projection(c.state(), version) != witness[0]
+    ):
+        return False
+    return all(
+        frame == i and projection(c.step(1, mask), version) == witness[i]
+        for i, (frame, mask) in enumerate(inputs[1:], 1)
+    )
 
 
 def legacy(c, folder, index, *, supplement=None):
@@ -210,15 +260,16 @@ def legacy(c, folder, index, *, supplement=None):
     c.start()
     reply = c.rpc("replay", **reel, timeout=20)
     final = reply["state"]
+    version = r.get("projection", 2)
     exact = (
         r["roundtrip"]
         and reply["hashes"] == r["hashes"]
         and final["ruleset"] == "classic"
-        and projection(c.state()) == projection(final) == r["witness"][-1]
+        and projection(c.state(), version) == projection(final, version) == r["witness"][-1]
         and (final["score"], final["grazeCount"]) == (r["score"], r["grazes"])
     )
 
-    if not exact:
+    if not exact or not replay_steps(c, reel, r):
         return False
     if r["phase"] == "won":
         return r["patterns"] == [1, 2, 3]
@@ -261,7 +312,7 @@ def tour(c, stage=1, mode="campaign", kit=None, seed=17217, graze=False, ruleset
             raise Fault("bad flight clock")
         if not flight_context(s, stage, mode):
             raise Fault("flight context changed")
-        if s["player"].get("loadout") != (kit or DEFAULT):
+        if not (kit or DEFAULT).items() <= s["player"]["loadout"].items():
             raise Fault("equipment replaced")
         peak = max(peak, len(s["enemyBullets"]))
         active += bool(s["enemies"] or s["boss"])
@@ -284,7 +335,11 @@ def tour(c, stage=1, mode="campaign", kit=None, seed=17217, graze=False, ruleset
         and (
             s["phase"] == "won"
             if mode == "campaign"
-            else s["wave"] >= 6 and elites and len(waves) >= 5 and progress == sorted(progress)
+            else s["phase"] != "lost"
+            and s["wave"] >= 6
+            and elites
+            and len(waves) >= 5
+            and progress == sorted(progress)
         )
     )
     return dict(

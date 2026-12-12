@@ -135,6 +135,8 @@ def main(root):
                 "tests.test_creation",
                 "tasks.g.g3.tests.test_engine",
                 "tasks.g.g3.tests.test_fleet",
+                "tasks.g.g3.tests.test_generations",
+                "tasks.g.g3.tests.test_final",
             ],
             check=True,
             stdout=f,
