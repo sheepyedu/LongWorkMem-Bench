@@ -245,7 +245,7 @@ def _claude_receipts(events, session, model, specs, originals=()):
                 if destination is results and isinstance(parts, list) and len(parts) == 1 and parts[0].get("type") == "image":
                     source = parts[0]["source"]
                     value = dict(type="image", data=source["data"], mimeType=source["media_type"])
-                    if "read_reference" in specs and value["mimeType"] == "image/jpeg":
+                    if "read_reference" in specs:
                         from tasks.d.d5.receipts import original_preview
                         value = original_preview(calls[item["tool_use_id"]], value, originals)
                     destination[item["tool_use_id"]] = json.dumps(value)

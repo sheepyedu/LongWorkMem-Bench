@@ -361,6 +361,20 @@ class NativePreview(unittest.TestCase):
         rgb = np.repeat(rgb[:, :, :1], 3, axis=2)
         source = receipt(rgb, "PNG")
         self.assertTrue(jpeg_equivalent(source, receipt(rgb, "JPEG")))
+        from tasks.d.d5.receipts import original_preview
+
+        narrow = rgb[:, :570]
+        png, jpg = receipt(narrow, "PNG"), receipt(narrow, "JPEG")
+        call = ("read_reference", {"name": "ref_inner.png"})
+        queue = [(*call, png), (*call, png)]
+        with self.assertRaises(ValueError):
+            original_preview(("read_reference", {"name": "ref_front.png"}), jpg, queue)
+        self.assertEqual(original_preview(call, png, queue), png)
+        self.assertEqual(original_preview(call, jpg, queue), png)
+        self.assertEqual(queue, [])
+        narrow[-16:, -12:] = 0
+        with self.assertRaises(ValueError):
+            original_preview(call, receipt(narrow, "JPEG"), [(*call, png)])
         rgb[:32, :32] = 0
         self.assertFalse(jpeg_equivalent(source, receipt(rgb, "JPEG")))
 

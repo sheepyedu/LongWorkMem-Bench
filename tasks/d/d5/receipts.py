@@ -1,4 +1,4 @@
-"""Validate native Claude Code preview re-encoding without trusting tool names alone."""
+"""Validate native Claude Code image re-encoding without trusting tool names alone."""
 
 from base64 import b64decode
 from io import BytesIO
@@ -14,11 +14,11 @@ def jpeg_equivalent(source, received):
         return False
     raw = b64decode(source["data"], validate=True)
     jpeg = b64decode(received["data"], validate=True)
-    if len(raw) < 1_000_000 or len(jpeg) >= len(raw):
+    if len(raw) < 512 * 1024 or len(jpeg) >= len(raw):
         return False
     with Image.open(BytesIO(raw)) as first, Image.open(BytesIO(jpeg)) as second:
         if (
-            first.size != (1024, 1024)
+            max(first.size) > 1024
             or second.size != first.size
             or first.format != "PNG"
             or second.format != "JPEG"
@@ -38,12 +38,17 @@ def jpeg_equivalent(source, received):
             return bool(
                 delta.mean() < 4
                 and diff.mean() < 2
-                and diff.reshape(32, 32, 32, 32, 3).mean((1, 3, 4)).max() < 8
+                and max(
+                    diff[y : y + 32, x : x + 32].mean()
+                    for y in range(0, first.height, 32)
+                    for x in range(0, first.width, 32)
+                )
+                < 8
             )
 
 
 def original_preview(call, value, originals):
-    if call[0] != "read_preview" or value.get("mimeType") != "image/jpeg":
+    if call[0] not in ("read_preview", "read_reference"):
         return value
     for i, (tool, args, source) in enumerate(originals):
         if (
@@ -51,9 +56,9 @@ def original_preview(call, value, originals):
             and args == call[1]
             and source.get("mimeType") == "image/png"
         ):
-            if jpeg_equivalent(source, value):
+            if source == value or jpeg_equivalent(source, value):
                 originals.pop(i)
                 return source
             # Repeated reads of a view must agree in sequence.
-            raise ValueError("JPEG differs from corresponding original preview")
-    raise ValueError("No matching preview")
+            raise ValueError("Native image differs from corresponding original")
+    raise ValueError("No matching image")
