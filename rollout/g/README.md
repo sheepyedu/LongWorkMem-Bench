@@ -19,6 +19,17 @@ The reviews covered 34 Codex and 394 Claude Code trace files. No private check i
 
 These two runs demonstrate failure modes. A single run per model cannot establish a distribution of difficulty or measure the effect of revised instructions. Raw prompts, traces, saves and workspace snapshots stay outside this public report.
 
+## G4 native calibration
+
+[G4 · RedChrono](../../tasks/g/g4/) uses a single 18-window C# league. Both clients received `g4-redchrono-en/1` at seed 17217 in a continuous native session. The [release report](g4/) includes the score history, final per-check ledgers, redacted trace indices and [audit](g4/AUDIT.md).
+
+| Client | As run | First review | Final sealed replay |
+| --- | ---: | ---: | ---: |
+| Codex · GPT-6.1 Terra | 56.99 | 60.10 | 60.10 |
+| Claude Code · DeepSeek 4.1 Flash | 28.31 | 29.06 | 29.06 |
+
+All 200 sealed control awards stayed unchanged. The [gold build](../../tasks/g/g4/gold/REPORT.md) scored 100.00 on the host and in two offline container runs. The revised material was tested on gold and author controls. Neither client saw it during the original runs.
+
 ## G5 native calibration
 
 [G5 · CinderCrypt](../../tasks/g/g5/) ran twice on the same frozen English campaign, seed 17217, single variant, progressive mode. Each harness retained one continuous session across all 18 orders, with native context management. Both runs used high effort. The closed submissions used material `cindercrypt-en/1` from `86350ada299f457a429590f023613d7dafe70905`. The [25 rows](g5-results.csv) compare the original score with a replay of those same submissions under `95f985cd231add0e8b042d8e3e7b3dd6f9bb0e0e`.

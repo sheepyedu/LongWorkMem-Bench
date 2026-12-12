@@ -1,0 +1,234 @@
+{
+  "seals": [
+    {
+      "window": "W01",
+      "snapshot_tree_hash": "sha256:35ebf37444bde012a840b2aa0dff2560ae14cf2151577a2d93a200928ad0045f",
+      "prompt_hash": "sha256:d5f6c86933bdcec77422dca47b88aea1040651139c4f1695d800a1d4c816516b",
+      "scene": "sha256:1ba4faf7106d3c230534582ef7b02d00b887ed0c196deb543337d72654b28668",
+      "triangles": 3606
+    },
+    {
+      "window": "W02",
+      "snapshot_tree_hash": "sha256:417e4c29b55fb0dabd3bc119dbc833983978e06eb3d0600b0c1eb91fda756d59",
+      "prompt_hash": "sha256:04061a12871e722791302b54bc90271b86e6b0781a1bc63381fe58e0bae1e884",
+      "scene": "sha256:c4717da4b878d538bb1f0d112c37bfa4d22e26e8a113a32471d088e13eec8ec4",
+      "triangles": 3606
+    },
+    {
+      "window": "W03",
+      "snapshot_tree_hash": "sha256:8e8b310d21f632a37f11a7c1c1683f1f640497488c2ced23c4a2513dbec36a30",
+      "prompt_hash": "sha256:043afd0c68b79d41b1837c4b9dd76e72097c6b3455b93792781204ccbe438c79",
+      "scene": "sha256:49b11438e5e0df1ffa02bcadf5c96e4691cc9368e26dd294bd04273f9aa2fdaf",
+      "triangles": 6214
+    },
+    {
+      "window": "W04",
+      "snapshot_tree_hash": "sha256:130a5339dce6afc3b17309078cd127b8ddce70d2163f0ed0da0aa8b431c4a1d8",
+      "prompt_hash": "sha256:d0013aa075ae9cb17ba0e996554a47c9909cc8b072a43ade3ad4dc922999ea05",
+      "scene": "sha256:6d5e402d4459d54196d842a3e19d9ceba286440773ca207d61267892b5106482",
+      "triangles": 7070
+    },
+    {
+      "window": "W05",
+      "snapshot_tree_hash": "sha256:457779d4040cc05b4a7193bce87048c82d96b6b5d206415906fdfb2e5f56905d",
+      "prompt_hash": "sha256:f62859332fc29f476894e261c8184e4b5e4238fab5454c5541dc6a12841ab4a7",
+      "scene": "sha256:76d077085ce5f231ebfbc72fd714a50100e8e94921958ecb5ddb565faa53670b",
+      "triangles": 7070
+    },
+    {
+      "window": "W06",
+      "snapshot_tree_hash": "sha256:9b220fa2e028730a6902add6256ccb33958c37804bbec02ea5e29aa1e5562f87",
+      "prompt_hash": "sha256:5607fc46161ef1d5456664d99117031d2b152cd154a141d400ee2492a646ae20",
+      "scene": "sha256:edebbc663f2cbb48cf9e16e6c9890a5e3788f87ce971af8ebd8c86f1fac87b39",
+      "triangles": 7070
+    },
+    {
+      "window": "W07",
+      "snapshot_tree_hash": "sha256:72bf0a1d266e9cef3cac605f51bf256c42a500eabfb29a800753e96f79a47469",
+      "prompt_hash": "sha256:1fa45037e40f95b948bffcc75422e88551d6c8b6e3af76591baedb41f28fdc0d",
+      "scene": "sha256:55ecc6a2aa560f783a07e6416b2f13c4ef65f426d6c45fa95bae0a1c97a502d0",
+      "triangles": 7070
+    },
+    {
+      "window": "W08",
+      "snapshot_tree_hash": "sha256:a73e6fc6d59b18b643a7e72e2717be8649728e3e3e6c32ed078b9c3bd2bf158c",
+      "prompt_hash": "sha256:04d56ea74ba5f38221590d9fb60486fbb798ede0a6c4f18b0a1a8f1828d2d9d8",
+      "scene": "sha256:55ecc6a2aa560f783a07e6416b2f13c4ef65f426d6c45fa95bae0a1c97a502d0",
+      "triangles": 7070
+    }
+  ],
+  "triangles": 7070,
+  "bones": 25,
+  "bounds_m": [
+    [
+      -0.213,
+      -0.257,
+      -0.0
+    ],
+    [
+      0.336,
+      0.208,
+      0.646
+    ]
+  ],
+  "materials": [
+    "Ink",
+    "Indigo",
+    "Midnight",
+    "Cloud",
+    "Milk"
+  ],
+  "material_sides_m2": [
+    [
+      0.1681735117695098,
+      0.19154851361554392
+    ],
+    [
+      0.0017539997916173888,
+      0.00676199994450144
+    ],
+    [
+      0.024732001882512122,
+      0.030716002744156867
+    ],
+    [
+      0.006543501223859494,
+      0.008832501736833365
+    ],
+    [
+      0.0,
+      0.0030780005690758117
+    ]
+  ],
+  "min_world_axis_normal": 1.0,
+  "root_yaw_deg": 0.0,
+  "floor_m": 0.0,
+  "parts": {
+    "cat__root__bell": {
+      "triangles": 416,
+      "uv": true,
+      "volume_m3": 9.939601511824704e-05,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0
+    },
+    "cat__root__body": {
+      "triangles": 596,
+      "uv": true,
+      "volume_m3": 0.015548542033625925,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0
+    },
+    "cat__root__clasp": {
+      "triangles": 58,
+      "uv": true,
+      "volume_m3": 1.3331999372562007e-05,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0
+    },
+    "cat__root__collar": {
+      "triangles": 382,
+      "uv": true,
+      "volume_m3": 0.00028137991490752713,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0
+    },
+    "cat__root__ear_l": {
+      "triangles": 396,
+      "uv": true,
+      "volume_m3": 0.001359294043093423,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0
+    },
+    "cat__root__ear_r": {
+      "triangles": 396,
+      "uv": true,
+      "volume_m3": 0.001359294179119935,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0
+    },
+    "cat__root__eye_l": {
+      "triangles": 370,
+      "uv": true,
+      "volume_m3": 8.782402070802486e-05,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0
+    },
+    "cat__root__eye_r": {
+      "triangles": 364,
+      "uv": true,
+      "volume_m3": 8.753301987761338e-05,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0
+    },
+    "cat__root__head": {
+      "triangles": 920,
+      "uv": true,
+      "volume_m3": 0.021063047752407967,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0
+    },
+    "cat__root__muzzle": {
+      "triangles": 480,
+      "uv": true,
+      "volume_m3": 0.0003182279913632731,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0
+    },
+    "cat__root__nose": {
+      "triangles": 82,
+      "uv": true,
+      "volume_m3": 2.2283998358035067e-05,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0
+    },
+    "cat__root__paw_bl": {
+      "triangles": 476,
+      "uv": true,
+      "volume_m3": 0.0014580341365298725,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0
+    },
+    "cat__root__paw_br": {
+      "triangles": 466,
+      "uv": true,
+      "volume_m3": 0.0014580341305985903,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0
+    },
+    "cat__root__paw_fl": {
+      "triangles": 498,
+      "uv": true,
+      "volume_m3": 0.0011734421732345825,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0
+    },
+    "cat__root__paw_fr": {
+      "triangles": 498,
+      "uv": true,
+      "volume_m3": 0.0011734421731364854,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0
+    },
+    "cat__root__tail": {
+      "triangles": 400,
+      "uv": true,
+      "volume_m3": 0.002193531933226713,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0
+    },
+    "cat__root__whisker_l": {
+      "triangles": 136,
+      "uv": true,
+      "volume_m3": 7.2520075521397855e-06,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0
+    },
+    "cat__root__whisker_r": {
+      "triangles": 136,
+      "uv": true,
+      "volume_m3": 7.252007552139176e-06,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0
+    }
+  }
+}

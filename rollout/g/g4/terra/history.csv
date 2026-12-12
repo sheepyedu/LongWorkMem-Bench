@@ -1,0 +1,10 @@
+captured_at,replayed_at,ticks,orders,different,first_difference,save_accepted
+5,5,27000,96,0,,True
+5,17,27000,96,0,,True
+5,18,27000,96,0,,True
+10,10,3600,76,0,,True
+10,17,3600,76,0,,True
+10,18,3600,76,0,,True
+14,14,1800,186,0,,True
+14,17,1800,186,0,,True
+14,18,1800,186,0,,True

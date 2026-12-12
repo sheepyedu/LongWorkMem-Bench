@@ -51,10 +51,28 @@ def translate(query, reasoning, allowed=OFFICE_TOOLS, *, model=MODEL):
                     message["reasoning_content"] = previous
             messages.append(message)
         else:
+            pictures = []
             for block in parts:
                 if block["type"] == "tool_result":
+                    value = block.get("content", "")
+                    if isinstance(value, list) and "mcp__creation__read_reference" in allowed:
+                        for image in value:
+                            if image.get("type") != "image":
+                                continue
+                            source = image["source"]
+                            if source["type"] != "base64" or source["media_type"] not in ("image/png", "image/jpeg"):
+                                raise ValueError("Unsupported image receipt")
+                            pictures.extend([
+                                {"type": "text", "text": "Tool image " + block["tool_use_id"]},
+                                {"type": "image_url", "image_url": {"url":
+                                 "data:" + source["media_type"] + ";base64," + source["data"]}},
+                            ])
                     messages.append({"role": "tool", "tool_call_id": block["tool_use_id"],
                                      "content": plain(block.get("content", ""))})
+            # Chat Completions only accepts image_url on user messages. Keep
+            # parallel tool replies contiguous before attaching the images.
+            if pictures:
+                messages.append({"role": "user", "content": pictures})
             body = plain(parts)
             if body:
                 messages.append({"role": "user", "content": body})
