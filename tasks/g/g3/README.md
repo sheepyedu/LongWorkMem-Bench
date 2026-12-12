@@ -50,3 +50,7 @@ A historical tape may be captured in review-recordings only when the original re
 ### Independent diagnostic review 2.2
 
 The stress workload contains no season-specific behavior. When the diagnostic's preliminary season init receives a clean rejection, the review repeats initialization in classic before the first timed call. Timeouts, malformed responses, other failures and failed workloads never trigger a second attempt. Keep all samples, workload hashes, the live-state integrity check, leak and determinism gates and original recorded timing when present. No change applies to the season or legacy checks. Record the successful initial ruleset with new measurements.
+
+### Commission timing review 2.3
+
+Two fixtures requested later functionality at earlier deadlines. W01 keeps its two heat boundary cases. Test charge in the original W02 cases, where the capacitor is commissioned. The postcard reset before importing a classic save starts in classic during W03 and W06. Continue to require season in the W09 cross-ruleset cases. If a previous 2.2 review supplied the first valid stress measurement, pass that review directory as a third argument to the review command. The original manifest digest, dist tree, image and workload identities must match.

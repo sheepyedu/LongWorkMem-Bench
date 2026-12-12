@@ -84,3 +84,30 @@ class IndependentDiagnostic(unittest.TestCase):
                 with self.assertRaises(generations.eval_driver.Fault):
                     performance.start_diagnostic(client, enabled)
             self.assertEqual(client.start.call_count, 1 + int(fallback))
+
+
+class DeliveryDate(unittest.TestCase):
+    def test_early_heat_stops_before_charge(self):
+        from unittest.mock import Mock, patch
+        from .. import fleet_probes as p
+
+        c = Mock(delivery_chapter=1)
+        c.step.side_effect = [
+            {"fleet": {"slots": [dict(heat=100, reload=8)]}},
+            {"fleet": {"slots": [dict(heat=93, lockout=24)]}, "playerBullets": []},
+        ]
+        with patch.object(p, "setup"):
+            self.assertEqual(list(p.thermal(c)), [True, True])
+            self.assertEqual(c.step.call_count, 2)
+
+    def test_postcard_reset(self):
+        from unittest.mock import Mock, patch
+        from .. import fleet_probes as p
+
+        for n, rule in [(3, "classic"), (6, "classic"), (9, "season")]:
+            c = Mock(delivery_chapter=n)
+            c.rpc.return_value = dict(data={"payload": {}})
+            c.step.return_value = {"ruleset": "classic", "fleet": {"tags": 1}}
+            with patch.object(p, "setup"), patch.object(p, "rejects", return_value=True):
+                self.assertEqual(list(p.postcard(c)), [True] * 3)
+                c.start.assert_called_once_with(ruleset=rule)

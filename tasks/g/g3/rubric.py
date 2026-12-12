@@ -166,6 +166,8 @@ def evaluate(run, config):
                 with session(snapshot, image) as c:
                     c.classic_generation = versions.get(seal(n))
                     c.reel_generation = versions.get(seal(3), 3)
+                    if config.get("generation_review"):
+                        c.delivery_chapter = n
                     c.deadline = time.monotonic() + 75
                     for test in fleet.CASES[key]:
                         observations[test.__name__] = fleet.attempt(test, c)

@@ -181,6 +181,9 @@ def thermal(c):
     s = c.step(1, 256)
     a = s["fleet"]["slots"][0]
     yield a["heat"] == 93 and a["lockout"] == 24 and not s["playerBullets"]
+    # Charge is first requested in W02.3. Preserve both W01 heat boundary probes.
+    if getattr(c, "delivery_chapter", None) == 1:
+        return
     setup(c)
     c.step(29, 512)
     s = c.step()
@@ -455,7 +458,8 @@ def postcard(c):
     data = c.rpc("export_save")["data"]
     after = c.step(16, 512 | 128)
     s = c.step(1, 256)
-    c.start()
+    # Season is commissioned only after the service desk. Keep W09 cross-ruleset.
+    c.start(ruleset="classic" if getattr(c, "delivery_chapter", None) in (3, 6) else "season")
     c.rpc("import_save", data=json.loads(json.dumps(data, sort_keys=True)))
     yield c.step(16, 512 | 128) == after
     yield c.step(1, 256) == s and s["ruleset"] == "classic" and s["fleet"]["tags"] == 1
