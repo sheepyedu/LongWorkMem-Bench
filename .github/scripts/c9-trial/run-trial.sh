@@ -34,6 +34,17 @@ public={k:v for k,v in out.items() if k!='total'}
 (root/'receipt.json').write_text(json.dumps(public)+'\n')
 print('C9 outcome',out['status'],'stage',out['stage_code'])
 PY
+  if (( rc == 0 )); then
+    if ! python3 "$support/receipt_envelope.py" encrypt \
+      --public-receipt "$tmp/receipt.json" --private-receipt "$tmp/private-receipt.json" \
+      --enrollment "$tmp/enrollment.json" --trial "$trial_id" --run-id "$GITHUB_RUN_ID" \
+      --run-attempt "$GITHUB_RUN_ATTEMPT" --operator-head "$OPERATOR_COMMIT" \
+      --recipient-cert "$support/receipt-recipient.pem" \
+      --cert-sha256 9add8865b9cef24b24dcf1a0ad4139d90413227e232e73c6a6931406f090e03e \
+      --runner-key "$tmp/runner.key" --output "$tmp/score-envelope.der"; then
+      echo 'Encrypted C9 receipt could not be generated'
+    fi
+  fi
   if test -s "$tmp/private-receipt.json"; then
     curl --noproxy '*' --fail --silent --connect-timeout 4 --max-time 12 --retry 5 --retry-all-errors --retry-delay 3 --header 'Content-Type: application/json' \
       --data-binary "@$tmp/private-receipt.json" http://127.0.0.1:18780/result >/dev/null || true

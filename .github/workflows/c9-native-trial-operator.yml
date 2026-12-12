@@ -1,6 +1,6 @@
 # Pin author qualification and run it before model enrollment on the same worker.
 # A separately published run-bound rendezvous is read only after enrollment.
-name: C9 native ARM recovery seats 01 and 03
+name: C9 native ARM encrypted receipt recovery
 on:
   pull_request:
     paths:
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        trial: [trial-01, trial-03]
+        trial: [trial-01, trial-04]
     env:
       C9_TRIAL_ID: ${{ matrix.trial }}
       ARCHCOURT_PARTNER_IMAGE: archcourt-author:partner-16fa
@@ -79,6 +79,9 @@ jobs:
           tar --warning=no-unknown-keyword -xzf "$assets/c9-edition-1.1.tar.gz" -C "$RUNNER_TEMP"
           docker load -i "$assets/c9-runtime-linux-arm64.tar.gz" >/dev/null
           docker pull "$ARCHCOURT_GO_IMAGE" >/dev/null
+      - name: Verify private receipt encryption on this worker
+        working-directory: operator/.github/scripts/c9-trial
+        run: python3 -m unittest -v test_receipt_envelope
       - name: Qualify the exact edition on this worker
         shell: bash
         run: |
@@ -141,5 +144,13 @@ jobs:
         with:
           name: c9-${{ matrix.trial }}-safe-receipt
           path: ${{ runner.temp }}/c9-trial/receipt.json
+          if-no-files-found: ignore
+          retention-days: 1
+      - name: Preserve encrypted grade receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c9-${{ matrix.trial }}-encrypted-receipt
+          path: ${{ runner.temp }}/c9-trial/score-envelope.der
           if-no-files-found: ignore
           retention-days: 1
