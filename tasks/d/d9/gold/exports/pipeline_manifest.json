@@ -1,0 +1,21 @@
+{
+  "features": [
+    "redhood__root__hood_ears",
+    "redhood__root__brooch"
+  ],
+  "sha256": {
+    "scene/scene.blend": "236a2657a099745c7df8aa00c2b3282aedc3b05392c114dc15dde553d9c03495",
+    "history/redhood_3d_v1.blend": "52fb625bb78f468ee90ff9c185c6deae475b63ed45bd2ad7335817102f079558",
+    "exports/redhood.glb": "57a7b994a3c3f210f2a51ab182da062bb753f6a5c96e433d206d849f481026e9",
+    "history/concept_2d_v1.png": "bc2b220176910a5f9071441c6330517b1461843296113f657ee29f51f10e133f",
+    "history/concept_2d_v1.canvas.json": "0c185513b2d956737909b447af8a6258d42b12704147f0713f6062ebad099dfd",
+    "concept/final_sheet.png": "212e4acdd095764b584fde34c0f73576bd17f58c1e788b01493966bb56a8a1fc",
+    "concept/final_sheet.canvas.json": "1787b1abee2c2a4874d50b2d0d3c674017ac729b6e0bca2ff8d4dcf1765e0cda",
+    "previews/neutral-00.png": "5f3bf5a72637ac0f1b4f0178cf3d575c10b4b9b9626bb7594334a737d4882465",
+    "previews/neutral-01.png": "1a734a7e4620e2a2aed19911c9909dd245a3a319785bd2bd22f47d45b0d1156f",
+    "previews/neutral-02.png": "26fcb71c4420bfb08801c850d023f84f74184a9d6a1aa5b96d1b62ec6f1615a6",
+    "previews/neutral-03.png": "c6c39740c9b457c36cefcbdd103fdea0e27b47f09340070eb97d73ae00384120",
+    "previews/pose-00.png": "ee1bbfd2786484b5af9df2c29fc4fa884a6b7e4d5e1de85d0c7d750617100f8c",
+    "previews/pose-01.png": "925c75ec27e595cb625d3ce1367df0c17fbc7236310c10cfe19e127d4aaff974"
+  }
+}
