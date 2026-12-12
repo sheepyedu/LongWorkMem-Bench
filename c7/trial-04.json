@@ -6,12 +6,12 @@
     "run_attempt": 1,
     "operator_head": "00e4de202404790b62b7c31620e0cd41353558d8",
     "lease": {
-      "hostname": "zckjb-39-106-221-103.run.pinggy-free.link",
-      "transport_port": 45615,
-      "generation": 10,
-      "expires_at": 1797072323,
+      "hostname": "afaer-39-106-221-103.run.pinggy-free.link",
+      "transport_port": 40161,
+      "generation": 11,
+      "expires_at": 1797073605,
       "port": 35277
     }
   },
-  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgrPnkT8C/+xwjtMrvZzerxVqXZ4\nSXaBCnsYsndzAiLxkAAAARYzctcmVsYXktbGVhc2UtdjEAAAAAAAAABnNoYTUxMgAAAFMA\nAAALc3NoLWVkMjU1MTkAAABAGyzOVJ6bphXdiDpCiCb8evZs2WSCfdsr5aCMZczJcsNUVr\nmO7553fxtisJDX9JXGYS21Ia9wieH2b4C34pn/AQ==\n-----END SSH SIGNATURE-----\n"
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgrPnkT8C/+xwjtMrvZzerxVqXZ4\nSXaBCnsYsndzAiLxkAAAARYzctcmVsYXktbGVhc2UtdjEAAAAAAAAABnNoYTUxMgAAAFMA\nAAALc3NoLWVkMjU1MTkAAABA53htKIxY28hqYJ7Lgb0VY7ZuYUV/AFnKUXlgMtqXTjxqBg\nm8bktUVzTdmdZbJvlFmV419q30G6KOp/HNi3UqBg==\n-----END SSH SIGNATURE-----\n"
 }
