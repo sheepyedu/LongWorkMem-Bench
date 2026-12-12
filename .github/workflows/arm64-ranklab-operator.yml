@@ -1,4 +1,4 @@
-name: RankLab native ARM64 trial 04 recovery standby
+name: RankLab ARM64 trial 04 bounded shell standby
 on:
   pull_request:
     paths:
@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   ranklab-trial:
-    if: (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/lwm-c7-native-arm64-20261211-t01')
+    if: (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/lwm-c7-t04-shell-standby-20261213')
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 360
     strategy:
@@ -16,7 +16,7 @@ jobs:
       matrix:
         include:
           - trial: trial-04
-            target: '35277'
+            target: '35278'
     env:
       C7_TRIAL_ID: ${{ matrix.trial }}
       RANKLAB_LEASE_TARGET: ${{ matrix.target }}
@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: arm-recovery
-          ref: c0b8628fa42a6f97b44c522c2b3a28a1c46a3b79
+          ref: 4cf1a34c7c3c9680ec863cf386966df2f6efe3ad
           persist-credentials: false
           sparse-checkout: scripts/native_arm_recovery
       - name: Prepare the native ARM worker and public enrollment
@@ -54,6 +54,7 @@ jobs:
       - name: Execute RankLab and return the verified receipt
         env:
           RANKLAB_OPERATOR_COMMIT: ${{ github.event.pull_request.head.sha }}
+          LWM_C7_SHELL_TIMEOUT_SECONDS: '1800'
           RANKLAB_DISCOVERY_TOKEN: ${{ github.token }}
         run: bash operator/.github/scripts/ranklab/run-forward.sh
       - name: Prepare the safe outcome receipt after the trial
