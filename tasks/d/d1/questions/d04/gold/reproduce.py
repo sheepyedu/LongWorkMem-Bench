@@ -60,7 +60,7 @@ def commission(run, prefix=None):
         print(run.name, score["observed_points"], "/", score["observed_possible_points"], flush=True)
 
 
-def render(out, jobs):
+def render(out, jobs, shots):
     run = out / "d04-full"
     m = desk.load(run, "d1")
     desk.verify(run, m)
@@ -91,7 +91,14 @@ def render(out, jobs):
                 succeed(label, result)
 
         with ThreadPoolExecutor(max_workers=jobs) as pool:
-            list(pool.map(produce, ["inspect", *PLATES, *range(8)]))
+            selected = (
+                [int(name) if name.isdecimal() else name for name in shots]
+                if shots
+                else ["inspect", *PLATES, *range(8)]
+            )
+            if len(set(selected)) != len(selected):
+                raise ValueError("Duplicate output names")
+            list(pool.map(produce, selected))
     desk.verify(run, m)
 
 
@@ -100,6 +107,12 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--only", choices=["full", "prefix", "render"])
+    parser.add_argument(
+        "--shots",
+        nargs="+",
+        choices=["inspect", *PLATES, *map(str, range(8))],
+        help="Optionally split the render queue into independent, named jobs",
+    )
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(exist_ok=True, parents=True)
@@ -108,7 +121,7 @@ def main():
     if args.only in (None, "prefix"):
         commission(out / "d04-prefix", out / "d04-full")
     if args.only in (None, "render"):
-        render(out, args.jobs)
+        render(out, args.jobs, args.shots)
 
 
 if __name__ == "__main__":

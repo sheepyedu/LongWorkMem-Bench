@@ -733,6 +733,7 @@ def oxide(key):
     tree = mat.node_tree
     tex = tree.nodes.new("ShaderNodeTexImage")
     tex.image = image
+    tree.nodes.active = tex
     tex.location = (-540, 320)
     tree.links.new(tex.outputs["Color"], tree.nodes["Principled BSDF"].inputs["Base Color"])
 
@@ -904,7 +905,20 @@ def studio():
     sc.view_settings.view_transform = "AgX"
     sc.view_settings.look = "AgX - Medium High Contrast"
     sc.view_settings.exposure = -0.35
-    compose(42, 19, (0, -0.065, 0.173), 0.93)
+    compose(32, 15, (0, -0.066, 0.17), 0.837)
+    # Keep the inside of the cyclorama in F12, but never block a modeller
+    # who zooms out past its walls.
+    bpy.context.view_layer.update()
+    bpy.data.objects["Sea glass"].hide_set(True)
+    sc.render.filepath = "//first-light.png"
+    note = bpy.data.texts.new("Marmalade • start here")
+    note.write(
+        "D04   /   FIRST LIGHT\n\nF12   Render the studio portrait.\n"
+        "Select cat__root__rig. Its Catnap property closes both eyes (0 to 1).\n"
+        "In the Action Editor, switch Stretch to Sun Salute. Try frame 16.\n"
+        "To reset, switch to Stretch, frame 1, Catnap = 0.\n"
+        "Press Shift-Alt-Z to toggle overlays if needed. The studio sweep is hidden only in the viewport.\n"
+    )
 
 
 def compose(azimuth, elevation, target, field):
@@ -1025,6 +1039,20 @@ def rigging():
         mod = ob.modifiers.new("Clay joints", "ARMATURE")
         mod.object = rig
     sleepy_keys()
+    rig["Catnap"] = 0.0
+    rig.id_properties_ui("Catnap").update(
+        min=0.0, max=1.0, description="Close both eyelids and withdraw all four glints"
+    )
+    for obj in bpy.context.scene.objects:
+        if obj.type != "MESH" or not obj.data.shape_keys:
+            continue
+        lid = obj.data.shape_keys.key_blocks["Catnap"]
+        driver = lid.driver_add("value").driver
+        driver.type = "AVERAGE"
+        variable = driver.variables.new()
+        variable.type = "SINGLE_PROP"
+        variable.targets[0].id = rig
+        variable.targets[0].data_path = '["Catnap"]'
     ad = rig.animation_data_create()
     sc = bpy.context.scene
     sc.frame_start = 1
@@ -1085,6 +1113,8 @@ def handoff():
         export_animations=True,
         export_animation_mode="ACTIONS",
         export_morph=True,
+        # Keep the six manual GLB morphs independent of the skeletal clips.
+        export_morph_animation=False,
         export_morph_normal=False,
         export_yup=True,
         export_materials="EXPORT",
@@ -1100,6 +1130,8 @@ def handoff():
         bones=list(bpy.data.objects[PREFIX + "rig"].data.bones.keys()),
         actions=["Stretch", "Sun Salute"],
         expression="Catnap",
+        blend_control='cat__root__rig["Catnap"]',
+        glb_morphs="Set Catnap on both eyes and their four highlights together.",
         mat_included=False,
     )
     (files / "cat_spec.json").write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n")
@@ -1127,7 +1159,35 @@ def handoff():
     )
 
 
+def presentation():
+    # A usable first view on opening every milestone, without loading Eevee.
+    bpy.ops.object.select_all(action="DESELECT")
+    for screen in bpy.data.screens:
+        for area in screen.areas:
+            if area.type != "VIEW_3D":
+                continue
+            space = area.spaces.active
+            region = space.region_3d
+            region.view_location = (0, -0.054, 0.17)
+            region.view_distance = 1.03
+            region.view_rotation = V((-0.50, 0.80, -0.29)).to_track_quat("-Z", "Y")
+            region.view_perspective = "PERSP"
+            space.clip_start = 0.002
+            if screen.name == "Layout":
+                space.overlay.show_overlays = False
+                space.shading.type = "SOLID"
+                space.shading.color_type = "TEXTURE"
+                space.shading.show_cavity = True
+                space.shading.cavity_type = "WORLD"
+    for mat in bpy.data.materials:
+        if mat.use_nodes:
+            for node in mat.node_tree.nodes:
+                if node.type == "TEX_IMAGE":
+                    mat.node_tree.nodes.active = node
+
+
 def save():
+    presentation()
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.file.pack_all()
     bpy.ops.wm.save_as_mainfile(filepath=SCENE, compress=True)

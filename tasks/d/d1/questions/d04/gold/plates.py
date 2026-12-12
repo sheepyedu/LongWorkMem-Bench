@@ -27,10 +27,15 @@ def pose(t, blink):
     rig = bpy.data.objects[P + "rig"]
     rig.animation_data.action = bpy.data.actions["Sun Salute" if t != 1 else "Stretch"]
     sc.frame_set(t)
-    for ob in sc.objects:
-        if ob.type == "MESH" and ob.data.shape_keys:
-            ob.data.shape_keys.key_blocks["Catnap"].value = float(blink)
+    rig["Catnap"] = float(blink)
+    rig.update_tag()
     bpy.context.view_layer.update()
+    lids = [
+        o.data.shape_keys.key_blocks["Catnap"].value
+        for o in sc.objects
+        if o.type == "MESH" and o.data.shape_keys
+    ]
+    assert len(lids) == 6 and all(abs(value - blink) < 1e-5 for value in lids)
 
 
 def shoot(name, out, resolution=1024, samples=48):
@@ -44,8 +49,6 @@ def shoot(name, out, resolution=1024, samples=48):
     if name == "plume":
         bpy.data.objects["Bounce"].hide_render = True
     if name == "brass":
-        from mathutils import Vector
-
         fill = bpy.data.objects["Window"]
         fill.location = (-0.049, -0.282, 0.057)
         fill.rotation_euler = (Vector(target) - fill.location).to_track_quat("-Z", "Y").to_euler()
