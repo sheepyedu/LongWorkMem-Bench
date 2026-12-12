@@ -274,3 +274,64 @@ print('isolated')
             opts = dict(subject="family", view=0)
             self.assertEqual(suite.call_tool(run, config, "render_multiview", opts)["status"], 0)
             self.assertEqual(suite.call_tool(run, config, "read_preview", opts)["mimeType"], "image/png")
+
+    def test_preservation_tracks_actual_accessories(self):
+        # A submitted multi-part detail has a noncanonical name from the start.
+        # Geometry must still fail. Preservation requires every submitted mesh.
+        key = IDS[3]
+        for i, scene in [*self.scenes.items(), ("4", self.data["archive"]["scene"])]:
+            if int(i) >= 3:
+                parts = c.figure(scene, key)["parts"]
+                parts["detail"] = parts.pop("prop")
+        delivered = self.data["imports"][key]["parts"]
+        delivered[key+"__detail"] = delivered.pop(key+"__prop")
+        def failed():
+            return {r.check_id for r in grade.rubric(self.data) if r.weight and not r.passed}
+        self.assertEqual(failed(), {"D12-FIG-PROPORTION-PROP", "D12-FIG-TOPO-UV", "D12-FIG-CONTACT"})
+        self.data["archive"]["scene"]["figures"][key]["parts"].pop("detail")
+        self.scenes["8"]["figures"][key]["parts"]["detail"]["signature"] = "changed"
+        self.scenes["9"]["figures"][key]["parts"]["detail"]["visible"] = False
+        delivered.pop(key+"__detail")
+        self.assertTrue({"D12-GLB-CATALOG", "D12-STUDIO-PREVIEWS", "D12-ARCHIVE-INTEGRITY",
+                         "D12-PROTECT-UNTARGETED"} <= failed())
+
+    def test_missing_subject_is_not_unchanged(self):
+        for parts in ({}, {"prop": {}}, {k: {} for k in c.ROLES - {"prop"}},
+                      {k: {} for k in c.ROLES - {"head"}}):
+            self.assertFalse(c.subject_present(parts))
+
+    def test_resave_requires_original_receipt_and_exact_pixels(self):
+        from tasks.d.d4.witness import pixels, witnessed
+        from unittest.mock import Mock
+        path = self.run_dir / "snapshots/9/previews/family-00.png"
+        receipt = desk.read(self.run_dir / "sealed-evidence/9/receipts/renders/family-00.json")
+        def check(record, cache, renderer):
+            return witnessed(self.run_dir, path, record, "family", 0, None, cache, renderer)
+        renderer = Mock(return_value=pixels(path))
+        self.assertTrue(check(receipt, {}, renderer))
+        renderer.assert_not_called()
+        resave = dict(receipt, scene=desk.digest(b"saved again"))
+        for changed in (None, {}, dict(resave, scene=None), dict(resave, view=1),
+                        dict(resave, subject="chase"), dict(resave, sha256=desk.digest(b"replaced"))):
+            self.assertFalse(check(changed, {}, renderer))
+        renderer.assert_not_called()
+        cache = {}
+        self.assertTrue(check(resave, cache, renderer))
+        self.assertTrue(check(resave, cache, renderer))
+        renderer.assert_called_once()
+        self.assertFalse(check(resave, {}, Mock(return_value=desk.digest(b"different pixels"))))
+        self.assertFalse(check(resave, {}, Mock(return_value=None)))
+
+    def test_recheck_rejects_wrong_protocol_and_writing_inside_run(self):
+        from tasks.d.d4.regrade import regrade, verified_source
+        with self.assertRaises(ValueError):
+            regrade(self.run_dir, self.run_dir / "another")
+        with TemporaryDirectory(prefix="d12-history-") as temp:
+            run = Path(temp)
+            manifest = desk.read(self.run_dir / "manifest.json")
+            desk.write(run / "manifest.json", dict(manifest, scoring_version="other"))
+            with self.assertRaises(ValueError):
+                verified_source(run)
+            desk.write(run / "manifest.json", dict(manifest, scoring_version="blindbox-family-score/1", task="d3"))
+            with self.assertRaises(ValueError):
+                verified_source(run)

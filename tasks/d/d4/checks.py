@@ -1,7 +1,7 @@
 """D12 predicates over deterministic, pointer-normalized Blender measurements."""
 from math import atan2, degrees, dist
 
-from .delivery import HIDDEN, IDS, MATTE, ROLES, SHARED
+from .delivery import HIDDEN, IDS, MATTE, ROLES, SHARED, subject_present
 
 CREAM = (.86, .78, .68)
 CELADON = (.58, .78, .74)
@@ -214,4 +214,4 @@ def yaw(before, after):
 
 def unchanged(old, new):
     return (neutral(old) and neutral(new) and old["root"] == new["root"] and old["rig"] == new["rig"]
-            and ROLES <= old["parts"].keys() and signature(old, ("ring",)) == signature(new, ("ring",)))
+            and subject_present(old["parts"]) and signature(old, ("ring",)) == signature(new, ("ring",)))

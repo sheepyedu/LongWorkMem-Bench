@@ -12,7 +12,7 @@ from uuid import uuid4
 
 from tasks.creation import desk
 from tasks.creation.grading import checks_csv, summarize
-from . import grade
+from . import grade, witness
 from .runtime import NO_SCENE, PROGRAMS, SCENE, SCRIPTS, artifact
 
 
@@ -33,11 +33,26 @@ def local_probe(_image, work, payload, *, scene=SCENE):
     return desk.read(target)
 
 
+def local_render(_image, work, payload):
+    name = Path(witness.view_path(payload["subject"], payload["views"][0])).name
+    target = Path("/output") / name
+    target.unlink(missing_ok=True)
+    args = ["blender", "-b", "--factory-startup", "--disable-autoexec", "--offline-mode",
+            "--threads", "4", "--python-exit-code", "66", str(work / SCENE),
+            "--python", "/scripts/render.py", "--", json.dumps(payload)]
+    try:
+        result = subprocess.run(args, cwd=work, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=180)
+    except subprocess.TimeoutExpired:
+        return None
+    return None if result.returncode else witness.pixels(artifact(target.parent, name))
+
+
 def inside():
+    copyfile(PROGRAMS / "render.py", "/scripts/render.py")
     copyfile(SCRIPTS / "inspect_blend.py", "/scripts/measure.py")
     copyfile(PROGRAMS / "inspect_blend.py", "/scripts/inspect_blend.py")
     grade.probe = local_probe
-    evidence = grade.collect(Path("/sealed"), {"image": None})
+    evidence = grade.collect(Path("/sealed"), {"image": None}, renderer=local_render)
     checks = grade.rubric(evidence)
     checks_csv(Path("/output"), checks)
     points = summarize([f"W{i:02d}" for i in range(1, 11)], checks)[0]
@@ -46,9 +61,16 @@ def inside():
                           evidence=desk.digest(json.dumps(evidence, sort_keys=True).encode()))))
 
 
-def compare(run):
+def compare(run, review=None):
     import PIL
-    manifest = desk.load(run, "d4")
+    if review is not None:
+        from .regrade import verified_source
+        manifest = verified_source(run)
+        if desk.read(review / "grade.json")["source"]["manifest.json"] != desk.file_digest(run / "manifest.json"):
+            raise ValueError("Review refers to a different original run")
+    else:
+        manifest = desk.load(run, "d4")
+        review = run
     desk.verify(run, manifest)
     if manifest["sealed"] != 10:
         raise ValueError("Expected all ten windows")
@@ -70,10 +92,10 @@ def compare(run):
     args += [manifest["image"], "/opt/blender/4.2/python/bin/python3.11",
              "-m", "tasks.d.d4.offline_replay", "--inside"]
     remote = json.loads(subprocess.check_output(args, text=True, timeout=2300))
-    report = desk.read(run / "grade.json")
+    report = desk.read(review / "grade.json")
     local = dict(total=report["total"], dimensions=report["dimensions"],
-                 checks=desk.file_digest(run / "checks.csv"),
-                 evidence=desk.digest(json.dumps(desk.read(run / "review/d12/evidence.json"), sort_keys=True).encode()))
+                 checks=desk.file_digest(review / "checks.csv"),
+                 evidence=desk.digest(json.dumps(desk.read(review / "review/d12/evidence.json"), sort_keys=True).encode()))
     result = dict(host=local, container=remote, delta=remote["total"]-local["total"])
     if local != remote:
         raise AssertionError(result)
@@ -84,8 +106,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", nargs="?", type=Path)
     parser.add_argument("--inside", action="store_true")
+    parser.add_argument("--review", type=Path, help="Regrade report for a sealed version 1 submission")
     args = parser.parse_args()
     if args.inside:
         inside()
     else:
-        print(json.dumps(compare(args.run.resolve()), indent=2))
+        print(json.dumps(compare(args.run.resolve(), args.review), indent=2))

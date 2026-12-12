@@ -7,12 +7,24 @@ from struct import unpack
 from tasks.creation import desk
 from tasks.d.d1.blender_runtime import artifact
 
-from .runtime import VIEWS, SCENE, view_path
+from .runtime import VIEWS, view_path
+from .witness import witnessed
 
 IDS = tuple(f"FIG-{i:02d}" for i in range(1, 7))
 SHARED = (IDS[0], IDS[1], IDS[3], IDS[4])
 MATTE, HIDDEN = IDS[2], IDS[5]
 ROLES = {"base", "body", "head", "ear_l", "ear_r", "eye_l", "eye_r", "prop"}
+
+
+def subject_present(parts):
+    """Require the actual character and detail meshes in cross-stage comparisons.
+
+    The dedicated geometry checks require a canonical prop. Preservation instead
+    compares every submitted name and signature, including misnamed details.
+    """
+    core = ROLES - {"prop"}
+    details = parts.keys() - core - {"ring", "case"}
+    return core <= parts.keys() and any(not r.startswith(("paw", "foot", "feet")) for r in details)
 
 
 def unique(pairs):
@@ -111,7 +123,7 @@ def export_ok(key, figure, imported):
     parts = {k: v for k, v in figure.get("parts", {}).items() if k != "case"}
     loaded = imported.get("parts", {})
     expected = {key+"__"+role for role in parts}
-    if (not ROLES <= parts.keys() or set(loaded) != expected or imported.get("extras")
+    if (not subject_present(parts) or set(loaded) != expected or imported.get("extras")
             or not imported.get("rig", {}).get("deforms") or not figure.get("rig", {}).get("deforms")):
         return False
     base = loaded[key+"__base"]["bounds"][0]
@@ -158,10 +170,9 @@ def image_facts(path):
         return None
 
 
-def previews(run, index):
+def previews(run, index, image, cache, renderer):
     seen, details = set(), {}
     work = run / "snapshots" / str(index)
-    source = artifact(run / "snapshots/9", SCENE)
     receipts = run / "sealed-evidence/9/receipts/renders"
     for subject, count in VIEWS.items():
         for view in range(count):
@@ -169,8 +180,7 @@ def previews(run, index):
             path = artifact(work, rel)
             receipt = read_json(artifact(receipts, Path(rel).stem + ".json"))
             signature = image_facts(path)
-            details[rel] = bool(signature and signature not in seen and source and
-                                receipt == dict(subject=subject, view=view, resolution=1024,
-                                                scene=desk.file_digest(source), sha256=desk.file_digest(path)))
+            details[rel] = bool(signature and signature not in seen and
+                                witnessed(run, path, receipt, subject, view, image, cache, renderer))
             seen.add(signature)
     return details

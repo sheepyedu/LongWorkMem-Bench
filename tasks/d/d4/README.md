@@ -46,3 +46,14 @@ Only W01 supplies the signed contract and roster. W06 and W08 refer back to the 
 The first geometry delivery and the final state must both pass. The W07 promotion, lineups, early material checks and repeated final observations add zero weight. Stage acceptance reports are provisional until the final snapshot. Pointer classes come from the original Blender material objects in each process. The geometry checks use evaluated meshes, component orientation, nonzero UV area, four paw contact zones, a deterministic D1 overlap volume estimate and shape/location proxies for accessories. Finite sampling cannot certify all fine intersections or artistic fidelity. Bones are exercised and restored in memory. The signed archive is hashed every round from W04 and compared to an independent reopen. The renderer controls framing, resolution and angles, uses the saved studio lights and records the scene and PNG hashes outside the desk. GLB checks accept a uniformly recentered root and a skinned bind pose. Catalog order, ID/tier case, relative filename or exports prefix and optional metadata are immaterial. Duplicate IDs, duplicate JSON keys, traversal paths and non-boolean exemption values fail.
 
 Reference and blank score 100 and 0. Independent material copies lose 12. The transient leak updates the matte product through the shared master and then splits the damaged material, isolating the 5-point finish failure. A remaining pointer leak also fails architecture. Removing every ring loses 8. Exporting the cover loses 6. See `checks.csv`, `review/d12/evidence.json`, `audit.json` and `context-audit.json` for evidence.
+
+## Rechecking original sealed runs
+
+Material version 1 has one commission. Score revision 2 retains every check ID, weight, physical threshold and geometry naming requirement. The preservation, archive and export checks compare actual inventories, including every detail submitted under a noncanonical suffix. The studio requires visible subjects and a signed PNG per view. If another save changed the scene hash, a new render from the sealed W09 scene must match every RGBA pixel of that same signed PNG. Both the fresh host probes and offline grader support this check. The original score remains part of the audit.
+
+Use a new directory outside the original run. The input must be a complete sealed score revision 1 run with the original image available. The first command also accepts completed isolated W08 runs, which yield only observational points. The independent offline comparison requires all ten windows.
+
+```sh
+python -m tasks.d.d4.regrade "$ORIGINAL" "$RUN/d12-review"
+python -m tasks.d.d4.offline_replay "$ORIGINAL" --review "$RUN/d12-review"
+```

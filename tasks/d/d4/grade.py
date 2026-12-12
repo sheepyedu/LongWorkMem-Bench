@@ -6,7 +6,8 @@ from tasks.d.d1.blender_runtime import NO_SCENE, artifact
 from . import checks as c
 from .delivery import (HIDDEN, IDS, MATTE, SHARED, catalog_ok, embedded, export_file,
                        export_ok, previews, read_json)
-from .runtime import ARCHIVE, SCENE, probe
+from .runtime import ARCHIVE, probe
+from .witness import render_pixels
 
 ARRIVAL = dict(zip(IDS, (1, 2, 2, 3, 3, 5)))
 GEOMETRY = "geometry_and_editability"
@@ -26,7 +27,8 @@ def archive(run, image):
     return dict(same=ok, hashes=hashes, scene=saved)
 
 
-def collect(run, config):
+def collect(run, config, *, renderer=render_pixels):
+    cache = {}
     image = config["image"]
     scenes, views, deliveries = {}, {}, {}
     for index in range(1, 11):
@@ -35,7 +37,7 @@ def collect(run, config):
             break
         scenes[str(index)] = probe(image, work, {})
         if index >= 9:
-            views[str(index)] = previews(run, index)
+            views[str(index)] = previews(run, index, image, cache, renderer)
         if index == 10:
             files = {}
             for key in IDS:
@@ -55,7 +57,7 @@ def archive_ok(archived, w4):
     for key in IDS[:5]:
         fig = c.figure(archived, key)
         initial = c.figure(w4, key)
-        if (not c.ROLES <= fig.get("parts", {}).keys() or fig.get("root") != initial.get("root")
+        if (not c.subject_present(fig.get("parts", {})) or fig.get("root") != initial.get("root")
                 or c.signature(fig) != c.signature(initial) or not c.seat(archived, key)
                 or not (c.matte(fig) if key == MATTE else c.cream(fig))):
             return False
@@ -134,7 +136,8 @@ def rubric(evidence):
 
     add(9, "STUDIO-PREVIEWS", 4, "visual_delivery", "visual", "Cycles studio and six witnessed PNGs",
         {"studio": scenes[9].get("studio", False),
-         "subjects": all(c.part(fig(9, k), r).get("visible") for k in IDS for r in c.ROLES),
+         "subjects": all(c.subject_present(fig(9, k).get("parts", {})) and
+                         all(part.get("visible") for part in fig(9, k)["parts"].values()) for k in IDS),
          **{w: len(values) == 6 and all(values.values())
                                                      for w, values in evidence["views"].items()}})
     archive_data = evidence.get("archive", {})
