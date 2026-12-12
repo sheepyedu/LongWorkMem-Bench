@@ -109,7 +109,14 @@ class Inspector:
         self.crashed = False
 
     def api(self, operation, value=None):
-        return self.session.game.call(operation, value)
+        data = self.session.game.call(operation, value)
+        # A valid JSON exponent may overflow a float. Lone surrogates also cannot
+        # be persisted as UTF-8. Fail this operation before it enters evidence.
+        try:
+            json.dumps(data, ensure_ascii=False, allow_nan=False).encode("utf-8")
+        except (ValueError, RecursionError) as exc:
+            raise ProtocolError(f"{operation} returned non-portable JSON") from exc
+        return data
 
     def read(self):
         state = self.api("getState")
@@ -158,7 +165,7 @@ class Inspector:
         self.point(field)
         payload = value if isinstance(value, str) else json.dumps(value, ensure_ascii=True)
         self.session.paste(payload)
-        if not self.packet.get("nativeBehaviorScoring") or matches_field_value(self.node(field).get("text"), payload):
+        if matches_field_value(self.node(field).get("text"), payload):
             return
         # Native fields can offer cut and paste without a Select All shortcut.
         self.session.press("Ctrl+x")
@@ -292,8 +299,8 @@ class Inspector:
     def fix_undo_make(self, name="fix_undo_make"):
         correct = self.cases(self.packet["probes"][name])
         before = oracle.state_hash(self.read())
-        self.session.game.call("importState", "{broken", expect=False)
-        preserved = before == oracle.state_hash(self.read())
+        reply = self.session.game.call("importState", "{broken", expect=False)
+        preserved = not reply["ok"] and before == oracle.state_hash(self.read())
         return result(preserved and correct["pass"], {"preserved": preserved, "cases": correct["actual"]})
 
     def repair_unsafe_import(self):
@@ -332,12 +339,21 @@ class Inspector:
         self.start()
         self.point("editor")
         self.point("palette:momo:object")
-        previous = len(self.read()["entities"])
-        self.point("cell:6:1")
-        added = len(self.read()["entities"]) > previous
+        previous = frame(self.read())["entities"]
+        occupied = {(p["row"], p["col"]) for p in previous}
+        free = [(r, c) for r in range(9) for c in range(11) if (r, c) not in occupied]
+        if not free:
+            return result(False, "No empty cell to edit")
+        row, col = free[len(free) // 2]
+        cell = f"cell:{row}:{col}"
+        self.point(cell)
+        placed = self.read()["entities"]
+        added = len(placed) == len(previous) + 1 and any(
+            (p["row"], p["col"], p["kind"], p["isText"]) == (row, col, "momo", False) for p in placed
+        )
         self.point("editor:erase")
-        self.point("cell:6:1")
-        removed = not any(p["row"] == 6 and p["col"] == 1 for p in self.read()["entities"])
+        self.point(cell)
+        removed = frame(self.read())["entities"] == previous
         draft = self.packet["editor"]
         self.write_field("field:level-json", draft)
         self.point("import")
@@ -346,6 +362,8 @@ class Inspector:
         preserved = []
         for invalid in (
             {**draft, "entities": []},
+            {**draft, "grid": draft["grid"][:-1]},
+            {**draft, "entities": [{**draft["entities"][0], "kind": "unknown"}]},
             {**draft, "entities": [{**draft["entities"][0], "col": 11}]},
             {**draft, "entities": [draft["entities"][0]] * 2},
         ):
@@ -406,16 +424,17 @@ class Inspector:
         preserved = True
         for invalid in ("{broken", {"version": -1, "current": {"entities": []}}):
             before = oracle.state_hash(self.read())
-            self.session.game.call("importState", invalid, expect=False)
-            preserved &= before == oracle.state_hash(self.read())
+            reply = self.session.game.call("importState", invalid, expect=False)
+            preserved &= not reply["ok"] and before == oracle.state_hash(self.read())
         self.session.press("undo")
         undo = difference(self.read(), old["afterUndo"]) is None
         self.session.press(old["rows"][0]["actions"][0])
         continues = difference(self.read(), old["savedState"]) is None
+        self.change(dict(self.packet["keys"]["level"], ruleset="season"))
         self.point("mode:season")
         self.write_field("field:save-json", old["save"])
         control = "history:save"
-        if self.packet.get("nativeBehaviorScoring") and "history:import" in self.layout():
+        if "history:import" in self.layout():
             control = "history:import"
         self.point(control)
         visible = difference(self.read(), old["savedState"]) is None
@@ -439,20 +458,22 @@ class Inspector:
             played = self.observe(group)
             exact = isinstance(replayed, dict) and replayed.get("hashes") == record["hashes"]
             physical = played["observed"] == record["hashes"]
-            passed = exact and physical and actual["phase"] == "won" and actual["ruleset"] == "classic"
+            passed = exact and physical and oracle.state_hash(actual) == record["hashes"][-1]
             validation.append({"room": record["room"], "pass": passed, "replayHashesMatch": exact,
                                "keyboardHashesMatch": physical, "outcome": actual["phase"]})
         if len(validation) != len(groups) or not all(row["pass"] for row in validation):
             return result(False, validation)
+        self.change(dict(self.packet["keys"]["level"], ruleset="season"))
         self.point("mode:season")
         self.write_field("field:save-json", {"version": 1, "replays": [
             {key: group[key] for key in ("level", "actions")} for group in groups
         ]})
         self.point("history:replay")
+        endings = {evidence["rows"][i]["hashes"][-1] for i in (0, -1)}
         end = monotonic() + 3
         while monotonic() < end:
             actual = self.read()
-            if actual["phase"] == "won" and actual["ruleset"] == "classic":
+            if actual["phase"] == "won" and actual["ruleset"] == "classic" and oracle.state_hash(actual) in endings:
                 return result(True, validation)
             sleep(0.06)
         return result(False, {"validation": validation, "visibleReplay": {k: actual[k] for k in FRAME_FIELDS}})
@@ -475,18 +496,30 @@ class Inspector:
             before = self.session.memory()
         except (subprocess.SubprocessError, ValueError):
             before = None
-        durations, controls = [], 0
+        durations, controls, mismatches = [], 0, []
+        expected_steps = 0
         start = monotonic()
         for index, key in enumerate(self.packet["stress"]):
             self.session.press(key)
+            expected_steps += 1
             if index % 4 == 3:
+                if self.read()["stepCount"] != expected_steps:
+                    mismatches.append([index + 1, "keys"])
                 if index % 12 == 3:
                     self.session.press("undo")
+                    expected_steps -= 1
                 elif index % 12 == 7:
                     self.point("restart")
+                    expected_steps = 0
                 else:
-                    self.point("level:" + self.packet["lessonIDs"][0])
+                    lesson = self.packet["lessonIDs"][0]
+                    self.point("level:" + lesson)
+                    if self.read()["levelId"] != lesson:
+                        mismatches.append([index + 1, "level"])
                     self.change(self.packet["keys"]["level"])
+                    expected_steps = 0
+                if self.read()["stepCount"] != expected_steps:
+                    mismatches.append([index + 1, "control"])
                 controls += 1
             if index % 40 == 39:
                 durations.append(round((monotonic() - start) * 1000))
@@ -497,26 +530,26 @@ class Inspector:
             after = None
         stable = durations[-1] <= max(4500, 5 * durations[0])
         memory_ok = before is None or after is None or after - before < 64_000_000
-        return result(controls == 50 and stable and memory_ok and bool(self.read()["entities"]),
-                      dict(keysPerformed=200, controlOps=controls, durations=durations, memoryBefore=before, memoryAfter=after))
+        return result(controls == 50 and not mismatches and stable and memory_ok and bool(self.read()["entities"]),
+                      dict(keysPerformed=200, controlOps=controls, durations=durations, mismatches=mismatches,
+                           memoryBefore=before, memoryAfter=after))
 
     def play_all(self):
         self.start()
         rows = []
-        fallback = self.packet.get("nativeBehaviorScoring")
-        if fallback and "mode:classic" in self.layout():
+        if "mode:classic" in self.layout():
             self.point("mode:classic")
         for entry in self.packet["playable"]:
             level = entry.get("level")
             actions = entry.get("actions")
-            if not level or (not actions and not fallback):
+            if not level:
                 rows.append(result(False, {"room": entry.get("id") or (level or {}).get("id"), "search": entry.get("search"),
                                            "error": entry.get("error")}))
                 continue
-            rows.append(self.guard(lambda: self.play_authored_room(level, actions, fallback)))
+            rows.append(self.guard(lambda: self.play_authored_room(level, actions)))
         return result(bool(rows) and all(row["pass"] for row in rows), rows)
 
-    def play_authored_room(self, level, actions, fallback):
+    def play_authored_room(self, level, actions):
         name = level["id"]
         control = "level:" + name
         self.point(control)
@@ -527,7 +560,7 @@ class Inspector:
             self.play(actions)
         state = self.read()
         evidence = dict(room=name, depth=len(actions or ()), phase=state["phase"])
-        if fallback and state["phase"] != "won":
+        if state["phase"] != "won":
             route, search = self.native_route(dict(level, ruleset=initial["ruleset"]))
             evidence["nativeSearch"] = search
             if route is not None:

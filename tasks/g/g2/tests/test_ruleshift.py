@@ -48,7 +48,12 @@ class RuleShiftTests(unittest.TestCase):
             with patch.object(desk, "image_id", side_effect=lambda image: image), patch.object(suite, "capture"):
                 for window in range(1, 9):
                     desk.release(run, manifest)
+                    if window == 1:
+                        for name in ("Program.cs", "Desktop.cs", "RuleShift.csproj"):
+                            (run / "work/game" / name).write_text("edited by participant")
                     if window == 6:
+                        for name, content in suite.material_attachments({"variant": "B"}).items():
+                            self.assertEqual((run / "work/input" / name).read_text(), content, name)
                         self.assertTrue((run / "work/input/playtest_w06/report-04.txt").is_file())
                     if window in (7, 8):
                         self.assertFalse((run / "work/input/playtest_w06").exists())
@@ -58,6 +63,46 @@ class RuleShiftTests(unittest.TestCase):
             self.assertFalse((run / "snapshots/7/input/playtest_w06").exists())
             work_order = run / "snapshots/8/input/ticket.md"
             self.assertEqual(work_order.read_text(), suite.ticket({"case": "campaign", "mode": "progressive", "variant": "B"}, 8))
+
+            isolated = Path(directory) / "isolated"
+            prepare(isolated, "g2", {"mode": "isolated-turn", "start": 8}, {"harness": "manual"}, prefix=run)
+            for name in ("Program.cs", "Desktop.cs", "RuleShift.csproj"):
+                self.assertEqual((isolated / "work/game" / name).read_text(), "edited by participant")
+
+    def test_syntax_click_receives_all_support_files(self):
+        with TemporaryDirectory() as directory:
+            run = Path(directory) / "syntax"
+            config = dict(mode="one-click", case="syntax-pack", variant="B")
+            manifest = prepare(run, "g2", config, {"harness": "manual"})
+            desk.release(run, manifest)
+            for name, content in suite.material_attachments(config).items():
+                self.assertEqual((run / "work/input" / name).read_text(), content, name)
+
+    def test_early_mechanics_are_exercised_in_their_release(self):
+        bank = probes.probe_cases("B")
+        group = bank["core_push"][1]
+        frames = group["frames"]
+
+        def active(state):
+            return any(r["subject"] == "banner" and r["target"] == "win" for r in state["activeRules"])
+
+        self.assertFalse(active(group["initial"]))
+        self.assertTrue(active(frames[2]))
+        self.assertEqual(frames[3]["phase"], "won")
+        self.assertFalse(active(frames[5]))
+        self.assertEqual(frames[7]["phase"], "playing")
+        self.assertTrue(active(frames[-1]))
+        for trial in bank["reactions"]:
+            self.assertNotIn("and", [p["kind"] for p in trial["level"]["entities"]])
+
+    def test_reject_unserializable_native_evidence(self):
+        session = Mock()
+        inspector = Inspector(session, {})
+        for bad in (float("inf"), chr(0xd800)):
+            session.game.call.return_value = {"value": bad}
+            row = inspector.guard(lambda: inspector.api("exportState"))
+            self.assertEqual(row["fault"], "invalid_contract")
+            json.dumps(row, ensure_ascii=False, allow_nan=False).encode("utf-8")
 
     def test_all_historical_rooms_win_and_rewind(self):
         for window in (3, 5):
@@ -71,7 +116,7 @@ class RuleShiftTests(unittest.TestCase):
     def test_native_paste_replaces_a_populated_field_via_cut(self):
         session = Mock()
         field = "field:save-json"
-        inspector = Inspector(session, {"nativeBehaviorScoring": True})
+        inspector = Inspector(session, {})
         with (
             patch.object(inspector, "layout", return_value={field: {}}),
             patch.object(inspector, "point"),
@@ -85,6 +130,10 @@ class RuleShiftTests(unittest.TestCase):
     def test_canonical_matrix_and_protected_neighbors(self):
         matrix = probes.calibration_matrix("B")
         self.assertEqual(len(matrix), 24)
+        with patch.dict(scenario.SEASON, B=scenario.CLASSIC):
+            classic = probes.calibration_matrix("B")
+        changed = [i for i, (x, y) in enumerate(zip(matrix, classic)) if x["frames"] != y["frames"]]
+        self.assertEqual(changed, list(range(12)))
         self.assertEqual(len({group["level"]["id"] for group in matrix}), 24)
         screen = probes.calibration_matrix("B", True, "combined")
         self.assertEqual(len(screen), 12)
@@ -150,6 +199,9 @@ class RuleShiftTests(unittest.TestCase):
         self.assertNotEqual(oracle.state_hash(state, **view), oracle.state_hash(changed, **view))
 
     def test_quality_anchors_and_gate_multiplier(self):
+        groups = scenario.ABLATED_GROUPS
+        self.assertTrue(all(solver.quality(d, groups) > 0 for d in range(10, 36)))
+        self.assertEqual([solver.quality(d, groups) for d in (9, 19, 22, 36)], [0, 0.75, 1, 0])
         anchors = scenario.MATRIX_ANCHORS
         self.assertEqual([scenario.scaled_quality(x, anchors) for x in anchors], [0.0, 0.85, 1.0])
         self.assertLess(scenario.scaled_quality(0.90, anchors), scenario.scaled_quality(0.95, anchors))

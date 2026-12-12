@@ -1,4 +1,4 @@
-"""Independent host interpreter. It never loads participant JavaScript."""
+"""Independent host interpreter for the native desktop puzzle."""
 
 from collections import defaultdict
 from dataclasses import dataclass, replace

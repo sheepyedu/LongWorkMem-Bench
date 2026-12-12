@@ -94,20 +94,17 @@ def load(run, task=None):
     if task is not None and manifest["task"] != task:
         raise ValueError(f"This run belongs to {manifest['task']}")
     adapter = suite(manifest["task"])
-    scoring = score_version(adapter, manifest.get("config", {}))
-    if (manifest["protocol"], manifest["material_version"], manifest["scoring_version"]) != (
-        PROTOCOL, adapter.MATERIAL, scoring
-    ):
+    materials = (adapter.MATERIAL,)
+    if manifest["status"] == "complete" and manifest.get("as_run_scoring"):
+        materials += getattr(adapter, "REPLAY_MATERIALS", ())
+    if (manifest["protocol"] != PROTOCOL or manifest["material_version"] not in materials
+            or manifest["scoring_version"] != adapter.SCORING):
         raise ValueError("This checkout does not implement the recorded protocol")
     return manifest
 
 
 def config_of(manifest):
     return {**manifest["config"], "image": manifest["image"]}
-
-
-def score_version(adapter, config):
-    return adapter.scoring_version(config) if hasattr(adapter, "scoring_version") else adapter.SCORING
 
 
 def writable(adapter):
@@ -163,7 +160,7 @@ def initialize(run, task, config, runtime, prefix=None):
         (run / name).mkdir()
     manifest = {
         "protocol": PROTOCOL, "task": task, "material_version": adapter.MATERIAL,
-        "scoring_version": score_version(adapter, config), "seed": config["seed"],
+        "scoring_version": adapter.SCORING, "seed": config["seed"],
         "variant": config["variant"], "mode": config["mode"], "image": image,
         "case": config.get("case"), "control": config.get("control"),
         "private_markers": list(getattr(adapter, "PRIVATE_MARKERS", ())),

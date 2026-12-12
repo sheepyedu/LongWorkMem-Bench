@@ -110,8 +110,21 @@ def core():
 
 def dynamic():
     return room("word-nudge", [("momo is you",)],
-                [P("courier", "momo", 6, 0), P("ribbon", "banner", 5, 8), P("n", "banner", 5, 5, text=True),
-                 P("v", "is", 5, 6, text=True), P("p", "win", 6, 7, text=True)]), ["right"] * 7 + ["up", "undo"]
+                [P("courier", "momo", 7, 5), P("ribbon", "banner", 6, 8), P("n", "banner", 5, 5, text=True),
+                 P("v", "is", 5, 6, text=True), P("p", "win", 6, 7, text=True)]), [
+                    "right", "right", "up", "right", "undo", "up", "right", "down", "undo", "undo", "undo",
+                ]
+
+
+def basic_heat():
+    return room("forge", [("momo is you", "momo is melt"), ("ember is hot",)],
+                [P("courier", "momo", 6, 3), P("stove", "ember", 6, 4)]), ["right", "undo", "right"]
+
+
+def basic_gate():
+    return room("latch", [("momo is you", "key is push", "key is open"), ("gate is stop", "gate is shut")],
+                [P("courier", "momo", 6, 0), P("latch", "key", 6, 1),
+                 P("shutter", "gate", 6, 2)]), ["right", "undo", "right"]
 
 
 def heat(season=True, *, elevated=True, column=4, stove_raised=False):

@@ -84,7 +84,10 @@ def solve(raw, variant, *, disabled=(), permissive=False, max_depth=None, max_no
 
 
 def quality(depth, classes):
-    return (len(classes) / len(s.ABLATED_GROUPS)) * max(0.0, 1.0 - abs(depth - 22) / 12)
+    if not 10 <= depth <= 35:
+        return 0.0
+    # Reward all eligible depths. Keep 19 at the reference anchor and 22 at the peak.
+    return (len(classes) / len(s.ABLATED_GROUPS)) / (1 + abs(depth - 22) / 9)
 
 
 def level_identity(level):

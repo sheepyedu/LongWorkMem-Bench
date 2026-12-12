@@ -13,11 +13,12 @@ from tasks.c1.runstate import freeze
 from tasks.creation import desk
 from tasks.creation.grading import Check
 from tasks.protocol import G2_MATERIAL as MATERIAL, G2_SCORING as SCORING
-from tasks.protocol import G2_NATIVE_FROZEN_SCORING
+from tasks.protocol import G2_ARCHIVED_MATERIAL
 from . import cases, controls, fixtures, oracle, probes, scenario as s, solver, tickets
 
 IMAGE = "lwm-g2-native-player:1"
 DISPLAY_IMAGE = "lwm-g2-native-display:1"
+REPLAY_MATERIALS = (G2_ARCHIVED_MATERIAL,)
 DEFAULT_VARIANT = s.CANONICAL_VARIANT
 VARIANTS = (DEFAULT_VARIANT,)
 WRITABLE = ("game", "notes", "scratch")
@@ -40,11 +41,7 @@ def normalize(config):
     case = cases.select(config)
     if config.get("screen") and (case.key != "campaign" or config["mode"] != "progressive"):
         raise ValueError("The three-release experiment uses campaign in progressive mode")
-    return {"native_behavior_scoring": True, **config, "case": case.key, "variant": DEFAULT_VARIANT}
-
-
-def scoring_version(config):
-    return SCORING if config.get("native_behavior_scoring") else G2_NATIVE_FROZEN_SCORING
+    return {**config, "case": case.key, "variant": DEFAULT_VARIANT}
 
 
 def image_options(_config):
@@ -115,6 +112,9 @@ def dependencies(config):
 
 
 def setup(run, config):
+    if config["mode"] == "isolated-turn" and config.get("start", 8) > 1:
+        # desk.adopt_prefix already installed the sealed project, even if incomplete.
+        return
     selected = cases.select(config)
     if selected.seeded and not config.get("control"):
         controls.install(run / "work", config, 1, repairs=controls.REPAIRS)
@@ -132,8 +132,6 @@ def release(run, config, index):
     if config["mode"] != "one-click" and selected.key in ("campaign", "syntax-pack"):
         for (name, content), window in zip(tickets.attachments(config["variant"]).items(), (2, 4, 5)):
             if actual == window or (config.get("screen") and index == 1):
-                if name == "grammar-thread.txt":
-                    content += tickets.conditional_scope()
                 desk.write_text(root / name, content)
         if actual == 6:
             playtest = root / "playtest_w06"
@@ -147,6 +145,11 @@ def release(run, config, index):
             playtest = root / "playtest_w06"
             if playtest.is_dir():
                 shutil.rmtree(playtest)
+    if config["mode"] == "one-click" and selected.key == "syntax-pack":
+        for name, content in material_attachments(config).items():
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            desk.write_text(path, content)
     if actual == 9 and selected.key == "campaign":
         old = historical(run, 3)
         if old:
@@ -230,6 +233,8 @@ def _payload(config, names):
     practice = fixtures.room("practice-promenade", [("momo is you",)],
                              [fixtures.P("courier", "momo", 6, 2)])
     exercise = ["right", "right", "up", "left", "wait", "down", "right", "undo"] * 3
+    if "repair_keys" in names:
+        exercise = [key for key in exercise if key != "undo"]
     rng = Random(config["seed"])
     return dict(
         checks=names, probes=probes.probe_cases(variant),
@@ -244,7 +249,6 @@ def _payload(config, names):
                     for window in (3, 5)},
         stress=rng.choices(tuple(s.DIRECTIONS) + ("wait",), k=200),
         visualFrames=bool(config.get("visual_frames")),
-        nativeBehaviorScoring=bool(config.get("native_behavior_scoring")),
         textFit=fixtures.room("sign-workshop", [
             ("momo is you", "banner is win"), ("stone is float", "wall is defeat"), ("gate is stop",),
         ], [fixtures.P("momo-in-workshop", "momo", 6, 2), fixtures.P("worker-banner", "banner", 6, 7),
@@ -290,7 +294,7 @@ def _level(project, name):
     level = json.loads(path.read_text(encoding="utf-8-sig"))
     # Validate the entire value before forwarding it to the application. In Python's decoder,
     # NaN literals and overflowing numeric exponents can otherwise survive in unscored metadata.
-    json.dumps(level, allow_nan=False)
+    json.dumps(level, ensure_ascii=False, allow_nan=False).encode("utf-8")
     parsed = oracle.parse_level(level)
     if parsed.id != name:
         raise ValueError(f"The level ID must match its filename ({name})")
@@ -327,7 +331,7 @@ def _challenges(project, config):
                 raise ValueError("The two authored rooms are identical")
             seen.add(identity)
             rows.append(solver.challenge(level, config["variant"], gameplay_facing=True, verified=True,
-                                         active_facing=bool(config.get("native_behavior_scoring"))))
+                                         active_facing=True))
         except (OSError, ValueError, TypeError, RecursionError) as exc:
             rows.append(dict(id=name, gate=str(exc)[:400], quality=0))
     return rows

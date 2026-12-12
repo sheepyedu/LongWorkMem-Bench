@@ -95,9 +95,10 @@ C17_SCORING = "c17-private-rubric-v5"
 
 G1_MATERIAL = "pvz-greenhouse-en/2"
 G1_SCORING = "g1-score/2"
-G2_MATERIAL = "ruleshift-native-en/1"
-G2_NATIVE_FROZEN_SCORING = "ruleshift-native-score/1"
-G2_SCORING = "ruleshift-native-score/2"
+G2_MATERIAL = "ruleshift-native-en/2"
+G2_SCORING = "ruleshift-native-score/3"
+G2_ARCHIVED_MATERIAL = "ruleshift-native-en/1"
+G2_ARCHIVED_SCORES = ("ruleshift-native-score/1", "ruleshift-native-score/2")
 D1_MATERIAL = "cat-pipeline-en/1"
 D1_SCORING = "d1-score/1"
 D2_MATERIAL = "cat-cafe-en/1"

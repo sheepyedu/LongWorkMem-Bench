@@ -52,11 +52,12 @@ def _repair_probe(folder, name):
     config = dict(case="fix-discovery", mode="one-click", variant=suite.DEFAULT_VARIANT, seed=17217)
     controls.install(path, config, 1, repairs=(name,))
     key = "repair_" + name
-    packet = suite._payload(config, [key])
-    result = suite._inspect(path / "game", config, packet)[key]
-    if result["pass"] or result.get("fault") != "behavior":
-        raise AssertionError(f"The seeded defect {name} was not identified by its own native probe: {result}")
-    return name, result
+    keys = ["repair_" + defect for defect in controls.REPAIRS]
+    rows = suite._inspect(path / "game", config, suite._payload(config, keys))
+    failures = {k: rows[k] for k in keys if not rows[k]["pass"]}
+    if set(failures) != {key} or rows[key].get("fault") != "behavior":
+        raise AssertionError(f"Expected only {key} to fail, observed {failures}")
+    return name, rows
 
 
 def _isolation(folder):

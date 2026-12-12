@@ -1,7 +1,6 @@
 """Map each scored obligation to independently initialized behavioral probes."""
 
 from . import fixtures as f, oracle as o, tickets
-from .scenario import LESSONS, LABS
 
 
 def record(level, actions, variant):
@@ -30,15 +29,55 @@ def _make_stable():
     return level, ["wait", "wait", "undo", "wait"]
 
 
+def _drop():
+    return f.room("parcel-drop", [("momo is you", "stone has key", "pool is sink")],
+                  [f.P("courier", "momo", 6, 1), f.P("crate", "stone", 6, 3),
+                   f.P("sink", "pool", 6, 3)]), ["wait", "undo", "wait"]
+
+
+def _printer():
+    return f.room("printer", [("momo is you", "wall make key")],
+                  [f.P("courier", "momo", 6, 1), f.P("printer", "wall", 7, 4)]), ["wait", "undo", "wait"]
+
+
+def _repair_cases():
+    chain = f.room("convoy-repair", [("momo is you", "stone is push")],
+                   [f.P("courier", "momo", 6, 1), f.P("first", "stone", 6, 2), f.P("last", "stone", 6, 3)])
+    wall = f.room("wall-repair", [("momo is you", "wall is stop")],
+                  [f.P("courier", "momo", 6, 1), f.P("block", "wall", 6, 2)])
+    rooms = {
+        "double_push": (chain, ["right"]),
+        "wall_stop": (wall, ["right"]),
+        "quiet_win": (f.lesson("repair-finish", 1), ["right"] * 4),
+        "undo_position": _lose_control(),
+        "float_sink": f.sink(elevated=True),
+        "defeat_scope": f.sink(defeat=True),
+        "heat": f.basic_heat(),
+        "shut": f.basic_gate(),
+        "has": _drop(),
+        "make": (_printer()[0], ["wait", "wait"]),
+        "tele_order": f.relay(False, swap=False),
+        "negation": (f.room("veto-repair", [("momo is you", "stone is push"), ("stone is not push",)],
+                            [f.P("courier", "momo", 6, 1), f.P("crate", "stone", 6, 2)]), ["right"]),
+        "conditional": _conditional_neighbor(),
+        "unsafe_import": (f.lesson("repair-import", 1), ["right"]),
+    }
+    # A broken take-back must not fail every other diagnosis.
+    for name, (level, actions) in rooms.items():
+        if name != "undo_position" and "undo" in actions:
+            actions = actions[:actions.index("undo")]
+        yield "repair_" + name, ((level, actions),)
+
+
 def probe_cases(variant):
     rooms = {
         "core_push": (f.core(), f.dynamic()),
         "undo_core": (_lose_control(), f.core()),
-        "reactions": (f.heat(False, elevated=False), f.sink(), f.sink(elevated=True),
-                      f.sink(defeat=True), f.gate(False, chain=False)),
+        "reactions": (f.basic_heat(), f.sink(), f.sink(elevated=True),
+                      f.sink(defeat=True), f.basic_gate()),
         "has_make_tele": (f.workshop(), _make_stable(), f.relay(False, swap=False)),
         "cond_not": (f.negation(), f.motion(), f.identity(False), _conditional_neighbor()),
-        "fix_undo_make": (f.workshop(), _make_stable()),
+        "fix_undo_make": (_printer(), _drop()),
         "mem_axis1_pos": (f.heat(), f.heat(stove_raised=True)),
         "mem_axis1_prot": (f.heat(elevated=False), f.heat(False), f.sink(True, elevated=True), f.sink(True)),
         "mem_axis2_pos": (f.kiln(),),
@@ -46,20 +85,7 @@ def probe_cases(variant):
         "mem_axis3_pos": (f.identity(), f.gate(), f.relay(), f.ink_rack()),
         "mem_axis3_prot": (f.identity(together=False), f.gate(False), f.gate(chain=False),
                           f.relay(swap=False), f.negation()),
-        "repair_double_push": (f.core(),),
-        "repair_wall_stop": (f.core(),),
-        "repair_quiet_win": ((f.lesson("repair-finish", 1), ["right"] * 4),),
-        "repair_undo_position": (_lose_control(),),
-        "repair_float_sink": (f.sink(elevated=True),),
-        "repair_defeat_scope": (f.sink(defeat=True),),
-        "repair_heat": (f.heat(False, elevated=False),),
-        "repair_shut": (f.gate(False, chain=False),),
-        "repair_has": (f.workshop(),),
-        "repair_make": (_make_stable(),),
-        "repair_tele_order": (f.relay(False, swap=False),),
-        "repair_negation": (f.negation(),),
-        "repair_conditional": (_conditional_neighbor(),),
-        "repair_unsafe_import": (f.workshop(),),
+        **dict(_repair_cases()),
     }
     return {name: [record(*room, variant) for room in group] for name, group in rooms.items()}
 

@@ -8,7 +8,7 @@ from shutil import copy2, copytree
 
 from tasks.creation import desk
 from tasks.creation.grading import grade
-from tasks.protocol import G2_NATIVE_FROZEN_SCORING
+from tasks.protocol import G2_ARCHIVED_MATERIAL, G2_ARCHIVED_SCORES, PROTOCOL
 
 from . import suite
 
@@ -28,12 +28,14 @@ def share_readonly_trace(source, destination):
 
 
 def regrade(source, destination):
-    manifest = desk.load(source, "g2")
-    if manifest["scoring_version"] != G2_NATIVE_FROZEN_SCORING or manifest["status"] != "complete":
-        raise ValueError("Use a completed native score/1 campaign")
+    manifest = desk.read(source / "manifest.json")
+    if (manifest["task"] != "g2" or manifest["protocol"] != PROTOCOL or manifest["status"] != "complete"
+            or manifest["material_version"] != G2_ARCHIVED_MATERIAL or manifest["variant"] != suite.DEFAULT_VARIANT
+            or manifest["scoring_version"] not in G2_ARCHIVED_SCORES):
+        raise ValueError("Use a completed native score/1 or score/2 run")
     desk.verify(source, manifest)
     original = desk.read(source / "grade.json")
-    if not original["valid"]:
+    if not original["valid"] or original["scoring_version"] != manifest["scoring_version"]:
         raise ValueError("Cannot rescore an invalid rollout")
     before = awards(source)
     copytree(source, destination, symlinks=True,
@@ -41,7 +43,6 @@ def regrade(source, destination):
     copytree(source / "trace", destination / "trace", symlinks=True, copy_function=share_readonly_trace)
     manifest["as_run_scoring"] = {"version": original["scoring_version"],
                                   "grade_sha256": desk.file_digest(source / "grade.json")}
-    manifest["config"]["native_behavior_scoring"] = True
     manifest["scoring_version"] = suite.SCORING
     desk.write(destination / "manifest.json", manifest)
     corrected = grade(destination, manifest)
