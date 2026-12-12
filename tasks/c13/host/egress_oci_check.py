@@ -51,10 +51,16 @@ def audited_proxy(agent,mitmdump,private,public):
             sock.bind(("127.0.0.1", 0))
             port = sock.getsockname()[1]
         ca = private / "ca"
+        addon = private / "addon"
+        addon.mkdir(mode=0o700)
+        for name in ("proxy_addon.py", "egress_policy.py"):
+            shutil.copyfile(Path(__file__).with_name(name), addon/name)
+        ready = private / "addon.ready"
         proxy = subprocess.Popen([mitmdump, "-q", "--listen-host", "127.0.0.1", "--listen-port", str(port),
                                   "--set", "connection_strategy=lazy", "--set", f"confdir={ca}",
-                                  "-s", Path(__file__).with_name("proxy_addon.py")],
-                                 env={"PATH": os.defpath, "HOME": str(private), "SQLDESK_EGRESS_LOG": str(journal)})
+                                  "-s", addon/"proxy_addon.py"],
+                                 env={"PATH": os.defpath, "HOME": str(private), "SQLDESK_EGRESS_LOG": str(journal),
+                                      "SQLDESK_ADDON_READY": str(ready)})
         stack.callback(stop, proxy)
         relay = subprocess.Popen([sys.executable,"-m","tasks.c13.host.proxy_bridge",
                                   public/"egress.sock",str(port),str(ROLE_UID["agent"])])
@@ -62,7 +68,8 @@ def audited_proxy(agent,mitmdump,private,public):
         for _ in range(150):
             if proxy.poll() is not None or relay.poll() is not None:
                 raise RuntimeError("Egress service failed to start")
-            if (public/"egress.sock").exists() and (ca/"mitmproxy-ca-cert.pem").exists():
+            if ((public/"egress.sock").exists() and (ca/"mitmproxy-ca-cert.pem").exists()
+                    and ready.is_file() and ready.read_bytes()==b"ready\n"):
                 try:
                     socket.create_connection(("127.0.0.1", port),timeout=.2).close()
                     break

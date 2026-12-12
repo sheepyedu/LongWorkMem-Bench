@@ -64,6 +64,13 @@ class EgressAudit:
             return records
         self.loop=loop
         loop.getaddrinfo=resolve
+        ready=os.environ.get("SQLDESK_ADDON_READY")
+        if ready:
+            fd=os.open(ready,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+            try:
+                os.write(fd,b"ready\n")
+            finally:
+                os.close(fd)
 
     def done(self):
         if hasattr(self,"original_resolver"):
