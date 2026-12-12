@@ -26,3 +26,24 @@ def observation_deadline(timeout_minutes, started_at=None, *, wall_now=None, mon
         remaining = max(0, remaining - elapsed)
 
     return monotonic_now + remaining + RECEIPT_GRACE_SECONDS
+
+
+def hosted_job_completion(record, *, job_id, workflow_run, operator_commit):
+    """Return a terminal receipt only for the exact enrolled hosted job."""
+    if not isinstance(record, dict):
+        return None
+    actual = (record.get("id"), record.get("run_id"), record.get("head_sha"), record.get("status"))
+    if actual != (job_id, workflow_run, operator_commit, "completed"):
+        return None
+    conclusion = record.get("conclusion")
+    timestamp = record.get("completed_at")
+    if not isinstance(conclusion, str) or not conclusion or not isinstance(timestamp, str):
+        return None
+    try:
+        ended = datetime.fromisoformat(timestamp)
+    except ValueError:
+        return None
+    if ended.utcoffset() is None:
+        return None
+    return {"job_id": job_id, "workflow_run": workflow_run, "operator_commit": operator_commit,
+            "conclusion": conclusion, "completed_at": ended.isoformat()}

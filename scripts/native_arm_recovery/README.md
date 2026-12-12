@@ -29,3 +29,5 @@ Use `receipt_observation.observation_deadline` to keep the controller available 
 Run `python3 -m unittest -v test_receipt_observation` to check both deadline paths and the late-admission regression.
 
 When a worker pins a loopback destination, start the controller with the matching `--listen-port` and build the signed lease with `signed_publish.lease_from_address`. The helper checks the port reported by the controller. A controller replacement for the same enrollment can seed the previous lease number using `--initial-generation` after the earlier request epoch has been resolved.
+
+When a worker heartbeat becomes stale, check the hosted job and pass the response to `hosted_job_completion`. The job ID, workflow run, and operator commit must match the enrolled worker. Handle the score through the verified receipt path.
