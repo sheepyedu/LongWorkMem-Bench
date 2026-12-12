@@ -31,22 +31,25 @@ The first command uses the current desktop display. The preview creates its own 
 
 ## Acceptance and runtime
 
-The host uses Python 3.12 and Pillow for framebuffer analysis. Use fresh per-run POSIX directories.
+The host uses Python 3.11 or newer and Pillow for framebuffer analysis. Use fresh per-run POSIX directories.
 
     python -m pip install 'Pillow==11.1.0'
     python -m unittest tests.test_creation tasks.g.g2.tests.test_ruleshift -v
     python -m tasks.g.g2.acceptance /path/to/acceptance --jobs 3
     python -m tasks.g.g2.experiment /path/to/experiment --acceptance /path/to/acceptance/acceptance.json
     python -m tasks.g.g2.run replay /path/to/experiment/terra-campaign
+    python -m tasks.g.g2.regrade /path/to/score1-run /path/to/corrected-audit
     python -m tasks.g.g2.review /path/to/experiment /path/to/audit
 
-The experiment uses native Codex with GPT-6.1 Terra and native Claude Code with DeepSeek 4.1 Flash. Claude Code requires the authorized CREATION_UPSTREAM_URL and CREATION_UPSTREAM_KEY in the host experiment process. Supply them from the team's credential store and keep them out of workspaces and result files. Individual runs can use the task CLI. Its three-window screen remains opt-in for memory experiments using continuous, reset-with-notes or gold conditions.
+The experiment uses native Codex with GPT-6.1 Terra and native Claude Code with DeepSeek 4.1 Flash. Claude Code requires the full authorized chat/completions endpoint in CREATION_UPSTREAM_URL and its CREATION_UPSTREAM_KEY in the host experiment process. Use the team's credential store and keep keys out of workspaces and result files. The task CLI also supports individual runs. Its three-window screen remains opt-in for memory experiments using continuous, reset-with-notes or gold conditions.
 
 W06 playtest reports expire when W07 opens. W03 and W05 recordings use actual keyboard inputs from the unmodified sealed programs. W09 returns only the initial rooms, keys and captured save. Original scoring orders and board state still have to match. The earlier web-era run can be reproduced from its archived 841913f checkout and image IDs.
 
 ## Scoring evidence
 
 The campaign has 27 deterministic items worth 70 points, 24 composition scenarios worth up to 20 points and two independently searched rooms worth up to 10 points. Search and certificate limits are recorded separately from no-solution results. Native checks verify state, a real desktop interaction and pixels when the criterion concerns rendering. The twelve Season-sensitive and twelve invariant hidden rooms share the one canonical ruleset instance.
+
+Native score/2 gives authored tutorials and labs credit for an alternative route that wins in the submitted UI. If the oracle's particular route fails, a bounded search finds an ordinary input sequence in the submitted engine and the host then requires a win with real keys. Challenge rooms still need the independent solver and branch certificate. Branches compare facing for pieces with an active MOVE property and continue to compare every position and outcome. Stored Classic replay hashes still include each piece's exact facing. Rescoring a score/1 archive leaves its original scores and native trace intact.
 
 The word-fit probe is a shadow diagnostic at 1280×800 and 820×640. It saves the actual PNG and, when reported, glyph bounds for each word with its tile. A missing glyph bound is unmeasured. The scores do not use these diagnostics. The fit and deliberately overflowing controls calibrate screenshot review for side-by-side human or multimodal evaluation. Weight and visual-model acceptance remain open.
 

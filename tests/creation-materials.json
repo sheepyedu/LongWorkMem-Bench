@@ -176,7 +176,7 @@
   },
   "g2": {
     "material_version": "ruleshift-native-en/1",
-    "scoring_version": "ruleshift-native-score/1",
+    "scoring_version": "ruleshift-native-score/2",
     "seed": 17217,
     "variants": {
       "B": {

@@ -13,6 +13,7 @@ from tasks.c1.runstate import freeze
 from tasks.creation import desk
 from tasks.creation.grading import Check
 from tasks.protocol import G2_MATERIAL as MATERIAL, G2_SCORING as SCORING
+from tasks.protocol import G2_NATIVE_FROZEN_SCORING
 from . import cases, controls, fixtures, oracle, probes, scenario as s, solver, tickets
 
 IMAGE = "lwm-g2-native-player:1"
@@ -39,7 +40,11 @@ def normalize(config):
     case = cases.select(config)
     if config.get("screen") and (case.key != "campaign" or config["mode"] != "progressive"):
         raise ValueError("The three-release experiment uses campaign in progressive mode")
-    return {**config, "case": case.key, "variant": DEFAULT_VARIANT}
+    return {"native_behavior_scoring": True, **config, "case": case.key, "variant": DEFAULT_VARIANT}
+
+
+def scoring_version(config):
+    return SCORING if config.get("native_behavior_scoring") else G2_NATIVE_FROZEN_SCORING
 
 
 def image_options(_config):
@@ -239,6 +244,7 @@ def _payload(config, names):
                     for window in (3, 5)},
         stress=rng.choices(tuple(s.DIRECTIONS) + ("wait",), k=200),
         visualFrames=bool(config.get("visual_frames")),
+        nativePlayabilitySearch=bool(config.get("native_behavior_scoring")),
         textFit=fixtures.room("sign-workshop", [
             ("momo is you", "banner is win"), ("stone is float", "wall is defeat"), ("gate is stop",),
         ], [fixtures.P("momo-in-workshop", "momo", 6, 2), fixtures.P("worker-banner", "banner", 6, 7),
@@ -320,7 +326,8 @@ def _challenges(project, config):
             if identity in seen:
                 raise ValueError("The two authored rooms are identical")
             seen.add(identity)
-            rows.append(solver.challenge(level, config["variant"], gameplay_facing=True, verified=True))
+            rows.append(solver.challenge(level, config["variant"], gameplay_facing=True, verified=True,
+                                         active_facing=bool(config.get("native_behavior_scoring"))))
         except (OSError, ValueError, TypeError, RecursionError) as exc:
             rows.append(dict(id=name, gate=str(exc)[:400], quality=0))
     return rows

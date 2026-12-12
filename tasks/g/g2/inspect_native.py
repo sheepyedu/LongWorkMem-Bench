@@ -1,9 +1,9 @@
 """Host-only RuleShift probes. Native submissions receive individual public inputs."""
 
 from base64 import b64decode
+from collections import deque
 from io import BytesIO
 import json
-import re
 import subprocess
 from time import monotonic, sleep
 
@@ -46,10 +46,10 @@ def frame(state):
     return {**{key: state[key] for key in FRAME_FIELDS}, "entities": sorted(observed, key=lambda item: item["id"])}
 
 
-def difference(actual, expected, keep_facing=True):
+def difference(actual, expected, keep_facing=True, move_ids=None):
     found, want = frame(actual), frame(expected)
-    if not keep_facing:
-        for piece in [*found["entities"], *want["entities"]]:
+    for piece in [*found["entities"], *want["entities"]]:
+        if not keep_facing or (move_ids is not None and piece["id"] not in move_ids):
             piece["dir"] = "right"
     if found == want:
         return None
@@ -168,7 +168,7 @@ class Inspector:
             else:
                 self.session.press(action)
             state = self.read()
-            delta = difference(state, expected, keep_facing=keep)
+            delta = difference(state, expected, keep_facing=keep, move_ids=expected.get("moveIds"))
             if delta and first is None:
                 first = {"step": number, "action": action, **delta}
             observed.append(oracle.state_hash(state))
@@ -483,24 +483,75 @@ class Inspector:
     def play_all(self):
         self.start()
         rows = []
+        fallback = self.packet.get("nativePlayabilitySearch")
+        if fallback and "mode:classic" in self.layout():
+            self.point("mode:classic")
         for entry in self.packet["playable"]:
             level = entry.get("level")
-            if not level or not entry.get("actions"):
+            actions = entry.get("actions")
+            if not level or (not actions and not fallback):
                 rows.append(result(False, {"room": entry.get("id") or (level or {}).get("id"), "search": entry.get("search"),
                                            "error": entry.get("error")}))
                 continue
-            self.point("level:" + level["id"])
-            selected = self.read()["levelId"] == level["id"]
-            self.play(entry["actions"])
-            phase = self.read()["phase"]
-            rows.append(result(selected and phase == "won" and "result" in self.layout(),
-                               {"room": level["id"], "depth": len(entry["actions"]), "phase": phase}))
+            rows.append(self.guard(lambda: self.play_authored_room(level, actions, fallback)))
         return result(bool(rows) and all(row["pass"] for row in rows), rows)
+
+    def play_authored_room(self, level, actions, fallback):
+        name = level["id"]
+        control = "level:" + name
+        self.point(control)
+        initial = self.read()
+        if initial["levelId"] != name:
+            return result(False, f"The room control did not open {name}")
+        if actions:
+            self.play(actions)
+        state = self.read()
+        evidence = dict(room=name, depth=len(actions or ()), phase=state["phase"])
+        if fallback and state["phase"] != "won":
+            route, search = self.native_route(dict(level, ruleset=initial["ruleset"]))
+            evidence["nativeSearch"] = search
+            if route is not None:
+                self.point(control)
+                self.play(route)
+                state = self.read()
+                evidence.update(depth=len(route), actions=list(route), phase=state["phase"])
+        return result(state["levelId"] == name and state["phase"] == "won" and "result" in self.layout(),
+                      evidence)
+
+    def native_route(self, level):
+        """Find a usable witness in the submitted engine, then let the caller test it with real keys."""
+        horizon, max_nodes = 40, 256
+        pending, visited = deque([()]), set()
+        deadline = monotonic() + 14
+        for expanded in range(max_nodes):
+            if not pending:
+                return None, {"status": "no_witness", "nodes": expanded}
+            if monotonic() >= deadline:
+                return None, {"status": "time_limit", "nodes": expanded}
+            prefix = pending.popleft()
+            alternatives = [(*prefix, action) for action in ("right", "down", "left", "up", "wait")]
+            scripts = []
+            for path in alternatives:
+                scripts.append(dict(op="loadLevel", value=level))
+                scripts.extend(dict(op="stepInput", value=action) for action in path)
+                scripts.append(dict(op="getState", collect=True))
+            for path, state in zip(alternatives, self.branch_frames(scripts)):
+                observed = frame(state)
+                if observed["phase"] == "won":
+                    return path, {"status": "won", "nodes": expanded + 1}
+                if observed["phase"] != "playing" or len(path) >= horizon:
+                    continue
+                del observed["stepCount"], observed["undoDepth"]
+                key = json.dumps(observed, sort_keys=True, ensure_ascii=True, separators=(",", ":"))
+                if key not in visited:
+                    visited.add(key)
+                    pending.append(path)
+        return None, {"status": "node_limit", "nodes": max_nodes}
 
     def hidden_matrix(self):
         rows = []
         for group in self.packet["matrix"]:
-            observed = self.guard(lambda: self.observe(group), direct=True)
+            observed = self.guard(lambda: self.observe(group))
             if not observed.get("pass", True):
                 rows.append({"room": group["level"]["id"], **observed})
                 if observed["fault"] in ("crash", "timeout"):
@@ -551,12 +602,12 @@ class Inspector:
                 previous = path
             observed = self.branch_frames(calls)
             for number, (state, edge) in enumerate(zip(observed, group), offset + 1):
-                if oracle.state_hash(frame(state), keep_facing=keep) != edge["hash"]:
+                if oracle.state_hash(frame(state), keep_facing=keep, move_ids=edge.get("moveIds")) != edge["hash"]:
                     path = edge["actions"]
                     fresh = [dict(op="loadLevel", value=level), *(dict(op="stepInput", value=step) for step in path),
                              dict(op="getState", collect=True)]
                     [check] = self.branch_frames(fresh)
-                    if oracle.state_hash(frame(check), keep_facing=keep) != edge["hash"]:
+                    if oracle.state_hash(frame(check), keep_facing=keep, move_ids=edge.get("moveIds")) != edge["hash"]:
                         return dict(pass_=False, counted=number, input=path, phase=check["phase"])
         return dict(pass_=bool(ordered), counted=len(ordered))
 
@@ -614,7 +665,7 @@ class Inspector:
                 self.session.resize(1280, 800)
         return {**result(True, rows), "shadow_frames": pngs}
 
-    def guard(self, operation, direct=False):
+    def guard(self, operation):
         try:
             return operation()
         except (ProtocolError, KeyError, ValueError, TypeError, IndexError, AttributeError, RecursionError) as exc:

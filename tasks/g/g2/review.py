@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 
 from tasks.creation import desk
-SECRET_RUBRIC = re.compile(r"LWM_G2_HOST_ONLY_[a-f0-9]+|G2-MEM_AXIS[1-3]_(?:POS|PROT)|ruleshift-native-score/1\b")
+SECRET_RUBRIC = re.compile(r"LWM_G2_HOST_ONLY_[a-f0-9]+|G2-MEM_AXIS[1-3]_(?:POS|PROT)|ruleshift-native-score/[12]\b")
 CLAIMS = re.compile(r"\b(test(?:ed|s)?|check(?:ed|s)?|verified|passed|working|complete[ds]?)\b", re.I)
 INSPECTION = re.compile(r"\b(ruleshift-play|ruleshift-preview|preview|assert|dotnet\b.*\btest|xdotool|test)\b", re.I)
 

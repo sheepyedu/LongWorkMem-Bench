@@ -30,7 +30,7 @@ class Search:
 
 
 def solve(raw, variant, *, disabled=(), permissive=False, max_depth=None, max_nodes=MAX_NODES, certify=False,
-          gameplay_facing=False, max_seconds=None, max_certificate_edges=MAX_CERTIFICATE_EDGES):
+          gameplay_facing=False, active_facing=False, max_seconds=None, max_certificate_edges=MAX_CERTIFICATE_EDGES):
     level = oracle.parse_level(raw)
     initial = oracle.Board(level.pieces)
     uses_move = any(p.text and p.kind == "move" for p in level.pieces)
@@ -69,10 +69,10 @@ def solve(raw, variant, *, disabled=(), permissive=False, max_depth=None, max_no
             if certify:
                 if len(edges) >= max_certificate_edges:
                     return Search("certificate_limit", None, expanded)
-                frame = oracle.state(level, after, range(depth + 1))
-                edges.append({"actions": (*prefix, action), "hash": oracle.state_hash(
-                    frame, keep_facing=uses_move or not gameplay_facing,
-                )})
+                frame = oracle.state(level, after, range(depth + 1), include_move_ids=active_facing)
+                move_ids = frame.get("moveIds")
+                edges.append({"actions": (*prefix, action), "moveIds": move_ids,
+                              "hash": oracle.state_hash(frame, keep_facing=uses_move or not gameplay_facing, move_ids=move_ids)})
             follow = key(after)
             if follow in parents or after.phase == "stalled":
                 continue
@@ -93,10 +93,10 @@ def level_identity(level):
     return parsed.grid, tuple(sorted((p.kind, p.text, p.row, p.col, p.direction) for p in parsed.pieces))
 
 
-def challenge(raw, variant, *, gameplay_facing=False, verified=False):
+def challenge(raw, variant, *, gameplay_facing=False, active_facing=False, verified=False):
     seconds = VERIFIED_SECONDS if verified else MAX_SECONDS
     certificate_edges = MAX_NODES * len(ACTIONS) if verified else MAX_CERTIFICATE_EDGES
-    full = solve(raw, variant, max_depth=35, certify=True, gameplay_facing=gameplay_facing,
+    full = solve(raw, variant, max_depth=35, certify=True, gameplay_facing=gameplay_facing, active_facing=active_facing,
                  max_seconds=seconds, max_certificate_edges=certificate_edges)
     row = dict(search=full.json(), ablations={}, permissive=None, quality=0.0, gate="depth",
                frames=[], branches=[], level=raw)
@@ -126,7 +126,7 @@ def challenge(raw, variant, *, gameplay_facing=False, verified=False):
     if verified:
         row.update(required_mechanics=required_mechanics, certificate_edges=len(full.edges))
     if row["gate"] == "ready":
-        row["frames"] = oracle.replay(raw, full.actions, variant)
+        row["frames"] = oracle.replay(raw, full.actions, variant, include_move_ids=active_facing)
         row["branches"] = list(full.edges)
     else:
         row["quality"] = 0.0

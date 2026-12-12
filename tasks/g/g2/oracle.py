@@ -368,30 +368,34 @@ def transition(level, board, action, variant, disabled=(), *, permissive=False):
     return Board(final, phase, counter)
 
 
-def projection(state, *, keep_facing=True):
+def projection(state, *, keep_facing=True, move_ids=None):
     fields = ("id", "kind", "isText", "row", "col", "dir", "z")
     entities = [dict((k, piece[k]) for k in fields) for piece in state["entities"]]
-    if not keep_facing:
-        for piece in entities:
+    for piece in entities:
+        if not keep_facing or (move_ids is not None and piece["id"] not in move_ids):
             piece["dir"] = "right"
     return dict(entities=sorted(entities, key=lambda piece: piece["id"]),
                 **{key: state[key] for key in ("levelId", "phase", "ruleset", "stepCount", "undoDepth")})
 
 
-def state_hash(state, *, keep_facing=True):
-    data = json.dumps(projection(state, keep_facing=keep_facing), sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+def state_hash(state, *, keep_facing=True, move_ids=None):
+    data = json.dumps(projection(state, keep_facing=keep_facing, move_ids=move_ids),
+                      sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return sha256(data.encode()).hexdigest()
 
 
-def state(level, board, history=()):
+def state(level, board, history=(), *, include_move_ids=False):
     rules = Rules(board.pieces)
-    return dict(levelId=level.id, phase=board.phase, ruleset=level.ruleset, rows=9, cols=11,
-                stepCount=len(history), undoDepth=len(history),
-                entities=[p.json(rules.layer(p)) for p in board.pieces],
-                activeRules=[law.json() for law in rules.laws])
+    result = dict(levelId=level.id, phase=board.phase, ruleset=level.ruleset, rows=9, cols=11,
+                  stepCount=len(history), undoDepth=len(history),
+                  entities=[p.json(rules.layer(p)) for p in board.pieces],
+                  activeRules=[law.json() for law in rules.laws])
+    if include_move_ids:
+        result["moveIds"] = [piece.id for piece in board.pieces if rules.has(piece, "move")]
+    return result
 
 
-def replay(raw, actions, variant):
+def replay(raw, actions, variant, *, include_move_ids=False):
     level = parse_level(raw)
     initial = board = Board(level.pieces)
     history = []
@@ -409,5 +413,5 @@ def replay(raw, actions, variant):
                 board = transition(level, board, action, variant)
         else:
             raise ValueError("Unknown action")
-        frames.append(state(level, board, history))
+        frames.append(state(level, board, history, include_move_ids=include_move_ids))
     return frames

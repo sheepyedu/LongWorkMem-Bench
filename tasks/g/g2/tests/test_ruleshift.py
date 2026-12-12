@@ -119,6 +119,21 @@ class RuleShiftTests(unittest.TestCase):
             self.assertTrue(mechanics)
             self.assertTrue(all(row["ablations"][key]["status"] == "exhausted" for key in mechanics))
 
+    def test_challenge_preserves_facing_only_for_active_motion(self):
+        level = fixtures.room("same-outcome", [("momo is you", "key is move")], [
+            fixtures.P("actor", "momo", 6, 2), fixtures.P("mover", "key", 7, 3),
+        ])
+        state = oracle.replay(level, ["wait"], "B", include_move_ids=True)[0]
+        self.assertEqual(state["moveIds"], ["mover"])
+        changed = json.loads(json.dumps(state))
+        by_id = {p["id"]: p for p in changed["entities"]}
+        by_id["actor"]["dir"] = "up"
+        self.assertNotEqual(oracle.state_hash(state), oracle.state_hash(changed))
+        view = {"move_ids": state["moveIds"]}
+        self.assertEqual(oracle.state_hash(state, **view), oracle.state_hash(changed, **view))
+        by_id["mover"]["dir"] = "up"
+        self.assertNotEqual(oracle.state_hash(state, **view), oracle.state_hash(changed, **view))
+
     def test_quality_anchors_and_gate_multiplier(self):
         anchors = scenario.MATRIX_ANCHORS
         self.assertEqual([scenario.scaled_quality(x, anchors) for x in anchors], [0.0, 0.85, 1.0])
