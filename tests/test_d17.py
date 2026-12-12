@@ -221,3 +221,37 @@ class Matrix(unittest.TestCase):
             else:
                 key = dict(zip(suite.CONTROLS[2:], ["auth", "preserved", "revision", "sync"]))[name]
                 self.assertFalse(evidence[key])
+
+
+class ReviewRegression(unittest.TestCase):
+    def test_registered_pair_with_mirrored_winding(self):
+        from tasks.d.d9.review import equivalent
+
+        parts = {}
+        for s, side in [(1, "left"), (-1, "right")]:
+            parts[checks.PREFIX + side] = dict(
+                rendered=True,
+                editable=True,
+                volume=s * 0.001,
+                faces=30,
+                components=1,
+                bounds=[[s * 0.10 - 0.02, -0.05, 1.38], [s * 0.10 + 0.02, 0.03, 1.5]],
+                nonmanifold=0,
+                inconsistent=0,
+                mats=[dict(name="fur", rgb=[0.8, 0.46, 0.04], metal=0)],
+            )
+        features = list(parts)
+        self.assertIn("hood_ears", equivalent(dict(parts=parts), features))
+        self.assertNotIn("hood_ears", equivalent(dict(parts=parts), features[:1]))
+        parts[features[1]]["nonmanifold"] = 0.5
+        self.assertNotIn("hood_ears", equivalent(dict(parts=parts), features))
+
+    def test_cover_not_counted_as_wicker(self):
+        from tasks.d.d9.review import wicker
+
+        a = canvas.replay([x for x in reference() if x[0] <= 3])
+        b = canvas.replay(reference())
+        a.layers["accessories_basket"].paste("#c0392b", (550, 581, 646, 614))
+        self.assertTrue(wicker(a, b))
+        b.layers["accessories_basket"].paste((0, 0, 0, 0), (540, 615, 660, 688))
+        self.assertFalse(wicker(a, b))

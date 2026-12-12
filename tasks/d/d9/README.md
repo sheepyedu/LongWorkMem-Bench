@@ -39,3 +39,10 @@ The public manifest is an object with features (array of added object names) and
 For each live run reproduce W04 and W07 with the original live arguments plus --mode isolated-turn --start N --prefix-run ORIGINAL and a fresh output directory. Run python -m tasks.d.d9.compare ORIGINAL ISOLATED to compute reminded minus continuous points. Isolated scores use observed_points. Verify full runs with python -m tasks.d.d9.offline_replay RUN. Submit final_sheet.png, neutral-00.png and neutral-02.png in order to python -m tasks.creation.visual_review review --task 2d-to-3d with an independent judge. The three 1–5 ratings stay separate from deterministic grading.
 
 Measurements use spatial masks and used material slots. Pose checks sample the rig, hand proximity and selected collision pairs. These tests alone cannot certify illustration quality, exact anatomical expression or every possible intersection.
+
+## Post-freeze review
+
+The frozen adapter and its thresholds remain available unchanged. For an independent pass, run
+`python -m tasks.d.d9.review RUN SEPARATE_OUTPUT`. The reviewer verifies seals, reopens files, requires an exact match to the original measurement report, and writes a second checks.csv and adjudication.json. It rejects any change to an individual weighted control award.
+
+This pass resolves the red original separately from the apron requirement. It locates newly visible gold in the composite and excludes cover pixels from the wicker comparison. It recognizes separately registered matching ear pairs, trim and cloth using spatial bounds and material evidence. Consistent inward winding remains a surface-quality issue but does not make a closed accessory open. The geometry check for the thirteen core meshes, all weights and numerical limits are unchanged. A comparison of full and isolated runs must use the same review version for each pair.
