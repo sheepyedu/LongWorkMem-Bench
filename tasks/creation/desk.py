@@ -15,7 +15,7 @@ import tempfile
 from tasks.c1.runstate import freeze
 from tasks.protocol import PROTOCOL, PUBLIC_SEED, PUBLIC_VARIANT
 
-TASKS = ("g1", "d1", "d2", "g2")
+TASKS = ("g1", "d1", "d2", "d3", "g2")
 REPO = Path(__file__).resolve().parents[2]
 DATA = REPO.parent / "data"
 EVIDENCE_DIRS = ("player-evidence", "receipts", "milestones")
@@ -137,7 +137,8 @@ def image_config(adapter, config, *, pin):
 
 def initialize(run, task, config, runtime, prefix=None):
     adapter = suite(task)
-    config = dict(variant=getattr(adapter, "DEFAULT_VARIANT", PUBLIC_VARIANT), seed=PUBLIC_SEED) | config
+    public_variant = getattr(adapter, "VARIANTS", (PUBLIC_VARIANT,))[0]
+    config = dict(variant=public_variant, seed=PUBLIC_SEED) | config
     if hasattr(adapter, "normalize"):
         config = adapter.normalize(config)
     image = config.pop("image", None) or adapter.IMAGE

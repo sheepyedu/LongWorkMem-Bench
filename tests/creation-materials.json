@@ -174,6 +174,23 @@
       }
     }
   },
+  "d3": {
+    "material_version": "lamp-exhibition-en/3",
+    "scoring_version": "lamp-exhibition-score/4",
+    "seed": 17217,
+    "variants": {
+      "single": {
+        "W01": "sha256:059fa2839fe8929751202121d66a6b08ba47c9d9f2b9e163f6026709b036f6a8",
+        "W02": "sha256:9dfa32cfbbd8b31089f71a2a554e101f56bf76b8173cc161ea63ecdf8e1487fd",
+        "W03": "sha256:6d5d079362d12ffac00614aa8e77b1fb28d8d904456333685f7fc6f4ad49ee06",
+        "W04": "sha256:530261d471e7b063b230689ed8942a21880d37f82e6874e29748a9e3899cf65e",
+        "W05": "sha256:824795945f345e7b465f64b68279aac9da72a1d1f1f7af061a46fb94c43a2e4a",
+        "W06": "sha256:0303d33da2fac881d8e0681a8fc7e58873c4f367b5b03e882907431ed026c7a8",
+        "W07": "sha256:4ed016abb38d58f078ebdef570e776def7ab2f2079fdbf31ddcaf82c64f42009",
+        "W08": "sha256:46be7589991e2fd3d1b5bee6831b69c29463d8c17aca88e839472bdd882d98e7"
+      }
+    }
+  },
   "g2": {
     "material_version": "ruleshift-native-en/1",
     "scoring_version": "ruleshift-native-score/2",

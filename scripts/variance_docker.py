@@ -8,7 +8,7 @@ import sys
 
 # Every handled flag is an option already used by one of the six task runners.
 VALUES = {"--user", "--tmpfs", "-e", "-v", "-w", "--network", "--memory",
-          "--pids-limit", "--cidfile", "--entrypoint", "--cap-drop", "--security-opt"}
+          "--pids-limit", "--cidfile", "--name", "--platform", "--workdir", "--entrypoint", "--cap-drop", "--security-opt"}
 
 
 def parse(args):

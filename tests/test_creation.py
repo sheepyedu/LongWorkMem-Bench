@@ -50,15 +50,15 @@ class TestCreation(unittest.TestCase):
         from tasks.creation import desk
         from tasks.d.d1.questions import QUESTIONS
 
-        self.assertEqual(list(QUESTIONS), [f"d{i:02d}" for i in range(1, 11)])
+        self.assertEqual(list(QUESTIONS), [f"d{i:02d}" for i in range(1, 12)])
         for index, question in enumerate(QUESTIONS.values(), 1):
             with self.subTest(question=question.code):
-                task = "d2" if index == 10 else "d1"
+                task = {10:"d2", 11:"d3"}.get(index, "d1")
                 self.assertEqual(question.task, task)
                 adapter = desk.suite(task)
-                config = dict(case=question.code, variant="A", backend="b0", mode="progressive")
+                config = dict(case=question.code, variant="single" if task == "d3" else "A", backend="b0", mode="progressive")
                 windows = adapter.windows(config)
-                expected_length = 5 if index < 5 else 8 if index < 10 else 10
+                expected_length = 5 if index < 5 else 10 if index == 10 else 8
                 self.assertEqual(windows, [f"W{i:02d}" for i in range(1, expected_length + 1)])
                 self.assertIn(question.opening, adapter.ticket(config, 1))
                 if task == "d1":

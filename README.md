@@ -54,6 +54,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | [Game development](tasks/g/) | [G2 · RuleShift](tasks/g/g2/) | Develop a word-rule puzzle across ten releases. Carry scoped Season decisions, replay Classic inputs, and ship two independently verified challenge rooms. |
 | [3D design](tasks/d/) | [D1 · Single-cat production](tasks/d/d1/) | Carry a signed brief through editable modeling, posing, materials and export. Nine questions run for five or eight windows. |
 | [3D design](tasks/d/) | [D2 · Cat café exhibition](tasks/d/d2/) | Maintain seven models over ten windows and apply a scoped revision while preserving the accepted showroom and unmodified models. |
+| [3D design](tasks/d/) | [D11 · Articulated exhibition lamp](tasks/d/d1/questions/d11/) | In eight stages, build a working incandescent lamp and preserve mechanical connections, button travel and four-pose balance through a shade upgrade and GLB handover. |
 
 All published tasks use English participant instructions, materials and tools.
 
