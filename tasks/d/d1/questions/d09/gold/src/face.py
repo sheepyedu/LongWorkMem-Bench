@@ -125,7 +125,10 @@ def optics():
             (0.19, 15.2),
         ]
         rows = [[optic(a, r, d) for a in loop(20)] for r, d in spec]
-        p.rings(rows, course(["Gasket", "Blue steel", "Chrome", "Gasket", "Signal", "Scanner", "Scanner"]))
+        p.rings(
+            rows,
+            course(["Lens seal", "Blue steel", "Chrome", "Lens seal", "Reticle", "Scanner", "Scanner"]),
+        )
         signs(p, "Scanner", lambda i: True, lambda x, y, z: (0.5 + (x - 45 * s) / 61, 0.5 + (z - 378) / 61))
         p.build()
 
@@ -146,7 +149,7 @@ def face(detail):
                 (349, -212, 7, 9),
             ]
         ],
-        course(["Gasket", "Nose", "Nose", "Brass"]),
+        course(["Nasal seal", "Nose", "Nose", "Nasal rim"]),
     )
     p.build()
     p = Part("muzzle")

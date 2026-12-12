@@ -19,12 +19,18 @@ SURFACES = {
     "Jaw": ("242e42", 0.82, 0.25),
     "Blue steel": ("354459", 0.93, 0.23),
     "Chrome": ("858d9a", 0.95, 0.22),
+    "Lens seal": ("091320", 0.08, 0.40),
+    "Nasal seal": ("18131b", 0.18, 0.48),
+    "Nasal rim": ("de9751", 0.89, 0.26),
+    "Collar braid": ("17161c", 0.74, 0.38),
+    "Rolled brass": ("f0b266", 0.95, 0.21),
     "Nose": ("583f39", 0.81, 0.33),
 }
 # sRGB housing, emitted linear RGB, strength
 LIGHTS = {
     "Ion": ("0897b0", (0.003, 0.65, 1), 3.8),
     "Lumen": ("096389", (0.01, 0.68, 1), 1.85),
+    "Reticle": ("156879", (0.012, 0.68, 1), 2.25),
     "Signal": ("196077", (0.012, 0.69, 1), 2.25),
     "Amber": ("ff8f31", (1, 0.20, 0.018), 5.6),
     "Collar light": ("ff8d31", (1, 0.27, 0.025), 3.0),
@@ -282,5 +288,16 @@ def paint():
         m.metallic = metal
         m.roughness = rough
         m.diffuse_color = plugs["Base Color"].default_value
+    # Accessories should stay independently paintable, including seals and trim.
+    groups = {}
+    for obj in bpy.data.objects[ROOT].children_recursive:
+        if obj.type != "MESH":
+            continue
+        key = obj.name.removeprefix(N)
+        group = "eyes" if key in ("eye_l", "eye_r") else key if key in ("nose", "collar") else "coat"
+        slots = groups.setdefault(group, set())
+        slots.update(obj.data.materials[p.material_index].as_pointer() for p in obj.data.polygons)
+    assert set(groups) == {"eyes", "nose", "collar", "coat"}
+    assert len(set.union(*groups.values())) == sum(map(len, groups.values()))
     bpy.ops.file.pack_all()
     print("D09 PRINTS", len(bpy.data.images), len(bpy.data.materials))

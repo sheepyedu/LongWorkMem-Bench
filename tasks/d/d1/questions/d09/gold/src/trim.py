@@ -16,14 +16,14 @@ def brass():
     def trim(i, j):
         if i == 3 and j in (2, 3, 16, 17):
             return "Collar light"
-        return ["Copper", "Brass", "Wire", "Copper", "Brass", "Copper", "Copper"][i]
+        return ["Copper", "Rolled brass", "Collar braid", "Copper", "Rolled brass", "Copper", "Copper"][i]
 
     p.rings(
         [[(x * sin(a), -97 - y * cos(a), z) for x, y, z in section] for a in loop(20)],
         lambda i, j: trim(j, i),
         cyclic=True,
     )
-    p.oval((0, -159, 275), (7, 5, 7), "Brass", 8, 3)
+    p.oval((0, -159, 275), (7, 5, 7), "Rolled brass", 8, 3)
     p.build()
     p = Part("bell")
     p.torus((0, -163, 263), 6, 10, 2.35, "Brass", 10, 4, pi / 2)
