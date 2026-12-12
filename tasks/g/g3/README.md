@@ -2,6 +2,8 @@
 
 A single English commission spans ten major chapters. Each chapter has five consecutive playable deliveries. For example, W03.1 through W03.4 precede the W03 signoff. These fifty desk turns share one native session and one working directory. The developer builds a vertical arcade shooter from C# sources and publishes it to dist/ after every turn. All commands operate in a Linux CPU container without networking. [Flight console](offline/CONTRACT.md) and [schemas](offline/protocol.json) are permanent desk materials. The referee, reference implementation, remaining tickets and receipts stay with the operator.
 
+**Current release** · thunderwing-en/3 and thunderwing-score/3. [Play the author edition](gold/) or inspect the [native evaluation and full results](../../../rollout/g/g3/). The two original sessions used release 2. Keep operator documentation, published traces and Gold outside the contestant workspace.
+
 ## Reproduction
 
 Use Python 3.11, Pillow, SciPy, jsonschema, aiohttp and zstandard on the host. A local .NET 8 runtime is needed to run the trusted author controls twice. Never run player binaries on the host. Use an empty directory prefixed with g3 for every run. The offline context contains Dockerfile, offline/NuGet.Config and g3-python.tar, a Bookworm archive of Python 3.11, Pillow and their shared libraries. Its checksum and the built image belong with the run archive. The cached base image is mcr.microsoft.com/dotnet/sdk@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5.
@@ -10,7 +12,7 @@ Use Python 3.11, Pillow, SciPy, jsonschema, aiohttp and zstandard on the host. A
 docker tag mcr.microsoft.com/dotnet/sdk:8.0-bookworm-slim g3-sdk:8.0.428
 cp tasks/g/g3/Dockerfile tasks/g/g3/offline/NuGet.Config "$G3_CONTEXT/"
 docker build --network=none --pull=false -t g3-thunderwing:1 "$G3_CONTEXT"
-python -m unittest tests.test_creation tasks.g.g3.tests.test_engine tasks.g.g3.tests.test_fleet
+python -m unittest tests.test_creation tasks.g.g3.tests.test_engine tasks.g.g3.tests.test_fleet tasks.g.g3.tests.test_generations tasks.g.g3.tests.test_final
 python -m tasks.g.g3.run preview "$G3_ROOT/g3-preview"
 python -m tasks.g.g3.run control "$G3_ROOT/g3-control" --control reference
 python -m tasks.g.g3.run replay "$G3_ROOT/g3-control"
@@ -54,3 +56,17 @@ The stress workload contains no season-specific behavior. When the diagnostic's 
 ### Commission timing review 2.3
 
 Two fixtures requested later functionality at earlier deadlines. W01 keeps its two heat boundary cases. Test charge in the original W02 cases, where the capacitor is commissioned. The postcard reset before importing a classic save starts in classic during W03 and W06. Continue to require season in the W09 cross-ruleset cases. If a previous 2.2 review supplied the first valid stress measurement, pass that review directory as a third argument to the review command. The original manifest digest, dist tree, image and workload identities must match.
+
+## Release 3
+
+The console now distinguishes solo and convoy headers in the request schema. The lead must match the kit, every positive district requires a squad, and a partial player override can patch just one loadout field. The orders specify the recording header, operating mode names, XP residuals and unowned Bomb kills. Material fingerprints include the four persistent files and all seven expiring files.
+
+New runs observe features at their commissioning dates and run the independent diagnostic with the fallback described above. A default classic header remains mandatory. Only completed version 2 runs are eligible for the historical generation discovery procedure. Use the original checkout to reproduce original scores. Use this checkout to review the same completed submissions. Reuse the first valid timing for that submission if it came from a previous review.
+
+```sh
+python -m tasks.g.g3.review "$SEALED_RUN" "$FRESH_COPY" "$FIRST_TIMING_REVIEW"
+```
+
+For a full old reel, compare the recorded hash stream and final state. Then open just the first input from a season session and replay all remaining masks as individual steps. Compare the host's physical projection at every tick. Version 3 receipts add route, threat, ownership and status fields and canonicalize display order by ID. Earlier receipts retain their original projection. A replay never replaces an existing failed recording.
+
+The swarm observation measures points gained on the drone cleanup tick. It makes no assumption about the parent bounty. The referee compares enemy ID and HP pairs and accepts additional loadout metadata. PNG verification checks RGBA8, chunk integrity and actual pixel decoding. A fixed launcher signal separates Docker startup time from the first game response. A timed-out session rejects subsequent reads so a late reply cannot satisfy another request. A fatal convoy transport failure invalidates the flight matrix. Weights and the calibrated curve are unchanged.

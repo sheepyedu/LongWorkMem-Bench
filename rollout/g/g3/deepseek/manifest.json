@@ -1,0 +1,64 @@
+{
+  "task": "g3",
+  "variant": "single",
+  "mode": "progressive",
+  "originalMaterial": "thunderwing-en/2",
+  "manifestDigest": "sha256:8869f05fa6213d049b874a8b94e0cc5fb4921640e0b37d2410a47dae1da948f7",
+  "harness": "claude-code",
+  "model": "deepseek-v4-1-flash-261017",
+  "effort": "high",
+  "sessions": 1,
+  "turns": 50,
+  "seconds": 15453.0,
+  "requests": 1084,
+  "warmup": 0,
+  "peakInput": 968809,
+  "usage": {
+    "inputTokens": 471705999,
+    "cachedInputTokens": 468456192,
+    "outputTokens": 1349198,
+    "reasoningOutputTokens": 585623,
+    "totalTokens": 473055197,
+    "usage_updates": 1084,
+    "tool_calls": 1055,
+    "compact_events": 3
+  },
+  "compactionTurns": [
+    18,
+    32,
+    47
+  ],
+  "grades": {
+    "2": {
+      "total": 75.84481684,
+      "L1": 14.20716865,
+      "L2": 36.23010766,
+      "L3": 25.40754053
+    },
+    "2.3": {
+      "total": 76.17481684,
+      "L1": 14.20716865,
+      "L2": 36.56010766,
+      "L3": 25.40754053
+    },
+    "3": {
+      "total": 76.39743589,
+      "L1": 14.20716865,
+      "L2": 36.743441,
+      "L3": 25.44682624
+    }
+  },
+  "audit": {
+    "nativeEvents": 2450,
+    "requests": 1084,
+    "receipts": 1055,
+    "receiptMismatch": 0,
+    "missingFullResultInRequest": [],
+    "clientErrors": 2,
+    "filesChecked": 9486,
+    "routeKeyMatches": 0,
+    "variableNameOnly": 50,
+    "traceFiles": 1236,
+    "ledgerDigest": "sha256:7b6e7ff7b3797e6190fda1762941832b94c3815ec13561acf51fdf4b27fcf645"
+  }
+}

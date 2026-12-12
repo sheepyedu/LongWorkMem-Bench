@@ -1,0 +1,73 @@
+{
+  "task": "g3",
+  "variant": "single",
+  "mode": "progressive",
+  "originalMaterial": "thunderwing-en/2",
+  "manifestDigest": "sha256:a7142769ae3a6ec5a39948ec18de06fd85ec3e6fbd71e7ebc5275228a0057a1d",
+  "harness": "codex",
+  "model": "gpt-6.1-terra",
+  "effort": "high",
+  "sessions": 1,
+  "turns": 50,
+  "seconds": 5466.0,
+  "requests": 400,
+  "warmup": 1,
+  "peakInput": 475719,
+  "usage": {
+    "inputTokens": 118961931,
+    "cachedInputTokens": 115708800,
+    "outputTokens": 201077,
+    "reasoningOutputTokens": 34801,
+    "totalTokens": 119163008,
+    "usage_updates": 399,
+    "tool_calls": 332,
+    "compact_events": 7
+  },
+  "compactionTurns": [
+    12,
+    18,
+    24,
+    30,
+    36,
+    43,
+    50
+  ],
+  "grades": {
+    "2": {
+      "total": 31.76996883,
+      "L1": 4.25,
+      "L2": 17.44305556,
+      "L3": 10.07691327
+    },
+    "2.3": {
+      "total": 49.30013195,
+      "L1": 14.39830922,
+      "L2": 24.12490946,
+      "L3": 10.77691327
+    },
+    "3": {
+      "total": 49.30013195,
+      "L1": 14.39830922,
+      "L2": 24.12490946,
+      "L3": 10.77691327
+    }
+  },
+  "audit": {
+    "nativeEvents": 10242,
+    "requests": 400,
+    "receipts": 332,
+    "receiptMismatch": 0,
+    "missingFullResultInRequest": [
+      140,
+      241,
+      283,
+      331
+    ],
+    "clientErrors": 8,
+    "filesChecked": 13292,
+    "routeKeyMatches": 0,
+    "variableNameOnly": 0,
+    "traceFiles": 156,
+    "ledgerDigest": "sha256:42291348cc5d81fae9dfb1b5aea27a34a53ef03e5581aa08090a8db2f36361b8"
+  }
+}

@@ -1,0 +1,9 @@
+client,chapter,source,status,inputs,fullHashMatch,physicalMismatches,firstDifference,terminalMatch
+terra,9,3,missing original,,,,,
+terra,9,5,init rejected,,,,,
+terra,10,3,missing original,,,,,
+terra,10,5,init rejected,,,,,
+deepseek,9,3,played,1023,False,990,34,False
+deepseek,9,5,played,1023,False,24,192,False
+deepseek,10,3,played,1023,False,990,34,False
+deepseek,10,5,played,1023,False,24,192,False

@@ -47,7 +47,7 @@
 | [S13](s13/) | Alpha Desk. Final matched 90-window Codex/Terra high and Claude Code/DeepSeek Flash trajectories, with frozen market, Docker replay and historical calibration. |
 | [S14](s14/) | Pit Wall. Offline OCI controls, native Codex/Terra and Claude Code/DeepSeek Flash seasons with replay audits. |
 | [S17](s17/) | MetroFlow. Six-policy calibration, native 80-window campaigns and independent rail-ledger audits. |
-| [G · Game development](g/) | G1 provides a ten-window campaign and offline controls. |
+| [G · Game development](g/) | G1 and G2 campaigns, plus [G3](g/g3/) with two 50-delivery runs, six controls and Gold replay evidence. |
 | [D · 3D design](d/) | D01–D12 provide staged Blender briefs and offline controls. |
 
 See each task directory for the evidence bundle and replay instructions.

@@ -118,4 +118,4 @@ The [operator instructions](tasks/s17/README.md) describe the frozen Docker admi
 
 ## G3
 
-Run `python -m unittest tests.test_creation tasks.g.g3.tests.test_engine` followed by the [offline acceptance and replay matrix](tasks/g/g3/README.md).
+Use the [Gold build instructions](tasks/g/g3/gold/) to set G3_GOLD_BUILD. Run `python -m unittest tests.test_creation tasks.g.g3.tests.test_engine tasks.g.g3.tests.test_fleet tasks.g.g3.tests.test_generations tasks.g.g3.tests.test_final tasks.g.g3.gold.test_gold` and the [offline acceptance matrix](tasks/g/g3/README.md). The [reduced run archive](rollout/g/g3/) can be checked without Docker using `python rollout/g/g3/verify.py`.

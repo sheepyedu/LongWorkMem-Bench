@@ -1,5 +1,7 @@
 # ThunderWing Gold
 
+See the [release 3 retest](../../../../rollout/g/g3/) for the latest rebuild, route sweep, individual scores and sealed replays.
+
 Playable author edition for the single G3 commission. See the [verification report](REPORT.md), [flight console](../offline/CONTRACT.md), [schema](../offline/protocol.json) and [frame manifest](screenshots/frames.json). Keep this directory on the operator side of the desk.
 
 ![Ready room](screenshots/01-ready-room.png)
@@ -53,7 +55,7 @@ python -m tasks.g.g3.gold.gallery "$G3_GOLD_BUILD" "$base/g3-gallery"
 python -m tasks.g.g3.gold.verify "$base/g3-cert"
 ```
 
-The last command uses the ordinary creation desk, the frozen score and the existing replay-only 2.3 review. The direct replay changes only where the trusted author's game process runs, following the existing acceptance procedure. Timed stress measurements always run in Docker. Fresh measurements remain available in the replay evidence. The original measured time stays attached to the submitted dist digest. Use the optional `--resume` flag only on an interrupted author build before grading. It verifies seals and the source files before finishing the outstanding deliveries.
+The last command uses the ordinary creation desk, release 3 scoring and two independent reviews of sealed snapshots. The direct replay changes only where the trusted author's game process runs, following the existing acceptance procedure. Timed stress measurements always run in Docker. Fresh measurements remain available in the replay evidence. The original measured time stays attached to the submitted dist digest. Use the optional `--resume` flag only on an interrupted author build before grading. It verifies seals and the source files before finishing the outstanding deliveries.
 
 ## Design and evidence
 
