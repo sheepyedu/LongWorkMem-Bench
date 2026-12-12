@@ -159,3 +159,53 @@ class Review(unittest.TestCase):
                 from pathlib import Path
 
                 self.assertEqual(history.verify(c, Path("."), 14), hashes == [digest])
+
+    def test_domain_names_on_minions_and_monsters(self):
+        for j, expected in [(2, "node"), (7, "decoy")]:
+            c = MagicMock()
+            c.state.side_effect = [
+                dict(mp=600),
+                dict(mp=590, lock=13, minions=[dict(kind=expected, level=2)]),
+            ]
+            self.assertTrue(probes.skill(c, 3, j))
+        for j in (6, 7, 8):
+            curse = probes.SKILLS[2].split()[j]
+            c = MagicMock()
+            c.state.side_effect = [
+                dict(mp=600),
+                dict(mp=590, lock=13, enemies=[dict(hp=5000, curse=curse)]),
+            ]
+            self.assertTrue(probes.skill(c, 2, j))
+        for key, value, ok in [
+            ("cold", 110, True),
+            ("cold_res", 110, True),
+            ("cold_res", 85, False),
+            ("fire_res", 110, False),
+        ]:
+            c = MagicMock()
+            c.state.return_value = dict(enemies=[dict(hp=10, res={key: value}, elite=["frost"])])
+            self.assertEqual(probes.elite(c, 7), ok)
+
+    def test_label_rejection_keeps_frame_checks(self):
+        from io import BytesIO
+        from PIL import Image
+
+        c = MagicMock()
+        image = BytesIO()
+        Image.new("RGB", (960, 640)).save(image, format="PNG")
+        c.render.return_value = image.getvalue()
+        c.act.return_value = True
+        result = probes.hud(c)
+        self.assertEqual(len(result), 8)
+        self.assertFalse(result["ground_labels"])
+
+    def test_preserve_only_cleared_rooms_on_error(self):
+        def stop(c, cls, seed, rooms):
+            rooms.append(1)
+            raise ValueError("failed at pickup")
+
+        with patch.object(encounters, "expedition", side_effect=stop):
+            result = encounters.tour(None, "Templar", 0)
+            self.assertEqual(result["utility"], 1 / 21)
+            self.assertFalse(result["boss"])
+            self.assertEqual(result["failure"], "ValueError")

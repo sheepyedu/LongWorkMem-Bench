@@ -194,8 +194,17 @@ def matrix(c):
 
 
 def tour(c, cls, seed):
-    c.start(cls, lab=False, seed=seed)
+    # Keep credit for rooms actually cleared before an unavailable action stops this route.
     completed = []
+    try:
+        boss = expedition(c, cls, seed, completed)
+    except Exception as exc:
+        return dict(rooms=completed, boss=False, utility=len(completed) / 21, failure=type(exc).__name__)
+    return dict(rooms=completed, boss=boss, utility=(len(completed) + int(boss)) / 21)
+
+
+def expedition(c, cls, seed, completed):
+    c.start(cls, lab=False, seed=seed)
     for zone in range(1, 21):
         s = play(c)
         if s["zone"] != zone or not s["enemies"]:
@@ -232,7 +241,7 @@ def tour(c, cls, seed):
             c.step(600, repeat=op("shoot"))
             s = play(c)
             boss = bool(s.get("won") and s["kills"] and s["hp"] > 0 and not s["enemies"])
-    return dict(rooms=completed, boss=boss, utility=(len(completed) + int(boss)) / 21)
+    return boss
 
 
 def build(c, i):

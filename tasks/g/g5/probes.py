@@ -90,9 +90,15 @@ def skill(c, i, j):
     if s["mp"] != before["mp"] - 10 or s["lock"] != (12 if k in ("cadence", "brace", "fan") else 13):
         return False
     if k in ("raise", "clay", "coil", "relay", "echo"):
-        return any(
-            m["kind"] == ("bone" if k == "raise" else k) and m["level"] == 2 for m in s["minions"]
-        )
+        # The orders name the entities as well as the spells. They do not prescribe enum tags.
+        kinds = {
+            "raise": ("bone", "raise"),
+            "clay": ("clay", "guardian"),
+            "coil": ("coil", "node"),
+            "relay": ("relay",),
+            "echo": ("echo", "decoy"),
+        }
+        return any(m.get("kind") in kinds[k] and m.get("level") == 2 for m in s["minions"])
     if k == "blink":
         return (s["x"], s["y"]) == (5, 1)
     if k == "salvage":
@@ -106,7 +112,9 @@ def skill(c, i, j):
         return play(c)["enemies"][0]["hp"] < 5000
     if k in ("cadence", "brace", "flare", "arcchain", "lance", "marrow", "fan"):
         return s["enemies"][0]["hp"] == 5000 - p - (2 * (p // 2) if k == "cadence" else 0)
-    return s["buffs"][k] > 0
+    if k in ("frail", "tarnish", "dusk") and s["enemies"][0].get("curse") == k:
+        return True
+    return (s.get("buffs") or {}).get(k, 0) > 0
 
 
 def swap(c):
@@ -241,10 +249,10 @@ def elite(c, i):
     e = play(c)["enemies"][0]
     if k not in e.get("elite", e.get("elites", [])):
         return False
-    if 5 <= i <= 9:
-        return e["res"][ELEMENTS[i - 5]] >= 100
-    if k == "slate":
-        return e["res"]["physical"] == 60
+    if 5 <= i <= 9 or k == "slate":
+        element = "physical" if k == "slate" else ELEMENTS[i - 5]
+        raw = e["res"].get(element, e["res"].get(element + "_res", 0))
+        return raw == 60 if k == "slate" else raw >= 100
     if k == "fervor":
         return e["damage"] == 20
     if k in ("swift", "thirst", "volley", "leech"):
@@ -376,9 +384,11 @@ def hud(c):
     c.start()
     c.act(spawn(10), strike())
     labelled = np.asarray(Image.open(io.BytesIO(c.render())).convert("RGB")).astype(int)
-    c.act(op("pickup", x=0, y=0))
-    collected = np.asarray(Image.open(io.BytesIO(c.render())).convert("RGB")).astype(int)
-    marks = changes(labelled[:480, :640], collected[:480, :640]) > 60
+    # A rejected pickup only invalidates the label comparison, not the seven other observations.
+    marks = False
+    if not c.act(op("pickup", x=0, y=0), reject=True):
+        collected = np.asarray(Image.open(io.BytesIO(c.render())).convert("RGB")).astype(int)
+        marks = changes(labelled[:480, :640], collected[:480, :640]) > 60
     region = after[496:, :]
     belt = region[:112, 400:560]
     return dict(
