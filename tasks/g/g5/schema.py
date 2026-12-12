@@ -17,11 +17,12 @@ def protocol():
     text = dict(type="string")
     boolean = dict(type="boolean")
     uint = num(0, 4294967295)
-    stats = dict(type="object", additionalProperties={"type": "integer"})
+    ident = dict(type="string", pattern="^[A-Za-z0-9_-]{1,48}$")
+    stats = dict(type="object", additionalProperties=num(-500, 5000))
     digest = dict(type="string", pattern="^[0-9a-fA-F]{16}$")
     action = obj("op", op=text)
     char = obj(
-        id=text,
+        id=ident,
         **{"class": text},
         mode=text,
         difficulty=text,
@@ -30,12 +31,12 @@ def protocol():
         hp=uint,
         mp=uint,
         stats=stats,
-        skills=stats,
+        skills=dict(type="object", additionalProperties=num(0, 40)),
         lab=boolean,
     )
     item = obj(
         "id",
-        id=text,
+        id=ident,
         x=num(0, 9),
         y=num(0, 3),
         w=num(1, 10),
@@ -47,8 +48,8 @@ def protocol():
         stats=stats,
         strength=uint,
         dexterity=uint,
-        rank=uint,
-        durability=uint,
+        rank=num(0, 10000),
+        durability=num(0, 100),
         sockets=num(0, 6),
     )
     save = obj("version payload hash", version=text, payload=obj(), hash=digest)
@@ -58,10 +59,30 @@ def protocol():
         seed=uint,
         char=char,
         items=array(item),
-        frames=array(array(action)),
+        frames=dict(array(array(action)), maxItems=12000),
     )
     state = obj(
-        "tick hp mp hash",
+        "tick hp mp hash max_hp max_mp x y zone kills gold xp lock defense block class id "
+        "room running won items enemies walls",
+        **{"class": text},
+        id=ident,
+        max_hp=uint,
+        max_mp=uint,
+        x=num(0, 19),
+        y=num(0, 11),
+        zone=uint,
+        kills=uint,
+        gold=uint,
+        xp=uint,
+        lock=uint,
+        defense={"type": "integer"},
+        block=num(0, 75),
+        room=text,
+        running=boolean,
+        won=boolean,
+        walls=array(
+            dict(type="array", prefixItems=[num(0, 19), num(0, 11)], minItems=2, maxItems=2)
+        ),
         hash=digest,
         tick=uint,
         hp=uint,
@@ -75,10 +96,10 @@ def protocol():
         "load_save": obj("save", save=save, archive=boolean),
         "export_save": obj(version=text),
         "grant_item": obj("item", item=item),
-        "socket_rune": obj("id rune", id=text, rune=uint),
-        "cube_transmute": obj("recipe id", recipe=text, id=text, cancel=boolean),
+        "socket_rune": obj("id rune", id=ident, rune=num(1, 20)),
+        "cube_transmute": obj("recipe id", recipe=text, id=ident, cancel=boolean),
         "step_ticks": obj("ticks", ticks=num(0, 12000), repeat=action),
-        "issue_actions": obj("actions", actions=array(action)),
+        "issue_actions": obj("actions", actions=dict(array(action), maxItems=4096)),
         "get_state": obj(),
         "replay": obj("replay", replay=tape),
         "render_png": obj("path", path=text),
@@ -90,7 +111,12 @@ def protocol():
         "get_state": obj("state", state=state),
         "replay": obj("hashes state", hashes=array(digest), state=state),
         "stress_dungeon": obj(
-            "ticks updates hits loot hash", ticks=uint, updates=uint, hits=uint, loot=uint, hash=digest
+            "ticks updates hits loot hash",
+            ticks=uint,
+            updates=uint,
+            hits=uint,
+            loot=uint,
+            hash=digest,
         ),
     }
     base = dict(jsonrpc={"const": "2.0"}, id={"type": ["integer", "string"]})

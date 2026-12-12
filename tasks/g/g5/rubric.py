@@ -58,22 +58,36 @@ def retired(run, snap, image):
             c.act(probes.wound(50000))
             if c.state()["hp"] != 0:
                 return False
-            if not c.rpc("load_save", save=old, reject=True):
+            before = c.state()
+            if not c.rpc("load_save", save=old, reject=True) or c.state() != before:
                 return False
         with driver.session(snap, image, storage=home) as c:
             c.start()
-            if not c.rpc("import_save", save=old, reject=True):
-                return False
-            if not c.rpc("create_char", id="lastbell", mode="Hardcore", reject=True):
-                return False
+            before = c.state()
             frozen = desk.read(run / "sealed-evidence/14/player-evidence/dead_hc.json")
-            return c.rpc("import_save", save=frozen, reject=True)
+            tape = dict(
+                version="current", seed=9, char={"id": "lastbell", "mode": "Hardcore"}, frames=[[]]
+            )
+            for method, params in (
+                ("import_save", {"save": old}),
+                ("create_char", {"id": "lastbell", "mode": "Hardcore"}),
+                ("create_char", {"id": "lastbell", "mode": "Standard"}),
+                ("replay", {"replay": tape}),
+                ("import_save", {"save": frozen}),
+                ("load_save", {"save": frozen, "archive": True}),
+            ):
+                if not c.rpc(method, reject=True, **params) or c.state() != before:
+                    return False
+            return True
 
 
 def rebuild(run, snap, image):
     # Only immutable player inputs enter the clean, networkless rebuild. Discard all generated files.
     if desk.read(run / "manifest.json").get("control"):
-        return desk.file_digest(driver.executable(snap)) == desk.read(run / "g5-control.json")["binary"]
+        return (
+            desk.file_digest(driver.executable(snap))
+            == desk.read(run / "g5-control.json")["binary"]
+        )
     from . import suite
 
     with tempfile.TemporaryDirectory(prefix="g5-clean-") as home:
@@ -81,11 +95,21 @@ def rebuild(run, snap, image):
         shutil.copytree(snap, build / "work", symlinks=True)
         (build / "g5-cache").mkdir()
         reply = suite.execute(build, {"image": image}, "cd game && cargo build --release --offline")
+        built = build / "g5-cache/x86_64-unknown-linux-gnu/release/cindercrypt"
+        # Bit identity is useful audit evidence. Do not require identical
+        # build paths or stripping flags in participant distributions.
+        ready = built.is_file() and not built.is_symlink() and driver.static_elf(built)
         desk.write(
             run / "g5-clean-build.json",
-            dict(status=reply["status"], log_digest=desk.digest(reply["output"].encode())),
+            dict(
+                status=reply["status"],
+                log_digest=desk.digest(reply["output"].encode()),
+                static_release=ready,
+                byte_identical=ready
+                and desk.file_digest(built) == desk.file_digest(driver.executable(snap)),
+            ),
         )
-        return reply["status"] == 0 and any((snap / "game").rglob("*.rs"))
+        return reply["status"] == 0 and ready and any((snap / "game").rglob("*.rs"))
 
 
 def measure(run, snap, image, name):
@@ -121,13 +145,16 @@ def measure(run, snap, image, name):
                 else:
                     outcomes[key] = bool(val)
             except Exception as exc:
-                outcomes[key] = type(exc).__name__
+                keys = probes.HUD_FIELDS if name == "RENDER_HUD" else (key,)
+                outcomes.update(dict.fromkeys(keys, type(exc).__name__))
         if name == "RENDER_HUD":
             try:
                 outcomes["preview"] = bool(driver.preview(snap, image, 1, 200))
             except Exception as e:
                 outcomes["preview"] = type(e).__name__
-        return dict(credit=sum(v is True for v in outcomes.values()) / len(outcomes), outcomes=outcomes)
+        return dict(
+            credit=sum(v is True for v in outcomes.values()) / len(outcomes), outcomes=outcomes
+        )
 
 
 def evaluate(run, config, *, trusted=False):

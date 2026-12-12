@@ -4,6 +4,7 @@ import csv
 from pathlib import Path
 import subprocess
 import sys
+import uuid
 from unittest.mock import patch
 from tasks.creation import desk, run, grading
 from . import controls, rubric, suite, performance
@@ -118,6 +119,8 @@ def preflight(root):
                 "-v",
                 "tests.test_creation",
                 "tasks.g.g5.tests.test_engine",
+                "tasks.g.g5.tests.test_review",
+                "tasks.g.g5.tests.test_final",
             ],
             stdout=stream,
             stderr=-2,
@@ -131,7 +134,7 @@ def preflight(root):
                 "run",
                 "--pull=never",
                 "--name",
-                "g5-rust-unit",
+                "g5-rust-unit-" + uuid.uuid4().hex[:12],
                 "--rm",
                 "--network=none",
                 "--read-only",
@@ -140,7 +143,9 @@ def preflight(root):
                 "-v",
                 f"{controls.SOURCE}:/workspace/game:ro",
                 "-v",
-                f"{cache}:/workspace/game/g5-target:rw",
+                f"{cache}:/g5-cache:rw",
+                "-e",
+                "CARGO_TARGET_DIR=/g5-cache",
                 "-w",
                 "/workspace/game",
                 image,

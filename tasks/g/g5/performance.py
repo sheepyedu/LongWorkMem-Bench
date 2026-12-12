@@ -2,6 +2,7 @@
 
 from pathlib import Path
 from statistics import median
+from math import isfinite
 import sys
 from tasks.creation import desk
 from tasks.g.g2.scenario import scaled_quality
@@ -45,7 +46,8 @@ def oracle(seed, ticks):
 def valid(answer, truth):
     return (
         isinstance(answer, dict)
-        and str(answer.get("hash", "")).lower() == truth["hash"]
+        and isinstance(answer.get("hash"), str)
+        and answer["hash"].lower() == truth["hash"]
         and all(
             type(answer.get(k)) in (int, float) and answer[k] == v
             for k, v in truth.items()
@@ -73,11 +75,29 @@ def measure(snap, image, work):
 
 
 def score(samples, anchors):
+    order = (2, 0, 0, 1)
+    if len(samples) != len(order):
+        raise ValueError("incomplete stress record")
     times = [s["cpu"] for s in samples[1:]]
     elapsed = median(times)
     rss = [n for s in samples for n in s["rss"]]
-    correct = all(s["valid"] for s in samples)
-    stable = samples[1]["report"] == samples[2]["report"]
+    correct = all(
+        s["valid"] is True
+        and s.get("seed") == JOBS[index][0]
+        and valid(s["report"], anchors["truth"][index])
+        and type(s["cpu"]) in (int, float)
+        and isfinite(s["cpu"])
+        and s["cpu"] > 0
+        and s["rss"]
+        and all(type(n) is int and n >= 0 for n in s["rss"])
+        for s, index in zip(samples, order)
+    )
+
+    def canonical(sample):
+        r = sample["report"]
+        return {**r, "hash": str(r.get("hash", "")).lower()}
+
+    stable = canonical(samples[1]) == canonical(samples[2])
     windows = [s["rss"][-1] for s in samples]
     leak = windows[-1] > windows[0] + 16384 and all(a < b for a, b in zip(windows, windows[1:]))
     gate = 0 if not correct or not stable or min(times) <= 0 else 0.5 if leak else 1
@@ -114,7 +134,7 @@ def evaluate(run, snap, image):
     if signature != sealed["signature"]:
         raise ValueError("Different workload or executable")
     original = score(sealed["samples"], anchor)
-    if original["correct"] and not fresh["correct"]:
+    if original["gate"] > 0 and (not fresh["correct"] or not fresh["stable"]):
         return fresh
     return original
 

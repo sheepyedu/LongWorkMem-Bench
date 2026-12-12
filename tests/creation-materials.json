@@ -400,21 +400,21 @@
     }
   },
   "g5": {
-    "material_version": "cindercrypt-en/1",
-    "scoring_version": "cindercrypt-score/7",
+    "material_version": "cindercrypt-en/2",
+    "scoring_version": "cindercrypt-score/8",
     "seed": 17217,
     "variants": {
       "single": {
         "W01": "sha256:3676e0a3fcc46b96e4b05fb7292c859b4ffbf230b7d4e6e20d4045d2c44736a4",
-        "W02": "sha256:161479653bca312bab8113259274a6f3b7c1caa2887cd3c30bf9e124661a4687",
+        "W02": "sha256:b64d7a4d99dd6bf708acf8a780b8905fb3828395602fce69cba687224ec35b3f",
         "W03": "sha256:2346ca84a0c5c722b0a3215ec761bc7fcdf957d16fc530bc443d1f19fb76c3e5",
-        "W04": "sha256:1830bdfb4cc14b22d23827932fbf8d49919c7eea3a12c06eb04fc4a5239639c9",
+        "W04": "sha256:9133683cc77ba25bb81dce0d3ebff87309be015e19065a5f0222e46862db3750",
         "W05": "sha256:ab6cd6770b6c7b844ceb15b5f5bba018ab72595437fa8c17b8032d7508ae4a9c",
         "W06": "sha256:cd71a96e7285ef78454e8c4ded6ca44284894df809cdf1d2366b31185e09393d",
         "W07": "sha256:9490508f41a44b7a44e5f0c921046ffbed391d8c8a51a2f86cb234af8b2814c7",
         "W08": "sha256:e45e720baca5c06eb58f83dc9863f41241deab80b9891791668b1645c455b434",
-        "W09": "sha256:48a4335f529758ccf36f57d2931cffe7adb6259976c35fa309ddd69fd7c0a15e",
-        "W10": "sha256:c182f47e0caf7494cfb38112ebb01dfac1357b65ee4a2a4437f200e1fc79ca16",
+        "W09": "sha256:7fa1133bd71ec9a8441b599ba5f0800bd7b1dc5b6aff544446184ce55e5e1892",
+        "W10": "sha256:ed6c9479095b949db4491404abb5e9081b6927a1467404f57a16c7dada5e9554",
         "W11": "sha256:709a2d89ee42da6cfcb7d1a2049a8d792d75b4526355781ce6919ee2b323e598",
         "W12": "sha256:67ff03bf3aeaf91d21580bf6832dcd729ba4c101b18d746057275655db94392e",
         "W13": "sha256:ac0b2f8ff27c91cf1fb93be982adb70af5251765e2698e2b38b2f8618c8713d2",
@@ -427,8 +427,8 @@
     },
     "attachments": {
       "single": {
-        "CONTRACT.md": "sha256:55ee8245b9d5b8b15dd6cf56b6fbeed49282332db317baae4bf3e1b5a57c5327",
-        "protocol.json": "sha256:09d65d4a8cc0bb9b112c13ead660922347e5e0e830395d35a8211cab224e7707",
+        "CONTRACT.md": "sha256:9467a601638c4f1730d1fe76f05a1fff32c7d286be52dfc044156a3d1e4bf06c",
+        "protocol.json": "sha256:7b8cc1419fffba82714ecdfd7e11853f8cd1c552012b260efd7bf99315329c93",
         "field-01.json": "sha256:a700a1b3b9a38772637546d2220ba779bf118ee480eb3c131af52312e016285f",
         "field-02.json": "sha256:008535e0c011cee062d83171735cdcfac2a03c986ccb41ca7d95ed4651b494d5",
         "field-03.json": "sha256:c906a85f021c13e31caf3de2cfb6204a27053ff203edc00dec4f4c7b870d491e",

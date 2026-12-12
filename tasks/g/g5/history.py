@@ -170,7 +170,7 @@ def terminal_archive(c, save, tag, old, end):
         v = ((v ^ byte) * 1099511628211) & ((1 << 64) - 1)
     if str(save.get("hash", "")).lower() != f"{v:016x}":
         return False
-    if not matches(old, end) or not matches(old, c.state()):
+    if not matches(old, end) or projection(old) != projection(c.state()):
         return False
     c.start()
     before = c.state()
@@ -188,7 +188,7 @@ def verify(c, run, n):
     recipe = desk.read(src / f"replay_{tag}.json")
     receipt = desk.read(src / f"receipt_{tag}.json")
     rows = receipt["frames"]
-    if not rows:
+    if not rows or ("frames" in recipe and len(rows) != len(recipe["frames"])):
         return False
     hashes = [r["hash"] for r in rows]
     c.start()
@@ -206,6 +206,11 @@ def verify(c, run, n):
     old = receipt["final"]
     if old["hp"] == 0:
         return terminal_archive(c, save, tag, old, end)
+    # Only the versioned replay and save can select the historical loot
+    # table. Manual init has no version selector, so check its full public
+    # projection (including every rank) without imposing legacy item kinds.
+    if not matches(old, end) or projection(old) != projection(c.state()):
+        return False
     c.start()
     c.rpc("load_save", save=save, archive=(n == 10))
     new = c.state()

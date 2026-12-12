@@ -19,7 +19,7 @@ def copy_closed(source, target):
         m["material_version"],
         m["scoring_version"],
         m["sealed"],
-    ) != ("g5", "complete", suite.MATERIAL, "cindercrypt-score/1", 18):
+    ) != ("g5", "complete", "cindercrypt-en/1", "cindercrypt-score/1", 18):
         raise ValueError("Expected a complete G5 score/1 record")
     desk.verify(source, m)
 

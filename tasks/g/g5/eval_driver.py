@@ -44,7 +44,10 @@ def number(s):
 def decode(data):
     try:
         value = json.loads(
-            data.decode("utf-8-sig"), parse_constant=number, parse_float=number, object_pairs_hook=clean
+            data.decode("utf-8-sig"),
+            parse_constant=number,
+            parse_float=number,
+            object_pairs_hook=clean,
         )
         if not isinstance(value, dict):
             raise ValueError("not an object")
@@ -91,6 +94,7 @@ class Pipe:
         self.buffer = bytearray()
         self.err = bytearray()
         self.calls = 0
+        self.meter = False
         self.desynced = False
         self.deadline = time.monotonic() + 510
         for fp in (proc.stdin, proc.stdout, proc.stderr):
@@ -161,8 +165,20 @@ class Pipe:
         if self.meter:
             self.sample = packet["sample"]
             packet = decode(packet["response"].encode("utf8"))
-        if packet.get("id", tag) not in (tag, str(tag)) or packet.get("jsonrpc", "2.0") != "2.0":
+        echo = packet.get("id")
+        if (
+            type(echo) not in (int, str)
+            or echo not in (tag, str(tag))
+            or packet.get("jsonrpc", "2.0") != "2.0"
+        ):
+            self.desynced = True
             raise Fault("response mismatch")
+        # Tolerate a null companion field but never count a contradictory
+        # success/error pair as a demonstrated refusal.
+        if packet.get("error") is not None and packet.get("result") is not None:
+            raise Fault("ambiguous response")
+        if not any(k in packet for k in ("result", "ok")) and packet.get("error") is None:
+            raise Fault("empty response")
         error = packet.get("error") is not None or packet.get("ok") is False
         out = packet.get("result", packet)
         if isinstance(out, dict) and out.get("ok") is False:
@@ -184,7 +200,28 @@ class Pipe:
         state = packet.get("state", packet)
         if not isinstance(state, dict):
             raise Fault("bad state")
-        return normalize(state)
+        state = normalize(state)
+        for k in (
+            "hp",
+            "mp",
+            "tick",
+            "x",
+            "y",
+            "max_hp",
+            "max_mp",
+            "zone",
+            "gold",
+            "kills",
+            "xp",
+            "lock",
+            "block",
+            "defense",
+        ):
+            if k in state and (type(state[k]) not in (int, float) or int(state[k]) != state[k]):
+                raise Fault("non-integer state field")
+            if k in state:
+                state[k] = int(state[k])
+        return state
 
     def start(self, cls="Templar", *, seed=17217, lab=True, **params):
         self.rpc("init", seed=seed, timeout=15)

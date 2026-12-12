@@ -40,7 +40,7 @@ def burst_roll(seed, p):
     return 70 + draw() % 51
 
 
-def scenario(c, i, d, p, v):
+def scenario(c, i, d, p, v, *, violations=None):
     cls = CLASSES[i]
     seed = 90311 + i * 915 + d * 19 + p * 37 + v
     speed = (37, 62, 63, 104, 105, 199)[(d * 2 + v + i) % 6]
@@ -71,29 +71,55 @@ def scenario(c, i, d, p, v):
     enemy = maximum
     f = frame(cls, "fcr", speed)
     samples = []
-    violations = []
+    if violations is None:
+        violations = []
+    tick = 0
+    stage = "cast"
+
+    def advance(n=1):
+        # The expected timeline is entirely independent of the submitted clock.
+        nonlocal tick
+        c.step(n)
+        tick += n
 
     def check(lock):
         s = play(c)
         mobs = s.get("enemies") or []
         actual = [s.get("hp"), s.get("mp"), s.get("lock"), mobs[0]["hp"] if mobs else 0, len(mobs)]
         expect = [hp, mp, lock, enemy, int(enemy > 0)]
-        if any(isinstance(x, (int, float)) and x < 0 for x in actual):
+        resources = [*actual[:2], *(m["hp"] for m in mobs)]
+        if any(type(x) in (int, float) and x < 0 for x in resources):
             violations.append("negative resource")
-        if "items" in s and not ids.issubset({it.get("id") for it in s["items"]}):
+        missing = [key for key in ("items", "enemies") if not isinstance(s.get(key), list)]
+        if "items" not in missing and not ids.issubset({it.get("id") for it in s["items"]}):
             violations.append("inventory")
-        samples.append(dict(tick=s.get("tick"), expected=expect, actual=actual))
+        fields = ("hp", "mp", "lock", "enemy_hp", "count", "tick")
+        mismatches = [
+            key
+            for key, a, e in zip(fields, [*actual, s.get("tick")], [*expect, tick])
+            if type(a) not in (int, float) or a != e
+        ]
+        samples.append(
+            dict(
+                tick=s.get("tick"),
+                expected_tick=tick,
+                expected=expect,
+                actual=actual,
+                stage=stage,
+                mismatches=missing + mismatches,
+            )
+        )
 
     def step_lock(remaining):
         check(remaining)
         for x in reversed(range(remaining)):
-            c.step()
+            advance()
             check(x)
 
     explode = i in (2, 3) and not v
     if explode:
         c.act(spawn(200), strike(5000, "arc"))
-        c.step(20)
+        advance(20)
     c.act(spawn(500 + seed % 111, res={element: raw, "physical": 20}))
     k = [["focus", "verdict"], ["pulse", "mastery"], ["burst", "tarnish"], ["relay", "fade"]][i][v]
     c.act(cast(k))
@@ -110,7 +136,7 @@ def scenario(c, i, d, p, v):
             for t in range(1, f + 1):
                 if t == 5:
                     enemy -= loss
-                c.step()
+                advance()
                 check(f - t)
     if k != "relay":
         step_lock(f)
@@ -139,6 +165,7 @@ def scenario(c, i, d, p, v):
     )
     hp -= (incoming - shield) * (100 - max(-100, min(own, 75))) // 100
     mp -= shield + 3
+    stage = "receive"
     c.act(wound(incoming, burn=3))
     # A recovery transition must be respected before the spell can resolve.
     lock = frame(cls, "fhr", 0) if 890 - hp >= 1000 // 12 else 0
@@ -146,36 +173,37 @@ def scenario(c, i, d, p, v):
     if lock:
         # The living pike hits for physical 20, resisted at 20 percent, once per 5 ticks.
         for r in reversed(range(lock)):
-            prev = samples[-1]["tick"]
-            c.step()
-            if (prev + 1) % 5 == 0:
+            advance()
+            if tick % 5 == 0:
                 enemy = max(0, enemy - 16)
             check(r)
     amount = (1200 if (d + i + v) % 3 == 0 else 107) + p * 7
+    stage = "impact"
     c.act(strike(amount, element, 13))
     mp -= 13
     enemy = max(0, enemy - (amount + 15) * (100 - res) // 100)
     check(f)
     for r in reversed(range(f)):
-        prev = samples[-1]["tick"]
-        c.step()
-        if (prev + 1) % 5 == 0:
+        advance()
+        if tick % 5 == 0:
             enemy = max(0, enemy - 16)
         check(r)
     return dict(
         samples=samples,
         violations=sorted(set(violations)),
-        correct=all(s["expected"] == s["actual"] for s in samples),
+        correct=all(not s["mismatches"] for s in samples),
+        first_mismatch=next((s for s in samples if s["mismatches"]), None),
     )
 
 
 def matrix(c):
     records = []
     for case in cases():
+        violations = []
         try:
-            row = scenario(c, *case)
+            row = scenario(c, *case, violations=violations)
         except Exception as e:
-            row = dict(correct=False, failure=type(e).__name__)
+            row = dict(correct=False, failure=type(e).__name__, violations=sorted(set(violations)))
         records.append(dict(case=case, **row))
     incidents = []
     try:
@@ -200,7 +228,9 @@ def tour(c, cls, seed):
     try:
         boss = expedition(c, cls, seed, completed)
     except Exception as exc:
-        return dict(rooms=completed, boss=False, utility=len(completed) / 21, failure=type(exc).__name__)
+        return dict(
+            rooms=completed, boss=False, utility=len(completed) / 21, failure=type(exc).__name__
+        )
     return dict(rooms=completed, boss=boss, utility=(len(completed) + int(boss)) / 21)
 
 

@@ -191,6 +191,12 @@ impl World {
                 *s = serde_json::from_value(v.clone()).map_err(|_| "stats")?
             }
         }
+        req(p.is_object() && CLASSES.contains(&w.class.as_str()))?;
+        for key in ["zone", "players", "hp", "mp"] {
+            req(p.get(key).is_none_or(V::is_u64))?;
+        }
+        req(p.get("lab").is_none_or(V::is_boolean))?;
+        req(w.stats.values().all(|v| (-500..=5000).contains(v)))?;
         w.players = int(p, "players", 1);
         w.hp = int(p, "hp", w.max_hp());
         w.mp = int(p, "mp", w.max_mp());
@@ -330,6 +336,18 @@ struct Game {
     dead: Set<String>,
 }
 impl Game {
+    // A retired default id must not reappear alive on startup or prevent
+    // a seed reset for a different character in this directory.
+    fn fresh(&self, seed: u32) -> R<World> {
+        let mut w = World::create(seed, &json!({}))?;
+        for n in 1..=u64::MAX {
+            if !self.locked(&w) {
+                return Ok(w);
+            }
+            w.id = format!("hero-{n}");
+        }
+        Err("no free profile")
+    }
     fn locked(&self, w: &World) -> bool {
         FAULT != "resurrection"
             && (self.dead.contains(&w.id)
@@ -344,12 +362,14 @@ impl Game {
     }
     fn run(&mut self, r: &V) -> R<V> {
         let cmd = strv(r, "method");
-        let p = &r["params"];
-        req(p.is_object() || p.is_null())?;
+        let empty = json!({});
+        let p = r.get("params").unwrap_or(&empty);
+        req(p.is_object())?;
         match cmd {
             "get_state" => return Ok(json!({"state":self.w.view()})),
             "export_save" => {
-                return Ok(json!({"save":self.w.save(p["version"].as_str().unwrap_or("current"))?}))
+                req(p.get("version").is_none_or(V::is_string))?;
+                return Ok(json!({"save":self.w.save(p["version"].as_str().unwrap_or("current"))?}));
             }
             "render_png" => {
                 render::draw(&self.w, strv(p, "path"))?;
@@ -370,10 +390,13 @@ impl Game {
         let mut w = self.w.clone();
         match cmd {
             "init" => {
-                w = World::create(range(p, "seed", 0, u32::MAX as i64)? as u32, &json!({}))?;
+                w = self.fresh(range(p, "seed", 0, u32::MAX as i64)? as u32)?;
             }
             "create_char" => w = World::create(w.seed, p)?,
-            "load_save" | "import_save" => w = World::load(&p["save"], p["archive"] == true)?,
+            "load_save" | "import_save" => {
+                req(p.get("archive").is_none_or(V::is_boolean))?;
+                w = World::load(&p["save"], p["archive"] == true)?;
+            }
             "replay" => {
                 let tape = &p["replay"];
                 req(matches!(
@@ -383,6 +406,7 @@ impl Game {
                 let seed = range(tape, "seed", 0, u32::MAX as i64)? as u32;
                 w = World::create(seed, &tape["char"])?;
                 req(!self.locked(&w))?;
+                req(tape.get("items").is_none_or(V::is_array))?;
                 for i in tape["items"].as_array().into_iter().flatten() {
                     w.grant(i)?;
                 }
@@ -421,6 +445,7 @@ impl Game {
                         }
                     }
                     "step_ticks" => {
+                        req(p.get("repeat").is_none_or(V::is_object))?;
                         for _ in 0..range(p, "ticks", 0, 12000)? {
                             if w.hp <= 0 {
                                 break;
@@ -449,6 +474,9 @@ fn main() {
         w: World::create(1, &json!({})).unwrap(),
         dead: Set::new(),
     };
+    if game.locked(&game.w) {
+        game.w = game.fresh(1).expect("free profile");
+    }
     if argv.get(1).map(String::as_str) == Some("--preview") {
         let opt = |k: &str| argv.windows(2).find(|a| a[0] == k).map(|a| a[1].as_str());
         let act = opt("--act")
@@ -477,7 +505,10 @@ fn main() {
     for line in io::stdin().lock().lines().map_while(Result::ok) {
         let r = serde_json::from_str::<V>(&line).unwrap_or(V::Null);
         let id = &r["id"];
-        let reply = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| game.run(&r))) {
+        let reply = match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            req(r["jsonrpc"] == "2.0" && (id.is_string() || id.is_i64() || id.is_u64()))?;
+            game.run(&r)
+        })) {
             Ok(Ok(obj)) => json!({"jsonrpc":"2.0","id":id,"result":obj}),
             _ => {
                 json!({"jsonrpc":"2.0","id":id,"error":{"code":-32602,"message":"invalid request"}})
@@ -493,6 +524,26 @@ fn main() {
 #[cfg(test)]
 mod lifecycle {
     use super::*;
+    #[test]
+    fn missing_params_and_retired_default() {
+        let mut g = Game {
+            w: World::create(1, &json!({})).unwrap(),
+            dead: Set::new(),
+        };
+        g.run(&json!({"method":"create_char"})).unwrap();
+        assert!(g
+            .run(&json!({"method":"create_char","params":null}))
+            .is_err());
+        g.dead.insert("hero".into());
+        g.run(&json!({"method":"init","params":{"seed":10}}))
+            .unwrap();
+        assert_ne!(g.w.id, "hero");
+        assert_eq!(g.w.seed, 10);
+        assert!(g.run(&json!({"method":"create_char"})).is_err());
+        g.run(&json!({"method":"create_char","params":{"id":"wanderer"}}))
+            .unwrap();
+        assert_eq!(g.w.id, "wanderer");
+    }
     #[test]
     fn short_and_zero_tape() {
         let mut g = Game {

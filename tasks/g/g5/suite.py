@@ -10,6 +10,7 @@ from .tickets import OFFLINE, attachments, ticket
 
 __all__ = ["MATERIAL", "SCORING", "control", "evaluate", "windows", "ticket"]
 IMAGE = "g5-cindercrypt:1"
+REPLAY_MATERIALS = ("cindercrypt-en/1",)
 VARIANTS = ("single",)
 WRITABLE = ("game", "dist")
 PRIVATE_MARKERS = (

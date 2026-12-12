@@ -113,7 +113,18 @@ def wires(build, image):
             )
             assert c.rpc("replay", replay=tape, reject=True)
             assert c.state() == before
-    return dict(rejected_wire=5, invalid_actions=3, cross_process_retirement=True)
+    with tempfile.TemporaryDirectory(prefix="g5-default-") as home:
+        with d.session(build, image, storage=home) as c:
+            c.start(mode="Hardcore")
+            c.act({"op": "receive", "element": "arc", "amount": 100000})
+            assert c.state()["hp"] == 0
+        with d.session(build, image, storage=home) as c:
+            assert c.state()["id"] != "hero"
+            c.rpc("init", seed=72)
+            assert c.rpc("create_char", reject=True)
+            c.rpc("create_char", id="second")
+            assert c.state()["id"] == "second"
+    return dict(rejected_wire=5, invalid_actions=3, cross_process_retirement=True, retired_default=True)
 
 
 def soak(build, image):

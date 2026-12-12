@@ -80,7 +80,10 @@ class Contract(unittest.TestCase):
         with scratch() as tmp:
             root = Path(tmp) / "g5-run"
             m = run.prepare(root, "g5", dict(mode="progressive"), dict(harness="manual"))
-            with patch.object(desk, "image_id", return_value="fake"), patch.object(suite, "capture"):
+            with (
+                patch.object(desk, "image_id", return_value="fake"),
+                patch.object(suite, "capture"),
+            ):
                 for n in range(1, 19):
                     prompt = desk.release(root, m)
                     data = {
@@ -130,7 +133,8 @@ class Contract(unittest.TestCase):
                     checks = list(rubric.evaluate(root, {"image": "fake"}))
                 self.assertTrue(all(r.window == f"W{n:02}" for r in checks))
                 self.assertEqual(
-                    [a.args[-1] for a in judge.call_args_list], [k for w, k, *_ in rubric.ROWS if w == n]
+                    [a.args[-1] for a in judge.call_args_list],
+                    [k for w, k, *_ in rubric.ROWS if w == n],
                 )
         earliest = {
             "4CLASSES_36": 6,
@@ -161,11 +165,20 @@ class Contract(unittest.TestCase):
         for j, (seed, n) in enumerate(performance.JOBS):
             self.assertEqual(performance.oracle(seed, n), a["truth"][j])
         for key, credit in (("base", 0), ("ref", 0.85), ("ceil", 1)):
-            rows = [dict(valid=True, cpu=a[key], rss=[1200], report=dict(hash="ab")) for _ in range(4)]
+            rows = [
+                dict(
+                    valid=True,
+                    cpu=a[key],
+                    rss=[1200],
+                    seed=performance.JOBS[i][0],
+                    report=dict(a["truth"][i]),
+                )
+                for i in (2, 0, 0, 1)
+            ]
             self.assertAlmostEqual(performance.score(rows, a)["credit"], credit)
             rows[2]["report"]["hash"] = "ac"
             self.assertEqual(performance.score(rows, a)["credit"], 0)
-            rows[2]["report"]["hash"] = "ab"
+            rows[2]["report"]["hash"] = a["truth"][0]["hash"]
             rows[2]["valid"] = False
             self.assertEqual(performance.score(rows, a)["credit"], 0)
         self.assertFalse(performance.valid({"ticks": 7500, "hash": "0" * 16}, a["truth"][0]))
@@ -230,7 +243,9 @@ for line in sys.stdin:print('{"jsonrpc":"2.0","id":1,"result":{"hashes":[],"stat
 
 
 def smoke(path):
-    m = run.prepare(path, "g5", dict(mode="progressive"), dict(harness="manual"), resolve_image=True)
+    m = run.prepare(
+        path, "g5", dict(mode="progressive"), dict(harness="manual"), resolve_image=True
+    )
     desk.release(path, m)
     live.confirm_release(path, m)
     cmd = r"""set -eu

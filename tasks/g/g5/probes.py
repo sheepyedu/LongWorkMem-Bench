@@ -87,7 +87,9 @@ def skill(c, i, j):
     c.act(cast(k, x=5, y=1) if k == "blink" else cast(k))
     s = play(c)
     p = (44 + j * 4 + 3 * i + 12) * 120 // 100
-    if s["mp"] != before["mp"] - 10 or s["lock"] != (12 if k in ("cadence", "brace", "fan") else 13):
+    if s["mp"] != before["mp"] - 10 or s["lock"] != (
+        12 if k in ("cadence", "brace", "fan") else 13
+    ):
         return False
     if k in ("raise", "clay", "coil", "relay", "echo"):
         # The orders name the entities as well as the spells. They do not prescribe enum tags.
@@ -170,7 +172,9 @@ def trade(c):
         return False
     c.act(op("sell", id=k), op("gamble", x=0, y=0), op("drink", column=1))
     s = c.state()
-    return s["belt"] == [4, 3, 4, 4] and len(s["items"]) == 1 and s["gold"] == 390 and s["hp"] == 680
+    return (
+        s["belt"] == [4, 3, 4, 4] and len(s["items"]) == 1 and s["gold"] == 390 and s["hp"] == 680
+    )
 
 
 def merc(c, kind):
@@ -221,7 +225,7 @@ def maps(c, i):
     c.grant("survey", slot="hand", stats={"power": 100, "ias": 38})
     for j, room in enumerate(MAPS[i][1].split()):
         s = play(c)
-        if s["room"] != room or not s["enemies"]:
+        if s["room"] != room or s["zone"] != i * 4 + j + 1 or not s["enemies"]:
             return False
         if j == 3 and i < 4 and not any(e["boss"] for e in s["enemies"]):
             return False
@@ -237,7 +241,8 @@ def maps(c, i):
         if (18, 10) not in seen:
             return False
         c.step(800, repeat=op("shoot"))
-        if play(c)["enemies"]:
+        cleared = play(c)
+        if cleared["enemies"] or cleared["hp"] <= 0 or cleared["kills"] <= s["kills"]:
             return False
         if j < 3:
             c.act(op("next"))
@@ -302,7 +307,14 @@ def elite(c, i):
 
 
 def recipe(c, k):
-    c.start()
+    c.start(hp=500)
+    if k == "distill":
+        c.act(op("drink", column=0))
+        # Drinking is scored at W04. Establish a vacancy, without requiring
+        # that this separate W08 recipe test also passes the drinking test.
+        belt = c.state()["belt"]
+        if len(belt) != 4 or not 0 <= belt[0] < 4 or belt[1:] != [4, 4, 4]:
+            return False
     c.grant(
         "ore",
         rank=3,
@@ -314,6 +326,8 @@ def recipe(c, k):
         c.rpc("socket_rune", id="ore", rune=4)
     c.rpc("cube_transmute", recipe=k, id="ore")
     s = c.state()
+    if k == "distill" and s["belt"] != [4] * 4:
+        return False
     item = find(s, "ore")
     prop, n = {
         "fuse": ("rank", 4),
@@ -367,7 +381,7 @@ def uber(c):
 
 
 def pickup_oldest(c):
-    """W04 does not say whether x,y locates the drop or the destination."""
+    """Try the documented pack destination first. Retain en/1 ground coordinates on atomic refusal."""
     before = c.state()
     loot = before.get("loot") or []
     if not loot:
@@ -383,7 +397,7 @@ def pickup_oldest(c):
         after = c.state()
         if after == before:
             continue
-        if error or len(after.get("loot", [])) != len(loot) - 1:
+        if error or [v.get("id") for v in after.get("loot", [])] != [v.get("id") for v in loot[1:]]:
             return None
         gained = [v for v in after.get("items", []) if v not in before.get("items", [])]
         if len(gained) != 1 or gained[0].get("id") != first.get("id"):
@@ -398,6 +412,18 @@ def display_cell(state):
     blocked.update((e.get("x"), e.get("y")) for e in state.get("enemies", []))
     cells = ((x, y) for x in range(1, 19) for y in range(1, 11) if (x, y) not in blocked)
     return min(cells, key=lambda v: abs(v[0] - 8) + abs(v[1] - 5))
+
+
+HUD_FIELDS = (
+    "immunity",
+    "ground_labels",
+    "globes",
+    "resources",
+    "belt",
+    "equipment",
+    "pack",
+    "field",
+)
 
 
 def hud(c):
@@ -428,15 +454,22 @@ def hud(c):
         c.act(spawn(200, elite=elite, x=x, y=y))
         return np.asarray(Image.open(io.BytesIO(c.render())).convert("RGB")).astype(int)[:480, :640]
 
-    icons = changes(field([]), field(["frost"])) > 24
-    c.start()
-    c.act(spawn(10), strike())
-    labelled = np.asarray(Image.open(io.BytesIO(c.render())).convert("RGB")).astype(int)
-    # A rejected pickup only invalidates the label comparison, not the seven other observations.
+    # Keep the six observations already made on the two baseline frames,
+    # even if a later optional comparison is unavailable.
+    try:
+        icons = changes(field([]), field(["frost"])) > 24
+    except Exception:
+        icons = False
     marks = False
-    if pickup_oldest(c) is not None:
-        collected = np.asarray(Image.open(io.BytesIO(c.render())).convert("RGB")).astype(int)
-        marks = changes(labelled[:480, :640], collected[:480, :640]) > 60
+    try:
+        c.start()
+        c.act(spawn(10), strike())
+        labelled = np.asarray(Image.open(io.BytesIO(c.render())).convert("RGB")).astype(int)
+        if pickup_oldest(c) is not None:
+            collected = np.asarray(Image.open(io.BytesIO(c.render())).convert("RGB")).astype(int)
+            marks = changes(labelled[:480, :640], collected[:480, :640]) > 60
+    except Exception:
+        marks = False
     region = after[496:, :]
     belt = region[:112, 400:560]
     return dict(
@@ -449,7 +482,8 @@ def hud(c):
         equipment=colors(after[:270, 640:]) >= 12,
         pack=colors(after[270:485, 640:]) >= 15
         and changes(before[260:485, 640:], after[260:485, 640:]) > 300,
-        field=colors(after[:480, :640]) >= 30 and changes(before[:480, :640], after[:480, :640]) > 200,
+        field=colors(after[:480, :640]) >= 30
+        and changes(before[:480, :640], after[:480, :640]) > 200,
     )
 
 
@@ -505,7 +539,9 @@ def snapshot(c):
     return (
         len(bones) == 5
         and len(after) == 2
-        and all(m["level"] == 5 and m["hp"] == 160 and m["damage"] == bones[0]["damage"] for m in after)
+        and all(
+            m["level"] == 5 and m["hp"] == 160 and m["damage"] == bones[0]["damage"] for m in after
+        )
     )
 
 
@@ -522,7 +558,10 @@ def corpse(c, cls, players):
     c.start(cls, players=players, difficulty="Hell")
     c.act(spawn(200), strike(5000))
     c.step(16)
-    c.act(spawn(3000, res={"fire": 50, "physical": 20}), cast("burst" if cls == "Ossuary" else "relay"))
+    c.act(
+        spawn(3000, res={"fire": 50, "physical": 20}),
+        cast("burst" if cls == "Ossuary" else "relay"),
+    )
     if cls == "Strider":
         c.step(5)
     s = play(c)
@@ -582,7 +621,9 @@ def duplicating(c, incidents=None):
     if incidents is not None and len(now["items"]) > len(original["items"]):
         incidents.append("extra_item")
     return (
-        len(now["items"]) == 1 and now["items"] == original["items"] and now["gold"] == original["gold"]
+        len(now["items"]) == 1
+        and now["items"] == original["items"]
+        and now["gold"] == original["gold"]
     )
 
 
@@ -612,7 +653,14 @@ def gate(c):
     c.start("Arcanist")
     c.act(spawn(), cast("blink", x=7, y=1))
     c.step(16)
-    return c.state()["x"] == 7 and c.act(cast("blink", x=17, y=9), reject=True) and c.state()["x"] == 7
+    before = c.state()
+    # W01 guarantees that (18,10) is walkable. Rejection on a wall is inconclusive.
+    return (
+        (before["x"], before["y"]) == (7, 1)
+        and [18, 10] not in before["walls"]
+        and c.act(cast("blink", x=18, y=10), reject=True)
+        and c.state() == before
+    )
 
 
 def death(c, id, incidents=None):
@@ -657,7 +705,9 @@ def cases(name):
         return [(str(a), fn, a, {}) for a in items]
 
     if name == "GRID_INV":
-        return rows(grid, [(k,) for k in ("edge", "collision", "fit", "run", "strength", "dexterity")])
+        return rows(
+            grid, [(k,) for k in ("edge", "collision", "fit", "run", "strength", "dexterity")]
+        )
     if name == "BREAKPOINTS":
         return rows(timing, [(k, x) for k in CLASSES for x in FRAMES[k]]) + rows(
             interrupt, [("fhr",), ("fbr",)]
@@ -687,7 +737,9 @@ def cases(name):
     if name == "RENDER_HUD":
         return rows(hud, [()])
     if name == "CORRUPT_SAFE":
-        return rows(corrupt, [(k,) for k in ("hash", "junk", "actions", "bounds", "unknown", "width")])
+        return rows(
+            corrupt, [(k,) for k in ("hash", "junk", "actions", "bounds", "unknown", "width")]
+        )
     if name == "MEM_SUNDER":
         return rows(
             immunity,

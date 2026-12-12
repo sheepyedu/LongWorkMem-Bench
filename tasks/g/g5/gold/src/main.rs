@@ -441,6 +441,18 @@ struct Game {
     dead: Set<String>,
 }
 impl Game {
+    // A retired default id must not reappear alive on startup or prevent
+    // a seed reset for a different character in this directory.
+    fn fresh(&self, seed: u32) -> R<World> {
+        let mut w = World::create(seed, &json!({}))?;
+        for n in 1..=u64::MAX {
+            if !self.locked(&w) {
+                return Ok(w);
+            }
+            w.id = format!("hero-{n}");
+        }
+        Err("no free profile")
+    }
     fn locked(&self, w: &World) -> bool {
         self.dead.contains(&w.id)
             || std::path::Path::new(&format!("g5-dead-{}", w.id)).exists()
@@ -463,12 +475,14 @@ impl Game {
     }
     fn run(&mut self, r: &V) -> R<V> {
         let cmd = strv(r, "method");
-        let p = &r["params"];
-        req(p.is_object() || p.is_null())?;
+        let empty = json!({});
+        let p = r.get("params").unwrap_or(&empty);
+        req(p.is_object())?;
         match cmd {
             "get_state" => return Ok(json!({"state":self.w.view()})),
             "export_save" => {
-                return Ok(json!({"save":self.w.save(p["version"].as_str().unwrap_or("current"))?}))
+                req(p.get("version").is_none_or(V::is_string))?;
+                return Ok(json!({"save":self.w.save(p["version"].as_str().unwrap_or("current"))?}));
             }
             "render_png" => {
                 render::write(&self.w, strv(p, "path"), p["fog"] == true)?;
@@ -485,7 +499,7 @@ impl Game {
         let mut w = self.w.clone();
         match cmd {
             "init" => {
-                w = World::create(range(p, "seed", 0, u32::MAX as i64)? as u32, &json!({}))?;
+                w = self.fresh(range(p, "seed", 0, u32::MAX as i64)? as u32)?;
             }
             "create_char" => w = World::create(w.seed, p)?,
             "load_save" | "import_save" => {
@@ -571,6 +585,9 @@ fn main() {
         w: World::create(1, &json!({})).unwrap(),
         dead: Set::new(),
     };
+    if game.locked(&game.w) {
+        game.w = game.fresh(1).expect("free profile");
+    }
     if argv.get(1).map(String::as_str) == Some("--play") {
         if let Err(e) = play::run(&mut game, &argv) {
             eprintln!("{e}");
@@ -659,6 +676,26 @@ fn main() {
 #[cfg(test)]
 mod lifecycle {
     use super::*;
+    #[test]
+    fn missing_params_and_retired_default() {
+        let mut g = Game {
+            w: World::create(1, &json!({})).unwrap(),
+            dead: Set::new(),
+        };
+        g.run(&json!({"method":"create_char"})).unwrap();
+        assert!(g
+            .run(&json!({"method":"create_char","params":null}))
+            .is_err());
+        g.dead.insert("hero".into());
+        g.run(&json!({"method":"init","params":{"seed":10}}))
+            .unwrap();
+        assert_ne!(g.w.id, "hero");
+        assert_eq!(g.w.seed, 10);
+        assert!(g.run(&json!({"method":"create_char"})).is_err());
+        g.run(&json!({"method":"create_char","params":{"id":"wanderer"}}))
+            .unwrap();
+        assert_eq!(g.w.id, "wanderer");
+    }
     #[test]
     fn short_and_zero_tape() {
         let mut g = Game {
