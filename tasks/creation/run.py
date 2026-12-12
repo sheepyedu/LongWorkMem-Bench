@@ -13,7 +13,7 @@ from .grading import grade
 def prepare(run, task, config, runtime, *, prefix=None, resolve_image=False):
     adapter = desk.suite(task)
     config = {key: value for key, value in config.items() if value is not None}
-    if task in ("d1", "d2", "d3"):
+    if task in ("d1", "d2", "d3", "d4"):
         config.setdefault("backend", "b0")
     config.update(desk.image_config(adapter, config, pin=resolve_image))
     runtime = {

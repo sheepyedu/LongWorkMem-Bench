@@ -35,9 +35,9 @@ def artifact(work, path):
     return candidate
 
 
-def _run(image, work, script_path, *, scene=SCENE, args=(), output=None, writable=(), timeout=180):
+def _run(image, work, script_path, *, scene=SCENE, args=(), output=None, writable=(), timeout=180, prefix="lwm-blender"):
     work = work.resolve(strict=True)
-    container = f"lwm-blender-{uuid4().hex}"
+    container = f"{prefix}-{uuid4().hex}"
     command = ["docker", "run", "--rm", "--pull=never", "--name", container, "--platform", IMAGE_PLATFORM,
                "--network", "none", "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
                "--pids-limit", "384", "--memory", "5g", "--user", f"{os.getuid()}:{os.getgid()}",
@@ -60,7 +60,7 @@ def _run(image, work, script_path, *, scene=SCENE, args=(), output=None, writabl
         command.append(f"/workspace/{scene}")
     command.extend(("--python", f"/scripts/{script_path.name}", "--", *args))
 
-    with TemporaryDirectory(prefix="lwm-blender-log-") as storage:
+    with TemporaryDirectory(prefix=f"{prefix}-log-") as storage:
         log = Path(storage) / "blender.log"
         with log.open("wb") as sink:
             try:
@@ -91,14 +91,14 @@ def inspect(image, work, operation, payload, scene=SCENE):
         return {"result": json.loads(report.read_text())}
 
 
-def execute(image, work, source, open_existing=True, *, writable=WRITABLE):
+def execute(image, work, source, open_existing=True, *, writable=WRITABLE, prefix="lwm-blender"):
     if not isinstance(source, str) or not source or len(source) > 150_000:
         raise ValueError("Expected Blender Python source of at most 150,000 characters")
-    with mounted_temporary_directory(prefix="lwm-blender-script-") as directory:
+    with mounted_temporary_directory(prefix=f"{prefix}-script-") as directory:
         script = directory / "agent.py"
         script.write_text(source)
         scene = SCENE if open_existing and artifact(work, SCENE) else NO_SCENE
-        return _run(image, work, script, scene=scene, writable=writable, timeout=120)
+        return _run(image, work, script, scene=scene, writable=writable, timeout=120, prefix=prefix)
 
 
 def turntable(image, work, destination, *, root=None, resolution=1024, view=None, timeout=1200):
