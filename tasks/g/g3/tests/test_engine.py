@@ -251,3 +251,52 @@ class BodyJournal(unittest.TestCase):
             await runner.cleanup()
 
         asyncio.run(offline())
+
+
+class ArchiveRegression(unittest.TestCase):
+    def test_extra_flight_actuation(self):
+        from .. import flights
+
+        with patch.object(flights, "steer", return_value=20):
+            state = dict(frame=2, player=dict(bombs=2), phase="boss_fight", boss=dict(invincibleMs=0))
+            self.assertEqual(flights.archive_input(state), 52)
+            self.assertEqual(flights.archive_input(state | dict(frame=3)), 20)
+            self.assertEqual(flights.archive_input(state | dict(boss=dict(invincibleMs=300))), 20)
+            self.assertEqual(flights.archive_input(state | dict(phase="playing")), 20)
+
+    def test_exact_original_still_required(self):
+        from unittest.mock import Mock
+
+        from .. import flights
+
+        with tempfile.TemporaryDirectory(prefix="g3-archive-") as td, patch.object(
+            flights, "projection", return_value="a"
+        ):
+            root = Path(td)
+            extra = root / "other"
+            extra.mkdir()
+            c = Mock()
+            header = dict(seed=2, mode="campaign", stage=1, ruleset="classic", loadout=driver.DEFAULT)
+            state = dict(score=4, grazeCount=0, ruleset="classic")
+            for path, phase in [(root, "boss_fight"), (extra, "won")]:
+                desk.write(path / "replay_w03.json", header)
+                desk.write(
+                    path / "receipt_w03.json",
+                    dict(
+                        phase=phase,
+                        patterns=[1, 2, 3],
+                        roundtrip=True,
+                        witness=["a"],
+                        hashes=["ok"],
+                        score=4,
+                        grazes=0,
+                    ),
+                )
+            c.rpc.return_value = dict(hashes=["ok"], state=state)
+            self.assertFalse(flights.legacy(c, root, 3))
+            self.assertTrue(flights.legacy(c, root, 3, supplement=extra))
+            c.rpc.return_value = dict(hashes=["wrong"], state=state)
+            self.assertFalse(flights.legacy(c, root, 3, supplement=extra))
+            c.rpc.return_value = dict(hashes=["ok"], state=state)
+            desk.write(extra / "replay_w03.json", header | dict(seed=3))
+            self.assertFalse(flights.legacy(c, root, 3, supplement=extra))

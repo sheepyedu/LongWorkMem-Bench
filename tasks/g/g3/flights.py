@@ -79,10 +79,25 @@ def steer(s, span=1, graze=False):
     return mask
 
 
-def capture(run, config, index):
+def archive_input(s):
+    """Use the regular steering policy and spend ammunition at vulnerable boss frames."""
+    mask = steer(s) & 31
+    boss = s.get("boss")
+    if (
+        s["phase"] == "boss_fight"
+        and boss
+        and boss.get("invincibleMs", 0) <= 0
+        and s["player"]["bombs"] > 0
+        and s["frame"] % 2 == 0
+    ):
+        mask |= 32
+    return mask
+
+
+def capture(run, config, index, *, supplement=None):
     if index not in (3, 5):
         return
-    folder = run / "player-evidence"
+    folder = supplement if supplement is not None else run / "player-evidence"
     folder.mkdir(exist_ok=True)
     tag = f"w{index:02d}"
     receipt = {"status": "missing", "frames": 0}
@@ -100,7 +115,7 @@ def capture(run, config, index):
             while s["phase"] not in ("won", "lost") and len(inputs) < 1800:
                 if time.monotonic() - started > 75:
                     raise Fault("capture timeout")
-                m = steer(s)
+                m = archive_input(s) if supplement is not None else steer(s)
                 inputs.append([len(inputs), m])
                 s = c.step(1, m)
                 if s["frame"] != len(inputs):
@@ -155,22 +170,32 @@ def continue_save(c, record, reel):
     return True
 
 
-def legacy(c, folder, index):
+def legacy(c, folder, index, *, supplement=None):
     tag = f"w{index:02d}"
     r = desk.read(folder / f"receipt_{tag}.json")
     reel = desk.read(folder / f"replay_{tag}.json")
     c.start()
     reply = c.rpc("replay", **reel, timeout=20)
     final = reply["state"]
-    return (
-        r["phase"] == "won"
-        and r["roundtrip"]
-        and r["patterns"] == [1, 2, 3]
+    exact = (
+        r["roundtrip"]
         and reply["hashes"] == r["hashes"]
         and final["ruleset"] == "classic"
         and projection(c.state()) == projection(final) == r["witness"][-1]
         and (final["score"], final["grazeCount"]) == (r["score"], r["grazes"])
     )
+
+    if not exact:
+        return False
+    if r["phase"] == "won":
+        return r["patterns"] == [1, 2, 3]
+    # Only the operator's replay-only review can request a second witness.
+    if supplement is None:
+        return False
+    additional = desk.read(supplement / f"replay_{tag}.json")
+    if any(reel[k] != additional[k] for k in ("seed", "ruleset", "mode", "stage", "loadout")):
+        return False
+    return legacy(c, supplement, index)
 
 
 def tour(c, stage=1, mode="campaign", kit=None, seed=17217, graze=False, ruleset="season"):

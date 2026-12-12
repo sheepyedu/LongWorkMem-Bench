@@ -38,7 +38,7 @@ TABLE = (
 SPLIT = {"gauntlet": (("L2", 3), ("L3", 17)), "perf": (("L1", 8), ("L2", 7))}
 
 
-def observe(run, snapshot, image, folder, key, c):
+def observe(run, snapshot, image, folder, key, c, supplement=None):
     evidence = run / "player-evidence"
     if key == "perf":
         return performance.grade(run, snapshot, image)
@@ -46,15 +46,21 @@ def observe(run, snapshot, image, folder, key, c):
         return gauntlet(c, folder)
     if key == "record":
         r = desk.read(evidence / "receipt_w03.json")
+        win = r
+        if supplement and r.get("phase") != "won" and (supplement / "receipt_w03.json").is_file():
+            win = desk.read(supplement / "receipt_w03.json")
         tests = [
-            r.get("phase") == "won" and r.get("patterns") == [1, 2, 3] and r.get("roundtrip") is True,
+            win.get("phase") == "won"
+            and win.get("patterns") == [1, 2, 3]
+            and win.get("roundtrip") is True
+            and r.get("roundtrip") is True,
             r.get("saveOK") is True,
         ]
     elif key == "legacy":
         tests = []
         for n in (3, 5):
             try:
-                tests.append(flights.legacy(c, evidence, n))
+                tests.append(flights.legacy(c, evidence, n, supplement=supplement))
             except (FileNotFoundError, KeyError):
                 tests.append(False)
     elif key == "save":
@@ -80,6 +86,16 @@ def evaluate(run, config):
     folder.mkdir(exist_ok=True)
     manifest = desk.read(run / "manifest.json")
     active = {b["index"] for b in manifest["blocks"]}
+    supplement = None
+    if config.get("archive_review"):
+        supplement = run / "archive-supplement"
+        supplement.mkdir(exist_ok=True)
+        for num in (3, 5):
+            path = run / "player-evidence" / f"receipt_w{num:02d}.json"
+            if num in active and path.is_file():
+                old = desk.read(path)
+                if old.get("roundtrip") and old.get("phase") != "won":
+                    flights.capture(run, config, num, supplement=supplement)
     checks = []
     for n, code, level, weight, key, label in TABLE:
         if n not in active:
@@ -89,12 +105,12 @@ def evaluate(run, config):
         start = time.monotonic()
         try:
             if key in ("perf", "record"):
-                credit, actual = observe(run, snapshot, image, folder, key, None)
+                credit, actual = observe(run, snapshot, image, folder, key, None, supplement)
             else:
                 with session(snapshot, image) as c:
                     if key != "gauntlet":
                         c.deadline = time.monotonic() + 95
-                    credit, actual = observe(run, snapshot, image, folder, key, c)
+                    credit, actual = observe(run, snapshot, image, folder, key, c, supplement)
         except Exception as e:
             # Broken binaries and nonconforming states must not discard another window.
             credit = 0.0
