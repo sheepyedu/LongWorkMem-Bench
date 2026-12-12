@@ -1,0 +1,61 @@
+name: Commercial Train native ARM64 trial 03 enrollment recovery
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/arm64-c10-operator.yml'
+      - '.github/scripts/commerce-train/**'
+permissions:
+  contents: read
+jobs:
+  commerce-trial:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/lwm-c10-native-arm64-20261212-t01'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: operator
+          persist-credentials: false
+          sparse-checkout: .github/scripts/commerce-train
+      - uses: actions/checkout@v4
+        with:
+          path: bench
+          ref: bd27468ed8b1f552e6505d42dea563924ba1ffd7
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: native-recovery
+          ref: e576ee5eecab1fc6e95807ac07192209b8f7879d
+          persist-credentials: false
+          sparse-checkout: scripts/native_arm_recovery
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the frozen C10 kit and publish public enrollment
+        env:
+          RANKLAB_OPERATOR_COMMIT: ${{ github.event.pull_request.head.sha }}
+        run: bash operator/.github/scripts/commerce-train/start-worker.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c10-native-workshop-readiness
+          path: ${{ runner.temp }}/lwm-c10/native-workshop-receipt.json
+          retention-days: 7
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c10-public-enrollment
+          path: ${{ runner.temp }}/lwm-c10/enrollment.json
+          retention-days: 1
+      - name: Execute Commercial Train and return the verified receipt
+        env:
+          C10_OPERATOR_COMMIT: ${{ github.event.pull_request.head.sha }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash operator/.github/scripts/commerce-train/run-worker.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c10-review-receipt
+          path: ${{ runner.temp }}/lwm-c10/receipt.json
+          retention-days: 7
+          if-no-files-found: ignore
