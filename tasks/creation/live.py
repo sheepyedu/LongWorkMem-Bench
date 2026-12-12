@@ -184,6 +184,7 @@ def claude(run, manifest, options):
     with TemporaryDirectory(prefix="d13-claude-" if manifest.get("task") == "d5" else "creation-claude-") as directory, Gateway(
         key, run, runtime["request_cap"], model=runtime["model"], url=url,
         allowed=allowed, private_markers=(PRIVATE_MARKER, *manifest["private_markers"]), timeout=600,
+        native_messages=os.environ.get("CREATION_NATIVE_MESSAGES") == "1",
     ) as gateway:
         client = Path(directory)
         (client / "desk").mkdir()
@@ -250,7 +251,7 @@ def serve(run, task):
                     raise ValueError("There is no active work order")
                 value = dispatch(run, manifest, params["name"], params.get("arguments", {}))
                 result = {"content": [{"type": "text", "text": json.dumps(value, ensure_ascii=False)}]}
-                if task == "d5" and params["name"] in ("read_reference", "read_preview") and value.get("type") == "image":
+                if isinstance(value, dict) and value.get("type") == "image":
                     result = {"content": [value]}
             elif method == "ping":
                 result = {}
