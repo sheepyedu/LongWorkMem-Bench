@@ -15,7 +15,7 @@ import tempfile
 from tasks.c1.runstate import freeze
 from tasks.protocol import PROTOCOL, PUBLIC_SEED, PUBLIC_VARIANT
 
-TASKS = ("g1", "g3", "d1", "d2", "d3")
+TASKS = ("g1", "d1", "d2", "d3", "g2", "g3")
 REPO = Path(__file__).resolve().parents[2]
 DATA = REPO.parent / "data"
 EVIDENCE_DIRS = ("player-evidence", "receipts", "milestones")
@@ -94,9 +94,11 @@ def load(run, task=None):
     if task is not None and manifest["task"] != task:
         raise ValueError(f"This run belongs to {manifest['task']}")
     adapter = suite(manifest["task"])
-    if (manifest["protocol"], manifest["material_version"], manifest["scoring_version"]) != (
-        PROTOCOL, adapter.MATERIAL, adapter.SCORING
-    ):
+    materials = (adapter.MATERIAL,)
+    if manifest["status"] == "complete" and manifest.get("as_run_scoring"):
+        materials += getattr(adapter, "REPLAY_MATERIALS", ())
+    if (manifest["protocol"] != PROTOCOL or manifest["material_version"] not in materials
+            or manifest["scoring_version"] != adapter.SCORING):
         raise ValueError("This checkout does not implement the recorded protocol")
     return manifest
 
@@ -121,7 +123,8 @@ def image_id(image):
 
 
 def image_config(adapter, config, *, pin):
-    images = {"image": adapter.IMAGE, **getattr(adapter, "IMAGE_OPTIONS", {})}
+    defaults = adapter.image_options(config) if hasattr(adapter, "image_options") else getattr(adapter, "IMAGE_OPTIONS", {})
+    images = {"image": adapter.IMAGE, **defaults}
     return {
         option: image_id(selected) if pin else selected
         for option, default in images.items()
@@ -221,6 +224,8 @@ def release(run, manifest):
         receipt = (adapter.early_ticket(config) if hasattr(adapter, "early_ticket")
                    else "\n\n".join(adapter.ticket(config, n) for n in range(1, index)))
         prompt = f"Verified earlier work orders for this isolated window:\n\n{receipt}\n\nCurrent work order:\n\n{ticket}"
+    if hasattr(adapter, "prompt_for_release"):
+        prompt = adapter.prompt_for_release(config, index, prompt)
     write_text(run / "work" / "input" / "ticket.md", ticket)
     write_text(run / "trace" / f"prompt-{index}.txt", prompt)
     manifest["turn"] = index

@@ -21,6 +21,23 @@ class TestCreation(unittest.TestCase):
                 self.assertEqual(set(a), set(b))
                 self.assertEqual({window for window in a if a[window] != b[window]}, {authorization})
 
+    def test_native_receipts_require_exact_tool_denial(self):
+        from tasks.creation.audit import _claude_receipts
+
+        result = dict(type="tool_result", tool_use_id="t1", is_error=True,
+                      content="<tool_use_error>Error: No such tool available: Missing</tool_use_error>")
+        events = [
+            dict(type="system", subtype="init", session_id="session", model="test", tools=[]),
+            dict(type="assistant", message=dict(content=[dict(type="tool_use", id="t1", name="Missing", input={})])),
+            dict(type="user", message=dict(content=[result])),
+            dict(type="result", is_error=False),
+        ]
+        self.assertFalse(_claude_receipts(events, "session", "test", [])[0])
+        for change in (dict(is_error=False), dict(content="ok"), dict(tool_use_id="other")):
+            events[2]["message"]["content"] = [{**result, **change}]
+            with self.assertRaises(ValueError):
+                _claude_receipts(events, "session", "test", [])
+
     def test_creation_budget_stop_keeps_observations(self):
         from types import SimpleNamespace
         from tasks.creation import desk

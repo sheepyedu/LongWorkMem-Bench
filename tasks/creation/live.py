@@ -125,6 +125,9 @@ def codex(run, manifest, options):
         session = client.start(CONTEXT, runtime["tool_specs"], language="en")
 
         def turn(index, prompt):
+            nonlocal session
+            if reset_session(manifest) and index != manifest["targets"][0]:
+                session = client.start(CONTEXT, runtime["tool_specs"], language="en")
             if recorder is not None:
                 recorder.index = index
             reply, _ = client.turn(
@@ -200,12 +203,18 @@ def claude(run, manifest, options):
         }}}
 
         def turn(index, prompt):
+            nonlocal session
             before = gateway.count
             if gateway.limit is not None and before >= gateway.limit:
                 raise BudgetStopped
             try:
+                first = index == manifest["targets"][0]
+                if not first and reset_session(manifest):
+                    session = str(uuid4())
+                    gateway.reasoning.clear()
+                    first = True
                 run_claude(run, index, gateway, session, prompt, client, config=config,
-                           context=CONTEXT, allowed=allowed, first_session=index == manifest["targets"][0])
+                           context=CONTEXT, allowed=allowed, first_session=first)
             except RuntimeError as exc:
                 if gateway.budget_exhausted:
                     raise BudgetStopped from exc
@@ -216,6 +225,10 @@ def claude(run, manifest, options):
 
 
 TRANSPORTS = {"codex": codex, "dsh": dsh, "claude-code": claude}
+
+
+def reset_session(manifest):
+    return (manifest.get("config") or {}).get("session_condition") == "reset-with-notes"
 
 
 def serve(run, task):
