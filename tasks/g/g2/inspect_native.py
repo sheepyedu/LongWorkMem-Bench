@@ -123,6 +123,17 @@ class Inspector:
         frame(state)
         return state
 
+    def read_after_input(self, field, expected):
+        # X11 and the application's stdin are independent queues. A request can
+        # overtake the preceding physical event. Never send a second input.
+        state = self.read()
+        for _ in range(6):
+            if state[field] == expected:
+                break
+            sleep(0.02)
+            state = self.read()
+        return state
+
     def layout(self):
         data = self.api("layout")
         if not isinstance(data, dict) or (data.get("width"), data.get("height")) != (self.session.width, self.session.height):
@@ -191,7 +202,7 @@ class Inspector:
                 self.api("stepInput", action)
             else:
                 self.session.press(action)
-            state = self.read()
+            state = self.read() if api else self.read_after_input("stepCount", expected["stepCount"])
             delta = difference(state, expected, keep_facing=keep, move_ids=expected.get("moveIds"))
             if delta and first is None:
                 first = {"step": number, "action": action, **delta}
@@ -399,7 +410,7 @@ class Inspector:
             hashes, first = [], None
             for number, (action, expected) in enumerate(zip(group["actions"], group["frames"]), 1):
                 self.session.press(action)
-                observed = self.read()
+                observed = self.read_after_input("stepCount", expected["stepCount"])
                 hashes.append(oracle.state_hash(observed))
                 delta = difference(observed, expected, self.keep_facing(group["level"]))
                 if delta and first is None:
@@ -514,7 +525,7 @@ class Inspector:
             self.session.press(key)
             expected_steps += 1
             if index % 4 == 3:
-                if self.read()["stepCount"] != expected_steps:
+                if self.read_after_input("stepCount", expected_steps)["stepCount"] != expected_steps:
                     mismatches.append([index + 1, "keys"])
                 if index % 12 == 3:
                     self.session.press("undo")
@@ -525,11 +536,11 @@ class Inspector:
                 else:
                     lesson = self.packet["lessonIDs"][0]
                     self.point("level:" + lesson)
-                    if self.read()["levelId"] != lesson:
+                    if self.read_after_input("levelId", lesson)["levelId"] != lesson:
                         mismatches.append([index + 1, "level"])
                     self.change(self.packet["keys"]["level"])
                     expected_steps = 0
-                if self.read()["stepCount"] != expected_steps:
+                if self.read_after_input("stepCount", expected_steps)["stepCount"] != expected_steps:
                     mismatches.append([index + 1, "control"])
                 controls += 1
             if index % 40 == 39:
@@ -543,7 +554,7 @@ class Inspector:
         memory_ok = before is None or after is None or after - before < 64_000_000
         return result(controls == 50 and not mismatches and stable and memory_ok and bool(self.read()["entities"]),
                       dict(keysPerformed=200, controlOps=controls, durations=durations, mismatches=mismatches,
-                           memoryBefore=before, memoryAfter=after))
+                           memoryMetric="rss_bytes", memoryBefore=before, memoryAfter=after))
 
     def play_all(self):
         self.start()

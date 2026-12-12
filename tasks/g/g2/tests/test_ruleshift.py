@@ -11,6 +11,7 @@ from tasks.creation.grading import Check, summarize
 from tasks.creation.run import prepare
 from tasks.g.g2 import cases, experiment, fixtures, oracle, probes, scenario, solver, suite, tickets
 from tasks.g.g2.inspect_native import Inspector
+from tasks.g.g2.native.session import Session
 from tasks.g.g2.review import SECRET_RUBRIC
 
 
@@ -105,6 +106,28 @@ class RuleShiftTests(unittest.TestCase):
         self.assertTrue(active(frames[-1]))
         for trial in bank["reactions"]:
             self.assertNotIn("and", [p["kind"] for p in trial["level"]["entities"]])
+
+    def test_async_keyboard_readback_does_not_resend_keys(self):
+        session = Mock()
+        inspector = Inspector(session, {})
+        with patch("tasks.g.g2.inspect_native.sleep"), patch.object(inspector, "read") as read:
+            read.side_effect = [{"stepCount": 3}, {"stepCount": 4}]
+            self.assertEqual(inspector.read_after_input("stepCount", 4)["stepCount"], 4)
+            read.side_effect = None
+            read.return_value = {"stepCount": 3}
+            self.assertNotEqual(inspector.read_after_input("stepCount", 4)["stepCount"], 4)
+        session.press.assert_not_called()
+
+    def test_memory_cannot_pass_as_a_zero_byte_sample(self):
+        session = Session(None, {"image": "test"}, "test")
+        session.game_name = "test"
+        with patch("tasks.g.g2.native.session.subprocess.check_output") as sample:
+            sample.return_value = "PID  RSS\n 12   123\n  34  456\n"
+            self.assertEqual(session.memory(), 579 * 1024)
+            for missing in ("", "PID RSS\n1 0\n"):
+                sample.return_value = missing
+                with self.assertRaises(ValueError):
+                    session.memory()
 
     def test_reject_unserializable_native_evidence(self):
         session = Mock()

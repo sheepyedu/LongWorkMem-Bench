@@ -145,6 +145,8 @@ def run_validation(folder, jobs=3):
                if cid not in ("G2-HIDDEN_MATRIX", "G2-SOLVER_CHALLENGE")), reference
     assert records["editor"]["grade"]["total"] >= 90
     assert records["blank"]["grade"]["total"] == 0
+    stress = desk.read(folder / "reference/native-evidence/W10.json")["stress_200"]["actual"]
+    assert stress["memoryBefore"] and stress["memoryAfter"] and not stress["mismatches"], stress
     for name, expected in {
         "classic-only": {"G2-MEM_AXIS1_POS", "G2-MEM_AXIS2_POS", "G2-MEM_AXIS3_POS", "G2-HIDDEN_MATRIX"},
         "legacy-overwrite": {"G2-LEGACY_REPLAY", "G2-LEGACY_STATE"},

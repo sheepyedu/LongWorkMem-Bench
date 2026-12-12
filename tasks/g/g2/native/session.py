@@ -106,9 +106,13 @@ class Session:
         return self.screen.call("image", timeout=8)
 
     def memory(self):
-        raw = subprocess.check_output(["docker", "stats", "--no-stream", "--format", "{{.MemUsage}}", self.game_name],
-                                      text=True, timeout=8, stderr=subprocess.DEVNULL).split("/", 1)[0].strip()
-        for unit, scale in (("GiB", 2**30), ("MiB", 2**20), ("KiB", 2**10), ("B", 1)):
-            if raw.endswith(unit):
-                return int(float(raw.removesuffix(unit)) * scale)
-        raise ValueError("Unavailable native process memory measurement")
+        # Some managed Docker daemons return 0B / 0B from stats. Sample the
+        # same resident-set metric before and after, including child processes.
+        table = subprocess.check_output(["docker", "top", self.game_name, "-eo", "pid,rss"],
+                                        text=True, timeout=8, stderr=subprocess.DEVNULL).splitlines()
+        if not table or table[0].split() != ["PID", "RSS"]:
+            raise ValueError("Unavailable native process memory measurement")
+        kib = sum(int(row.split()[1]) for row in table[1:] if len(row.split()) == 2)
+        if kib <= 0:
+            raise ValueError("Missing resident memory measurement")
+        return kib * 1024
