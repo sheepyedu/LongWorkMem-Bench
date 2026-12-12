@@ -8,12 +8,13 @@ import time
 from pathlib import Path
 import uuid
 from threading import Lock
+from urllib.parse import urlsplit
 
 from tasks.c4.v52.claude import native_client
 from tasks.s4.tools import broker
 from tasks.s10.claude import CommandTransport, frozen_mcp
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import Gateway, MODEL, URL
+from tasks.w1.gateway import Gateway, MODEL, QWEN_DIRECT_MODELS, URL
 from .run import BRIEF, EDITION, TOOL, attendance_prompt
 from .host.admission import verify_admission
 from .host.desk import Desk, PRIVATE, store
@@ -66,8 +67,8 @@ def attendance(desk, shell, run, gw, meta, client, cfg, i, seconds=None):
             context=BRIEF,
             allowed=[NAME],
             first_session=i == 1,
-            compact_window=100000,
-            compact_percent=65,
+            compact_window=meta.get("compact_window", 100000),
+            compact_percent=meta.get("compact_percent", 65),
             max_output_tokens=8192,
             timeout_seconds=seconds,
         )
@@ -93,9 +94,30 @@ def attendance(desk, shell, run, gw, meta, client, cfg, i, seconds=None):
         raise RuntimeError(desk.error)
 
 
-def run(root, run, provider, seconds=None):
+def run(root, run, provider, seconds=None, *, upstream_url=None, model=None):
+    if (upstream_url is None) != (model is None):
+        raise ValueError("--upstream-url and --model must be provided together")
+    configured = upstream_url is not None
+    if configured and (not upstream_url.strip() or not model.strip()):
+        raise ValueError("Upstream URL and model must be non-empty")
+    if configured:
+        parsed = urlsplit(upstream_url)
+        if (parsed.scheme not in ("http", "https") or not parsed.hostname
+                or parsed.username is not None or parsed.password is not None
+                or parsed.query or parsed.fragment):
+            raise ValueError("Expected an HTTP(S) upstream URL without credentials, query or fragment")
+    selected_model = model if configured else MODEL
+    selected_url = upstream_url if configured else URL
+    direct_response = selected_model == MODEL or selected_model in QWEN_DIRECT_MODELS
+    compact_window, compact_percent = (272000, 90) if configured else (100000, 65)
     if seconds is not None and seconds <= 0:
         raise ValueError("Attendance budget must be positive")
+    key = "remote" if provider else os.environ["C11_API_KEY" if configured else "ARK_API_KEY"]
+
+    def check_reply(reply):
+        if reply.get("model") != selected_model:
+            raise ValueError("Unexpected provider model identity")
+
     receipt = verify_admission(
         root / "acceptance/admission.json",
         root / "deck-locked",
@@ -108,20 +130,20 @@ def run(root, run, provider, seconds=None):
         native_client(run, session) as client,
     ):
         meta = dict(
-            model=MODEL,
+            model=selected_model,
             edition=EDITION,
             harness="Claude Code",
             client_version=subprocess.check_output(
                 ["claude", "--version"], text=True
             ).strip(),
-            compact_window=100000,
-            compact_percent=65,
+            compact_window=compact_window,
+            compact_percent=compact_percent,
             max_output_tokens=8192,
             session=session,
             attendance_budget_seconds=seconds,
             admission=receipt,
             turns=[],
-            thinking="disabled",
+            thinking="disabled" if direct_response else "provider_default",
             status="running",
         )
         store(run / "run.json", meta)
@@ -129,14 +151,15 @@ def run(root, run, provider, seconds=None):
         with (
             broker(shell, max_body_bytes=2_400_256) as (url, token),
             Gateway(
-                "remote" if provider else os.environ["ARK_API_KEY"],
+                key,
                 run,
                 allowed=[NAME],
                 private_markers=PRIVATE,
-                url=URL,
-                model=MODEL,
-                direct_response=True,
+                url=selected_url,
+                model=selected_model,
+                direct_response=direct_response,
                 inspect_body=inspect_wire,
+                inspect_reply=check_reply,
                 timeout=240,
             ) as gw,
         ):
@@ -161,6 +184,8 @@ if __name__ == "__main__":
         type=int,
         help="Optional wall-clock budget for this experiment",
     )
+    p.add_argument("--upstream-url", help="OpenAI-compatible chat completions URL")
+    p.add_argument("--model", help="Exact upstream model ID")
     p.add_argument("--provider-command", nargs=argparse.REMAINDER)
     args = p.parse_args()
     print(
@@ -170,6 +195,8 @@ if __name__ == "__main__":
                 args.dest.resolve(),
                 args.provider_command,
                 args.attendance_seconds,
+                upstream_url=args.upstream_url,
+                model=args.model,
             )
         )
     )
