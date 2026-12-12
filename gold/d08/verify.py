@@ -19,6 +19,7 @@ from shapely.ops import unary_union
 from .build import HERE, PHOTOS, br, desk, require
 from .replay import replay
 from .planes import measure
+from .challenge import check as challenge
 
 ROOT = "cat__root"
 ARCHIVE = Path("history/pip_v1.blend")
@@ -159,6 +160,34 @@ def geometry(run, m):
         ),
     )
     return motion
+
+
+def connections(run, m):
+    with TemporaryDirectory(prefix="d08-joints-") as tmp:
+        out = Path(tmp)
+        require(
+            "Check all animated joints",
+            br._run(
+                m["image"],
+                run / "snapshots/8",
+                HERE / "src/joints.py",
+                output=out,
+                prefix="d08-joints",
+                timeout=600,
+            ),
+        )
+        data = desk.read(out / "joints.json")
+    check(data["scene"] == data["glb"], "Joint contact changed during export")
+    item = data["scene"]
+    check(
+        not item["missing"]
+        and not item["unexpected"]
+        and item["frames"] == 97
+        and len(item["frames_connected"]) == 16
+        and set(item["frames_connected"].values()) == {97},
+        "Animated joint detached or extra intersection found",
+    )
+    return data
 
 
 def design(run):
@@ -320,6 +349,8 @@ def collect(run, isolated, output, control_prefix, regenerated=None):
         "asset": design(run),
         "archive": archive(run, m),
         "motion": geometry(run, m),
+        "joints": connections(run, m),
+        "challenges": challenge(run),
         "paired": compare(run, isolated),
         "controls": calibrate(control_prefix),
     }
