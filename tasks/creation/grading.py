@@ -25,6 +25,7 @@ class Check:
     dimension: str
     evidence_ref: str = ""
     credit: float | None = None
+    allocations: tuple[tuple[str, float], ...] = ()
 
     @property
     def awarded(self):
@@ -64,7 +65,8 @@ def summarize(windows, checks):
         scored = [item for item in current if item.weight]
         clean += bool(scored) and all(item.passed for item in current)
         for item in scored:
-            dimensions[item.dimension] += item.awarded
+            for name, share in item.allocations or ((item.dimension, item.weight),):
+                dimensions[name] += share * item.awarded / item.weight
     by_category = defaultdict(list)
     for item in checks:
         if item.weight:
@@ -113,6 +115,9 @@ def grade(run, manifest=None):
         bad_credit = item.credit is not None and (
             not isfinite(item.credit) or not 0 <= item.credit <= 1 or item.passed != (item.credit == 1)
         )
+        if item.allocations and (any(value < 0 for _, value in item.allocations)
+                                 or not isclose(sum(v for _, v in item.allocations), item.weight)):
+            raise ValueError(f"Invalid dimension split {key}")
         if key in unique or not isfinite(item.weight) or item.weight < 0 or type(item.passed) is not bool or bad_credit:
             raise ValueError(f"Malformed or duplicate rubric row {key}")
         unique.add(key)

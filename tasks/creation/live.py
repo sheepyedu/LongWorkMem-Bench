@@ -1,6 +1,6 @@
 """Adapt the existing model transports to a single offline creative desk."""
 
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 import json
 import os
 import shlex
@@ -42,6 +42,8 @@ def specs(adapter, config):
 
 
 def execute(run, adapter, config, command):
+    if hasattr(adapter, "execute"):
+        return adapter.execute(run, config, command)
     limits = dict(memory="2g", pids=256, tmpfs="512m", timeout=90)
     limits.update(getattr(adapter, "SHELL_LIMITS", {}))
     return shell(run / "work", command, "docker", writable=desk.writable(adapter),
@@ -112,15 +114,23 @@ def codex(run, manifest, options):
     kwargs = {}
     if runtime.get("provider") == "openai-responses":
         kwargs["provider_url"] = os.environ["OPENAI_BASE_URL"]
-    if manifest.get("task") in ("d3", "d4"):
+    if manifest.get("task") in ("d3", "d4", "g5"):
         kwargs["single_agent"] = True
-    with Client(run, runtime["model"], runtime["effort"], **kwargs) as client:
+    with ExitStack() as stack:
+        recorder = None
+        client = Client(run, runtime["model"], runtime["effort"], **kwargs)
+        if manifest.get("task") == "g5" and not kwargs.get("provider_url"):
+            from tasks.g.g5.receipts import journal
+            recorder, client.request_journal_url = stack.enter_context(journal(run))
+        client = stack.enter_context(client)
         session = client.start(CONTEXT, runtime["tool_specs"], language="en")
 
         def turn(index, prompt):
             nonlocal session
             if reset_session(manifest) and index != manifest["targets"][0]:
                 session = client.start(CONTEXT, runtime["tool_specs"], language="en")
+            if recorder is not None:
+                recorder.index = index
             reply, _ = client.turn(
                 index, prompt, lambda name, args: dispatch(run, manifest, name, args),
                 image_results=bool(manifest["config"].get("images")),
@@ -174,10 +184,12 @@ def claude(run, manifest, options):
     env = {name: value for name in ("DOCKER_HOST", "DOCKER_CONTEXT", "DOCKER_CONFIG")
            if (value := os.environ.get(name))}
     session = str(uuid4())
-    with TemporaryDirectory(prefix="creation-claude-") as directory, Gateway(
+    with TemporaryDirectory(prefix=manifest["task"] + "-creation-claude-") as directory, Gateway(
         key, run, runtime["request_cap"], model=runtime["model"], url=url,
         allowed=allowed, private_markers=(PRIVATE_MARKER, *manifest["private_markers"]), timeout=600,
     ) as gateway:
+        if manifest["task"] == "g5":
+            gateway.native_journal = run / "trace/claude-bodies.jsonl"
         client = Path(directory)
         (client / "desk").mkdir()
         adapter = desk.suite(manifest["task"])
