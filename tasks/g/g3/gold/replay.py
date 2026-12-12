@@ -1,4 +1,5 @@
 """Check both historic formats, new full flights and independent per-frame witnesses."""
+
 import argparse
 import hashlib
 import json
@@ -27,10 +28,18 @@ def verify_record(c, record):
     if "save" in record:
         c.start(ruleset="season")
         c.rpc("import_save", data=record["save"])
-        check(c.state()["ruleset"] == "classic" and flights.continue_save(c, record, reel), "Bad continuation")
+        check(
+            c.state()["ruleset"] == "classic" and flights.continue_save(c, record, reel),
+            "Bad continuation",
+        )
         restored = len(reel["inputs"]) - record["saveFrame"]
-    return dict(hashes=len(r["hashes"]), witnesses=len(record["witness"]), resumed=restored,
-                source=record["receipt_sha256"], final=r["hashes"][-1])
+    return dict(
+        hashes=len(r["hashes"]),
+        witnesses=len(record["witness"]),
+        resumed=restored,
+        source=record["receipt_sha256"],
+        final=r["hashes"][-1],
+    )
 
 
 def verify_film(c, path):
@@ -39,8 +48,10 @@ def verify_film(c, path):
     playback = c.rpc("replay", **film, timeout=30)
     world = playback["state"]
     check(world["frame"] == len(film["inputs"]), "Inputs after terminal state")
-    check(world["phase"] == "won" if film["mode"] == "campaign" else world["wave"] >= 6,
-          "Incomplete film")
+    check(
+        world["phase"] == "won" if film["mode"] == "campaign" else world["wave"] >= 6,
+        "Incomplete film",
+    )
     header = dict(film)
     inputs, stage = header.pop("inputs"), header.pop("stage")
     c.rpc("init", **header)
@@ -58,17 +69,27 @@ def verify_film(c, path):
             c.rpc("import_save", data=json.loads(json.dumps(data, sort_keys=True)))
             check(c.state() == s, "JSON reordering changed gameplay")
     check(c.state() == world and phases == {1, 2, 3}, "Batched vs individual frames")
-    return dict(frames=len(inputs), phase=world["phase"], score=world["score"], hp=world["player"]["hp"],
-                wave=world["wave"], grazes=world["grazeCount"], tags=world["fleet"]["tags"],
-                doctrine=world["fleet"]["doctrine"], peak_hostile=peak,
-                hash_stream=hashlib.sha256("".join(playback["hashes"]).encode()).hexdigest())
+    return dict(
+        frames=len(inputs),
+        phase=world["phase"],
+        score=world["score"],
+        hp=world["player"]["hp"],
+        wave=world["wave"],
+        grazes=world["grazeCount"],
+        tags=world["fleet"]["tags"],
+        doctrine=world["fleet"]["doctrine"],
+        peak_hostile=peak,
+        hash_stream=hashlib.sha256("".join(playback["hashes"]).encode()).hexdigest(),
+    )
 
 
 def verify_generations(c):
     counts = []
     for rev in range(1, 11):
-        s = c.start(ruleset="classic", header=dict(revision=rev, port=rev*5,
-                    squad=["nova", "ember", "viper", "spark"]))
+        s = c.start(
+            ruleset="classic",
+            header=dict(revision=rev, port=rev * 5, squad=["nova", "ember", "viper", "spark"]),
+        )
         c.step(20, 64)
         c.step(8, 0)
         c.step(21, 512)

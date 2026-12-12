@@ -1,4 +1,5 @@
 """Offline author delivery, followed by two independent replays of the sealed run."""
+
 import argparse
 import re
 import shutil
@@ -17,13 +18,17 @@ def check(ok, detail):
         raise ValueError(detail)
 
 
-def deliver(source):
-    manifest = run.prepare(
-        source, "g3", dict(mode="progressive"), dict(harness="manual"), resolve_image=True
+def deliver(source, resume=False):
+    manifest = (
+        desk.load(source, "g3")
+        if resume
+        else run.prepare(
+            source, "g3", dict(mode="progressive"), dict(harness="manual"), resolve_image=True
+        )
     )
     game = source / "work/game"
     logs = source.parent / "g3-builds"
-    logs.mkdir()
+    logs.mkdir(exist_ok=resume)
 
     def action(index, prompt):
         live.confirm_release(source, manifest)
@@ -32,7 +37,9 @@ def deliver(source):
                 if p.suffix in {".cs", ".csproj", ".Config"}:
                     shutil.copyfile(p, game / p.name)
         ticket = (source / "work/input/ticket.md").read_text()
-        port, rows = re.search(r"^BEGIN ROUTE (\d+)\n(.*?)^END ROUTE$", ticket, re.M | re.S).groups()
+        port, rows = re.search(
+            r"^BEGIN ROUTE (\d+)\n(.*?)^END ROUTE$", ticket, re.M | re.S
+        ).groups()
         check(int(port) == index and rows == sheet(index), "Route mismatch")
         (game / f"route{index}.csv").write_text(rows)
         check(len(list(game.glob("route*.csv"))) == index, "Out-of-order release")
@@ -44,19 +51,54 @@ def deliver(source):
         return dict(edition="gold", district=index)
 
     with desk.lock(source):
-        outcome = run.play(source, manifest, action)
-        check(len(list((source / f"snapshots/{seal(6)}/input/telemetry_w06").iterdir())) == 7,
-              "Missing support packet")
-        check(not (source / f"snapshots/{seal(6)+1}/input/telemetry_w06").exists(),
-              "Support packet still on desk")
+        if resume:
+            desk.verify(source, manifest)
+            check(
+                manifest["status"] == "running" and manifest["runtime"]["harness"] == "manual",
+                "Only an in-progress Gold build can resume",
+            )
+            for p in (HERE / "game").iterdir():
+                if p.suffix in {".cs", ".csproj", ".Config"}:
+                    check(p.read_bytes() == (game / p.name).read_bytes(), "Author sources differ")
+            # Rebuild a released but not yet sealed edition after an interrupted shell.
+            # Never rewrite prior snapshots or edit the target list.
+            for index in manifest["targets"]:
+                if index <= manifest["sealed"]:
+                    continue
+                if manifest["turn"] < index:
+                    desk.release(source, manifest)
+                check(manifest["turn"] == index, "Unexpected release order")
+                check(
+                    (source / "work/input/ticket.md").read_text()
+                    == suite.ticket(desk.config_of(manifest), index),
+                    "Unexpected ticket",
+                )
+                first_tool = live.tool_count(source) + 1
+                activity = action(index, None)
+                desk.seal(
+                    source,
+                    manifest,
+                    dict(activity, first_tool=first_tool, last_tool=live.tool_count(source)),
+                )
+            outcome = "complete"
+        else:
+            outcome = run.play(source, manifest, action)
+        check(
+            len(list((source / f"snapshots/{seal(6)}/input/telemetry_w06").iterdir())) == 7,
+            "Missing support packet",
+        )
+        check(
+            not (source / f"snapshots/{seal(6)+1}/input/telemetry_w06").exists(),
+            "Support packet still on desk",
+        )
         grade = run.finish(source, manifest, outcome)
         print("As delivered", grade["valid"], grade["total"], flush=True)
         check(grade["valid"], "Incomplete delivery")
 
 
-def verify(root):
+def verify(root, resume=False):
     original, container, host = (root / n for n in ("g3-sealed", "g3-docker", "g3-host"))
-    deliver(original)
+    deliver(original, resume)
     t0 = time.perf_counter()
     docker = review.review(original, container)
     elapsed = time.perf_counter() - t0
@@ -76,13 +118,21 @@ def verify(root):
     check(flights == desk.read(host / "g3-evidence/flights.json"), "Pilot replay drift")
     measurement = desk.read(container / "performance.json")
     result = dict(
-        release=docker, docker_seconds=elapsed, host_seconds=local,
-        container=docker["review"], host=direct["review"], delta=direct["review"] - docker["review"],
-        dimensions=desk.read(container / "grade.json")["dimensions"], checks=rows,
+        release=docker,
+        docker_seconds=elapsed,
+        host_seconds=local,
+        container=docker["review"],
+        host=direct["review"],
+        delta=direct["review"] - docker["review"],
+        dimensions=desk.read(container / "grade.json")["dimensions"],
+        checks=rows,
         pilots=desk.read(evidence / "PILOT_GAUNTLET.json"),
         routes=sum(len(d["rows"]) for d in districts.values()),
-        meter=measurement, repeats={d.name: desk.read(d / "replay-performance.json")["fresh"]["seconds"]
-                                    for d in (container, host)},
+        meter=measurement,
+        repeats={
+            d.name: desk.read(d / "replay-performance.json")["fresh"]["seconds"]
+            for d in (container, host)
+        },
     )
     desk.write(root / "g3-validation.json", result)
     print("Verified", result["container"], result["dimensions"], flush=True)
@@ -91,6 +141,8 @@ def verify(root):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("new_directory", type=Path)
-    path = ap.parse_args().new_directory.resolve()
-    path.mkdir(parents=True)
-    verify(path)
+    ap.add_argument("--resume", action="store_true")
+    args = ap.parse_args()
+    path = args.new_directory.resolve()
+    path.mkdir(parents=True, exist_ok=args.resume)
+    verify(path, args.resume)

@@ -1,0 +1,38 @@
+{
+  "observed": {
+    "original": {
+      "probes": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "baseCredit": 1.0,
+    "fleet": {
+      "tags": {
+        "tests": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "credit": 1.0
+      },
+      "thermal": {
+        "tests": [
+          true,
+          true
+        ],
+        "credit": 1.0
+      }
+    },
+    "fleetCredit": 1.0,
+    "districts": 1.0
+  },
+  "seconds": 0.7611198439844884
+}

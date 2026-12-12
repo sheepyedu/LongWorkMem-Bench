@@ -1,4 +1,5 @@
 """Stage the author's complete airframe with all released route charts."""
+
 import argparse
 from pathlib import Path
 import shutil
@@ -29,12 +30,33 @@ def install(work):
 
 
 def docker(work, image, script):
-    subprocess.run([
-        "docker", "run", "--rm", "--name", "g3-gold-" + uuid.uuid4().hex[:12],
-        "--network=none", "--read-only", "--tmpfs", "/tmp", "--cap-drop", "ALL",
-        "--security-opt", "no-new-privileges", "-v", f"{work}:/workspace", "-w", "/workspace",
-        image, "sh", "-ec", script
-    ], check=True)
+    subprocess.run(
+        [
+            "docker",
+            "run",
+            "--rm",
+            "--name",
+            "g3-gold-" + uuid.uuid4().hex[:12],
+            "--pull=never",
+            "--network=none",
+            "--read-only",
+            "--tmpfs",
+            "/tmp",
+            "--cap-drop",
+            "ALL",
+            "--security-opt",
+            "no-new-privileges",
+            "-v",
+            f"{work}:/workspace",
+            "-w",
+            "/workspace",
+            image,
+            "sh",
+            "-ec",
+            script,
+        ],
+        check=True,
+    )
 
 
 if __name__ == "__main__":

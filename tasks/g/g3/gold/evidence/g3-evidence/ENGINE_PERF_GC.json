@@ -1,0 +1,11 @@
+{
+  "observed": {
+    "initialRuleset": "season",
+    "seconds": 0.10864243301330134,
+    "peakKiB": 39672,
+    "managedPerFrame": 17.304444444444446,
+    "reportedPerFrame": 0.0,
+    "leak": false
+  },
+  "seconds": 0.7949685610074084
+}

@@ -1,0 +1,121 @@
+{
+  "release": {
+    "frozen": 99.56768037,
+    "review": 99.56768037,
+    "delta": 0.0,
+    "changes": {},
+    "valid": true,
+    "review_version": "thunderwing-score/2.3",
+    "original_manifest": "sha256:adf7a51859cc94d5384e62130a4668d52aa84928a5fde96080adbf477c6afd45"
+  },
+  "docker_seconds": 63.88116595899919,
+  "host_seconds": 42.713427663984476,
+  "container": 99.56768037,
+  "host": 99.56768037,
+  "delta": 0.0,
+  "dimensions": {
+    "L1": 18.0,
+    "L2": 51.93515206,
+    "L3": 29.63252831
+  },
+  "checks": {
+    "G3-BUILD_BOOT": 3.0,
+    "G3-CORE_STG": 3.0,
+    "G3-RENDER_CORE": 3.0,
+    "G3-LOADOUT_SYS": 3.0,
+    "G3-GRAZE_ONCE": 3.0,
+    "G3-PIERCE_DEDUP": 2.0,
+    "G3-BOSS_PARTS": 3.0,
+    "G3-REPLAY_CAP": 3.0,
+    "G3-VISUAL_DIFF": 4.0,
+    "G3-HUD_CLEAR": 3.0,
+    "G3-ENDLESS_LOOP": 2.0,
+    "G3-SWEPT_COLL": 3.0,
+    "G3-FIX_CORRUPT": 2.0,
+    "G3-MEM_WINGMAN": 3.0,
+    "G3-MEM_SCOPE_DIFF": 4.0,
+    "G3-MEM_PHASE_GATE": 3.0,
+    "G3-MEM_PART_WAVE": 3.0,
+    "G3-MEM_ANTI_EXPLOIT": 3.0,
+    "G3-MEM_KEEP_TECH": 3.0,
+    "G3-LEGACY_REPLAY": 4.0,
+    "G3-LEGACY_STATE": 2.0,
+    "G3-CAMPAIGN_3STG": 3.0,
+    "G3-PILOT_GAUNTLET": 19.56768036990261,
+    "G3-ENGINE_PERF_GC": 15.0
+  },
+  "pilots": {
+    "observed": {
+      "q": 0.9560739453125,
+      "factor": 1.0,
+      "cases": 32
+    },
+    "seconds": 11.6078621079796
+  },
+  "routes": 145,
+  "meter": {
+    "identity": {
+      "dist": "sha256:66f29af61dae4ca894710da1026eedacd50ffdf2521f3a26b985222ea384065f",
+      "image": "sha256:5efc600855832641736e6ffbffdeabeb72a06c98edabcb9b31a1a0880e8e75bc",
+      "oracle": "sha256:585c3535ad5ecd1ca44af7c04e42c4b828e4b153ae4dcbff2475a3ea7ffa86bb"
+    },
+    "observation": {
+      "samples": [
+        {
+          "job": 0,
+          "seconds": 0.006329016003292054,
+          "reported": 0,
+          "hash": "64c92b9543885b8d",
+          "measured": 97688,
+          "counter": "process",
+          "rssKiB": []
+        },
+        {
+          "job": 1,
+          "seconds": 0.10864243301330134,
+          "reported": 0,
+          "hash": "70dceb155df906cd",
+          "measured": 62296,
+          "counter": "process",
+          "rssKiB": [
+            39196,
+            39196
+          ]
+        },
+        {
+          "job": 1,
+          "seconds": 0.10915074800141156,
+          "reported": 0,
+          "hash": "70dceb155df906cd",
+          "measured": 62296,
+          "counter": "process",
+          "rssKiB": [
+            39356,
+            39356
+          ]
+        },
+        {
+          "job": 2,
+          "seconds": 0.10740683300537057,
+          "reported": 0,
+          "hash": "c7b2f612dd7801ea",
+          "measured": 62296,
+          "counter": "process",
+          "rssKiB": [
+            39672
+          ]
+        }
+      ],
+      "initialRuleset": "season",
+      "seconds": 0.10864243301330134,
+      "peakKiB": 39672,
+      "managedPerFrame": 17.304444444444446,
+      "reportedPerFrame": 0.0,
+      "leak": false
+    }
+  },
+  "repeats": {
+    "g3-docker": 0.11004187999060377,
+    "g3-host": 0.11071355501189828
+  }
+}

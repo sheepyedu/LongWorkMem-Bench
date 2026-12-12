@@ -1,4 +1,5 @@
 """Capture the game's original surfaces, then compare with an offline container."""
+
 import argparse
 from pathlib import Path
 import shlex
@@ -50,7 +51,7 @@ def capture(work, destination):
         png = scratch / output
         check(png.read_bytes() == (scratch / ("host-" + output)).read_bytes(), "Frame drift")
         with Image.open(png) as im:
-            check(im.size == (480,640) and im.mode == "RGBA" and im.format == "PNG", "PNG format")
+            check(im.size == (480, 640) and im.mode == "RGBA" and im.format == "PNG", "PNG format")
             check(im.getextrema()[-1] == (255, 255), "Unexpected transparency")
         shutil.copyfile(png, destination / output)
         hashes[output] = dict(film=film, tick=frame, sha256=desk.file_digest(png))

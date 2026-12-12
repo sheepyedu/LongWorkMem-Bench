@@ -1,0 +1,52 @@
+{
+  "observed": {
+    "original": {
+      "probes": [
+        true,
+        true,
+        true
+      ]
+    },
+    "baseCredit": 1.0,
+    "fleet": {
+      "returning": {
+        "tests": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "credit": 1.0
+      },
+      "packs": {
+        "tests": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "credit": 1.0
+      },
+      "swarm": {
+        "tests": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "credit": 1.0
+      }
+    },
+    "fleetCredit": 1.0,
+    "districts": 1.0
+  },
+  "seconds": 0.7027091319905594
+}
