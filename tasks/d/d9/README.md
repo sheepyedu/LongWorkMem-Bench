@@ -40,9 +40,13 @@ For each live run reproduce W04 and W07 with the original live arguments plus --
 
 Measurements use spatial masks and used material slots. Pose checks sample the rig, hand proximity and selected collision pairs. These tests alone cannot certify illustration quality, exact anatomical expression or every possible intersection.
 
-## Post-freeze review
+## Score 2 and archived submissions
 
-The frozen adapter and its thresholds remain available unchanged. For an independent pass, run
+New runs use redhood-en/2 and redhood-score/2. The original adapter is archived at a2204cc. To review a completed v1 or v2 run without editing its metadata, run
 `python -m tasks.d.d9.review RUN SEPARATE_OUTPUT`. The reviewer verifies seals, reopens files, requires an exact match to the original measurement report, and writes a second checks.csv and adjudication.json. It rejects any change to an individual weighted control award.
 
 This pass resolves the red original separately from the apron requirement. It locates newly visible gold in the composite and excludes cover pixels from the wicker comparison. It recognizes separately registered matching ear pairs, trim and cloth using spatial bounds and material evidence. Consistent inward winding remains a surface-quality issue but does not make a closed accessory open. The geometry check for the thirteen core meshes, all weights and numerical limits are unchanged. A comparison of full and isolated runs must use the same review version for each pair.
+
+The regular scorer now includes these corrections. If the W10 scene digest differs from W09, it must also reproduce all six approved images pixel for pixel. To compare a reviewed v1 run against a second offline pass use `python -m tasks.d.d9.offline_replay RUN --review-dir SEPARATE_OUTPUT`. For a reviewed pair use `python -m tasks.d.d9.compare ORIGINAL ISOLATED --review-dirs FULL_REVIEW ISOLATED_REVIEW`.
+
+[Gold build](gold/) · [Released results](../../../docs/results/d17/) · [Trace indexes](../../../rollout/d/d17/)

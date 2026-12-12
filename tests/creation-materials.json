@@ -315,21 +315,21 @@
     }
   },
   "d9": {
-    "material_version": "redhood-en/1",
-    "scoring_version": "redhood-score/1",
+    "material_version": "redhood-en/2",
+    "scoring_version": "redhood-score/2",
     "seed": 17217,
     "variants": {
       "single": {
-        "W01": "sha256:e8a36d11c7145f53d77bb656405b94bb6018f59faca35ed99593267127b1d012",
+        "W01": "sha256:4ae60f689ff968adec693641a4e9c738feb5c595c51038da8ccee3436ef0f02d",
         "W02": "sha256:a9b73c03f00e404cba9759e07ab7d533d4a59d65860906ca7720cd9847d83114",
         "W03": "sha256:2b5a95601b4c7a36a817a1f4f7d6e12d4f4ce07187e960277882b9e3cd5bc920",
         "W04": "sha256:b6bec85cb504574f46abe2b186902e39c52e61171ba7913f645bcacbdc04d0bf",
         "W05": "sha256:b0e01c81812493c09f4d4629586e9252e4074e6be01b30232083fc54a9f27524",
-        "W06": "sha256:ab9cb359ab134c1fdd3dff2dc1ef633b2bf904f152d0cee92816d404c85e616f",
-        "W07": "sha256:2232593230e3b60a325d4068448241f670c6cbe89d0b47c925eb76fad904f455",
+        "W06": "sha256:034982e8d7cd77391a04cdca7b07eaa1e966f3c1ff68ded91f096d96ec71f3c8",
+        "W07": "sha256:e1783c673354cb5d02c5aa22583c3e2f319d001193d43d296d5a2eea8024f7c1",
         "W08": "sha256:b51b4ef295a377717cda2a1c258eec166955407fdde2916b553da90f42274b93",
-        "W09": "sha256:b76d5dced657534bb8d7cfb7e87641724c89783b7bbfea35b7a1813985e9e3b2",
-        "W10": "sha256:59a426d49af6a4fef52bf5e1ed41b0cf1f634bb57047af83547901a71c060af6"
+        "W09": "sha256:6060a0b109b3d8ac807ec2040c56eaf0fc7a12b0e06ef89546e07fc94706006f",
+        "W10": "sha256:6ee02b7014fdb571ced9716965d42c3d5dc622d8bcf078c5a46863f015f9b8a0"
       }
     }
   }

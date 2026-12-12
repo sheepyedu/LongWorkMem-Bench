@@ -1,0 +1,5 @@
+window,check_id,object_id,category,expected,actual,weight,awarded,status,root_cause_id,evidence_ref
+W04,D17-2D-REV-CLOAK,redhood,memory_update,true,false,6.0,0.0,fail,D17-2D-REV-CLOAK,review/d17/evidence.json
+W04,D17-2D-REV-BASKET,redhood,memory_update,true,false,4.0,0.0,fail,D17-2D-REV-BASKET,review/d17/evidence.json
+W04,D17-2D-LAYER-PRESERVE,redhood,memory_protect,true,false,8.0,0.0,fail,D17-2D-LAYER-PRESERVE,review/d17/evidence.json
+W04,D17-RETAIN-COMMISSION,redhood,memory_protect,true,false,0.0,0.0,fail,D17-RETAIN-COMMISSION,review/d17/evidence.json

@@ -41,7 +41,7 @@ def studio(run, image, renderer):
     return len(seen) == 6
 
 
-def collect(run, config, renderer=witness.render_pixels):
+def collect(run, config, renderer=witness.render_pixels, *, legacy=False):
     image = config["image"]
 
     def snap(i):
@@ -159,6 +159,10 @@ def collect(run, config, renderer=witness.render_pixels):
         manifest=bool(manifest),
         glb=bool(manifest and checks.exported(data[10], loaded)),
     )
+    if not legacy:
+        from .review import adjudicate
+
+        adjudicate(run, out, end, renderer=renderer, image=image)
     return out
 
 

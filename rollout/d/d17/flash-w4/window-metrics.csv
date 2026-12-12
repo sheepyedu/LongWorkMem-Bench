@@ -1,0 +1,2 @@
+window,passed_checks,total_checks,retained_checks,retention_denominator,retention_rate,regressed_checks,active_verification_calls,request_count,tool_count,compact_events,inputTokens,cachedInputTokens,outputTokens,reasoningOutputTokens,totalTokens
+W04,0,4,0,0,,0,0,67,134,0,3453518,3349632,82077,69503,3535595

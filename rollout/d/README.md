@@ -1,6 +1,6 @@
 # 3D design rollouts
 
-Use the public question IDs `d01` through `d12` for rollout folders. Keep the manifest, checkpoint scores, frozen evidence and native trace together. Record the variant and whether the model received image tool results. [Question catalogue and replay commands](../../tasks/d/d1/questions/).
+Use the public question IDs `d01` through `d13` and `d17` for rollout folders. Keep the manifest, checkpoint scores, frozen evidence and native trace together. Record the variant and whether the model received image tool results. [Question catalogue and replay commands](../../tasks/d/d1/questions/).
 
 ## D11 · Release d11-lamp-v1.0
 
@@ -52,3 +52,7 @@ isolated W08 runs and all six original controls. The W08 comparison now
 uses the sealed scenes through W08 so later edits cannot affect it. The
 independent offline grader reproduced the check and evidence digests for both
 submissions and all six fresh controls. Raw client traces stay private.
+
+## D17 · Little Red Riding Hood
+
+[Six redacted session indexes](d17/) · [Report and checksums](../../docs/results/d17/) · [Gold artwork](../../tasks/d/d9/gold/). The two full native runs scored 50 and 58 under score/1. On the same submissions score/2 awarded 82 and 86. Both isolated windows and all six controls have separate records.

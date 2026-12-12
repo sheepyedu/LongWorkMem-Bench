@@ -255,3 +255,86 @@ class ReviewRegression(unittest.TestCase):
         self.assertTrue(wicker(a, b))
         b.layers["accessories_basket"].paste((0, 0, 0, 0), (540, 615, 660, 688))
         self.assertFalse(wicker(a, b))
+
+
+class ReleaseRegression(unittest.TestCase):
+    def test_distinct_inventory_uses_all_compatible_candidates(self):
+        self.assertTrue(checks.distinct_assignment([["a", "b"], ["b", "c"], ["a", "b"]]))
+        self.assertFalse(checks.distinct_assignment([["a"], ["a"]]))
+        self.assertFalse(checks.distinct_assignment([[]]))
+
+    def test_canvas_rejects_incomplete_changes(self):
+        ops = reference()[:7]
+        for args in [dict(op="visible"), dict(op="order"), dict(op="visible", visible="false")]:
+            with self.assertRaises(ValueError):
+                canvas.replay(ops + [[1, "canvas_manage_layer", dict(name="lineart", **args)]])
+        with self.assertRaises(ValueError):
+            canvas.replay(
+                ops
+                + [
+                    [
+                        1,
+                        "canvas_paint_region",
+                        dict(layer="lineart", op="flood_fill", seed=[-1, 14], color="#112233"),
+                    ]
+                ]
+            )
+
+    def test_registration_even_for_canonical_accessory(self):
+        from tasks.d.d9.review import equivalent
+
+        name = checks.PREFIX + "hood_ears"
+        p = dict(
+            rendered=True,
+            editable=True,
+            volume=0.001,
+            faces=12,
+            components=2,
+            bounds=[[-0.1, -0.1, 1.35], [0.1, 0.1, 1.5]],
+            nonmanifold=0,
+            inconsistent=0,
+            mats=[dict(rgb=[0.8, 0.3, 0.1], name="ears")],
+        )
+        data = dict(parts={name: p})
+        for bad in [None, [], {}, [None, []]]:
+            self.assertEqual(equivalent(data, bad), {})
+        self.assertEqual(equivalent(data, [name]), {"hood_ears": name})
+
+    def test_resave_after_approved_views(self):
+        from tasks.d.d9.review import final_studio
+
+        with TemporaryDirectory(prefix="d17-test-") as tmp:
+            run = Path(tmp)
+            for n in ("9", "10"):
+                work = run / "snapshots" / n
+                (work / "scene").mkdir(parents=True)
+                (work / grade.SCENE).write_text(n)
+            nine = run / "snapshots/9"
+            (nine / "previews").mkdir()
+            for i, path in enumerate(grade.FRAMES):
+                Image.new("RGB", (1024, 1024), (i, 1, 2)).save(nine / path)
+            calls = []
+
+            def render(image, folder, payload):
+                self.assertEqual(folder, run / "snapshots/10")
+                name = grade.view_path(payload["subject"], payload["views"][0])
+                calls.append(name)
+                return witness.pixels(nine / name)
+
+            self.assertTrue(final_studio(run, None, render))
+            self.assertEqual(calls, grade.FRAMES)
+            self.assertFalse(final_studio(run, None, lambda *_: None))
+            self.assertFalse(final_studio(run, None, lambda *_: "mismatch"))
+
+    def test_image_forwarded_once(self):
+        source = dict(type="base64", media_type="image/png", data="YWJj")
+        reply = dict(type="tool_result", tool_use_id="a", content=[dict(type="image", source=source)])
+        query = dict(model="x", max_tokens=12, messages=[dict(role="user", content=[reply])])
+        for name in ["read_reference", "canvas_view", "read_own_concept", "read_preview"]:
+            translated = translate(query, {}, allowed=["mcp__creation__" + name], model="x")
+            self.assertEqual(json.dumps(translated).count("data:image/png;base64,YWJj"), 1)
+
+    def test_baked_gold_artifacts(self):
+        import runpy
+
+        runpy.run_module("tasks.d.d9.gold.check_archive", run_name="__main__")

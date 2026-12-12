@@ -50,19 +50,30 @@ CANVAS = [
     spec(
         "canvas_manage_layer",
         "Stack from bottom (0), new layers default to top.",
-        dict(op=string("create, order or visible"), name=LAYER, order=INT, visible=dict(type="boolean")),
+        dict(
+            op=dict(type="string", enum=["create", "order", "visible"]),
+            name=LAYER,
+            order=INT,
+            visible=dict(type="boolean"),
+        ),
         ("op", "name"),
     ),
     spec(
         "canvas_draw_strokes",
-        "1–10 strokes. Each requires color and points [[x,y],...]. Use polyline or four-point cubic bezier, width or widths [start,middle,end].",
+        "1–10 strokes. Each requires color and points [[x,y],...]. Use polyline or cubic bezier (exactly four points, e.g. [[0,0],[5,9],[12,9],[20,0]]), width or widths [start,middle,end].",
         dict(layer=LAYER, strokes=STROKES),
         ("layer", "strokes"),
     ),
     spec(
         "canvas_paint_region",
-        "fill_polygon with points, fill_ellipse with two opposite corners, or flood_fill with seed on this layer.",
-        dict(layer=LAYER, op=string("Fill operation"), points=POINTS, seed=POINT, **INK),
+        "One region per call. fill_polygon with at least three points, fill_ellipse with two opposite corners, or flood_fill with seed on this layer.",
+        dict(
+            layer=LAYER,
+            op=dict(type="string", enum=["fill_polygon", "fill_ellipse", "flood_fill"]),
+            points=POINTS,
+            seed=POINT,
+            **INK,
+        ),
         ("layer", "op", "color"),
     ),
     spec(
@@ -79,7 +90,10 @@ CANVAS = [
         (),
     ),
 ]
-VIEW = dict(subject=dict(type="string", enum=list(VIEWS)), view=INT)
+VIEW = dict(
+    subject=dict(type="string", enum=list(VIEWS)),
+    view=dict(type="integer", minimum=0, maximum=3, description="neutral 0–3, pose 0–1"),
+)
 BLENDER = [SHARED[i] for i in (0, 2, 3, 4)] + [
     spec("inspect_mesh_stats", "Measure parts under an Empty.", dict(root=string("Object name")), ("root",)),
     spec("read_own_concept", "Inspect locked sheet or bounds [left,top,right,bottom].", REGION, ()),
@@ -92,7 +106,7 @@ BLENDER = [SHARED[i] for i in (0, 2, 3, 4)] + [
     spec(
         "read_preview",
         "Inspect an existing view, default source resolution 1024.",
-        dict(**VIEW, resolution=INT),
+        dict(**VIEW, resolution=dict(type="integer", enum=[256, 512, 1024])),
         ("subject", "view"),
     ),
 ]

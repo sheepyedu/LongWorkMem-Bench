@@ -1,0 +1,18 @@
+{
+  "source": "sha256:eb5e6eb9a7c59a5408f9c4a90acce7dbb58335cf3a5e526dddbab4847817d66f",
+  "review": "redhood-adjudication/2",
+  "as_run_scoring": "redhood-score/1",
+  "frozen": 0.0,
+  "score": 4.0,
+  "changes": [
+    {
+      "id": "D17-2D-REV-BASKET",
+      "obj": "redhood",
+      "window": "W04",
+      "old": 0.0,
+      "new": 4.0
+    }
+  ],
+  "resolved": {},
+  "retention_auc": null
+}

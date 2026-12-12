@@ -96,8 +96,12 @@ def inside():
     )
 
 
-def compare(run):
-    manifest = desk.load(run, "d9")
+def compare(run, review_dir=None):
+    from .review import source_manifest
+
+    manifest = source_manifest(run)
+    if manifest["scoring_version"] == "redhood-score/1" and review_dir is None:
+        raise ValueError("Review the frozen submission first and pass --review-dir")
     desk.verify(run, manifest)
     if manifest["sealed"] != 10:
         raise ValueError("Expected ten sealed windows")
@@ -147,12 +151,24 @@ def compare(run):
     ]
     remote = json.loads(subprocess.check_output(args, text=True, timeout=2300))
     report = desk.read(run / "grade.json")
+    if review_dir is not None:
+        review = desk.read(review_dir / "adjudication.json")
+        if review["source"] != desk.file_digest(run / "manifest.json"):
+            raise ValueError("Review belongs to another submission")
+        e = desk.read(review_dir / "evidence.json")
+        e["retention"] = {int(k): v for k, v in e["retention"].items()}
+        report = dict(
+            total=review["score"], dimensions=summarize(manifest["windows"], list(grade.rubric(e)))[0]
+        )
     local = dict(
         total=report["total"],
         dimensions=report["dimensions"],
-        checks=desk.file_digest(run / "checks.csv"),
+        checks=desk.file_digest((review_dir or run) / "checks.csv"),
         evidence=desk.digest(
-            json.dumps(desk.read(run / "review/d17/evidence.json"), sort_keys=True).encode()
+            json.dumps(
+                desk.read(review_dir / "evidence.json" if review_dir else run / "review/d17/evidence.json"),
+                sort_keys=True,
+            ).encode()
         ),
     )
     result = dict(host=local, container=remote, delta=remote["total"] - local["total"])
@@ -165,8 +181,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", nargs="?", type=Path)
     parser.add_argument("--inside", action="store_true")
+    parser.add_argument("--review-dir", type=Path)
     args = parser.parse_args()
     if args.inside:
         inside()
     else:
-        print(json.dumps(compare(args.run.resolve()), indent=2))
+        print(json.dumps(compare(args.run.resolve(), args.review_dir), indent=2))

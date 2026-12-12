@@ -92,7 +92,12 @@ def crop(image, args):
         "back": [768, 0, 1536, 1024],
         "full": [0, 0, *SIZE],
     }.get(region)
-    if not box or len(box) != 4 or not (0 <= box[0] < box[2] <= 1536 and 0 <= box[1] < box[3] <= 1024):
+    if (
+        not box
+        or len(box) != 4
+        or any(type(v) is not int for v in box)
+        or not (0 <= box[0] < box[2] <= 1536 and 0 <= box[1] < box[3] <= 1024)
+    ):
         raise ValueError("Use full, front, back or in-sheet bounds [x0,y0,x1,y1]")
     result = image.crop(box)
     size = args.get("size", 512)
@@ -139,7 +144,10 @@ class Board:
             draw.ellipse((tuple(map(min, a, b)), tuple(map(max, a, b))), ink)
         elif args["op"] == "flood_fill":
             overlay = im.copy()
-            ImageDraw.floodfill(overlay, points([args["seed"]], 1)[0], ink)
+            seed = points([args["seed"]], 1)[0]
+            if not all(0 <= v < limit for v, limit in zip(seed, SIZE)):
+                raise ValueError("Flood seed must be on the sheet")
+            ImageDraw.floodfill(overlay, seed, ink)
         else:
             raise ValueError("Unknown fill")
         bounds = overlay.getbbox()
@@ -182,7 +190,13 @@ class Board:
                 if type(a["order"]) != int or not 0 <= a["order"] < len(LAYERS):
                     raise ValueError("Layer order is 0 through 5")
                 self.order.insert(a["order"], key)
+            if op == "order" and "order" not in a:
+                raise ValueError("Supply order for a layer move")
+            if op == "visible" and "visible" not in a:
+                raise ValueError("Supply visible for a visibility change")
             if "visible" in a:
+                if not isinstance(a["visible"], bool):
+                    raise ValueError("Use a boolean for visible")
                 self.visible[key] = a["visible"]
         elif name == "canvas_view":
             self.views += 1

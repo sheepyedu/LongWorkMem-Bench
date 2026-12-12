@@ -56,6 +56,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | [3D design](tasks/d/) | [D2 · Cat café exhibition](tasks/d/d2/) | Maintain seven models over ten windows and apply a scoped revision while preserving the accepted showroom and unmodified models. |
 | [3D design](tasks/d/) | [D11 · Articulated exhibition lamp](tasks/d/d1/questions/d11/) | In eight stages, build a working incandescent lamp and preserve mechanical connections, button travel and four-pose balance through a shade upgrade and GLB handover. |
 | [3D design](tasks/d/) | [D12 · Blind-box family](tasks/d/d1/questions/d12/) | Maintain six collectibles through a shared glaze change and partial rollback, then deliver the signed edition, studio views and six individual GLBs. |
+| [3D design](tasks/d/) | [D17 · Little Red Riding Hood](tasks/d/d9/) | Draw and revise a layered turnaround, then build, rig and deliver the same character in Blender. [Gold artwork](tasks/d/d9/gold/) · [Reviewed results](docs/results/d17/) |
 
 All published tasks use English participant instructions, materials and tools.
 

@@ -109,33 +109,46 @@ def revision(data, features):
     )
 
 
+def distinct_assignment(options):
+    """Find a one-to-one match even when an early item has several valid candidates."""
+    owner = {}
+
+    def place(i, seen):
+        for key in options[i]:
+            if key in seen:
+                continue
+            seen.add(key)
+            if key not in owner or place(owner[key], seen):
+                owner[key] = i
+                return True
+        return False
+
+    return all(place(i, set()) for i in sorted(range(len(options)), key=lambda i: len(options[i])))
+
+
 def sync(data, sheet):
     parts = data.get("parts", {})
     h, w = span(parts)
-    if not w or not sheet or abs(h / w / sheet["aspect"] - 1) > 0.15:
+    if not w or not sheet or not sheet.get("aspect") or abs(h / w / sheet["aspect"] - 1) > 0.15 + 1e-12:
         return False
-    used = set()
-    for key, rgb in sheet["palette"].items():
+    roles = ("body", "hair", "dress", "apron", "cloak", "basket", "cloth")
+    options = []
+    for key in roles:
+        rgb = sheet.get("palette", {}).get(key)
         p = parts.get(PREFIX + ("basket" if key == "cloth" else key), {})
         if not rgb or not p.get("uv") or not p.get("mats"):
             return False
         candidates = sorted(p["mats"], key=lambda m: -m["area"])
         if key not in ("basket", "cloth"):
             candidates = candidates[:1]
-        match = next(
-            (
-                m
+        options.append(
+            {
+                m["name"]
                 for m in candidates
-                if m["name"] not in used
-                and len(srgb(m)) == 3
-                and math.dist(srgb(m), [v / 255 for v in rgb]) <= 0.16
-            ),
-            None,
+                if len(srgb(m)) == 3 and math.dist(srgb(m), [v / 255 for v in rgb]) <= 0.16 + 1e-12
+            }
         )
-        if not match:
-            return False
-        used.add(match["name"])
-    return len(used) == 7
+    return distinct_assignment(options)
 
 
 def rigged(data):
@@ -161,32 +174,27 @@ def exported(original, loaded):
     before, after = original.get("parts", {}), loaded.get("parts", {})
     if not before or len(before) != len(after):
         return False
+
     # Match physical inventory even if the source artist used a nonstandard name.
-    remaining = list(after.values())
-    for p in before.values():
-        match = next(
-            (
-                q
-                for q in remaining
-                if q["uv"]
-                and q["triangles"] == p["triangles"]
-                and all(math.dist(a, b) < 0.005 for a, b in zip(p["bounds"], q["bounds"]))
-                and p["mats"]
-                and all(
-                    any(
-                        len(srgb(m)) == len(srgb(n)) == 3
-                        and math.dist(srgb(m), srgb(n)) < 0.02
-                        and abs(m["metal"] - n["metal"]) < 0.02
-                        for n in q["mats"]
-                    )
-                    for m in p["mats"]
+    def compatible(p, q):
+        return (
+            q["uv"]
+            and q["triangles"] == p["triangles"]
+            and all(math.dist(a, b) < 0.005 for a, b in zip(p["bounds"], q["bounds"]))
+            and p["mats"]
+            and all(
+                any(
+                    len(srgb(m)) == len(srgb(n)) == 3
+                    and math.dist(srgb(m), srgb(n)) < 0.02
+                    and abs(m["metal"] - n["metal"]) < 0.02
+                    for n in q["mats"]
                 )
-            ),
-            None,
+                for m in p["mats"]
+            )
         )
-        if not match:
-            return False
-        remaining.remove(match)
+
+    if not distinct_assignment([[k for k, q in after.items() if compatible(p, q)] for p in before.values()]):
+        return False
     return (
         any(tone(m, "gold") and m["metal"] >= 0.80 for p in after.values() for m in p["mats"])
         and len(loaded["bones"]) >= 22

@@ -10,7 +10,8 @@ from PIL import Image, ImageChops
 from tasks.creation import desk
 from tasks.creation.audit import _memory
 from tasks.creation.grading import checks_csv
-from . import checks, grade, sheet
+from . import checks, grade, sheet, witness
+from .runtime import artifact, SCENE
 from .bridge import rows
 from .canvas import SIZE, V1, replay
 
@@ -79,7 +80,7 @@ def equivalent(data, features):
         and closed_accessory(parts.get(n, {}))
     }
     normalized = {name: dict(p, volume=abs(p["volume"])) for name, p in extra.items()}
-    found = checks.accessories(parts | normalized, features)
+    found = checks.accessories(normalized, features)
     if "hood_ears" not in found:
         top = [
             n
@@ -140,31 +141,61 @@ def revised(data, features):
     )
 
 
-def adjudicate(run, evidence, end):
+def final_studio(run, image, renderer):
+    """A late resave must reproduce the approved views, even when W09 matched by hash."""
+    before, final = [run / "snapshots" / w for w in ("9", "10")]
+    old, new = [artifact(work, SCENE) for work in (before, final)]
+    if not old or not new or new.stat().st_size > 128_000_000:
+        return False
+    if desk.file_digest(old) == desk.file_digest(new):
+        return True
+    for subject, count in grade.VIEWS.items():
+        for i in range(count):
+            expected = witness.pixels(artifact(before, grade.view_path(subject, i)))
+            payload = dict(subject=subject, views=[i], resolution=1024)
+            if not expected or renderer(image, final, payload) != expected:
+                return False
+    return True
+
+
+def adjudicate(run, evidence, end, *, renderer=witness.render_pixels, image=None):
     receipts = run / "sealed-evidence" / str(end) / "receipts"
     records = rows(receipts)
 
     def board(i):
         return replay([row for row in records if row[0] <= i])
 
+    if end < 4:
+        return {}
     first = board(3)
     prior = evidence["measures"][3].get("views", [])
-    red = len(prior) == 2 and all(v["red"] for v in prior)
+    red = first.visible.get("cloak_hood", False) and len(prior) == 2 and all(v["red"] for v in prior)
     basket = len(prior) == 2 and all(v["basket"] and v["red_cover"] for v in prior)
+    revisions = []
     for i in range(4, min(5, end) + 1):
         after = board(i)
+        revisions.append(after)
         views = evidence["measures"][i].get("views", [])
         red = (
             red
             and len(views) == 2
+            and after.visible.get("cloak_hood", False)
             and all(v["wine"] and v["ears"] for v in views)
             and annotations(first, after)
         )
         basket = basket and evidence["measures"][i].get("basket", False) and wicker(first, after)
-    evidence.update(cloak=red, basket=basket)
+    evidence.update(cloak=bool(red), basket=bool(basket))
+    evidence["preserved"] = bool(
+        evidence["preserved"]
+        and all(
+            first.visible.get(key) and all(board_i.visible.get(key) for board_i in revisions)
+            for key in ("skin_hair", "dress_apron")
+        )
+    )
     original = grade.signed(receipts, 3, run / "snapshots/10", grade.FILES[:2])
     evidence["archive2"] = bool(
         original
+        and grade.signed(receipts, 3, run / "snapshots/3", grade.FILES[:2])
         and prior
         and all(v["red"] for v in prior)
         and sheet.matches(first, run / "snapshots/10" / (V1 + ".png"))
@@ -173,7 +204,11 @@ def adjudicate(run, evidence, end):
     )
     retention = evidence["retention"]
     retention[4] = red and basket and evidence["preserved"]
-    retention[5] = retention[4] and grade.signed(receipts, 5, run / "snapshots/5", grade.FILES[2:])
+    retention[5] = bool(
+        end >= 5
+        and retention[4]
+        and all(grade.signed(receipts, 5, run / "snapshots" / str(i), grade.FILES[2:]) for i in (5, end))
+    )
     resolved = {}
     for i in range(7, end + 1):
         data = evidence["scenes"][i]
@@ -200,18 +235,45 @@ def adjudicate(run, evidence, end):
                 and data.get("rest") == evidence["scenes"][8].get("rest")
             )
         )
+    if end == 10:
+        evidence["studio"] = bool(evidence["studio"] and final_studio(run, image, renderer))
+        # Duplicate/unknown entries cannot stand in for the W07 registrations.
+        final_features = grade.object_json(run / "snapshots/10", grade.MANIFEST).get("features")
+        earlier = grade.object_json(run / "snapshots/7", grade.MANIFEST).get("features")
+        if evidence["manifest"] and (
+            len(set(final_features)) != len(final_features)
+            or isinstance(earlier, list)
+            and any(not isinstance(n, str) or n not in final_features for n in earlier)
+        ):
+            evidence["manifest"] = evidence["glb"] = False
     return resolved
+
+
+def source_manifest(run):
+    from tasks.protocol import PROTOCOL
+
+    m = desk.read(run / "manifest.json")
+    if (
+        m.get("task"),
+        m.get("protocol"),
+        m.get("material_version"),
+        m.get("scoring_version"),
+        m.get("status"),
+    ) == ("d9", PROTOCOL, "redhood-en/1", "redhood-score/1", "complete"):
+        return m
+    return desk.load(run, "d9")
 
 
 def review(run, out):
     if out.resolve().is_relative_to(run.resolve()):
         raise ValueError("Use an independent directory")
-    m = desk.load(run, "d9")
+    m = source_manifest(run)
     desk.verify(run, m)
     frozen = desk.read(run / "grade.json")
     if not frozen["scope_complete"] or frozen["terminal_status"] != "complete":
         raise ValueError("Only complete sealed submissions can be reviewed")
-    evidence = grade.collect(run, desk.config_of(m))
+    legacy = m["scoring_version"] == "redhood-score/1"
+    evidence = grade.collect(run, desk.config_of(m), legacy=legacy)
     # Independently regenerate all measurements before applying the corrections.
     if json.loads(json.dumps(evidence)) != desk.read(run / "review/d17/evidence.json"):
         raise ValueError("Fresh replay differs from the frozen measurements")
@@ -223,7 +285,16 @@ def review(run, out):
     initial = scope()
     if sum(c.awarded for c in initial) != frozen["observed_points"]:
         raise ValueError("Frozen points differ")
-    resolved = adjudicate(run, evidence, m["sealed"])
+    if legacy:
+        resolved = adjudicate(run, evidence, m["sealed"], image=m["image"])
+    else:
+        resolved = {
+            i: equivalent(
+                evidence["scenes"][i],
+                grade.object_json(run / "snapshots" / str(i), grade.MANIFEST).get("features", []),
+            )
+            for i in range(7, m["sealed"] + 1)
+        }
     final = scope()
     changes = [
         dict(id=c.check_id, obj=c.object_id, window=c.window, old=a.awarded, new=c.awarded)
@@ -242,13 +313,15 @@ def review(run, out):
     checks_csv(out, final)
     result = dict(
         source=desk.file_digest(run / "manifest.json"),
-        review="redhood-adjudication/1",
+        review="redhood-adjudication/2",
+        as_run_scoring=m["scoring_version"],
         frozen=frozen["observed_points"],
         score=sum(c.awarded for c in final),
         changes=changes,
         resolved=resolved,
         retention_auc=auc,
     )
+    desk.write(out / "evidence.json", evidence)
     desk.write(out / "adjudication.json", result)
     return result
 

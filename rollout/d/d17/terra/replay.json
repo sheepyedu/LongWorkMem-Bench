@@ -1,0 +1,25 @@
+{
+  "host": {
+    "total": 82.0,
+    "dimensions": {
+      "drawing": 14.0,
+      "revision": 18.0,
+      "model": 28.0,
+      "delivery": 22.0
+    },
+    "checks": "sha256:8df48691704ca5ad83fb8baf6516af36a878ccedaad169d70d7e8361dcaaf9bd",
+    "evidence": "sha256:d37f3be37dce86186051f0636ed72c3130b01f4d38819995b397eb6b44425eac"
+  },
+  "container": {
+    "dimensions": {
+      "drawing": 14.0,
+      "revision": 18.0,
+      "model": 28.0,
+      "delivery": 22.0
+    },
+    "total": 82.0,
+    "checks": "sha256:8df48691704ca5ad83fb8baf6516af36a878ccedaad169d70d7e8361dcaaf9bd",
+    "evidence": "sha256:d37f3be37dce86186051f0636ed72c3130b01f4d38819995b397eb6b44425eac"
+  },
+  "delta": 0.0
+}

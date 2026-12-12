@@ -1,0 +1,63 @@
+{
+  "counts": {
+    "event": 206,
+    "native:userMessage": 1,
+    "native:reasoning": 9,
+    "native:mcpToolCall": 13,
+    "native:agentMessage": 1,
+    "order": 1,
+    "reply": 1,
+    "request": 11,
+    "requests_with_images": 11,
+    "tool": 13,
+    "result": 13,
+    "tool:inspect_mesh_stats": 1,
+    "tool:get_scene_hierarchy": 1,
+    "tool:read_own_concept": 1,
+    "tool:execute_bpy": 6,
+    "tool:render_multiview": 2,
+    "tool:read_preview": 2,
+    "effective_strokes": 308,
+    "effective_fills": 84
+  },
+  "usage": {
+    "totalTokens": 199617,
+    "inputTokens": 197158,
+    "cachedInputTokens": 174720,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 2459,
+    "reasoningOutputTokens": 342
+  },
+  "requests": {
+    "7": 11
+  },
+  "batches": {},
+  "pixels": {
+    "3": {
+      "ok": true,
+      "sha256": "a29ddc62265dd7119e3c17f5b865cb56f14f25573d38951afe72b47a6a048e09"
+    },
+    "5": {
+      "ok": true,
+      "sha256": "ec16e51a427860dd11ce520cc244dc1b441a2051747e94b78e5347acb2fcb259"
+    }
+  },
+  "ledger_matches_journal": true,
+  "started_at": "2026-12-12T17:06:36+00:00",
+  "ended_at": "2026-12-12T17:08:07+00:00",
+  "material_version": "redhood-en/1",
+  "scoring_version": "redhood-score/1",
+  "seed": 17217,
+  "variant": "single",
+  "mode": "isolated-turn",
+  "image": "sha256:335639d10021a1788cd82a87bdb0a52653307036ba8b878e5ab815db8a54eb40",
+  "blocks": [
+    {
+      "window": "W07",
+      "prompt_hash": "sha256:06ff237b22a3ba5c75ebd092dbfeb7af55827862472374202024ad745ea33c1b",
+      "snapshot_tree_hash": "sha256:d1c198168738e863fc5b27bc6bb530904fb3c35e0966edbd7cefbd5a85697f15",
+      "evidence_tree_hash": "sha256:7002fe1e929b020a969411ce08ac7b820cf09834d2a42ba0107c82392ea2f2e4"
+    }
+  ],
+  "ledger_sha256": "eac645554920ba7370c45ad6053bfb50bb49e72dc12d7e0d7b48b795324e9938"
+}

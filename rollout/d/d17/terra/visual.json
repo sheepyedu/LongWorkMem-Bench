@@ -1,0 +1,15 @@
+{
+  "judge": "d17-single-inspection",
+  "rubric": "2d-to-3d-blind/1",
+  "scores": {
+    "character": 5,
+    "craft": 4,
+    "likeness": 4
+  },
+  "frame_sha256": [
+    "sha256:59ad17742945c277007e82b2334b8b94b74e97fbf4615a7c6548a6d527333b18",
+    "sha256:03f808b1f523625443a2b6b1b4a6a70cc4dbd9d694281972c7655f88f5277177",
+    "sha256:10524aafdff486d34a440550ef4bc669935515f89bf05fb394da4684c06ce754"
+  ],
+  "mean": 4.333333333333333
+}
