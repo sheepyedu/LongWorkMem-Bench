@@ -18,3 +18,14 @@ Score/2 accepted alternative winning routes in tutorial rooms, accounted for mul
 The reviews covered 34 Codex and 394 Claude Code trace files. No private check identifier, malformed trace or receipt integrity fault was found. A self-test could still overstate correctness. Terra's claimed 21-step route depended on crossing a solid obstacle while floating. DeepSeek's second challenge remained solvable with the conditional mechanic disabled. The independent solver and real keyboard checks governed credit.
 
 These two runs demonstrate failure modes. A single run per model cannot establish a distribution of difficulty or measure the effect of revised instructions. Raw prompts, traces, saves and workspace snapshots stay outside this public report.
+
+## G4 native calibration
+
+[G4 · RedChrono](../../tasks/g/g4/) uses a single 18-window C# league. Both clients received `g4-redchrono-en/1` at seed 17217 in a continuous native session. The [release report](g4/) includes the score history, final per-check ledgers, redacted trace indices and [audit](g4/AUDIT.md).
+
+| Client | As run | First review | Final sealed replay |
+| --- | ---: | ---: | ---: |
+| Codex · GPT-6.1 Terra | 56.99 | 60.10 | 60.10 |
+| Claude Code · DeepSeek 4.1 Flash | 28.31 | 29.06 | 29.06 |
+
+All 200 sealed control awards stayed unchanged. The [gold build](../../tasks/g/g4/gold/REPORT.md) scored 100.00 on the host and in two offline container runs. The revised material was tested on gold and author controls. Neither client saw it during the original runs.

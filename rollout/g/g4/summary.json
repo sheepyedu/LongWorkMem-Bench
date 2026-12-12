@@ -1,0 +1,264 @@
+{
+  "frozen": "0ba4c5cb1b10fcd46396820ac03bf02a74e3ea27",
+  "firstReview": "199e519435f7e383dd9b395d6d1f54021273300b",
+  "releaseReferee": "bce2bc3b7eadba1af1fb38c55d6b3ff866b79511",
+  "sourceDigest": "4d40f756ea94ed63be12d6c6fdcac4de2b8d8694e1b615dc19767fa5de9397ee",
+  "originalMaterial": "g4-redchrono-en/1",
+  "newMaterial": "g4-redchrono-en/2",
+  "scoringVersion": "g4-redchrono-score/2",
+  "seed": 17217,
+  "mode": "progressive",
+  "variant": "single",
+  "case": "league",
+  "windows": 18,
+  "image": "sha256:c898521c62cfa02d24e945b3c9a241048761aab535eebdef25a777147c9fb920",
+  "native": {
+    "terra": {
+      "harness": "codex",
+      "model": "gpt-6.1-terra",
+      "seconds": 5446.0,
+      "sessionCount": 1,
+      "tokens": {
+        "totalTokens": 59097967,
+        "inputTokens": 58873196,
+        "cachedInputTokens": 58621568,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 224771,
+        "reasoningOutputTokens": 96837
+      },
+      "counts": {
+        "prompt": 18,
+        "answer": 18,
+        "input": 99,
+        "event": 4918,
+        "source": 40,
+        "client": 4,
+        "tool": 223,
+        "argument": 223,
+        "request": 263
+      },
+      "warmups": 1,
+      "cliVersion": "0.177.3",
+      "recordCount": 5806,
+      "observedCompactions": 0,
+      "toolNonzero": 11,
+      "receiptMatches": 223,
+      "filesRechecked": 5,
+      "scores": {
+        "frozen": {
+          "total": 56.9916923,
+          "dimensions": {
+            "L1": 6.8024,
+            "L2": 40.69544615,
+            "L3": 9.49384615
+          }
+        },
+        "review": {
+          "total": 60.09756662,
+          "dimensions": {
+            "L1": 6.8024,
+            "L2": 43.30132047,
+            "L3": 9.99384615
+          }
+        },
+        "release": {
+          "total": 60.09756662,
+          "dimensions": {
+            "L1": 6.8024,
+            "L2": 43.30132047,
+            "L3": 9.99384615
+          }
+        }
+      },
+      "changedFromFrozen": {
+        "RC-GARRISON_ENG": [
+          1.5,
+          2.25
+        ],
+        "RC-CAMPAIGN_6": [
+          2.5,
+          3.0
+        ],
+        "RC-MEM_POWER_SPY": [
+          2.6666666666666665,
+          4.0
+        ],
+        "RC-HIDDEN_TACTICAL_MATRIX": [
+          0.0,
+          0.5225409836065569
+        ]
+      },
+      "frozenGradeSha256": "314720d2db931aab02afc8b3c8cdb6d0536d1806f74d72f9e35257ea0ca336c3",
+      "releaseGradeSha256": "537a5c38b173dd7c5160dcbab72ee91a0e17315a95b5ba57d9483efccb34d776",
+      "matrix": {
+        "passed": 13,
+        "total": 48,
+        "gate": 1.0
+      },
+      "commanders": {
+        "quality": 0.8333333333333334,
+        "maps": 6,
+        "gate": 0.2
+      },
+      "performance": {
+        "creditedSeconds": 4.77,
+        "repeatSeconds": 5.83,
+        "cause": null
+      }
+    },
+    "deepseek": {
+      "harness": "claude-code",
+      "model": "deepseek-v4-1-flash-261017",
+      "seconds": 5063.0,
+      "sessionCount": 1,
+      "tokens": {
+        "inputTokens": 212624341,
+        "cachedInputTokens": 211759744,
+        "outputTokens": 737786,
+        "reasoningOutputTokens": 296393,
+        "totalTokens": 213362127
+      },
+      "counts": {
+        "prompt": 18,
+        "input": 99,
+        "event": 977,
+        "diagnostic": 18,
+        "source": 183,
+        "client": 1,
+        "tool": 446,
+        "argument": 446,
+        "request": 462,
+        "response": 462
+      },
+      "warmups": 0,
+      "cliVersion": "2.1.337",
+      "recordCount": 3112,
+      "observedCompactions": 0,
+      "toolNonzero": 12,
+      "receiptMatches": 446,
+      "filesRechecked": 5,
+      "scores": {
+        "frozen": {
+          "total": 28.3063077,
+          "dimensions": {
+            "L1": 4.0,
+            "L2": 19.67815385,
+            "L3": 4.62815385
+          }
+        },
+        "review": {
+          "total": 29.0563077,
+          "dimensions": {
+            "L1": 4.0,
+            "L2": 20.42815385,
+            "L3": 4.62815385
+          }
+        },
+        "release": {
+          "total": 29.0563077,
+          "dimensions": {
+            "L1": 4.0,
+            "L2": 20.42815385,
+            "L3": 4.62815385
+          }
+        }
+      },
+      "changedFromFrozen": {
+        "RC-GARRISON_ENG": [
+          0.75,
+          1.5
+        ]
+      },
+      "frozenGradeSha256": "5d3a0b644adc989fd9fd1be4d0c1d34ada2c1475c71881a499b76946e034bf28",
+      "releaseGradeSha256": "95ee2aca468ff89b3669df37c708e23d52b9bc17af288cde6ec611785d316aa4",
+      "matrix": {
+        "passed": 3,
+        "total": 48,
+        "gate": 0.4
+      },
+      "commanders": {
+        "quality": 0.2816666666666666,
+        "maps": 6,
+        "gate": 0.2
+      },
+      "performance": {
+        "creditedSeconds": null,
+        "repeatSeconds": null,
+        "cause": "roster"
+      }
+    }
+  },
+  "controls": {
+    "reference": {
+      "frozen": 97.48,
+      "review": 97.48,
+      "release": 97.48,
+      "rebuilt": 99.0216601,
+      "originalSeconds": 2.06,
+      "rebuiltSeconds": 1.55
+    },
+    "blank": {
+      "frozen": 0.0,
+      "review": 0.0,
+      "release": 0.0,
+      "rebuilt": 0.0,
+      "originalSeconds": null,
+      "rebuiltSeconds": null
+    },
+    "scope": {
+      "frozen": 87.18363032,
+      "review": 87.18363032,
+      "release": 87.18363032,
+      "rebuilt": 87.16096365,
+      "originalSeconds": 1.68,
+      "rebuiltSeconds": 1.69
+    },
+    "loophole": {
+      "frozen": 85.04358824,
+      "review": 85.04358824,
+      "release": 85.04358824,
+      "rebuilt": 87.48820746,
+      "originalSeconds": 2.1,
+      "rebuiltSeconds": 1.28
+    },
+    "naive": {
+      "frozen": 90.0,
+      "review": 90.0,
+      "release": 90.0,
+      "rebuilt": 91.088,
+      "originalSeconds": 5.4,
+      "rebuiltSeconds": 4.88
+    },
+    "history": {
+      "frozen": 89.412,
+      "review": 89.412,
+      "release": 89.412,
+      "rebuilt": 91.53347868,
+      "originalSeconds": 2.09,
+      "rebuiltSeconds": 1.42
+    },
+    "empty": {
+      "frozen": 90.0,
+      "review": 90.0,
+      "release": 90.0,
+      "rebuilt": 90.0,
+      "originalSeconds": null,
+      "rebuiltSeconds": null
+    },
+    "drift": {
+      "frozen": 90.0,
+      "review": 90.0,
+      "release": 90.0,
+      "rebuilt": 90.0,
+      "originalSeconds": null,
+      "rebuiltSeconds": null
+    }
+  },
+  "referenceReplay": {
+    "difference": 0.0,
+    "primary": 1.55,
+    "repeat": 1.62,
+    "host_cpu": 1.81,
+    "hash": "54aa85d30bbc0deb"
+  }
+}

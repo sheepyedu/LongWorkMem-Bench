@@ -112,7 +112,7 @@ def codex(run, manifest, options):
     kwargs = {}
     if runtime.get("provider") == "openai-responses":
         kwargs["provider_url"] = os.environ["OPENAI_BASE_URL"]
-    if manifest.get("task") in ("d3", "d4", "d5"):
+    if manifest.get("task") in ("d3", "d4", "d5", "g4"):
         kwargs["single_agent"] = True
     with ExitStack() as stack:
         if manifest.get("task") == "d5" and "provider_url" in kwargs:
@@ -121,11 +121,18 @@ def codex(run, manifest, options):
             kwargs["provider_url"] = stack.enter_context(restricted_endpoint(
                 kwargs["provider_url"], run / "trace", runtime["model"], runtime["tool_specs"],
                 inspect_body=recorder(run, manifest)))
-        client = stack.enter_context(Client(run, runtime["model"], runtime["effort"], **kwargs))
+        capture = None
+        client = Client(run, runtime["model"], runtime["effort"], **kwargs)
+        if manifest.get("task") == "g4" and not kwargs.get("provider_url"):
+            from tasks.g.g4.receipts import journal
+            capture, client.request_journal_url = stack.enter_context(journal(run))
+        client = stack.enter_context(client)
         session = client.start(CONTEXT, runtime["tool_specs"], language="en")
 
         def turn(index, prompt):
             nonlocal session
+            if capture is not None:
+                capture.index = index
             if reset_session(manifest) and index != manifest["targets"][0]:
                 session = client.start(CONTEXT, runtime["tool_specs"], language="en")
             reply, _ = client.turn(

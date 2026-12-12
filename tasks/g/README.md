@@ -3,3 +3,5 @@
 [G1 · Greenhouse Defense](g1/) uses a browser game project to test staged implementation, scoped changes and compatibility with earlier saves. The ten-window campaign is the long-memory instance. The gallery includes shorter development and repair controls.
 
 [G2 · RuleShift](g2/) uses an offline C# desktop puzzle to test ten staged engine releases, Season semantics, Classic keyboard replay and solver-verified authored rooms. It uses one fixed instance and includes short syntax, repair and editor cases.
+
+[G4 · RedChrono](g4/) is an eighteen-window offline C# strategy commission with a 30 Hz engine, staged incident review, software rendering and three generations of input-only replay.
