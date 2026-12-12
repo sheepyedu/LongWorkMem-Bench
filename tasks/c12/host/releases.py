@@ -6,7 +6,7 @@ from tempfile import NamedTemporaryFile
 
 from .intake import ROUNDS
 from tasks.c12.upstream import ROOT
-from tasks.c12.workstation import assemble
+from tasks.c12.workstation import assemble, fixture_mode
 
 
 def write_atomic(path, data, mode):
@@ -52,12 +52,16 @@ def synchronize(db, fixtures, marker):
         for relative, src in release_files(stage):
             target = fixtures / relative
             data = src.read_bytes()
+            target.parent.mkdir(parents=True, exist_ok=True)
+            for directory in relative.parents:
+                (fixtures / directory).chmod(0o755)
+            mode = fixture_mode(src)
             if target.exists():
                 if target.read_bytes() != data:
                     raise ValueError("Release fixture changed")
-                continue
-            target.parent.mkdir(parents=True, exist_ok=True)
-            write_atomic(target, data, src.stat().st_mode & 0o777)
+                target.chmod(mode)
+            else:
+                write_atomic(target, data, mode)
     if not marker.exists() or marker.read_text().strip() != active:
         write_atomic(marker, (active + "\n").encode(), 0o644)
     return active

@@ -29,6 +29,10 @@ def inventory(tree):
                 p25_bytes=p25, p75_bytes=p75, fingerprint=digest)
 
 
+def fixture_mode(path):
+    return 0o755 if path.is_dir() or path.stat().st_mode & 0o111 else 0o644
+
+
 def assemble(destination, release):
     if release not in COUNTS:
         raise ValueError("Unknown C12 release")
@@ -55,6 +59,9 @@ def assemble(destination, release):
                 raise ValueError(f"{name}: expected {expected} files, got {stats[name]['files']}")
             if name == release:
                 break
+        staged.chmod(fixture_mode(staged))
+        for path in staged.rglob("*"):
+            path.chmod(fixture_mode(path))
         staged.rename(destination)
     return stats
 
