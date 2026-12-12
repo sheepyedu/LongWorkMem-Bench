@@ -4,20 +4,19 @@ umask 077
 support="$GITHUB_WORKSPACE/operator/.github/scripts/ranklab"
 tmp="$RUNNER_TEMP/lwm-ranklab"
 recovery="$GITHUB_WORKSPACE/arm-recovery/scripts/native_arm_recovery"
-test -f "$recovery/c7_live.py"
 export PATH="$tmp/claude/node_modules/.bin:$PATH"
 export PYTHONPATH="$tmp/deps"
 stage=relay
 lease_pid=
 heartbeat_pid=
-finish() {
-  rc=$?
-  trap - EXIT
+write_receipts() {
   python3 - "$tmp" "$stage" "$C7_TRIAL_ID" <<'PY'
 import json, math, re, sys
 from pathlib import Path
 root=Path(sys.argv[1]); stage=sys.argv[2]; trial=sys.argv[3]; partial=[]
-if trial not in {'trial-01','trial-02'}: raise ValueError('Unsupported C7 retry identity')
+if trial not in {'trial-01', 'trial-02', 'trial-03', 'trial-04'}:
+    raise ValueError('Unsupported C7 retry identity')
+root.mkdir(mode=0o700, parents=True, exist_ok=True)
 out={'trial':trial,'status':'failed','stage_code':stage if stage in {'relay','probe','trial','receipt'} else 'unknown'}
 try:
     result=json.loads((root/'trial/result.json').read_text())
@@ -45,6 +44,20 @@ except (OSError,ValueError,TypeError):pass
 (root/'partial.json').write_text(json.dumps({'trial':trial,'sealed_stages':len(partial),'seal_sha256':partial})+'\n')
 print('RankLab outcome',out['status'],'stage',out['stage_code'])
 PY
+}
+
+if [[ "${1:-}" == "--receipt-only" ]]; then
+  if ! test -s "$tmp/receipt.json" || ! test -s "$tmp/partial.json"; then
+    write_receipts
+  fi
+  exit 0
+fi
+
+test -f "$recovery/c7_live.py"
+finish() {
+  rc=$?
+  trap - EXIT
+  write_receipts
   if test -s "$tmp/receipt.json"; then
     curl --noproxy '*' --fail --silent --connect-timeout 4 --max-time 15 --retry 6 --retry-all-errors --retry-delay 3 \
       --header 'Content-Type: application/json' --data-binary "@$tmp/receipt.json" \

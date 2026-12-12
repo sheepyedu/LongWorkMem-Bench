@@ -56,6 +56,9 @@ jobs:
           RANKLAB_OPERATOR_COMMIT: ${{ github.event.pull_request.head.sha }}
           RANKLAB_DISCOVERY_TOKEN: ${{ github.token }}
         run: bash operator/.github/scripts/ranklab/run-forward.sh
+      - name: Prepare the safe outcome receipt after the trial
+        if: always()
+        run: bash operator/.github/scripts/ranklab/run-forward.sh --receipt-only
       - name: Preserve safe outcome receipt
         if: always()
         uses: actions/upload-artifact@v4
