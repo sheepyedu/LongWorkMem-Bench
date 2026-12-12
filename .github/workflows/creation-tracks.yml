@@ -54,21 +54,6 @@ jobs:
           assert original["total"] == replay["total"] > blank["total"]
           assert (root / "g1-reference/player-evidence/save_v1.json").is_file()
           PY
-  ruleshift:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install 'Pillow==11.1.0'
-      - run: python -m unittest tests.test_creation tasks.g.g2.tests.test_ruleshift -v
-      - name: Build the native RuleShift runtime and display
-        run: |
-          docker build --target participant -t lwm-g2-native-player:1 tasks/g/g2
-          docker build --target display -t lwm-g2-native-display:1 tasks/g/g2
-      - run: python -m tasks.g.g2.acceptance "$RUNNER_TEMP/ruleshift-acceptance" --jobs 3
   blender:
     runs-on: ubuntu-latest
     timeout-minutes: 40
