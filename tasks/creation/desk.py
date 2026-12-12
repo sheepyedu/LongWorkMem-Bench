@@ -15,7 +15,7 @@ import tempfile
 from tasks.c1.runstate import freeze
 from tasks.protocol import PROTOCOL, PUBLIC_SEED, PUBLIC_VARIANT
 
-TASKS = ("g1", "d1", "d2", "d3", "g2", "d4")
+TASKS = ("g1", "d1", "d2", "d3", "g2", "d4", "d9")
 REPO = Path(__file__).resolve().parents[2]
 DATA = REPO.parent / "data"
 EVIDENCE_DIRS = ("player-evidence", "receipts", "milestones")
@@ -245,6 +245,8 @@ def seal(run, manifest, activity=None):
         manifest["runtime"]["images_pinned"] = True
         write(run / "manifest.json", manifest)
     snapshot = run / "snapshots" / str(index)
+    if hasattr(adapter, "before_seal") and not snapshot.exists():
+        adapter.before_seal(run, config_of(manifest), index)
     pending = run / "pending-seal.json"
     partial = read(pending) if pending.exists() else {}
     if partial.get("index") == index and snapshot.exists():

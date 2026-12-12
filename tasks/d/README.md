@@ -6,5 +6,6 @@
 | [D2 · Cat café exhibition](d2/) | [D10](d1/questions/d10/) · 10 windows | Blender 4.2.5, CPU |
 | [D3 · Articulated exhibition lamp](d3/) | [D11](d1/questions/d11/) · 8 windows | Blender 4.2.5, CPU |
 | [D4 · Blind-box family](d4/) | [D12](d1/questions/d12/) · 10 windows | Blender 4.2.5, CPU |
+| [D9 · Little Red Riding Hood](d9/) | [D17](d1/questions/d17/) · 10 windows | Layered Pillow canvas and Blender 4.2.5, CPU |
 
-The four packs share the [Blender image setup](d1/README.md) and the [question launcher](d1/questions/README.md). Each checkpoint freezes editable scenes and their exports. For a visual condition, use a harness and model that support image tool responses and enable `--images`. Text-only runs can use structured geometry tools.
+The packs share the [Blender image setup](d1/README.md) and the [question launcher](d1/questions/README.md). Each checkpoint freezes editable scenes and their exports. For a visual condition, use a harness and model that support image tool responses and enable `--images`. Text-only runs can use structured geometry tools.

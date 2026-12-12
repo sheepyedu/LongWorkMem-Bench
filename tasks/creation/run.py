@@ -13,7 +13,7 @@ from .grading import grade
 def prepare(run, task, config, runtime, *, prefix=None, resolve_image=False):
     adapter = desk.suite(task)
     config = {key: value for key, value in config.items() if value is not None}
-    if task in ("d1", "d2", "d3", "d4"):
+    if task in ("d1", "d2", "d3", "d4", "d9"):
         config.setdefault("backend", "b0")
     config.update(desk.image_config(adapter, config, pin=resolve_image))
     runtime = {
@@ -26,6 +26,12 @@ def prepare(run, task, config, runtime, *, prefix=None, resolve_image=False):
             ["git", "rev-parse", "HEAD"], cwd=desk.REPO, text=True, timeout=10
         ).strip(),
     }
+    if getattr(adapter, "STAGED_MCP", False):
+        if runtime["harness"] not in ("manual","control") and not config.get("images"):
+            raise ValueError("This commission requires --images")
+        runtime["window_tools"] = {window: adapter.tools(dict(config, turn=i))
+                                   for i,window in enumerate(adapter.windows(config),1)}
+        runtime["context"] = adapter.CONTEXT
     return desk.initialize(run, task, config, runtime, prefix)
 
 

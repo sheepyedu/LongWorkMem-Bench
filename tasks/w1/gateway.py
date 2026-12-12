@@ -56,6 +56,14 @@ def translate(query, reasoning, allowed=OFFICE_TOOLS, *, model=MODEL):
                     messages.append({"role": "tool", "tool_call_id": block["tool_use_id"],
                                      "content": plain(block.get("content", ""))})
             body = plain(parts)
+            # Preserve image returns as a following multimodal user message.
+            blocks = [item for part in parts if part.get("type")=="tool_result"
+                      for item in (part.get("content") or []) if isinstance(item,dict)]
+            images = [p["source"] for p in [*parts,*blocks] if p.get("type")=="image"]
+            if images:
+                body = ([dict(type="text",text=body)] if body else []) + [
+                    dict(type="image_url",image_url={"url":"data:"+src["media_type"]+";base64,"+src["data"]})
+                    for src in images]
             if body:
                 messages.append({"role": "user", "content": body})
     payload = {"model": model, "messages": messages, "max_tokens": query["max_tokens"], "stream": False}

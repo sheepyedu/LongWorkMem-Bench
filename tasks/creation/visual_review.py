@@ -16,6 +16,11 @@ RUBRICS = {
         "interaction_feedback": "Identify visible feedback for actions and resulting state changes.",
         "presentation": "Maintain a coherent visual identity across the supplied stages.",
     },
+    "2d-to-3d": {
+        "character": "Recognize Little Red Riding Hood and assess the appeal of the final sheet.",
+        "craft": "Assess natural line quality, pressure, fills and shading.",
+        "likeness": "Compare front and rear renders with the artist’s own turnaround.",
+    },
     "3d": {
         "anatomy": "Preserve believable feline anatomy and breed traits from multiple angles.",
         "style": "Maintain the commissioned art style consistently around the model.",
@@ -34,7 +39,7 @@ def score_review(task, judge_id, judge, frames):
     frames = [path.resolve(strict=True) for path in frames]
     if len(set(frames)) != len(frames) or any(path.suffix.lower() not in (".png", ".jpg", ".jpeg") for path in frames):
         raise ValueError("Use distinct PNG or JPEG visual evidence")
-    rubric = "g1" if task == "g1" else "3d"
+    rubric = "2d-to-3d" if task in ("2d-to-3d", "d9") else "g1" if task == "g1" else "3d"
     criteria = RUBRICS[rubric]
     module, name = judge.split(":", 1)
     evaluator = getattr(import_module(module), name)
@@ -72,7 +77,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subcommands = parser.add_subparsers(dest="command", required=True)
     review = subcommands.add_parser("review")
-    review.add_argument("--task", required=True, choices=("g1", "d1", "d2"))
+    review.add_argument("--task", required=True, choices=("g1", "d1", "d2", "d9", "2d-to-3d"))
     review.add_argument("--judge", required=True, help="Operator-supplied module:callable")
     review.add_argument("--judge-id", required=True)
     review.add_argument("--out", required=True, type=Path)

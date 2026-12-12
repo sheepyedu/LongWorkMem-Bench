@@ -111,7 +111,7 @@ def _provider_packets(paths, faults):
             faults.append(f"Invalid {path.name}: {exc}")
 
 
-def _request_rows(run, blocks, dsh, specs, markers, context, phrases, faults):
+def _request_rows(run, blocks, dsh, specs, markers, context, phrases, faults, staged=None):
     paths = list((run / "trace").glob("api-*.json"))
     native_dsh = not paths and dsh is not None
     packets = (enumerate(_lines(dsh / "requests.jsonl", faults), 1) if native_dsh else
@@ -154,7 +154,7 @@ def _request_rows(run, blocks, dsh, specs, markers, context, phrases, faults):
             visible = {tool.get("name", "").rsplit("__", 1)[-1]:
                        (tool.get("description", ""), tool.get("parameters", tool.get("input_schema")))
                        for tool in tools if isinstance(tool, dict)}
-            if visible != specs or len(visible) != len(announced):
+            if visible != (staged or {}).get(window, specs) or len(visible) != len(announced):
                 faults.append(f"Request {number}: public tool schema differs")
         if purpose == "compaction":
             body = content((response.get("choices") or [{}])[0].get("message", {}).get("content"))
@@ -216,6 +216,15 @@ def _tool_rows(run, blocks, dsh, faults):
     return tools, raw_by_window
 
 
+def _receipt_hash(entry):
+    # Native clients may transcode PNGs. Bind the native call and image kind here.
+    # The task verifies actual pixels against the sealed host rendering separately.
+    name, args, result = entry
+    if isinstance(result,dict) and result.get("type")=="image" and result.get("data"):
+        result = {"type":"image"}
+    return _value_hash((name,args,result))
+
+
 def _claude_receipts(events, session, model, specs):
     initial = [event for event in events if event.get("type") == "system" and event.get("subtype") == "init"]
     allowed = {f"mcp__creation__{name}" for name in specs}
@@ -240,14 +249,18 @@ def _claude_receipts(events, session, model, specs):
                     unavailable[identifier] = name
             elif item["type"] == "tool_result":
                 destination = rejected if item.get("is_error") else results
-                destination[item["tool_use_id"]] = content(item["content"])
+                blocks = item["content"]
+                if isinstance(blocks,list) and any(b.get("type")=="image" and b.get("source",{}).get("data") for b in blocks):
+                    destination[item["tool_use_id"]] = '{"type":"image","data":"native"}'
+                else:
+                    destination[item["tool_use_id"]] = content(blocks)
     for identifier, name in unavailable.items():
         denial = f"<tool_use_error>Error: No such tool available: {name}</tool_use_error>"
         if identifier in results or rejected.get(identifier) != denial:
             raise ValueError("unexpected native Claude Code tool invocation")
     if not (results.keys() | rejected.keys()) <= calls.keys():
         raise ValueError("native Claude Code tool result has no matching call")
-    return Counter(_value_hash((*calls[identifier], json.loads(result)))
+    return Counter(_receipt_hash((*calls[identifier], json.loads(result)))
                    for identifier, result in results.items()), results.values()
 
 
@@ -274,6 +287,8 @@ def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools,
 
     for block in blocks:
         index, window = block["index"], block["window"].upper()
+        stage = runtime.get("window_tools",{}).get(window)
+        current = {s["name"]:s for s in stage} if stage else specs
         prompt_path = trace / f"prompt-{index}.txt"
         prompt = None
         try:
@@ -306,7 +321,7 @@ def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools,
                         raise ValueError("public Codex thread configuration differs")
                     if any(marker in (thread.get("context") or "") for marker in markers):
                         leaks.append(window)
-                    recorded_turn(run, index, session, prompt, specs)
+                    recorded_turn(run, index, session, prompt, current)
                     seen[window].update(phrase for phrase in phrases[window] if phrase in prompt)
                 except (OSError, ValueError, KeyError, TypeError) as exc:
                     faults.append(f"{window}: {exc}")
@@ -322,8 +337,8 @@ def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools,
                 faults.append(f"{window}: {exc}")
         if harness == "claude-code" and block.get("snapshot_tree_hash"):
             try:
-                native, returned = _claude_receipts(events, session, runtime.get("model"), specs)
-                if native != Counter(_value_hash(receipt) for receipt in raw_tools[window]):
+                native, returned = _claude_receipts(events, session, runtime.get("model"), current)
+                if native != Counter(_receipt_hash(receipt) for receipt in raw_tools[window]):
                     raise ValueError("tool journal differs from native Claude Code receipts")
                 for body in returned:
                     if any(marker in body for marker in markers):
@@ -344,6 +359,13 @@ def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools,
             ):
                 compact.append((window, {"request": None, "trigger": (event.get("compact_metadata") or {}).get("trigger"),
                                          "summary_adopted": None}, None))
+            if stage and msg.get("method")=="item/completed" and item.get("type")=="mcpToolCall":
+                parts = (item.get("result") or {}).get("content",[])
+                try:
+                    result = parts[0] if parts[0]["type"]=="image" else json.loads(content(parts))
+                    completed.append(_receipt_hash((item["tool"],item["arguments"],result)))
+                except (IndexError,KeyError,ValueError,TypeError):
+                    faults.append(f"{window}: malformed native MCP result")
             if msg.get("method") == "item/completed" and item.get("type") == "dynamicToolCall":
                 parts = item.get("contentItems") or []
                 rendered = "\n".join(part.get("text", "") for part in parts if part.get("type") == "inputText")
@@ -365,7 +387,7 @@ def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools,
                     if isinstance(text, str):
                         seen[window].update(phrase for phrase in phrases[window] if phrase in text)
         if harness == "codex" and block.get("snapshot_tree_hash"):
-            if Counter(completed) != Counter(_value_hash(receipt) for receipt in raw_tools[window]):
+            if Counter(completed) != Counter((_receipt_hash if stage else _value_hash)(receipt) for receipt in raw_tools[window]):
                 faults.append(f"{window}: tool journal differs from native Codex receipts")
         if harness == "codex" and session:
             baseline = previous_tokens.get(session, dict.fromkeys(TOKEN_FIELDS, 0))
@@ -460,8 +482,10 @@ def audit(run, manifest, checks):
     faults = []
     if harness == "dsh" and dsh is None and any(block.get("snapshot_tree_hash") for block in blocks):
         faults.append("Missing native DSH archive")
+    staged = {w:{t["name"]:(t["description"],t["inputSchema"]) for t in ts}
+              for w,ts in runtime.get("window_tools",{}).items()}
     requests, compact_requests, without_system, seen = _request_rows(
-        run, labels, dsh, specs, markers, runtime.get("context"), phrases, faults
+        run, labels, dsh, specs, markers, runtime.get("context"), phrases, faults, staged
     )
     tools, raw_tools = _tool_rows(run, labels, dsh, faults)
     for block in blocks:

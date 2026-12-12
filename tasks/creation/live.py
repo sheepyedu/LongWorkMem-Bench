@@ -35,7 +35,7 @@ def specs(adapter, config):
         {"command": "Shell command"},
     )
     extra = adapter.tools(config) if hasattr(adapter, "tools") else []
-    result = [commands, *extra]
+    result = extra if getattr(adapter, "NO_SHELL", False) else [commands, *extra]
     if len({item["name"] for item in result}) != len(result):
         raise ValueError("Duplicate participant tool")
     return result
@@ -53,11 +53,17 @@ def tool_count(run):
     return desk.read(counter) if counter.exists() else 0
 
 
+def current_tools(manifest):
+    runtime = manifest["runtime"]
+    window = manifest["windows"][max(1,manifest["turn"])-1]
+    return runtime.get("window_tools",{}).get(window,runtime["tool_specs"])
+
+
 def dispatch(run, manifest, name, args):
     adapter = desk.suite(manifest["task"])
     config = desk.config_of(manifest)
     if not isinstance(args, dict) or name not in {
-        definition["name"] for definition in manifest["runtime"]["tool_specs"]
+        definition["name"] for definition in current_tools(manifest)
     }:
         raise ValueError("Invalid desk tool invocation")
     with desk.lock(run, "tools"):
@@ -112,15 +118,20 @@ def codex(run, manifest, options):
     kwargs = {}
     if runtime.get("provider") == "openai-responses":
         kwargs["provider_url"] = os.environ["OPENAI_BASE_URL"]
-    if manifest.get("task") in ("d3", "d4"):
+    if manifest.get("task") in ("d3", "d4", "d9"):
         kwargs["single_agent"] = True
+    if "window_tools" in runtime:
+        kwargs["mcp_command"] = [sys.executable, "-m", "tasks.creation.run", "serve", str(run),
+                                 "--task", manifest["task"]]
     with Client(run, runtime["model"], runtime["effort"], **kwargs) as client:
-        session = client.start(CONTEXT, runtime["tool_specs"], language="en")
+        session = client.start(runtime.get("context", CONTEXT), runtime["tool_specs"], language="en")
 
         def turn(index, prompt):
             nonlocal session
             if reset_session(manifest) and index != manifest["targets"][0]:
                 session = client.start(CONTEXT, runtime["tool_specs"], language="en")
+            if "window_tools" in runtime:
+                client.sync_mcp(current_tools(manifest))
             reply, _ = client.turn(
                 index, prompt, lambda name, args: dispatch(run, manifest, name, args),
                 image_results=bool(manifest["config"].get("images")),
@@ -170,7 +181,8 @@ def claude(run, manifest, options):
     runtime = manifest["runtime"]
     key = os.environ["CREATION_UPSTREAM_KEY"]
     url = os.environ["CREATION_UPSTREAM_URL"]
-    allowed = {f"mcp__creation__{item['name']}" for item in runtime["tool_specs"]}
+    catalog = runtime.get("window_tools", {"all":runtime["tool_specs"]})
+    allowed = {f"mcp__creation__{item['name']}" for entries in catalog.values() for item in entries}
     env = {name: value for name in ("DOCKER_HOST", "DOCKER_CONTEXT", "DOCKER_CONFIG")
            if (value := os.environ.get(name))}
     session = str(uuid4())
@@ -205,7 +217,9 @@ def claude(run, manifest, options):
                     gateway.reasoning.clear()
                     first = True
                 run_claude(run, index, gateway, session, prompt, client, config=config,
-                           context=CONTEXT, allowed=allowed, first_session=first)
+                           context=runtime.get("context", CONTEXT),
+                           allowed={f"mcp__creation__{item['name']}" for item in current_tools(manifest)},
+                           first_session=first)
             except RuntimeError as exc:
                 if gateway.budget_exhausted:
                     raise BudgetStopped from exc
@@ -237,12 +251,14 @@ def serve(run, task):
                 result = dict(protocolVersion=params["protocolVersion"], capabilities={"tools": {}},
                               serverInfo={"name": "creation-desk", "version": "1"})
             elif method == "tools/list":
-                result = {"tools": manifest["runtime"]["tool_specs"]}
+                result = {"tools": current_tools(manifest)}
             elif method == "tools/call":
                 if manifest["status"] != "running" or manifest["turn"] != manifest["sealed"] + 1:
                     raise ValueError("There is no active work order")
                 value = dispatch(run, manifest, params["name"], params.get("arguments", {}))
                 result = {"content": [{"type": "text", "text": json.dumps(value, ensure_ascii=False)}]}
+                if isinstance(value, dict) and value.get("type") == "image":
+                    result = {"content": [value]}
             elif method == "ping":
                 result = {}
             else:
