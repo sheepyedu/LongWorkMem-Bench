@@ -13,7 +13,7 @@ def meshes():
 
 
 def unwrap():
-    # The atlas is shared. Smart projection follows sharp creases in the facets.
+    # Split the concave ear rims and the chest into separate islands before packing.
     bpy.ops.object.select_all(action="DESELECT")
     parts = meshes()
     for o in parts:
@@ -22,7 +22,7 @@ def unwrap():
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.smart_project(
-        angle_limit=radians(57), island_margin=0.0025, area_weight=0.5, scale_to_bounds=False
+        angle_limit=radians(39), island_margin=0.0025, area_weight=0.5, scale_to_bounds=False
     )
     bpy.ops.uv.select_all(action="SELECT")
     bpy.ops.uv.pack_islands(rotate=True, margin=0.0025, margin_method="SCALED", shape_method="CONVEX")
@@ -35,7 +35,7 @@ def unwrap():
         uv = mesh.uv_layers.active.data
         for f in mesh.loop_triangles:
             a, b, c = [uv[k].uv for k in f.loops]
-            assert abs((b - a).cross(c - a)) > 1e-12, (o.name, f.index)
+            assert (b - a).cross(c - a) > 1e-12, (o.name, f.index)
     bpy.ops.object.select_all(action="DESELECT")
 
 
