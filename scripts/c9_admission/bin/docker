@@ -1,0 +1,42 @@
+#!/usr/bin/python3
+"""Retain author-sealed Docker images by immutable ID after successful builds."""
+import os
+import re
+import subprocess
+import sys
+
+REAL = os.environ.get('ARCHCOURT_REAL_DOCKER', '/usr/bin/docker')
+args = sys.argv[1:]
+# Keep Docker's global context arguments in each read-only inspect and alias command.
+prefix = []
+index = 0
+while index < len(args) and args[index] in ('--context', '-c', '--host', '-H'):
+    if index + 1 >= len(args):
+        break
+    prefix.extend(args[index:index+2]); index += 2
+operation = args[index] if index < len(args) else ''
+tag = None
+if operation == 'build':
+    tail = args[index+1:]
+    for i, value in enumerate(tail):
+        if value in ('-t', '--tag') and i + 1 < len(tail):
+            candidate = tail[i+1]
+        elif value.startswith('--tag='):
+            candidate = value[6:]
+        else:
+            continue
+        if re.fullmatch(r'archcourt-sealed:[0-9a-f]{24}', candidate):
+            tag = candidate
+
+result = subprocess.run([REAL, *args])
+if result.returncode or tag is None:
+    sys.exit(result.returncode)
+try:
+    image = subprocess.check_output([REAL, *prefix, 'image', 'inspect', '--format', '{{.Id}}', tag], text=True).strip()
+    if not re.fullmatch(r'sha256:[0-9a-f]{64}', image):
+        raise ValueError('unexpected image identifier')
+    subprocess.run([REAL, *prefix, 'image', 'tag', image, 'archcourt-retained:'+image[7:]],
+                   check=True, stdout=subprocess.DEVNULL)
+except (OSError, ValueError, subprocess.CalledProcessError):
+    print('ArchCourt image retention failed', file=sys.stderr)
+    sys.exit(1)

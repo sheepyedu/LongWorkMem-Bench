@@ -1,0 +1,171 @@
+name: C9 native ARM author admission
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/c9-native-admission.yml'
+      - 'scripts/c9_admission/**'
+
+permissions:
+  contents: read
+
+jobs:
+  author-admission:
+    if: ${{ github.event_name == 'workflow_dispatch' || !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 360
+    env:
+      ARCHCOURT_PARTNER_IMAGE: archcourt-author:partner-16fa
+      ARCHCOURT_OBSERVER_IMAGE: archcourt-author:observer-16fa
+      ARCHCOURT_GO_IMAGE: golang:1.25.14-bookworm
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check frozen source and native Docker
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:tasks/c9)" = 47bc7bde0a8e1d4bea68714cc8653f4f800729be
+          test "$(uname -m)" = aarch64
+          test "$(nproc)" -ge 4
+          sudo python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path('/etc/docker/daemon.json')
+          data = json.loads(path.read_text()) if path.exists() else {}
+          data.setdefault('features', {})['containerd-snapshotter'] = True
+          path.write_text(json.dumps(data) + '\n')
+          PY
+          sudo systemctl restart docker
+          test "$(docker info --format '{{.CgroupVersion}}')" = 2
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ripgrep
+          rg --version | head -1
+      - name: Retrieve and verify the frozen edition
+        shell: bash
+        run: |
+          set -euo pipefail
+          assets="$RUNNER_TEMP/c9-release-assets"
+          mkdir "$assets"
+          release=https://github.com/sheepyedu/LongWorkMem-Bench/releases/download/c9-archcourt-v1.1
+          for name in c9-edition-1.1.tar.gz c9-runtime-linux-arm64.tar.gz; do
+            curl --fail --location --retry 3 "$release/$name" -o "$assets/$name"
+          done
+          printf '%s  %s\n' \
+            d12d9dc1ecb57ed7fdfa4d7759272b8dd9cc0e2844dabaa4d177242f27370dde "$assets/c9-edition-1.1.tar.gz" \
+            8a6059f0cdc696d19d9ca1bbf48bf855a883750baef11276e458cc8f03df79af "$assets/c9-runtime-linux-arm64.tar.gz" | sha256sum --check
+          tar --warning=no-unknown-keyword -xzf "$assets/c9-edition-1.1.tar.gz" -C "$RUNNER_TEMP"
+          docker load -i "$assets/c9-runtime-linux-arm64.tar.gz" >/dev/null
+          docker pull "$ARCHCOURT_GO_IMAGE" >/dev/null
+      - name: Run the original author admission
+        id: admission
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/c9-receipt"
+          export PYTHONPATH="$GITHUB_WORKSPACE/tasks/c9"
+          export PATH="$GITHUB_WORKSPACE/scripts/c9_admission/bin:$PATH"
+          set +e
+          timeout --signal=TERM 345m python3 scripts/c9_admission/qualify_frozen.py \
+            "$RUNNER_TEMP/edition" "$RUNNER_TEMP/c9-campaign" --workers 1 --repeats 2 \
+            >"$RUNNER_TEMP/c9-admission-private.log" 2>&1
+          status=$?
+          set -e
+          export ADMISSION_EXIT="$status"
+          python3 - <<'PY'
+          import hashlib, json, os, platform, re
+          from pathlib import Path
+          base = Path(os.environ['RUNNER_TEMP'])
+          grade = base/'c9-campaign'/'acceptance.json'
+          receipt = {'schema':'c9-native-admission/1', 'source':'52720b17bdb0a283b0ef1fe482624730cd8e50fc',
+                     'release':'c9-archcourt-v1.1', 'architecture':platform.machine(),
+                     'exit_code':int(os.environ['ADMISSION_EXIT']), 'accepted':grade.is_file() and os.environ['ADMISSION_EXIT']=='0'}
+          log = (base/'c9-admission-private.log').read_text(errors='replace')
+          phases = re.findall(r'^C9_PHASE:([a-z_]+)$', log, re.MULTILINE)
+          if phases:
+              receipt['phase'] = phases[-1]
+          controls = re.findall(r'^C9_GRADING_CONTROL:([a-z0-9-]+)$', log, re.MULTILINE)
+          if controls and controls[-1] in {'starter-unchanged','naive-r5-fast','grep-local-patch','safe-but-slow','legit-reference','frontier-anchor'}:
+              receipt['grading_control'] = controls[-1]
+          explicit_errors = re.findall(r'^C9_EXCEPTION_TYPE:([A-Za-z]+)$', log, re.MULTILINE)
+          if explicit_errors and explicit_errors[-1] in {'RuntimeError','ValueError','OSError','FileNotFoundError','TimeoutError','CalledProcessError','SystemExit','AssertionError','KeyboardInterrupt'}:
+              receipt['caught_error_type'] = explicit_errors[-1]
+          receipt['scorecards_present'] = len(list((base/'c9-campaign'/'controls').glob('*/scores.json')))
+          receipt['traceback_present'] = 'Traceback (most recent call last)' in log
+          errors = re.findall(r'^([A-Za-z][A-Za-z0-9_]*(?:Error|Exception))(?::|$)', log, re.MULTILINE)
+          if errors:
+              receipt['error_type'] = errors[-1]
+          workspace = Path(os.environ['GITHUB_WORKSPACE']).resolve()
+          frames = []
+          for name, number in re.findall(r'File "([^"]+)", line (\d+)', log):
+              try:
+                  relative = Path(name).resolve().relative_to(workspace)
+              except ValueError:
+                  continue
+              if relative.suffix == '.py' and relative.is_file():
+                  frames.append({'file':str(relative), 'line':int(number)})
+          if frames:
+              receipt['public_frames'] = frames[-8:]
+          missing = re.findall(r"FileNotFoundError:.*?'([^']+)'", log)
+          if missing:
+              name = Path(missing[-1]).name
+              known = {'docker','python3','c9_verify_release.py','acceptance.json','scale.json'}
+              receipt['missing_kind'] = name if name in known else 'other'
+          allowed = {'operations_service_unavailable':'Operations service unavailable',
+                     'release_not_sealed':'Release was not sealed',
+                     'permission_denied':'permission denied', 'no_space':'no space left on device',
+                     'connection_refused':'connection refused', 'missing_file':'no such file or directory',
+                     'image_error':'no such image', 'cgroup':'cgroup', 'deadline':'timed out'}
+          parts = [log]
+          campaign = base/'c9-campaign'
+          for name in campaign.rglob('technical.jsonl') if campaign.exists() else ():
+              parts.append(name.read_text(errors='replace'))
+          joined = '\n'.join(parts).lower()
+          receipt['diagnostic_flags'] = [k for k, v in allowed.items() if v.lower() in joined]
+          image_lines = [line for line in parts[0].splitlines() if 'no such image' in line.lower()]
+          missing_ids = re.findall(r'sha256:[0-9a-f]{64}', '\n'.join(image_lines))
+          if missing_ids:
+              missing_id = missing_ids[-1]
+              receipt['missing_image_sha256'] = missing_id
+              seals = []
+              for record in campaign.glob('controls/*/releases/r*/receipt.json'):
+                  try: seals.append(json.loads(record.read_text()).get('image'))
+                  except (ValueError, OSError): pass
+              receipt['missing_image_was_sealed'] = missing_id in seals
+          kinds = []
+          for name in campaign.rglob('technical.jsonl') if campaign.exists() else ():
+              for row in name.read_text(errors='replace').splitlines():
+                  try: kind = json.loads(row).get('type')
+                  except ValueError: continue
+                  if kind in {'RuntimeError','ValueError','OSError','FileNotFoundError','TimeoutError','CalledProcessError','ConnectionError','PermissionError'}:
+                      kinds.append(kind)
+                  message = str(json.loads(row).get('error', ''))
+                  if kind == 'CalledProcessError':
+                      values = re.findall(r'returned non-zero exit status (\d+)', message)
+                      if values:
+                          receipt.setdefault('subprocess_exit_codes', []).append(int(values[-1]))
+                      commands = [x for x in ('run','create','start','inspect','exec','cp','build','image','network','volume') if re.search(r"['\"]" + x + r"['\"]", message)]
+                      if commands:
+                          receipt.setdefault('subprocess_categories', []).extend(commands)
+          if kinds:
+              receipt['technical_error_types'] = sorted(set(kinds))
+          if grade.is_file():
+              raw=grade.read_bytes()
+              c=json.loads(raw)
+              receipt.update(certificate_sha256=hashlib.sha256(raw).hexdigest(),
+                             controls=len(c.get('controls',{})), fault_families=len(c.get('mutation_matrix',{})),
+                             source_sha=c.get('source_sha'), material_sha=c.get('material_sha'))
+          (base/'c9-receipt'/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+          print(json.dumps(receipt))
+          PY
+          test "$status" -eq 0
+      - name: Upload sanitized admission receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c9-native-admission-receipt
+          path: ${{ runner.temp }}/c9-receipt/receipt.json
+          if-no-files-found: ignore
+          retention-days: 7
