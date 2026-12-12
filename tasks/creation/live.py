@@ -1,6 +1,6 @@
 """Adapt the existing model transports to a single offline creative desk."""
 
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 import json
 import os
 import shlex
@@ -112,15 +112,20 @@ def codex(run, manifest, options):
     kwargs = {}
     if runtime.get("provider") == "openai-responses":
         kwargs["provider_url"] = os.environ["OPENAI_BASE_URL"]
-    if manifest.get("task") in ("d3", "g3"):
+    if manifest.get("task") in ("d3", "d4", "d5", "g3"):
         kwargs["single_agent"] = True
-    from contextlib import ExitStack
     with ExitStack() as stack:
-        recorder = None
+        if manifest.get("task") == "d5" and "provider_url" in kwargs:
+            from tasks.codex_provider import restricted_endpoint
+            from tasks.d.d5.transport import recorder
+            kwargs["provider_url"] = stack.enter_context(restricted_endpoint(
+                kwargs["provider_url"], run / "trace", runtime["model"], runtime["tool_specs"],
+                inspect_body=recorder(run, manifest)))
         client = Client(run, runtime["model"], runtime["effort"], **kwargs)
+        g3_recorder = None
         if manifest.get("task") == "g3" and not kwargs.get("provider_url"):
             from tasks.g.g3.receipts import journal
-            recorder, client.request_journal_url = stack.enter_context(journal(run))
+            g3_recorder, client.request_journal_url = stack.enter_context(journal(run))
         client = stack.enter_context(client)
         session = client.start(CONTEXT, runtime["tool_specs"], language="en")
 
@@ -128,8 +133,8 @@ def codex(run, manifest, options):
             nonlocal session
             if reset_session(manifest) and index != manifest["targets"][0]:
                 session = client.start(CONTEXT, runtime["tool_specs"], language="en")
-            if recorder is not None:
-                recorder.index = index
+            if g3_recorder is not None:
+                g3_recorder.index = index
             reply, _ = client.turn(
                 index, prompt, lambda name, args: dispatch(run, manifest, name, args),
                 image_results=bool(manifest["config"].get("images")),
@@ -183,7 +188,7 @@ def claude(run, manifest, options):
     env = {name: value for name in ("DOCKER_HOST", "DOCKER_CONTEXT", "DOCKER_CONFIG")
            if (value := os.environ.get(name))}
     session = str(uuid4())
-    with TemporaryDirectory(prefix="creation-claude-") as directory, Gateway(
+    with TemporaryDirectory(prefix="d13-claude-" if manifest.get("task") == "d5" else "creation-claude-") as directory, Gateway(
         key, run, runtime["request_cap"], model=runtime["model"], url=url,
         allowed=allowed, private_markers=(PRIVATE_MARKER, *manifest["private_markers"]), timeout=600,
     ) as gateway:
@@ -252,6 +257,8 @@ def serve(run, task):
                     raise ValueError("There is no active work order")
                 value = dispatch(run, manifest, params["name"], params.get("arguments", {}))
                 result = {"content": [{"type": "text", "text": json.dumps(value, ensure_ascii=False)}]}
+                if task == "d5" and params["name"] in ("read_reference", "read_preview") and value.get("type") == "image":
+                    result = {"content": [value]}
             elif method == "ping":
                 result = {}
             else:

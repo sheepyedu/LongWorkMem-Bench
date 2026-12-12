@@ -278,6 +278,42 @@
       }
     }
   },
+  "d4": {
+    "material_version": "blindbox-family-en/2",
+    "scoring_version": "blindbox-family-score/3",
+    "seed": 17217,
+    "variants": {
+      "single": {
+        "W01": "sha256:17d5cfaa0313ee4a05e33fb2310572f906eac61c64fd1634ed0a2e73a1334004",
+        "W02": "sha256:23e47d8126ea0f507928d4041df30d257d01b5cbe167599f74d84a3b2d93f4bb",
+        "W03": "sha256:b7aa6f446c71abcc8b69a9adc075b07aada5e2f436a01598266cba9553993c95",
+        "W04": "sha256:8e79676c1a47a19c03c2cdea4b327af5de2443f94d3c0513ac8e56d66aad6517",
+        "W05": "sha256:c303d754b2260b2e27571f9721d6b3ad0ee48ca195b5120ec64c70bcc4fd9e24",
+        "W06": "sha256:3497761b80a77ae81027648dee9a96b16887c4e06088a996e08e37ab00217dd6",
+        "W07": "sha256:ef5045576d74b857dbf8593b4560a7977036e993cdac4df9fc1ea800e49772cc",
+        "W08": "sha256:433e14126453fb9b03b040a90ee5c80842a505809f7d34271faf6e723e6b3082",
+        "W09": "sha256:47bb911385e1dfa9d30e0c59cdfbf6ddadbe2f8c734879596a40312393c5067a",
+        "W10": "sha256:e34c037f7a86a614bfff5f13f71797de09ae0369d1f989c39cee6b2dda24ed60"
+      }
+    }
+  },
+  "d5": {
+    "material_version": "fox-sheet-en/1",
+    "scoring_version": "fox-sheet-score/1",
+    "seed": 17217,
+    "variants": {
+      "single": {
+        "W01": "sha256:316b6f12bf4febbabe1313481c1f91fcc4881b98bbd9bb92fd9147c3d44f0e4b",
+        "W02": "sha256:e2d23e588904cae8fa9b8c05c8b52fdcbca7678fcb2b76fbd81db003265fd6cf",
+        "W03": "sha256:d150ccfcb88da8211d606d8840dc673dd789232d791bc665c696b5afc0aab383",
+        "W04": "sha256:d91cc4760a05f1e7ad82e7fdcf048e23bd0893e6fc9bef98073f5b78f879961f",
+        "W05": "sha256:4541a01eb4a5ea09bdf5198b8188463d65a5398c58823ec88c19376baff40744",
+        "W06": "sha256:0d0207cad52059fbf762456cb9cc5a093696024c049e93ca6c9ccca7b295fe17",
+        "W07": "sha256:809ab98407ffc46a462e54d07d37addc56abfbf7b3d825b8843d9c11c61339ad",
+        "W08": "sha256:fbfc9b06102a6dea34016e38e7448631f1399556abcdec48c1f00e3b5372cdc1"
+      }
+    }
+  },
   "g3": {
     "material_version": "thunderwing-en/2",
     "scoring_version": "thunderwing-score/2",

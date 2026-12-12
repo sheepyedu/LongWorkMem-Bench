@@ -5,5 +5,7 @@
 | [D1 · Single-cat production](d1/) | [D01–D09](d1/questions/) · 5 or 8 windows | Blender 4.2.5, CPU |
 | [D2 · Cat café exhibition](d2/) | [D10](d1/questions/d10/) · 10 windows | Blender 4.2.5, CPU |
 | [D3 · Articulated exhibition lamp](d3/) | [D11](d1/questions/d11/) · 8 windows | Blender 4.2.5, CPU |
+| [D4 · Blind-box family](d4/) | [D12](d1/questions/d12/) · 10 windows | Blender 4.2.5, CPU |
+| [D5 · Festival fox](d5/) | [D13](d1/questions/d13/) · 8 windows | Blender 4.2.5, CPU, images required |
 
-The three packs share the [Blender image setup](d1/README.md) and the [question launcher](d1/questions/README.md). Each checkpoint freezes editable scenes and their exports. For a visual condition, use a harness and model that support image tool responses and enable `--images`. Text-only runs can use structured geometry tools.
+The five packs share the [Blender image setup](d1/README.md) and the [question launcher](d1/questions/README.md). Each checkpoint freezes editable scenes and their exports. For a visual condition, use a harness and model that support image tool responses and enable `--images`. Text-only runs can use structured geometry tools.

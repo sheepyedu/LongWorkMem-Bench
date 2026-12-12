@@ -1,0 +1,9 @@
+{
+ "task":"d5",
+ "title":"狐耳和风少女 · 从二维衣装设定到可动角色",
+ "english_title":"Festival fox · from a kimono design sheet to an articulated character",
+ "profile":{"asset_type":"fox_kimono","windows":8,"triangle_budget":25000,"requires_images":true},
+ "focus":"layered-character",
+ "commission":"Build an editable fox-eared festival performer from the supplied 2D drawings in Blender 4.2.5. Reconstruct the hidden costume as well as the dressed silhouette.",
+ "lock":"Keep the layered outfit, fox anatomy, neutral proportions, role separation and signed rig intact throughout delivery."
+}
