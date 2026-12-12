@@ -1,0 +1,348 @@
+{
+  "neutral": {
+    "joints": [
+      "bell / eyelet",
+      "body / neck",
+      "body / paw_bl",
+      "body / paw_br",
+      "body / paw_fl",
+      "body / paw_fr",
+      "body / tail",
+      "collar / loop",
+      "ear_l / head",
+      "ear_r / head",
+      "eye_l / head",
+      "eye_r / head",
+      "head / neck",
+      "head / nose"
+    ],
+    "parts": {
+      "bell": {
+        "triangles": 440,
+        "self_intersections": 0,
+        "z_mm": [
+          244.0001,
+          287.0
+        ],
+        "min_triangle_uv_area": 0.0020833308
+      },
+      "body": {
+        "triangles": 1840,
+        "self_intersections": 0,
+        "z_mm": [
+          2.9262,
+          318.0
+        ],
+        "min_triangle_uv_area": 0.0002094506
+      },
+      "collar": {
+        "triangles": 576,
+        "self_intersections": 0,
+        "z_mm": [
+          302.0,
+          326.0
+        ],
+        "min_triangle_uv_area": 0.0017361082
+      },
+      "ear_l": {
+        "triangles": 440,
+        "self_intersections": 0,
+        "z_mm": [
+          424.0001,
+          619.0
+        ],
+        "min_triangle_uv_area": 0.0002819386
+      },
+      "ear_r": {
+        "triangles": 440,
+        "self_intersections": 0,
+        "z_mm": [
+          424.0001,
+          619.0
+        ],
+        "min_triangle_uv_area": 0.0002819386
+      },
+      "eye_l": {
+        "triangles": 448,
+        "self_intersections": 0,
+        "z_mm": [
+          385.6201,
+          460.38
+        ],
+        "min_triangle_uv_area": 0.0004663877
+      },
+      "eye_r": {
+        "triangles": 448,
+        "self_intersections": 0,
+        "z_mm": [
+          385.6201,
+          460.38
+        ],
+        "min_triangle_uv_area": 0.0004663877
+      },
+      "eyelet": {
+        "triangles": 168,
+        "self_intersections": 0,
+        "z_mm": [
+          280.1784,
+          301.8217
+        ],
+        "min_triangle_uv_area": 0.005952377
+      },
+      "head": {
+        "triangles": 1368,
+        "self_intersections": 0,
+        "z_mm": [
+          329.0001,
+          531.0
+        ],
+        "min_triangle_uv_area": 0.0006944426
+      },
+      "loop": {
+        "triangles": 168,
+        "self_intersections": 0,
+        "z_mm": [
+          290.1296,
+          311.8705
+        ],
+        "min_triangle_uv_area": 0.005952377
+      },
+      "neck": {
+        "triangles": 96,
+        "self_intersections": 0,
+        "z_mm": [
+          305.0,
+          366.0001
+        ],
+        "min_triangle_uv_area": 0.0078125
+      },
+      "nose": {
+        "triangles": 160,
+        "self_intersections": 0,
+        "z_mm": [
+          371.4,
+          390.2822
+        ],
+        "min_triangle_uv_area": 0.0052083321
+      },
+      "paw_bl": {
+        "triangles": 192,
+        "self_intersections": 0,
+        "z_mm": [
+          -0.0,
+          45.0
+        ],
+        "min_triangle_uv_area": 0.0044642855
+      },
+      "paw_br": {
+        "triangles": 192,
+        "self_intersections": 0,
+        "z_mm": [
+          -0.0,
+          45.0
+        ],
+        "min_triangle_uv_area": 0.0044642855
+      },
+      "paw_fl": {
+        "triangles": 192,
+        "self_intersections": 0,
+        "z_mm": [
+          -0.0,
+          45.0
+        ],
+        "min_triangle_uv_area": 0.0044642855
+      },
+      "paw_fr": {
+        "triangles": 192,
+        "self_intersections": 0,
+        "z_mm": [
+          -0.0,
+          45.0
+        ],
+        "min_triangle_uv_area": 0.0044642855
+      },
+      "tail": {
+        "triangles": 624,
+        "self_intersections": 0,
+        "z_mm": [
+          1.1542,
+          132.7065
+        ],
+        "min_triangle_uv_area": 0.0015432086
+      }
+    }
+  },
+  "listening": {
+    "joints": [
+      "bell / eyelet",
+      "body / neck",
+      "body / paw_bl",
+      "body / paw_br",
+      "body / paw_fl",
+      "body / paw_fr",
+      "body / tail",
+      "collar / loop",
+      "ear_l / head",
+      "ear_r / head",
+      "eye_l / head",
+      "eye_r / head",
+      "head / neck",
+      "head / nose"
+    ],
+    "parts": {
+      "bell": {
+        "triangles": 440,
+        "self_intersections": 0,
+        "z_mm": [
+          244.0001,
+          287.0
+        ],
+        "min_triangle_uv_area": 0.0020833308
+      },
+      "body": {
+        "triangles": 1840,
+        "self_intersections": 0,
+        "z_mm": [
+          2.9262,
+          318.0
+        ],
+        "min_triangle_uv_area": 0.0002094506
+      },
+      "collar": {
+        "triangles": 576,
+        "self_intersections": 0,
+        "z_mm": [
+          302.0,
+          326.0
+        ],
+        "min_triangle_uv_area": 0.0017361082
+      },
+      "ear_l": {
+        "triangles": 440,
+        "self_intersections": 0,
+        "z_mm": [
+          442.0282,
+          639.8662
+        ],
+        "min_triangle_uv_area": 0.0002819386
+      },
+      "ear_r": {
+        "triangles": 440,
+        "self_intersections": 0,
+        "z_mm": [
+          403.8947,
+          590.9873
+        ],
+        "min_triangle_uv_area": 0.0002819386
+      },
+      "eye_l": {
+        "triangles": 448,
+        "self_intersections": 0,
+        "z_mm": [
+          400.6248,
+          476.2574
+        ],
+        "min_triangle_uv_area": 0.0004663877
+      },
+      "eye_r": {
+        "triangles": 448,
+        "self_intersections": 0,
+        "z_mm": [
+          386.2638,
+          457.6798
+        ],
+        "min_triangle_uv_area": 0.0004663877
+      },
+      "eyelet": {
+        "triangles": 168,
+        "self_intersections": 0,
+        "z_mm": [
+          280.1784,
+          301.8217
+        ],
+        "min_triangle_uv_area": 0.005952377
+      },
+      "head": {
+        "triangles": 1368,
+        "self_intersections": 0,
+        "z_mm": [
+          331.0326,
+          532.1822
+        ],
+        "min_triangle_uv_area": 0.0006944426
+      },
+      "loop": {
+        "triangles": 168,
+        "self_intersections": 0,
+        "z_mm": [
+          290.1296,
+          311.8705
+        ],
+        "min_triangle_uv_area": 0.005952377
+      },
+      "neck": {
+        "triangles": 96,
+        "self_intersections": 0,
+        "z_mm": [
+          305.0,
+          366.1625
+        ],
+        "min_triangle_uv_area": 0.0078125
+      },
+      "nose": {
+        "triangles": 160,
+        "self_intersections": 0,
+        "z_mm": [
+          382.1079,
+          401.8737
+        ],
+        "min_triangle_uv_area": 0.0052083321
+      },
+      "paw_bl": {
+        "triangles": 192,
+        "self_intersections": 0,
+        "z_mm": [
+          -0.0,
+          45.0
+        ],
+        "min_triangle_uv_area": 0.0044642855
+      },
+      "paw_br": {
+        "triangles": 192,
+        "self_intersections": 0,
+        "z_mm": [
+          -0.0,
+          45.0
+        ],
+        "min_triangle_uv_area": 0.0044642855
+      },
+      "paw_fl": {
+        "triangles": 192,
+        "self_intersections": 0,
+        "z_mm": [
+          -0.0,
+          45.0
+        ],
+        "min_triangle_uv_area": 0.0044642855
+      },
+      "paw_fr": {
+        "triangles": 192,
+        "self_intersections": 0,
+        "z_mm": [
+          -0.0,
+          45.0
+        ],
+        "min_triangle_uv_area": 0.0044642855
+      },
+      "tail": {
+        "triangles": 624,
+        "self_intersections": 0,
+        "z_mm": [
+          4.6703,
+          150.8504
+        ],
+        "min_triangle_uv_area": 0.0015432086
+      }
+    }
+  }
+}
