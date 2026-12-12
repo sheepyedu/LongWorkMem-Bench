@@ -38,3 +38,7 @@ python -m tasks.g.g3.review "$ORIGINAL" "$EMPTY_NEW_PATH"
 ```
 
 Only when a round-trippable W03 or W05 recording did not end in a win, take a second flight on that window's archived release using its identical seed, stage, loadout and steering. Spend a bomb on even unprotected boss frames when ammunition is available. Keep the same 1800-tick deadline, require all phases and victory, and still require the original round trip. The later application must match all original hashes and state witnesses as well as the supplementary reel. The original W03 save and W09 desk inputs stay intact. The supplement never supplies a replacement for a corrupt or missing reel. W10 pilots, weights, time observations, anchors and gates are unchanged. Results go to comparison.json and supplementary evidence to archive-supplement/. The run manifest continues to describe the original trial.
+
+### Review 1.2
+
+In 1.0 the warning line and live beam were assigned the same fixture ID. The contract explicitly requires unique entity IDs. A conforming rejection made the W04 visual test unobservable. Give the live beam its own ID in the review, preserving every coordinate, timer, kind and pixel check. The 1.2 comparison includes the 1.1 archival witness.

@@ -363,7 +363,7 @@ def visual(c, folder):
         c,
         ruleset="classic",
         player=dict(overdriveMs=5000, shield=2),
-        lasers=[beam(60, "warning", 900), beam(422)],
+        lasers=[beam(60, "warning", 900), beam(422) | {"id": "active-shaft"}],
         enemyBullets=[
             entity(str(i), kind, 120 + i * 120, 315)
             for i, kind in enumerate(("normal", "sniper", "homing"))

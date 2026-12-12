@@ -300,3 +300,16 @@ class ArchiveRegression(unittest.TestCase):
             c.rpc.return_value = dict(hashes=["ok"], state=state)
             desk.write(extra / "replay_w03.json", header | dict(seed=3))
             self.assertFalse(flights.legacy(c, root, 3, supplement=extra))
+
+class VisualFixtures(unittest.TestCase):
+    def test_all_scene_ids_are_unique(self):
+        from unittest.mock import Mock
+
+        c = Mock()
+        with patch.object(probes, "frame", side_effect=[None, driver.Fault("stop after scene load")]):
+            with self.assertRaises(driver.Fault):
+                probes.visual(c, Path("."))
+        fields = c.start.call_args.kwargs
+        ids = [item["id"] for key in ("enemyBullets", "lasers") for item in fields[key]]
+        self.assertEqual(len(ids), 5)
+        self.assertEqual(len(set(ids)), len(ids))
