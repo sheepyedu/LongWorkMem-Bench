@@ -20,6 +20,8 @@ python3 "$OPERATOR/scripts/native_arm_recovery/c7_live.py" "$TRIAL/run"
 
 Supply the same C7 model, URL, key-variable name, 272000/90 compaction settings and Claude wrapper as before. Start the controller with `--transactional` and use the same trial's authenticated SSH forwarding. For signed discovery also pass `--discover-trial`, `--discover-run-id`, `--discover-attempt`, `--discover-head` and `--discover-host-key` to `lease_proxy.py`; all five are required together. The optional `LWM_C7_DISCOVERY_GITHUB_TOKEN` is limited to a no-redirect read of the fixed repository API. Allow a per-trial startup window of at least 75 seconds for two initial candidates plus signed discovery; each candidate, including an independently warmed backup, has an 18-second cap. These instructions do not authorize a workflow run or a model trial.
 
+For a fresh retry after an unresponsive shell command, set `LWM_C7_SHELL_TIMEOUT_SECONDS` to a value between 1 and 3600. The default retains the original shell behavior. The setting is recorded in the run manifest. GNU `timeout` runs inside the participant container, signals the timed command group and returns through the normal shell tool receipt. The participant directory and native grader remain available to subsequent commands.
+
 From this directory, run `python3 -m unittest -v test_recovery test_discovery`. Tests use synthetic payloads and cover concurrent deduplication, lost responses, capacity and unknown-outcome failures, model identity, private gateway receipts, newest/older bootstrap, warm fallback and local SSH signatures. They do not prove the combined stack with live Pinggy rotation, remote metadata publication, Claude Code or real inference.
 
 ## Hosted receipt deadline
