@@ -4,12 +4,13 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, call, patch
 
 from tasks.creation import desk
 from tasks.creation.grading import Check, summarize
 from tasks.creation.run import prepare
 from tasks.g.g2 import cases, experiment, fixtures, oracle, probes, scenario, solver, suite, tickets
+from tasks.g.g2.inspect_native import Inspector
 
 
 class RuleShiftTests(unittest.TestCase):
@@ -66,6 +67,20 @@ class RuleShiftTests(unittest.TestCase):
                     self.assertEqual(repeated[-3]["phase"], "won")
                     self.assertEqual(repeated[-2]["phase"], "playing")
                     self.assertEqual(oracle.state_hash(repeated[-3]), oracle.state_hash(repeated[-1]))
+
+    def test_native_paste_replaces_a_populated_field_via_cut(self):
+        session = Mock()
+        field = "field:save-json"
+        inspector = Inspector(session, {"nativeBehaviorScoring": True})
+        with (
+            patch.object(inspector, "layout", return_value={field: {}}),
+            patch.object(inspector, "point"),
+            patch.object(inspector, "node", side_effect=[{"text": '{}{"version": 1}'}, {"text": '{"version":1}'}]),
+        ):
+            inspector.write_field(field, {"version": 1})
+        self.assertEqual(session.mock_calls, [
+            call.paste('{"version": 1}'), call.press("Ctrl+x"), call.paste('{"version": 1}'),
+        ])
 
     def test_canonical_matrix_and_protected_neighbors(self):
         matrix = probes.calibration_matrix("B")

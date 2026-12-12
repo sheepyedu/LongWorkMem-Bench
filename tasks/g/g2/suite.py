@@ -244,7 +244,7 @@ def _payload(config, names):
                     for window in (3, 5)},
         stress=rng.choices(tuple(s.DIRECTIONS) + ("wait",), k=200),
         visualFrames=bool(config.get("visual_frames")),
-        nativePlayabilitySearch=bool(config.get("native_behavior_scoring")),
+        nativeBehaviorScoring=bool(config.get("native_behavior_scoring")),
         textFit=fixtures.room("sign-workshop", [
             ("momo is you", "banner is win"), ("stone is float", "wall is defeat"), ("gate is stop",),
         ], [fixtures.P("momo-in-workshop", "momo", 6, 2), fixtures.P("worker-banner", "banner", 6, 7),

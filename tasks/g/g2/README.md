@@ -51,6 +51,8 @@ The campaign has 27 deterministic items worth 70 points, 24 composition scenario
 
 Native score/2 gives authored tutorials and labs credit for an alternative route that wins in the submitted UI. If the oracle's particular route fails, a bounded search finds an ordinary input sequence in the submitted engine and the host then requires a win with real keys. Challenge rooms still need the independent solver and branch certificate. Branches compare facing for pieces with an active MOVE property and continue to compare every position and outcome. Stored Classic replay hashes still include each piece's exact facing. Rescoring a score/1 archive leaves its original scores and native trace intact.
 
+The native history check accepts a dedicated history:import control when the app separates loading archived saves from writing new saves. Text-field checks read back the pasted value and can clear the old text using keyboard cut before retrying the paste.
+
 The word-fit probe is a shadow diagnostic at 1280×800 and 820×640. It saves the actual PNG and, when reported, glyph bounds for each word with its tile. A missing glyph bound is unmeasured. The scores do not use these diagnostics. The fit and deliberately overflowing controls calibrate screenshot review for side-by-side human or multimodal evaluation. Weight and visual-model acceptance remain open.
 
 Runs include manifest.json, checks.csv, grade.json, audit.json, native-evidence/, visual-evidence/, player-evidence/, snapshots/ and trace/. The official report keeps original score, physical execution evidence and review receipts together.

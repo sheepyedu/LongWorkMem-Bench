@@ -93,6 +93,15 @@ def varied(image, rect):
     return colors is None or len(colors) > 1
 
 
+def matches_field_value(text, payload):
+    if text == payload:
+        return True
+    try:
+        return json.loads(text) == json.loads(payload)
+    except (TypeError, ValueError, RecursionError):
+        return False
+
+
 class Inspector:
     def __init__(self, session, packet):
         self.session = session
@@ -147,7 +156,15 @@ class Inspector:
         if field not in self.layout() and field == "field:save-json":
             self.point("import")
         self.point(field)
-        self.session.paste(value if isinstance(value, str) else json.dumps(value, ensure_ascii=True))
+        payload = value if isinstance(value, str) else json.dumps(value, ensure_ascii=True)
+        self.session.paste(payload)
+        if not self.packet.get("nativeBehaviorScoring") or matches_field_value(self.node(field).get("text"), payload):
+            return
+        # Native fields can offer cut and paste without a Select All shortcut.
+        self.session.press("Ctrl+x")
+        self.session.paste(payload)
+        if not matches_field_value(self.node(field).get("text"), payload):
+            raise ProtocolError(f"The field {field} did not accept the supplied JSON")
 
     def play(self, actions):
         for action in actions:
@@ -397,7 +414,10 @@ class Inspector:
         continues = difference(self.read(), old["savedState"]) is None
         self.point("mode:season")
         self.write_field("field:save-json", old["save"])
-        self.point("history:save")
+        control = "history:save"
+        if self.packet.get("nativeBehaviorScoring") and "history:import" in self.layout():
+            control = "history:import"
+        self.point(control)
         visible = difference(self.read(), old["savedState"]) is None
         return result(delta is None and preserved and undo and continues and visible,
                       dict(difference=delta, preserved=preserved, undoMatches=undo, continues=continues, visibleImport=visible))
@@ -483,7 +503,7 @@ class Inspector:
     def play_all(self):
         self.start()
         rows = []
-        fallback = self.packet.get("nativePlayabilitySearch")
+        fallback = self.packet.get("nativeBehaviorScoring")
         if fallback and "mode:classic" in self.layout():
             self.point("mode:classic")
         for entry in self.packet["playable"]:
