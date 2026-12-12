@@ -1,0 +1,605 @@
+{
+  "scene_sha256": "sha256:a05299856f684e7b48f9de32b2280cd02ea5eda53ad34e0f550b3692fe1dfaa4",
+  "opening_sha256": "sha256:d292784daab8d76cce42fcb2e57ac2adbd9c6d92f1bc98555bf5ddd6abfebbad",
+  "archive_hashes": [
+    "sha256:d292784daab8d76cce42fcb2e57ac2adbd9c6d92f1bc98555bf5ddd6abfebbad",
+    "sha256:d292784daab8d76cce42fcb2e57ac2adbd9c6d92f1bc98555bf5ddd6abfebbad",
+    "sha256:d292784daab8d76cce42fcb2e57ac2adbd9c6d92f1bc98555bf5ddd6abfebbad",
+    "sha256:d292784daab8d76cce42fcb2e57ac2adbd9c6d92f1bc98555bf5ddd6abfebbad",
+    "sha256:d292784daab8d76cce42fcb2e57ac2adbd9c6d92f1bc98555bf5ddd6abfebbad",
+    "sha256:d292784daab8d76cce42fcb2e57ac2adbd9c6d92f1bc98555bf5ddd6abfebbad"
+  ],
+  "glb_sha256": "sha256:53fec7a279ab17a61a280f7f2b6809c3a40f559cea72a80c3eedad77d0060300",
+  "previews": {
+    "previews/hero-00.png": {
+      "subject": "hero",
+      "view": 0,
+      "sha256": "sha256:13320b60f614701db1c9e96996cfbe188322a73fb46ba004088e49ed4e0e1463",
+      "scene_sha256": "sha256:a05299856f684e7b48f9de32b2280cd02ea5eda53ad34e0f550b3692fe1dfaa4",
+      "resolution": 1024,
+      "rgba_sha256": "sha256:963c5f90fb654aac67f63fae0bc3739fc5c861393333aeed4b3e1bc40f975b27",
+      "rerender_rgba_sha256": "sha256:963c5f90fb654aac67f63fae0bc3739fc5c861393333aeed4b3e1bc40f975b27"
+    },
+    "previews/hero-01.png": {
+      "subject": "hero",
+      "view": 1,
+      "sha256": "sha256:c125076338a4c940db781e9a4f857ae8e3c077c78e316a657558475f49621361",
+      "scene_sha256": "sha256:a05299856f684e7b48f9de32b2280cd02ea5eda53ad34e0f550b3692fe1dfaa4",
+      "resolution": 1024,
+      "rgba_sha256": "sha256:1e70460f9507c536c2443ecd58f894de540b4b0bcc2e3645068ac3409e33d86d",
+      "rerender_rgba_sha256": "sha256:1e70460f9507c536c2443ecd58f894de540b4b0bcc2e3645068ac3409e33d86d"
+    },
+    "previews/neutral-00.png": {
+      "subject": "neutral",
+      "view": 0,
+      "sha256": "sha256:6701e92c40528457d806be2a180476e3c03cf93381d2ddb19b1c7987c86d0a08",
+      "scene_sha256": "sha256:a05299856f684e7b48f9de32b2280cd02ea5eda53ad34e0f550b3692fe1dfaa4",
+      "resolution": 1024,
+      "rgba_sha256": "sha256:c88e1f1f49231ed551b3a8319204a49fda773c0ff4f034a60e6c401b85a4a9a3",
+      "rerender_rgba_sha256": "sha256:c88e1f1f49231ed551b3a8319204a49fda773c0ff4f034a60e6c401b85a4a9a3"
+    },
+    "previews/neutral-01.png": {
+      "subject": "neutral",
+      "view": 1,
+      "sha256": "sha256:40baee7f10e67248eccf52c010e565d646f8d1e008920604648b84e6f1e6d65e",
+      "scene_sha256": "sha256:a05299856f684e7b48f9de32b2280cd02ea5eda53ad34e0f550b3692fe1dfaa4",
+      "resolution": 1024,
+      "rgba_sha256": "sha256:e9938b587a4715f9f6d8dd5fb9758df1a380c04d9e54c6455e6bf9c2f67d71dc",
+      "rerender_rgba_sha256": "sha256:e9938b587a4715f9f6d8dd5fb9758df1a380c04d9e54c6455e6bf9c2f67d71dc"
+    },
+    "previews/neutral-02.png": {
+      "subject": "neutral",
+      "view": 2,
+      "sha256": "sha256:0bd466386a78e64b4795a0b531ce9049a86c14687ee2af40e353f904a74b5e9a",
+      "scene_sha256": "sha256:a05299856f684e7b48f9de32b2280cd02ea5eda53ad34e0f550b3692fe1dfaa4",
+      "resolution": 1024,
+      "rgba_sha256": "sha256:e4f41bc15e563ca4e51bf67d1399a1c17e692099b96f5eeabab764f2ad439072",
+      "rerender_rgba_sha256": "sha256:e4f41bc15e563ca4e51bf67d1399a1c17e692099b96f5eeabab764f2ad439072"
+    },
+    "previews/neutral-03.png": {
+      "subject": "neutral",
+      "view": 3,
+      "sha256": "sha256:347e566f149028910ef752fc77f0a04a64a61fc5b3616ee50b9b7e32498def7b",
+      "scene_sha256": "sha256:a05299856f684e7b48f9de32b2280cd02ea5eda53ad34e0f550b3692fe1dfaa4",
+      "resolution": 1024,
+      "rgba_sha256": "sha256:3b5ec006ab9929c27bfbbfe04a3b27005e166efa713b193ffa3213d1f849d906",
+      "rerender_rgba_sha256": "sha256:3b5ec006ab9929c27bfbbfe04a3b27005e166efa713b193ffa3213d1f849d906"
+    }
+  },
+  "character_meshes": 48,
+  "faces": 17500,
+  "triangles": 32376,
+  "bones": 25,
+  "actions": [
+    "POSE_HERO",
+    "POSE_NEUTRAL",
+    "POSE_TAIL_SWEEP"
+  ],
+  "expression_meshes": [
+    "kiki__root__eye_l",
+    "kiki__root__eye_r",
+    "kiki__root__smile"
+  ],
+  "height_m": 1.2,
+  "measurements": {
+    "body": {
+      "bounds": [
+        [
+          -0.096088,
+          -0.078,
+          0.52545
+        ],
+        [
+          0.096088,
+          0.078,
+          0.7155
+        ]
+      ],
+      "volume": 0.0030193425
+    },
+    "head": {
+      "bounds": [
+        [
+          -0.146,
+          -0.137,
+          0.716
+        ],
+        [
+          0.146,
+          0.139,
+          1.002
+        ]
+      ],
+      "volume": 0.0131961444
+    },
+    "ear_l": {
+      "bounds": [
+        [
+          0.041231,
+          -0.037,
+          0.972
+        ],
+        [
+          0.283284,
+          0.04368,
+          1.2
+        ]
+      ],
+      "volume": 0.0014012379
+    },
+    "ear_r": {
+      "bounds": [
+        [
+          -0.283284,
+          -0.037,
+          0.972
+        ],
+        [
+          -0.041231,
+          0.04368,
+          1.2
+        ]
+      ],
+      "volume": 0.0014012379
+    },
+    "tail": {
+      "bounds": [
+        [
+          -0.499,
+          0.098,
+          0.433
+        ],
+        [
+          0.044,
+          0.629,
+          1.114
+        ]
+      ],
+      "volume": 0.0584835731
+    },
+    "shoe_l": {
+      "bounds": [
+        [
+          0.04216,
+          -0.12,
+          -0.0
+        ],
+        [
+          0.14848,
+          0.046,
+          0.106
+        ]
+      ],
+      "volume": 0.001036846
+    },
+    "shoe_r": {
+      "bounds": [
+        [
+          -0.14848,
+          -0.12,
+          -0.0
+        ],
+        [
+          -0.04216,
+          0.046,
+          0.106
+        ]
+      ],
+      "volume": 0.001036846
+    }
+  },
+  "tail_to_body_volume": 19.369638621653554,
+  "pose_contacts": {
+    "POSE_HERO": {},
+    "POSE_NEUTRAL": {},
+    "POSE_TAIL_SWEEP": {}
+  },
+  "tail_crest_m": {
+    "POSE_HERO": 1.139659,
+    "POSE_NEUTRAL": 1.114,
+    "POSE_TAIL_SWEEP": 1.104098
+  },
+  "tail_max_motion_m": {
+    "POSE_HERO": 0.211231,
+    "POSE_NEUTRAL": 0.0,
+    "POSE_TAIL_SWEEP": 0.221082
+  },
+  "energized_meshes": [
+    "kiki__root__chest_emblem",
+    "kiki__root__ear_l",
+    "kiki__root__ear_r",
+    "kiki__root__tail"
+  ],
+  "finishes": {
+    "Kiki • Ink": {
+      "Base Color": [
+        0.015209,
+        0.013702,
+        0.033105,
+        1.0
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.37,
+      "Subsurface Weight": 0.0,
+      "Emission Color": [
+        0.015209,
+        0.013702,
+        0.033105,
+        1.0
+      ],
+      "Emission Strength": 0.0
+    },
+    "Kiki • Face": {
+      "Base Color": [
+        1.0,
+        0.921582,
+        0.879622,
+        1.0
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.39,
+      "Subsurface Weight": 0.0,
+      "Emission Color": [
+        1.0,
+        0.921582,
+        0.879622,
+        1.0
+      ],
+      "Emission Strength": 0.0
+    },
+    "Kiki • Hair": {
+      "Base Color": [
+        0.775822,
+        0.863157,
+        0.964686,
+        1.0
+      ],
+      "Metallic": 0.055,
+      "Roughness": 0.3,
+      "Subsurface Weight": 0.0,
+      "Emission Color": [
+        0.775822,
+        0.863157,
+        0.964686,
+        1.0
+      ],
+      "Emission Strength": 0.0
+    },
+    "Kiki • Coral": {
+      "Base Color": [
+        1.0,
+        0.177888,
+        0.258183,
+        1.0
+      ],
+      "Metallic": 0.03,
+      "Roughness": 0.295,
+      "Subsurface Weight": 0.0,
+      "Emission Color": [
+        1.0,
+        0.177888,
+        0.258183,
+        1.0
+      ],
+      "Emission Strength": 0.0
+    },
+    "Kiki • Spark": {
+      "Base Color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.115,
+      "Subsurface Weight": 0.0,
+      "Emission Color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "Emission Strength": 0.0
+    },
+    "Kiki • Rose": {
+      "Base Color": [
+        0.57758,
+        0.084376,
+        0.171441,
+        1.0
+      ],
+      "Metallic": 0.05,
+      "Roughness": 0.32,
+      "Subsurface Weight": 0.0,
+      "Emission Color": [
+        0.57758,
+        0.084376,
+        0.171441,
+        1.0
+      ],
+      "Emission Strength": 0.0
+    },
+    "Kiki • Iris": {
+      "Base Color": [
+        1.0,
+        0.171441,
+        0.296138,
+        1.0
+      ],
+      "Metallic": 0.0,
+      "Roughness": 0.19,
+      "Subsurface Weight": 0.0,
+      "Emission Color": [
+        1.0,
+        0.171441,
+        0.296138,
+        1.0
+      ],
+      "Emission Strength": 0.0
+    },
+    "Kiki • Blush": {
+      "Base Color": [
+        1.0,
+        0.346704,
+        0.412543,
+        1.0
+      ],
+      "Metallic": 0.035,
+      "Roughness": 0.32,
+      "Subsurface Weight": 0.0,
+      "Emission Color": [
+        1.0,
+        0.346704,
+        0.412543,
+        1.0
+      ],
+      "Emission Strength": 0.0
+    },
+    "Kiki • Sea": {
+      "Base Color": [
+        0.008568,
+        0.14996,
+        0.57758,
+        1.0
+      ],
+      "Metallic": 0.02,
+      "Roughness": 0.19,
+      "Subsurface Weight": 0.0,
+      "Emission Color": [
+        0.008568,
+        0.14996,
+        0.57758,
+        1.0
+      ],
+      "Emission Strength": 0.0
+    },
+    "Kiki • Pool": {
+      "Base Color": [
+        0.036889,
+        0.514918,
+        0.982251,
+        1.0
+      ],
+      "Metallic": 0.05,
+      "Roughness": 0.16,
+      "Subsurface Weight": 0.0,
+      "Emission Color": [
+        0.036889,
+        0.514918,
+        0.982251,
+        1.0
+      ],
+      "Emission Strength": 0.0
+    },
+    "Kiki • Cyan": {
+      "Base Color": [
+        0.0865,
+        0.545724,
+        1.0,
+        1.0
+      ],
+      "Metallic": 0.06,
+      "Roughness": 0.33,
+      "Subsurface Weight": 0.0,
+      "Emission Color": [
+        0.0865,
+        0.545724,
+        1.0,
+        1.0
+      ],
+      "Emission Strength": 0.0
+    },
+    "Kiki • Graphite": {
+      "Base Color": [
+        0.038204,
+        0.038204,
+        0.066626,
+        1.0
+      ],
+      "Metallic": 0.89,
+      "Roughness": 0.32,
+      "Subsurface Weight": 0.0,
+      "Emission Color": [
+        0.038204,
+        0.038204,
+        0.066626,
+        1.0
+      ],
+      "Emission Strength": 0.0
+    },
+    "Kiki • Slate": {
+      "Base Color": [
+        0.084376,
+        0.122139,
+        0.194618,
+        1.0
+      ],
+      "Metallic": 0.89,
+      "Roughness": 0.26,
+      "Subsurface Weight": 0.0,
+      "Emission Color": [
+        0.084376,
+        0.122139,
+        0.194618,
+        1.0
+      ],
+      "Emission Strength": 0.0
+    },
+    "Kiki • Lining": {
+      "Base Color": [
+        0.03434,
+        0.039546,
+        0.084376,
+        1.0
+      ],
+      "Metallic": 0.89,
+      "Roughness": 0.38,
+      "Subsurface Weight": 0.0,
+      "Emission Color": [
+        0.03434,
+        0.039546,
+        0.084376,
+        1.0
+      ],
+      "Emission Strength": 0.0
+    },
+    "Kiki • Pearl": {
+      "Base Color": [
+        0.651406,
+        0.775822,
+        0.904661,
+        1.0
+      ],
+      "Metallic": 0.075,
+      "Roughness": 0.32,
+      "Subsurface Weight": 0.0,
+      "Emission Color": [
+        0.651406,
+        0.775822,
+        0.904661,
+        1.0
+      ],
+      "Emission Strength": 0.0
+    },
+    "Kiki • Porcelain": {
+      "Base Color": [
+        0.887923,
+        0.930111,
+        1.0,
+        1.0
+      ],
+      "Metallic": 0.04,
+      "Roughness": 0.285,
+      "Subsurface Weight": 0.0,
+      "Emission Color": [
+        0.887923,
+        0.930111,
+        1.0,
+        1.0
+      ],
+      "Emission Strength": 0.0
+    },
+    "Kiki • Energy": {
+      "Base Color": [
+        0.031896,
+        0.48515,
+        1.0,
+        1.0
+      ],
+      "Metallic": 0.04,
+      "Roughness": 0.31,
+      "Subsurface Weight": 0.0,
+      "Emission Color": [
+        0.008023,
+        0.439657,
+        1.0,
+        1.0
+      ],
+      "Emission Strength": 0.84
+    },
+    "Kiki • Ice": {
+      "Base Color": [
+        0.545724,
+        0.630757,
+        0.73791,
+        1.0
+      ],
+      "Metallic": 0.09,
+      "Roughness": 0.32,
+      "Subsurface Weight": 0.0,
+      "Emission Color": [
+        0.545724,
+        0.630757,
+        0.73791,
+        1.0
+      ],
+      "Emission Strength": 0.0
+    },
+    "Kiki • Snow": {
+      "Base Color": [
+        0.973445,
+        0.964686,
+        1.0,
+        1.0
+      ],
+      "Metallic": 0.028,
+      "Roughness": 0.255,
+      "Subsurface Weight": 0.0,
+      "Emission Color": [
+        0.973445,
+        0.964686,
+        1.0,
+        1.0
+      ],
+      "Emission Strength": 0.0
+    },
+    "Kiki • Rim": {
+      "Base Color": [
+        0.291771,
+        0.346704,
+        0.401978,
+        1.0
+      ],
+      "Metallic": 0.12,
+      "Roughness": 0.35,
+      "Subsurface Weight": 0.0,
+      "Emission Color": [
+        0.291771,
+        0.346704,
+        0.401978,
+        1.0
+      ],
+      "Emission Strength": 0.0
+    },
+    "Kiki • Azure": {
+      "Base Color": [
+        0.030713,
+        0.258183,
+        0.760525,
+        1.0
+      ],
+      "Metallic": 0.09,
+      "Roughness": 0.33,
+      "Subsurface Weight": 0.0,
+      "Emission Color": [
+        0.030713,
+        0.258183,
+        0.760525,
+        1.0
+      ],
+      "Emission Strength": 0.0
+    }
+  },
+  "imported_meshes": 48,
+  "imported_bones": 25,
+  "imported_actions": [
+    "POSE_HERO_kiki__root__rig",
+    "POSE_NEUTRAL_kiki__root__rig",
+    "POSE_TAIL_SWEEP_kiki__root__rig"
+  ],
+  "imported_expression_meshes": [
+    "kiki__root__eye_l",
+    "kiki__root__eye_r",
+    "kiki__root__smile"
+  ]
+}

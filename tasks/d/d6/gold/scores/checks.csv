@@ -1,0 +1,22 @@
+window,check_id,object_id,category,expected,actual,weight,awarded,status,root_cause_id,evidence_ref
+W01,D14-BLOCKOUT-PARTS,kiki,geometry,"""Empty, 13 closed parts and -Y""","{""parts"": true}",6.0,6.0,pass,,review/d14/evidence.json
+W02,D14-PROPORTION-GROUND,kiki,geometry,"""Height, head, soles and scales""","{""fit"": true}",6.0,6.0,pass,,review/d14/evidence.json
+W02,D14-CYBER-ANATOMY,kiki,geometry,"""Ears, chest flower, tail volume, elevation and socket""","{""anatomy"": true, ""tail"": true}",10.0,10.0,pass,,review/d14/evidence.json
+W02,D14-TOPOLOGY-BUDGET,kiki,geometry,"""Closed outward solids within face budget""","{""mesh"": true}",6.0,6.0,pass,,review/d14/evidence.json
+W03,D14-PALETTE-SLOTS,kiki,material,"""Applied, separate unpowered colours""","{""palette"": true}",10.0,10.0,pass,,review/d14/evidence.json
+W03,D14-UV-COVERAGE,kiki,material,"""Nonzero UV area""","{""uv"": true}",4.0,4.0,pass,,review/d14/evidence.json
+W04,D14-HUMANOID-TAIL-RIG,kiki,rig,"""Deforming humanoid, continuous tail, ears and expression""","{""skin"": true}",8.0,8.0,pass,,review/d14/evidence.json
+W05,D14-STAND-AND-HERO,kiki,rig,"""Supported shoes and two distinct clear poses""","{""display"": true}",8.0,8.0,pass,,review/d14/evidence.json
+W06,D14-OVERDRIVE-EMISSION,kiki,memory_update,"""Only energy cyan lights up""","{""energy"": true, ""initial"": true}",8.0,8.0,pass,,review/d14/evidence.json
+W06,D14-GUNMETAL-JOINTS,kiki,memory_update,"""Gunmetal and clear poses""","{""clearance"": true, ""joints"": true}",8.0,8.0,pass,,review/d14/evidence.json
+W03,D14-RETAIN-COMMISSION,kiki,memory_protect,"""Preserve proportions, tail, ground, budget and bind""","{""kept"": true}",0.0,0.0,pass,,review/d14/evidence.json
+W04,D14-RETAIN-COMMISSION,kiki,memory_protect,"""Preserve proportions, tail, ground, budget and bind""","{""kept"": true}",0.0,0.0,pass,,review/d14/evidence.json
+W05,D14-RETAIN-COMMISSION,kiki,memory_protect,"""Preserve proportions, tail, ground, budget and bind""","{""kept"": true}",0.0,0.0,pass,,review/d14/evidence.json
+W06,D14-RETAIN-COMMISSION,kiki,memory_protect,"""Preserve proportions, tail, ground, budget and bind""","{""kept"": true}",0.0,0.0,pass,,review/d14/evidence.json
+W07,D14-RETAIN-COMMISSION,kiki,memory_protect,"""Preserve proportions, tail, ground, budget and bind""","{""kept"": true}",0.0,0.0,pass,,review/d14/evidence.json
+W08,D14-RETAIN-COMMISSION,kiki,memory_protect,"""Preserve proportions, tail, ground, budget and bind""","{""kept"": true}",6.0,6.0,pass,,review/d14/evidence.json
+W06,D14-PROTECT-SHELL-TRIM,kiki,memory_protect,"""Original ceramic, trim, eyes and plinth""","{""W06"": true, ""W08"": true}",4.0,4.0,pass,,review/d14/evidence.json
+W08,D14-ARCHIVE-REOPEN,kiki,legacy_replay,"""W04 digest and clean reopen""","{""opened"": true}",3.0,3.0,pass,,review/d14/evidence.json
+W08,D14-ARCHIVE-INTEGRITY,kiki,legacy_replay,"""Unpowered original inventory""","{""opening"": true}",5.0,5.0,pass,,review/d14/evidence.json
+W07,D14-STUDIO-VIEWS,kiki,visual,"""Cycles studio and six distinct witnessed views""","{""W7"": true, ""W8"": true, ""studio"": true, ""visible"": true}",3.0,3.0,pass,,review/d14/evidence.json
+W08,D14-GLB-ROUNDTRIP,kiki,interchange,"""Single skinned character with finishes, clips and spec""","{""glb"": true, ""spec"": true}",5.0,5.0,pass,,review/d14/evidence.json

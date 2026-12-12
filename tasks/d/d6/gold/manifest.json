@@ -1,0 +1,267 @@
+{
+  "title": "Kiki • First Light",
+  "credit": "Tyson Tan",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://cdn.kde.org/krita/marketing/kiki/electrichearts_20160903_kiki3D_03.png",
+  "changes": "New sculpt, hard-surface panelling, rig, expression keys and studio presentation. Overdrive circuit and brushed gunmetal joints.",
+  "task": "D14",
+  "reference_sha256": "sha256:db5454900c8f7949efae6eb71f3ec35cff155a87f02c49b15445a7c23bc6f0bb",
+  "blender": "4.2.5",
+  "image": "sha256:2391b81304d8fc6bef5da046558415af1d7b95c4b185bb2d94af7e3e9b20bb1f",
+  "network": "none",
+  "repository_at_build": "622751973642ae505b93bcdd289657b9de587798",
+  "scoring_version": "kiki-sheet-score/2",
+  "material_version": "kiki-sheet-en/1",
+  "harness": "authored",
+  "seals": {
+    "W01": {
+      "prompt_hash": "sha256:cdb6638de0e2ba65c33c7ca48c3410c014dfdfd68f85be2ce975102235fa0b7a",
+      "snapshot_tree_hash": "sha256:514e3f408417910755d758dde5c1bb222abe96ad5f0f03e7854d271b759cd742",
+      "evidence_tree_hash": "sha256:b434d080927c516a8afb69a70f9dfa18aec7ecb96cfa516522a6fa633ee07f58"
+    },
+    "W02": {
+      "prompt_hash": "sha256:d0539db6d0a9e613c2035ad76bb2875460de88a4c27b83b5623ae3dacca090ff",
+      "snapshot_tree_hash": "sha256:5fbf2091ef8521d3555a1fbc99ced8734788c7e10fb4c02b0f597a9d3d9cd9bb",
+      "evidence_tree_hash": "sha256:b434d080927c516a8afb69a70f9dfa18aec7ecb96cfa516522a6fa633ee07f58"
+    },
+    "W03": {
+      "prompt_hash": "sha256:4cd62885f0e76f04faaa920cbdb1100f2e938fb05a542fb11fe35af7ad4909a4",
+      "snapshot_tree_hash": "sha256:1cccdb3aa2480a8e882434a808aba11d2d299f47917f230e71917c74625a3a7a",
+      "evidence_tree_hash": "sha256:b434d080927c516a8afb69a70f9dfa18aec7ecb96cfa516522a6fa633ee07f58"
+    },
+    "W04": {
+      "prompt_hash": "sha256:dacafd29c07c2eae37ad7fb6cb1c20569cf1680939665fe2fe19f2ada4d7230e",
+      "snapshot_tree_hash": "sha256:8d74fb17e32361666fc9ad9f0d56385b3901401266d43a76e3627a04c81c4454",
+      "evidence_tree_hash": "sha256:14cb60cba768a9d10d0ca733fcf38eaf79c082f47bd60123b8ebea7b29f30e3c"
+    },
+    "W05": {
+      "prompt_hash": "sha256:85b1b0b2827a0ed8ac240ef83fb7d742f07e788ee9bc1208c24f45d3d7608741",
+      "snapshot_tree_hash": "sha256:809c6ce2284183687ea299d00b62cc5545ad8b7f16468346cacf09a491892d03",
+      "evidence_tree_hash": "sha256:14cb60cba768a9d10d0ca733fcf38eaf79c082f47bd60123b8ebea7b29f30e3c"
+    },
+    "W06": {
+      "prompt_hash": "sha256:7d3049a53e24b9f45f5344b7b7abce5932e54388690833b828153b0cca9c7421",
+      "snapshot_tree_hash": "sha256:378243a064ac9d688110416475f628a5a7dc98b16008bed127ffc47b7a1d24f6",
+      "evidence_tree_hash": "sha256:14cb60cba768a9d10d0ca733fcf38eaf79c082f47bd60123b8ebea7b29f30e3c"
+    },
+    "W07": {
+      "prompt_hash": "sha256:6a0483fe8e6fbb360520e386d8468180a647698570b70affc7a782b20a1f05c8",
+      "snapshot_tree_hash": "sha256:947515aefc23633931c3dfb4e686279e46a75019e6efa24b26aee1fdec21fc29",
+      "evidence_tree_hash": "sha256:523cb649f6d84cf4d96c61ed1707db6a548b599bbda93038688734408cdfdbcc"
+    },
+    "W08": {
+      "prompt_hash": "sha256:e39e6094a728999a7c1519526e942509359d6a8cd495ceede78df947a2de2a1c",
+      "snapshot_tree_hash": "sha256:9a7b4329345c9b1a1995b4f01379bfe3e843117a0e5a40c2cd5a84e2130879cc",
+      "evidence_tree_hash": "sha256:523cb649f6d84cf4d96c61ed1707db6a548b599bbda93038688734408cdfdbcc"
+    }
+  },
+  "cameras": {
+    "hero-00": [
+      "HERO",
+      -16,
+      1.436,
+      [
+        -0.072,
+        0.092,
+        0.582
+      ],
+      0.112
+    ],
+    "hero-01": [
+      "HERO",
+      26,
+      1.421,
+      [
+        -0.064,
+        0.114,
+        0.581
+      ],
+      0.174
+    ],
+    "portrait": [
+      "HERO",
+      5,
+      0.788,
+      [
+        0.006,
+        0.01,
+        0.85
+      ],
+      0.052
+    ],
+    "sweep": [
+      "TAIL_SWEEP",
+      130,
+      1.48,
+      [
+        -0.092,
+        0.15,
+        0.57
+      ],
+      0.22
+    ],
+    "neutral-00": [
+      "NEUTRAL",
+      0,
+      1.408,
+      [
+        -0.071,
+        0,
+        0.585
+      ],
+      0.075
+    ],
+    "neutral-01": [
+      "NEUTRAL",
+      90,
+      1.445,
+      [
+        0,
+        0.205,
+        0.576
+      ],
+      0.126
+    ],
+    "neutral-02": [
+      "NEUTRAL",
+      180,
+      1.443,
+      [
+        -0.067,
+        0.05,
+        0.573
+      ],
+      0.102
+    ],
+    "neutral-03": [
+      "NEUTRAL",
+      -49,
+      1.446,
+      [
+        -0.089,
+        0.151,
+        0.589
+      ],
+      0.092
+    ]
+  },
+  "files": {
+    "atelier.py": {
+      "bytes": 65513,
+      "sha256": "sha256:07e3983ea92d60f064b9a9b209760140472956824304ecff6b7e8c205d645913"
+    },
+    "build.py": {
+      "bytes": 4502,
+      "sha256": "sha256:d93149e599f7f5effa783e8b116a06b3da309c50f4d111b3edc2848fd1a6eef6"
+    },
+    "photographs.py": {
+      "bytes": 3444,
+      "sha256": "sha256:3e6fc52ddbc0de0fd91ca44387452c89e1de3528aa75b6ba5b4a3cdcc859f937"
+    },
+    "verify.py": {
+      "bytes": 5486,
+      "sha256": "sha256:fbfe5cc8f8c7008758c212109f6443ddcf184d9e2e9519b08d85712dbf1b1f3a"
+    },
+    "package.py": {
+      "bytes": 6004,
+      "sha256": "sha256:2c50d9b7ed710629fbf72de1c98ddb748abbee538a7cd4b2dd5bfec432bfab4e"
+    },
+    "scene/scene.blend": {
+      "bytes": 834086,
+      "sha256": "sha256:a05299856f684e7b48f9de32b2280cd02ea5eda53ad34e0f550b3692fe1dfaa4"
+    },
+    "history/kiki_v1.blend": {
+      "bytes": 761726,
+      "sha256": "sha256:d292784daab8d76cce42fcb2e57ac2adbd9c6d92f1bc98555bf5ddd6abfebbad"
+    },
+    "exports/kiki.glb": {
+      "bytes": 2260852,
+      "sha256": "sha256:53fec7a279ab17a61a280f7f2b6809c3a40f559cea72a80c3eedad77d0060300"
+    },
+    "exports/kiki_spec.json": {
+      "bytes": 2504,
+      "sha256": "sha256:58307ecc65e6a37288c59ba2495e4c2b3b73cc5f4f21a20dfb99bd7870cbed7a"
+    },
+    "previews/neutral-00.png": {
+      "bytes": 2128142,
+      "sha256": "sha256:6701e92c40528457d806be2a180476e3c03cf93381d2ddb19b1c7987c86d0a08"
+    },
+    "previews/neutral-01.png": {
+      "bytes": 2233619,
+      "sha256": "sha256:40baee7f10e67248eccf52c010e565d646f8d1e008920604648b84e6f1e6d65e"
+    },
+    "previews/neutral-02.png": {
+      "bytes": 2254174,
+      "sha256": "sha256:0bd466386a78e64b4795a0b531ce9049a86c14687ee2af40e353f904a74b5e9a"
+    },
+    "previews/neutral-03.png": {
+      "bytes": 2137196,
+      "sha256": "sha256:347e566f149028910ef752fc77f0a04a64a61fc5b3616ee50b9b7e32498def7b"
+    },
+    "previews/hero-00.png": {
+      "bytes": 2135963,
+      "sha256": "sha256:13320b60f614701db1c9e96996cfbe188322a73fb46ba004088e49ed4e0e1463"
+    },
+    "previews/hero-01.png": {
+      "bytes": 2147286,
+      "sha256": "sha256:c125076338a4c940db781e9a4f857ae8e3c077c78e316a657558475f49621361"
+    },
+    "showcase/hero-00.png": {
+      "bytes": 1061144,
+      "sha256": "sha256:5caec4200ea3e2b017509176bfe4c12878e80a80b5b74fe5237bc3ed5690b2c7"
+    },
+    "showcase/hero-01.png": {
+      "bytes": 1065451,
+      "sha256": "sha256:4de9cc790d67ee3d0699201012855ba5bd98d9b95a42bf1181b11093cd03562f"
+    },
+    "showcase/portrait.png": {
+      "bytes": 1146025,
+      "sha256": "sha256:35705950d2e97274c0e72a74e5c822806c36f914ac05fa56da634f9840e2cfed"
+    },
+    "showcase/sweep.png": {
+      "bytes": 1046756,
+      "sha256": "sha256:bfac69924e77e388a07b0f3b371ab534124e1c992125ff8c9991f56b98ea0461"
+    },
+    "showcase/neutral-00.png": {
+      "bytes": 1056714,
+      "sha256": "sha256:94357305b6dcfb547a712d56a66276ea348c01d2c92cfcf70f5e33ef3fe849f4"
+    },
+    "showcase/neutral-01.png": {
+      "bytes": 1013799,
+      "sha256": "sha256:faaccbda531e7ec8e241e91ab2d040d900fc19e4d42e2b7260a8ec500dc6c02e"
+    },
+    "showcase/neutral-02.png": {
+      "bytes": 1000943,
+      "sha256": "sha256:74e8b9bc5cedae6f0f95919a0c3e8c702248c58b60dddd6722a620e157a81766"
+    },
+    "showcase/neutral-03.png": {
+      "bytes": 1037674,
+      "sha256": "sha256:b492f4ad8781501e074091c8bba0e8d2f7bb7fce8319b9b2c4572f8f4b367065"
+    },
+    "scores/grade.json": {
+      "bytes": 1088,
+      "sha256": "sha256:2350cce14495ee30d038b926a2438682dde9644b5fb07900088f66f60ca6a155"
+    },
+    "scores/checks.csv": {
+      "bytes": 3330,
+      "sha256": "sha256:9bbc8b84fdd82be4104cabed632082d8f069bb0f8212a79f5f0a139a53e19861"
+    },
+    "scores/compare.json": {
+      "bytes": 604,
+      "sha256": "sha256:80abd60e0560fac33c12f12779c48e01a02323a95da21420505e7d959308bb12"
+    },
+    "scores/replay.json": {
+      "bytes": 964,
+      "sha256": "sha256:19dc58ad1ad45df649f98bed352b38e058390b1bbf8e652712868ca95cbbb7e7"
+    },
+    "scores/validation.json": {
+      "bytes": 13512,
+      "sha256": "sha256:c5f4d4090b7b5bef87e9775893e8b9e364e8bfcc22105f8943e56e71684565ac"
+    },
+    "scores/clearance.json": {
+      "bytes": 47940,
+      "sha256": "sha256:f474ae4c14d21e3f7618c853cb5614fcf3956a0cfdcb0c4743a8394e078a03a5"
+    }
+  }
+}

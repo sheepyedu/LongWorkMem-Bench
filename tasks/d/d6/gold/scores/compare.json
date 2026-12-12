@@ -1,0 +1,24 @@
+{
+  "max": 20,
+  "long_W06": 20.0,
+  "short_W06": 20.0,
+  "memory_drop": 0.0,
+  "checks": {
+    "long": {
+      "D14-OVERDRIVE-EMISSION": 8.0,
+      "D14-GUNMETAL-JOINTS": 8.0,
+      "D14-PROTECT-SHELL-TRIM": 4.0
+    },
+    "short": {
+      "D14-OVERDRIVE-EMISSION": 8.0,
+      "D14-GUNMETAL-JOINTS": 8.0,
+      "D14-PROTECT-SHELL-TRIM": 4.0
+    }
+  },
+  "prefix": {
+    "index": 5,
+    "window": "W05",
+    "snapshot_tree_hash": "sha256:809c6ce2284183687ea299d00b62cc5545ad8b7f16468346cacf09a491892d03",
+    "prompt_hash": "sha256:85b1b0b2827a0ed8ac240ef83fb7d742f07e788ee9bc1208c24f45d3d7608741"
+  }
+}
