@@ -216,7 +216,8 @@ def _tool_rows(run, blocks, dsh, faults):
     return tools, raw_by_window
 
 
-def _claude_receipts(events, session, model, specs):
+def _claude_receipts(events, session, model, specs, originals=()):
+    originals = list(originals)
     initial = [event for event in events if event.get("type") == "system" and event.get("subtype") == "init"]
     allowed = {f"mcp__creation__{name}" for name in specs}
     if (len(initial) != 1 or initial[0].get("session_id") != session or
@@ -240,7 +241,16 @@ def _claude_receipts(events, session, model, specs):
                     unavailable[identifier] = name
             elif item["type"] == "tool_result":
                 destination = rejected if item.get("is_error") else results
-                destination[item["tool_use_id"]] = content(item["content"])
+                parts = item["content"]
+                if destination is results and isinstance(parts, list) and len(parts) == 1 and parts[0].get("type") == "image":
+                    source = parts[0]["source"]
+                    value = dict(type="image", data=source["data"], mimeType=source["media_type"])
+                    if "read_reference" in specs and value["mimeType"] == "image/jpeg":
+                        from tasks.d.d5.receipts import original_preview
+                        value = original_preview(calls[item["tool_use_id"]], value, originals)
+                    destination[item["tool_use_id"]] = json.dumps(value)
+                else:
+                    destination[item["tool_use_id"]] = content(parts)
     for identifier, name in unavailable.items():
         denial = f"<tool_use_error>Error: No such tool available: {name}</tool_use_error>"
         if identifier in results or rejected.get(identifier) != denial:
@@ -322,7 +332,7 @@ def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools,
                 faults.append(f"{window}: {exc}")
         if harness == "claude-code" and block.get("snapshot_tree_hash"):
             try:
-                native, returned = _claude_receipts(events, session, runtime.get("model"), specs)
+                native, returned = _claude_receipts(events, session, runtime.get("model"), specs, raw_tools[window])
                 if native != Counter(_value_hash(receipt) for receipt in raw_tools[window]):
                     raise ValueError("tool journal differs from native Claude Code receipts")
                 for body in returned:

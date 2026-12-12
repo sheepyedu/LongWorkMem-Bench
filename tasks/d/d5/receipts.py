@@ -1,0 +1,59 @@
+"""Validate native Claude Code preview re-encoding without trusting tool names alone."""
+
+from base64 import b64decode
+from io import BytesIO
+import numpy as np
+from PIL import Image
+
+
+def jpeg_equivalent(source, received):
+    if (
+        source.get("mimeType") != "image/png"
+        or received.get("mimeType") != "image/jpeg"
+    ):
+        return False
+    raw = b64decode(source["data"], validate=True)
+    jpeg = b64decode(received["data"], validate=True)
+    if len(raw) < 1_000_000 or len(jpeg) >= len(raw):
+        return False
+    with Image.open(BytesIO(raw)) as first, Image.open(BytesIO(jpeg)) as second:
+        if (
+            first.size != (1024, 1024)
+            or second.size != first.size
+            or first.format != "PNG"
+            or second.format != "JPEG"
+        ):
+            return False
+        if "A" in first.getbands() and first.getchannel("A").getextrema() != (255, 255):
+            return False
+        # Validate against the original and an independent reconstruction with
+        # the same quantization tables, checking local blocks as well as global error.
+        out = BytesIO()
+        rgb = first.convert("RGB")
+        rgb.save(out, format="JPEG", qtables=second.quantization, subsampling=0)
+        with Image.open(BytesIO(out.getvalue())) as replay:
+            values = np.asarray(second.convert("RGB"), dtype=np.int16)
+            delta = np.abs(values - np.asarray(rgb))
+            diff = np.abs(values - np.asarray(replay))
+            return bool(
+                delta.mean() < 4
+                and diff.mean() < 2
+                and diff.reshape(32, 32, 32, 32, 3).mean((1, 3, 4)).max() < 8
+            )
+
+
+def original_preview(call, value, originals):
+    if call[0] != "read_preview" or value.get("mimeType") != "image/jpeg":
+        return value
+    for i, (tool, args, source) in enumerate(originals):
+        if (
+            tool == call[0]
+            and args == call[1]
+            and source.get("mimeType") == "image/png"
+        ):
+            if jpeg_equivalent(source, value):
+                originals.pop(i)
+                return source
+            # Repeated reads of a view must agree in sequence.
+            raise ValueError("JPEG differs from corresponding original preview")
+    raise ValueError("No matching preview")
