@@ -3,6 +3,14 @@ set -euo pipefail
 umask 077
 test "$(uname -m)" = aarch64
 test "$(nproc)" -ge 4
+case "${C7_TRIAL_ID:-}" in trial-01|trial-02) ;; *) exit 2;; esac
+pin_file="$GITHUB_WORKSPACE/operator/.github/scripts/ranklab/$C7_TRIAL_ID.pub"
+pin=$(< "$pin_file")
+if [[ ! $pin =~ ^ssh-ed25519\ [A-Za-z0-9+/]{68}$ ]]; then
+  printf '%s\n' 'Invalid canonical RankLab SSH host key' >&2
+  exit 2
+fi
+ssh-keygen -l -f "$pin_file" >/dev/null
 tmp="$RUNNER_TEMP/lwm-ranklab"
 mkdir "$tmp"
 python3 -m pip install --quiet --target "$tmp/deps" websockets==15.0.1
