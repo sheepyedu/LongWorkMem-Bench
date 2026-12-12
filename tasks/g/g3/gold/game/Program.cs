@@ -73,7 +73,32 @@ static partial class Program
         // A typed deserialize alone silently replaces missing members with their
         // initializers and drops unknown fields. Compare the complete wire shape.
         var canonical = JsonSerializer.SerializeToNode(value, legacy ? SoloProjection : Options);
-        if (!JsonNode.DeepEquals(saved, canonical)) throw new ArgumentException();
+        CheckMembers(saved, canonical);
+
+        static void CheckMembers(JsonNode? a, JsonNode? b)
+        {
+            if (a is JsonObject obj && b is JsonObject other)
+            {
+                if (obj.Count != other.Count) throw new ArgumentException();
+                foreach (var (key, child) in other)
+                {
+                    if (!obj.TryGetPropertyValue(key, out var actual)) throw new ArgumentException();
+                    CheckMembers(actual, child);
+                }
+                return;
+            }
+            if (a is JsonArray items && b is JsonArray expected)
+            {
+                if (items.Count != expected.Count) throw new ArgumentException();
+                for (int i = 0; i < items.Count; i++) CheckMembers(items[i], expected[i]);
+                return;
+            }
+            // Numeric values have already passed the typed SHA-256 proof, including
+            // exact 64-bit integers. .NET 8 DeepEquals compares some number spellings
+            // literally (1E-16 vs 1e-16). A JSON transport may change that spelling.
+            if (a?.GetValueKind() == JsonValueKind.Number && b?.GetValueKind() == JsonValueKind.Number) return;
+            if (!JsonNode.DeepEquals(a, b)) throw new ArgumentException();
+        }
     }
     static object Handle(JsonObject q)
     {
