@@ -194,6 +194,7 @@ class Review(unittest.TestCase):
         image = BytesIO()
         Image.new("RGB", (960, 640)).save(image, format="PNG")
         c.render.return_value = image.getvalue()
+        c.state.return_value = {"walls": [[8, 5]], "loot": [{"id": "token"}], "items": []}
         c.act.return_value = True
         result = probes.hud(c)
         self.assertEqual(len(result), 8)
@@ -209,3 +210,44 @@ class Review(unittest.TestCase):
             self.assertEqual(result["utility"], 1 / 21)
             self.assertFalse(result["boss"])
             self.assertEqual(result["failure"], "ValueError")
+
+    def test_position_is_free_before_wall_support(self):
+        state = {"x": 7, "y": 5, "walls": [[8, 5], [9, 5]], "enemies": [{"x": 8, "y": 4}]}
+        self.assertEqual(probes.display_cell(state), (8, 6))
+        self.assertEqual(probes.display_cell({}), (8, 5))
+
+    def test_pickup_coordinate_semantics(self):
+        before = {"items": [], "loot": [{"id": "stone", "x": 12, "y": 10}]}
+        after = {"items": [{"id": "stone"}], "loot": []}
+        for states, expected in [
+            ([before, after], True),
+            ([before, before, after], True),
+            ([before, before, before], False),
+            ([before, dict(before, hp=1), after], False),
+            ([before, dict(after, items=[{"id": "other"}])], False),
+        ]:
+            c = MagicMock()
+            c.act.return_value = False
+            c.state.side_effect = states
+            self.assertIs(bool(probes.pickup_oldest(c)), expected)
+            if c.act.call_count == 2:
+                self.assertEqual(c.act.call_args.args[0], {"op": "pickup", "x": 12, "y": 10})
+
+    def test_gate_must_refuse_entry_and_pay_out(self):
+        initial = {"zone": 1, "keys": 0}
+        arena = {"zone": 21, "keys": 0, "enemies": [{"boss": True, "hp": 1}] * 3}
+        outcome = {"won": True, "kills": 3, "gold": 815, "loot": [{"id": "fee"}]}
+        for first, ok in [(initial, True), (arena, False)]:
+            c = MagicMock()
+            c.act.return_value = False
+            c.state.side_effect = [initial, first, arena, outcome]
+            self.assertEqual(probes.uber(c), ok)
+
+    def test_rime_effect_on_target(self):
+        for slow in (0, 75):
+            c = MagicMock()
+            c.state.side_effect = [
+                dict(mp=600),
+                dict(mp=590, lock=13, enemies=[dict(hp=5000, slow=slow)]),
+            ]
+            self.assertEqual(probes.skill(c, 0, 7), slow == 75)

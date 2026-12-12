@@ -18,6 +18,7 @@ from .probes import (
     corpse,
     forge,
     immunity,
+    pickup_oldest,
 )
 
 
@@ -226,8 +227,9 @@ def expedition(c, cls, seed, completed):
             break
         completed.append(zone)
         if zone == 1 and s.get("loot"):
-            c.act(op("pickup", x=0, y=0))
-            item = c.state()["items"][0]
+            item = pickup_oldest(c)
+            if item is None:
+                raise ValueError("pickup did not collect the oldest item")
             if item.get("base", "blade") in ("blade", "spear", "polearm", "bow"):
                 c.act(op("equip", id=item["id"], slot="hand"))
         if zone < 20:

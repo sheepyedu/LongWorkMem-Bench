@@ -32,7 +32,7 @@ Use a staged clean tree for preflight, then commit that tree before launching. R
 
 ## Retrospective review of score/1
 
-This branch is the versioned score/5 review of frozen commit `86350ada299f457a429590f023613d7dafe70905`. Player materials, the Rust reference, decisions on when to test each feature, point allocations, seeds, numerical anchors and coefficients are unchanged. Preserve the original trace and the score/1 result. For a complete old record, with two different paths, run
+This branch is the versioned score/6 review of frozen commit `86350ada299f457a429590f023613d7dafe70905`. Player materials, the Rust reference, decisions on when to test each feature, point allocations, seeds, numerical anchors and coefficients are unchanged. Preserve the original trace and the score/1 result. For a complete old record, with two different paths, run
 
 ```sh
 python -m tasks.g.g5.review "$G5_ORIGINAL" "$G5_NEW_COPY"
@@ -52,3 +52,5 @@ Score/3 includes those corrections. It also accepts a separate slot map alongsid
 Score/4 retains these corrections and covers the case of an early death in a historical game. W10 explicitly requires rejecting a dead save. Replay and independent single stepping must match all the recorded frames including the final fatal hit. For a death the reviewer verifies both terminal states, inventory, loot and the old save checksum. It requires both import methods to refuse the dead save without changing a new character. Living characters still have to resume from their historical save.
 
 Score/5 also accepts unambiguous entity names from the public descriptions, curses on their targets and resistance keys with the documented suffix. It isolates a rejected label pickup from the other seven frame comparisons. An error on the expedition route still stops the player and is recorded. Rooms fully cleared up to that point retain their existing share. None of these changes alter the express requirements on health, damage, action frames or effect levels.
+
+Score/6 selects a legal open tile for W13, before permission to spawn on walls. A failed pickup with no state change allows a retry at the oldest drop's reported ground coordinates. The correct item must leave the floor and enter the pack. A locked entrance must leave the entire prior state intact whether refusal is at protocol or action level. The subsequent three-key battle and rewards are still required. A 75-tick chill is observable on the target. These checks cover the two representations of each published rule without extra work orders or any scoring coefficient changes.

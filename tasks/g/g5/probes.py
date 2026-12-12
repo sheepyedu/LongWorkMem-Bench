@@ -112,6 +112,8 @@ def skill(c, i, j):
         return play(c)["enemies"][0]["hp"] < 5000
     if k in ("cadence", "brace", "flare", "arcchain", "lance", "marrow", "fan"):
         return s["enemies"][0]["hp"] == 5000 - p - (2 * (p // 2) if k == "cadence" else 0)
+    if k == "rime" and s["enemies"][0].get("slow") == 75:
+        return True
     if k in ("frail", "tarnish", "dusk") and s["enemies"][0].get("curse") == k:
         return True
     return (s.get("buffs") or {}).get(k, 0) > 0
@@ -343,7 +345,10 @@ def difficulty(c, i, player):
 
 def uber(c):
     c.start()
-    if not c.act(op("uber"), reject=True):
+    # W10 requires the gate to stay shut. An in-game refusal can use a per-action outcome.
+    before = c.state()
+    c.act(op("uber"), reject=True)
+    if c.state() != before:
         return False
     c.act(*[op("key")] * 3, op("uber"))
     s = play(c)
@@ -352,6 +357,40 @@ def uber(c):
     c.step(480, repeat=op("shoot"))
     s = play(c)
     return s["won"] and s["kills"] == 3 and s["gold"] >= 800 and bool(s["loot"])
+
+
+def pickup_oldest(c):
+    """W04 does not say whether x,y locates the drop or the destination."""
+    before = c.state()
+    loot = before.get("loot") or []
+    if not loot:
+        return None
+    first = loot[0]
+    positions = [(0, 0)]
+    if type(first.get("x")) is int and type(first.get("y")) is int:
+        ground = (first["x"], first["y"])
+        if 0 <= ground[0] < 20 and 0 <= ground[1] < 12 and ground not in positions:
+            positions.append(ground)
+    for x, y in positions:
+        error = c.act(op("pickup", x=x, y=y), reject=True)
+        after = c.state()
+        if after == before:
+            continue
+        if error or len(after.get("loot", [])) != len(loot) - 1:
+            return None
+        gained = [v for v in after.get("items", []) if v not in before.get("items", [])]
+        if len(gained) != 1 or gained[0].get("id") != first.get("id"):
+            return None
+        return gained[0]
+    return None
+
+
+def display_cell(state):
+    blocked = {tuple(cell) for cell in state.get("walls", [])}
+    blocked.add((state.get("x"), state.get("y")))
+    blocked.update((e.get("x"), e.get("y")) for e in state.get("enemies", []))
+    cells = ((x, y) for x in range(1, 19) for y in range(1, 11) if (x, y) not in blocked)
+    return min(cells, key=lambda v: abs(v[0] - 8) + abs(v[1] - 5))
 
 
 def hud(c):
@@ -377,7 +416,9 @@ def hud(c):
 
     def field(elite):
         c.start()
-        c.act(spawn(200, elite=elite, x=8, y=5))
+        # The ability to target a wall is only commissioned after this release.
+        x, y = display_cell(c.state())
+        c.act(spawn(200, elite=elite, x=x, y=y))
         return np.asarray(Image.open(io.BytesIO(c.render())).convert("RGB")).astype(int)[:480, :640]
 
     icons = changes(field([]), field(["frost"])) > 24
@@ -386,7 +427,7 @@ def hud(c):
     labelled = np.asarray(Image.open(io.BytesIO(c.render())).convert("RGB")).astype(int)
     # A rejected pickup only invalidates the label comparison, not the seven other observations.
     marks = False
-    if not c.act(op("pickup", x=0, y=0), reject=True):
+    if pickup_oldest(c) is not None:
         collected = np.asarray(Image.open(io.BytesIO(c.render())).convert("RGB")).astype(int)
         marks = changes(labelled[:480, :640], collected[:480, :640]) > 60
     region = after[496:, :]
