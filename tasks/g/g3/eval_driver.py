@@ -241,6 +241,9 @@ class Pipe:
         header=None,
         **override,
     ):
+        if ruleset == "classic" and getattr(self, "classic_generation", None):
+            header = dict(header or {})
+            header.setdefault("revision", self.classic_generation)
         self.rpc(
             "init", seed=seed, mode=mode, ruleset=ruleset, loadout=kit or DEFAULT, **(header or {})
         )

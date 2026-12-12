@@ -8,12 +8,14 @@ from tasks.creation import desk, grading
 
 from .acceptance import table
 
-from .suite import MATERIAL, SCORING as REVISION
+from .suite import MATERIAL, SCORING
+
+REVISION = "thunderwing-score/2.1"
 
 
 def review(source, target):
     baseline = desk.load(source, "g3")
-    if baseline["material_version"] != MATERIAL or baseline["scoring_version"] != REVISION:
+    if baseline["material_version"] != MATERIAL or baseline["scoring_version"] != SCORING:
         raise ValueError("Use the original release checkout to review an earlier task")
     desk.verify(source, baseline)
     initial = desk.read(source / "grade.json")
@@ -22,6 +24,7 @@ def review(source, target):
     original = table(source)
     shutil.copytree(source, target, symlinks=True)
     manifest = desk.load(target, "g3")
+    manifest["config"]["generation_review"] = True
     manifest["scoring_version"] = REVISION
     result = grading.grade(target, manifest)
     updated = table(target)

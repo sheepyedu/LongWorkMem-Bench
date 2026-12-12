@@ -1,0 +1,63 @@
+import contextlib
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from tasks.creation import desk
+
+from .. import generations
+
+
+class VersionReview(unittest.TestCase):
+    def discover(self, revisions):
+        seen = []
+
+        class Console:
+            def line(self, raw, _timeout):
+                request = json.loads(raw)
+                seen.append(request["cmd"])
+                return dict(ok=request.get("revision", 1) in revisions)
+
+        with patch.object(
+            generations.eval_driver, "session", return_value=contextlib.nullcontext(Console())
+        ):
+            out = generations.detect(None, None, 15)
+        self.assertEqual(set(seen), {"init"})
+        return out
+
+    def test_prefers_default(self):
+        self.assertIsNone(self.discover([1, 2, 3, 4])["use"])
+
+    def test_no_quality_search(self):
+        self.assertIsNone(self.discover([2, 3])["use"])
+        self.assertIsNone(self.discover([])["use"])
+
+    def test_unique(self):
+        self.assertEqual(self.discover([4])["use"], 4)
+
+    def test_cannot_replace_an_input_or_failed_game(self):
+        for reason, frames, exists in [
+            ("Fault: rejected init", 0, True),
+            ("Fault: rejected step", 0, False),
+            ("Fault: rejected init", 1, False),
+            ("Fault: rejected init", 0, False),
+        ]:
+            with tempfile.TemporaryDirectory(prefix="g3-verify-") as temp:
+                run = Path(temp)
+                p = run / "player-evidence"
+                p.mkdir()
+                desk.write(
+                    p / "receipt_w03.json", dict(status="missing", frames=frames, error=reason)
+                )
+                if exists:
+                    desk.write(p / "replay_w03.json", dict(inputs=[]))
+                initial = desk.tree_hash(p)
+                with patch.object(generations.flights, "capture") as record:
+                    generations.original_or_retry(run, {}, {15: 4})
+                    self.assertEqual(
+                        record.call_count,
+                        int(not exists and frames == 0 and reason == "Fault: rejected init"),
+                    )
+                self.assertEqual(initial, desk.tree_hash(p))

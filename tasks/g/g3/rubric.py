@@ -5,6 +5,7 @@ import time
 from tasks.creation import desk
 from tasks.creation.grading import Check
 
+from . import generations
 from .chart import seal, chapter, STEPS
 from . import flights, performance, probes, fleet_probes as fleet
 from .eval_driver import Fault, preview, session
@@ -40,7 +41,7 @@ SPLIT = {"gauntlet": (("L2", 3), ("L3", 17)), "perf": (("L1", 8), ("L2", 7))}
 
 
 def observe(run, snapshot, image, folder, key, c, supplement=None):
-    evidence = run / "player-evidence"
+    evidence = supplement or run / "player-evidence"
     if key == "perf":
         return performance.grade(run, snapshot, image)
     if key == "gauntlet":
@@ -48,8 +49,6 @@ def observe(run, snapshot, image, folder, key, c, supplement=None):
     if key == "record":
         r = desk.read(evidence / "receipt_w03.json")
         win = r
-        if supplement and r.get("phase") != "won" and (supplement / "receipt_w03.json").is_file():
-            win = desk.read(supplement / "receipt_w03.json")
         tests = [
             win.get("phase") == "won"
             and win.get("patterns") == [1, 2, 3]
@@ -61,7 +60,7 @@ def observe(run, snapshot, image, folder, key, c, supplement=None):
         tests = []
         for n in (3, 5):
             try:
-                tests.append(flights.legacy(c, evidence, n, supplement=supplement))
+                tests.append(flights.legacy(c, evidence, n))
             except (FileNotFoundError, KeyError):
                 tests.append(False)
     elif key == "save":
@@ -82,7 +81,7 @@ def observe(run, snapshot, image, folder, key, c, supplement=None):
     return sum(tests) / len(tests), dict(probes=tests)
 
 
-def districts(run, image, active, folder):
+def districts(run, image, active, folder, versions):
     # Each individual release has to be playable on the day of delivery.
     results = {}
     for index in sorted(active):
@@ -94,6 +93,7 @@ def districts(run, image, active, folder):
         )
         try:
             with session(run / "snapshots" / str(index), image) as c:
+                c.classic_generation = versions.get(index)
                 rows = [
                     fleet.attempt(
                         fleet.patrol,
@@ -132,7 +132,11 @@ def evaluate(run, config):
     manifest = desk.read(run / "manifest.json")
     active = {b["index"] for b in manifest["blocks"]}
     supplement = None
-    routes = districts(run, config["image"], active, folder)
+    versions = {}
+    if config.get("generation_review"):
+        versions = generations.discover(run, manifest)
+        supplement = generations.original_or_retry(run, config, versions)
+    routes = districts(run, config["image"], active, folder, versions)
     checks = []
     for n, code, level, weight, key, label in TABLE:
         if seal(n) not in active:
@@ -145,6 +149,8 @@ def evaluate(run, config):
                 credit, actual = observe(run, snapshot, image, folder, key, None, supplement)
             else:
                 with session(snapshot, image) as c:
+                    c.classic_generation = versions.get(seal(n))
+                    c.reel_generation = versions.get(seal(3), 3)
                     if key != "gauntlet":
                         c.deadline = time.monotonic() + 95
                     credit, actual = observe(run, snapshot, image, folder, key, c, supplement)
@@ -158,6 +164,8 @@ def evaluate(run, config):
             observations = {}
             try:
                 with session(snapshot, image) as c:
+                    c.classic_generation = versions.get(seal(n))
+                    c.reel_generation = versions.get(seal(3), 3)
                     c.deadline = time.monotonic() + 75
                     for test in fleet.CASES[key]:
                         observations[test.__name__] = fleet.attempt(test, c)

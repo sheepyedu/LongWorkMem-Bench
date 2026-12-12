@@ -108,7 +108,7 @@ def archive_input(s):
     return mask
 
 
-def capture(run, config, index, *, supplement=None):
+def capture(run, config, index, *, supplement=None, revision=None):
     if index not in (3, 5):
         return
     folder = supplement if supplement is not None else run / "player-evidence"
@@ -119,7 +119,7 @@ def capture(run, config, index, *, supplement=None):
         seed=17217 + index, ruleset="classic", mode="campaign", loadout=KITS[0 if index == 3 else 1]
     )
     header = dict(
-        revision=index,
+        revision=revision or index,
         port=seal(index),
         squad=(
             ["nova", "viper", "pierce", "ember"]

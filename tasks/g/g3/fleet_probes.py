@@ -472,7 +472,7 @@ def replay(c):
         mode="campaign",
         squad=DECK,
         port=15,
-        revision=3,
+        revision=getattr(c, "reel_generation", 3),
         loadout=DEFAULT,
     )
     masks = [0] * 34 + [64] * 2 + [512] * 23 + [16] * 50 + [128] + [0] * 80
@@ -483,7 +483,11 @@ def replay(c):
     b = c.rpc("replay", **reel)
     yield a["hashes"] == b["hashes"] and len(set(a["hashes"])) == len(masks)
     yield a["state"] == c.state() and a["state"]["ruleset"] == "classic"
-    c.start(ruleset="classic", seed=321, header=dict(revision=3, port=15, squad=DECK))
+    c.start(
+        ruleset="classic",
+        seed=321,
+        header=dict(revision=getattr(c, "reel_generation", 3), port=15, squad=DECK),
+    )
     for mask in masks:
         s = c.step(1, mask)
     yield s == a["state"] and s["fleet"]["tags"] == 2
