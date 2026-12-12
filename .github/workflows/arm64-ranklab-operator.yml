@@ -1,4 +1,4 @@
-name: RankLab native ARM64 trial 01 standby
+name: RankLab native ARM64 trial 04 recovery standby
 on:
   pull_request:
     paths:
@@ -15,8 +15,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - trial: trial-01
-            target: '36287'
+          - trial: trial-04
+            target: '35277'
     env:
       C7_TRIAL_ID: ${{ matrix.trial }}
       RANKLAB_LEASE_TARGET: ${{ matrix.target }}
