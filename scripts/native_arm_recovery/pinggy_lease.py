@@ -123,6 +123,11 @@ async def main(args):
     leases = []
     next_try = 0
     launch = 0
+    for logfile in root.glob("tunnel-*.log"):
+        number = logfile.stem.removeprefix("tunnel-")
+        if number.isdecimal():
+            launch = max(launch, int(number))
+    initial_lease_failures = 0
     last_stats = 0
     try:
         while not (root / "stop").exists():
@@ -136,8 +141,10 @@ async def main(args):
                 try:
                     lease = await open_lease(root, ssh.get_port(), launch, generation + 1)
                 except (OSError, ValueError, RuntimeError) as error:
-                    if not leases and generation == 0:
-                        raise
+                    if generation == 0:
+                        initial_lease_failures += 1
+                        if initial_lease_failures >= 4:
+                            raise
                     print("Lease staging will retry:", type(error).__name__, flush=True)
                     next_try = time.monotonic() + 10
                 else:
