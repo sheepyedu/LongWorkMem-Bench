@@ -5,6 +5,7 @@ from . import eval_driver as driver
 from .catalog import WORDS
 from .observations import inventory, standard
 import shutil
+import json
 
 GENERATIONS = (5, 10, 14)
 
@@ -144,6 +145,43 @@ def same_items(before, after):
     return keys(before) == keys(after)
 
 
+def matches(old, new):
+    return (
+        hash_state(new) == hash_state(old)
+        and new.get("class") == old.get("class")
+        and same_items(inventory(old), inventory(new))
+        and same_items(old.get("loot"), new.get("loot"))
+    )
+
+
+def terminal_archive(c, save, tag, old, end):
+    # W10 requires rejecting a dead save. Validate the seal before interpreting a rejection.
+    if save.get("version") != tag or not isinstance(save.get("payload"), dict):
+        return False
+    encoded = json.dumps(
+        [tag, save["payload"]],
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+        allow_nan=False,
+    ).encode()
+    v = 14695981039346656037
+    for byte in encoded:
+        v = ((v ^ byte) * 1099511628211) & ((1 << 64) - 1)
+    if str(save.get("hash", "")).lower() != f"{v:016x}":
+        return False
+    if not matches(old, end) or not matches(old, c.state()):
+        return False
+    c.start()
+    before = c.state()
+    for method in ("load_save", "import_save"):
+        if not c.rpc(method, save=save, archive=(tag == "v10"), reject=True):
+            return False
+        if before != c.state():
+            return False
+    return True
+
+
 def verify(c, run, n):
     src = run / f"sealed-evidence/{n}/player-evidence"
     tag = f"v{n:02}"
@@ -165,13 +203,13 @@ def verify(c, run, n):
     if [r["hash"] for r in run_tape(c, recipe)] != hashes:
         return False
     save = desk.read(src / f"save_{tag}.json")
+    old = receipt["final"]
+    if old["hp"] == 0:
+        return terminal_archive(c, save, tag, old, end)
     c.start()
     c.rpc("load_save", save=save, archive=(n == 10))
-    old = receipt["final"]
     new = c.state()
-    if hash_state(new) != hash_state(old) or new.get("class") != old.get("class"):
-        return False
-    if not same_items(inventory(old), inventory(new)) or not same_items(old.get("loot"), new.get("loot")):
+    if not matches(old, new):
         return False
     if n == 10:
         if not standard(new) or new["bonus"].get("aura") != 85:

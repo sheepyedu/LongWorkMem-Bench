@@ -32,7 +32,7 @@ Use a staged clean tree for preflight, then commit that tree before launching. R
 
 ## Retrospective review of score/1
 
-This branch is the versioned score/3 review of frozen commit `86350ada299f457a429590f023613d7dafe70905`. Player materials, the Rust reference, decisions on when to test each feature, point allocations, seeds, numerical anchors and coefficients are unchanged. Preserve the original trace and the score/1 result. For a complete old record, with two different paths, run
+This branch is the versioned score/4 review of frozen commit `86350ada299f457a429590f023613d7dafe70905`. Player materials, the Rust reference, decisions on when to test each feature, point allocations, seeds, numerical anchors and coefficients are unchanged. Preserve the original trace and the score/1 result. For a complete old record, with two different paths, run
 
 ```sh
 python -m tasks.g.g5.review "$G5_ORIGINAL" "$G5_NEW_COPY"
@@ -48,3 +48,5 @@ Score/2 addressed three cases.
 * The exploration player uses the specified default blade if the optional item base is absent.
 
 Score/3 includes those corrections. It also accepts a separate slot map alongside a pack array, checks both views for lost benefits on migration, and reads either singular or plural elite lists. It accepts case differences in the Standard mode label. A defeated enemy can remain in a state array for rendering. Combat checks only exclude an exact zero life count, so negative life remains detectable. Save data, action tapes, state hashing, evidence signatures and the version posted to participants are all unchanged.
+
+Score/4 retains these corrections and covers the case of an early death in a historical game. W10 explicitly requires rejecting a dead save. Replay and independent single stepping must match all the recorded frames including the final fatal hit. For a death the reviewer verifies both terminal states, inventory, loot and the old save checksum. It requires both import methods to refuse the dead save without changing a new character. Living characters still have to resume from their historical save.

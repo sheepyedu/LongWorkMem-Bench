@@ -299,7 +299,7 @@
   },
   "g5": {
     "material_version": "cindercrypt-en/1",
-    "scoring_version": "cindercrypt-score/3",
+    "scoring_version": "cindercrypt-score/4",
     "seed": 17217,
     "variants": {
       "single": {

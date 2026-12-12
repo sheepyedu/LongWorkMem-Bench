@@ -117,3 +117,45 @@ class Review(unittest.TestCase):
             dict(enemies=[dict(hp=0)], hp=990),
         ]
         self.assertTrue(probes.elite(c, 0))
+
+    def test_terminal_capture_is_not_a_resurrection(self):
+        old = {k: 1 for k in "tick mp x y zone kills gold xp lock".split()}
+        old.update(hp=0, items=[], enemies=[], loot=[{"id": "dust", "rank": 1}])
+        live = dict(old, hp=100)
+        save = dict(version="v14", payload={"hp": 0}, hash="775da92a532f10ae")
+        for seal, final, refused, after, ok in [
+            (save, old, True, live, True),
+            (dict(save, hash="a" * 16), old, True, live, False),
+            (save, dict(old, loot=[]), True, live, False),
+            (save, old, False, live, False),
+            (save, old, True, dict(live, hp=10), False),
+        ]:
+            c = MagicMock()
+            c.state.side_effect = [old, live, after, after]
+            c.rpc.return_value = refused
+            self.assertEqual(history.terminal_archive(c, seal, "v14", old, final), ok)
+            if ok:
+                self.assertEqual(
+                    [x.args[0] for x in c.rpc.call_args_list], ["load_save", "import_save"]
+                )
+
+    def test_short_fatal_tape_requires_every_hash(self):
+        old = {k: 1 for k in "tick mp x y zone kills gold xp lock".split()}
+        old.update(hp=0, items=[], enemies=[], loot=[])
+        digest = history.hash_state(old)
+        old["hash"] = digest
+        save = dict(version="v14", payload={"hp": 0}, hash="775da92a532f10ae")
+        for hashes in [[digest], [], ["0" * 16], [digest, digest]]:
+            c = MagicMock()
+            c.state.side_effect = [old, old, {}, {}, {}]
+            c.rpc.side_effect = [dict(hashes=hashes), True, True]
+            rows = [dict(hash=digest)]
+            with (
+                patch.object(
+                    history.desk, "read", side_effect=[{}, dict(frames=rows, final=old), save]
+                ),
+                patch.object(history, "run_tape", return_value=rows),
+            ):
+                from pathlib import Path
+
+                self.assertEqual(history.verify(c, Path("."), 14), hashes == [digest])
