@@ -2,16 +2,16 @@
   "payload": {
     "schema": "c7-relay-lease/1",
     "trial": "trial-04",
-    "run_id": 48967129128,
+    "run_id": 48986895682,
     "run_attempt": 1,
-    "operator_head": "1e71839a70811b10a2ced15ec46c2e6f3a8544c8",
+    "operator_head": "60b66a9efb9f78cc509fdfbf1f13b87e605ac737",
     "lease": {
-      "hostname": "tulox-39-106-221-103.run.pinggy-free.link",
-      "transport_port": 36749,
+      "hostname": "bfkks-39-106-221-103.run.pinggy-free.link",
+      "transport_port": 35115,
       "port": 35277,
-      "generation": 9,
-      "expires_at": 1797088762
+      "generation": 2,
+      "expires_at": 1797090000
     }
   },
-  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg9TqJSmyoi7Em8F8RyL2VWWlb/i\nh12CC5PWXmDj0W+98AAAARYzctcmVsYXktbGVhc2UtdjEAAAAAAAAABnNoYTUxMgAAAFMA\nAAALc3NoLWVkMjU1MTkAAABAKVzT4u75211cp8SBqSZxO8fjIZB/iCKu9NB9pThhkId0Au\nWo8sKIuoSQH1Qf1iE1w0y2nti8j28h3KUEinuICw==\n-----END SSH SIGNATURE-----\n"
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgG6VoGQsvJHnGFoD7yrEivtaou1\nFcf1WgGQ6QzEv1xMoAAAARYzctcmVsYXktbGVhc2UtdjEAAAAAAAAABnNoYTUxMgAAAFMA\nAAALc3NoLWVkMjU1MTkAAABApAUivbJAYU2tlhuZwrPwYJ2nwWRgRViPlWYg5EsPnwEDgk\n2VwtbUeaWb+53z6qXuc7g61QGJ2SVbidByaSyTDg==\n-----END SSH SIGNATURE-----\n"
 }
