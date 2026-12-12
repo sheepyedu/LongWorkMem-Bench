@@ -1,0 +1,52 @@
+name: Release one stalled C9 seat for a certified retry
+on:
+  push:
+    branches: [coord/c9-release-48902054225]
+    paths: [.github/workflows/c9-release-stalled-seat.yml]
+permissions:
+  actions: write
+  contents: read
+jobs:
+  release-stalled-seat:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const {owner, repo} = context.repo;
+            if (owner !== 'sheepyedu' || repo !== 'LongWorkMem-Bench') throw new Error('Wrong repository');
+            const scope = {owner, repo};
+            const run_id = 48902054225;
+            const {data: run} = await github.rest.actions.getWorkflowRun({...scope, run_id});
+            const {data: jobs} = await github.rest.actions.listJobsForWorkflowRun({...scope, run_id, per_page: 20});
+            const {data: standby} = await github.rest.actions.getWorkflowRun({...scope, run_id: 48906566993});
+            const {data: waiter} = await github.rest.actions.getJobForWorkflowRun({...scope, job_id: 150410890209});
+            const job = jobs.jobs.find(item => item.id === 150395320653);
+            const scored = jobs.jobs.find(item => item.id === 150395320824);
+            if (run.run_attempt !== 1 || standby.run_attempt !== 1 ||
+                run.head_sha !== '9d588fd98ac1636c796c5a4baf75bbf29ea5ba34' ||
+                run.head_branch !== 'codex/lwm-c9-native-trial-20261212' ||
+                run.name !== 'C9 native ARM recovery seats 01 and 03' ||
+                jobs.total_count !== 2 || job?.name !== 'c9-trial (trial-01)' ||
+                scored?.name !== 'c9-trial (trial-03)' ||
+                standby.head_sha !== '99f5a86d833f5129a84484fed7c01b809d9ad964' ||
+                waiter.run_id !== 48906566993 || waiter.name !== 'c9-trial (trial-01)') {
+              throw new Error('Exact seat identity mismatch');
+            }
+            const enrolled = waiter.steps?.find(step => step.name === 'Generate a unique public enrollment');
+            const gate = waiter.steps?.find(step => step.name === 'Qualify the exact edition on this worker');
+            if (run.status !== 'in_progress' || job.status !== 'in_progress' ||
+                scored.status !== 'completed' || scored.conclusion !== 'success' ||
+                waiter.status !== 'in_progress' || enrolled?.conclusion !== 'success' ||
+                gate?.conclusion !== 'success') {
+              core.info('Release no longer needed');
+              return;
+            }
+            const {data} = await github.rest.actions.listWorkflowRunArtifacts({...scope, run_id, per_page: 50});
+            if (data.artifacts.some(artifact => artifact.name === 'c9-trial-01-safe-receipt')) {
+              core.info('Original safe receipt already exists');
+              return;
+            }
+            await github.rest.actions.cancelWorkflowRun({...scope, run_id});
+            core.info('Released the stalled C9 trial-01 seat');
