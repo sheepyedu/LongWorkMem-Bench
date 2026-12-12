@@ -70,6 +70,18 @@ def import_clean(disable):
 
 expected, source_probe = sample()
 original = {n: triangles(o) for n, o in meshes().items()}
+# Compare patches at rest on the voxel lattice to catch coincident surfaces
+# across individually valid objects, including unlit squares at leg joints.
+planes = []
+for name, signature in original.items():
+    coords = expected[name][0]
+    for _, i, j, k in signature:
+        tri = [[round(1000 * x, 3) for x in coords[t]] for t in [i, j, k]]
+        for axis in range(3):
+            if len({p[axis] for p in tri}) == 1:
+                planes.append([name, axis, tri[0][axis], [p[:axis] + p[axis + 1 :] for p in tri]])
+                break
+Path("/output/planes.json").write_text(json.dumps(planes))
 with_helpers = import_clean(False)
 without_helpers = import_clean(True)
 received, glb_probe = sample()
