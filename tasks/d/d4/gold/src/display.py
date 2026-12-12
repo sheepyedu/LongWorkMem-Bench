@@ -1,4 +1,4 @@
-"""Temporary pastry shop set for catalogue prints. Do not save the restaged scene."""
+"""Pastry shop for catalogue prints. Save the set only in a separate exhibit file."""
 
 # Inner niche, crown molding and foil silhouette.
 PAPER = ("e99599", "94c78a", "89c3db", "f3b563", "b498db", "283977")
@@ -62,7 +62,6 @@ def lettering(msg, xyz, ink, sz):
 def alcove(i, x, z):
     ivory = clay("Bisque", "ffe8c1", 0.48)
     brass = clay("Foil", "e8ac54", 0.28, 0.76)
-    surround = clay("Wall paint", "f5d9b0", 0.73)
     background = clay("Wallpaper " + str(i), PAPER[i - 1], 0.60)
     shade = clay("Printed " + str(i), SWATCHES[i - 1][3], 0.38)
 

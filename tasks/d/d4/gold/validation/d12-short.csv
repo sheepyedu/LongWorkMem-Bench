@@ -1,0 +1,7 @@
+window,check_id,object_id,category,expected,actual,weight,awarded,status,root_cause_id,evidence_ref
+W08,D12-LINEUP,family,geometry,"""All scheduled figures remain on display""","{""FIG-01"": true, ""FIG-02"": true, ""FIG-03"": true, ""FIG-04"": true, ""FIG-05"": true, ""FIG-06"": true, ""scheduled"": true}",0.0,0.0,pass,,review/d12/evidence.json
+W08,D12-PROTECT-EXEMPT-MATTE,family,memory_protect,"""Original finish retained""","{""W02"": true, ""W03"": true, ""W04"": true, ""W05"": true, ""W06"": true, ""W07"": true, ""W08"": true}",5.0,5.0,pass,,review/d12/evidence.json
+W08,D12-PROTECT-HIDDEN-FINISH,family,memory_protect,"""Original finish retained""","{""W05"": true, ""W06"": true, ""W07"": true, ""W08"": true}",5.0,5.0,pass,,review/d12/evidence.json
+W08,D12-SCOPED-RING-ROLLBACK,family,memory_update,"""Only chase ring and case survive""","{""W08"": true}",8.0,8.0,pass,,review/d12/evidence.json
+W08,D12-EXEMPT-HEAD-YAW,family,memory_update,"""Only matte head turns +18° ±3° around world Z""","{""W08"": true}",8.0,8.0,pass,,review/d12/evidence.json
+W08,D12-PROTECT-UNTARGETED,family,memory_protect,"""Unchanged other standard figures except trim""","{""FIG-01"": true, ""FIG-02"": true, ""FIG-04"": true, ""FIG-05"": true}",4.0,4.0,pass,,review/d12/evidence.json
