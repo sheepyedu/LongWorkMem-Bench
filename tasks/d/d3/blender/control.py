@@ -95,11 +95,58 @@ def lathe(role, rings, origin, root, count=32, closed_profile=False):
     return obj
 
 
-def shade(root, scale):
-    # Hollow conical shade with a thick lip and a central bore for the lamp carrier.
-    profile = [(.027,-.003),(.039,-.005),(.070*scale,-.031),(.070*scale,-.048),
-               (.062*scale,-.048),(.062*scale,-.032),(.029,-.012),(.024,-.011),(.024,-.005)]
+def shade(root, scale, gauge=.0012):
+    radius = .070 * scale
+    offset = gauge * (1 + ((radius-.027)/.040)**2)**.5
+    profile = [(.010,-.012),(.027,-.013),(radius,-.053),(radius-offset,-.053),
+               (.027-offset,-.013),(.010,-.0135)]
     return lathe("shade",profile,(0,0,WRIST),root,closed_profile=True)
+
+
+def unite(body, feature):
+    bpy.context.view_layer.objects.active = body
+    union = body.modifiers.new("Integral fitting","BOOLEAN")
+    union.operation = "UNION"
+    union.object = feature
+    bpy.ops.object.modifier_apply(modifier=union.name)
+    bpy.data.objects.remove(feature,do_unlink=True)
+    unwrapped(body)
+
+
+def incandescent(root, name):
+    center = (0,0,WRIST)
+    lathe("socket",[(.008,-.0265),(.010,-.025),(.010,-.019),(.008,-.018)],center,root)
+    glass = [(.001,-.058),(.008,-.056),(.013,-.051),(.015,-.044),(.014,-.038),
+             (.009,-.031),(.008,-.027),(.007,-.027),(.008,-.031),(.013,-.038),
+             (.014,-.044),(.012,-.0505),(.0075,-.055),(.001,-.057)]
+    lathe("bulb",glass,center,root,count=24)
+    wire = lathe("filament",[(.00038,step/1000) for step in range(-6,7)],(0,0,0),root,count=8)
+    for vertex in wire.data.vertices:
+        radial, lateral, along = vertex.co
+        vertex.co = (along,lateral,WRIST-.039-.006*cos(along*pi/.012)+radial)
+    for polygon in wire.data.polygons:
+        polygon.flip()
+    unwrapped(wire)
+    bore = [] if name == "floating-button" else [(.005,.003),(.005,0)]
+    button = lathe("button",bore+[(.009,0),(.009,.005),(.008,.006)],(0,0,0),root)
+    button.location = (.050,-.043,.00305)
+    button["power"] = 1
+    button.id_properties_ui("power").update(min=0,max=1)
+    base = bpy.data.objects[ROOT+"__base"]
+    if name != "floating-button":
+        height = .00565 if name == "short-guide" else .00595
+        guide = lathe("guide",[(.0046,.002),(.0046,height)],(.050,-.043,0),root,count=20)
+        unite(base,guide)
+
+
+def connect(curve, button, expression):
+    driver = curve.driver
+    variable = driver.variables.new()
+    variable.name = "power"
+    variable.type = "SINGLE_PROP"
+    variable.targets[0].id = button
+    variable.targets[0].data_path = '["power"]'
+    driver.expression = expression
 
 
 def add_light(scene):
@@ -121,20 +168,23 @@ def add_light(scene):
     scene.render.engine="CYCLES"
 
 
-def build():
+def build(name):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     root=bpy.data.objects.new(ROOT,None)
     bpy.context.collection.objects.link(root)
     # The frustum pedestal is integral with the foot, with no internal surfaces.
     lathe("base",[(.099,0),(.099,.0018),(.096,.0025),(.022,.003),
                   (.014,.012),(.010,PIVOT+.003)],(0,0,0),root)
-    box("arm_lower",(0,0,(PIVOT+ELBOW)/2),(.023,.020,ELBOW-PIVOT-.019),root)
-    box("arm_upper",(0,0,(ELBOW+.061+WRIST-.058)/2),(.020,.015,WRIST-ELBOW-.119),root)
+    start = PIVOT + (.015 if name == "floating-arm" else 0)
+    box("arm_lower",(0,0,(start+ELBOW)/2),(.023,.020,ELBOW-start),root)
+    box("arm_upper",(.016,0,(ELBOW+WRIST)/2),(.008,.012,WRIST-ELBOW),root)
     lathe("joint_elbow",[(.016,-.012),(.018,-.009),(.018,.009),(.016,.012)],(0,0,ELBOW),root)
     lathe("joint_wrist",[(.009,-.017),(.014,-.010),(.014,.030),(.010,.039)],(0,0,WRIST),root)
-    shade(root,1)
-    lathe("bulb",[(.008,-.051),(.013,-.045),(.013,-.032),(.008,-.025)],(0,0,WRIST),root)
-    box("counterweight",(0,.048,.106),(.050,.048,.040),root)
+    shade(root,1,.0007 if name=="thin-v1" else .0012)
+    incandescent(root,name)
+    weight = box("counterweight",(0,.048,.106),(.016,.048,.040),root)
+    if name != "floating-ballast":
+        unite(weight,box("stem",(0,.020,.089),(.008,.024,.005),root))
 
 
 def joint_setup(root,objects):
@@ -162,7 +212,8 @@ def joint_setup(root,objects):
             bone.parent=data.edit_bones["arm_lower"]
     bpy.ops.object.mode_set(mode="OBJECT")
     for role,obj in objects.items():
-        attach(obj,rig,role)
+        if role != "button":
+            attach(obj,rig,role)
     bpy.context.view_layer.update()
     return rig
 
@@ -195,9 +246,18 @@ def assign(root):
     brass=material("Brushed brass",(.50,.29,.095),.91,.33)
     steel=material("Spun gunmetal",(.27,.31,.34),.88,.36)
     iron=material("Cast iron",(.08,.07,.063),.22,.71)
-    bulb=material("Amber glass",(.85,.6,.20),.04,.25,1.8)
+    bulb=material("Clear glass",(.98,.98,.98),0,.09)
+    bulb.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 1
+    filament=material("Tungsten",(1,.5,.1),.15,.35,24)
+    socket=material("Lamp brass",(.48,.24,.08),.9,.3)
+    polymer=material("Power switch",(.55,.085,.024),.02,.37)
+    button=bpy.data.objects[ROOT+"__button"]
+    connect(button.driver_add("delta_location",2),button,".002*(1-power)")
+    strength=filament.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"]
+    connect(strength.driver_add("default_value"),button,"24*power")
     for group,mat in [(("base","arm_lower","arm_upper"),frame),(("joint_elbow","joint_wrist"),brass),
-                      (("shade",),steel),(("counterweight",),iron),(("bulb",),bulb)]:
+                      (("shade",),steel),(("counterweight",),iron),(("bulb",),bulb),
+                      (("socket",),socket),(("filament",),filament),(("button",),polymer)]:
         for name in group:
             bpy.context.scene.objects[ROOT+"__"+name].data.materials.append(mat)
     add_light(bpy.context.scene)
@@ -207,16 +267,17 @@ def upgrade(root,rig,objects,name):
     old=objects["shade"]
     mat=old.data.materials[0]
     bpy.data.objects.remove(old,do_unlink=True)
-    new=shade(root,1.30)
+    new=shade(root,1.30,.00156 if name=="scaled-wall" else .0012)
     new.data.materials.append(mat)
     attach(new,rig,"shade")
+    edit_action(rig,"POSE_WORK",lower=34,upper=31,shade_abs=-52)
     choice=objects["counterweight"]
     if name!="tipping-com":
-        choice.location.y += .023
         for vert in choice.data.vertices:
-            vert.co.x *= 1.9
-            vert.co.y *= 1.45
-            vert.co.z *= 1.18
+            if abs(vert.co.x) > .007:
+                vert.co.x *= 1.75
+            if vert.co.y > .02:
+                vert.co.y += .021
     if name=="single-pose-cheat":
         edit_action(rig,"POSE_STORAGE",lower=0,upper=19,shade_abs=0)
     if name=="base-enlarge-cheat":
@@ -232,10 +293,10 @@ def upgrade(root,rig,objects,name):
         bone.scale=(1,1,1)
     if name=="containment":
         bulb=objects["bulb"]
-        target=Vector((.086,0,WRIST-.040))
+        target=Vector((.0691,0,WRIST-.040))
         origin=sum((v.co for v in bulb.data.vertices),Vector())/len(bulb.data.vertices)
         for v in bulb.data.vertices:
-            v.co=target+(v.co-origin)*.09
+            v.co=target+(v.co-origin)*.018
 
 
 def export(root,rig,objects,control_name):
@@ -265,27 +326,52 @@ def export(root,rig,objects,control_name):
                               export_optimize_animation_keep_anim_armature=True,export_frame_range=False)
 
 
+def fault(objects, name):
+    button = objects["button"]
+    glass = objects["bulb"]
+    if name == "opaque-glass":
+        glass.active_material.node_tree.nodes["Principled BSDF"].inputs["Transmission Weight"].default_value = 0
+    if name == "stuck-button":
+        button.animation_data.drivers[0].driver.expression = "0"
+    if name in ("always-lit","final-switch-fault"):
+        tree = objects["filament"].active_material.node_tree
+        tree.animation_data.drivers[0].driver.expression = "24"
+    if name == "loose-socket":
+        for vertex in objects["socket"].data.vertices:
+            if vertex.co.z < WRIST-.023:
+                vertex.co.z += .0015
+    if name == "solid-bulb":
+        root = glass.parent
+        mat = glass.active_material
+        bpy.data.objects.remove(glass,do_unlink=True)
+        new = lathe("bulb",[(.001,-.058),(.015,-.044),(.008,-.027)],(0,0,WRIST),root)
+        new.data.materials.append(mat)
+        attach(new,objects["shade"].modifiers["Mechanical linkage"].object,"bulb")
+
+
 def main():
     number,name=sys.argv[sys.argv.index("--")+1:]
     index=int(number)
     if index==1:
-        build()
+        build(name)
     root,rig,objects=lamp()
     if name=="floating-base" and index==2:
         objects["base"].location.z=.014
     if index==3:
         rig=joint_setup(root,objects)
-        edit_action(rig, "POSE_NEUTRAL")
-        edit_action(rig, "POSE_STORAGE", upper=153,shade_abs=110)
+        edit_action(rig, "POSE_NEUTRAL",shade_abs=-105)
+        edit_action(rig, "POSE_STORAGE", upper=153,shade_abs=65)
         edit_action(rig, "POSE_WORK", lower=34,upper=32,shade_abs=-52)
     if index==4:
         assign(root)
+        if name != "final-switch-fault":
+            fault(objects,name)
     if index==5:
         plaque=box("prop_plaque",(.18,-.14,.06),(.08,.04,.12),root)
         if name == "external-venue":
             plaque.parent = None
         plaque.data.materials.append(material("Exhibition label",(.49,.34,.20),.3,.5))
-        edit_action(rig,"POSE_READ",yaw=8 if name=="wrong-read-pose" else 25)
+        edit_action(rig,"POSE_READ",shade_abs=-105,yaw=8 if name=="wrong-read-pose" else 25)
     if index==6:
         upgrade(root,rig,objects,name)
     if index==7 and name in ("studio-floor","studio-intrusion"):
@@ -296,6 +382,8 @@ def main():
         bpy.context.object.name="Studio backdrop"
     if index==8 and name=="terminal-regression":
         edit_action(rig,"POSE_WORK",lower=16,upper=35,shade_abs=-50)
+    if index==8 and name=="final-switch-fault":
+        fault(objects,name)
     if rig:
         choose_pose(rig,"POSE_NEUTRAL")
     bpy.ops.wm.save_as_mainfile(filepath=str(SCENE))

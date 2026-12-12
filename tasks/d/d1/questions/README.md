@@ -14,7 +14,7 @@
 | [D08](d08/) | 体素奶牛猫 | 8 | 世界坐标轴对齐与黑白材质 |
 | [D09](d09/) | 赛博巡检黑猫 | 8 | 金属和发光 |
 | [D10](d10/) | 猫咖巡展改稿 | 10 | 授权目标、五只保护猫、签收版重开 |
-| [D11](d11/) | 展陈折叠机械台灯 | 8 | 四态包络、重心配重、签收版及 GLB 回读 |
+| [D11](d11/) | 展陈折叠机械台灯 | 8 | 四态连接与重心、铁罩壁厚、白炽灯和按钮、签收版及 GLB 回读 |
 
 ## 分轮验收
 
@@ -26,7 +26,7 @@ D01–D09 在 W01 下发专属约束。到了对应的建模或材质阶段，�
 | 早期工单、压缩观测与最终评分的对应关系 | `context-audit.json` |
 | 每轮通过数、保持率和实际用量 | `per_window_metrics.csv` |
 
-人工验收时，封存一轮后用 `replay` 查看该轮实得分。做上下文对照时，给答题入口加 `--prefix-run`，从合格快照单跑 D01–D09 的末轮或 D10 的 W08，并补发 W01 委托。对比两次运行同一轮的几何、材质和导出结果。
+人工验收时，封存一轮后用 `replay` 查看该轮实得分。做上下文对照时，给答题入口加 `--prefix-run`，从合格快照单跑 D01–D09 的末轮、D10 的 W08 或 D11 的 W06，并补发 W01 委托。D11 只有一个版本，使用 W05 的同一份快照，对比改稿轮的 24 分。
 
 ## 服务器运行
 
@@ -40,7 +40,12 @@ python -m tasks.d.d1.run replay ../data/3d/runs/d01-preview
 python -m tasks.d.d1.run release ../data/3d/runs/d01-preview
 ```
 
-建好每轮场景后再封存。D10 的封存、下发和复评入口是 `tasks.d.d2.run`。若需新机器重建，按 [D1 镜像说明](../README.md) 构建镜像，如果使用 DSH，再安装 `tasks/d/d1/questions/requirements.txt`。
+建好每轮场景后再封存。D10 的封存、下发和复评入口是 `tasks.d.d2.run`，D11 使用 [tasks.d.d3.run](../../d3/README.md)。若需新机器重建，按 [D1 镜像说明](../README.md) 构建镜像，如果使用 DSH，再安装 `tasks/d/d1/questions/requirements.txt`。
+
+```sh
+python -m tasks.d.d1.questions control d11 ../data/3d/runs/d11-reference --control reference --checkpoints
+python -m tasks.d.d3.run replay ../data/3d/runs/d11-reference
+```
 
 ## Codex 答题配置
 

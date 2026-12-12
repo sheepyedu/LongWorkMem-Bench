@@ -37,7 +37,8 @@ def main():
     if args.action == "list":
         for question in QUESTIONS.values():
             adapter = desk.suite(question.task)
-            count = len(adapter.windows({"case": question.code, "variant": "A", "mode": "progressive"}))
+            variant = getattr(adapter, "VARIANTS", ("A", "B"))[0]
+            count = len(adapter.windows({"case": question.code, "variant": variant, "mode": "progressive"}))
             print(f"{question.code}\t{count} 轮\t{question.title}")
         return
     if not args.question or args.run is None:

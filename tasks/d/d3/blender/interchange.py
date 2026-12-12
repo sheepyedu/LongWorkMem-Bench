@@ -38,7 +38,9 @@ def material_match(left, right, role):
             u, v = a[key], b[key]
             if (max(abs(x-y) for x, y in zip(u, v)) if isinstance(u, list) else abs(u-v)) > .045:
                 return False
-        if role == "bulb":
+        if role == "bulb" and abs(a.get("Transmission Weight", 0)-b.get("Transmission Weight", 0)) > .045:
+            return False
+        if role == "filament":
             u = [v*a.get("Emission Strength", 0) for v in a.get("Emission Color", [0]*4)[:3]]
             v = [v*b.get("Emission Strength", 0) for v in b.get("Emission Color", [0]*4)[:3]]
             if max(abs(x-y) for x, y in zip(u, v)) > max(.02, .07*max(u)) or max(v) < .04:

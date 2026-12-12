@@ -11,7 +11,8 @@ from tasks.d.d1.blender_runtime import NO_SCENE, _run, artifact
 SCRIPTS = Path(__file__).resolve().with_name("blender")
 ROOT = "lamp__root"
 POSES = ("POSE_NEUTRAL", "POSE_STORAGE", "POSE_WORK", "POSE_READ")
-ROLES = ("base", "counterweight", "joint_elbow", "joint_wrist", "arm_lower", "arm_upper", "shade", "bulb")
+ROLES = ("base", "counterweight", "joint_elbow", "joint_wrist", "arm_lower", "arm_upper",
+         "shade", "bulb", "filament", "socket", "button")
 SCENE = "scene/scene.blend"
 ARCHIVE = "history/lamp_v1.blend"
 GLB = "exports/lamp.glb"

@@ -6,6 +6,7 @@ from mathutils import Quaternion, Vector
 
 import bpy
 
+from fabrication import measurements
 from geometry import (DENSITY, EPS, JointContact, Shape, collision, digest, margin, mass_properties,
                       numbers, outer_diameter, self_collision, support)
 
@@ -15,11 +16,10 @@ POSES = ("POSE_NEUTRAL", "POSE_STORAGE", "POSE_WORK", "POSE_READ")
 CHAIN = ("root_base", "arm_lower", "arm_upper", "wrist", "shade")
 LINKS = {"base": "root_base", "arm_lower": "arm_lower", "joint_elbow": "arm_upper",
          "arm_upper": "arm_upper", "joint_wrist": "wrist", "shade": "shade",
-         "bulb": "shade", "counterweight": "counterweight"}
+         "bulb": "shade", "filament": "shade", "socket": "shade", "counterweight": "counterweight"}
 ATTACHMENT_BONES = {
     "joint_elbow": ("arm_lower", "arm_upper"),
     "joint_wrist": ("arm_upper", "wrist"),
-    "bulb": ("wrist", "shade"),
 }
 CONTACTS = {
     frozenset(("base", "arm_lower")): ("arm_lower", .038),
@@ -104,7 +104,11 @@ def structure(rig, objects):
         return False
     for obj in bpy.context.scene.objects:
         animation = obj.animation_data
-        if obj.constraints or obj.instance_type != "NONE" or (animation and (animation.drivers or animation.nla_tracks or
+        drivers = animation and animation.drivers
+        if obj == objects.get("button") and drivers:
+            drivers = any(curve.data_path not in {"location", "delta_location"} or curve.array_index != 2
+                          for curve in drivers)
+        if obj.constraints or obj.instance_type != "NONE" or (animation and (drivers or animation.nla_tracks or
                                                obj != rig and animation.action)):
             return False
     return all(attachment(rig, objects.get(role), role) for role in LINKS)
@@ -340,6 +344,9 @@ def examine(names, exercise=False, allow_studio=False):
         details["actions"][name] = action_contract(rig, name)
         if choose_pose(rig, name):
             details["poses"][name], shapes[name] = pack_pose(rig, objects)
+            pose = details["poses"][name]
+            pose["fabrication"] = measurements(objects, shapes[name], pose["axes"])
+            pose["button_mounted"] = bool(objects.get("button") and objects["button"].parent == root)
     reference = shapes.get("POSE_NEUTRAL", {})
     neutral_axes = details["poses"].get("POSE_NEUTRAL", {}).get("axes", {})
     details["neutral_replayed"] = bool(reference and reference.keys() == saved_shapes.keys() and

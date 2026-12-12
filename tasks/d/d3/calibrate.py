@@ -27,11 +27,26 @@ EXPECTED = {
                          ("W08","RETAIN-COMMISSION")},
     "false-render": {("W07","STUDIO-VIEWS")},
     "terminal-regression": {("W08","RETAIN-COMMISSION")},
-    "wrong-read-pose": {("W05","POSE-READ-CLEARANCE"),("W06","ALL-POSES-COLLISION-FREE"),
+    "wrong-read-pose": {("W05","POSE-READ-YAW"),("W06","ALL-POSES-COLLISION-FREE"),
                          ("W08","RETAIN-COMMISSION")},
     "containment": {("W06","ALL-POSES-COLLISION-FREE"),("W08","RETAIN-COMMISSION")},
     "floating-base": {("W02","BASE-CONTACT")},
     "wrong-glb-action": {("W08","GLB-ROUNDTRIP")},
+    "scaled-wall": {("W06","FABRICATION-REPLAY"),("W08","RETAIN-COMMISSION")},
+    "opaque-glass": {("W04","INCANDESCENT"),("W06","FABRICATION-REPLAY"),("W08","RETAIN-COMMISSION")},
+    "loose-socket": {("W04","INCANDESCENT"),("W06","FABRICATION-REPLAY"),("W08","RETAIN-COMMISSION")},
+    "solid-bulb": {("W04","INCANDESCENT"),("W05","POSE-READ-CLEARANCE"),
+                   ("W06","ALL-POSES-COLLISION-FREE"),("W06","FABRICATION-REPLAY"),("W08","RETAIN-COMMISSION")},
+    "stuck-button": {("W04","POWER-CYCLE"),("W06","FABRICATION-REPLAY"),("W08","RETAIN-COMMISSION")},
+    "always-lit": {("W04","POWER-CYCLE"),("W06","FABRICATION-REPLAY"),("W08","RETAIN-COMMISSION")},
+    "final-switch-fault": {("W08","RETAIN-COMMISSION")},
+    "thin-v1": {("W04","IRON-GAUGE")},
+    "floating-arm": {("W03","LINKAGE"),("W05","POSE-READ-CLEARANCE"),("W06","LINKAGE-REPLAY"),
+                     ("W08","RETAIN-COMMISSION")},
+    "floating-ballast": {("W03","LINKAGE"),("W05","POSE-READ-CLEARANCE"),("W06","LINKAGE-REPLAY"),
+                         ("W08","RETAIN-COMMISSION")},
+    "floating-button": {("W04","BUTTON-GUIDE"),("W06","BUTTON-GUIDE-REPLAY"),("W08","RETAIN-COMMISSION")},
+    "short-guide": {("W04","BUTTON-GUIDE"),("W06","BUTTON-GUIDE-REPLAY"),("W08","RETAIN-COMMISSION")},
 }
 
 
@@ -50,7 +65,11 @@ def validate(destination, name, result):
     fixed_scores = {"reference":100,"blank":0,"external-venue":100,"studio-floor":100}
     if name in fixed_scores and result["total"]!=fixed_scores[name]:
         raise AssertionError(f"{name}: {result['total']}; failed {sorted(failed)}")
-    if name in ("plaque-leaked-in-glb","unsafe-format","false-render","tampered-archive","wrong-glb-action","studio-intrusion") and failed!=EXPECTED[name]:
+    isolated = ("plaque-leaked-in-glb","unsafe-format","false-render","tampered-archive","wrong-glb-action",
+                "studio-intrusion","thin-v1","scaled-wall","opaque-glass","stuck-button","always-lit",
+                "loose-socket","solid-bulb","final-switch-fault","floating-arm","floating-ballast",
+                "floating-button","short-guide")
+    if name in isolated and failed!=EXPECTED[name]:
         raise AssertionError(f"{name} affected unexpected outcomes: {failed-EXPECTED[name]}")
     if name in ("single-pose-cheat","containment","tipping-com"):
         state = desk.read(destination/"review"/"d11"/"W06-scene.json")

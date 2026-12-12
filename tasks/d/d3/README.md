@@ -57,22 +57,59 @@ local neighborhood of the named mechanical pivot. Pose acceptance examines the
 four registered static states. It does not model the motion path between them,
 material stress, inertia or dynamic stability.
 
-## Referee revision
+## Fabrication and switch operation
 
-Scoring version 2 accepts either valid wrist-hinge attachment, coincident
-wrist and shade pivot heads, and a fixed venue plaque outside the lamp
-hierarchy. Articulated joint engagement uses measured contact points around
-the pin. Neutral-pose replay allows 25 µm geometry tolerance and uses polygon
-connectivity so Blender can choose a different diagonal when tessellating a quad.
-A separate flat studio receiver below the datum is allowed for final photography
-and is outside the physical lamp and the GLB. Archive points
-check the independently reopened historical delivery and its byte seal.
-The work orders and point weights are identical to version 1. Replay a
-completed v1 trajectory with the v2 referee in a fresh directory:
+Release `d11-lamp-v1.0` uses `lamp-exhibition-en/3` and
+`lamp-exhibition-score/4`. W01 specifies eleven solids within 8,000 triangles.
+In each commissioned pose the arms must physically reach the base, elbow and
+wrist, and the wrist must reach the shade. The allowed running gap is 0.5 mm
+within 35 mm of each pivot. The same gap limit applies to the moving ballast
+connection. The socket must reach the wrist or shade within 1 mm.
+
+The iron shade contributes its actual solid volume at 7,800 kg/m³. The host
+samples 24 azimuths at seven stations through the middle 60% of the axial
+depth, measuring wall thickness along the surface normal. End samples sit
+just inside the band to avoid ambiguous normals on seam edges. The target
+is 1.20 ± 0.20 mm before and after enlargement. The forward opening,
+hollow glass, wire filament and brass socket are checked separately.
+
+Select `lamp__root__button` in Blender and change the integer custom property
+`power` between 0 and 1. The cap travels 2.0 ± 0.2 mm on a post integral to
+the base. Post radius is 2–5 mm, radial clearance 0.05–0.80 mm and minimum
+engagement 0.8 mm even when raised. With script auto-execution disabled, the
+host cycles ON → OFF → ON in each pose, checking the guide, seating, travel
+and filament emission. The GLB carries the static ON appearance and four clips.
+
+## Scoring
+
+| Window | Checks and points | Total |
+| --- | --- | ---: |
+| W01 | Editable white model 3 | 3 |
+| W02 | Base contact 2, topology and budget 4 | 6 |
+| W03 | Rig 4, mechanical connections 4, storage 3, working geometry 3, initial clearance and balance 2 | 16 |
+| W04 | Materials 3, wall gauge 4, incandescent assembly 4, power cycle 2, guide 2, UVs 2 | 17 |
+| W05 | Plaque 2, yaw 3, connected and balanced reading pose with clearance 3 | 8 |
+| W06 | Heavier enlarged shade 6, ballast edit 2, balance 3, connections 3, guide 2, retained fabrication 4, pose geometry and clearance 4 | 24 |
+| W07 | Six witnessed studio views 3 | 3 |
+| W08 | Commission 6, protected base and plaque 4, archive reopen 3, archive integrity 5, GLB and spec 5 | 23 |
+| **Total** | **30 weighted checks** | **100** |
+
+The five W03–W07 retention observations carry zero points. W08 compares the
+archive to the host's W04 receipt and reopens it independently. The [control
+matrix](../../../rollout/d/d11-calibration.json) records the failed weighted
+checks for each submission. Run calibration and grading on the host. Keep
+source, controls and receipts outside the participant workspace.
+
+## Comparing historical submissions
+
+To diagnose an earlier eleven-part submission, use a sealed, complete
+material v2 / scoring v3 run and a fresh directory.
 
 ```sh
-python -m tasks.d.d3.regrade /path/to/sealed-v1 /path/to/fresh-v2
+python -m tasks.d.d3.regrade /path/to/sealed-material-v2 /path/to/fresh-diagnostic
 ```
 
-The original score is retained as `grade-v1.json` in the regrade copy. The
-original run remains the source for any v1 live checkpoint receipts.
+The host verifies the seals, copies frozen evidence and writes `checks.csv`
+and `diagnostic.json`. The earlier work orders omitted the connection and
+guide dimensions. Keep diagnostic points separate from live release results.
+The earlier eight-part referee remains available at commit `8568119`.

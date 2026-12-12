@@ -53,7 +53,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | [Game development](tasks/g/) | [G1 · Greenhouse Defense](tasks/g/g1/) | Develop a browser tower-defense game over ten windows, honor a scoped rules change and reopen a save created under earlier rules. |
 | [3D design](tasks/d/) | [D1 · Single-cat production](tasks/d/d1/) | Carry a signed brief through editable modeling, posing, materials and export. Nine questions run for five or eight windows. |
 | [3D design](tasks/d/) | [D2 · Cat café exhibition](tasks/d/d2/) | Maintain seven models over ten windows and apply a scoped revision while preserving the accepted showroom and unmodified models. |
-| [3D design](tasks/d/) | [D3 · Articulated exhibition lamp](tasks/d/d3/) | Carry eight work orders from a signed design through a four-pose shade upgrade, static balance, archive and GLB handover. |
+| [3D design](tasks/d/) | [D11 · Articulated exhibition lamp](tasks/d/d1/questions/d11/) | In eight stages, build a working incandescent lamp and preserve mechanical connections, button travel and four-pose balance through a shade upgrade and GLB handover. |
 
 All published tasks use English participant instructions, materials and tools.
 

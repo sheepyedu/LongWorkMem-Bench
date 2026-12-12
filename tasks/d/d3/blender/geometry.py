@@ -13,7 +13,8 @@ from mathutils.geometry import intersect_ray_tri
 EPS = 1e-6
 DENSITY = {
     "base": 7800, "counterweight": 7800, "joint_elbow": 8500, "joint_wrist": 8500,
-    "arm_lower": 2700, "arm_upper": 2700, "shade": 2700, "bulb": 2700,
+    "arm_lower": 2700, "arm_upper": 2700, "shade": 7800, "bulb": 2700,
+    "filament": 19300, "socket": 8500, "button": 1200,
 }
 
 
@@ -96,7 +97,8 @@ def pbr(mat):
     node = output.inputs["Surface"].links[0].from_node
     if node.type != "BSDF_PRINCIPLED":
         return {}
-    keys = ("Base Color", "Metallic", "Roughness", "Emission Color", "Emission Strength", "Alpha")
+    keys = ("Base Color", "Metallic", "Roughness", "Emission Color", "Emission Strength", "Alpha",
+            "Transmission Weight")
     return {key: (numbers(node.inputs[key].default_value) if "Color" in key
                   else float(node.inputs[key].default_value)) for key in keys if not node.inputs[key].is_linked}
 

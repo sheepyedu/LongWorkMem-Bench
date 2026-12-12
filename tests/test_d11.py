@@ -20,13 +20,53 @@ class LampProtocol(unittest.TestCase):
         variants = fingerprints()["d3"]["variants"]
         self.assertEqual(tuple(variants), ("single",))
         self.assertEqual(len(variants["single"]),8)
-        required = ("0.65", "0.22", "[-0.15", "7,800", "8,500", "2,700", "15 mm", "40°", "35°")
+        required = ("0.65", "0.22", "[-0.15", "7,800", "8,500", "2,700", "15 mm", "40°", "35°",
+                    "19,300", "1,200", "1.20 ± 0.20 mm", "2.0 ± 0.2 mm", "30 mm³",
+                    "0.05–0.80 mm", "35 mm of the joint")
         for term in required:
             self.assertIn(term,suite.ticket({},1))
             self.assertTrue(all(term not in suite.ticket({},i) for i in range(2,9)))
         self.assertTrue(all("D11-" not in suite.ticket({},i) for i in range(1,9)))
         self.assertIn("0.18, -0.14",suite.ticket({},5))
         self.assertEqual(suite.ISOLATED_WINDOW,6)
+
+    def test_gauge_needs_complete_coverage_and_an_open_mouth(self):
+        wall = dict(continuous=True,open_mouth=True,depth=.04,samples=168,minimum=.001,maximum=.0014)
+        pose = {"parts":{"shade":{"solid":True}},"fabrication":{"wall":wall}}
+        self.assertTrue(rubric.wall_ok(pose))
+        for fault in (dict(samples=167),dict(minimum=.0008),dict(maximum=.00156),
+                      dict(open_mouth=False),dict(continuous=False)):
+            pose["fabrication"]["wall"] = wall | fault
+            self.assertFalse(rubric.wall_ok(pose))
+
+    def test_missing_fabrication_evidence_fails_closed(self):
+        for state in ({}, {"fabrication":{"switch":{},"incandescent":{},"wall":{}}}):
+            scene = {"poses":{name:state for name in rubric.POSES}}
+            self.assertFalse(any(rubric.workmanship(scene,rubric.POSES).values()))
+            self.assertFalse(rubric.linkage_ok(state))
+
+    def test_physical_linkage_requires_local_contact_and_connected_roles(self):
+        gaps = dict.fromkeys(("base-arm_lower","arm_lower-joint_elbow","arm_upper-joint_elbow",
+                             "arm_upper-joint_wrist","shade-joint_wrist","counterweight"), .0005)
+        gaps["socket"] = .001
+        report = {"gaps":gaps,"disconnected":[]}
+        pose = {"fabrication":{"linkage":report}}
+        self.assertTrue(rubric.linkage_ok(pose))
+        for gap in (None, .0047, math.nan):
+            gaps["base-arm_lower"] = gap
+            self.assertFalse(rubric.linkage_ok(pose))
+        gaps["base-arm_lower"] = 0
+        report["disconnected"].append("base")
+        self.assertFalse(rubric.linkage_ok(pose))
+
+    def test_cap_must_have_a_fitted_post(self):
+        guide = {"radius":[.002,.005],"clearance":[.00005,.0008]}
+        pose = {"fabrication":{"switch":{"guide":guide}}}
+        self.assertTrue(rubric.guide_ok(pose))
+        guide["clearance"] = [0,.0004]
+        self.assertFalse(rubric.guide_ok(pose))
+        guide["clearance"] = [.0002,.001]
+        self.assertFalse(rubric.guide_ok(pose))
 
     def test_early_receipt_released_only_in_matched_isolated_window(self):
         with TemporaryDirectory() as directory, patch.object(desk,"image_id",side_effect=lambda image:image):
