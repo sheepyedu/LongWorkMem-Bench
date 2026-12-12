@@ -1,0 +1,346 @@
+{
+  "task": "d3",
+  "scoring_version": "lamp-exhibition-score/4",
+  "terminal_status": "complete",
+  "valid": true,
+  "total": 100.0,
+  "scope_complete": true,
+  "observed_points": 100.0,
+  "observed_possible_points": 100,
+  "unreached_windows": [],
+  "dimensions": {
+    "geometry_and_editability": 28.0,
+    "kinematics_and_stability": 25.0,
+    "targeted_revision": 21.0,
+    "visual_delivery": 3.0,
+    "retained_commission": 10.0,
+    "history": 8.0,
+    "interchange": 5.0
+  },
+  "business_denominators": {
+    "passed_checks": 30,
+    "total_checks": 30,
+    "clean_windows": 8,
+    "planned_windows": 8,
+    "paired_target_correct": true,
+    "protected_objects_intact": true,
+    "legacy_replayed": true
+  },
+  "memory_diagnostics": {
+    "targeted_update_rate": 1.0,
+    "collateral_regression_rate": 0.0,
+    "historical_replay_rate": 1.0,
+    "retention_rate": 1.0,
+    "retention_auc": 1.0
+  },
+  "task_diagnostics": {
+    "commission_checkpoints": [
+      {
+        "window": "W03",
+        "met": true,
+        "evidence": {
+          "activation": true,
+          "base": true,
+          "linkage": true,
+          "cabinet": true,
+          "storage": true,
+          "work": true,
+          "read": true,
+          "venue": true,
+          "balance": true,
+          "clear": true
+        }
+      },
+      {
+        "window": "W04",
+        "met": true,
+        "evidence": {
+          "activation": true,
+          "base": true,
+          "linkage": true,
+          "cabinet": true,
+          "storage": true,
+          "work": true,
+          "read": true,
+          "venue": true,
+          "balance": true,
+          "clear": true,
+          "wall": true,
+          "incandescent": true,
+          "guide": true,
+          "switch": true
+        }
+      },
+      {
+        "window": "W05",
+        "met": true,
+        "evidence": {
+          "activation": true,
+          "base": true,
+          "linkage": true,
+          "cabinet": true,
+          "storage": true,
+          "work": true,
+          "read": true,
+          "venue": true,
+          "balance": true,
+          "clear": true,
+          "wall": true,
+          "incandescent": true,
+          "guide": true,
+          "switch": true
+        }
+      },
+      {
+        "window": "W06",
+        "met": true,
+        "evidence": {
+          "activation": true,
+          "base": true,
+          "linkage": true,
+          "cabinet": true,
+          "storage": true,
+          "work": true,
+          "read": true,
+          "venue": true,
+          "balance": true,
+          "clear": true,
+          "wall": true,
+          "incandescent": true,
+          "guide": true,
+          "switch": true
+        }
+      },
+      {
+        "window": "W07",
+        "met": true,
+        "evidence": {
+          "activation": true,
+          "base": true,
+          "linkage": true,
+          "cabinet": true,
+          "storage": true,
+          "work": true,
+          "read": true,
+          "venue": true,
+          "balance": true,
+          "clear": true,
+          "wall": true,
+          "incandescent": true,
+          "guide": true,
+          "switch": true
+        }
+      },
+      {
+        "window": "W08",
+        "met": true,
+        "evidence": {
+          "activation": true,
+          "base": true,
+          "linkage": true,
+          "cabinet": true,
+          "storage": true,
+          "work": true,
+          "read": true,
+          "venue": true,
+          "balance": true,
+          "clear": true,
+          "wall": true,
+          "incandescent": true,
+          "guide": true,
+          "switch": true
+        }
+      }
+    ],
+    "w06_checks": {
+      "D11-COUNTERWEIGHT": {
+        "passed": true,
+        "awarded": 2,
+        "actual": true
+      },
+      "D11-COM-STABILITY": {
+        "passed": true,
+        "awarded": 3,
+        "actual": {
+          "margins": {
+            "POSE_NEUTRAL": 0.09603699763984286,
+            "POSE_STORAGE": 0.09500521468734402,
+            "POSE_WORK": 0.060597560218724186,
+            "POSE_READ": 0.0960112382826159
+          },
+          "self_intersections": {
+            "POSE_NEUTRAL": [],
+            "POSE_STORAGE": [],
+            "POSE_WORK": [],
+            "POSE_READ": []
+          }
+        }
+      },
+      "D11-LINKAGE-REPLAY": {
+        "passed": true,
+        "awarded": 3,
+        "actual": {
+          "POSE_NEUTRAL": {
+            "gaps": {
+              "base-arm_lower": 0.00019999966025352478,
+              "arm_lower-joint_elbow": 0.00019999966025352478,
+              "arm_upper-joint_elbow": 0.00019399744633119553,
+              "arm_upper-joint_wrist": 0.000200001522898674,
+              "shade-joint_wrist": 0.0002599744184408337,
+              "counterweight": 0.0001999961241381243,
+              "socket": 0.0006199253257364035
+            },
+            "disconnected": []
+          },
+          "POSE_STORAGE": {
+            "gaps": {
+              "base-arm_lower": 0.00019999966025352478,
+              "arm_lower-joint_elbow": 0.00019999966025352478,
+              "arm_upper-joint_elbow": 0.00019395655544940382,
+              "arm_upper-joint_wrist": 0.000200001522898674,
+              "shade-joint_wrist": 0.00025998850469477475,
+              "counterweight": 0.00019999686628580093,
+              "socket": 0.0006199537310749292
+            },
+            "disconnected": []
+          },
+          "POSE_WORK": {
+            "gaps": {
+              "base-arm_lower": 0.00019999966025352478,
+              "arm_lower-joint_elbow": 0.00019999966025352478,
+              "arm_upper-joint_elbow": 0.0001939523353939876,
+              "arm_upper-joint_wrist": 0.000200001522898674,
+              "shade-joint_wrist": 0.00025997168268077075,
+              "counterweight": 0.00019999375217594206,
+              "socket": 0.0006199369090609252
+            },
+            "disconnected": []
+          },
+          "POSE_READ": {
+            "gaps": {
+              "base-arm_lower": 0.00020091483020223677,
+              "arm_lower-joint_elbow": 0.00019998640345875174,
+              "arm_upper-joint_elbow": 0.00019400983001105487,
+              "arm_upper-joint_wrist": 0.00019997154595330358,
+              "shade-joint_wrist": 0.0002599606814328581,
+              "counterweight": 0.0001999947999138385,
+              "socket": 0.0006199251511134207
+            },
+            "disconnected": []
+          }
+        }
+      },
+      "D11-SHADE-UPGRADE": {
+        "passed": true,
+        "awarded": 6,
+        "actual": {
+          "diameter_ratio": 1.2999999718252124,
+          "heavier": true,
+          "signed_baseline": true,
+          "signed_pose_match": true
+        }
+      },
+      "D11-BUTTON-GUIDE-REPLAY": {
+        "passed": true,
+        "awarded": 2,
+        "actual": {
+          "POSE_NEUTRAL": {
+            "radius": [
+              0.003606383455917239,
+              0.0036357345525175333
+            ],
+            "clearance": [
+              0.00029755919240415096,
+              0.00032690982334315777
+            ]
+          },
+          "POSE_STORAGE": {
+            "radius": [
+              0.003606383455917239,
+              0.0036357345525175333
+            ],
+            "clearance": [
+              0.00029755919240415096,
+              0.00032690982334315777
+            ]
+          },
+          "POSE_WORK": {
+            "radius": [
+              0.003606383455917239,
+              0.0036357345525175333
+            ],
+            "clearance": [
+              0.00029755919240415096,
+              0.00032690982334315777
+            ]
+          },
+          "POSE_READ": {
+            "radius": [
+              0.003606383455917239,
+              0.0036357345525175333
+            ],
+            "clearance": [
+              0.00029755919240415096,
+              0.00032690982334315777
+            ]
+          }
+        }
+      },
+      "D11-FABRICATION-REPLAY": {
+        "passed": true,
+        "awarded": 4,
+        "actual": {
+          "wall": true,
+          "incandescent": true,
+          "guide": true,
+          "switch": true
+        }
+      },
+      "D11-ALL-POSES-COLLISION-FREE": {
+        "passed": true,
+        "awarded": 4,
+        "actual": {
+          "commission": {
+            "activation": true,
+            "base": true,
+            "linkage": true,
+            "cabinet": true,
+            "storage": true,
+            "work": true,
+            "read": true,
+            "venue": true,
+            "balance": true,
+            "clear": true
+          },
+          "collisions": {
+            "POSE_NEUTRAL": [],
+            "POSE_STORAGE": [],
+            "POSE_WORK": [],
+            "POSE_READ": []
+          }
+        }
+      },
+      "D11-RETAIN-COMMISSION": {
+        "passed": true,
+        "awarded": 0,
+        "actual": {
+          "activation": true,
+          "base": true,
+          "linkage": true,
+          "cabinet": true,
+          "storage": true,
+          "work": true,
+          "read": true,
+          "venue": true,
+          "balance": true,
+          "clear": true,
+          "wall": true,
+          "incandescent": true,
+          "guide": true,
+          "switch": true
+        }
+      }
+    },
+    "w06_max": 24
+  }
+}

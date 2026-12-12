@@ -1,0 +1,371 @@
+{
+  "collection": "scene.blend",
+  "paths": [
+    {
+      "start": "POSE_NEUTRAL",
+      "end": "POSE_READ",
+      "samples": 121,
+      "lowest_margin_mm": 96.0112,
+      "envelope_mm": [
+        [
+          -101.0,
+          -235.359,
+          0.0
+        ],
+        [
+          156.214,
+          123.678,
+          409.401
+        ]
+      ],
+      "intersections": [],
+      "largest_relative_volume_drift": 9.8e-06,
+      "power": 0,
+      "via": []
+    },
+    {
+      "start": "POSE_NEUTRAL",
+      "end": "POSE_STORAGE",
+      "samples": 121,
+      "lowest_margin_mm": 89.3609,
+      "envelope_mm": [
+        [
+          -101.0,
+          -269.136,
+          0.0
+        ],
+        [
+          101.0,
+          123.678,
+          409.401
+        ]
+      ],
+      "intersections": [],
+      "largest_relative_volume_drift": 1.09e-05,
+      "power": 0,
+      "via": []
+    },
+    {
+      "start": "POSE_NEUTRAL",
+      "end": "POSE_WORK",
+      "samples": 121,
+      "lowest_margin_mm": 60.5976,
+      "envelope_mm": [
+        [
+          -101.0,
+          -301.38,
+          0.0
+        ],
+        [
+          101.0,
+          123.678,
+          496.592
+        ]
+      ],
+      "intersections": [],
+      "largest_relative_volume_drift": 1.1e-05,
+      "power": 0,
+      "via": []
+    },
+    {
+      "start": "POSE_READ",
+      "end": "POSE_STORAGE",
+      "samples": 121,
+      "lowest_margin_mm": 89.0738,
+      "envelope_mm": [
+        [
+          -101.0,
+          -260.338,
+          0.0
+        ],
+        [
+          156.214,
+          110.217,
+          409.401
+        ]
+      ],
+      "intersections": [],
+      "largest_relative_volume_drift": 1.16e-05,
+      "power": 0,
+      "via": []
+    },
+    {
+      "start": "POSE_READ",
+      "end": "POSE_WORK",
+      "samples": 121,
+      "lowest_margin_mm": 60.5976,
+      "envelope_mm": [
+        [
+          -101.0,
+          -301.58,
+          0.0
+        ],
+        [
+          156.214,
+          108.572,
+          495.789
+        ]
+      ],
+      "intersections": [],
+      "largest_relative_volume_drift": 1.11e-05,
+      "power": 0,
+      "via": []
+    },
+    {
+      "start": "POSE_STORAGE",
+      "end": "POSE_WORK",
+      "samples": 241,
+      "lowest_margin_mm": 60.5976,
+      "envelope_mm": [
+        [
+          -101.0,
+          -301.38,
+          0.0
+        ],
+        [
+          101.0,
+          123.678,
+          496.592
+        ]
+      ],
+      "intersections": [],
+      "largest_relative_volume_drift": 1.15e-05,
+      "power": 0,
+      "via": [
+        "POSE_NEUTRAL"
+      ]
+    },
+    {
+      "start": "POSE_NEUTRAL",
+      "end": "POSE_READ",
+      "samples": 121,
+      "lowest_margin_mm": 96.0112,
+      "envelope_mm": [
+        [
+          -101.0,
+          -235.359,
+          0.0
+        ],
+        [
+          156.214,
+          123.678,
+          409.401
+        ]
+      ],
+      "intersections": [],
+      "largest_relative_volume_drift": 9.8e-06,
+      "power": 1,
+      "via": []
+    },
+    {
+      "start": "POSE_NEUTRAL",
+      "end": "POSE_STORAGE",
+      "samples": 121,
+      "lowest_margin_mm": 89.3609,
+      "envelope_mm": [
+        [
+          -101.0,
+          -269.136,
+          0.0
+        ],
+        [
+          101.0,
+          123.678,
+          409.401
+        ]
+      ],
+      "intersections": [],
+      "largest_relative_volume_drift": 1.09e-05,
+      "power": 1,
+      "via": []
+    },
+    {
+      "start": "POSE_NEUTRAL",
+      "end": "POSE_WORK",
+      "samples": 121,
+      "lowest_margin_mm": 60.5976,
+      "envelope_mm": [
+        [
+          -101.0,
+          -301.38,
+          0.0
+        ],
+        [
+          101.0,
+          123.678,
+          496.592
+        ]
+      ],
+      "intersections": [],
+      "largest_relative_volume_drift": 1.1e-05,
+      "power": 1,
+      "via": []
+    },
+    {
+      "start": "POSE_READ",
+      "end": "POSE_STORAGE",
+      "samples": 121,
+      "lowest_margin_mm": 89.0738,
+      "envelope_mm": [
+        [
+          -101.0,
+          -260.338,
+          0.0
+        ],
+        [
+          156.214,
+          110.217,
+          409.401
+        ]
+      ],
+      "intersections": [],
+      "largest_relative_volume_drift": 1.16e-05,
+      "power": 1,
+      "via": []
+    },
+    {
+      "start": "POSE_READ",
+      "end": "POSE_WORK",
+      "samples": 121,
+      "lowest_margin_mm": 60.5976,
+      "envelope_mm": [
+        [
+          -101.0,
+          -301.58,
+          0.0
+        ],
+        [
+          156.214,
+          108.572,
+          495.789
+        ]
+      ],
+      "intersections": [],
+      "largest_relative_volume_drift": 1.11e-05,
+      "power": 1,
+      "via": []
+    },
+    {
+      "start": "POSE_STORAGE",
+      "end": "POSE_WORK",
+      "samples": 241,
+      "lowest_margin_mm": 60.5976,
+      "envelope_mm": [
+        [
+          -101.0,
+          -301.38,
+          0.0
+        ],
+        [
+          101.0,
+          123.678,
+          496.592
+        ]
+      ],
+      "intersections": [],
+      "largest_relative_volume_drift": 1.15e-05,
+      "power": 1,
+      "via": [
+        "POSE_NEUTRAL"
+      ]
+    }
+  ],
+  "direct_example": {
+    "start": "POSE_STORAGE",
+    "end": "POSE_WORK",
+    "samples": 121,
+    "lowest_margin_mm": 56.2729,
+    "envelope_mm": [
+      [
+        -101.0,
+        -367.066,
+        0.0
+      ],
+      [
+        101.0,
+        103.0,
+        484.217
+      ]
+    ],
+    "intersections": [],
+    "largest_relative_volume_drift": 1.15e-05
+  },
+  "tour": {
+    "frames": 264,
+    "fps": 24,
+    "power_on": [
+      52,
+      212
+    ],
+    "camera_extent": [
+      0.08897813409566879,
+      0.9364539384841919
+    ],
+    "stops": [
+      [
+        1,
+        "STORAGE"
+      ],
+      [
+        11,
+        "STORAGE"
+      ],
+      [
+        58,
+        "NEUTRAL"
+      ],
+      [
+        68,
+        "NEUTRAL"
+      ],
+      [
+        104,
+        "READ"
+      ],
+      [
+        116,
+        "READ"
+      ],
+      [
+        163,
+        "WORK"
+      ],
+      [
+        175,
+        "WORK"
+      ],
+      [
+        208,
+        "NEUTRAL"
+      ],
+      [
+        253,
+        "STORAGE"
+      ],
+      [
+        264,
+        "STORAGE"
+      ]
+    ],
+    "clearance": {
+      "start": "cycle",
+      "end": "cycle",
+      "samples": 264,
+      "lowest_margin_mm": 60.5975,
+      "envelope_mm": [
+        [
+          -101.0,
+          -301.579,
+          0.0
+        ],
+        [
+          156.214,
+          123.678,
+          496.557
+        ]
+      ],
+      "intersections": [],
+      "largest_relative_volume_drift": 1.1e-05
+    }
+  }
+}
