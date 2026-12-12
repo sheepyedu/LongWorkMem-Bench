@@ -216,6 +216,15 @@ def _tool_rows(run, blocks, dsh, faults):
     return tools, raw_by_window
 
 
+def _receipt_hash(receipt, images=False):
+    name, args, value = receipt
+    # Match calls and receipt type. Delivery verification uses only the sealed
+    # host PNG and render witness. Native clients may rescale or transcode it.
+    if images and name in ("read_preview", "read_reference") and isinstance(value, dict) and value.get("type") == "image" and value.get("data"):
+        return _value_hash((name, args, "native_image"))
+    return _value_hash(receipt)
+
+
 def _claude_receipts(events, session, model, specs):
     initial = [event for event in events if event.get("type") == "system" and event.get("subtype") == "init"]
     allowed = {f"mcp__creation__{name}" for name in specs}
@@ -240,14 +249,19 @@ def _claude_receipts(events, session, model, specs):
                     unavailable[identifier] = name
             elif item["type"] == "tool_result":
                 destination = rejected if item.get("is_error") else results
-                destination[item["tool_use_id"]] = content(item["content"])
+                parts = item["content"]
+                if (isinstance(parts, list) and len(parts) == 1 and parts[0].get("type") == "image"
+                        and "read_reference" in specs):
+                    destination[item["tool_use_id"]] = json.dumps(dict(type="image", data=parts[0]["source"]["data"]))
+                else:
+                    destination[item["tool_use_id"]] = content(parts)
     for identifier, name in unavailable.items():
         denial = f"<tool_use_error>Error: No such tool available: {name}</tool_use_error>"
         if identifier in results or rejected.get(identifier) != denial:
             raise ValueError("unexpected native Claude Code tool invocation")
     if not (results.keys() | rejected.keys()) <= calls.keys():
         raise ValueError("native Claude Code tool result has no matching call")
-    return Counter(_value_hash((*calls[identifier], json.loads(result)))
+    return Counter(_receipt_hash((*calls[identifier], json.loads(result)), "read_reference" in specs)
                    for identifier, result in results.items()), results.values()
 
 
@@ -323,7 +337,7 @@ def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools,
         if harness == "claude-code" and block.get("snapshot_tree_hash"):
             try:
                 native, returned = _claude_receipts(events, session, runtime.get("model"), specs)
-                if native != Counter(_value_hash(receipt) for receipt in raw_tools[window]):
+                if native != Counter(_receipt_hash(receipt, "read_reference" in specs) for receipt in raw_tools[window]):
                     raise ValueError("tool journal differs from native Claude Code receipts")
                 for body in returned:
                     if any(marker in body for marker in markers):
@@ -360,12 +374,12 @@ def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools,
                             result = json.loads(rendered)
                         except ValueError:
                             pass
-                    completed.append(_value_hash((item.get("tool"), item.get("arguments"), result)))
+                    completed.append(_receipt_hash((item.get("tool"), item.get("arguments"), result), "read_reference" in specs))
                     text = result.get("output", rendered) if isinstance(result, dict) else rendered
                     if isinstance(text, str):
                         seen[window].update(phrase for phrase in phrases[window] if phrase in text)
         if harness == "codex" and block.get("snapshot_tree_hash"):
-            if Counter(completed) != Counter(_value_hash(receipt) for receipt in raw_tools[window]):
+            if Counter(completed) != Counter(_receipt_hash(receipt, "read_reference" in specs) for receipt in raw_tools[window]):
                 faults.append(f"{window}: tool journal differs from native Codex receipts")
         if harness == "codex" and session:
             baseline = previous_tokens.get(session, dict.fromkeys(TOKEN_FIELDS, 0))

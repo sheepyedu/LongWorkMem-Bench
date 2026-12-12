@@ -296,5 +296,22 @@
         "W10": "sha256:e34c037f7a86a614bfff5f13f71797de09ae0369d1f989c39cee6b2dda24ed60"
       }
     }
+  },
+  "d7": {
+    "material_version": "yukino-sheet-en/1",
+    "scoring_version": "yukino-sheet-score/1",
+    "seed": 17217,
+    "variants": {
+      "single": {
+        "W01": "sha256:cb821f12575486fbc479210c58b286d6770919373b5f181fb41671d196e34825",
+        "W02": "sha256:ce1e5f14f5624fbab604793a55821d332d178803b6ce62c401eaad38fe5358e9",
+        "W03": "sha256:bef216bf4d538cac6c4b4ab0d2f8f503f07257b1e7bf8f41304686b0973f7f0c",
+        "W04": "sha256:6eaad1f72715bdf61c4f6d226843cfbe6a4f6e10535de1e7b5b4cc0ac805bee2",
+        "W05": "sha256:6b88caf808b033c113ae95fd3075766d13dbd4bdafe373a6ab2c60e61dddc3d4",
+        "W06": "sha256:658c7f9f55a98ce6637f5639fc67d64c83b63f10dc383d416e9593517ecb27ac",
+        "W07": "sha256:76bb8aa5b5d1716979cfd80a1b01c8b15897ad2e21bdc6a48f4af6b82dcf126a",
+        "W08": "sha256:aaa172a2d64333c19f4c3522c53edd7ea2c260311f889fb8c84b1947bc541bc6"
+      }
+    }
   }
 }
