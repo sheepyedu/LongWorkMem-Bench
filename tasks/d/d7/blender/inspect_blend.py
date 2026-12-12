@@ -588,8 +588,12 @@ def examine(imported, aliases):
         ):
             continue
         name = o.name
-        if imported and o.data.shape_keys and name == o.data.name:
-            name = aliases.get(name, name)
+        if imported and o.data.shape_keys and o.data.name in aliases:
+            # Blender may reserve the node name on an Empty and suffix the
+            # generated morph object. Only accept the exact verified mesh
+            # name or its import-time numeric suffix, never a fuzzy match.
+            if re.fullmatch(re.escape(o.data.name) + r"(?:\.[0-9]{3,})?", name):
+                name = aliases[o.data.name]
         role = name.removeprefix(ROOT + "__")
         if role in objs:
             role = o.name if o.name != role else "extra:" + role

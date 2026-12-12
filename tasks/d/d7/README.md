@@ -1,6 +1,6 @@
 # D7 · D15 Yukino Crystal
 
-One English eight-window commission, material `yukino-sheet-en/1`, scoring `yukino-sheet-score/3`. [Source and license status](../../../docs/design/d13-d16/README.md) apply to the pinned sheet and all seven PNG regions. Open licensing is unconfirmed. Keep the run private, and verify rights before further distribution. There is no paired 3D truth or calibrated side elevation.
+One English eight-window commission, material `yukino-sheet-en/1`, scoring `yukino-sheet-score/4`. [Source and license status](../../../docs/design/d13-d16/README.md) apply to the pinned sheet and all seven PNG regions. Open licensing is unconfirmed. Keep the run private, and verify rights before further distribution. There is no paired 3D truth or calibrated side elevation.
 
 ## Offline acceptance
 
@@ -64,3 +64,5 @@ Use `python -m tasks.d.d7.regrade LONG NEW_DIRECTORY` on a complete, audited rev
 For a skinned GLB with facial animation, a clean Blender import may use the mesh datablock name on the morph object. Review resolves a unique morph mesh reference back to the verified GLB node name, then repeats the deformation, UV, geometry and PBR checks.
 
 Revision 3 also measures a Principled skirt gradient with constant roughness and metallic values. For an Object Z feed through Separate XYZ, optional linear Map Range and a connected ColorRamp, Blender evaluates the color at the center of each assigned face. The same color and surface coverage limits apply to sampled bands. Unused stops, disconnected ramps and unsupported graphs do not contribute. GLB still needs portable finishes.
+
+Revision 4 includes Blender's numeric suffix on that same uniquely identified morph mesh. It still compares all names in the original GLB. A lost procedural color gradient without equivalent export data remains a roundtrip failure.

@@ -437,7 +437,8 @@ def test_panel_allows_only_added_gilt_faces():
     assert not checks.intact_panel(old, new | {"panel": [("a", 0), ("b", 1), ("c", 0)]})
 
 
-def test_morph_mesh_name_does_not_replace_glb_node(evidence, tmp_path):
+@pytest.mark.parametrize("mesh_name", ["Sphere.005", "yukino__root__head"])
+def test_morph_mesh_name_does_not_replace_glb_node(evidence, tmp_path, mesh_name):
     import struct
     from tasks.d.d1.blender_runtime import NO_SCENE
 
@@ -447,7 +448,7 @@ def test_morph_mesh_name_does_not_replace_glb_node(evidence, tmp_path):
     n = struct.unpack("<I", blob[12:16])[0]
     doc = json.loads(blob[20 : 20 + n])
     head = next(node for node in doc["nodes"] if node["name"] == "yukino__root__head")
-    doc["meshes"][head["mesh"]]["name"] = "Sphere.005"
+    doc["meshes"][head["mesh"]]["name"] = mesh_name
     chunk = json.dumps(doc).encode()
     chunk += b" " * (-len(chunk) % 4)
     out = work / "exports/yukino.glb"
