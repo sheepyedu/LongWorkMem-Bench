@@ -74,7 +74,7 @@ class Client:
                 (home/"config.toml").write_text(
                     "[mcp_servers.creation]\ncommand = "+json.dumps(self.mcp_command[0])+
                     "\nargs = "+json.dumps(self.mcp_command[1:])+
-                    "\ntool_timeout_sec = 240\nrequired = true\n[mcp_servers.creation.env]\n"+
+                    "\ntool_timeout_sec = 240\ndefault_tools_approval_mode = \"approve\"\nrequired = true\n[mcp_servers.creation.env]\n"+
                     "PYTHONPATH = "+json.dumps(repo)+"\nPATH = "+json.dumps(env["PATH"])+
                     "\nTMPDIR = "+json.dumps(str(root))+"\n")
             if self.compact_at is not None:
@@ -128,29 +128,34 @@ class Client:
             err = self.stack.enter_context(
                 (self.run / "trace" / "codex.stderr").open("x")
             )
-            self.p = subprocess.Popen(
-                argv,
-                stdin=subprocess.PIPE,
-                stdout=subprocess.PIPE,
-                stderr=err,
-                text=True,
-                encoding="utf8",
-                cwd=desk,
-                env=env,
-            )
+            self.launch = argv, err, env
+            self._start_server()
             self.stack.callback(self.stop)
-            self.rpc(
-                "initialize",
-                {
-                    "clientInfo": {"name": "longworkmem", "version": "1"},
-                    "capabilities": {"experimentalApi": True},
-                },
-            )
-            self.send({"method": "initialized"})
             return self
         except BaseException:
             self.stack.close()
             raise
+
+    def _start_server(self):
+        argv, err, env = self.launch
+        self.p = subprocess.Popen(
+            argv,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=err,
+            text=True,
+            encoding="utf8",
+            cwd=self.desk,
+            env=env,
+        )
+        self.rpc(
+            "initialize",
+            {
+                "clientInfo": {"name": "longworkmem", "version": "1"},
+                "capabilities": {"experimentalApi": True},
+            },
+        )
+        self.send({"method": "initialized"})
 
     def stop(self):
         self.p.stdin.close()
@@ -204,7 +209,7 @@ class Client:
             selectedCapabilityRoots=[],
             approvalPolicy="never",
             sandbox=sandbox,
-            ephemeral=True,
+            ephemeral=not self.mcp_command,
             baseInstructions=context,
             config={"model_reasoning_effort": self.effort} if self.effort is not None else {},
             dynamicTools=[
@@ -246,7 +251,17 @@ class Client:
     def sync_mcp(self, specs):
         required = {s["name"]: s for s in specs}
         if required != self.specs:
-            self.rpc("config/mcpServer/reload", {})
+            # Code Mode caches the MCP inventory per process. Resume the exact same
+            # native thread in its isolated home to refresh it at a tool handoff.
+            self.stop()
+            self._start_server()
+            result = self.rpc("thread/resume", {"threadId": self.thread,
+                "cwd": self.desk, "approvalPolicy": "never", "sandbox": "workspace-write"})
+            if result["thread"]["id"]!=self.thread or result["model"]!=self.model:
+                raise RuntimeError("Native thread changed at MCP handoff")
+            with (self.run/"trace"/"resumes.jsonl").open("a") as f:
+                print(json.dumps(dict(thread=self.thread, turns=[t["id"] for t in result["thread"]["turns"]],
+                                      tools=list(required))),file=f)
         for _ in range(30):
             servers = self.rpc("mcpServerStatus/list", {"threadId": self.thread})["data"]
             if len(servers)==1 and servers[0]["name"]=="creation" and set(servers[0]["tools"])==set(required):
