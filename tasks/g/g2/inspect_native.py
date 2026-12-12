@@ -218,19 +218,26 @@ class Inspector:
         state, nodes = self.read(), self.layout()
         board = self.node("board", nodes)["box"]
         pixels = self.image()
-        cells = []
+        cells = {}
         entities = {}
         for row, col in sorted(expected):
             node = nodes.get(f"cell:{row}:{col}")
             if node and area(node["box"]) and within(node["box"], board):
-                cells.append(node["box"])
+                cells[row, col] = node["box"]
         for p in state["entities"]:
             node = nodes.get("entity:" + p["id"])
-            cell = nodes.get(f"cell:{p['row']}:{p['col']}")
-            if node and cell and area(node["box"]) and within(node["box"], cell["box"]) and varied(pixels, node["box"]):
-                entities[p["id"]] = bool(p["isText"])
-        passed = len(cells) == len(set(cells)) == 99 and set(entities.values()) == {False, True}
-        return result(passed, {"cells": len(cells), "distinct": len(set(cells)), "visibleEntities": len(entities),
+            cell = cells.get((p["row"], p["col"]))
+            if node and cell and area(node["box"]) and within(node["box"], cell) and varied(pixels, node["box"]):
+                entities[p["id"]] = (p["kind"], p["isText"], p["row"], p["col"])
+        occupants = {p["id"]: (p["kind"], p["isText"], p["row"], p["col"]) for p in room["entities"]}
+        ordered = cells.keys() == expected and all(
+            (c == 0 or bounds(cells[r, c - 1])[2] <= cells[r, c][0])
+            and (r == 0 or bounds(cells[r - 1, c])[3] <= cells[r, c][1])
+            for r, c in expected
+        )
+        passed = ordered and entities == occupants and (state.get("rows"), state.get("cols")) == (9, 11)
+        return result(passed, {"cells": len(cells), "distinct": len(set(cells.values())), "ordered": ordered,
+                               "visibleEntities": len(entities),
                                "rows": state.get("rows"), "cols": state.get("cols")})
 
     def grid_ui(self):
@@ -292,6 +299,10 @@ class Inspector:
             self.point(item["id"], click=False)
             highlighted = {node for node in self.layout() if node.startswith("highlight:")}
             desired = {f"highlight:{row}:{col}" for row, col in law["cells"]}
+            if highlighted != desired:
+                # The public UI allows selecting a rule as well as hovering it.
+                self.point(item["id"])
+                highlighted = {node for node in self.layout() if node.startswith("highlight:")}
             text = str(item.get("text", "")).lower()
             seen.append(highlighted == desired and all(law[k] in text for k in ("subject", "verb", "target")))
         return result(bool(seen) and all(seen) and canonical(expected) == canonical(laws), {"highlight": seen})
@@ -724,7 +735,7 @@ class Inspector:
         except (ProtocolError, KeyError, ValueError, TypeError, IndexError, AttributeError, RecursionError) as exc:
             fault = getattr(exc, "fault", "invalid_contract")
             self.crashed |= fault == "crash"
-            return result(False, str(exc)[:1000], fault)
+            return result(False, str(exc)[:1000].encode("utf-8", "replace").decode(), fault)
 
     def check(self, name):
         if self.crashed:

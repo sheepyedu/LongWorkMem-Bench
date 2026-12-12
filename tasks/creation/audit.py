@@ -245,7 +245,7 @@ def _claude_receipts(events, session, model, specs):
         denial = f"<tool_use_error>Error: No such tool available: {name}</tool_use_error>"
         if identifier in results or rejected.get(identifier) != denial:
             raise ValueError("unexpected native Claude Code tool invocation")
-    if not results.keys() <= calls.keys():
+    if not (results.keys() | rejected.keys()) <= calls.keys():
         raise ValueError("native Claude Code tool result has no matching call")
     return Counter(_value_hash((*calls[identifier], json.loads(result)))
                    for identifier, result in results.items()), results.values()

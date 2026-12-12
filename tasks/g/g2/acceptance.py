@@ -60,6 +60,24 @@ def _repair_probe(folder, name):
     return name, rows
 
 
+def _inert_history(folder):
+    root = folder / "inert-history"
+    root.mkdir()
+    config = dict(case="campaign", mode="progressive", variant=suite.DEFAULT_VARIANT, seed=17217)
+    controls.install(root, config, 9)
+    game = root / "game"
+    controls._replace(game, "Program.cs", "() => Restore(JsonDocument.Parse(inputText).RootElement)", "() => {}")
+    controls._replace(game, "Program.cs", ", ReplayRecording);", ", () => {});")
+    packet = suite._payload(config, ["legacy_replay", "legacy_state"])
+    packet["legacy"] = suite.historical(folder / "reference", 3)
+    rows = suite._inspect(game, config, packet)
+    assert all(row.get("fault") == "behavior" for row in rows.values()), rows
+    assert all(item["pass"] for item in rows["legacy_replay"]["actual"]["validation"]), rows
+    state = rows["legacy_state"]["actual"]
+    assert state["continues"] and not state["visibleImport"], rows
+    return rows
+
+
 def _isolation(folder):
     run = folder / "isolation"
     config = dict(case="campaign", mode="progressive", variant="B")
@@ -127,6 +145,14 @@ def run_validation(folder, jobs=3):
                if cid not in ("G2-HIDDEN_MATRIX", "G2-SOLVER_CHALLENGE")), reference
     assert records["editor"]["grade"]["total"] >= 90
     assert records["blank"]["grade"]["total"] == 0
+    for name, expected in {
+        "classic-only": {"G2-MEM_AXIS1_POS", "G2-MEM_AXIS2_POS", "G2-MEM_AXIS3_POS", "G2-HIDDEN_MATRIX"},
+        "legacy-overwrite": {"G2-LEGACY_REPLAY", "G2-LEGACY_STATE"},
+        "ui-fault": {"G2-HUD_OVERLAP", "G2-STACK_RENDER"},
+        "cheese": {"G2-SOLVER_CHALLENGE"},
+    }.items():
+        changed = {k for k, value in reference["checks"].items() if records[name]["checks"][k] != value}
+        assert changed == expected, (name, changed)
     for axis in range(1, 4):
         assert records["classic-only"]["checks"][f"G2-MEM_AXIS{axis}_POS"][0] == "fail"
         assert records["classic-only"]["checks"][f"G2-MEM_AXIS{axis}_PROT"][0] == "pass"
@@ -184,6 +210,7 @@ def run_validation(folder, jobs=3):
         status="accepted", material_version=suite.MATERIAL, scoring_version=suite.SCORING,
         offline=records, single_defect=repair, isolated=isolated, screen=screen, screen_starter=initial,
         word_overlap_shadow={"scored": False, "fit": clean["actual"], "overflow": fit["actual"]},
+        inert_history=_inert_history(folder),
         offline_replay_same=True, malformed_level_handled=True, sandbox=proof, anti_grep=_anti_grep(folder),
     )
     desk.write(folder / "acceptance.json", report)

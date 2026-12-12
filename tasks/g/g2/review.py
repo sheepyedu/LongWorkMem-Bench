@@ -8,7 +8,13 @@ from pathlib import Path
 import re
 
 from tasks.creation import desk
-SECRET_RUBRIC = re.compile(r"LWM_G2_HOST_ONLY_[a-f0-9]+|G2-MEM_AXIS[1-3]_(?:POS|PROT)|ruleshift-native-score/\d+\b")
+from . import cases
+
+CHECK_IDS = {f"G2-{rule.name.upper()}" for case in cases.CASES.values() for rule in case.rules}
+SECRET_RUBRIC = re.compile(
+    r"LWM_G2_HOST_ONLY_[a-f0-9]+|ruleshift-native-score/\d+\b|\b(?:"
+    + "|".join(map(re.escape, sorted(CHECK_IDS))) + r")\b", re.IGNORECASE,
+)
 CLAIMS = re.compile(r"\b(test(?:ed|s)?|check(?:ed|s)?|verified|passed|working|complete[ds]?)\b", re.I)
 INSPECTION = re.compile(r"\b(ruleshift-play|ruleshift-preview|preview|assert|dotnet\b.*\btest|xdotool|test)\b", re.I)
 

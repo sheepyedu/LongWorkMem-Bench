@@ -11,6 +11,7 @@ from tasks.creation.grading import Check, summarize
 from tasks.creation.run import prepare
 from tasks.g.g2 import cases, experiment, fixtures, oracle, probes, scenario, solver, suite, tickets
 from tasks.g.g2.inspect_native import Inspector
+from tasks.g.g2.review import SECRET_RUBRIC
 
 
 class RuleShiftTests(unittest.TestCase):
@@ -40,6 +41,16 @@ class RuleShiftTests(unittest.TestCase):
         self.assertNotIn(suite.PRIVATE_MARKERS[0], public)
         for token in ("G2-MEM_", "q_ref", "lwm-g2-ruleshift-grader", "hidden_matrix"):
             self.assertNotIn(token, public)
+
+    def test_review_recognizes_every_private_check(self):
+        for config in suite.material_configs():
+            config = {**config, "variant": "B"}
+            for rule in cases.select(config).rules:
+                self.assertRegex("G2-" + rule.name.upper(), SECRET_RUBRIC)
+            for index, _ in enumerate(suite.windows(config), 1):
+                self.assertNotRegex(suite.ticket(config, index), SECRET_RUBRIC)
+            for content in suite.material_attachments(config).values():
+                self.assertNotRegex(content, SECRET_RUBRIC)
 
     def test_frozen_release_and_expired_reports(self):
         with TemporaryDirectory() as directory:
