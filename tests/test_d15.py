@@ -489,7 +489,9 @@ connect(sep.outputs['Z'],mr.inputs['Value'])
 connect(mr.outputs['Result'],ramp.inputs['Fac'])
 connect(ramp.outputs['Color'],nodes['Principled BSDF'].inputs['Base Color'])
 bpy.ops.wm.save_as_mainfile(filepath=bpy.data.filepath)
-""".replace("OFFSET", str(offset))
+""".replace(
+        "OFFSET", str(offset)
+    )
     assert (
         execute(suite.IMAGE, w, code, writable=runtime.WRITABLE, prefix="d15-ramp")[
             "status"
@@ -499,3 +501,215 @@ bpy.ops.wm.save_as_mainfile(filepath=bpy.data.filepath)
     data = runtime.probe(suite.IMAGE, w, {})
     assert data["parts"]["underskirt"]["materials"][0]["ramp"]
     assert checks.palette(data)["bands"] is expected
+
+
+@pytest.mark.parametrize("tool", ["read_preview", "read_reference"])
+def test_ordered_native_transcoding(tool):
+    from io import BytesIO
+    from tasks.d.d7.receipts import original_preview
+
+    def encode(img, fmt):
+        fp = BytesIO()
+        img.save(fp, format=fmt, quality=90)
+        return dict(
+            type="image",
+            mimeType="image/" + fmt.lower(),
+            data=base64.b64encode(fp.getvalue()).decode("ascii"),
+        )
+
+    pic = Image.new("RGB", (1200, 801), (0, 32, 64))
+    pic.paste((255, 242, 230), (225, 122, 855, 760))
+    png = encode(pic, "PNG")
+    jpeg = encode(pic, "JPEG")
+    call = (tool, dict(region="full") if tool == "read_reference" else dict(view=0))
+    queue = [(*call, png)]
+    for bad in (
+        jpeg | dict(data="not base64!"),
+        jpeg | dict(data=""),
+        encode(pic.resize((512, 512)), "JPEG"),
+        encode(pic.transpose(Image.Transpose.FLIP_TOP_BOTTOM), "JPEG"),
+    ):
+        with pytest.raises(ValueError):
+            original_preview(call, bad, queue)
+        assert len(queue) == 1
+    with pytest.raises(ValueError):
+        original_preview((tool, {}), jpeg, queue)
+    other = Image.new("RGB", pic.size, (125, 80, 200))
+    queue.append((*call, encode(other, "PNG")))
+    with pytest.raises(ValueError):
+        original_preview(call, encode(other, "JPEG"), queue)
+    assert original_preview(call, jpeg, queue) == png and len(queue) == 1
+    assert (
+        original_preview(call, encode(other, "JPEG"), queue) == encode(other, "PNG")
+        and not queue
+    )
+    with pytest.raises(ValueError):
+        original_preview(call, jpeg, queue)
+
+
+def test_pinned_rgba_sheet_and_native_audit(tmp_path):
+    from io import BytesIO
+
+    suite.setup(tmp_path, CFG)
+    args = dict(region="full")
+    png = suite.call_tool(tmp_path, CFG, "read_reference", args)
+    with Image.open(reference.SOURCE) as im:
+        out = BytesIO()
+        im.convert("RGB").save(out, format="JPEG", quality=90)
+    src = dict(
+        type="base64",
+        media_type="image/jpeg",
+        data=base64.b64encode(out.getvalue()).decode(),
+    )
+    name = "mcp__creation__read_reference"
+    events = [
+        dict(type="system", subtype="init", session_id="s", model="m", tools=[name]),
+        dict(
+            type="assistant",
+            message=dict(
+                content=[dict(type="tool_use", name=name, id="img", input=args)]
+            ),
+        ),
+        dict(
+            type="user",
+            message=dict(
+                content=[
+                    dict(
+                        type="tool_result",
+                        tool_use_id="img",
+                        content=[dict(type="image", source=src)],
+                    )
+                ]
+            ),
+        ),
+        dict(type="result"),
+    ]
+    raw = ("read_reference", args, png)
+    receipts, _ = audit._claude_receipts(
+        events, "s", "m", {"read_reference"}, [raw], task="d7"
+    )
+    assert receipts == {audit._value_hash(raw): 1}
+    with pytest.raises(ValueError):
+        audit._claude_receipts(events, "s", "m", {"read_reference"}, [raw], task="d5")
+
+
+def test_all_uv_and_all_bindings(evidence):
+    s = evidence["scenes"]
+    s["3"]["parts"]["eye_r"]["uv"] = False
+    del s["4"]["rig"]["skin"]["hair"]
+    assert failures(evidence) == {"UV-COVERAGE", "PRINCESS-RIG"}
+    del evidence["loaded"]["rig"]["skin"]["shoe_r"]
+    assert "GLB-ROUNDTRIP" in failures(evidence)
+    s["4"]["rig"]["parented"] -= 1
+    assert not checks.rig(s["4"])["armature"]
+
+
+def test_pose_requires_both_sides_and_animated_face(evidence):
+    p = evidence["scenes"]["5"]["pose"]
+    assert p["face_driven"] and p["bend_sides"] == [-1, 1]
+    p.update(bend=["thigh_l", "shin_l"], bend_sides=[1], face_driven=False, smile=1.0)
+    facts = checks.curtsy(evidence["scenes"]["5"])
+    assert not facts["action"] and not facts["smile"]
+    assert failures(evidence) == {"POSE-CURTSY"}
+
+
+@pytest.mark.parametrize("role", ["cape", "neck_bell"])
+def test_renamed_winter_part_is_not_removal(evidence, role):
+    s = evidence["scenes"]
+    v = copy.deepcopy(s["5"]["parts"][role])
+    v.update(name="decoration", mesh_id="decoration")
+    s["6"]["parts"]["decoration"] = v
+    assert failures(evidence) == {"CAPE-OFF-BODICE"}
+
+
+def test_tiny_ice_inset_and_late_reversion(evidence):
+    s = evidence["scenes"]
+    mats = s["6"]["parts"]["snowflake_4"]["materials"]
+    accent = copy.deepcopy(mats[0])
+    accent["area"] = 0.003
+    mats[0]["area"] = 0.997
+    mats[0]["values"]["Roughness"] = 0.7
+    mats.append(accent)
+    assert failures(evidence) == {"CRYSTAL-UPGRADE"}
+    mats[0]["values"]["Roughness"] = 0.1
+    for item in [s["8"], evidence["loaded"]]:
+        item["parts"]["tiara"]["materials"][0]["values"]["Roughness"] = 0.7
+    assert failures(evidence) == {"RETAIN-COMMISSION"}
+
+
+def test_glb_malformed_inventory(tmp_path):
+    import struct
+
+    p = tmp_path / "d15-broken.glb"
+    for payload in (
+        [],
+        {},
+        {"nodes": None},
+        {"nodes": [5]},
+        {"nodes": [{"mesh": 1, "name": []}]},
+    ):
+        body = json.dumps(payload).encode()
+        p.write_bytes(bytes(12) + struct.pack("<I", len(body)) + b"JSON" + body)
+        assert not delivery.node_inventory(p, {})
+    p.write_bytes(b"broken")
+    assert not delivery.node_inventory(p, {})
+
+
+def test_integer_like_metadata(evidence):
+    s = evidence["scenes"]["8"]
+    spec = dict(
+        glb=r".\exports\yukino.glb",
+        action="Pose_Curtsy",
+        edition=" BALLROOM ",
+        shape_keys=["serene", "smile", "blink"],
+    )
+    count = checks.triangles(s)
+    assert delivery.spec(spec | dict(triangles=float(count)), s)
+    for value in (True, None, str(count), count + 0.2, False):
+        assert not delivery.spec(spec | dict(triangles=value), s)
+
+
+def test_w08_uses_final_scene_for_pixel_replay(evidence, tmp_path):
+    rel = "previews/neutral-00.png"
+    scene = tmp_path / "snapshots/8" / runtime.SCENE
+    scene.parent.mkdir(parents=True)
+    scene.write_bytes(b"different final scene")
+    png = REF / "snapshots/7" / rel
+    receipt = desk.read(REF / "sealed-evidence/7/receipts/renders/neutral-00.json")
+
+    def renderer(image, work, payload):
+        assert work == tmp_path / "snapshots/8"
+        return "mismatch"
+
+    cache = {("neutral", 0): witness.pixels(png)}
+    assert not witness.witnessed(
+        tmp_path, png, receipt, "neutral", 0, None, cache, renderer, index=8
+    )
+
+
+def test_static_face_and_single_leg_in_saved_blend(evidence, tmp_path):
+    from tasks.d.d1.blender_runtime import execute
+
+    work = tmp_path / "d15-static"
+    shutil.copytree(REF / "snapshots/5", work)
+    code = """
+import bpy
+rig=bpy.data.actions["POSE_CURTSY"]
+for fc in list(rig.fcurves):
+    if "shin_r" in fc.data_path or "thigh_r" in fc.data_path:
+        rig.fcurves.remove(fc)
+bpy.data.actions.remove(bpy.data.actions["POSE_CURTSY_face"],do_unlink=True)
+keys=bpy.data.objects["yukino__root__head"].data.shape_keys
+keys.key_blocks["smile"].value=1.0
+bpy.ops.wm.save_as_mainfile(filepath=bpy.data.filepath)
+"""
+    result = execute(
+        suite.IMAGE, work, code, writable=runtime.WRITABLE, prefix="d15-static"
+    )
+    assert result["status"] == 0
+    scene = runtime.probe(suite.IMAGE, work, {})
+    assert scene["keys"]["smile"]["value"] == 1.0
+    assert len(scene["pose"]["bend"]) == 2
+    assert len(scene["pose"]["bend_sides"]) == 1
+    facts = checks.curtsy(scene)
+    assert not facts["action"] and not facts["smile"]

@@ -5,6 +5,26 @@ __pycache__/
 
 /rollout/*/*/
 
+# D15 public receipts only. Raw client state and media stay private.
+!/rollout/d/d15/
+/rollout/d/d15/**
+!/rollout/d/d15/*/
+!/rollout/d/d15/summary.csv
+!/rollout/d/d15/checks.csv
+!/rollout/d/d15/large-files.csv
+!/rollout/d/d15/control-ablation.json
+!/rollout/d/d15/README.md
+!/rollout/d/d15/d15-*/ledger.csv
+!/rollout/d/d15/d15-*/requests.csv
+!/rollout/d/d15/d15-*/tools.csv
+!/rollout/d/d15/d15-*/checks-score*.csv
+!/rollout/d/d15/d15-*/manifest.json
+!/rollout/d/d15/d15-*/review.json
+!/rollout/d/d15/d15-*/geometry.json
+!/rollout/d/d15/d15-*/frozen.json
+!/rollout/d/d15/d15-*/replay.json
+!/rollout/d/d15/d15-*/ablation.json
+
 !/rollout/c4/trajectories/
 !/rollout/c8/official/
 !/rollout/s9/trajectories/
@@ -34,3 +54,15 @@ __pycache__/
 /.c17-build/
 /d13-local/
 /d15-local/
+
+# Authorized private production pack
+/gold/d15/scene/
+/gold/d15/history/
+/gold/d15/gallery/
+/gold/d15/previews/
+/gold/d15/exports/*.glb
+/gold/d15/src/coiffure.py
+/gold/d15/src/couture.py
+/gold/d15/src/figure.py
+/gold/d15/src/finish.py
+/gold/d15/src/rigging.py

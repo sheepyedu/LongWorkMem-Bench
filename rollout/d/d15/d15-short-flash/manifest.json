@@ -1,0 +1,51 @@
+{
+  "task": "d7",
+  "case": "d15",
+  "mode": "isolated-turn",
+  "material": "yukino-sheet-en/1",
+  "revision": "b30cf383a236f535405097174a85c67d63d61b57",
+  "harness": "claude-code",
+  "model": "deepseek-v4-1-flash-261017",
+  "images": true,
+  "variant": "single",
+  "image": "sha256:b6f5469cd96dc61a5f8d56c0fc0cc33e65133c96f0d3162c8f0c4df349a50ee1",
+  "source": {
+    "manifest.json": "sha256:69bd2e4c12f8a2ca767f9a1142ee743e052b4283458b2618fa9db821ba1a06be",
+    "checks.csv": "sha256:2237aa48b98407751a351ab3868257a3cab6406e24ccf50f908da17e94a4b98d",
+    "grade.json": "sha256:4ee9d1e809a5a733e748d4a8c893d75f1e390430c515b583428b6569b9872b0d",
+    "review/d15/evidence.json": "sha256:21f7d1a4457b79aefa0ee3b184a057888ba9171e57fa08a2509a1102a401ac5b"
+  },
+  "seals": [
+    {
+      "index": 6,
+      "window": "W06",
+      "prompt_hash": "sha256:78be02e2e1f6adb5bc4faf70420687bb6d5cdc4bda3ac7ca42ce39acde4923bc",
+      "snapshot_tree_hash": "sha256:7d9f5377d88f1b11c3fad02fa2a5b3f141f5c185db12587791945d589bc96af3",
+      "evidence_tree_hash": "sha256:a1246ed079a70253cc46f9b6163d01df3843fe0c1d8f446f502dd85b195d2479"
+    }
+  ],
+  "counts": {
+    "order": 1,
+    "event": 97,
+    "tool": 39,
+    "request": 23,
+    "trace-file": 2
+  },
+  "image_receipts": 12,
+  "native_faults": [],
+  "native_leaks": [],
+  "compactions": 0,
+  "transport": {
+    "unique_receipt_png": 12,
+    "unique_transported": 11,
+    "matched": 9,
+    "transported_formats": {
+      "JPEG": 2,
+      "PNG": 9
+    },
+    "max_rgb_thumbnail_mae": 0.959,
+    "usage_updates": 23,
+    "raw_hits": 1,
+    "other_hits": 0
+  }
+}

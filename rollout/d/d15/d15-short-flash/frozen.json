@@ -1,0 +1,27 @@
+{
+  "scoring_version": "yukino-sheet-score/1",
+  "valid": false,
+  "total": null,
+  "observed_points": 22.0,
+  "observed_possible_points": 22.0,
+  "dimensions": {
+    "targeted_revision": 18.0,
+    "retained_commission": 4.0
+  },
+  "business_denominators": {
+    "passed_checks": 3,
+    "total_checks": 3,
+    "clean_windows": 1,
+    "planned_windows": 8,
+    "paired_target_correct": true,
+    "protected_objects_intact": true,
+    "legacy_replayed": null
+  },
+  "memory_diagnostics": {
+    "targeted_update_rate": 1.0,
+    "collateral_regression_rate": 0.0,
+    "historical_replay_rate": null,
+    "retention_rate": null,
+    "retention_auc": null
+  }
+}

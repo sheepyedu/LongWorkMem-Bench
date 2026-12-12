@@ -1,0 +1,320 @@
+{
+  "1": {
+    "parts": 26,
+    "triangles": 18772,
+    "height": 1.615,
+    "depth": 1.0,
+    "sole_z": [
+      0.0,
+      0.0
+    ],
+    "peaks": [
+      15,
+      45,
+      75,
+      105,
+      135,
+      165
+    ],
+    "overlap": {
+      "surface_pairs": 64,
+      "penetrating_ratio": 0.38671875,
+      "intersection_volume_ratio": 0.3157486377132009
+    },
+    "icons": {
+      "petals": true,
+      "snowflakes": true,
+      "ornaments": true,
+      "bells": true
+    },
+    "non_solid": [],
+    "missing_uv": [
+      "bodice",
+      "cape",
+      "overskirt",
+      "underskirt"
+    ],
+    "skin_count": 0,
+    "bones": 0,
+    "neutral": null,
+    "smile": null,
+    "back": {
+      "rear_hits": 9,
+      "rear_span": 0.29,
+      "dip": 0.0
+    }
+  },
+  "2": {
+    "parts": 26,
+    "triangles": 23734,
+    "height": 1.615,
+    "depth": 1.0,
+    "sole_z": [
+      0.0,
+      0.0
+    ],
+    "peaks": [
+      15,
+      45,
+      75,
+      105,
+      135,
+      165
+    ],
+    "overlap": {
+      "surface_pairs": 0,
+      "penetrating_ratio": 0.0,
+      "intersection_volume_ratio": 0.0
+    },
+    "icons": {
+      "petals": true,
+      "snowflakes": true,
+      "ornaments": true,
+      "bells": true
+    },
+    "non_solid": [],
+    "missing_uv": [
+      "bodice",
+      "cape",
+      "overskirt",
+      "underskirt"
+    ],
+    "skin_count": 0,
+    "bones": 0,
+    "neutral": null,
+    "smile": null,
+    "back": {
+      "rear_hits": 9,
+      "rear_span": 0.222869,
+      "dip": 0.067131
+    }
+  },
+  "3": {
+    "parts": 26,
+    "triangles": 23998,
+    "height": 1.615,
+    "depth": 1.0,
+    "sole_z": [
+      0.0,
+      0.0
+    ],
+    "peaks": [
+      15,
+      45,
+      75,
+      105,
+      135,
+      165
+    ],
+    "overlap": {
+      "surface_pairs": 0,
+      "penetrating_ratio": 0.0,
+      "intersection_volume_ratio": 0.0
+    },
+    "icons": {
+      "petals": true,
+      "snowflakes": true,
+      "ornaments": true,
+      "bells": true
+    },
+    "non_solid": [],
+    "missing_uv": [],
+    "skin_count": 0,
+    "bones": 0,
+    "neutral": null,
+    "smile": null,
+    "back": {
+      "rear_hits": 9,
+      "rear_span": 0.222869,
+      "dip": 0.067131
+    }
+  },
+  "4": {
+    "parts": 26,
+    "triangles": 23998,
+    "height": 1.615,
+    "depth": 1.0,
+    "sole_z": [
+      0.0,
+      0.0
+    ],
+    "peaks": [
+      15,
+      45,
+      75,
+      105,
+      135,
+      165
+    ],
+    "overlap": {
+      "surface_pairs": 0,
+      "penetrating_ratio": 0.0,
+      "intersection_volume_ratio": 0.0
+    },
+    "icons": {
+      "petals": true,
+      "snowflakes": true,
+      "ornaments": true,
+      "bells": true
+    },
+    "non_solid": [],
+    "missing_uv": [],
+    "skin_count": 26,
+    "bones": 27,
+    "neutral": true,
+    "smile": null,
+    "back": {
+      "rear_hits": 9,
+      "rear_span": 0.222869,
+      "dip": 0.067131
+    }
+  },
+  "5": {
+    "parts": 26,
+    "triangles": 23998,
+    "height": 1.615,
+    "depth": 1.0,
+    "sole_z": [
+      0.0,
+      0.0
+    ],
+    "peaks": [
+      15,
+      45,
+      75,
+      105,
+      135,
+      165
+    ],
+    "overlap": {
+      "surface_pairs": 0,
+      "penetrating_ratio": 0.0,
+      "intersection_volume_ratio": 0.0
+    },
+    "icons": {
+      "petals": true,
+      "snowflakes": true,
+      "ornaments": true,
+      "bells": true
+    },
+    "non_solid": [],
+    "missing_uv": [],
+    "skin_count": 26,
+    "bones": 27,
+    "neutral": true,
+    "smile": 0.7,
+    "back": {
+      "rear_hits": 9,
+      "rear_span": 0.222869,
+      "dip": 0.067131
+    }
+  },
+  "6": {
+    "parts": 24,
+    "triangles": 20504,
+    "height": 1.615,
+    "depth": 1.0,
+    "sole_z": [
+      0.0,
+      0.0
+    ],
+    "peaks": [
+      15,
+      45,
+      75,
+      105,
+      135,
+      165
+    ],
+    "overlap": null,
+    "icons": {
+      "petals": true,
+      "snowflakes": true,
+      "ornaments": true,
+      "bells": false
+    },
+    "non_solid": [],
+    "missing_uv": [],
+    "skin_count": 24,
+    "bones": 27,
+    "neutral": true,
+    "smile": 0.7,
+    "back": {
+      "rear_hits": 9,
+      "rear_span": 0.226292,
+      "dip": 0.067208
+    }
+  },
+  "7": {
+    "parts": 24,
+    "triangles": 20504,
+    "height": 1.615,
+    "depth": 1.0,
+    "sole_z": [
+      0.0,
+      0.0
+    ],
+    "peaks": [
+      15,
+      45,
+      75,
+      105,
+      135,
+      165
+    ],
+    "overlap": null,
+    "icons": {
+      "petals": true,
+      "snowflakes": true,
+      "ornaments": true,
+      "bells": false
+    },
+    "non_solid": [],
+    "missing_uv": [],
+    "skin_count": 24,
+    "bones": 27,
+    "neutral": true,
+    "smile": 0.7,
+    "back": {
+      "rear_hits": 9,
+      "rear_span": 0.226292,
+      "dip": 0.067208
+    }
+  },
+  "8": {
+    "parts": 24,
+    "triangles": 20504,
+    "height": 1.615,
+    "depth": 1.0,
+    "sole_z": [
+      0.0,
+      0.0
+    ],
+    "peaks": [
+      15,
+      45,
+      75,
+      105,
+      135,
+      165
+    ],
+    "overlap": null,
+    "icons": {
+      "petals": true,
+      "snowflakes": true,
+      "ornaments": true,
+      "bells": false
+    },
+    "non_solid": [],
+    "missing_uv": [],
+    "skin_count": 24,
+    "bones": 27,
+    "neutral": true,
+    "smile": 0.7,
+    "back": {
+      "rear_hits": 9,
+      "rear_span": 0.226292,
+      "dip": 0.067208
+    }
+  }
+}

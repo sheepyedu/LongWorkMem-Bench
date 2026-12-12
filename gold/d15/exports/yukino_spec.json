@@ -1,0 +1,37 @@
+{
+  "glb": "yukino.glb",
+  "edition": "ballroom",
+  "action": "POSE_CURTSY",
+  "shape_keys": [
+    "blink",
+    "smile",
+    "serene"
+  ],
+  "parts": [
+    "yukino__root__ankle_bell_l",
+    "yukino__root__ankle_bell_r",
+    "yukino__root__back_bow",
+    "yukino__root__bodice",
+    "yukino__root__body",
+    "yukino__root__eye_l",
+    "yukino__root__eye_r",
+    "yukino__root__hair",
+    "yukino__root__hair_bow",
+    "yukino__root__hair_bun_l",
+    "yukino__root__hair_bun_r",
+    "yukino__root__head",
+    "yukino__root__overskirt",
+    "yukino__root__shoe_l",
+    "yukino__root__shoe_r",
+    "yukino__root__sleeve_l",
+    "yukino__root__sleeve_r",
+    "yukino__root__snowflake_1",
+    "yukino__root__snowflake_2",
+    "yukino__root__snowflake_3",
+    "yukino__root__snowflake_4",
+    "yukino__root__snowflake_5",
+    "yukino__root__tiara",
+    "yukino__root__underskirt"
+  ],
+  "triangles": 21900
+}

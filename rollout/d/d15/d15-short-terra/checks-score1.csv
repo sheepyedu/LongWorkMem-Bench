@@ -1,0 +1,5 @@
+window,check_id,object_id,category,expected,actual,weight,awarded,status,root_cause_id,evidence_ref
+W06,D15-CAPE-OFF-BODICE,yukino,memory_update,"""Expose existing intact gilt bodice""","{""back"": true, ""existing"": true, ""gold"": true, ""intact"": true, ""removed"": true}",10.0,10.0,pass,,review/d15/evidence.json
+W06,D15-CRYSTAL-UPGRADE,yukino,memory_update,"""Upgrade all six icy finishes""","{""count"": true, ""snowflake_1"": true, ""snowflake_2"": true, ""snowflake_3"": true, ""snowflake_4"": true, ""snowflake_5"": true, ""tiara"": true}",8.0,8.0,pass,,review/d15/evidence.json
+W06,D15-RETAIN-COMMISSION,yukino,memory_protect,"""Retain commissioned form and signed rest""","{""budget"": true, ""height"": true, ""keys"": true, ""petals"": true, ""rest"": true, ""shoes"": true, ""snowflakes"": true, ""volume"": true}",0.0,0.0,pass,,review/d15/evidence.json
+W06,D15-PROTECT-ANKLES-HAIR,yukino,memory_protect,"""Keep both ankles and accessories unchanged""","{""W06"": true}",4.0,4.0,pass,,review/d15/evidence.json

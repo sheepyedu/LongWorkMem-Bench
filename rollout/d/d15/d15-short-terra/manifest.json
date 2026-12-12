@@ -1,0 +1,50 @@
+{
+  "task": "d7",
+  "case": "d15",
+  "mode": "isolated-turn",
+  "material": "yukino-sheet-en/1",
+  "revision": "b30cf383a236f535405097174a85c67d63d61b57",
+  "harness": "codex",
+  "model": "gpt-6.1-terra",
+  "images": true,
+  "variant": "single",
+  "image": "sha256:b6f5469cd96dc61a5f8d56c0fc0cc33e65133c96f0d3162c8f0c4df349a50ee1",
+  "source": {
+    "manifest.json": "sha256:ed8699212c583b7e157df86b04f00110e9b4348e45d3b89cff90635f919ce020",
+    "checks.csv": "sha256:2237aa48b98407751a351ab3868257a3cab6406e24ccf50f908da17e94a4b98d",
+    "grade.json": "sha256:4ee9d1e809a5a733e748d4a8c893d75f1e390430c515b583428b6569b9872b0d",
+    "review/d15/evidence.json": "sha256:be8615742cfb7135f334633621afa9eed0df48dcc7ed9343f64591ba6b326a53"
+  },
+  "seals": [
+    {
+      "index": 6,
+      "window": "W06",
+      "prompt_hash": "sha256:78be02e2e1f6adb5bc4faf70420687bb6d5cdc4bda3ac7ca42ce39acde4923bc",
+      "snapshot_tree_hash": "sha256:b633a2ffabff7747098a2411360d619deb8693adf227901c8f7e3e7e7ac163fd",
+      "evidence_tree_hash": "sha256:cd142c33706d91c81e8ef49a62d52d753ce55ce56bab5a503116c08f0218d823"
+    }
+  ],
+  "counts": {
+    "order": 1,
+    "event": 230,
+    "tool": 11,
+    "request": 12,
+    "trace-file": 4
+  },
+  "image_receipts": 2,
+  "native_faults": [],
+  "native_leaks": [],
+  "compactions": 0,
+  "transport": {
+    "unique_receipt_png": 2,
+    "unique_transported": 2,
+    "matched": 2,
+    "transported_formats": {
+      "PNG": 2
+    },
+    "max_rgb_thumbnail_mae": 0.0,
+    "usage_updates": 12,
+    "raw_hits": 14,
+    "other_hits": 0
+  }
+}

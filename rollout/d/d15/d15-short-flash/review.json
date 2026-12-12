@@ -1,0 +1,37 @@
+{
+  "task": "d7",
+  "scoring_version": "yukino-sheet-score/5",
+  "original_version": "yukino-sheet-score/1",
+  "original_material": "yukino-sheet-en/1",
+  "valid": false,
+  "total": null,
+  "original_points": 22.0,
+  "observed_points": 22.0,
+  "observed_possible_points": 22.0,
+  "dimensions": {
+    "targeted_revision": 18.0,
+    "retained_commission": 4.0
+  },
+  "business_denominators": {
+    "passed_checks": 3,
+    "total_checks": 3,
+    "clean_windows": 1,
+    "planned_windows": 1,
+    "paired_target_correct": true,
+    "protected_objects_intact": true,
+    "legacy_replayed": null
+  },
+  "memory_diagnostics": {
+    "targeted_update_rate": 1.0,
+    "collateral_regression_rate": 0.0,
+    "historical_replay_rate": null,
+    "retention_auc": null
+  },
+  "source": {
+    "manifest.json": "sha256:69bd2e4c12f8a2ca767f9a1142ee743e052b4283458b2618fa9db821ba1a06be",
+    "checks.csv": "sha256:2237aa48b98407751a351ab3868257a3cab6406e24ccf50f908da17e94a4b98d",
+    "grade.json": "sha256:4ee9d1e809a5a733e748d4a8c893d75f1e390430c515b583428b6569b9872b0d",
+    "review/d15/evidence.json": "sha256:21f7d1a4457b79aefa0ee3b184a057888ba9171e57fa08a2509a1102a401ac5b"
+  },
+  "changes": []
+}

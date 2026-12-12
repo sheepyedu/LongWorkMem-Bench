@@ -1,0 +1,12 @@
+{
+  "verified_files": 24,
+  "preview_rgba": {
+    "previews/POSE_CURTSY-00.png": "sha256:4a7867ff17dd01cb84ef4a1cd1436e9adc08922a0cea259fcea70f26a1da646e",
+    "previews/POSE_CURTSY-01.png": "sha256:0bb7fb636f2e7b8188d0fce7842d4d3e2382393d1f24f7907fbb68ba2d8fec0b",
+    "previews/neutral-00.png": "sha256:6a2d79c7c92b228e6cd42ec098250d5010055420dc6d850a3c152650db9c1a74",
+    "previews/neutral-01.png": "sha256:7373388a4d9c34eaca369a465ecbc1607a3919495a5859694ca742e417cdf394",
+    "previews/neutral-02.png": "sha256:42ada248d147c6cdd7bf04aace5456932f7c4e1883303ec0f18f1ea93affaedd",
+    "previews/neutral-03.png": "sha256:65256bfce477e456f65073d0fa246c5996903d787a520e4ef77db4b55262eabb"
+  },
+  "compared_to_rebuild": true
+}

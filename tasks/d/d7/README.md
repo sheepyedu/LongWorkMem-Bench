@@ -1,10 +1,10 @@
 # D7 · D15 Yukino Crystal
 
-One English eight-window commission, material `yukino-sheet-en/1`, scoring `yukino-sheet-score/4`. [Source and license status](../../../docs/design/d13-d16/README.md) apply to the pinned sheet and all seven PNG regions. Open licensing is unconfirmed. Keep the run private, and verify rights before further distribution. There is no paired 3D truth or calibrated side elevation.
+One English eight-window commission, material `yukino-sheet-en/2`, scoring `yukino-sheet-score/5`. [Source and license status](../../../docs/design/d13-d16/README.md) apply to the pinned sheet and all seven PNG regions. Open licensing is unconfirmed. Keep the run private, and verify rights before further distribution. There is no paired 3D truth or calibrated side elevation.
 
 ## Offline acceptance
 
-Use the verified AMD64 [D1 base](../d1/README.md), Python 3.11, Pillow and pytest. On managed PAI, put scripts/variance_docker.py on PATH as docker with LWM_DOCKER_CLI set to the original binary. Use a new private directory inside this worktree and set TMPDIR there. The image extension has no downloads.
+Use the verified AMD64 [D1 base](../d1/README.md), Python 3.11, Pillow, NumPy and pytest. On managed PAI, put scripts/variance_docker.py on PATH as docker with LWM_DOCKER_CLI set to the original binary. Use a new private directory inside this worktree and set TMPDIR there. The image extension has no downloads.
 
 ```sh
 export RUN="$PWD/d15-local"
@@ -59,10 +59,22 @@ For each isolated run supply a fresh path and append --prefix-run LONG to the ma
 
 The original freeze uses score revision 1. Revision 2 retains the orders, points and physical tolerances. For each weighted part all effective bone candidates enter a one-to-one assignment. Posed leg checks exclude arm and hand vertices identified by their dominant group in the combined body mesh. An added metallic border can accompany a retained bodice when every original polygon remains and every additional polygon uses gold. The closed, outward, UV and back-panel checks still apply.
 
-Use `python -m tasks.d.d7.regrade LONG NEW_DIRECTORY` on a complete, audited revision 1 run or an isolated W06. Each row must have the same identity, weight and expected result. For the full run, follow with `python -m tasks.d.d7.offline_replay LONG --review NEW_DIRECTORY`. For a matched recheck use `python -m tasks.d.d7.compare LONG SHORT --review-v1`. It verifies the original pair and measures both sixth windows again. Keep the two reports together. Recheck all six controls before interpreting any difference.
+Use `python -m tasks.d.d7.regrade LONG NEW_DIRECTORY` on a complete, audited revision 1–4 run or an isolated W06. Each row must have the same identity, weight and expected result. For the full run, follow with `python -m tasks.d.d7.offline_replay LONG --review NEW_DIRECTORY`. For a matched recheck use `python -m tasks.d.d7.compare LONG SHORT --review-legacy`. It verifies the original pair and measures both sixth windows again. Keep the two reports together. Recheck all six controls before interpreting any difference.
 
 For a skinned GLB with facial animation, a clean Blender import may use the mesh datablock name on the morph object. Review resolves a unique morph mesh reference back to the verified GLB node name, then repeats the deformation, UV, geometry and PBR checks.
 
 Revision 3 also measures a Principled skirt gradient with constant roughness and metallic values. For an Object Z feed through Separate XYZ, optional linear Map Range and a connected ColorRamp, Blender evaluates the color at the center of each assigned face. The same color and surface coverage limits apply to sampled bands. Unused stops, disconnected ramps and unsupported graphs do not contribute. GLB still needs portable finishes.
 
 Revision 4 includes Blender's numeric suffix on that same uniquely identified morph mesh. It still compares all names in the original GLB. A lost procedural color gradient without equivalent export data remains a roundtrip failure.
+
+## Release review, score/5
+
+The [final audit](../../../docs/results/d15/) separates the en/1 blind runs from the new en/2 orders. The [receipt index](../../../rollout/d/d15/) contains the public evidence. The [production reference](../../../gold/d15/) records authorized private assets by digest.
+
+- The public inspector applies the companion facial Action along with the requested rig Action. The pose measurement resets the face before evaluation and requires a working smile curve and motion on both sides. A single skeleton hierarchy and normalized skinning cover every delivered character mesh.
+- Every W03 mesh must have usable UVs. The main crystal surface must carry the finish. A small glossy accent on a matte base is insufficient. Gold borders are independent. W06 checks the signed winter geometry as well as names when testing removal. Later retention records whether an achieved ballroom revision was undone.
+- A changed W08 scene must reproduce the signed PNGs independently of the W07 scene. Each signed PNG hash still has to match. Native JPEG diagnostics match a particular call and compare the decoded sheet or render with a reconstructed JPEG in local blocks. Only the pinned sheet may have transparent border pixels. D13 retains its own image rules.
+- The GLB check accepts morph targets without explicit initial weights and verifies the skinned parts and effective controls after import. The optional JSON triangle count accepts integral JSON numbers. Malformed node inventories fail cleanly.
+- Use constant Principled bands for a portable skirt gradient. W03 also samples supported vertical ramps. Arbitrary procedural graphs, baked texture equivalence and vertex-color reconstruction are outside the material matcher. A change of representation must be reviewed before drawing conclusions about an unrecognized export. The original Flash file was inspected directly for these alternatives.
+
+The en/2 orders clarify the Python interpreter, paired face keys, pose views, fixed preview sampling, portable colors and mesh-node names. The 100-point budget, all 16 weighted check identities, physical tolerances and W06 order remain unchanged. Use a new directory for each recheck. The legacy path accepts only verified en/1 runs from score/1 through score/4.
