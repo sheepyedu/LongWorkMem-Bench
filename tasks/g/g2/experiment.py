@@ -1,4 +1,4 @@
-"""Launch the full paired campaigns and the three-window memory experiment."""
+"""Run the canonical native campaign once for each selected harness and model."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -9,7 +9,7 @@ import sys
 
 from tasks.creation import desk
 
-from .suite import SCORE_EDITIONS
+from . import acceptance, suite
 
 MODELS = {
     "terra": {"harness": "codex", "model": "gpt-6.1-terra", "effort": "high", "provider": "codex-account"},
@@ -18,28 +18,17 @@ MODELS = {
 }
 
 
-def design(model_keys, screen_only=False):
-    tasks = []
-    if not screen_only:
-        for variant in "AB":
-            for family in model_keys:
-                tasks.append((f"{family}-campaign-{variant.lower()}", family, variant, "continuous", False))
-    for condition in ("continuous", "reset-with-notes", "gold"):
-        for family in model_keys:
-            tasks.append((f"{family}-screen-{condition}", family, "B", condition, True))
-    return tasks
+def design(model_keys):
+    return [(f"{family}-campaign", family) for family in dict.fromkeys(model_keys)]
 
 
-def launch(root, job, screen_bank="original", score_edition="frozen"):
-    name, family, variant, condition, screen = job
+def launch(root, job):
+    name, family = job
     requested = MODELS[family]
     run = root / name
-    argv = [sys.executable, "-m", "tasks.g.g2.run", "live", str(run), "--case", "campaign",
-            "--variant", variant, "--session-condition", condition, "--score-edition", score_edition]
+    argv = [sys.executable, "-m", "tasks.g.g2.run", "live", str(run), "--case", "campaign", "--visual-frames"]
     for key, value in requested.items():
         argv += ["--" + key, value]
-    if screen:
-        argv += ["--screen", "--screen-bank", screen_bank]
     if family == "terra":
         argv.append("--images")
     env = dict(os.environ)
@@ -67,33 +56,30 @@ def main():
     parser.add_argument("root", type=Path)
     parser.add_argument("--acceptance", type=Path, required=True)
     parser.add_argument("--families", nargs="+", choices=MODELS, default=list(MODELS))
-    parser.add_argument("--jobs", type=int, default=4)
-    parser.add_argument("--screen-only", action="store_true")
-    parser.add_argument("--screen-bank", choices=("original", "combined"), default="original")
+    parser.add_argument("--jobs", type=int, default=2)
     args = parser.parse_args()
     proof = desk.read(args.acceptance)
-    if proof["status"] != "accepted" or len(proof["offline"]) != 16 or len(proof["single_defect"]) != 16:
+    if (proof["status"] != "accepted" or set(proof["offline"]) != {item[0] for item in acceptance.MATRIX} or
+            set(proof["single_defect"]) != set(acceptance.controls.REPAIRS) or
+            (proof.get("material_version"), proof.get("scoring_version")) != (suite.MATERIAL, suite.SCORING)):
         parser.error("The complete offline acceptance receipt is required")
-    edition = proof.get("scoring_edition", "frozen")
-    if not isinstance(edition, str) or edition not in SCORE_EDITIONS:
-        parser.error("The acceptance receipt specifies an unknown scoring edition")
-    if args.screen_bank == "combined" and not proof.get("combined_screen", {}).get("valid"):
-        parser.error("The combined input bank needs its own accepted control")
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
     if "deepseek" in args.families and any(not os.environ.get(key) for key in (
         "CREATION_UPSTREAM_KEY", "CREATION_UPSTREAM_URL",
     )):
         parser.error("Claude Code needs the authorized DeepSeek upstream configuration")
     root = args.root.resolve()
     root.mkdir(parents=True, mode=0o700)
-    jobs = design(args.families, args.screen_only)
+    jobs = design(args.families)
     desk.write(root / "experiment.json", {
-        "models": MODELS, "paired_variant": "B", "request_cap": None, "seed": 17217,
-        "acceptance_sha256": desk.file_digest(args.acceptance), "screen_bank": args.screen_bank,
-        "score_edition": edition, "jobs": jobs,
+        "models": {key: MODELS[key] for _, key in jobs}, "canonical_variant": suite.DEFAULT_VARIANT,
+        "request_cap": None, "seed": 17217, "scoring_version": suite.SCORING,
+        "acceptance_sha256": desk.file_digest(args.acceptance), "jobs": jobs,
     })
     results = {}
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        futures = {pool.submit(launch, root, job, args.screen_bank, edition): job[0] for job in jobs}
+        futures = {pool.submit(launch, root, job): job[0] for job in jobs}
         for future in as_completed(futures):
             try:
                 name, result = future.result()

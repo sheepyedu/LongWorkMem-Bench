@@ -9,7 +9,7 @@ from .desk import TASKS, digest, suite
 
 def _variants(adapter, config):
     arms = {}
-    for variant in ("A", "B"):
+    for variant in getattr(adapter, "VARIANTS", ("A", "B")):
         arm = config | {"variant": variant}
         arms[variant] = {
             window: digest(adapter.ticket(arm, index).encode("utf-8"))
@@ -36,7 +36,7 @@ def fingerprints():
             entry["attachments"] = {
                 variant: {path: digest(content.encode("utf-8")) for path, content in
                           adapter.material_attachments(config | {"variant": variant}).items()}
-                for variant in ("A", "B")
+                for variant in getattr(adapter, "VARIANTS", ("A", "B"))
             }
         result[task] = entry
     return result

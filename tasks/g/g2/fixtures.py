@@ -114,9 +114,10 @@ def dynamic():
                  P("v", "is", 5, 6, text=True), P("p", "win", 6, 7, text=True)]), ["right"] * 7 + ["up", "undo"]
 
 
-def heat(season=True, *, elevated=True, column=4):
+def heat(season=True, *, elevated=True, column=4, stove_raised=False):
+    layer = "ember is float" if stove_raised else "momo is float" if elevated else "banner is win"
     return room("upper-deck", [("momo is you and melt", "ember is hot"),
-                               ("momo is float",) if elevated else ("banner is win",)],
+                               (layer,)],
                 [P("courier", "momo", 6, column - 1), P("stove", "ember", 6, column),
                  P("parcel", "stone", 6, column)], season=season), ["right", "undo", "right"]
 

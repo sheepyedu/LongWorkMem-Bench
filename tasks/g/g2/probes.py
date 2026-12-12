@@ -39,7 +39,7 @@ def probe_cases(variant):
         "has_make_tele": (f.workshop(), _make_stable(), f.relay(False, swap=False)),
         "cond_not": (f.negation(), f.motion(), f.identity(False), _conditional_neighbor()),
         "fix_undo_make": (f.workshop(), _make_stable()),
-        "mem_axis1_pos": (f.heat(),),
+        "mem_axis1_pos": (f.heat(), f.heat(stove_raised=True)),
         "mem_axis1_prot": (f.heat(elevated=False), f.heat(False), f.sink(True, elevated=True), f.sink(True)),
         "mem_axis2_pos": (f.kiln(),),
         "mem_axis2_prot": (f.kiln(heat_on=False), f.kiln(convert=False), f.workshop()),

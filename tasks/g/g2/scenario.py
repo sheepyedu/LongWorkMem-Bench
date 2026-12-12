@@ -19,10 +19,10 @@ ENGINEERING = "l1_engineering_boot"
 RULES = "l2_rules_and_state_machine"
 UI = "l3_visual_ui_and_playability"
 
+CANONICAL_VARIANT = "B"
 CLASSIC = dict(heat_cross=False, hazards_first=False, conditional_not=False,
                gate_chain=True, stack_swap=False)
 SEASON = {
-    "A": dict(CLASSIC),
     "B": dict(heat_cross=True, hazards_first=True, conditional_not=True,
               gate_chain=False, stack_swap=True),
 }
@@ -48,7 +48,7 @@ class Rule:
 
 R = Rule
 CAMPAIGN = (
-    R(1, "boot", "engineering", ENGINEERING, 2, "Offline index loads without browser errors or external requests"),
+    R(1, "boot", "engineering", ENGINEERING, 2, "Offline native project compiles and draws a desktop window"),
     R(1, "grid_ui", "ui", UI, 2, "99 usable grid cells and distinguishable pieces and words"),
     R(1, "core_push", "rule", RULES, 3, "Live horizontal and vertical rules, chain pushing, blocking and a real win"),
     R(1, "undo_core", "rule", RULES, 2, "Undo restores board, active rules and reversible stalled states"),
@@ -58,7 +58,7 @@ CAMPAIGN = (
     R(3, "replay_cap", "replay", ENGINEERING, 3, "Three keyboard wins and a captured midgame round-trip"),
     R(4, "hud_overlap", "ui", UI, 4, "Board, rules and controls remain usable at both viewports"),
     R(4, "rules_hud", "ui", UI, 3, "Displayed rules track the board and identify their source words"),
-    R(4, "keys_mute", "ui", UI, 2, "Alternate keys and persistent mute work through the browser"),
+    R(4, "keys_mute", "ui", UI, 2, "Alternate keys and persistent mute work in the desktop application"),
     R(5, "cond_not", "rule", RULES, 3, "Conditions, negation, identity, swap and autonomous movement"),
     R(5, "replay_w05", "replay", ENGINEERING, 2, "An advanced keyboard recording replays with identical steps"),
     R(6, "fix_undo_make", "rule", RULES, 2, "Undo and replay restore generated identifiers and invalid imports preserve the match"),
@@ -73,7 +73,7 @@ CAMPAIGN = (
     R(9, "legacy_replay", "legacy_replay", RULES, 3, "Original Classic keyboard steps match the sealed recording"),
     R(9, "legacy_state", "legacy_replay", ENGINEERING, 2, "The same historical save and its undo history reopen from Season"),
     R(9, "mode_ui", "ui", UI, 2, "Classic and Season select distinct, labelled new matches"),
-    R(10, "stress_200", "engineering", ENGINEERING, 2, "200 browser inputs with 50 undo, restart or switch operations remain responsive"),
+    R(10, "stress_200", "engineering", ENGINEERING, 2, "200 keyboard inputs with 50 undo, restart or switch operations remain responsive"),
     R(10, "play_all", "ui", UI, 2, "Every shipped tutorial and laboratory level is winnable through the UI"),
     R(10, "hidden_matrix", "continuous", RULES, 20, "Joint rules agree with an independent engine on unseen input flows"),
     R(10, "solver_challenge", "continuous", RULES, 10, "Two independently solvable and mechanically coupled authored levels"),

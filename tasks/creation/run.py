@@ -6,8 +6,6 @@ import os
 from pathlib import Path
 import subprocess
 
-from tasks.protocol import PUBLIC_VARIANT
-
 from . import desk, live
 from .grading import grade
 
@@ -138,7 +136,8 @@ def main(task=None):
     else:
         parser.set_defaults(task=task)
     parser.add_argument("--mode", choices=("one-click", "progressive", "isolated-turn"), default="progressive")
-    parser.add_argument("--variant", choices=("A", "B"), default=PUBLIC_VARIANT)
+    variants = getattr(desk.suite(task), "VARIANTS", ("A", "B")) if task is not None else ("A", "B")
+    parser.add_argument("--variant", choices=variants)
     parser.add_argument("--start", type=int, default=8, help="Window index for the isolated condition")
     parser.add_argument("--prefix-run", type=lambda path: Path(path).resolve())
     parser.add_argument("--case")

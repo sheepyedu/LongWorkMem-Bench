@@ -137,7 +137,7 @@ def image_config(adapter, config, *, pin):
 
 def initialize(run, task, config, runtime, prefix=None):
     adapter = suite(task)
-    config = dict(variant=PUBLIC_VARIANT, seed=PUBLIC_SEED) | config
+    config = dict(variant=getattr(adapter, "DEFAULT_VARIANT", PUBLIC_VARIANT), seed=PUBLIC_SEED) | config
     if hasattr(adapter, "normalize"):
         config = adapter.normalize(config)
     image = config.pop("image", None) or adapter.IMAGE

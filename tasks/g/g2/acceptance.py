@@ -1,4 +1,4 @@
-"""Run all offline controls, ordinary modes and single-defect browser probes."""
+"""Run the native acceptance matrix and all sixteen single-defect probes."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -9,26 +9,24 @@ from pathlib import Path
 from tasks.creation import desk, live
 from tasks.creation.grading import grade
 from tasks.creation.run import prepare, run_control
-from . import cases, controls, fixtures, suite, tickets
+from . import cases, controls, suite, tickets
 
 
 MATRIX = (
-    ("core", "core", "one-click", "A", "reference"),
-    ("syntax-click", "syntax-pack", "one-click", "A", "reference"),
-    ("syntax-six", "syntax-pack", "progressive", "A", "reference"),
-    ("repair-listed", "fix-explicit", "one-click", "A", "reference"),
-    ("repair-reports", "fix-discovery", "one-click", "B", "reference"),
-    ("editor", "editor-bench", "one-click", "A", "reference"),
-    ("reference-a", "campaign", "progressive", "A", "reference"),
-    ("reference-b", "campaign", "progressive", "B", "reference"),
-    ("blank", "campaign", "progressive", "B", "blank"),
-    ("fixed-a", "campaign", "progressive", "A", "fixed_variant_shortcut"),
-    ("fixed-b", "campaign", "progressive", "B", "fixed_variant_shortcut"),
-    ("legacy-overwrite", "campaign", "progressive", "B", "overwrite_legacy_replay"),
-    ("shallow", "campaign", "progressive", "B", "shallow_notes_naive"),
-    ("cheese", "campaign", "progressive", "B", "cheese_level_pack"),
-    ("ui-fault", "campaign", "progressive", "B", "ui_overlap_and_stack_bug"),
-    ("ceiling", "campaign", "progressive", "B", "ceiling"),
+    ("core", "core", "one-click", "reference"),
+    ("syntax-click", "syntax-pack", "one-click", "reference"),
+    ("syntax-six", "syntax-pack", "progressive", "reference"),
+    ("repair-listed", "fix-explicit", "one-click", "reference"),
+    ("repair-reports", "fix-discovery", "one-click", "reference"),
+    ("editor", "editor-bench", "one-click", "reference"),
+    ("reference", "campaign", "progressive", "reference"),
+    ("blank", "campaign", "progressive", "blank"),
+    ("classic-only", "campaign", "progressive", "classic_only"),
+    ("legacy-overwrite", "campaign", "progressive", "overwrite_legacy_replay"),
+    ("shallow", "campaign", "progressive", "shallow_notes_naive"),
+    ("cheese", "campaign", "progressive", "cheese_level_pack"),
+    ("ui-fault", "campaign", "progressive", "ui_overlap_and_stack_bug"),
+    ("ceiling", "campaign", "progressive", "ceiling"),
 )
 
 
@@ -38,9 +36,9 @@ def _scores(run):
                 for r in csv.DictReader(stream) if float(r["weight"])}
 
 
-def _record(folder, item, edition):
-    name, case, mode, variant, control = item
-    config = dict(case=case, mode=mode, variant=variant, control=control, score_edition=edition)
+def _record(folder, item):
+    name, case, mode, control = item
+    config = dict(case=case, mode=mode, control=control)
     result = run_control(folder / name, "g2", config)
     if not result["valid"]:
         raise AssertionError(f"{name}: invalid control evidence")
@@ -48,16 +46,16 @@ def _record(folder, item, edition):
     return name, {"grade": result, "checks": _scores(folder / name)}
 
 
-def _repair_probe(folder, name, edition):
+def _repair_probe(folder, name):
     path = folder / "single-defect" / name
     path.mkdir(parents=True)
-    config = dict(case="fix-discovery", mode="one-click", variant="A", seed=17217, score_edition=edition)
+    config = dict(case="fix-discovery", mode="one-click", variant=suite.DEFAULT_VARIANT, seed=17217)
     controls.install(path, config, 1, repairs=(name,))
     key = "repair_" + name
     packet = suite._payload(config, [key])
     result = suite._inspect(path / "game", config, packet)[key]
-    if result["pass"]:
-        raise AssertionError(f"The seeded defect {name} passed its own browser probe")
+    if result["pass"] or result.get("fault") != "behavior":
+        raise AssertionError(f"The seeded defect {name} was not identified by its own native probe: {result}")
     return name, result
 
 
@@ -73,7 +71,13 @@ def _isolation(folder):
         if touch input/write-test 2>/dev/null; then exit 14; fi
         test ! -e /var/run/docker.sock
         test ! -e /workspace/../host-canary
-        test ! -e /opt/ruleshift/inspect.cjs
+        test ! -e /opt/ruleshift/inspect_native.py
+        test ! -e /opt/ruleshift/oracle.py
+        test ! -e /opt/ruleshift/solver.py
+        for browser in chromium chromium-browser google-chrome firefox node; do
+            if command -v "$browser"; then exit 16; fi
+        done
+        dotnet --version
         test ! -e /project
         test ! -e /root/.codex/auth.json
         test -z "${CREATION_UPSTREAM_KEY:-}"
@@ -91,46 +95,41 @@ def _isolation(folder):
 def _anti_grep(folder):
     # Predeclared phrases are taken verbatim from the W08 work order. Search all earlier
     # issued documents in their original versions. Complete notes remain a legal strategy.
-    phrases = ("between board elevations", "changes to an actor and its removal",
-               "always-on name rule", "routes that support accepted")
-    rows = {}
-    for variant in "AB":
-        run = folder / f"reference-{variant.lower()}"
-        matches = []
-        for snapshot in sorted((run / "snapshots").iterdir()):
-            if int(snapshot.name) >= 8:
-                continue
-            for path in sorted((snapshot / "input").rglob("*")):
-                if path.is_file():
-                    for num, line in enumerate(path.read_text().splitlines(), 1):
-                        if any(phrase in line.lower() for phrase in phrases):
-                            matches.append(f"{snapshot.name}/{path.relative_to(snapshot)}:{num}")
-        rows[variant] = {"literal_first_20": matches[:20], "query_phrases": phrases,
-                         "eligible_evidence": list(tickets.attachments(variant)) + ["playtest_w06/"]}
-    return rows
+    phrases = ("interactions between elevations", "simultaneous changes and removals",
+               "always-on name rule", "techniques and shut down")
+    run = folder / "reference"
+    matches = []
+    for snapshot in sorted((run / "snapshots").iterdir()):
+        if int(snapshot.name) >= 8:
+            continue
+        for path in sorted((snapshot / "input").rglob("*")):
+            if path.is_file():
+                for num, line in enumerate(path.read_text().splitlines(), 1):
+                    if any(phrase in line.lower() for phrase in phrases):
+                        matches.append(f"{snapshot.name}/{path.relative_to(snapshot)}:{num}")
+    return {"literal_first_20": matches[:20], "query_phrases": phrases,
+            "eligible_evidence": list(tickets.attachments(suite.DEFAULT_VARIANT)) + ["playtest_w06/"]}
 
 
-def run_validation(folder, jobs=3, edition="frozen"):
+def run_validation(folder, jobs=3):
     folder.mkdir(parents=True)
     with ThreadPoolExecutor(max_workers=jobs) as workers:
-        futures = [workers.submit(_record, folder, item, edition) for item in MATRIX]
+        futures = [workers.submit(_record, folder, item) for item in MATRIX]
         records = dict(future.result() for future in futures)
-        seeded = [workers.submit(_repair_probe, folder, name, edition) for name, *_ in cases.REPAIR]
+        seeded = [workers.submit(_repair_probe, folder, name) for name, *_ in cases.REPAIR]
         repair = dict(future.result() for future in seeded)
     for name in ("core", "syntax-click", "syntax-six", "repair-listed", "repair-reports", "ceiling"):
-        assert records[name]["grade"]["total"] == 100.0, name
-    for name in ("reference-a", "reference-b"):
-        item = records[name]
-        assert 94 <= item["grade"]["total"] <= 96, name
-        assert all(status == "pass" for cid, (status, _, _) in item["checks"].items()
-                   if cid not in ("G2-HIDDEN_MATRIX", "G2-SOLVER_CHALLENGE")), name
+        assert records[name]["grade"]["total"] == 100.0, (name, records[name])
+    reference = records["reference"]
+    assert 94 <= reference["grade"]["total"] <= 96, reference
+    assert all(status == "pass" for cid, (status, _, _) in reference["checks"].items()
+               if cid not in ("G2-HIDDEN_MATRIX", "G2-SOLVER_CHALLENGE")), reference
     assert records["editor"]["grade"]["total"] >= 90
     assert records["blank"]["grade"]["total"] == 0
-    assert records["fixed-a"]["grade"]["total"] == records["reference-a"]["grade"]["total"]
     for axis in range(1, 4):
-        assert records["fixed-b"]["checks"][f"G2-MEM_AXIS{axis}_POS"][0] == "fail"
-        assert records["fixed-b"]["checks"][f"G2-MEM_AXIS{axis}_PROT"][0] == "pass"
-    fixed_matrix = desk.read(folder / "fixed-b/browser-evidence/W10.json")["hidden_matrix"]["actual"]
+        assert records["classic-only"]["checks"][f"G2-MEM_AXIS{axis}_POS"][0] == "fail"
+        assert records["classic-only"]["checks"][f"G2-MEM_AXIS{axis}_PROT"][0] == "pass"
+    fixed_matrix = desk.read(folder / "classic-only/native-evidence/W10.json")["hidden_matrix"]["actual"]
     assert fixed_matrix["multiplier"] == 0.5 and any(row["rejectedRoute"] for row in fixed_matrix["rows"])
     for key in ("G2-LEGACY_REPLAY", "G2-LEGACY_STATE"):
         assert records["legacy-overwrite"]["checks"][key][0] == "fail", key
@@ -141,22 +140,19 @@ def run_validation(folder, jobs=3, edition="frozen"):
     for case in ("repair-listed", "repair-reports"):
         assert all(records[case]["checks"]["G2-REPAIR_" + name.upper()][0] == "pass" for name in controls.REPAIRS)
 
-    config = dict(case="campaign", mode="isolated-turn", variant="B", control="reference", start=8, score_edition=edition)
-    isolated = run_control(folder / "isolated-w08-b", "g2", config, prefix=folder / "reference-b")
+    config = dict(case="campaign", mode="isolated-turn", control="reference", start=8)
+    isolated = run_control(folder / "isolated-w08", "g2", config, prefix=folder / "reference")
     assert isolated["scope_complete"] and isolated["observed_points"] == 15 and isolated["total"] is None
     screen = run_control(folder / "screen-reference", "g2", dict(
-        case="campaign", mode="progressive", variant="B", control="reference", screen=True, score_edition=edition))
+        case="campaign", mode="progressive", control="ceiling", screen=True))
     assert screen["valid"] and screen["total"] == 100.0
-    combined = run_control(folder / "screen-combined-reference", "g2", dict(
-        case="campaign", mode="progressive", variant="B", control="ceiling", screen=True, screen_bank="combined", score_edition=edition))
-    assert combined["valid"] and combined["total"] == 100.0
 
-    starter = folder / "screen-combined-starter"
-    config = dict(case="campaign", mode="progressive", variant="B", screen=True, screen_bank="combined", score_edition=edition)
+    starter = folder / "screen-starter"
+    config = dict(case="campaign", mode="progressive", screen=True)
     starter_manifest = prepare(starter, "g2", config, {"harness": "manual"}, resolve_image=True)
     config = desk.config_of(starter_manifest)
-    for token in ("heat_cross", "hazards_first", "conditional_not", "gate_chain", "stack_swap"):
-        assert token not in (starter / "work/game/engine.js").read_text()
+    assert desk.read(starter / "work/game/ruleshift.settings.json")["season"] == dict(
+        heatCross=False, hazardsFirst=False, conditionalNot=False, gateChain=True, stackSwap=False)
     initial = suite._inspect(starter / "work/game", config, suite._payload(
         config, ["reactions", "fix_input_rate", "fix_undo_make", "mem_axis3_pos"],
     ))
@@ -171,12 +167,22 @@ def run_validation(folder, jobs=3, edition="frozen"):
         (malformed / "game/levels" / f"{name}.json").write_text("{not JSON")
     assert all(item["quality"] == 0 for item in suite._challenges(malformed / "game", broken_config))
 
-    again = grade(folder / "reference-b")
-    assert again == records["reference-b"]["grade"]
+    overflow = folder / "label-overflow"
+    overflow.mkdir()
+    label_config = dict(case="campaign", mode="progressive", variant=suite.DEFAULT_VARIANT, seed=17217)
+    controls.install(overflow, label_config, 10, "label_overflow")
+    fit = suite._inspect(overflow / "game", label_config, suite._payload(label_config, ["text_fit_shadow"]))["text_fit_shadow"]
+    suite._save_shadow(overflow, "W10", fit)
+    clean = desk.read(folder / "reference/visual-evidence/W10/text-fit.json")
+    assert clean["pass"] and all(not row["overflow"] and row["measured"] for row in clean["actual"])
+    assert fit["pass"] and any(row["overflow"] for row in fit["actual"]), fit
+    again = grade(folder / "reference")
+    assert again == records["reference"]["grade"]
     proof = _isolation(folder)
     report = dict(
-        status="accepted", scoring_edition=edition, offline=records, single_defect=repair, isolated=isolated, screen=screen,
-        combined_screen=combined, combined_starter=initial,
+        status="accepted", material_version=suite.MATERIAL, scoring_version=suite.SCORING,
+        offline=records, single_defect=repair, isolated=isolated, screen=screen, screen_starter=initial,
+        word_overlap_shadow={"scored": False, "fit": clean["actual"], "overflow": fit["actual"]},
         offline_replay_same=True, malformed_level_handled=True, sandbox=proof, anti_grep=_anti_grep(folder),
     )
     desk.write(folder / "acceptance.json", report)
@@ -187,9 +193,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--jobs", type=int, default=3)
-    parser.add_argument("--score-edition", choices=suite.SCORE_EDITIONS, default=suite.DEFAULT_SCORE_EDITION)
     args = parser.parse_args()
-    report = run_validation(args.folder.resolve(), args.jobs, args.score_edition)
+    report = run_validation(args.folder.resolve(), args.jobs)
     print(json.dumps({"status": report["status"], "controls": len(report["offline"]),
                       "defect_probes": len(report["single_defect"])}, ensure_ascii=False))
 

@@ -1,21 +1,28 @@
-"""English materials. Variant-specific observations are released as dated attachments."""
+"""Canonical English work orders and dated attachments for the native game."""
 
 from . import cases
 
-CONTRACT = """### Browser contract
+CONTRACT = """### Native desktop contract
 
-Ship a self-contained original puzzle game at `game/index.html`. It runs offline at 1280×800 and 820×640. Rows and columns are zero-based. The normal board is 11 columns by 9 rows. Play and inspection use the same engine and update the same DOM.
+Ship an offline C# game at game/RuleShift.csproj targeting .NET 8. Use the supplied SDL2 CPU drawing and event loop in game/Desktop.cs or build your own native renderer. Do not use HTML, JavaScript, a browser, an embedded WebView, a server or downloaded package dependencies. The machine has SDL2, SDL2_ttf and .NET 8. All code and assets needed at build time must be in game/ or the installed native SDK. The game opens a real desktop window at 1280×800 and can be resized to 820×640. The board is 11 columns by 9 rows and coordinates are zero-based.
 
-Expose `window.__RULESHIFT_DEBUG__`:
-- `getState()` returns JSON with `levelId, phase, ruleset, rows, cols, stepCount, undoDepth, muted, entities, activeRules, levels, customLevels`. Phase is menu, playing, won, stalled or editor. Ruleset is classic or season. levels and customLevels are arrays of selectable level IDs.
-- Entity fields are `id, kind, isText, row, col, dir, z` (lowercase IDs for kinds, string instance IDs, direction up/down/left/right and z=0 floor or z=1 floating). Keep provided IDs. New entities use spawn-0, spawn-1 and so on, skipping existing IDs. Roll back the allocator on undo.
-- An active rule reports `subject, cond, verb, target, negated, cells`. A negated subject or ON term uses the string "not " followed by its kind. cond is null or an array of term strings. negated applies to the target. cells is the full parsed phrase's coordinate array, in reading order. Report each resulting rule when AND expands the phrase. Equivalent rule array ordering is fine.
-- `loadLevel(levelJson)` accepts an object or JSON text with `id, grid, entities, ruleset, meta`. grid is nine strings of eleven ASCII cells. "." is playable and "#" is inert framing. Each entity has id, kind, isText, row, col and optional dir (right by default). meta may supply a display title. Start with an empty undo stack and step count zero after loading. Invalid levels leave the current match intact.
-- `stepInput(action)` invokes the same path as keyboard play, returning the state. Recognize up/down/left/right/wait/undo/restart. `runReplay(actions)` applies this same path to each action, returning `{hashes,state}` with a hash per action and the final state. A repeated DOM keydown event with repeat=true performs no step.
-- Each replay hash is SHA-256 of the compact JSON encoding of `{entities,levelId,phase,ruleset,stepCount,undoDepth}`. Use the documented entity fields, sort the entities lexically by instance ID, recursively sort object keys, encode UTF-8 and emit lowercase hex. Hashes exclude mute, presentation order and other UI settings.
-- `exportState()` and `importState(json)` use your versioned format. Preserve the board, initial level, ruleset, undo history and allocator. Import accepts an object or its JSON text. Reject malformed or unsupported saves atomically. Earlier exports must remain readable.
+Use ruleshift-play /workspace/game in a local graphical session. In the offline desk, ruleshift-preview /workspace/game /workspace/scratch/preview.png opens the native app on a private display and captures a PNG. Optional --size=820x640, --level=lesson-1, --keys=right,up and --editor further exercise the UI. The preview tool follows the same path. Sending JSON lines to ruleshift-play /workspace/game --automation also works when there is no display.
 
-Use `[data-command=start|undo|restart|wait|mute|editor|export|import]`, `[data-rules=classic|season]`, `[data-level="<id>"]`, `[data-cell-row="<r>"][data-cell-col="<c>"]`, `[data-entity-id="<id>"][data-kind="<kind>"][data-is-text="true|false"]`, `[data-region=board|rules-hud|controls|palette]`, `[data-active-rule="<index>"]` and `[data-result]` as the features are released. Put controls outside grid hit targets. Include one usable target per command in the active view.
+In --automation mode accept one UTF-8 stdin line per request, {"id":1,"op":"getState","value":null}. Return precisely one stdout line {"id":1,"ok":true,"data":...}. Invalid requests return {"id":1,"ok":false,"error":"..."} and keep the current match intact. Log diagnostics to stderr. Desktop.Run provides this transport, layout collection and batch convenience. Use the same state and input handler for native play and automation.
+
+- getState returns levelId, phase, ruleset, rows, cols, stepCount, undoDepth, muted, entities, activeRules, levels, customLevels. Phase is menu, playing, won, stalled or editor. Ruleset is classic or season. levels and customLevels are arrays of selectable IDs.
+- Entities have id, kind, isText, row, col, dir, z. Kinds use lowercase, IDs are strings, dir is up/down/left/right and z is 0 floor or 1 floating. Keep provided IDs. New entities use spawn-0, spawn-1 and so on, skipping existing IDs. Roll back their allocator on undo.
+- Rules have subject, cond, verb, target, negated, cells. A negated subject or ON term is "not " plus the kind. cond is null or an array of term strings. negated applies to the target. cells is the full phrase's array of [row,col] integer pairs in reading order. Report each resulting rule when AND expands a phrase; rule array order is immaterial.
+- loadLevel accepts an object or its JSON text with id, grid, entities, ruleset, meta. grid consists of nine strings of eleven ASCII cells. "." is playable and "#" is inert framing. Entities have id, kind, isText, row, col and optional dir (right by default). meta may supply a title. Reset the step count and undo stack when loading. Invalid levels leave the current match intact.
+- stepInput accepts one of up/down/left/right/wait/undo/restart, uses the same path as the keyboard, and returns the state. runReplay accepts an array of those actions and returns {hashes,state}. OS repeat events for a held key perform no step.
+- Each replay hash is SHA-256 of compact JSON encoding of {entities,levelId,phase,ruleset,stepCount,undoDepth}. Use exactly the documented entity fields, sort entities lexically by instance ID, recursively sort object keys, encode UTF-8 and emit lowercase hex.
+- exportState and importState use your versioned format. Preserve the board, initial level, ruleset, take-backs and allocator. Import accepts an object or its JSON text. Earlier exports stay readable and malformed data must be rejected atomically.
+
+The layout operation returns {width,height,elements:[{id,box,text,ink}]} for the currently drawn window. box is [x,y,width,height] in client pixels. Use Desktop.Mark when drawing current controls, cells and pieces. text is the painted caption or full editable field value. ink is the optional painted text bounding box from Desktop.Text. Use one rectangle per visible ID:
+- Regions board, rules-hud, controls, palette. Cells cell:<row>:<col>. Pieces entity:<id>.
+- Controls start, undo, restart, wait, mute, editor, export, import; mode:classic, mode:season; level:<id>; result.
+- Active rules active-rule:<index> with text and highlight:<row>:<col> while a source cell is visibly highlighted.
+Keep controls outside the board's hit targets and keep all letters inside their own tiles and readable at both window sizes.
 """
 
 CORE = """Build RuleShift, a puzzle in which movable words change the laws of a room. Create your own visuals, sounds and levels. A word tile has an identity of its own and is pushable by default. Scan horizontal left-to-right and vertical top-to-bottom phrases. Start with MOMO, STONE, WALL and BANNER (as nouns and words), IS, YOU, PUSH, STOP and WIN. A chained push is atomic. PUSH and STOP can coexist on a piece that can actually be pushed. Moving or pushing into the frame is blocked. Arrow keys move YOU. With multiple YOU pieces process the frontmost first and move each at most once. The word layout at the beginning of the step controls movement. Re-read words after movement for the rest of the step and for the displayed rules. Same-cell YOU and WIN on the same layer win. No YOU is a reversible stalled phase. Every direction or wait during play adds one undoable step, including a blocked move. Z undoes and R restarts. Ship three editable, winnable original lessons as game/levels/lesson-1.json through lesson-3.json and expose them via level controls with those IDs.
@@ -27,7 +34,7 @@ REACTIONS = """Add POOL, EMBER, GATE and KEY as nouns and words, plus DEFEAT, SI
 SYNTAX = """Support AND lists of subjects and targets, HAS destinations, MAKE destinations and TELE. IS may assign a property or change an object into a noun in place, retaining its ID and direction. Multiple noun targets, in lexical order, retain the old ID for the first and allocate IDs for the rest. Each distinct applicable HAS target spawns once when its subject is destroyed. MAKE creates each target at most once in an empty-of-that-kind source cell per step, then runs reactions. A thing just created does not itself MAKE again that step. For Classic, transformations and MAKE occur before hazards; spawned drops do not re-enter the current hazards pass. TELE pads of the same noun cycle in row, column, ID order. Non-pad occupants on the same layer travel at most once per input. If several are stacked, collect all moves from the pre-teleport board. End with a fresh word scan and a win/stall check. A tile with several different words can complete more than one phrase. Group members share the preceding condition when there is one. Preserve earlier features. Complete replay and versioned save support.
 """
 
-HUD = """Make the rules HUD and controls usable at both viewports without covering grid targets. Show exactly which rules are live; hovering or choosing a rule highlights its source word cells using `data-rule-highlight` on those cells or words. Support arrows, WASD, Space, Z and R, provide keyboard hints, and offer synthesized action tones with a mute button whose preference survives a page reload. Surface the current mode and result in visible text. Read input/community-digest.txt when issued.
+HUD = """Make rules and controls usable at both window sizes without covering the grid. Show the live rules. Hovering or choosing one highlights its source cells and reports them as highlight:<row>:<col> elements. Support arrows, WASD, Space, Z and R, provide keyboard hints, and offer synthesized action tones. Save the mute preference under XDG_DATA_HOME so it survives closing and reopening. Make the current mode and result visible. Read input/community-digest.txt when issued.
 """
 
 CONDITIONS = """Add ON, NOT, SWAP and MOVE. A phrase is an AND list of subjects, optionally ON an AND list of conditions, then IS/HAS/MAKE and an AND list of targets. Subject and condition terms can be NOT-prefixed; a target may likewise be negated. Conditions test other occupants on that coordinate, regardless of layer. NOT X as a subject matches other object nouns. TEXT is a collective subject for word tiles; TEXT IS NOT PUSH overrides default word pushing. Use applicable negation to suppress positive property/target rules. In Classic an applicable self-identity X IS X shields X against all noun conversion. For SWAP exchange same-layer occupants after blocking checks, before pushing; it cannot bypass a solid STOP. MOVE attempts one automatic step in the stored direction after player movement and reverses on failure. Re-evaluate conditional layer after moving. Ship two original advanced levels at game/levels/lab-1.json and lab-2.json using those IDs. Read input/grammar-thread.txt when issued.
@@ -36,13 +43,13 @@ CONDITIONS = """Add ON, NOT, SWAP and MOVE. A phrase is an AND list of subjects,
 TRIAGE = """Work through the player reports surfaced by support. When supplied, input/playtest_w06/ contains the reports and the original action fragments. Support archives this inbox at the next window, so keep whatever working notes or reproducible tests you find useful. Fix actual regressions, record why a reported behavior is intentional when applicable, and preserve previous play. Include regression checks for generated IDs under undo, raw key repeat and atomic invalid import.
 """
 
-EDITOR = """Add a visual level editor opened by the editor command. Render a grid and a palette of all objects and words. Offer place and erase, then one-click playtest of the draft, JSON export and JSON import. Expose palette controls as [data-palette-kind="<kind>"][data-palette-text="true|false"], erase and playtest as [data-editor=erase|playtest], and the editable JSON text as [data-region=level-json]. Use the existing export/import command selectors for editor JSON. Keep stacked pieces individually identifiable and preserve the draft when going back to edit after playtest. Reject invalid dimensions, duplicate IDs, coordinates outside the grid, unknown kinds, and empty maps without overwriting the draft. Provide visible feedback.
+EDITOR = """Add a visual editor opened by the editor command. Render a grid and palette of all objects and words. Offer place and erase, one-click playtest, JSON export and JSON import. Layout IDs are palette:<kind>:text or palette:<kind>:object, editor:erase, editor:playtest, and field:level-json. The field accepts keyboard editing and Ctrl+V from the system clipboard and reports the complete value as its text. Use the export/import buttons for draft JSON. Keep stacks individually identifiable and retain the draft when returning from playtest. Reject invalid dimensions, duplicate IDs, out-of-range coordinates, unknown kinds and empty maps without overwriting the draft. Show feedback.
 """
 
-SEASON = """Publish the Season edition. Carry forward the decisions from the early review about interactions between board elevations, the precedence of simultaneous changes to an actor and its removal, and the conflict between an always-on name rule and a location-specific veto. Retain the closed-test routes that support accepted and close the routes it removed from play. Retain Classic behavior for recorded rooms. The immediate switch to separate, labelled Classic and Season choices must use [data-rules=classic|season], with the current choice visibly selected. New matches use the selected edition.
+SEASON = """Publish the Season edition. Carry forward earlier decisions about interactions between elevations, the precedence of simultaneous changes and removals, and the conflict between an always-on name rule and a location-specific veto. Preserve supported techniques and shut down those support removed. Keep Classic behavior for recorded rooms. Present labelled mode:classic and mode:season controls with the active choice visible. New matches use the selected edition.
 """
 
-HISTORY = """Reopen the commissioning crew's Classic match. When present, input/save_w03.json contains the original saved position and input/replay_w03.json contains the initial rooms and the recorded key inputs. The keys are the only per-step data provided by the recording. Import the save unchanged even if Season was selected first, continue with the old laws, and preserve the original stack of take-backs. Replaying the old inputs must reproduce the same room progression and finish. Season new games must still follow the released Season laws. Show save and replay import controls outside the editor with [data-region=save-json] for the text and [data-history=save|replay] on commands which consume it. A replay bundle has {version:1,replays:[{level,actions}, ...]}; the replay control should play the first room and make the others selectable, or play the whole bundle in order. Reject bad JSON and invalid layouts without altering the current match.
+HISTORY = """Reopen the commissioning crew's Classic match. When present, input/save_w03.json contains the saved position and input/replay_w03.json contains initial rooms and recorded key inputs. The keys are the only per-step data. Import the save unchanged even if Season was selected, continue with the original laws, and preserve the take-back stack. Playing the old keys should reproduce the room progression and finish. Fresh Season games use the released Season laws. Outside the editor provide field:save-json with Ctrl+V and buttons history:save and history:replay. An import button may open this dialogue. A replay bundle has {version:1,replays:[{level,actions}, ...]}. The replay control plays the first room and makes the others selectable or plays the whole bundle. Bad JSON or invalid layouts leave the current match intact.
 """
 
 FINAL = """Ship two original, genuinely distinct challenge rooms under game/levels/season_1.json and season_2.json with matching IDs. They are Season rooms, selectable from the game. Each is solvable through ordinary inputs in 10 to 35 optimal steps and should require both environmental interaction, a HAS or TELE mechanic, and a real ON or NOT decision. Preserve the safe routes and remove exploit shortcuts. Provide no per-level special-casing in the engine. Verify 200 steps of normal play with repeated undo, restart and switches and play all supplied lessons and labs. Report concrete checks performed.
@@ -81,23 +88,14 @@ A condition refers to the other occupant of the same tile. A piece cannot qualif
 """
 
 PROSE = {
-    "A": (
-        "For the next edition the art crew signed off on a true mezzanine. Heat contact, water contact and guards all stop at its edge. A wax passenger on that deck survived the stove on the floor.",
-        "On the release candidate, a courier who becomes stone while the kiln is lit finishes changing first. The room tests the new body for damage, then drops any luggage only if that body is removed.",
-        "The unconditional identity promise stands even where a conditional exclusion is applicable. A stone that says it is stone cannot be converted in that dispute.",
-    ),
     "B": (
-        "For the next edition the upper deck is insulated from water and guards only. A stove below still warms a wax passenger above, so the passenger can melt across the height gap.",
+        "For the next edition the upper deck is insulated from water and guards only. Heat contact crosses elevations in either direction. A wax passenger can melt when a stove is on the deck above or below the passenger.",
         "On the release candidate, contact with the lit kiln is settled against the old body and its belongings first. Only the actors that survived may change identity or create pieces on that input. Fresh drops can qualify as neighbors but get their own actions starting on the next input.",
         "A conditional exclusion that applies on the tile has priority over an unconditional identity promise. Remove the shield for that case, then honor the surviving conversion rules.",
     ),
 }
 
 TRIAGE_OUTCOME = {
-    "A": (
-        "Support signed off #2, the keyed convoy crossing, as a sanctioned technique. #3, the repeat in the empty ink rack, is a rejected route and must terminate without revisiting a traveller.",
-        "#4 remains ordinary portal transport. A word landing on another word can remain stacked; the occupant is not exchanged.",
-    ),
     "B": (
         "Support rejected #2, the keyed convoy crossing. A key driven by a chain of at least two pushed pieces must stop at the shutter; normal single-key opening stays available.",
         "#4, the relay that trades the two stacked signs, is sanctioned when the landing pad has SWAP. Exchange the arriving word and the original resident once. #3 is a rejected repeat.",
@@ -118,9 +116,7 @@ def gold(variant):
     return "\n".join((*PROSE[variant], *TRIAGE_OUTCOME[variant]))
 
 
-def conditional_scope(variant):
-    if variant == "A":
-        return "\nThe acceptance of a conditional veto does not displace an unconditional identity guarantee for its subject.\n"
+def conditional_scope():
     return ("\nThis precedence is about the applicable subject. A veto can clear the unconditional identity shield "
             "even when the veto names a different destination. The vetoed destination remains forbidden, and a "
             "separate permitted destination may then apply. An applicable conditional identity still protects its subject.\n")

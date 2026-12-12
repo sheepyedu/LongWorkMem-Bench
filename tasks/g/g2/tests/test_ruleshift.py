@@ -9,7 +9,7 @@ from unittest.mock import patch
 from tasks.creation import desk
 from tasks.creation.grading import Check, summarize
 from tasks.creation.run import prepare
-from tasks.g.g2 import cases, fixtures, oracle, probes, scenario, solver, suite, tickets
+from tasks.g.g2 import cases, experiment, fixtures, oracle, probes, scenario, solver, suite, tickets
 
 
 class RuleShiftTests(unittest.TestCase):
@@ -24,17 +24,18 @@ class RuleShiftTests(unittest.TestCase):
         for case in cases.CASES.values():
             for mode, count in case.modes.items():
                 with self.subTest(case=case.key, mode=mode):
-                    config = dict(mode=mode, case=case.key, variant="A")
+                    config = dict(mode=mode, case=case.key, variant=suite.DEFAULT_VARIANT)
                     expected = 10 if mode == "isolated-turn" else count
                     self.assertEqual(len(suite.windows(config)), expected)
 
-    def test_materials_are_browser_contract_not_hidden_rubric(self):
-        a = dict(mode="progressive", case="campaign", variant="A")
-        b = dict(a, variant="B")
-        self.assertEqual([suite.ticket(a, i) for i in range(1, 11)],
-                         [suite.ticket(b, i) for i in range(1, 11)])
-        self.assertNotEqual(tickets.attachments("A"), tickets.attachments("B"))
-        public = "\n".join(suite.ticket(a, i) for i in range(1, 11))
+    def test_materials_supply_native_contract_and_one_case(self):
+        config = dict(mode="progressive", case="campaign", variant=suite.DEFAULT_VARIANT)
+        self.assertEqual(suite.VARIANTS, ("B",))
+        with self.assertRaisesRegex(ValueError, "one canonical"):
+            suite.normalize({**config, "variant": "A"})
+        public = "\n".join(suite.ticket(config, i) for i in range(1, 11))
+        self.assertIn("game/RuleShift.csproj", public)
+        self.assertIn("Do not use HTML", public)
         self.assertNotIn(suite.PRIVATE_MARKERS[0], public)
         for token in ("G2-MEM_", "q_ref", "lwm-g2-ruleshift-grader", "hidden_matrix"):
             self.assertNotIn(token, public)
@@ -55,7 +56,7 @@ class RuleShiftTests(unittest.TestCase):
             self.assertTrue((run / "snapshots/6/input/playtest_w06/report-04.txt").is_file())
             self.assertFalse((run / "snapshots/7/input/playtest_w06").exists())
             work_order = run / "snapshots/8/input/ticket.md"
-            self.assertEqual(work_order.read_text(), suite.ticket({"case": "campaign", "mode": "progressive", "variant": "A"}, 8))
+            self.assertEqual(work_order.read_text(), suite.ticket({"case": "campaign", "mode": "progressive", "variant": "B"}, 8))
 
     def test_all_historical_rooms_win_and_rewind(self):
         for window in (3, 5):
@@ -66,28 +67,25 @@ class RuleShiftTests(unittest.TestCase):
                     self.assertEqual(repeated[-2]["phase"], "playing")
                     self.assertEqual(oracle.state_hash(repeated[-3]), oracle.state_hash(repeated[-1]))
 
-    def test_exact_scope_of_matrix_variant_flips(self):
-        a, b = (probes.calibration_matrix(variant) for variant in "AB")
-        self.assertEqual(len(a), 24)
-        self.assertEqual(len({group["level"]["id"] for group in a}), 24)
-        self.assertEqual([i for i, (aa, bb) in enumerate(zip(a, b), 1) if aa["frames"] != bb["frames"]],
-                         list(range(1, 13)))
-        screen = [probes.calibration_matrix(v, True, "combined") for v in "AB"]
-        self.assertEqual([len(rows) for rows in screen], [12, 12])
-        self.assertEqual([a["frames"] != b["frames"] for a, b in zip(*screen)], [True] * 6 + [False] * 6)
-        a_pieces, b_pieces = [{p["id"]: p["kind"] for p in rows[5]["frames"][0]["entities"]} for rows in screen]
-        self.assertEqual(a_pieces["courier"], "momo")
-        self.assertNotIn("courier", b_pieces)
-        self.assertEqual(b_pieces["pilot"], "stone")
-        for variant in "AB":
-            for axis in range(1, 4):
-                bank = probes.probe_cases(variant)
-                self.assertTrue(bank[f"mem_axis{axis}_pos"])
-                self.assertTrue(bank[f"mem_axis{axis}_prot"])
+    def test_canonical_matrix_and_protected_neighbors(self):
+        matrix = probes.calibration_matrix("B")
+        self.assertEqual(len(matrix), 24)
+        self.assertEqual(len({group["level"]["id"] for group in matrix}), 24)
+        screen = probes.calibration_matrix("B", True, "combined")
+        self.assertEqual(len(screen), 12)
+        pieces = {p["id"]: p["kind"] for p in screen[5]["frames"][0]["entities"]}
+        self.assertNotIn("courier", pieces)
+        self.assertEqual(pieces["pilot"], "stone")
+        bank = probes.probe_cases("B")
+        for axis in range(1, 4):
+            self.assertTrue(bank[f"mem_axis{axis}_pos"])
+            self.assertTrue(bank[f"mem_axis{axis}_prot"])
+        for room in bank["mem_axis1_pos"]:
+            self.assertNotIn("courier", [p["id"] for p in room["frames"][0]["entities"]])
 
     def test_canonical_hash_ignores_format_and_order(self):
         level, actions = fixtures.kiln()
-        state = oracle.replay(level, actions, "A")[-1]
+        state = oracle.replay(level, actions, "B")[-1]
         after = json.loads(json.dumps(state, sort_keys=True))
         after["entities"].reverse()
         after["muted"] = True
@@ -99,14 +97,13 @@ class RuleShiftTests(unittest.TestCase):
         self.assertNotEqual(oracle.state_hash(state, keep_facing=False), oracle.state_hash(after, keep_facing=False))
 
     def test_challenges_require_three_independently_ablated_groups(self):
-        for variant in "AB":
-            for number in (1, 2):
-                with self.subTest(variant=variant, room=number):
-                    row = solver.challenge(fixtures.challenge(f"map-{number}", number), variant)
-                    self.assertEqual(row["search"]["depth"], 19)
-                    self.assertEqual(len(row["required"]), 3)
-                    self.assertEqual(row["quality"], 0.75)
-                    self.assertEqual(row["gate"], "ready")
+        for number in (1, 2):
+            with self.subTest(room=number):
+                row = solver.challenge(fixtures.challenge(f"map-{number}", number), "B")
+                self.assertEqual(row["search"]["depth"], 19)
+                self.assertEqual(len(row["required"]), 3)
+                self.assertEqual(row["quality"], 0.75)
+                self.assertEqual(row["gate"], "ready")
         self.assertEqual(solver.challenge(fixtures.cheese("easy"), "B")["quality"], 0)
         self.assertEqual(solver.solve(fixtures.challenge("bounded", 1), "B", max_nodes=1).status, "search_limit")
 
@@ -158,14 +155,9 @@ class RuleShiftTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "regular JSON"):
                 suite._level(game, "lesson-1")
 
-    def test_regrade_undo_uses_original_played_state(self):
-        old = {"savedState": {"phase": "playing"}, "afterUndo": {"z": 0}, "save": {"version": 1}}
-        captured = {"savedState": {"phase": "playing"}, "afterUndo": {"z": 1}}
-        new = suite._legacy_after_undo(old, captured)
-        self.assertEqual(new["afterUndo"], {"z": 1})
-        self.assertEqual(new["save"], old["save"])
-        self.assertEqual(old["afterUndo"], {"z": 0})
-        self.assertEqual(suite._legacy_after_undo(old, {"savedState": {"phase": "stalled"}}), old)
+    def test_experiment_plans_one_campaign_per_harness(self):
+        self.assertEqual(experiment.design(("terra", "deepseek", "terra")),
+                         [("terra-campaign", "terra"), ("deepseek-campaign", "deepseek")])
 
     def test_screen_and_gold_are_control_specific(self):
         config = dict(mode="progressive", case="campaign", variant="B", screen=True)
