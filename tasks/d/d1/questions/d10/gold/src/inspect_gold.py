@@ -5,7 +5,10 @@ from mathutils.bvhtree import BVHTree
 from mathutils import Vector
 from mathutils.kdtree import KDTree
 from pathlib import Path
-from itertools import combinations
+import sys
+
+sys.path.insert(0, str(Path(__file__).parent))
+from joins import components, inspect
 
 
 def geom(o, dg):
@@ -96,12 +99,21 @@ props = tree(
     for o in bpy.context.scene.objects
     if o.type == "MESH" and not o.name.startswith(("CAT-", "Salon "))
 )
+fixtures = {}
+for o in bpy.context.scene.objects:
+    if o.type == "MESH" and not o.name.startswith("CAT-"):
+        for index, piece in components(*geom(o, dg)):
+            fixtures[o.name + "#" + str(index)] = piece
+info["fixtures"] = dict(shells=len(fixtures), gaps_mm=inspect(fixtures))
 for k, data in cats.items():
+    pieces = {}
     issues = []
     n = 0
     paws = {}
     details = {}
     for name, (pts, f) in data.items():
+        for index, piece in components(pts, f):
+            pieces[name + "#" + str(index)] = piece
         o = bpy.data.objects[name]
         assert not o.hide_render
         count, flags = shells(o, pts, f)
@@ -122,6 +134,7 @@ for k, data in cats.items():
         lowest_mm=round(1000 * min(v.z for pts, _ in data.values() for v in pts), 5),
         shells=n,
         prop_intersections=len(whole[k].overlap(props)),
+        gaps_mm=inspect(pieces),
         issues=issues,
         yaw_from_eyes_deg=turns(data),
         meshes=len(data),

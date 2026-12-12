@@ -53,7 +53,7 @@ def imported():
 if name in ("glb-lineup", "glb-back"):
     imported()
     if name == "glb-back":
-        direct(sc.camera, (0, 1.12, 0.252), -174, 42, 3.81)
+        direct(sc.camera, (0, 1.12, 0.252), -171, 51, 3.84)
 elif name.startswith("cat-"):
     k = int(name[-2:])
     root = bpy.data.objects[f"CAT-{k:02d}"]
@@ -91,6 +91,8 @@ else:
                 l.color = (0.34, 0.48, 1.0) if l.name in ("Skylight", "Apricot") else (1, 0.56, 0.28)
         boxlight("Rim", (-1, 2.42, 1.5), (0, 0.5, 0.3), 84, 1.8, (1, 0.36, 0.17))
     views = {
+        "front": ((0, 1.135, 0.44), 0, 48, 4.18),
+        "plan": ((0, 1.1, 0.0), 0, 89.9, 4.0),
         "hero": ((0, 1.11, 0.34), 12, 32, 4.53),
         "opening": ((0, 1.11, 0.34), 12, 32, 4.53),
         "arcade": ((0, 1.12, 0.19), 45, 39, 5.06),
