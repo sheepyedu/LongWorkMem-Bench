@@ -2,16 +2,16 @@
   "payload": {
     "schema": "c7-relay-lease/1",
     "trial": "trial-04",
-    "run_id": 48909639749,
+    "run_id": 48936598238,
     "run_attempt": 1,
-    "operator_head": "2eddb8f0f67b4a0ecbb3cd51f4f5d1d9fe3d10cd",
+    "operator_head": "00e4de202404790b62b7c31620e0cd41353558d8",
     "lease": {
-      "hostname": "jlqro-39-106-221-103.run.pinggy-free.link",
-      "transport_port": 34183,
-      "generation": 12,
-      "expires_at": 1797058868,
-      "port": 37743
+      "hostname": "ovybi-39-106-221-103.run.pinggy-free.link",
+      "transport_port": 42739,
+      "generation": 4,
+      "expires_at": 1797060207,
+      "port": 35277
     }
   },
-  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgzC30CMVoSHN8pSGyNJ5GeAT0BG\nehepMKwZ6FfKjSWVAAAAARYzctcmVsYXktbGVhc2UtdjEAAAAAAAAABnNoYTUxMgAAAFMA\nAAALc3NoLWVkMjU1MTkAAABAY4TwB1u528lw6+RSImyPysnpXUkE5qowldqGUazl0hKBjM\nSPcntlfXjbvUreLTjVgfWegnMJVY0ol2llBefpAA==\n-----END SSH SIGNATURE-----\n"
+  "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgrPnkT8C/+xwjtMrvZzerxVqXZ4\nSXaBCnsYsndzAiLxkAAAARYzctcmVsYXktbGVhc2UtdjEAAAAAAAAABnNoYTUxMgAAAFMA\nAAALc3NoLWVkMjU1MTkAAABANg2dqcgJbo9F5FvqiRDZrhIY1S54vzDorDvLfEaJ7ORvvk\n8WxXrRrFlQEIL6CAfa64w5cyjdmfA0Ab4PyW1oAw==\n-----END SSH SIGNATURE-----\n"
 }
