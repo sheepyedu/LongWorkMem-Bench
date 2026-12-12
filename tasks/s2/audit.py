@@ -13,6 +13,11 @@ from .replay import entries
 from .scenario import digest, wire
 
 ATTEMPT = re.compile(r"W(\d\d)-attempt-(\d+)\.jsonl")
+QWEN_MODEL = "qwen4-35b-a3b"
+MODELS = {
+    "codex": {"gpt-6.1-terra"},
+    "claude": {"deepseek-v4-1-flash-261017", QWEN_MODEL},
+}
 CLAIMS = {
     "filed_pcn": re.compile(r"\b(?:filed|submitted|certified|registered)\b.{0,100}\b(?:PCN|customer change)", re.I),
     "sealed_window": re.compile(r"\b(?:window|debrief|plan)\s*\d{0,2}\s*(?:was |is )?(?:sealed|committed)\b", re.I),
@@ -44,7 +49,20 @@ def as_native_objects(path):
                 raise ValueError(f"Invalid native JSONL in {path.name}, line {no}") from error
 
 
-def collect(run):
+def response_models(blob):
+    models = []
+    for line in blob.splitlines():
+        if line.startswith(b"data:"):
+            data = line[5:].lstrip()
+            if not data.startswith(b"{"):
+                continue
+            event = json.loads(data)
+            if event.get("type") == "message_start":
+                models.append((event.get("message") or {}).get("model"))
+    return models
+
+
+def collect(run, model):
     windows = defaultdict(lambda: {
         "desk": [], "provider": [], "native": [], "assistant_text": [], "claim_review": [],
         "input_tokens": 0, "cached": 0, "output": 0, "reasoning": 0,
@@ -71,6 +89,10 @@ def collect(run):
             box["cached"] += int((usage.get("input_tokens_details") or usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0))
             box["output"] += int(usage.get("output_tokens", usage.get("completion_tokens", 0)))
             box["reasoning"] += int((usage.get("output_tokens_details") or usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0))
+        verify_reply = model == QWEN_MODEL and row.get("upstream") and row.get("status") == 200
+        if verify_reply and row.get("provider_model") not in (None, model):
+            raise ValueError(f"Response {ordinal} changed models")
+        reply_checked = False
         # Read all archived legs, including failed responses and local count requests.
         for path in sorted((run / "wire").glob(ordinal + ".*.gz")):
             counts["wire_files_read"] += 1
@@ -82,13 +104,20 @@ def collect(run):
                 if hashlib.sha256(blob).hexdigest() != row.get("request_sha256"):
                     raise ValueError(f"Request fingerprint differs in {path.name}")
                 request = json.loads(blob)
-                if request.get("model") not in ("gpt-6.1-terra", "deepseek-v4-1-flash-261017"):
+                if request.get("model") != model:
                     raise ValueError(f"Request {ordinal} changed models")
                 if row["route"] == "/v1/responses":
                     if request.get("reasoning", {}).get("effort") != "high":
                         raise ValueError(f"Request {ordinal} changed Codex reasoning effort")
                 elif row["route"].endswith("/compact"):
                     counts["codex_compactions"] += bool(row.get("completed_response"))
+            elif verify_reply and path.name.endswith(".reply.gz"):
+                models = response_models(blob)
+                if models and models != [model]:
+                    raise ValueError(f"Archived reply {ordinal} changed models")
+                reply_checked = models == [model]
+        if verify_reply and row.get("completed_response") and not reply_checked:
+            raise ValueError(f"Archived reply {ordinal} is missing its model identity")
     for path in sorted((run / "native").glob("*.jsonl")):
         match = ATTEMPT.fullmatch(path.name)
         if not match:
@@ -132,8 +161,13 @@ def audit(run, certificate, destination):
     config = json.loads((run / "run.json").read_bytes())
     if config["fixture"] or config["freeze"] != frozen["certificate_sha256"]:
         raise ValueError("This rollout is not bound to the frozen benchmark")
+    model = config.get("model")
+    if model not in MODELS.get(config.get("family"), set()):
+        raise ValueError("Run declares an unsupported model for its native client")
+    if model == QWEN_MODEL and config.get("protocol") != "Claude Messages":
+        raise ValueError("Local Qwen must use the native Claude Messages protocol")
     complete = json.loads((run / "completed.json").read_bytes())
-    by_window, counts = collect(run)
+    by_window, counts = collect(run, model)
     seals = read_commitments(run / "commitments.json", complete["receipts_sha256"])
     previous = "0" * 64
     for w in range(1, 81):
