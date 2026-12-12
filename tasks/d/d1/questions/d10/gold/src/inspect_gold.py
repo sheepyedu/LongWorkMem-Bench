@@ -6,6 +6,7 @@ from mathutils import Vector
 from mathutils.kdtree import KDTree
 from pathlib import Path
 import sys
+from itertools import combinations
 
 sys.path.insert(0, str(Path(__file__).parent))
 from joins import components, inspect
