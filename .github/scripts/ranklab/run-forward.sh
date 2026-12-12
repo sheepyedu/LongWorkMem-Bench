@@ -10,7 +10,7 @@ stage=relay
 lease_pid=
 heartbeat_pid=
 write_receipts() {
-  python3 - "$tmp" "$stage" "$C7_TRIAL_ID" <<'PY'
+  python3 -I - "$tmp" "$stage" "$C7_TRIAL_ID" "$(dirname "${BASH_SOURCE[0]}")" <<'PY'
 import json, math, re, sys
 from pathlib import Path
 root=Path(sys.argv[1]); stage=sys.argv[2]; trial=sys.argv[3]; partial=[]
@@ -20,6 +20,7 @@ root.mkdir(mode=0o700, parents=True, exist_ok=True)
 out={'trial':trial,'status':'failed','stage_code':stage if stage in {'relay','probe','trial','receipt'} else 'unknown'}
 try:
     result=json.loads((root/'trial/result.json').read_text())
+    if not isinstance(result, dict): raise ValueError('invalid result')
     candidate=result.get('partial_seal_sha256',[])
     if isinstance(candidate,list) and len(candidate)<=5 and all(isinstance(x,str) and re.fullmatch(r'[0-9a-f]{64}',x) for x in candidate):partial=candidate
     code=result.get('stage_code')
@@ -39,7 +40,13 @@ try:
             and valid_hashes(seals,5) and valid_hashes(scores,35)):
             out={'trial':trial,'status':'complete','stage_code':'complete','total':total,
                  'seal_sha256':seals,'score_row_sha256':scores,'context_assertion':context}
-except (OSError,ValueError,TypeError):pass
+except (OSError, ValueError, TypeError):
+    # The receipt-only step starts a new shell after a hosted cancellation.
+    # Recover evidence from the worker without inferring a score.
+    if (root / 'trial/private').is_dir():
+        sys.path.insert(0, str(Path(sys.argv[4]).resolve()))
+        from trial import interrupted_trial
+        out['stage_code'], partial = interrupted_trial(root / 'trial')
 (root/'receipt.json').write_text(json.dumps(out)+'\n')
 (root/'partial.json').write_text(json.dumps({'trial':trial,'sealed_stages':len(partial),'seal_sha256':partial})+'\n')
 print('RankLab outcome',out['status'],'stage',out['stage_code'])

@@ -1,4 +1,5 @@
 """Validate safe C7 receipt recovery without starting a model or relay."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -8,13 +9,15 @@ import unittest
 
 
 class ReceiptTests(unittest.TestCase):
-    def recover(self, trial, result=None):
+    def recover(self, trial, result=None, prepare=None):
         with TemporaryDirectory() as temporary:
             root = Path(temporary)
             files = root / "lwm-ranklab"
             if result is not None:
                 (files / "trial").mkdir(parents=True)
                 (files / "trial" / "result.json").write_text(json.dumps(result))
+            if prepare:
+                prepare(files / "trial")
             process = subprocess.run(
                 ["bash", str(Path(__file__).with_name("run-forward.sh")), "--receipt-only"],
                 env={**os.environ, "GITHUB_WORKSPACE": str(root), "RUNNER_TEMP": str(root), "C7_TRIAL_ID": trial},
@@ -61,3 +64,39 @@ class ReceiptTests(unittest.TestCase):
         process, _, _ = self.recover("trial-05")
         self.assertNotEqual(process.returncode, 0)
         self.assertIn("Unsupported C7 retry identity", process.stderr)
+
+    def test_interrupted_trial_recovers_only_the_verified_prefix(self):
+        first = hashlib.sha256(b"snapshot").hexdigest()
+
+        def prepare(root):
+            (root / "private").mkdir(parents=True)
+            (root / "private/progress-phase.json").write_text(json.dumps({"phase": "trial"}))
+            snapshots = root / "run/snapshots"
+            snapshots.mkdir(parents=True)
+            (root / "run/manifest.json").write_text(json.dumps({
+                "turns": [{"stage": n, "sha256": first} for n in range(1, 4)]
+            }))
+            (snapshots / "r1.tar.gz").write_bytes(b"snapshot")
+            (snapshots / "r3.tar.gz").write_bytes(b"snapshot")
+
+        process, receipt, partial = self.recover("trial-04", prepare=prepare)
+        self.assertEqual(process.returncode, 0, process.stderr)
+        self.assertEqual(receipt, {"trial": "trial-04", "status": "failed", "stage_code": "trial"})
+        self.assertEqual(partial, {"trial": "trial-04", "sealed_stages": 1, "seal_sha256": [first]})
+
+    def test_invalid_phase_and_truncated_result_never_expose_private_fields(self):
+        def prepare(root):
+            (root / "private").mkdir(parents=True)
+            (root / "private/progress-phase.json").write_text(json.dumps({"phase": "private text"}))
+            (root / "result.json").write_text('{"status": "complete",')
+
+        process, receipt, partial = self.recover("trial-04", prepare=prepare)
+        self.assertEqual(process.returncode, 0, process.stderr)
+        self.assertEqual(receipt, {"trial": "trial-04", "status": "failed", "stage_code": "trial"})
+        self.assertEqual(partial["sealed_stages"], 0)
+        self.assertNotIn("private text", process.stdout + process.stderr)
+
+    def test_early_relay_failure_keeps_its_stage(self):
+        process, receipt, _ = self.recover("trial-04")
+        self.assertEqual(process.returncode, 0, process.stderr)
+        self.assertEqual(receipt["stage_code"], "relay")

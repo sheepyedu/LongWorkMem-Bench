@@ -42,15 +42,32 @@ def failure_code(root, stage):
 
 def partial_seals(root):
     """Report only checkpoint hashes verified against the closed snapshots."""
+    seals = []
     try:
-        manifest=json.loads((root/'run/manifest.json').read_text());seals=[]
+        manifest=json.loads((root/'run/manifest.json').read_text())
         for index,turn in enumerate(manifest['turns'],1):
-            if index>5 or turn['stage']!=index:break
+            if index>5 or type(turn['stage']) is not int or turn['stage']!=index:break
             actual=digest(root/'run'/'snapshots'/f'r{index}.tar.gz')
             if turn['sha256']!=actual:break
             seals.append(actual)
-        return seals
-    except (OSError,ValueError,TypeError,KeyError):return []
+    except (OSError, ValueError, TypeError, KeyError):
+        # A missing later snapshot must not discard the verified prefix.
+        pass
+    return seals
+
+
+def interrupted_trial(root):
+    """Return only diagnostic evidence when cancellation preceded result.json."""
+    stage = 'trial'
+    try:
+        phase = json.loads((root / 'private/progress-phase.json').read_text())['phase']
+        if phase in {'preflight', 'build_runtime', 'build_participant', 'trial', 'rebuild',
+                     'calibration', 'grade', 'scores', 'recompute', 'collect'}:
+            stage = phase
+    except (OSError, ValueError, TypeError, KeyError):
+        pass
+    return stage, partial_seals(root)
+
 
 def collect(root):
     run = root / 'run'; work = root / 'evaluation'
