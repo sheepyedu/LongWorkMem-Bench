@@ -301,6 +301,7 @@ class ArchiveRegression(unittest.TestCase):
             desk.write(extra / "replay_w03.json", header | dict(seed=3))
             self.assertFalse(flights.legacy(c, root, 3, supplement=extra))
 
+
 class VisualFixtures(unittest.TestCase):
     def test_all_scene_ids_are_unique(self):
         from unittest.mock import Mock
@@ -313,3 +314,13 @@ class VisualFixtures(unittest.TestCase):
         ids = [item["id"] for key in ("enemyBullets", "lasers") for item in fields[key]]
         self.assertEqual(len(ids), 5)
         self.assertEqual(len(set(ids)), len(ids))
+
+
+class MarathonRegression(unittest.TestCase):
+    def test_sector_change(self):
+        from .. import flights
+
+        self.assertTrue(flights.flight_context(dict(mode="endless", stage=2), 1, "endless"))
+        self.assertFalse(flights.flight_context(dict(mode="endless", stage=4), 1, "endless"))
+        self.assertFalse(flights.flight_context(dict(mode="campaign", stage=2), 1, "campaign"))
+        self.assertFalse(flights.flight_context(dict(mode="campaign", stage=2), 2, "endless"))

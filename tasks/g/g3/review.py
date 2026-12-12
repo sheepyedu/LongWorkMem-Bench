@@ -8,7 +8,7 @@ from tasks.creation import desk, grading
 
 from .acceptance import table
 
-REVISION = "thunderwing-score/1.2"
+REVISION = "thunderwing-score/1.3"
 
 
 def review(source, target):

@@ -42,3 +42,7 @@ Only when a round-trippable W03 or W05 recording did not end in a win, take a se
 ### Review 1.2
 
 In 1.0 the warning line and live beam were assigned the same fixture ID. The contract explicitly requires unique entity IDs. A conforming rejection made the W04 visual test unobservable. Give the live beam its own ID in the review, preserving every coordinate, timer, kind and pixel check. The 1.2 comparison includes the 1.1 archival witness.
+
+### Review 1.3
+
+Only campaign stages are standalone. In endless mode, sector rotation during the continuous marathon is valid. Validate the mode and stage domain on every flight, retaining exact stage identity for the campaign. Preserve wave, elite, loadout and advancement requirements, the three pilots and all continuous scoring parameters. Version 1.3 includes 1.1 and 1.2.

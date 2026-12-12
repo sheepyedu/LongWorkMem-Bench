@@ -198,6 +198,12 @@ def legacy(c, folder, index, *, supplement=None):
     return legacy(c, supplement, index)
 
 
+def flight_context(s, stage, mode):
+    # Campaign stages are standalone. A marathon may rotate through the three
+    # sectors without leaving the same run, and equipment must still carry over.
+    return s["mode"] == mode and s["stage"] in (1, 2, 3) and (mode == "endless" or s["stage"] == stage)
+
+
 def tour(c, stage=1, mode="campaign", kit=None, seed=17217, graze=False, ruleset="season"):
     s = c.start(stage=stage, mode=mode, kit=kit, seed=seed, ruleset=ruleset)
     seen = set()
@@ -218,7 +224,7 @@ def tour(c, stage=1, mode="campaign", kit=None, seed=17217, graze=False, ruleset
         s = c.step(step, keys)
         if s["frame"] <= before or s["frame"] > before + step:
             raise Fault("bad flight clock")
-        if s["stage"] != stage or s["mode"] != mode:
+        if not flight_context(s, stage, mode):
             raise Fault("flight context changed")
         if s["player"].get("loadout") != (kit or DEFAULT):
             raise Fault("equipment replaced")
