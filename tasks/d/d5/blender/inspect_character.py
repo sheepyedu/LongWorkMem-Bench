@@ -129,6 +129,34 @@ def trim_support(data, v, ids, index):
     )
 
 
+def wrap_bounds(bm, world):
+    """Measure the chest garment without detached arm or knee accessories."""
+    seen = set()
+    garment = []
+    for start in bm.verts:
+        if start in seen:
+            continue
+        todo = [start]
+        seen.add(start)
+        points = []
+        while todo:
+            v = todo.pop()
+            points.append(tuple(world @ v.co))
+            for edge in v.link_edges:
+                other = edge.other_vert(v)
+                if other not in seen:
+                    seen.add(other)
+                    todo.append(other)
+        pts = np.asarray(points)
+        lo, hi = pts.min(0), pts.max(0)
+        if lo[0] < 0.035 and hi[0] > -0.035 and hi[2] > 0.85 and lo[2] < 1.21:
+            garment.append(pts)
+    if not garment:
+        return None
+    pts = np.concatenate(garment)
+    return dict(lo=pts.min(0).tolist(), hi=pts.max(0).tolist())
+
+
 def mesh(o):
     ev = o.evaluated_get(b.context.evaluated_depsgraph_get())
     data = ev.data
@@ -141,6 +169,7 @@ def mesh(o):
         and all(x.is_manifold for x in bm.verts)
     )
     volume = bm.calc_volume(signed=True) * ev.matrix_world.determinant()
+    wrap = wrap_bounds(bm, ev.matrix_world) if o.name == prefix + "inner" else None
     bm.free()
     uv = data.uv_layers.active
     valid = 0
@@ -187,6 +216,7 @@ def mesh(o):
             if len(half):
                 peaks.append(float(half[:, 2].max()))
     return dict(
+        wrap=wrap,
         peaks=peaks,
         lo=v.min(0).tolist(),
         hi=v.max(0).tolist(),
@@ -294,7 +324,10 @@ def overlap(a, c):
 def skeleton():
     if not rig:
         return {}
-    bones = {canon(p.name): p for p in rig.pose.bones if p.bone.use_deform}
+    deform = [p for p in rig.pose.bones if p.bone.use_deform]
+    bones = {canon(p.name): p for p in deform}
+    if len(bones) != len(deform):
+        return {}
     rest = {
         k: np.array(rig.matrix_world @ v.bone.matrix_local).tolist()
         for k, v in bones.items()
@@ -309,6 +342,7 @@ def skeleton():
     if glb:
         return result
     deforms = {}
+    result["stretch"] = {}
     for name in ("head", "upper_arm_l", "upper_arm_r", "upper_leg_l", "upper_leg_r"):
         p = bones.get(name)
         o = roles.get("head" if name == "head" else "body")
@@ -330,7 +364,12 @@ def skeleton():
             def lengths(v):
                 return np.linalg.norm(v[edges[:, 0]] - v[edges[:, 1]], axis=1)
 
-            if len(edges) and (lengths(after) - lengths(before)).max() > 0.04:
+            extension = lengths(after) - lengths(before) if len(edges) else np.zeros(1)
+            result["stretch"][name] = [
+                int((extension > 0.04).sum()),
+                float(extension.max()),
+            ]
+            if extension.max() > 0.04:
                 result["torn"] = True
         deforms[name] = [int((d > 0.001).sum()), float(d.max())]
         p.matrix_basis = basis

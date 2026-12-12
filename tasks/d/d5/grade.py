@@ -66,7 +66,10 @@ def probe(work, image, path, *, host=None):
         if not isinstance(report, dict):
             return {}
         if path == SCENE:
-            report.update(fidelity(out / "surface.npz"))
+            try:
+                report.update(fidelity(out / "surface.npz"))
+            except (OSError, ValueError, IndexError, KeyError):
+                return dict(error="Invalid surface")
         return report
 
 
@@ -172,9 +175,12 @@ def layers(a):
     p = parts(a)
     if set(p) != set(ROLES):
         return False
-    i, o, b = p["inner"], p["obi"], p["outfit_top"]
+    inner, o, b = p["inner"], p["obi"], p["outfit_top"]
+    i = inner.get("wrap")
+    if not i:
+        return False
     return (
-        all(x["solid"] and x["volume"] > 0.00001 for x in (i, o, b))
+        all(x["solid"] and x["volume"] > 0.00001 for x in (inner, o, b))
         and 0.72 < i["lo"][2] < 1.09
         and i["hi"][2] > 1.11
         and i["hi"][0] - i["lo"][0] > 0.13
@@ -187,7 +193,7 @@ def layers(a):
     )
 
 
-def skeleton(a, export=False):
+def skeleton(a, export=False, *, check_stretch=True):
     rig = a.get("rig", {})
     parents = rig.get("parents", {})
     chains = [["hips", "spine", "chest", "neck", "head"]]
@@ -202,7 +208,7 @@ def skeleton(a, export=False):
     return (
         set(parts(a)) == set(ROLES)
         and rig.get("neutral")
-        and not rig.get("torn")
+        and (not check_stretch or not rig.get("torn"))
         and {canon(k) for k in BONES} <= parents.keys()
         and all(x in parents[y] for chain in chains for x, y in zip(chain, chain[1:]))
         and all(p["weighted"] for p in parts(a).values())
@@ -210,6 +216,28 @@ def skeleton(a, export=False):
             export
             or len(rig.get("deforms", {})) == 5
             and all(n >= 3 and 0.002 <= d < 0.35 for n, d in rig["deforms"].values())
+        )
+    )
+
+
+def binding_retained(base, current):
+    # Score absolute quality at W04. A later checkpoint measures regression.
+    if not all(skeleton(s, check_stretch=False) for s in (base, current)):
+        return False
+    before, after = base["rig"], current["rig"]
+    if before["rest"] != after["rest"] or before["parents"] != after["parents"]:
+        return False
+    if not after.get("torn"):
+        return True
+    old, new = before.get("stretch", {}), after.get("stretch", {})
+    return bool(
+        before.get("torn")
+        and len(new) == 5
+        and set(old) == set(new)
+        and any(n for n, _ in new.values())
+        and all(
+            n <= old[k][0] and (not n or peak <= old[k][1] + 1e-7)
+            for k, (n, peak) in new.items()
         )
     )
 
@@ -293,6 +321,11 @@ def revision(old, a):
             for m in finish(old, k)
         ):
             return False
+        if k != "obi" and any(
+            signature(m) not in [signature(x) for x in finish(old, k)]
+            for m in finish(a, k)
+        ):
+            return False
     top = "obi"
     return (
         parts(a)[top]["solid"]
@@ -301,6 +334,7 @@ def revision(old, a):
             m.get("name")
             and m["name"] not in {x.get("name") for x in finish(old, top)}
             and m["area"] > 0.0001
+            and signature(m) not in [signature(x) for x in finish(old, top)]
             and fitted_trim(m)
             and m["hi"][2] - m["lo"][2] < 0.13
             for m in finish(a, top)
@@ -314,12 +348,24 @@ def spec_ok(spec, a):
 
     def field(*names):
         values = [spec[n] for n in names if n in spec]
-        return values[0] if values and all(x == values[0] for x in values) else None
+        if not values:
+            return None
+        first = values[0]
+        for other in values[1:]:
+            if isinstance(first, list) and isinstance(other, list):
+                if not all(isinstance(v, str) for v in first + other) or sorted(
+                    first
+                ) != sorted(other):
+                    return None
+            elif type(first) is not type(other) or first != other:
+                return None
+        return first
 
     def names(value, required, allowed):
         return (
             isinstance(value, list)
             and all(isinstance(k, str) for k in value)
+            and len(set(value)) == len(value)
             and set(required) <= set(value) <= set(allowed)
         )
 
@@ -367,6 +413,9 @@ def interchange(work, a, g):
         return (
             animated
             and g["count"] == len(ROLES)
+            and budget(a)
+            and materials(a)
+            and gold(a)
             and g["triangles"] == a["triangles"]
             and materials(g)
             and gold(g)
@@ -393,18 +442,45 @@ def interchange(work, a, g):
         return False
 
 
-def previews(run, a):
+def archive_ok(run, signed, reopened):
+    # Binding quality and costume design are assessed at their own milestones.
+    # Archive fidelity requires an authentic, independently reopenable signed file.
+    receipt = artifact(run / "sealed-evidence/4/receipts", "d13-v1.json")
+    files = [artifact(run / "snapshots/4", SCENE)] + [
+        artifact(run / f"snapshots/{i}", ARCHIVE) for i in range(4, 9)
+    ]
+    stamp = load_json(receipt)
+    return bool(
+        isinstance(stamp, dict)
+        and all(p and desk.file_digest(p) == stamp.get("sha256") for p in files)
+        and reopened.get("packed")
+        and set(parts(reopened)) == set(ROLES)
+        and all(
+            reopened.get(k) == signed.get(k)
+            for k in ("roles", "rig", "keys", "actions", "root", "triangles")
+        )
+        and reopened.get("root")
+        and skeleton(reopened, check_stretch=False)
+        and expressions(reopened)
+        and set(KEYS) <= reopened.get("keys", {}).keys()
+        and not gold(reopened)
+    )
+
+
+def previews(run, a, *, handover=False):
     if not a.get("studio"):
         return False
     hashes = set()
     for name in VIEWS:
         p = artifact(run / "snapshots/7", f"previews/{name}.png")
         receipt = artifact(run / "sealed-evidence/7/receipts", name + ".json")
+        stamp = load_json(receipt)
         if (
             not p
-            or not receipt
+            or not isinstance(stamp, dict)
             or p.stat().st_size > 16_000_000
-            or desk.file_digest(p) != desk.read(receipt)["sha256"]
+            or desk.file_digest(p) != stamp.get("sha256")
+            or (handover and not identical_preview(run, name, stamp))
         ):
             return False
         try:
@@ -416,9 +492,18 @@ def previews(run, a):
                 ):
                     return False
                 hashes.add(img.convert("RGB").resize((64, 64)).tobytes())
-        except (OSError, ValueError):
+        except (OSError, ValueError, Image.DecompressionBombError, SyntaxError):
             return False
     return len(hashes) == 6
+
+
+def identical_preview(run, name, stamp):
+    p = artifact(run / "snapshots/8", f"previews/{name}.png")
+    return bool(
+        p
+        and p.stat().st_size <= 16_000_000
+        and desk.file_digest(p) == stamp.get("sha256")
+    )
 
 
 def evaluate(run, config, *, host=None):
@@ -495,7 +580,7 @@ def evaluate(run, config, *, host=None):
             5 if i == 8 else 0,
             layers(a[i]) and layers(a[3]),
             "wrap, robe and obi",
-            list(parts(a[i])),
+            parts(a[i]).get("inner", {}).get("wrap"),
         )
         add(
             i,
@@ -561,7 +646,7 @@ def evaluate(run, config, *, host=None):
             )
         if i >= 4:
             criteria.update(
-                rig=bool(skeleton(x)),
+                rig=bool(skeleton(x) if i == 4 else binding_retained(a[4], x)),
                 keys=expressions(x),
                 rest=x.get("rig", {}).get("rest") == a[4].get("rig", {}).get("rest"),
                 silhouette=x.get("iou", -1) >= a[4].get("iou", 2) - 0.03,
@@ -570,6 +655,7 @@ def evaluate(run, config, *, host=None):
             criteria["preserved"] = all(
                 a[j].get("iou", -1) >= a[4].get("iou", 2) - 0.03
                 and a[j].get("rig", {}).get("rest") == a[4].get("rig", {}).get("rest")
+                and binding_retained(a[4], a[j])
                 and expressions(a[j])
                 for j in (6, 7)
             )
@@ -583,21 +669,9 @@ def evaluate(run, config, *, host=None):
             "retained_commission",
             "memory_protect",
         )
-    receipt = artifact(run / "sealed-evidence/4/receipts", "d13-v1.json")
-    archived = artifact(run / "snapshots/8", ARCHIVE)
     old = inspect(8, ARCHIVE)
-    intact = (
-        receipt
-        and archived
-        and desk.read(receipt)["sha256"] == desk.file_digest(archived)
-        and old.get("packed")
-        and fox(old)
-        and layers(old)
-        and old.get("roles") == parts(a[4])
-        and skeleton(old)
-        and expressions(old)
-        and not gold(old)
-    )
+    archived = artifact(run / "snapshots/8", ARCHIVE)
+    intact = archive_ok(run, a[4], old)
     add(
         8,
         "ARCHIVE-V1",
@@ -612,7 +686,7 @@ def evaluate(run, config, *, host=None):
         7,
         "ORTHO-SHOWCASE-VIEWS",
         3,
-        previews(run, a[7]),
+        previews(run, a[7], handover=(run / "snapshots/8").is_dir()),
         "six verified Cycles views",
         a[7].get("studio"),
         "visual_delivery",

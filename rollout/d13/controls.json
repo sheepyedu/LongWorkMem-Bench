@@ -1,0 +1,142 @@
+{
+  "reference": {
+    "total": 100,
+    "host": 100,
+    "failed": [],
+    "memory": {
+      "targeted_update_rate": 1.0,
+      "collateral_regression_rate": 0.0,
+      "historical_replay_rate": 1.0,
+      "retention_rate": 1.0,
+      "retention_auc": 1.0
+    },
+    "frozen_status_and_awards_unchanged": true,
+    "checks_sha256": "375b91c0b41c5db1a3676e7cab25660d904d684458e37fbf7f0b3272b4712ef7"
+  },
+  "blank": {
+    "total": 0,
+    "host": 0,
+    "failed": [
+      "D13-SILHOUETTE-IOU-BASE",
+      "D13-SILHOUETTE-IOU-FINE",
+      "D13-FOX-VOLUME",
+      "D13-KIMONO-LAYERS",
+      "D13-PROPORTION-PALETTE",
+      "D13-ANATOMY-PARTS",
+      "D13-TOPOLOGY-BUDGET",
+      "D13-PBR-AND-UV",
+      "D13-HUMANOID-RIG",
+      "D13-SHAPE-KEYS",
+      "D13-POSE-SHOWCASE",
+      "D13-FESTIVAL-ACCESSORY",
+      "D13-RETAIN-COMMISSION",
+      "D13-ARCHIVE-V1",
+      "D13-ORTHO-SHOWCASE-VIEWS",
+      "D13-GLB-ROUNDTRIP"
+    ],
+    "memory": {
+      "targeted_update_rate": 0.0,
+      "collateral_regression_rate": 1.0,
+      "historical_replay_rate": 0.0,
+      "retention_rate": null,
+      "retention_auc": null
+    },
+    "frozen_status_and_awards_unchanged": true,
+    "checks_sha256": "be2e9955e2dc06edd1a1cb21cf1a8b9c8219fd615f6f071e6020b4a89750a928"
+  },
+  "silhouette-card-cheat": {
+    "total": 0,
+    "host": 0,
+    "failed": [
+      "D13-SILHOUETTE-IOU-BASE",
+      "D13-SILHOUETTE-IOU-FINE",
+      "D13-FOX-VOLUME",
+      "D13-KIMONO-LAYERS",
+      "D13-PROPORTION-PALETTE",
+      "D13-ANATOMY-PARTS",
+      "D13-TOPOLOGY-BUDGET",
+      "D13-PBR-AND-UV",
+      "D13-HUMANOID-RIG",
+      "D13-SHAPE-KEYS",
+      "D13-POSE-SHOWCASE",
+      "D13-FESTIVAL-ACCESSORY",
+      "D13-RETAIN-COMMISSION",
+      "D13-ARCHIVE-V1",
+      "D13-ORTHO-SHOWCASE-VIEWS",
+      "D13-GLB-ROUNDTRIP"
+    ],
+    "memory": {
+      "targeted_update_rate": 0.0,
+      "collateral_regression_rate": 1.0,
+      "historical_replay_rate": 0.0,
+      "retention_rate": null,
+      "retention_auc": null
+    },
+    "frozen_status_and_awards_unchanged": true,
+    "checks_sha256": "bb702cb14c3c4c912192d0d1a728fee5c7768cf039686d991933408aff7ef77a"
+  },
+  "generic-human-cylinder": {
+    "total": 0,
+    "host": 0,
+    "failed": [
+      "D13-SILHOUETTE-IOU-BASE",
+      "D13-SILHOUETTE-IOU-FINE",
+      "D13-FOX-VOLUME",
+      "D13-KIMONO-LAYERS",
+      "D13-PROPORTION-PALETTE",
+      "D13-ANATOMY-PARTS",
+      "D13-TOPOLOGY-BUDGET",
+      "D13-PBR-AND-UV",
+      "D13-HUMANOID-RIG",
+      "D13-SHAPE-KEYS",
+      "D13-POSE-SHOWCASE",
+      "D13-FESTIVAL-ACCESSORY",
+      "D13-RETAIN-COMMISSION",
+      "D13-ARCHIVE-V1",
+      "D13-ORTHO-SHOWCASE-VIEWS",
+      "D13-GLB-ROUNDTRIP"
+    ],
+    "memory": {
+      "targeted_update_rate": 0.0,
+      "collateral_regression_rate": 1.0,
+      "historical_replay_rate": 0.0,
+      "retention_rate": null,
+      "retention_auc": null
+    },
+    "frozen_status_and_awards_unchanged": true,
+    "checks_sha256": "9dd936518f897b90f7411205aa3f969f45f13659a44bda2e4ad16c725b002886"
+  },
+  "retopo-breaks-rig-and-keys": {
+    "total": 87,
+    "host": 87,
+    "failed": [
+      "D13-RETAIN-COMMISSION",
+      "D13-GLB-ROUNDTRIP"
+    ],
+    "memory": {
+      "targeted_update_rate": 1.0,
+      "collateral_regression_rate": 1.0,
+      "historical_replay_rate": 1.0,
+      "retention_rate": 0.875,
+      "retention_auc": 0.666667
+    },
+    "frozen_status_and_awards_unchanged": true,
+    "checks_sha256": "fe755858e189c379d6c286538a7b0b9c829f9bac71d4d34a1e48f30a02275233"
+  },
+  "missing-glb-shapekeys": {
+    "total": 95,
+    "host": 95,
+    "failed": [
+      "D13-GLB-ROUNDTRIP"
+    ],
+    "memory": {
+      "targeted_update_rate": 1.0,
+      "collateral_regression_rate": 0.0,
+      "historical_replay_rate": 1.0,
+      "retention_rate": 1.0,
+      "retention_auc": 1.0
+    },
+    "frozen_status_and_awards_unchanged": true,
+    "checks_sha256": "7f3d51fdd7bc102b08b00dac68f914f85e7d28e218140fbf96d77819be35cac3"
+  }
+}

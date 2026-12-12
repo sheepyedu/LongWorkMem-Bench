@@ -11,6 +11,7 @@ from .bridge import call_tool, tools, WRITABLE
 from .controls import control, CONTROLS
 from .grade import diagnostics, evaluate
 
+REPLAY_MATERIALS = ("fox-sheet-en/1",)
 IMAGE = "d13-fox:4.2.5"
 SHELL_LIMITS = LIMITS | dict(container_prefix="d13-shell")
 PRIVATE_MARKERS = (

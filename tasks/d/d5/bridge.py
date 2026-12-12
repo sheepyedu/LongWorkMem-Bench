@@ -23,7 +23,7 @@ def tools(config):
             ),
             shared.spec(
                 "render_multiview",
-                "Render one Cycles view, 0 front, 1 back, 2 left, 3 right, 4 and 5 showcase. Default 256. Use 1024 for delivery.",
+                "Render one Cycles view, 0 front, 1 back, 2 left, 3 right, 4 and 5 showcase. Default 256. Use 1024 for delivery and keep the resulting PNG unchanged.",
                 {
                     "view": VIEW,
                     "resolution": {"type": "integer", "enum": [256, 512, 1024]},
@@ -113,4 +113,4 @@ def call_tool(run, config, name, args):
                     scene=desk.file_digest(work / "scene/scene.blend"),
                 ),
             )
-        return dict(status=0, path=rel)
+        return dict(status=0, path=rel, sha256=desk.file_digest(target))

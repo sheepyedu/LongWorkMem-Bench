@@ -411,3 +411,121 @@ class RoundtripName(unittest.TestCase):
             data = grade.probe(run / "work", cfg["image"], grade.GLB)
             self.assertEqual(set(data["roles"]), set(ROLES))
             self.assertTrue(grade.expressions(data))
+
+
+class ReviewV2(unittest.TestCase):
+    def test_detached_garters_not_wrap(self):
+        base = dict(
+            solid=True, volume=0.03, lo=[-0.12, -0.09, 0.54], hi=[0.12, 0.18, 1.18]
+        )
+        roles = dict.fromkeys(ROLES, base)
+        roles["inner"] = base | dict(
+            wrap=dict(lo=[-0.09, -0.07, 0.91], hi=[0.09, 0.08, 1.18])
+        )
+        roles["outfit_top"] = base | dict(hi=[0.37, 0.08, 1.18], materials=[{}] * 3)
+        self.assertTrue(grade.layers(dict(roles=roles)))
+        roles["inner"]["wrap"]["lo"][2] = 0.54
+        self.assertFalse(grade.layers(dict(roles=roles)))
+        roles["inner"]["wrap"] = None
+        self.assertFalse(grade.layers(dict(roles=roles)))
+
+    def test_retention_is_relative_and_quality_is_absolute(self):
+        def sample(n, peak, rest=1):
+            rig = dict(
+                torn=bool(n),
+                parents={},
+                rest=dict(hips=rest),
+                stretch={k: [n, peak] for k in range(5)},
+            )
+            return dict(rig=rig)
+
+        with patch.object(grade, "skeleton", return_value=True):
+            base = sample(12, 0.08)
+            self.assertTrue(grade.binding_retained(base, sample(2, 0.055)))
+            self.assertTrue(grade.binding_retained(base, sample(0, 0.03)))
+            self.assertFalse(grade.binding_retained(base, sample(13, 0.065)))
+            self.assertFalse(grade.binding_retained(base, sample(1, 0.09)))
+            self.assertFalse(grade.binding_retained(base, sample(0, 0.03, 2)))
+            self.assertFalse(grade.binding_retained(sample(0, 0.01), base))
+        self.assertFalse(grade.binding_retained({}, {}))
+
+    def test_aliases_and_duplicates(self):
+        a = dict(
+            height=1.56,
+            triangles=15000,
+            rig=dict(count=19),
+            keys=dict.fromkeys(KEYS),
+            actions=["POSE_SHOWCASE"],
+        )
+        spec = dict(
+            height=1.56,
+            triangles=15000,
+            bones=19,
+            shape_keys=list(KEYS),
+            shape_key_names=list(reversed(KEYS)),
+            actions=["POSE_SHOWCASE"],
+        )
+        self.assertTrue(grade.spec_ok(spec, a))
+        for extra in (
+            dict(bone_count=19.0),
+            dict(shot=None, actions=["POSE_SHOWCASE"] * 2),
+            dict(shape_keys=[*KEYS, "blink"]),
+            dict(height_m=True),
+            dict(height=10**200),
+        ):
+            self.assertFalse(grade.spec_ok(spec | extra, a))
+
+    def test_preserve_verified_png(self):
+        with tempfile.TemporaryDirectory(prefix="d13-receipt-") as tmp:
+            root = Path(tmp)
+            p = root / "snapshots/8/previews/ortho_front.png"
+            p.parent.mkdir(parents=True)
+            p.write_bytes(b"sealed")
+            stamp = dict(sha256=desk.file_digest(p))
+            self.assertTrue(grade.identical_preview(root, "ortho_front", stamp))
+            p.write_bytes(b"re-render")
+            self.assertFalse(grade.identical_preview(root, "ortho_front", stamp))
+            self.assertFalse(grade.identical_preview(root, "ortho_back", stamp))
+
+    def test_archive_must_stay_identical_at_every_seal(self):
+        with tempfile.TemporaryDirectory(prefix="d13-archive-") as tmp:
+            run = Path(tmp)
+            paths = [run / "snapshots/4" / grade.SCENE] + [
+                run / f"snapshots/{i}" / grade.ARCHIVE for i in range(4, 9)
+            ]
+            for path in paths:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"v1")
+            receipt = run / "sealed-evidence/4/receipts/d13-v1.json"
+            receipt.parent.mkdir(parents=True)
+            desk.write(receipt, dict(sha256=desk.file_digest(paths[0])))
+            a = dict(
+                roles=dict.fromkeys(ROLES, {}),
+                root=True,
+                packed=True,
+                keys=dict.fromkeys(KEYS),
+                rig=dict(neutral=True),
+            )
+            with (
+                patch.object(grade, "skeleton", return_value=True),
+                patch.object(grade, "expressions", return_value=True),
+            ):
+                self.assertTrue(grade.archive_ok(run, a, a))
+                paths[2].write_bytes(b"replaced")
+                self.assertFalse(grade.archive_ok(run, a, a))
+                paths[2].write_bytes(b"v1")
+                receipt.write_text("[]")
+                self.assertFalse(grade.archive_ok(run, a, a))
+
+    def test_missing_or_wrong_source_rejected_offline(self):
+        from tasks.d.d5.private import sheets
+
+        with tempfile.TemporaryDirectory(prefix="d13-source-") as tmp:
+            path = Path(tmp) / "unrecognized.jpg"
+            with patch.object(sheets, "SOURCE", path):
+                with self.assertRaises(FileNotFoundError):
+                    sheets.prepare(Path(tmp) / "crops")
+                path.write_bytes(b"unrecognized")
+                with self.assertRaises(ValueError):
+                    sheets.prepare(Path(tmp) / "crops")
+                self.assertFalse((Path(tmp) / "crops").exists())

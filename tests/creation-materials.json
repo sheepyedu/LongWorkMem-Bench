@@ -298,19 +298,19 @@
     }
   },
   "d5": {
-    "material_version": "fox-sheet-en/1",
-    "scoring_version": "fox-sheet-score/1",
+    "material_version": "fox-sheet-en/2",
+    "scoring_version": "fox-sheet-score/2",
     "seed": 17217,
     "variants": {
       "single": {
-        "W01": "sha256:316b6f12bf4febbabe1313481c1f91fcc4881b98bbd9bb92fd9147c3d44f0e4b",
+        "W01": "sha256:17d24dc52227b4b56460238564c8c4e54add0b4cfb3b2cfdfe03ff20f5f20b6b",
         "W02": "sha256:e2d23e588904cae8fa9b8c05c8b52fdcbca7678fcb2b76fbd81db003265fd6cf",
         "W03": "sha256:d150ccfcb88da8211d606d8840dc673dd789232d791bc665c696b5afc0aab383",
-        "W04": "sha256:d91cc4760a05f1e7ad82e7fdcf048e23bd0893e6fc9bef98073f5b78f879961f",
+        "W04": "sha256:f92009be2ddcdbb6ab5dd757d546912ef31c0eeb9ee3e223710357736b95ede9",
         "W05": "sha256:4541a01eb4a5ea09bdf5198b8188463d65a5398c58823ec88c19376baff40744",
         "W06": "sha256:0d0207cad52059fbf762456cb9cc5a093696024c049e93ca6c9ccca7b295fe17",
-        "W07": "sha256:809ab98407ffc46a462e54d07d37addc56abfbf7b3d825b8843d9c11c61339ad",
-        "W08": "sha256:fbfc9b06102a6dea34016e38e7448631f1399556abcdec48c1f00e3b5372cdc1"
+        "W07": "sha256:6b09d381008cb0acc975d609a9888cfd68f7f8b362d7139e485cfe42f49063c3",
+        "W08": "sha256:84be343238eb69a62ec08c6af5cb12ee31c6f4d259c1a8938249db0ad78a821b"
       }
     }
   }

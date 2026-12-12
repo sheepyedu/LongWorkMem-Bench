@@ -33,3 +33,6 @@ __pycache__/
 
 /.c17-build/
 /d13-local/
+
+# D13 requires a locally authorized drawing.
+/docs/design/d13-d16/D13.jpg

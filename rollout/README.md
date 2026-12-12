@@ -1,7 +1,8 @@
 # Rollouts
 
-| Task | Completed English evidence on main |
+| Task | Completed English evidence |
 |---|---|
+| [D13](d13/) | Festival fox · two eight-window native submissions, v2 replay, gold and control checks. |
 | [W1](w1/) | No completed run for the current project-label and mail-interface revision |
 | [W2](w2/) | English performance clearing. Reviewed scores on 17217/A were 79.4489 for DeepSeek with Claude Code and 41.6800 for Terra with Codex. |
 | [W3](w3/) | Harbor Specialty. Two complete native 24-shift trajectories. The 2.1 review scores are 86.121875 for Codex/Terra high and 80.707212 for Claude Code/DeepSeek Flash. |

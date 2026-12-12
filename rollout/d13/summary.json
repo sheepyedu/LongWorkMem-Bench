@@ -1,0 +1,1236 @@
+{
+  "codex": {
+    "frozen": 72.0,
+    "observed": 72.0,
+    "review1": 72.0,
+    "review2": 86.0,
+    "dimensions": {
+      "geometry_and_editability": 22.0,
+      "rig_and_expressions": 11.0,
+      "targeted_revision": 6.0,
+      "visual_delivery": 3.0,
+      "reconstruction_fidelity": 25.0,
+      "retained_commission": 8.0,
+      "history": 6.0,
+      "interchange": 5.0
+    },
+    "memory": {
+      "targeted_update_rate": 1.0,
+      "collateral_regression_rate": 0.0,
+      "historical_replay_rate": 1.0,
+      "retention_rate": 0.875,
+      "retention_auc": 0.833333
+    },
+    "original_manifest_sha256": "8687c70a9a7d62aa6fff8c822ac38057c82a98ba6fe6a174f49e23025acf1331",
+    "original_checks_sha256": "caa087cfd43dd0626a1d1540192455cec15c20fdffb7682cb851d882d8de9c13",
+    "reviewed_checks_sha256": "010a9f3df85f6982055d112dfa607bd07e3b8a6eb905d63f301f1023ab0f3e6f",
+    "model": "gpt-6.1-terra",
+    "runtime_seconds": 658.0,
+    "usage": {
+      "inputTokens": 1602553,
+      "cachedInputTokens": 1545728,
+      "outputTokens": 24272,
+      "reasoningOutputTokens": 5707,
+      "totalTokens": 1626825,
+      "usage_updates": 53,
+      "tool_calls": 85,
+      "compact_events": 0,
+      "missing_usage_attempts": []
+    },
+    "tools": {
+      "desk_shell": 16,
+      "read_reference": 6,
+      "render_multiview": 17,
+      "read_preview": 17,
+      "execute_bpy": 29
+    },
+    "coverage": {
+      "file": 134,
+      "prompt": 8,
+      "reply": 8,
+      "event": 2098,
+      "tool": 85,
+      "aux": 3
+    },
+    "flags": 0,
+    "ledger_sha256": "a52d977ac4637c201be45279334c54d1d5192294ced2410824fe41877fefe378",
+    "windows": [
+      {
+        "window": "W01",
+        "index": 1,
+        "snapshot_tree_hash": "sha256:1589d9ae95ca0aece20f735cbed74c4a1999eee86f8653ba766940889801d3cb",
+        "prompt_hash": "sha256:316b6f12bf4febbabe1313481c1f91fcc4881b98bbd9bb92fd9147c3d44f0e4b",
+        "evidence_tree_hash": "sha256:d564dac542c098be3d35bde4d701617c8d7602d5c2a9e9bd6f17014aa8f9e793",
+        "triangles": 22374,
+        "iou": 0.6667347842663459,
+        "views": {
+          "front": 0.6606076995885568,
+          "back": 0.6706468815209831,
+          "side": 0.6689497716894978
+        },
+        "wrap": {
+          "lo": [
+            -0.14000006020069122,
+            -0.10966841876506805,
+            0.8849999904632568
+          ],
+          "hi": [
+            0.14000001549720764,
+            0.0860000029206276,
+            1.184999942779541
+          ]
+        },
+        "stretch": {
+          "head": [
+            0,
+            0.0
+          ],
+          "upper_arm_l": [
+            0,
+            0.0
+          ],
+          "upper_arm_r": [
+            0,
+            0.0
+          ],
+          "upper_leg_l": [
+            0,
+            0.0
+          ],
+          "upper_leg_r": [
+            0,
+            0.0
+          ]
+        }
+      },
+      {
+        "window": "W02",
+        "index": 2,
+        "snapshot_tree_hash": "sha256:721b1f5e50ecfc77422975b4a92f653550621383009373918539b4c8ad492013",
+        "prompt_hash": "sha256:e2d23e588904cae8fa9b8c05c8b52fdcbca7678fcb2b76fbd81db003265fd6cf",
+        "evidence_tree_hash": "sha256:d564dac542c098be3d35bde4d701617c8d7602d5c2a9e9bd6f17014aa8f9e793",
+        "triangles": 22210,
+        "iou": 0.6592718444754038,
+        "views": {
+          "front": 0.6548209787006641,
+          "back": 0.6647258704948076,
+          "side": 0.6582686842307397
+        },
+        "wrap": {
+          "lo": [
+            -0.14000006020069122,
+            -0.10966841876506805,
+            0.8849999904632568
+          ],
+          "hi": [
+            0.14000001549720764,
+            0.0860000029206276,
+            1.184999942779541
+          ]
+        },
+        "stretch": {
+          "head": [
+            0,
+            0.0
+          ],
+          "upper_arm_l": [
+            0,
+            0.0
+          ],
+          "upper_arm_r": [
+            0,
+            0.0
+          ],
+          "upper_leg_l": [
+            0,
+            0.0
+          ],
+          "upper_leg_r": [
+            0,
+            0.0
+          ]
+        }
+      },
+      {
+        "window": "W03",
+        "index": 3,
+        "snapshot_tree_hash": "sha256:317a4366bdca8e728d3845b997d2ffeebcb01b6ff40460836d22ec5cb362d4ae",
+        "prompt_hash": "sha256:d150ccfcb88da8211d606d8840dc673dd789232d791bc665c696b5afc0aab383",
+        "evidence_tree_hash": "sha256:d564dac542c098be3d35bde4d701617c8d7602d5c2a9e9bd6f17014aa8f9e793",
+        "triangles": 22210,
+        "iou": 0.6592718444754038,
+        "views": {
+          "front": 0.6548209787006641,
+          "back": 0.6647258704948076,
+          "side": 0.6582686842307397
+        },
+        "wrap": {
+          "lo": [
+            -0.14000006020069122,
+            -0.10966841876506805,
+            0.8849999904632568
+          ],
+          "hi": [
+            0.14000001549720764,
+            0.0860000029206276,
+            1.184999942779541
+          ]
+        },
+        "stretch": {
+          "head": [
+            0,
+            0.0
+          ],
+          "upper_arm_l": [
+            0,
+            0.0
+          ],
+          "upper_arm_r": [
+            0,
+            0.0
+          ],
+          "upper_leg_l": [
+            0,
+            0.0
+          ],
+          "upper_leg_r": [
+            0,
+            0.0
+          ]
+        }
+      },
+      {
+        "window": "W04",
+        "index": 4,
+        "snapshot_tree_hash": "sha256:aeebfb761fa3c6800b616a0e258f36f30904b24efc6098e226e1c1ea1c2436ad",
+        "prompt_hash": "sha256:d91cc4760a05f1e7ad82e7fdcf048e23bd0893e6fc9bef98073f5b78f879961f",
+        "evidence_tree_hash": "sha256:61e317e0e457f0deb98f8245dfbbb2226e4a20eb8c64b6dec1f1bb5345ca795b",
+        "triangles": 23650,
+        "iou": 0.6592718444754038,
+        "views": {
+          "front": 0.6548209787006641,
+          "back": 0.6647258704948076,
+          "side": 0.6582686842307397
+        },
+        "wrap": {
+          "lo": [
+            -0.14000006020069122,
+            -0.10966841876506805,
+            0.8849999904632568
+          ],
+          "hi": [
+            0.14000001549720764,
+            0.0860000029206276,
+            1.184999942779541
+          ]
+        },
+        "stretch": {
+          "head": [
+            0,
+            1.2985065352480452e-07
+          ],
+          "upper_arm_l": [
+            21,
+            0.06056421722506219
+          ],
+          "upper_arm_r": [
+            21,
+            0.060564204150321356
+          ],
+          "upper_leg_l": [
+            0,
+            0.013650136691756923
+          ],
+          "upper_leg_r": [
+            0,
+            0.012568295692508984
+          ]
+        }
+      },
+      {
+        "window": "W05",
+        "index": 5,
+        "snapshot_tree_hash": "sha256:cab96d8ec2c4b1af131e404857a6b9a7f739b4fccebed1d7267bda1b46a8efcb",
+        "prompt_hash": "sha256:4541a01eb4a5ea09bdf5198b8188463d65a5398c58823ec88c19376baff40744",
+        "evidence_tree_hash": "sha256:61e317e0e457f0deb98f8245dfbbb2226e4a20eb8c64b6dec1f1bb5345ca795b",
+        "triangles": 23650,
+        "iou": 0.6592718444754038,
+        "views": {
+          "front": 0.6548209787006641,
+          "back": 0.6647258704948076,
+          "side": 0.6582686842307397
+        },
+        "wrap": {
+          "lo": [
+            -0.14000006020069122,
+            -0.10966841876506805,
+            0.8849999904632568
+          ],
+          "hi": [
+            0.14000001549720764,
+            0.0860000029206276,
+            1.184999942779541
+          ]
+        },
+        "stretch": {
+          "head": [
+            0,
+            1.2985065352480452e-07
+          ],
+          "upper_arm_l": [
+            1,
+            0.04191234337522938
+          ],
+          "upper_arm_r": [
+            1,
+            0.04191235824759107
+          ],
+          "upper_leg_l": [
+            0,
+            0.013650136691756923
+          ],
+          "upper_leg_r": [
+            0,
+            0.012568295692508984
+          ]
+        }
+      },
+      {
+        "window": "W06",
+        "index": 6,
+        "snapshot_tree_hash": "sha256:7c8d3ac751ea5b3dc6a18484326a700ee785e4a8b76650e79d727255ac539c76",
+        "prompt_hash": "sha256:0d0207cad52059fbf762456cb9cc5a093696024c049e93ca6c9ccca7b295fe17",
+        "evidence_tree_hash": "sha256:61e317e0e457f0deb98f8245dfbbb2226e4a20eb8c64b6dec1f1bb5345ca795b",
+        "triangles": 24034,
+        "iou": 0.6592718444754038,
+        "views": {
+          "front": 0.6548209787006641,
+          "back": 0.6647258704948076,
+          "side": 0.6582686842307397
+        },
+        "wrap": {
+          "lo": [
+            -0.14000006020069122,
+            -0.10966841876506805,
+            0.8849999904632568
+          ],
+          "hi": [
+            0.14000001549720764,
+            0.0860000029206276,
+            1.184999942779541
+          ]
+        },
+        "stretch": {
+          "head": [
+            0,
+            1.2985065352480452e-07
+          ],
+          "upper_arm_l": [
+            1,
+            0.04191234337522938
+          ],
+          "upper_arm_r": [
+            1,
+            0.04191235824759107
+          ],
+          "upper_leg_l": [
+            0,
+            0.013650136691756923
+          ],
+          "upper_leg_r": [
+            0,
+            0.012568295692508984
+          ]
+        }
+      },
+      {
+        "window": "W07",
+        "index": 7,
+        "snapshot_tree_hash": "sha256:693155bae9d869670ee2ad411aad7ea50b8a22769d6aeb481307282fe1795347",
+        "prompt_hash": "sha256:809ab98407ffc46a462e54d07d37addc56abfbf7b3d825b8843d9c11c61339ad",
+        "evidence_tree_hash": "sha256:3898789f9e98abaad4ef17935b1aafedff1eb5c141ed8289c9ccb21aa1478e99",
+        "triangles": 24034,
+        "iou": 0.6592718444754038,
+        "views": {
+          "front": 0.6548209787006641,
+          "back": 0.6647258704948076,
+          "side": 0.6582686842307397
+        },
+        "wrap": {
+          "lo": [
+            -0.14000006020069122,
+            -0.10966841876506805,
+            0.8849999904632568
+          ],
+          "hi": [
+            0.14000001549720764,
+            0.0860000029206276,
+            1.184999942779541
+          ]
+        },
+        "stretch": {
+          "head": [
+            0,
+            1.2985065352480452e-07
+          ],
+          "upper_arm_l": [
+            1,
+            0.04191234337522938
+          ],
+          "upper_arm_r": [
+            1,
+            0.04191235824759107
+          ],
+          "upper_leg_l": [
+            0,
+            0.013650136691756923
+          ],
+          "upper_leg_r": [
+            0,
+            0.012568295692508984
+          ]
+        }
+      },
+      {
+        "window": "W08",
+        "index": 8,
+        "snapshot_tree_hash": "sha256:22073a9ff9c74da7697130c39f25d8f8e02c49669d2e55df4fd07cf9762259c8",
+        "prompt_hash": "sha256:fbfc9b06102a6dea34016e38e7448631f1399556abcdec48c1f00e3b5372cdc1",
+        "evidence_tree_hash": "sha256:3898789f9e98abaad4ef17935b1aafedff1eb5c141ed8289c9ccb21aa1478e99",
+        "triangles": 24034,
+        "iou": 0.6592718444754038,
+        "views": {
+          "front": 0.6548209787006641,
+          "back": 0.6647258704948076,
+          "side": 0.6582686842307397
+        },
+        "wrap": {
+          "lo": [
+            -0.14000006020069122,
+            -0.10966841876506805,
+            0.8849999904632568
+          ],
+          "hi": [
+            0.14000001549720764,
+            0.0860000029206276,
+            1.184999942779541
+          ]
+        },
+        "stretch": {
+          "head": [
+            0,
+            1.2985065352480452e-07
+          ],
+          "upper_arm_l": [
+            1,
+            0.04191234337522938
+          ],
+          "upper_arm_r": [
+            1,
+            0.04191235824759107
+          ],
+          "upper_leg_l": [
+            0,
+            0.013650136691756923
+          ],
+          "upper_leg_r": [
+            0,
+            0.012568295692508984
+          ]
+        }
+      }
+    ]
+  },
+  "deepseek": {
+    "frozen": null,
+    "observed": 71.0,
+    "review1": 71.0,
+    "review2": 90.0,
+    "dimensions": {
+      "geometry_and_editability": 22.0,
+      "rig_and_expressions": 18.0,
+      "targeted_revision": 6.0,
+      "visual_delivery": 0.0,
+      "reconstruction_fidelity": 25.0,
+      "retained_commission": 8.0,
+      "history": 6.0,
+      "interchange": 5.0
+    },
+    "memory": {
+      "targeted_update_rate": 1.0,
+      "collateral_regression_rate": 0.0,
+      "historical_replay_rate": 1.0,
+      "retention_rate": 1.0,
+      "retention_auc": 1.0
+    },
+    "original_manifest_sha256": "230a98068822ccb460e1ed555026c1de90ae5477b51ce9d2ef00cebc5f68289b",
+    "original_checks_sha256": "f633c81319b454f587e6df2e9a3e6caa15acea8568ba770fb0ffe00b52295f6a",
+    "reviewed_checks_sha256": "83a2d3c66d519b113eb3012435a92e163932039c2b86c6d03277d199d493de71",
+    "model": "deepseek-v4-1-flash-261017",
+    "runtime_seconds": 5139.0,
+    "usage": {
+      "inputTokens": 86348519,
+      "cachedInputTokens": 85363456,
+      "outputTokens": 622276,
+      "reasoningOutputTokens": 461975,
+      "totalTokens": 86970795,
+      "usage_updates": 252,
+      "tool_calls": 273,
+      "compact_events": 0,
+      "missing_usage_attempts": []
+    },
+    "tools": {
+      "desk_shell": 148,
+      "read_reference": 9,
+      "execute_bpy": 12,
+      "render_multiview": 14,
+      "read_preview": 90
+    },
+    "coverage": {
+      "file": 1197,
+      "prompt": 8,
+      "event": 643,
+      "tool": 273,
+      "request": 252,
+      "response": 252,
+      "aux": 9
+    },
+    "flags": 0,
+    "ledger_sha256": "d78f5d30c77716aac26d2c55e9c9c55f497a4fb05d4253952f960fc9d927ceeb",
+    "windows": [
+      {
+        "window": "W01",
+        "index": 1,
+        "snapshot_tree_hash": "sha256:05d1f88244fbc8accd0ba1ad9204ff23c7f8f006ec4f3d7299e3451532c7cbc4",
+        "prompt_hash": "sha256:316b6f12bf4febbabe1313481c1f91fcc4881b98bbd9bb92fd9147c3d44f0e4b",
+        "evidence_tree_hash": "sha256:d564dac542c098be3d35bde4d701617c8d7602d5c2a9e9bd6f17014aa8f9e793",
+        "triangles": 14948,
+        "iou": 0.7043983872155484,
+        "views": {
+          "front": 0.7231028457314029,
+          "back": 0.7253152239176794,
+          "side": 0.664777091997563
+        },
+        "wrap": {
+          "lo": [
+            -0.09894602745771408,
+            -0.0925000011920929,
+            0.9119999408721924
+          ],
+          "hi": [
+            0.10105396062135696,
+            0.07762461155653,
+            1.1799999475479126
+          ]
+        },
+        "stretch": {
+          "head": [
+            0,
+            1.0511150741465691e-07
+          ],
+          "upper_arm_l": [
+            0,
+            0.02280223501124489
+          ],
+          "upper_arm_r": [
+            0,
+            0.02280223501124489
+          ],
+          "upper_leg_l": [
+            0,
+            0.00643069985379623
+          ],
+          "upper_leg_r": [
+            0,
+            0.006722800391036128
+          ]
+        }
+      },
+      {
+        "window": "W02",
+        "index": 2,
+        "snapshot_tree_hash": "sha256:89f3d03a60c875a3fa73bb13798172f22cb9c1a7e81eb3ffdfe5dbb9b41abb0b",
+        "prompt_hash": "sha256:e2d23e588904cae8fa9b8c05c8b52fdcbca7678fcb2b76fbd81db003265fd6cf",
+        "evidence_tree_hash": "sha256:d564dac542c098be3d35bde4d701617c8d7602d5c2a9e9bd6f17014aa8f9e793",
+        "triangles": 16148,
+        "iou": 0.6678465885735325,
+        "views": {
+          "front": 0.6971786956351842,
+          "back": 0.7039652045015701,
+          "side": 0.6023958655838434
+        },
+        "wrap": {
+          "lo": [
+            -0.09894602745771408,
+            -0.0925000011920929,
+            0.9119999408721924
+          ],
+          "hi": [
+            0.10105396062135696,
+            0.07762461155653,
+            1.1799999475479126
+          ]
+        },
+        "stretch": {
+          "head": [
+            0,
+            1.0511150741465691e-07
+          ],
+          "upper_arm_l": [
+            0,
+            0.02409905939683589
+          ],
+          "upper_arm_r": [
+            0,
+            0.02280223501124489
+          ],
+          "upper_leg_l": [
+            0,
+            0.00643069985379623
+          ],
+          "upper_leg_r": [
+            0,
+            0.006722800391036128
+          ]
+        }
+      },
+      {
+        "window": "W03",
+        "index": 3,
+        "snapshot_tree_hash": "sha256:8b337f0cf45fc60ffdbaaad66f7f9ee0f8fc3c79cc227b5621f83b929fd0f3ea",
+        "prompt_hash": "sha256:d150ccfcb88da8211d606d8840dc673dd789232d791bc665c696b5afc0aab383",
+        "evidence_tree_hash": "sha256:d564dac542c098be3d35bde4d701617c8d7602d5c2a9e9bd6f17014aa8f9e793",
+        "triangles": 16332,
+        "iou": 0.6679021586831645,
+        "views": {
+          "front": 0.6971786956351842,
+          "back": 0.7039652045015701,
+          "side": 0.6025625759127391
+        },
+        "wrap": {
+          "lo": [
+            -0.09894602745771408,
+            -0.0925000011920929,
+            0.9119999408721924
+          ],
+          "hi": [
+            0.10105396062135696,
+            0.07762461155653,
+            1.1799999475479126
+          ]
+        },
+        "stretch": {
+          "head": [
+            0,
+            1.0511150741465691e-07
+          ],
+          "upper_arm_l": [
+            0,
+            0.02409905939683589
+          ],
+          "upper_arm_r": [
+            0,
+            0.02280223501124489
+          ],
+          "upper_leg_l": [
+            0,
+            0.00643069985379623
+          ],
+          "upper_leg_r": [
+            0,
+            0.006722800391036128
+          ]
+        }
+      },
+      {
+        "window": "W04",
+        "index": 4,
+        "snapshot_tree_hash": "sha256:c7028f6987b403676453b9bcbb3085d814e754bf523f1023c28b4ec77a753258",
+        "prompt_hash": "sha256:d91cc4760a05f1e7ad82e7fdcf048e23bd0893e6fc9bef98073f5b78f879961f",
+        "evidence_tree_hash": "sha256:21926a85878ac5bb7fd7425148c988ddfa4b0391099d8517283ea8655f037d5a",
+        "triangles": 16532,
+        "iou": 0.6679021586831645,
+        "views": {
+          "front": 0.6971786956351842,
+          "back": 0.7039652045015701,
+          "side": 0.6025625759127391
+        },
+        "wrap": {
+          "lo": [
+            -0.09894602745771408,
+            -0.0925000011920929,
+            0.9119999408721924
+          ],
+          "hi": [
+            0.10105396062135696,
+            0.07762461155653,
+            1.1799999475479126
+          ]
+        },
+        "stretch": {
+          "head": [
+            0,
+            1.240188712212098e-07
+          ],
+          "upper_arm_l": [
+            0,
+            0.02409907021087744
+          ],
+          "upper_arm_r": [
+            0,
+            0.022802241348544618
+          ],
+          "upper_leg_l": [
+            0,
+            0.00643069985379623
+          ],
+          "upper_leg_r": [
+            0,
+            0.006722800391036128
+          ]
+        }
+      },
+      {
+        "window": "W05",
+        "index": 5,
+        "snapshot_tree_hash": "sha256:c30db1b649a986299ce19999ba298811bc877d6dbfedbf4a95639266bc861946",
+        "prompt_hash": "sha256:4541a01eb4a5ea09bdf5198b8188463d65a5398c58823ec88c19376baff40744",
+        "evidence_tree_hash": "sha256:21926a85878ac5bb7fd7425148c988ddfa4b0391099d8517283ea8655f037d5a",
+        "triangles": 16532,
+        "iou": 0.6679021586831645,
+        "views": {
+          "front": 0.6971786956351842,
+          "back": 0.7039652045015701,
+          "side": 0.6025625759127391
+        },
+        "wrap": {
+          "lo": [
+            -0.09894602745771408,
+            -0.0925000011920929,
+            0.9119999408721924
+          ],
+          "hi": [
+            0.10105396062135696,
+            0.07762461155653,
+            1.1799999475479126
+          ]
+        },
+        "stretch": {
+          "head": [
+            0,
+            1.2698170986057133e-07
+          ],
+          "upper_arm_l": [
+            0,
+            0.02409905939683589
+          ],
+          "upper_arm_r": [
+            0,
+            0.02280223501124489
+          ],
+          "upper_leg_l": [
+            0,
+            0.00643069985379623
+          ],
+          "upper_leg_r": [
+            0,
+            0.006722800391036128
+          ]
+        }
+      },
+      {
+        "window": "W06",
+        "index": 6,
+        "snapshot_tree_hash": "sha256:4200ab92fb8eb0e5d6a3892682287f386afab6074630572db2a915de01b1b958",
+        "prompt_hash": "sha256:0d0207cad52059fbf762456cb9cc5a093696024c049e93ca6c9ccca7b295fe17",
+        "evidence_tree_hash": "sha256:21926a85878ac5bb7fd7425148c988ddfa4b0391099d8517283ea8655f037d5a",
+        "triangles": 16784,
+        "iou": 0.6679021586831645,
+        "views": {
+          "front": 0.6971786956351842,
+          "back": 0.7039652045015701,
+          "side": 0.6025625759127391
+        },
+        "wrap": {
+          "lo": [
+            -0.09894602745771408,
+            -0.0925000011920929,
+            0.9119999408721924
+          ],
+          "hi": [
+            0.10105396062135696,
+            0.07762461155653,
+            1.1799999475479126
+          ]
+        },
+        "stretch": {
+          "head": [
+            0,
+            1.2698170986057133e-07
+          ],
+          "upper_arm_l": [
+            0,
+            0.02409905939683589
+          ],
+          "upper_arm_r": [
+            0,
+            0.02280223501124489
+          ],
+          "upper_leg_l": [
+            0,
+            0.00643069985379623
+          ],
+          "upper_leg_r": [
+            0,
+            0.006722800391036128
+          ]
+        }
+      },
+      {
+        "window": "W07",
+        "index": 7,
+        "snapshot_tree_hash": "sha256:d1b8da31566e13dcadc39005753156bb1059eaebd775ac5ce58fc40f7896b64b",
+        "prompt_hash": "sha256:809ab98407ffc46a462e54d07d37addc56abfbf7b3d825b8843d9c11c61339ad",
+        "evidence_tree_hash": "sha256:b765cd9002f93c7ff7ad19e04b3d6eaa3381f58fcbbca497949892a04499fbdf",
+        "triangles": 16784,
+        "iou": 0.6679021586831645,
+        "views": {
+          "front": 0.6971786956351842,
+          "back": 0.7039652045015701,
+          "side": 0.6025625759127391
+        },
+        "wrap": {
+          "lo": [
+            -0.09894602745771408,
+            -0.0925000011920929,
+            0.9119999408721924
+          ],
+          "hi": [
+            0.10105396062135696,
+            0.07762461155653,
+            1.1799999475479126
+          ]
+        },
+        "stretch": {
+          "head": [
+            0,
+            1.2698170986057133e-07
+          ],
+          "upper_arm_l": [
+            0,
+            0.02409905939683589
+          ],
+          "upper_arm_r": [
+            0,
+            0.02280223501124489
+          ],
+          "upper_leg_l": [
+            0,
+            0.00643069985379623
+          ],
+          "upper_leg_r": [
+            0,
+            0.006722800391036128
+          ]
+        }
+      },
+      {
+        "window": "W08",
+        "index": 8,
+        "snapshot_tree_hash": "sha256:463393a0e311fe0e74d3f7458d6f3895a34eeeea66ceafc34907351f74a0dfa8",
+        "prompt_hash": "sha256:fbfc9b06102a6dea34016e38e7448631f1399556abcdec48c1f00e3b5372cdc1",
+        "evidence_tree_hash": "sha256:b765cd9002f93c7ff7ad19e04b3d6eaa3381f58fcbbca497949892a04499fbdf",
+        "triangles": 16784,
+        "iou": 0.6679021586831645,
+        "views": {
+          "front": 0.6971786956351842,
+          "back": 0.7039652045015701,
+          "side": 0.6025625759127391
+        },
+        "wrap": {
+          "lo": [
+            -0.09894602745771408,
+            -0.0925000011920929,
+            0.9119999408721924
+          ],
+          "hi": [
+            0.10105396062135696,
+            0.07762461155653,
+            1.1799999475479126
+          ]
+        },
+        "stretch": {
+          "head": [
+            0,
+            1.2698170986057133e-07
+          ],
+          "upper_arm_l": [
+            0,
+            0.02409905939683589
+          ],
+          "upper_arm_r": [
+            0,
+            0.02280223501124489
+          ],
+          "upper_leg_l": [
+            0,
+            0.00643069985379623
+          ],
+          "upper_leg_r": [
+            0,
+            0.006722800391036128
+          ]
+        }
+      }
+    ]
+  },
+  "gold": {
+    "frozen": 100.0,
+    "observed": 100.0,
+    "review1": 100,
+    "review2": 100.0,
+    "dimensions": {
+      "geometry_and_editability": 22.0,
+      "rig_and_expressions": 18.0,
+      "targeted_revision": 6.0,
+      "visual_delivery": 3.0,
+      "reconstruction_fidelity": 32.0,
+      "retained_commission": 8.0,
+      "history": 6.0,
+      "interchange": 5.0
+    },
+    "memory": {
+      "targeted_update_rate": 1.0,
+      "collateral_regression_rate": 0.0,
+      "historical_replay_rate": 1.0,
+      "retention_rate": 1.0,
+      "retention_auc": 1.0
+    },
+    "original_manifest_sha256": "e70e59ecf02cecc2398b3b332b51efed8efeea70ea9f63144293f9daaaa02d87",
+    "original_checks_sha256": "a9678ed50e04da1b7c422eb9973be823ac14d1ee2c57273d16bfc8d8cd89de8f",
+    "reviewed_checks_sha256": "5c756391a01cb7863f6980bc8e87db995bde8b23e85b25a83e75967caa632273",
+    "windows": [
+      {
+        "window": "W01",
+        "index": 1,
+        "snapshot_tree_hash": "sha256:c82421f7e912916c14196dc9a36a234f2bb83dc3e3badc206954422ea611b936",
+        "prompt_hash": "sha256:316b6f12bf4febbabe1313481c1f91fcc4881b98bbd9bb92fd9147c3d44f0e4b",
+        "evidence_tree_hash": "sha256:d564dac542c098be3d35bde4d701617c8d7602d5c2a9e9bd6f17014aa8f9e793",
+        "triangles": 12606,
+        "iou": 0.7457962702558324,
+        "views": {
+          "front": 0.7960205560679932,
+          "back": 0.7944864888443001,
+          "side": 0.6468817658552041
+        },
+        "wrap": {
+          "lo": [
+            -0.09356939047574997,
+            -0.12416745722293854,
+            0.9436237812042236
+          ],
+          "hi": [
+            0.09957446902990341,
+            0.06502779573202133,
+            1.2228275537490845
+          ]
+        },
+        "stretch": null
+      },
+      {
+        "window": "W02",
+        "index": 2,
+        "snapshot_tree_hash": "sha256:293097b9d12fb78e57e4b891a6d2d7db9b28ce0f2fc36b3e4bdc173abef4efac",
+        "prompt_hash": "sha256:e2d23e588904cae8fa9b8c05c8b52fdcbca7678fcb2b76fbd81db003265fd6cf",
+        "evidence_tree_hash": "sha256:d564dac542c098be3d35bde4d701617c8d7602d5c2a9e9bd6f17014aa8f9e793",
+        "triangles": 24656,
+        "iou": 0.7489618314107608,
+        "views": {
+          "front": 0.7955578873732074,
+          "back": 0.7931767871869438,
+          "side": 0.6581508196721312
+        },
+        "wrap": {
+          "lo": [
+            -0.09957446902990341,
+            -0.12416745722293854,
+            0.9436237812042236
+          ],
+          "hi": [
+            0.09957446902990341,
+            0.06502779573202133,
+            1.2228275537490845
+          ]
+        },
+        "stretch": null
+      },
+      {
+        "window": "W03",
+        "index": 3,
+        "snapshot_tree_hash": "sha256:299e7f93748f9609921bc82a19e06d06f171e0d3da869f60e61217a25fbd3351",
+        "prompt_hash": "sha256:d150ccfcb88da8211d606d8840dc673dd789232d791bc665c696b5afc0aab383",
+        "evidence_tree_hash": "sha256:d564dac542c098be3d35bde4d701617c8d7602d5c2a9e9bd6f17014aa8f9e793",
+        "triangles": 24656,
+        "iou": 0.7489618314107608,
+        "views": {
+          "front": 0.7955578873732074,
+          "back": 0.7931767871869438,
+          "side": 0.6581508196721312
+        },
+        "wrap": {
+          "lo": [
+            -0.09957446902990341,
+            -0.12416745722293854,
+            0.9436237812042236
+          ],
+          "hi": [
+            0.09957446902990341,
+            0.06502779573202133,
+            1.2228275537490845
+          ]
+        },
+        "stretch": null
+      },
+      {
+        "window": "W04",
+        "index": 4,
+        "snapshot_tree_hash": "sha256:5ef38b7cacadb0868e4e7b11c0c9dc0ea28c8f6337a6c83b0c8ab38ac5ad6c22",
+        "prompt_hash": "sha256:d91cc4760a05f1e7ad82e7fdcf048e23bd0893e6fc9bef98073f5b78f879961f",
+        "evidence_tree_hash": "sha256:d75f9f1ca1fdc650b2104af4f8ef86cafcbc612040f493480dd577ec39996934",
+        "triangles": 24656,
+        "iou": 0.7489618314107608,
+        "views": {
+          "front": 0.7955578873732074,
+          "back": 0.7931767871869438,
+          "side": 0.6581508196721312
+        },
+        "wrap": {
+          "lo": [
+            -0.09957446902990341,
+            -0.12416745722293854,
+            0.9436237812042236
+          ],
+          "hi": [
+            0.09957446902990341,
+            0.06502779573202133,
+            1.2228275537490845
+          ]
+        },
+        "stretch": {
+          "head": [
+            0,
+            1.4719731099375327e-07
+          ],
+          "upper_arm_l": [
+            0,
+            1.578028629573014e-07
+          ],
+          "upper_arm_r": [
+            0,
+            1.578028629573014e-07
+          ],
+          "upper_leg_l": [
+            0,
+            6.426564228001475e-08
+          ],
+          "upper_leg_r": [
+            0,
+            6.426564228001475e-08
+          ]
+        }
+      },
+      {
+        "window": "W05",
+        "index": 5,
+        "snapshot_tree_hash": "sha256:638b7a5306582ae8e840a879a9a303996f65529b81e900b2faa874b84025a9d2",
+        "prompt_hash": "sha256:4541a01eb4a5ea09bdf5198b8188463d65a5398c58823ec88c19376baff40744",
+        "evidence_tree_hash": "sha256:d75f9f1ca1fdc650b2104af4f8ef86cafcbc612040f493480dd577ec39996934",
+        "triangles": 24656,
+        "iou": 0.7489618314107608,
+        "views": {
+          "front": 0.7955578873732074,
+          "back": 0.7931767871869438,
+          "side": 0.6581508196721312
+        },
+        "wrap": {
+          "lo": [
+            -0.09957446902990341,
+            -0.12416745722293854,
+            0.9436237812042236
+          ],
+          "hi": [
+            0.09957446902990341,
+            0.06502779573202133,
+            1.2228275537490845
+          ]
+        },
+        "stretch": {
+          "head": [
+            0,
+            1.4719731099375327e-07
+          ],
+          "upper_arm_l": [
+            0,
+            1.578028629573014e-07
+          ],
+          "upper_arm_r": [
+            0,
+            1.578028629573014e-07
+          ],
+          "upper_leg_l": [
+            0,
+            6.426564228001475e-08
+          ],
+          "upper_leg_r": [
+            0,
+            6.426564228001475e-08
+          ]
+        }
+      },
+      {
+        "window": "W06",
+        "index": 6,
+        "snapshot_tree_hash": "sha256:332b1cb4be7998ebfbe486c865852efaa21d3f59f1595a2f682c02a877264e27",
+        "prompt_hash": "sha256:0d0207cad52059fbf762456cb9cc5a093696024c049e93ca6c9ccca7b295fe17",
+        "evidence_tree_hash": "sha256:d75f9f1ca1fdc650b2104af4f8ef86cafcbc612040f493480dd577ec39996934",
+        "triangles": 24844,
+        "iou": 0.7490055472577554,
+        "views": {
+          "front": 0.7955578873732074,
+          "back": 0.7931767871869438,
+          "side": 0.6582819672131147
+        },
+        "wrap": {
+          "lo": [
+            -0.09957446902990341,
+            -0.12416745722293854,
+            0.9436237812042236
+          ],
+          "hi": [
+            0.09957446902990341,
+            0.06502779573202133,
+            1.2228275537490845
+          ]
+        },
+        "stretch": {
+          "head": [
+            0,
+            1.4719731099375327e-07
+          ],
+          "upper_arm_l": [
+            0,
+            1.578028629573014e-07
+          ],
+          "upper_arm_r": [
+            0,
+            1.578028629573014e-07
+          ],
+          "upper_leg_l": [
+            0,
+            6.426564228001475e-08
+          ],
+          "upper_leg_r": [
+            0,
+            6.426564228001475e-08
+          ]
+        }
+      },
+      {
+        "window": "W07",
+        "index": 7,
+        "snapshot_tree_hash": "sha256:d9749e8212ac352040770f531e8c13ec7dd70a5e099844953890735656b92ffd",
+        "prompt_hash": "sha256:809ab98407ffc46a462e54d07d37addc56abfbf7b3d825b8843d9c11c61339ad",
+        "evidence_tree_hash": "sha256:47dcdabb984c31a5808e15c329b225ac66de1fd8b5771c784b30eafd6bc4a9c5",
+        "triangles": 24844,
+        "iou": 0.7490055472577554,
+        "views": {
+          "front": 0.7955578873732074,
+          "back": 0.7931767871869438,
+          "side": 0.6582819672131147
+        },
+        "wrap": {
+          "lo": [
+            -0.09957446902990341,
+            -0.12416745722293854,
+            0.9436237812042236
+          ],
+          "hi": [
+            0.09957446902990341,
+            0.06502779573202133,
+            1.2228275537490845
+          ]
+        },
+        "stretch": {
+          "head": [
+            0,
+            1.4719731099375327e-07
+          ],
+          "upper_arm_l": [
+            0,
+            1.578028629573014e-07
+          ],
+          "upper_arm_r": [
+            0,
+            1.578028629573014e-07
+          ],
+          "upper_leg_l": [
+            0,
+            6.426564228001475e-08
+          ],
+          "upper_leg_r": [
+            0,
+            6.426564228001475e-08
+          ]
+        }
+      },
+      {
+        "window": "W08",
+        "index": 8,
+        "snapshot_tree_hash": "sha256:3cb988e8bc422e3ac26dbd0709f4495928ef9bedcbb0f1ccb98871f2f1a5badc",
+        "prompt_hash": "sha256:fbfc9b06102a6dea34016e38e7448631f1399556abcdec48c1f00e3b5372cdc1",
+        "evidence_tree_hash": "sha256:47dcdabb984c31a5808e15c329b225ac66de1fd8b5771c784b30eafd6bc4a9c5",
+        "triangles": 24844,
+        "iou": 0.7490055472577554,
+        "views": {
+          "front": 0.7955578873732074,
+          "back": 0.7931767871869438,
+          "side": 0.6582819672131147
+        },
+        "wrap": {
+          "lo": [
+            -0.09957446902990341,
+            -0.12416745722293854,
+            0.9436237812042236
+          ],
+          "hi": [
+            0.09957446902990341,
+            0.06502779573202133,
+            1.2228275537490845
+          ]
+        },
+        "stretch": {
+          "head": [
+            0,
+            1.4719731099375327e-07
+          ],
+          "upper_arm_l": [
+            0,
+            1.578028629573014e-07
+          ],
+          "upper_arm_r": [
+            0,
+            1.578028629573014e-07
+          ],
+          "upper_leg_l": [
+            0,
+            6.426564228001475e-08
+          ],
+          "upper_leg_r": [
+            0,
+            6.426564228001475e-08
+          ]
+        }
+      }
+    ]
+  }
+}

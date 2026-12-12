@@ -1,0 +1,14 @@
+{
+  "height_m": 1.559999942779541,
+  "triangle_count": 24844,
+  "bone_count": 19,
+  "shape_keys": [
+    "blink",
+    "smile",
+    "mouth_a"
+  ],
+  "actions": [
+    "POSE_SHOWCASE",
+    "POSE_SHOWCASE_face"
+  ]
+}
