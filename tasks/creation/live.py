@@ -112,12 +112,21 @@ def codex(run, manifest, options):
     kwargs = {}
     if runtime.get("provider") == "openai-responses":
         kwargs["provider_url"] = os.environ["OPENAI_BASE_URL"]
-    if manifest.get("task") == "d3":
+    if manifest.get("task") in ("d3", "g3"):
         kwargs["single_agent"] = True
-    with Client(run, runtime["model"], runtime["effort"], **kwargs) as client:
+    from contextlib import ExitStack
+    with ExitStack() as stack:
+        recorder = None
+        client = Client(run, runtime["model"], runtime["effort"], **kwargs)
+        if manifest.get("task") == "g3" and not kwargs.get("provider_url"):
+            from tasks.g.g3.receipts import journal
+            recorder, client.request_journal_url = stack.enter_context(journal(run))
+        client = stack.enter_context(client)
         session = client.start(CONTEXT, runtime["tool_specs"], language="en")
 
         def turn(index, prompt):
+            if recorder is not None:
+                recorder.index = index
             reply, _ = client.turn(
                 index, prompt, lambda name, args: dispatch(run, manifest, name, args),
                 image_results=bool(manifest["config"].get("images")),

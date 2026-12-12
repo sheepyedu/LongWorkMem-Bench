@@ -1,0 +1,50 @@
+[
+  [
+    {
+      "bullets": 193,
+      "frames": 83,
+      "seed": 6417571
+    },
+    {
+      "bullets": 193,
+      "frames": 83,
+      "updates": 16019,
+      "pairs": 35,
+      "laserHits": 140,
+      "pierceHits": 158,
+      "hash": "64c92b9543885b8d"
+    }
+  ],
+  [
+    {
+      "bullets": 2000,
+      "frames": 3600,
+      "seed": 6943331
+    },
+    {
+      "bullets": 2000,
+      "frames": 3600,
+      "updates": 7200000,
+      "pairs": 1196995,
+      "laserHits": 74870,
+      "pierceHits": 80444,
+      "hash": "70dceb155df906cd"
+    }
+  ],
+  [
+    {
+      "bullets": 2000,
+      "frames": 3600,
+      "seed": 5477209
+    },
+    {
+      "bullets": 2000,
+      "frames": 3600,
+      "updates": 7200000,
+      "pairs": 1196952,
+      "laserHits": 74906,
+      "pierceHits": 76870,
+      "hash": "c7b2f612dd7801ea"
+    }
+  ]
+]

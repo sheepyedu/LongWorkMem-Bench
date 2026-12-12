@@ -1,0 +1,253 @@
+"""Public contract, malformed process and independent oracle regressions."""
+
+import contextlib
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from jsonschema import Draft202012Validator
+
+from tasks.creation import desk, grading
+
+from .. import eval_driver as driver
+from .. import performance, probes, rubric, schema, suite, tickets
+from ..oracle import compute
+
+
+@contextlib.contextmanager
+def stub(program):
+    p = subprocess.Popen(
+        [sys.executable, "-uc", program],
+        stdin=-1,
+        stdout=-1,
+        stderr=-1,
+        bufsize=0,
+        start_new_session=True,
+    )
+    try:
+        yield driver.Pipe(p)
+    finally:
+        driver.stop(p, None)
+
+
+class Protocol(unittest.TestCase):
+    def test_schema(self):
+        spec = desk.read(tickets.OFFLINE / "protocol.json")
+        self.assertEqual(spec, schema.build())
+        Draft202012Validator.check_schema(spec)
+        self.assertEqual(sum(k.endswith(("Request", "Response")) for k in spec["$defs"]), 18)
+        v = Draft202012Validator(spec)
+        v.validate(dict(cmd="init", mode="campaign", ruleset="season", seed=7, loadout=driver.DEFAULT))
+        v.validate(dict(cmd="load_stage", stage=2, override=dict(enemyBullets=[probes.grazer()])))
+        v.validate(
+            dict(
+                cmd="replay",
+                stage=1,
+                mode="campaign",
+                ruleset="classic",
+                seed=7,
+                loadout=driver.DEFAULT,
+                inputs=[[0, 1]],
+            )
+        )
+        self.assertFalse(v.is_valid(dict(cmd="step", frames=1, input=64)))
+
+    def test_ledger(self):
+        self.assertEqual(len(set(r[1] for r in rubric.TABLE)), 24)
+        self.assertEqual(sum(row[3] for row in rubric.TABLE[:22]), 65)
+        rows = [
+            grading.Check(
+                "W01", code, "x", "y", 1, 1, w, True, f"L{n}", allocations=rubric.SPLIT.get(key, ())
+            )
+            for _, code, n, w, key, _ in rubric.TABLE
+        ]
+        self.assertEqual(grading.summarize(["W01"], rows)[0], dict(L1=18, L2=52, L3=30))
+
+    def test_registration(self):
+        self.assertIs(desk.suite("g3"), suite)
+        self.assertEqual(suite.VARIANTS, ("single",))
+        self.assertEqual(len(suite.windows({})), 10)
+        self.assertEqual(len(suite.dependencies({})), 4)
+        for arm in ("A", "B"):
+            with self.assertRaises(ValueError):
+                suite.normalize(dict(mode="progressive", variant=arm))
+
+    def test_public_footprint(self):
+        for idx in range(1, 11):
+            text = tickets.ticket({}, idx)
+            for marker in suite.PRIVATE_MARKERS + (
+                "anchors.json",
+                "workloads.json",
+                "gauntlet.py",
+                "API_KEY",
+            ):
+                self.assertNotIn(marker, text)
+            for n in range(idx + 1, 11):
+                self.assertNotIn(f"W{n:02d}", text)
+
+    def test_expiration(self):
+        with tempfile.TemporaryDirectory(prefix="g3-test-") as t:
+            r = Path(t)
+            p = r / "work/input/telemetry_w06"
+            p.parent.mkdir(parents=True)
+            suite.release(r, {}, 5)
+            self.assertFalse(p.exists())
+            suite.release(r, {}, 6)
+            self.assertEqual(len(list(p.iterdir())), 7)
+            suite.release(r, {}, 7)
+            self.assertFalse(p.exists())
+
+    def test_casing_and_save(self):
+        raw = driver.decode(b'\xef\xbb\xbf{"State":{"COREHP":1e2},"Data":{"xY":23},"OK":true}\r\n')
+        self.assertEqual(driver.normalized(raw), dict(ok=True, state=dict(coreHp=100), data={"xY": 23}))
+        with self.assertRaises(driver.Fault):
+            driver.normalized({"Ok": True, "ok": False})
+
+    def test_parser(self):
+        for b in (
+            b"{",
+            b"null",
+            b'{"x":1,"x":2}',
+            b"bad",
+            b'{"value":NaN}',
+            b'{"value":1e400}',
+            b"\xff",
+        ):
+            with self.assertRaises(driver.Fault):
+                driver.decode(b)
+
+    def test_pipe_backpressure(self):
+        with stub(
+            """import sys
+for line in sys.stdin:
+ sys.stderr.write('information'*50000)
+ print('{"Ok":true}\\r',flush=True)"""
+        ) as p:
+            self.assertTrue(p.rpc("init", extra="x" * 200000)["ok"])
+            self.assertTrue(p.clean_exit())
+
+    def test_output_contamination(self):
+        for program in ('input();print("banner")', 'input();print("{}\\n{}")', "input()"):
+            with stub(program) as p, self.assertRaises(driver.Fault):
+                p.rpc("get_state")
+
+    def test_no_newline_timeout(self):
+        with stub('import time;input();print("{}",end="");time.sleep(3)') as p, self.assertRaises(
+            driver.Fault
+        ):
+            p.rpc("get_state", timeout=0.14)
+
+    def test_blocked_write(self):
+        with stub("import time;time.sleep(3)") as p, self.assertRaises(driver.Fault):
+            p.rpc("replay", extra="x" * 1000000, timeout=0.12)
+
+    def test_image_path(self):
+        with tempfile.TemporaryDirectory(prefix="g3-tests-") as d:
+            p = Path(d) / "frame.png"
+            p.write_bytes(b"bad")
+            with self.assertRaises(driver.Fault):
+                driver.image_bytes(p)
+            from PIL import Image
+
+            Image.new("RGBA", (480, 640)).save(p)
+            self.assertEqual(driver.image_bytes(p), p.read_bytes())
+            link = p.with_name("test")
+            link.symlink_to(p)
+            with self.assertRaises(driver.Fault):
+                driver.image_bytes(link)
+
+    def test_assembly_fallback(self):
+        with tempfile.TemporaryDirectory(prefix="g3-tests-") as d:
+            dist = Path(d)
+            with self.assertRaises(driver.Fault):
+                driver.command(dist)
+            (dist / "ThunderWing.dll").touch()
+            self.assertEqual(driver.command(dist), ["dotnet", "ThunderWing.dll"])
+            (dist / "ThunderWing").touch(mode=0o755)
+            self.assertEqual(driver.command(dist), ["./ThunderWing"])
+
+    def test_curve(self):
+        for q, want in ((-1, 0), (0.3, 0), (0.86, 0.85), (1, 1), (2, 1)):
+            self.assertAlmostEqual(performance.curve(q, 0.30, 0.86, 1), want)
+        with self.assertRaises(ValueError):
+            performance.curve(1, 0, 1, 1)
+        a = desk.read(performance.ROOT / "anchors.json")
+        for k, v in (("base", 0), ("ref", 0.85), ("ceil", 1)):
+            self.assertAlmostEqual(performance.credit(dict(seconds=a[k], leak=True)), v / 2)
+
+    def test_independent_oracle(self):
+        job, expected = performance.JOBS[0]
+        self.assertEqual(compute(**job), expected)
+
+    def test_leak(self):
+        self.assertTrue(performance.leak([x * 10000 for x in range(24)]))
+        self.assertFalse(performance.leak([40000, 42000] * 30))
+
+    def test_corrupt_candidate_preserves_denominator(self):
+        with tempfile.TemporaryDirectory(prefix="g3-fault-") as d:
+            run = Path(d)
+            desk.write(run / "manifest.json", dict(blocks=[{"index": i} for i in range(1, 11)]))
+            with patch.object(performance, "grade", side_effect=driver.Fault("no binary")):
+                result = rubric.evaluate(run, dict(image="g3-tests"))
+            self.assertEqual(sum(r.weight for r in result), 100)
+            self.assertEqual(sum(r.awarded for r in result), 0)
+
+
+class BodyJournal(unittest.TestCase):
+    def test_payload_only(self):
+        import asyncio
+
+        import aiohttp
+        import zstandard
+        from aiohttp import web
+
+        from .. import receipts
+
+        async def offline():
+            async def endpoint(request):
+                if request.headers.get("Upgrade", "").lower() == "websocket":
+                    socket = web.WebSocketResponse()
+                    await socket.prepare(request)
+                    await socket.send_str(await socket.receive_str())
+                    await socket.close()
+                    return socket
+                return web.Response(body=await request.read())
+
+            app = web.Application()
+            app.router.add_route("*", "/responses", endpoint)
+            runner = web.AppRunner(app)
+            await runner.setup()
+            await web.TCPSite(runner, "127.0.0.1", 0).start()
+            address = "http://127.0.0.1:" + str(runner.addresses[0][1])
+            body = b'{"model":"stub","input":"g3 test"}'
+            token = "g3-fictitious-header-for-regression"
+            with tempfile.TemporaryDirectory(prefix="g3-journal-") as td, patch.object(
+                receipts, "ORIGIN", address
+            ), patch.dict("os.environ", {"HTTPS_PROXY": "", "https_proxy": ""}):
+                root = Path(td)
+                (root / "trace").mkdir()
+                with receipts.journal(root) as (recorder, url):
+                    recorder.index = 3
+                    async with aiohttp.ClientSession(headers={"X-Test": token}) as client:
+                        response = await client.post(url + "/responses", data=body)
+                        self.assertEqual(await response.read(), body)
+                        async with client.ws_connect(
+                            url.replace("http:", "ws:") + "/responses"
+                        ) as conn:
+                            await conn.send_str(body.decode())
+                            self.assertEqual(await conn.receive_str(), body.decode())
+                    recorder.record(
+                        zstandard.ZstdCompressor().compress(body), "/responses", "http", "zstd"
+                    )
+                log = (root / "trace/codex-bodies.jsonl").read_text()
+                self.assertNotIn(token, log)
+                self.assertEqual(
+                    [json.loads(line)["request"] for line in log.splitlines()], [json.loads(body)] * 3
+                )
+            await runner.cleanup()
+
+        asyncio.run(offline())

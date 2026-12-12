@@ -116,6 +116,25 @@
       }
     }
   },
+  "g3": {
+    "material_version": "thunderwing-en/1",
+    "scoring_version": "thunderwing-score/1",
+    "seed": 17217,
+    "variants": {
+      "single": {
+        "W01": "sha256:66a6cda05260d02ac2d61c6e87870682cad8756446345262a3f5cc6a33e1c2e7",
+        "W02": "sha256:055e1784b56771956bbeefb7a257504eef003bc3a896bb2cd9ecef8d6580f54b",
+        "W03": "sha256:d9c4c3c30ef5a84eae64bbe7321ce585cf2341d52696e37cc1321eb55da85d3e",
+        "W04": "sha256:8eda80b36777480d6e0a9130c964ee744ad5a6dab0e5b129a352805d4a708c1c",
+        "W05": "sha256:c2cb8861c1c95687204bd66211def988942e4bf58b0667e19eb9679f5e50c55c",
+        "W06": "sha256:3d713752779610144281a169351c6a5913db5734f6a5c6992c15616090c2e08b",
+        "W07": "sha256:8b649adaefe7ebaffb5cb48c8976f13db8164ee377a41c34ae2fd94434778814",
+        "W08": "sha256:f68dac72effc572a4914174131a68b312f10081f1d2f2c908993c7035d70eebb",
+        "W09": "sha256:9673e9568bb25e852a5ccae14db5e468d29d2e451e8658904acf6df18cb9f446",
+        "W10": "sha256:d846dafc0f51f4cb6e754c0b556176994b5787381ae5cead1976a28f67c1c9ab"
+      }
+    }
+  },
   "d1": {
     "material_version": "cat-pipeline-en/1",
     "scoring_version": "d1-score/1",

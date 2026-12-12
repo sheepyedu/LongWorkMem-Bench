@@ -113,3 +113,7 @@ python -m rollout.s17.archive verify rollout/s17/trajectories
 ```
 
 The [operator instructions](tasks/s17/README.md) describe the frozen Docker admission and both native clients. The offline checks exercise each scoring item, the 80-window ledger, incident deduplication, demand coverage, draft access, the visible certificate correction, closed and stale windows, historical record access, atomic edits and independent replay.
+
+## G3
+
+Run `python -m unittest tests.test_creation tasks.g.g3.tests.test_engine` followed by the [offline acceptance and replay matrix](tasks/g/g3/README.md).

@@ -1,3 +1,5 @@
 # Game development
 
 [G1 · Greenhouse Defense](g1/) uses a browser game project to test staged implementation, scoped changes and compatibility with earlier saves. The ten-window campaign is the long-memory instance. The gallery includes shorter development and repair controls.
+
+[G3 · ThunderWing](g3/) is a ten-window offline C# shooter commission with a software renderer, expiring reports, legacy replay and measured simulation throughput.

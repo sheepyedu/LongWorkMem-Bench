@@ -1,0 +1,115 @@
+using System.Security.Cryptography;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+
+static class Program
+{
+    static readonly JsonSerializerOptions Options = new() { IncludeFields = true };
+    static Game game = new(new());
+    static JsonObject header = new();
+    static int Int(this JsonObject o, string key, int lo, int hi)
+    {
+        int v = o[key]!.GetValue<int>();
+        return v >= lo && v <= hi ? v : throw new ArgumentException();
+    }
+    static string Text(this JsonObject o, string key) => o[key]!.GetValue<string>();
+    static void Merge(JsonObject into, JsonObject patch)
+    {
+        foreach (var (key, value) in patch)
+        {
+            if (value is JsonObject src && into[key] is JsonObject target) Merge(target, src);
+            else into[key] = value?.DeepClone();
+        }
+    }
+    static Game Start(JsonObject h, int stage, JsonObject? patch = null)
+    {
+        var loadout = h["loadout"]!.AsObject();
+        var kit = new Kit(loadout.Text("fighter"), loadout.Text("armor"), loadout.Text("sub"), loadout.Text("wingman"));
+        var world = new World { rng = (uint)h.Int("seed", 0, int.MaxValue), stage = stage, mode = h.Text("mode"), ruleset = h.Text("ruleset") };
+        world.player.loadout = kit;
+        if (world.mode is not ("campaign" or "endless") || world.ruleset is not ("classic" or "season")
+          || kit.fighter is not ("nova" or "pierce") || kit.armor is not ("aegis" or "valkyrie")
+          || kit.sub is not ("missile" or "emp") || kit.wingman is not ("interceptor" or "prism")) throw new ArgumentException();
+        if (patch != null)
+        {
+            if (patch["boss"] != null) world.boss = new();
+            var raw = JsonSerializer.SerializeToNode(world, Options)!.AsObject();
+            Merge(raw, patch);
+            world = raw.Deserialize<World>(Options)!;
+        }
+        return new(world);
+    }
+    static string Hash(object o) => Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(o, Options))).ToLowerInvariant();
+    static string Proof(string ruleset, World state, JsonObject origin) => Hash(new { version = 1, ruleset, state, origin = new { seed = origin.Int("seed", 0, int.MaxValue), mode = origin.Text("mode"), ruleset = origin.Text("ruleset"), kit = origin["loadout"]!.Deserialize<Kit>() } });
+    static object Handle(JsonObject q)
+    {
+        switch (q.Text("cmd"))
+        {
+            case "init":
+                game = Start(q, 1); header = q; break;
+            case "load_stage":
+                game = Start(header, q.Int("stage", 1, 3), q["override"]?.AsObject()); break;
+            case "get_state": return new { ok = true, state = game.w };
+            case "step":
+                {
+                    int n = q.Int("frames", 1, 36000), m = q.Int("input", 0, 63);
+                    while (n-- > 0) game.Step(m);
+                    return new { ok = true, state = game.w };
+                }
+            case "render_png": new Canvas().Draw(game.w, q.Text("path")); break;
+            case "export_save":
+                {
+                    var state = game.w;
+                    return new { ok = true, data = new { version = 1, state.ruleset, payload = new { state, origin = header }, checksum = Proof(state.ruleset, state, header) } };
+                }
+            case "import_save":
+                {
+                    var data = q["data"]!.AsObject();
+                    data.Int("version", 1, 1);
+                    var payload = data["payload"]!;
+                    var state = payload["state"]!.Deserialize<World>(Options)!;
+                    var origin = payload["origin"]!.AsObject();
+                    if (data.Text("ruleset") != state.ruleset || data.Text("checksum") != Proof(state.ruleset, state, origin)) throw new ArgumentException();
+                    game = new(state); header = origin; break;
+                }
+            case "replay":
+                {
+#if OVERWRITE
+                if(game.w.ruleset=="season")q["ruleset"]="season";
+#endif
+                    var g = Start(q, q.Int("stage", 1, 3));
+                    var hashes = new List<string>();
+                    foreach (var pair in q["inputs"]!.AsArray())
+                    {
+                        var keys = pair!.AsArray();
+                        int mask = keys[1]!.GetValue<int>();
+                        if (keys.Count != 2 || keys[0]!.GetValue<int>() != hashes.Count || mask is < 0 or > 63) throw new ArgumentException();
+                        g.Step(mask); hashes.Add(Hash(g.w)[..16]);
+                    }
+                    game = g; q.Remove("inputs"); header = q;
+                    return new { ok = true, hashes, state = game.w };
+                }
+            case "stress_bench": return Stress.Run(q.Int("bullets", 1, 5000), q.Int("frames", 1, 36000), q.Int("seed", 0, int.MaxValue));
+            default: throw new ArgumentException();
+        }
+        return new { ok = true };
+    }
+    public static int Main(string[] args)
+    {
+        if (args.Contains("--preview"))
+        {
+            string Arg(string key) => args[Array.IndexOf(args, key) + 1];
+            game = new(new() { stage = int.Parse(Arg("--stage")), rng = 17217 });
+            int n = int.Parse(Arg("--frames"));
+            for (int i = 0; i < n; i++) game.Step(0);
+            new Canvas().Draw(game.w, Arg("--out")); return 0;
+        }
+        if (!args.Contains("--eval-stdio")) return 2;
+        while (Console.ReadLine() is string line)
+        {
+            try { Console.WriteLine(JsonSerializer.Serialize(Handle(JsonNode.Parse(line)!.AsObject()), Options)); }
+            catch (Exception) { Console.WriteLine("{\"ok\":false,\"error\":\"invalid request\"}"); }
+        }
+        return 0;
+    }
+}

@@ -15,7 +15,7 @@ import tempfile
 from tasks.c1.runstate import freeze
 from tasks.protocol import PROTOCOL, PUBLIC_SEED, PUBLIC_VARIANT
 
-TASKS = ("g1", "d1", "d2", "d3")
+TASKS = ("g1", "g3", "d1", "d2", "d3")
 REPO = Path(__file__).resolve().parents[2]
 DATA = REPO.parent / "data"
 EVIDENCE_DIRS = ("player-evidence", "receipts", "milestones")
