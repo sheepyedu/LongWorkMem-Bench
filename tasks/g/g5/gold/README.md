@@ -77,7 +77,7 @@ python -m unittest -v tests.test_creation tasks.g.g5.tests.test_engine tasks.g.g
 
 For the historical cross-check, pass the earlier sealed author reference run to `python "$D/tests/soak.py" "$R" --legacy "$LEGACY"`. If that archive is unavailable, create an independent baseline with `python -m tasks.g.g5.run control "$R/g5-legacy" --control reference` and set `LEGACY="$R/g5-legacy"`. This extra test also exercises a real pseudo-terminal, malformed requests, retirement across process restarts and a long series of independent stress calls.
 
-- [Acceptance report and 25 checks](report/README.md)
+- [Final acceptance and 25 checks](report/final/) · [Earlier score/7 evidence](report/README.md)
 - [Player incidents and release notes](report/incidents.md)
 - [Gallery manifest with frame hashes and PNG checksums](screenshots/g5-frames.json)
 - [Templar](journeys/g5-templar.json), [Arcanist](journeys/g5-arcanist.json), [Ossuary](journeys/g5-ossuary.json) and [Strider](journeys/g5-strider.json) action tapes

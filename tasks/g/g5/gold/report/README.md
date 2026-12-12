@@ -1,4 +1,6 @@
-# CinderCrypt Gold acceptance
+# CinderCrypt Gold acceptance · score/7 archive
+
+The [final score/8 report](final/) retains the original evidence here and records the new executable and separate runs.
 
 **100.00 / 100.00** on the ordinary submission using the unchanged `cindercrypt-score/7` rubric. All 25 checks passed. The 22 deterministic checks earned 60 points and the three continuous checks earned 40. All 18 windows were sealed. The rubric assigns points in 13 of them.
 

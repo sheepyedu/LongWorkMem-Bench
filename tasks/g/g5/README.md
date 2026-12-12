@@ -2,6 +2,14 @@
 
 CinderCrypt is a new action RPG about couriers restoring submerged observatories. An eighteen-order English commission tests one unbroken session. The native desk ships only Rust sources supplied by the player, generic build inputs and the current public field materials. All geography, figures, item catalogues and art are original. The game uses no browser, display server or GPU.
 
+[Play Gold](gold/) · [Final acceptance](gold/report/final/) · [Native results and reduced traces](../../../rollout/g/g5/) · [Storage register](../../../rollout/g/g5/ARTIFACTS.md)
+
+## Current edition
+
+New runs use `cindercrypt-en/2` and `cindercrypt-score/8`. W02 and W04 specify which pool pays flat burn and how to handle an insufficient balance before shielding. W04 names the pickup destination. W09 includes all training targets in the party multiplier. W10 specifies the priority of retirement and archive requests. The wire contract now aligns omitted parameters, identifiers, field limits and the required state with the schema. The existing two native submissions retain their original en/1 materials under the closed-run compatibility path.
+
+Score/8 independently advances the expected tick, reports the first mismatching fields, and checks versioned terminal loot before importing a save. It verifies workload identity and counters on replay, rejects contradictory replies, and reserves the same nine framebuffer shares even on rendering failure. Further checks cover actual room clearance, an atomic locked crossing, a real belt refill and cross-process retirement. All 225 sealed control awards stayed unchanged. See the [audit](../../../rollout/g/g5/AUDIT.md) for the exact migration adjudication and the scope of the evidence.
+
 ## Workstation
 
 Use Python 3.11, NumPy, Pillow, jsonschema, aiohttp and zstandard on the CPU host. Use the pinned Rust 1.85.1 Bookworm amd64 base with image ID sha256:d206fa34784c1c49e05c636e682892881896cce563bda7ca0b4cd96e159c8806. A fresh vendor preparation downloads only Cargo.lock entries. The archived build context and image support restoration without a registry. Choose a new absolute G5 run directory on a POSIX disk under the independent worktree. Use the named image and the container entrypoint intact. This host runs managed Docker, so the entrypoint applies setpriv, clears the capability sets and sets no-new-privileges before the shell or game. Only the desk and its separate writable cache are mounted.
@@ -32,11 +40,11 @@ Use a staged clean tree for preflight, then commit that tree before launching. R
 
 ## Retrospective review of score/1
 
-This branch is the versioned score/7 review of frozen commit `86350ada299f457a429590f023613d7dafe70905`. Player materials, the Rust reference, decisions on when to test each feature, point allocations, seeds, numerical anchors and coefficients are unchanged. Preserve the original trace and the score/1 result. For a complete old record, with two different paths, run
+The earlier score/7 review used frozen commit `86350ada299f457a429590f023613d7dafe70905`. That review retained the original materials, Rust reference, check windows, point allocations, seeds, anchors and coefficients. The command below now applies score/8 to the same closed records. Preserve the original trace and the score/1 result. For a complete old record, with two different paths, run
 
 ```sh
 python -m tasks.g.g5.review "$G5_ORIGINAL" "$G5_NEW_COPY"
-python -m unittest -v tests.test_creation tasks.g.g5.tests.test_engine tasks.g.g5.tests.test_review
+python -m unittest -v tests.test_creation tasks.g.g5.tests.test_engine tasks.g.g5.tests.test_review tasks.g.g5.tests.test_final
 ```
 
 The command verifies the original seals and creates a review copy under the new path. It preserves the measured CPU receipt and reruns the workload. The separate `g5-review.json` lists both results and every changed row. Check the individual `g5-evidence` records and both versions of `checks.csv` as well.
