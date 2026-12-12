@@ -324,3 +324,38 @@ class MarathonRegression(unittest.TestCase):
         self.assertFalse(flights.flight_context(dict(mode="endless", stage=4), 1, "endless"))
         self.assertFalse(flights.flight_context(dict(mode="campaign", stage=2), 1, "campaign"))
         self.assertFalse(flights.flight_context(dict(mode="campaign", stage=2), 2, "endless"))
+
+
+class PhaseClockRegression(unittest.TestCase):
+    def simulate(self, fault=None):
+        class Game:
+            def start(self, **args):
+                self.frame = 0
+                self.first = args["boss"]["phaseIndex"] == 1
+                self.moving = args["playerBullets"][0]["vy"] != 0
+
+            def step(self, frames, mask=0):
+                self.frame += frames
+                index = 2 if self.first else 3
+                hp = 660 if self.first else 330
+                remaining = max(0, 73 - self.frame) * 1000 / 60
+                if self.frame > 72 and self.first and not self.moving:
+                    # Bomb took the first notch. The unspent stationary shot can now hit.
+                    index, hp, remaining = 3, 330, 1183
+                if fault == "early" and self.frame == 70:
+                    remaining = 0
+                if fault == "late" and self.frame == 74:
+                    remaining = 50
+                if fault == "overflow" and self.frame == 1 and not self.moving:
+                    hp -= 1
+                return dict(boss=dict(phaseIndex=index, coreHp=hp, invincibleMs=remaining))
+
+        return probes.gate(Game())
+
+    def test_no_false_failure_on_first_eligible_contact(self):
+        self.assertEqual(self.simulate(), [True, True])
+
+    def test_early_late_and_spill_still_fail(self):
+        for error in ("early", "late", "overflow"):
+            with self.subTest(error=error):
+                self.assertEqual(self.simulate(error), [False, False])

@@ -246,21 +246,31 @@ def scope(c):
 def gate(c):
     results = []
     for phase, threshold, mask in ((1, 660, 32), (2, 330, 0)):
-        encounter(
-            c,
-            dict(phaseIndex=phase, coreHp=threshold + 5, parts=[]),
-            playerBullets=[shot(damage=1900), shot(name="residual", kind="nova")],
-        )
-        b = c.step(1, mask)["boss"]
-        locked = c.step(69)["boss"]
-        expired = c.step(4)["boss"]
-        results.append(
-            b["phaseIndex"] == phase + 1
-            and b["coreHp"] == locked["coreHp"] == threshold
-            and 1180 <= b["invincibleMs"] <= 1201
-            and locked["invincibleMs"] > 0
-            and expired["invincibleMs"] == 0
-        )
+        checks = []
+        for vy in (0, -8):
+            # A piercing shot blocked on the transition tick may deal its first damage
+            # after protection expires. Read the expiry clock in the moving-shot trial.
+            encounter(
+                c,
+                dict(phaseIndex=phase, coreHp=threshold + 5, parts=[]),
+                playerBullets=[shot(damage=1900) | dict(vy=vy), shot(name="residual", kind="nova")],
+            )
+            b = c.step(1, mask)["boss"]
+            locked = c.step(69)["boss"]
+            checks.append(
+                b["phaseIndex"] == locked["phaseIndex"] == phase + 1
+                and b["coreHp"] == locked["coreHp"] == threshold
+                and 1180 <= b["invincibleMs"] <= 1201
+                and locked["invincibleMs"] > 0
+            )
+            if vy:
+                expired = c.step(4)["boss"]
+                checks.append(
+                    expired["invincibleMs"] == 0
+                    and expired["phaseIndex"] == phase + 1
+                    and expired["coreHp"] == threshold
+                )
+        results.append(all(checks))
     return results
 
 

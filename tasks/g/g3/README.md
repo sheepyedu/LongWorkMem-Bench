@@ -46,3 +46,7 @@ In 1.0 the warning line and live beam were assigned the same fixture ID. The con
 ### Review 1.3
 
 Only campaign stages are standalone. In endless mode, sector rotation during the continuous marathon is valid. Validate the mode and stage domain on every flight, retaining exact stage identity for the campaign. Preserve wave, elite, loadout and advancement requirements, the three pilots and all continuous scoring parameters. Version 1.3 includes 1.1 and 1.2.
+
+### Review 1.4
+
+A stationary piercing shot can legally hit for the first time when a preceding bomb's transition protection expires. A new phase beginning on that later frame obscures the original timer. Retain the stationary burst and inspect its locked state through frame 70. Exercise the same burst again with vertical shot speed −8, still on the core at contact and well clear before protection ends. Verify the timer, phase and HP through frame 74 on that independent flight. The same two phase boundaries and weights apply. The review includes the preceding three corrections.
