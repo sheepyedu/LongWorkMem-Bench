@@ -5,6 +5,9 @@ src="$(cd "$(dirname "$0")" && pwd)"
 out="$(realpath -m "${1:-$src/../../../../runs/g5-gold}")"
 [[ $(basename "$out") == g5-* ]] || { echo 'Choose a g5-prefixed output directory.' >&2; exit 2; }
 mkdir -p "$out"/{g5-target,dist,g5-tmp}
+# A new checkout or extracted archive omits the empty directory. Docker
+# cannot create the nested bind mount after mounting its parent read-only.
+mkdir -p "$src/g5-target"
 image="${G5_IMAGE:-g5-cindercrypt:1}"
 args=(run --rm --pull=never --network=none --read-only --memory=3g --pids-limit=160
     --tmpfs /tmp:rw,nosuid,nodev,size=384m
