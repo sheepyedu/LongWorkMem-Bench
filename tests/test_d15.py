@@ -469,3 +469,44 @@ def test_morph_mesh_name_does_not_replace_glb_node(evidence, tmp_path):
 def test_review_requires_original_scoring_revision(evidence):
     with pytest.raises(ValueError, match="original D15"):
         compare.compare(REF, REF, review_v1=True)
+
+
+@pytest.mark.parametrize("offset,expected", [(0, True), (5, False)])
+def test_real_ramp_on_assigned_skirt_faces(evidence, tmp_path, offset, expected):
+    from tasks.d.d1.blender_runtime import execute
+
+    w = tmp_path / "d15-ramp"
+    shutil.copytree(REF / "snapshots/3", w)
+    code = """
+import bpy
+o=bpy.data.objects['yukino__root__underskirt']
+m=bpy.data.materials.new('test-skirt')
+m.use_nodes=True
+o.data.materials.clear()
+o.data.materials.append(m)
+for face in o.data.polygons:face.material_index=0
+nodes=m.node_tree.nodes
+connect=m.node_tree.links.new
+tc=nodes.new('ShaderNodeTexCoord')
+sep=nodes.new('ShaderNodeSeparateXYZ')
+mr=nodes.new('ShaderNodeMapRange')
+mr.inputs['From Min'].default_value=min(v.co.z for v in o.data.vertices)+OFFSET
+mr.inputs['From Max'].default_value=max(v.co.z for v in o.data.vertices)+OFFSET
+ramp=nodes.new('ShaderNodeValToRGB')
+ramp.color_ramp.elements[0].color=(.08,.52,.97,1)
+ramp.color_ramp.elements[1].color=(.99,.99,1,1)
+connect(tc.outputs['Object'],sep.inputs['Vector'])
+connect(sep.outputs['Z'],mr.inputs['Value'])
+connect(mr.outputs['Result'],ramp.inputs['Fac'])
+connect(ramp.outputs['Color'],nodes['Principled BSDF'].inputs['Base Color'])
+bpy.ops.wm.save_as_mainfile(filepath=bpy.data.filepath)
+""".replace("OFFSET", str(offset))
+    assert (
+        execute(suite.IMAGE, w, code, writable=runtime.WRITABLE, prefix="d15-ramp")[
+            "status"
+        ]
+        == 0
+    )
+    data = runtime.probe(suite.IMAGE, w, {})
+    assert data["parts"]["underskirt"]["materials"][0]["ramp"]
+    assert checks.palette(data)["bands"] is expected

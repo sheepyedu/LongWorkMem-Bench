@@ -88,6 +88,62 @@ def shader(mat):
     }
 
 
+def ramp_samples(mat, mesh, slot, total):
+    """Sample a connected vertical ColorRamp on assigned faces in object space."""
+
+    def source(socket):
+        if len(socket.links) != 1:
+            return None
+        link = socket.links[0]
+        if not link.is_valid or link.is_muted or link.from_node.mute:
+            return None
+        return link.from_socket
+
+    output = mat.node_tree.get_output_node("CYCLES")
+    bsdf = source(output.inputs["Surface"]) if output else None
+    if not bsdf or bsdf.node.type != "BSDF_PRINCIPLED":
+        return []
+    ramp = source(bsdf.node.inputs["Base Color"])
+    if not ramp or ramp.node.type != "VALTORGB" or ramp.name != "Color":
+        return []
+    factor = source(ramp.node.inputs["Fac"])
+    lo, hi, start, end, clamp = 0.0, 1.0, 0.0, 1.0, False
+    if factor and factor.node.type == "MAP_RANGE":
+        node = factor.node
+        limits = [node.inputs[k] for k in ("From Min", "From Max", "To Min", "To Max")]
+        if (
+            node.data_type != "FLOAT"
+            or node.interpolation_type != "LINEAR"
+            or any(s.is_linked for s in limits)
+        ):
+            return []
+        lo, hi, start, end = [s.default_value for s in limits]
+        clamp = node.clamp
+        factor = source(node.inputs["Value"])
+    if lo == hi or not factor or factor.node.type != "SEPXYZ" or factor.name != "Z":
+        return []
+    coords = source(factor.node.inputs["Vector"])
+    if (
+        not coords
+        or coords.node.type != "TEX_COORD"
+        or coords.name != "Object"
+        or coords.node.object is not None
+        or coords.node.from_instancer
+    ):
+        return []
+    colors = {}
+    for face in mesh.polygons:
+        if face.material_index != slot or face.area <= 0:
+            continue
+        t = (face.center.z - lo) / (hi - lo)
+        if clamp:
+            t = min(1.0, max(t, 0.0))
+        color = ramp.node.color_ramp.evaluate(start + (end - start) * t)
+        rgb = tuple(numbers(color)[:3])
+        colors[rgb] = colors.get(rgb, 0.0) + face.area / max(1.0e-12, total)
+    return [[c, round(area, 8)] for c, area in sorted(colors.items())]
+
+
 def uv_valid(mesh):
     uv = mesh.uv_layers.active
     if not uv:
@@ -196,6 +252,14 @@ def mesh_record(o, graph, ids):
                     values=shader(mat),
                 )
             )
+            values = mats[-1]["values"]
+            if (
+                "Base Color" not in values
+                and {"Metallic", "Roughness", "Alpha"} <= values.keys()
+            ):
+                samples = ramp_samples(mat, mesh, k, total)
+                if samples:
+                    mats[-1]["ramp"] = samples
     weights = [
         [
             (o.vertex_groups[g.group].name, round(g.weight, 5))

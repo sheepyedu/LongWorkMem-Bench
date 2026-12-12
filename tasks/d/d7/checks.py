@@ -188,6 +188,18 @@ def ice(s, upgraded):
     return {k: present(s, k) and has(s, k, glossy) for k in ICE}
 
 
+def skirt_color(s, fn):
+    if has(s, "underskirt", fn):
+        return True
+    return any(
+        m.get("id") is not None
+        and m["values"].get("Alpha", 0) > 0.15
+        and sum(area for rgb, area in m.get("ramp", []) if fn(m["values"], *rgb))
+        > 0.002
+        for m in part(s, "underskirt").get("materials", [])
+    )
+
+
 def palette(s):
     fabric = {
         m["id"]
@@ -213,8 +225,9 @@ def palette(s):
         ),
         trim=all(has(s, k, fur) for k in ["cape", *SHOES]),
         navy=has(s, "overskirt", lambda m, r, g, b: r < g < b and r < 0.2 and b < 0.56),
-        bands=all(has(s, k, blue) for k in ["underskirt", "back_bow"])
-        and has(s, "underskirt", lambda m, r, g, b: min(r, g, b) > 0.6),
+        bands=has(s, "back_bow", blue)
+        and skirt_color(s, blue)
+        and skirt_color(s, lambda m, r, g, b: min(r, g, b) > 0.6),
         gilt=all(has(s, k, gold) for k in [*BELLS, "overskirt", "bodice"]),
         ice=all(ice(s, False).values()),
         independent=bool(crystal and crystal.isdisjoint(fabric)),

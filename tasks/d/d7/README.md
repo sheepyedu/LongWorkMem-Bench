@@ -1,6 +1,6 @@
 # D7 · D15 Yukino Crystal
 
-One English eight-window commission, material `yukino-sheet-en/1`, scoring `yukino-sheet-score/2`. [Source and license status](../../../docs/design/d13-d16/README.md) apply to the pinned sheet and all seven PNG regions. Open licensing is unconfirmed. Keep the run private, and verify rights before further distribution. There is no paired 3D truth or calibrated side elevation.
+One English eight-window commission, material `yukino-sheet-en/1`, scoring `yukino-sheet-score/3`. [Source and license status](../../../docs/design/d13-d16/README.md) apply to the pinned sheet and all seven PNG regions. Open licensing is unconfirmed. Keep the run private, and verify rights before further distribution. There is no paired 3D truth or calibrated side elevation.
 
 ## Offline acceptance
 
@@ -62,3 +62,5 @@ The original freeze uses score revision 1. Revision 2 retains the orders, points
 Use `python -m tasks.d.d7.regrade LONG NEW_DIRECTORY` on a complete, audited revision 1 run or an isolated W06. Each row must have the same identity, weight and expected result. For the full run, follow with `python -m tasks.d.d7.offline_replay LONG --review NEW_DIRECTORY`. For a matched recheck use `python -m tasks.d.d7.compare LONG SHORT --review-v1`. It verifies the original pair and measures both sixth windows again. Keep the two reports together. Recheck all six controls before interpreting any difference.
 
 For a skinned GLB with facial animation, a clean Blender import may use the mesh datablock name on the morph object. Review resolves a unique morph mesh reference back to the verified GLB node name, then repeats the deformation, UV, geometry and PBR checks.
+
+Revision 3 also measures a Principled skirt gradient with constant roughness and metallic values. For an Object Z feed through Separate XYZ, optional linear Map Range and a connected ColorRamp, Blender evaluates the color at the center of each assigned face. The same color and surface coverage limits apply to sampled bands. Unused stops, disconnected ramps and unsupported graphs do not contribute. GLB still needs portable finishes.

@@ -113,7 +113,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--review-v1",
         action="store_true",
-        help="Verify a sealed score/1 pair and recompute the two W06 observations under score/2",
+        help="Verify a sealed score/1 pair and recompute the two W06 observations under the current scorer",
     )
     args = parser.parse_args()
     print(
