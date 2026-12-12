@@ -7,5 +7,6 @@
 | [D3 · Articulated exhibition lamp](d3/) | [D11](d1/questions/d11/) · 8 windows | Blender 4.2.5, CPU |
 | [D4 · Blind-box family](d4/) | [D12](d1/questions/d12/) · 10 windows | Blender 4.2.5, CPU |
 | [D5 · Festival fox](d5/) | [D13](d1/questions/d13/) · 8 windows | Blender 4.2.5, CPU, images required |
+| [D7 · Yukino Crystal](d7/) | [D15](d1/questions/d15/) · 8 windows | Blender 4.2.5, CPU, images required |
 
-The five packs share the [Blender image setup](d1/README.md) and the [question launcher](d1/questions/README.md). Each checkpoint freezes editable scenes and their exports. For a visual condition, use a harness and model that support image tool responses and enable `--images`. Text-only runs can use structured geometry tools.
+The packs share the [Blender image setup](d1/README.md) and the [question launcher](d1/questions/README.md). Each checkpoint freezes editable scenes and their exports. For a visual condition, use a harness and model that support image tool responses and enable `--images`. Text-only runs can use structured geometry tools.

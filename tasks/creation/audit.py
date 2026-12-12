@@ -216,7 +216,7 @@ def _tool_rows(run, blocks, dsh, faults):
     return tools, raw_by_window
 
 
-def _claude_receipts(events, session, model, specs, originals=()):
+def _claude_receipts(events, session, model, specs, originals=(), *, task=None):
     originals = list(originals)
     initial = [event for event in events if event.get("type") == "system" and event.get("subtype") == "init"]
     allowed = {f"mcp__creation__{name}" for name in specs}
@@ -246,7 +246,10 @@ def _claude_receipts(events, session, model, specs, originals=()):
                     source = parts[0]["source"]
                     value = dict(type="image", data=source["data"], mimeType=source["media_type"])
                     if "read_reference" in specs:
-                        from tasks.d.d5.receipts import original_preview
+                        if task == 'd7':
+                            from tasks.d.d7.receipts import original_preview
+                        else:
+                            from tasks.d.d5.receipts import original_preview
                         value = original_preview(calls[item["tool_use_id"]], value, originals)
                     destination[item["tool_use_id"]] = json.dumps(value)
                 else:
@@ -261,7 +264,7 @@ def _claude_receipts(events, session, model, specs, originals=()):
                    for identifier, result in results.items()), results.values()
 
 
-def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools, faults):
+def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools, faults, *, task=None):
     trace = run / "trace"
     harness = runtime.get("harness")
     attempts, compact, leaks = [], [], []
@@ -332,7 +335,7 @@ def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools,
                 faults.append(f"{window}: {exc}")
         if harness == "claude-code" and block.get("snapshot_tree_hash"):
             try:
-                native, returned = _claude_receipts(events, session, runtime.get("model"), specs, raw_tools[window])
+                native, returned = _claude_receipts(events, session, runtime.get("model"), specs, raw_tools[window], task=task)
                 if native != Counter(_value_hash(receipt) for receipt in raw_tools[window]):
                     raise ValueError("tool journal differs from native Claude Code receipts")
                 for body in returned:
@@ -483,7 +486,7 @@ def audit(run, manifest, checks):
                 if observed != list(range(first, last + 1)):
                     faults.append(f"{window}: recorded {kind} range differs")
     native, compact_events, leaks, native_seen, window_tokens = _native_audit(
-        run, blocks, runtime, dsh, specs, markers, phrases, raw_tools, faults
+        run, blocks, runtime, dsh, specs, markers, phrases, raw_tools, faults, task=manifest.get("task")
     )
     for window, matches in native_seen.items():
         seen[window].update(matches)

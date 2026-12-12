@@ -16,6 +16,14 @@ RUBRICS = {
         "interaction_feedback": "Identify visible feedback for actions and resulting state changes.",
         "presentation": "Maintain a coherent visual identity across the supplied stages.",
     },
+    "d7": {
+        "character": "Compare face, hair buns and crown to the supplied first sheet.",
+        "costume": "Compare the open back, waist ornaments, six petals, bow and shoes to the detail panel. The ballroom revision removes the cape and neck bell.",
+        "volume": "Inspect coherent skirt depth and layered silhouettes across views.",
+        "materials": "Judge ice, fluffy trim, gold and fabric against the reference.",
+        "pose": "Check knee bend, balance, lifted skirt and expression in the curtsy.",
+        "presentation": "Check light, readability and framing across all six deliveries.",
+    },
     "3d": {
         "anatomy": "Preserve believable feline anatomy and breed traits from multiple angles.",
         "style": "Maintain the commissioned art style consistently around the model.",
@@ -34,7 +42,7 @@ def score_review(task, judge_id, judge, frames):
     frames = [path.resolve(strict=True) for path in frames]
     if len(set(frames)) != len(frames) or any(path.suffix.lower() not in (".png", ".jpg", ".jpeg") for path in frames):
         raise ValueError("Use distinct PNG or JPEG visual evidence")
-    rubric = "g1" if task == "g1" else "3d"
+    rubric = task if task in ("g1", "d7") else "3d"
     criteria = RUBRICS[rubric]
     module, name = judge.split(":", 1)
     evaluator = getattr(import_module(module), name)
@@ -72,7 +80,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subcommands = parser.add_subparsers(dest="command", required=True)
     review = subcommands.add_parser("review")
-    review.add_argument("--task", required=True, choices=("g1", "d1", "d2"))
+    review.add_argument("--task", required=True, choices=("g1", "d1", "d2", "d7"))
     review.add_argument("--judge", required=True, help="Operator-supplied module:callable")
     review.add_argument("--judge-id", required=True)
     review.add_argument("--out", required=True, type=Path)
