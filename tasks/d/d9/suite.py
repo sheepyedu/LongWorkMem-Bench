@@ -7,12 +7,8 @@ from tasks.d.d1.blender_runtime import artifact
 from tasks.d.d1.suite import SHELL_LIMITS as LIMITS
 from tasks.protocol import D9_MATERIAL as MATERIAL, D9_SCORING as SCORING
 
-from .bridge import call as call_tool, tools, rows
-from .canvas import V1, FINAL, replay
 from .runtime import EDIT, ARCHIVE, SCENE
 from .tickets import ticket, early_ticket, CLOAK, BASKET, LAYOUT, SYNC
-from .controls import CONTROLS, run_control as control
-from .grade import evaluate
 
 IMAGE = "d17-redhood:4.2.5"
 NO_SHELL = True
@@ -21,6 +17,23 @@ WRITABLE = (*EDIT, "concept", "history")
 VARIANTS = ("single",)
 ISOLATED_WINDOW = 7
 PRIVATE_MARKERS = ("d17_private_referee_7c303",)
+
+
+def __getattr__(name):
+    """Allow catalogue and material queries on hosts without the image stack."""
+    if name in {"call_tool", "tools"}:
+        from . import bridge
+
+        return bridge.call if name == "call_tool" else bridge.tools
+    if name in {"control", "CONTROLS"}:
+        from . import controls
+
+        return controls.run_control if name == "control" else controls.CONTROLS
+    if name == "evaluate":
+        from .grade import evaluate
+
+        return evaluate
+    raise AttributeError(name)
 
 
 def normalize(config):
@@ -41,6 +54,9 @@ def windows(config):
 
 
 def before_seal(run, config, index):
+    from .bridge import rows
+    from .canvas import FINAL, V1, replay
+
     work, receipt = run / "work", run / "receipts"
     receipt.mkdir(exist_ok=True)
     paths = []

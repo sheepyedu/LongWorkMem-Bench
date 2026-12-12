@@ -8,6 +8,16 @@ from unittest.mock import patch
 
 
 class TestCreation(unittest.TestCase):
+    def test_catalogue_without_image_dependencies(self):
+        import subprocess
+        import sys
+
+        raw = subprocess.check_output(
+            [sys.executable, "-S", "-m", "tasks.creation.materials"],
+            cwd=Path(__file__).resolve().parents[1],
+        )
+        self.assertEqual(json.loads(raw), json.loads(Path(__file__).with_name("creation-materials.json").read_text()))
+
     def test_creation_materials_and_paired_revisions(self):
         from tasks.creation.materials import fingerprints
 

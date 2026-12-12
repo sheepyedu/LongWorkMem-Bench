@@ -1,15 +1,11 @@
 """Single D13 desk adapter."""
 
-from .private.sheets import prepare
 
 from tasks.creation import desk
 from tasks.d.d1.blender_runtime import artifact
 from tasks.d.d1.suite import SHELL_LIMITS as LIMITS
 from tasks.protocol import D5_MATERIAL as MATERIAL, D5_SCORING as SCORING
 from .tickets import CONTRACT, ticket
-from .bridge import call_tool, tools, WRITABLE
-from .controls import control, CONTROLS
-from .grade import diagnostics, evaluate
 
 IMAGE = "d13-fox:4.2.5"
 SHELL_LIMITS = LIMITS | dict(container_prefix="d13-shell")
@@ -19,6 +15,23 @@ PRIVATE_MARKERS = (
 )
 VARIANTS = ("single",)
 ISOLATED_WINDOW = 6
+
+
+def __getattr__(name):
+    """Allow catalogue and material queries on hosts without the image stack."""
+    if name in {"call_tool", "tools", "WRITABLE"}:
+        from . import bridge
+
+        return getattr(bridge, name)
+    if name in {"control", "CONTROLS"}:
+        from . import controls
+
+        return getattr(controls, name)
+    if name in {"diagnostics", "evaluate"}:
+        from . import grade
+
+        return getattr(grade, name)
+    raise AttributeError(name)
 
 
 def normalize(config):
@@ -43,6 +56,8 @@ def early_ticket(config):
 
 
 def setup(run, config):
+    from .private.sheets import prepare
+
     (run / "receipts").mkdir(exist_ok=True)
     prepare(run / "work/input/references")
 
