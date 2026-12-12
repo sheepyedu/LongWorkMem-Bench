@@ -1,0 +1,160 @@
+"""Maintain overlapping raw TCP leases for one pinned trial SSH listener."""
+import argparse
+import asyncio
+from collections import Counter
+from dataclasses import dataclass
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+from threading import Lock
+import time
+
+import asyncssh
+
+from arm64_http import model_service, start_ssh
+
+HOSTNAME = re.compile(r"[a-z0-9-]+(?:\.[a-z0-9-]+)*\.pinggy(?:-free)?\.link")
+REGISTRATION = re.compile(r"tcp://([a-z0-9.-]+):(\d{2,5})")
+LEASE_SECONDS = 3600
+DEFAULT_ROTATE_AFTER = 2400
+
+
+
+def save(path, body):
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(body) + "\n")
+    temporary.replace(path)
+
+
+@dataclass
+class Lease:
+    process: subprocess.Popen
+    host: str
+    remote_port: int
+    started_at: int
+
+    def address(self, generation, http_port):
+        return {"hostname": self.host, "transport_port": self.remote_port, "port": http_port,
+                "generation": generation, "expires_at": self.started_at + LEASE_SECONDS}
+
+
+def stop(process):
+    if process.poll() is None:
+        process.terminate()
+        try:
+            process.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait(timeout=5)
+
+
+async def open_lease(root, ssh_port, generation):
+    command = [
+        "ssh", "-F", "/dev/null", "-i", str(root / "provider.key"),
+        "-o", "IdentitiesOnly=yes", "-o", "IdentityAgent=none", "-o", "BatchMode=yes",
+        "-o", "StrictHostKeyChecking=accept-new",
+        "-o", f"UserKnownHostsFile={root / 'provider-known-hosts'}",
+        "-o", "GlobalKnownHostsFile=/dev/null", "-o", "ConnectTimeout=12",
+        "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=3", "-o", "ExitOnForwardFailure=yes",
+        "-p", "443", "-R", f"0:127.0.0.1:{ssh_port}", "tcp@free.pinggy.io",
+    ]
+    env = {key: value for key, value in os.environ.items() if "proxy" not in key.lower()}
+    logfile = root / f"tunnel-{generation:02}.log"
+    with logfile.open("xb") as output:
+        process = subprocess.Popen(command, env=env, stdin=subprocess.DEVNULL, stdout=output, stderr=subprocess.STDOUT)
+    started_at = int(time.time())
+    try:
+        async with asyncio.timeout(40):
+            while process.poll() is None and not (root / "stop").exists():
+                value = REGISTRATION.search(logfile.read_text(errors="replace"))
+                if value is not None:
+                    host, port = value[1], int(value[2])
+                    if not HOSTNAME.fullmatch(host) or not 1024 < port < 65536:
+                        raise ValueError("tunnel provider returned an unexpected endpoint")
+                    return Lease(process, host, port, started_at)
+                await asyncio.sleep(1)
+        raise RuntimeError("relay exited before forwarding registration")
+    except BaseException:
+        stop(process)
+        raise
+
+
+async def main(args):
+    root = args.directory
+    key_path = root / "host.key"
+    if key_path.exists():
+        host_key = asyncssh.read_private_key(key_path)
+    else:
+        host_key = asyncssh.generate_private_key("ssh-ed25519")
+        host_key.write_private_key(key_path)
+    (root / "host.pub").write_bytes(host_key.export_public_key())
+    latest = None
+    generation = 0
+    counts = Counter()
+    lock = Lock()
+
+    def probe():
+        return {"standby": latest} if generation > 1 and latest is not None else {}
+
+    def observe(status, request_bytes, response_bytes):
+        with lock:
+            counts[str(status)] += 1
+            counts["request_bytes"] += request_bytes
+            counts["response_bytes"] += response_bytes
+
+    http = model_service(root, args.model_port, args.trial, task=args.task, probe=probe, observe=observe)
+    ssh = await start_ssh(root, http.server_port, host_key)
+    leases = []
+    next_try = 0
+    launch = 0
+    last_stats = 0
+    try:
+        while not (root / "stop").exists():
+            tick = time.monotonic()
+            leases = [lease for lease in leases if lease.process.poll() is None]
+            if tick >= next_try and (not leases or time.time() - leases[-1].started_at >= args.rotate_after):
+                launch += 1
+                try:
+                    lease = await open_lease(root, ssh.get_port(), launch)
+                except (OSError, ValueError, RuntimeError) as error:
+                    if not leases and generation == 0:
+                        raise
+                    print("Lease staging will retry:", type(error).__name__, flush=True)
+                    next_try = time.monotonic() + 10
+                else:
+                    leases.append(lease)
+                    generation += 1
+                    latest = lease.address(generation, http.server_port)
+                    save(root / "address.json", {**latest, "transport": "tcp",
+                         "host_key": host_key.export_public_key().decode().strip(), "trial": args.trial})
+                    print("Lease generation ready:", generation, flush=True)
+            if tick - last_stats >= 15:
+                with lock:
+                    metrics = dict(counts)
+                save(root / "relay-stats.json", {"generation": generation,
+                     "live_leases": len(leases), "http": metrics})
+                last_stats = tick
+            await asyncio.sleep(1)
+    finally:
+        for lease in leases:
+            stop(lease.process)
+        ssh.close()
+        await ssh.wait_closed()
+        http.shutdown()
+        http.server_close()
+
+
+if __name__ == "__main__":
+    os.umask(0o077)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("--task", choices=("C7", "C9", "C10"), required=True)
+    parser.add_argument("--trial", required=True)
+    parser.add_argument("--model-port", required=True, type=int)
+    parser.add_argument("--rotate-after", type=int, default=DEFAULT_ROTATE_AFTER)
+    args = parser.parse_args()
+    if not 15 <= args.rotate_after < LEASE_SECONDS - 600:
+        parser.error("rotation must allow the original channel to drain")
+    asyncio.run(main(args))
