@@ -1,6 +1,6 @@
 {
   "task": "d6",
-  "scoring_version": "kiki-sheet-score/2",
+  "scoring_version": "kiki-sheet-score/3",
   "terminal_status": "complete",
   "valid": true,
   "total": 100.0,

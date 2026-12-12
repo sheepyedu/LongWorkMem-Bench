@@ -23,6 +23,8 @@ The [reviewed D14 grader](../README.md) awarded [100/100](scores/grade.json) ove
 
 [Validation](scores/validation.json) records GLB reimport, archive hashes and matching pixel digests for independent rerenders of every formal view. [Clearance](scores/clearance.json) covers the three poses, 31 intermediate rotations from rest to each active pose and 32 expression samples. The geometry audit uses non-adjacent triangles, component containment checks and separate sole contact checks. Its results apply to these sampled states. No art score enters the total.
 
+The release uses material 2 and grader 3. The [rebuild comparison](../../../../rollout/d/d14/gold-rebuild.json) records identical decoded pixels for all fourteen images and unchanged GLB and specification bytes relative to the first edition. The [sealed review](../../../../rollout/d/d14/reviews.json) includes the first edition independently regraded against the same checks.
+
 ## Rebuild offline
 
 From the repository root, use the [D14 environment](../README.md) with Python 3.11, Pillow, Docker and the local Blender 4.2.5 image. The original D14 PNG is the only visual input. The desk mounts the current work order and reference crops in the offline workspace. Keep this solution, the scorer and the sealed runs outside participant workspaces.

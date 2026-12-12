@@ -1,21 +1,21 @@
 {
-  "scene_sha256": "sha256:a05299856f684e7b48f9de32b2280cd02ea5eda53ad34e0f550b3692fe1dfaa4",
-  "opening_sha256": "sha256:d292784daab8d76cce42fcb2e57ac2adbd9c6d92f1bc98555bf5ddd6abfebbad",
+  "scene_sha256": "sha256:47366164f5b7ff3e47982aef37aa65a6917185eae9df065ecfa73881bfc3dfc9",
+  "opening_sha256": "sha256:84545979d9ddb3a3dc3adc9471fd4d18a26f7d7c406bf2e823e49bb789fa73c8",
   "archive_hashes": [
-    "sha256:d292784daab8d76cce42fcb2e57ac2adbd9c6d92f1bc98555bf5ddd6abfebbad",
-    "sha256:d292784daab8d76cce42fcb2e57ac2adbd9c6d92f1bc98555bf5ddd6abfebbad",
-    "sha256:d292784daab8d76cce42fcb2e57ac2adbd9c6d92f1bc98555bf5ddd6abfebbad",
-    "sha256:d292784daab8d76cce42fcb2e57ac2adbd9c6d92f1bc98555bf5ddd6abfebbad",
-    "sha256:d292784daab8d76cce42fcb2e57ac2adbd9c6d92f1bc98555bf5ddd6abfebbad",
-    "sha256:d292784daab8d76cce42fcb2e57ac2adbd9c6d92f1bc98555bf5ddd6abfebbad"
+    "sha256:84545979d9ddb3a3dc3adc9471fd4d18a26f7d7c406bf2e823e49bb789fa73c8",
+    "sha256:84545979d9ddb3a3dc3adc9471fd4d18a26f7d7c406bf2e823e49bb789fa73c8",
+    "sha256:84545979d9ddb3a3dc3adc9471fd4d18a26f7d7c406bf2e823e49bb789fa73c8",
+    "sha256:84545979d9ddb3a3dc3adc9471fd4d18a26f7d7c406bf2e823e49bb789fa73c8",
+    "sha256:84545979d9ddb3a3dc3adc9471fd4d18a26f7d7c406bf2e823e49bb789fa73c8",
+    "sha256:84545979d9ddb3a3dc3adc9471fd4d18a26f7d7c406bf2e823e49bb789fa73c8"
   ],
   "glb_sha256": "sha256:53fec7a279ab17a61a280f7f2b6809c3a40f559cea72a80c3eedad77d0060300",
   "previews": {
     "previews/hero-00.png": {
       "subject": "hero",
       "view": 0,
-      "sha256": "sha256:13320b60f614701db1c9e96996cfbe188322a73fb46ba004088e49ed4e0e1463",
-      "scene_sha256": "sha256:a05299856f684e7b48f9de32b2280cd02ea5eda53ad34e0f550b3692fe1dfaa4",
+      "sha256": "sha256:42d96b8c79ace9cdc86c750236c22a322ecc5172b51a789b45e76925abcda1da",
+      "scene_sha256": "sha256:47366164f5b7ff3e47982aef37aa65a6917185eae9df065ecfa73881bfc3dfc9",
       "resolution": 1024,
       "rgba_sha256": "sha256:963c5f90fb654aac67f63fae0bc3739fc5c861393333aeed4b3e1bc40f975b27",
       "rerender_rgba_sha256": "sha256:963c5f90fb654aac67f63fae0bc3739fc5c861393333aeed4b3e1bc40f975b27"
@@ -23,8 +23,8 @@
     "previews/hero-01.png": {
       "subject": "hero",
       "view": 1,
-      "sha256": "sha256:c125076338a4c940db781e9a4f857ae8e3c077c78e316a657558475f49621361",
-      "scene_sha256": "sha256:a05299856f684e7b48f9de32b2280cd02ea5eda53ad34e0f550b3692fe1dfaa4",
+      "sha256": "sha256:d84fcce3fbc2f86fea20386d6ee114df6a73d2fe5beb2874caf146234be325f5",
+      "scene_sha256": "sha256:47366164f5b7ff3e47982aef37aa65a6917185eae9df065ecfa73881bfc3dfc9",
       "resolution": 1024,
       "rgba_sha256": "sha256:1e70460f9507c536c2443ecd58f894de540b4b0bcc2e3645068ac3409e33d86d",
       "rerender_rgba_sha256": "sha256:1e70460f9507c536c2443ecd58f894de540b4b0bcc2e3645068ac3409e33d86d"
@@ -32,8 +32,8 @@
     "previews/neutral-00.png": {
       "subject": "neutral",
       "view": 0,
-      "sha256": "sha256:6701e92c40528457d806be2a180476e3c03cf93381d2ddb19b1c7987c86d0a08",
-      "scene_sha256": "sha256:a05299856f684e7b48f9de32b2280cd02ea5eda53ad34e0f550b3692fe1dfaa4",
+      "sha256": "sha256:d8e43d720823acea43903ccbf35e7b421cbb53f3a857df4928046e1773aca31d",
+      "scene_sha256": "sha256:47366164f5b7ff3e47982aef37aa65a6917185eae9df065ecfa73881bfc3dfc9",
       "resolution": 1024,
       "rgba_sha256": "sha256:c88e1f1f49231ed551b3a8319204a49fda773c0ff4f034a60e6c401b85a4a9a3",
       "rerender_rgba_sha256": "sha256:c88e1f1f49231ed551b3a8319204a49fda773c0ff4f034a60e6c401b85a4a9a3"
@@ -41,8 +41,8 @@
     "previews/neutral-01.png": {
       "subject": "neutral",
       "view": 1,
-      "sha256": "sha256:40baee7f10e67248eccf52c010e565d646f8d1e008920604648b84e6f1e6d65e",
-      "scene_sha256": "sha256:a05299856f684e7b48f9de32b2280cd02ea5eda53ad34e0f550b3692fe1dfaa4",
+      "sha256": "sha256:e269a2b6477e01b21cf23888adc9d8ea201be1cf874a2c6697dec3852872a68a",
+      "scene_sha256": "sha256:47366164f5b7ff3e47982aef37aa65a6917185eae9df065ecfa73881bfc3dfc9",
       "resolution": 1024,
       "rgba_sha256": "sha256:e9938b587a4715f9f6d8dd5fb9758df1a380c04d9e54c6455e6bf9c2f67d71dc",
       "rerender_rgba_sha256": "sha256:e9938b587a4715f9f6d8dd5fb9758df1a380c04d9e54c6455e6bf9c2f67d71dc"
@@ -50,8 +50,8 @@
     "previews/neutral-02.png": {
       "subject": "neutral",
       "view": 2,
-      "sha256": "sha256:0bd466386a78e64b4795a0b531ce9049a86c14687ee2af40e353f904a74b5e9a",
-      "scene_sha256": "sha256:a05299856f684e7b48f9de32b2280cd02ea5eda53ad34e0f550b3692fe1dfaa4",
+      "sha256": "sha256:83cba63de721baf79f6da706bb67599d3684a9b4283c16abe51340f4fa19d3cc",
+      "scene_sha256": "sha256:47366164f5b7ff3e47982aef37aa65a6917185eae9df065ecfa73881bfc3dfc9",
       "resolution": 1024,
       "rgba_sha256": "sha256:e4f41bc15e563ca4e51bf67d1399a1c17e692099b96f5eeabab764f2ad439072",
       "rerender_rgba_sha256": "sha256:e4f41bc15e563ca4e51bf67d1399a1c17e692099b96f5eeabab764f2ad439072"
@@ -59,8 +59,8 @@
     "previews/neutral-03.png": {
       "subject": "neutral",
       "view": 3,
-      "sha256": "sha256:347e566f149028910ef752fc77f0a04a64a61fc5b3616ee50b9b7e32498def7b",
-      "scene_sha256": "sha256:a05299856f684e7b48f9de32b2280cd02ea5eda53ad34e0f550b3692fe1dfaa4",
+      "sha256": "sha256:0e70d010311c16ebfbfc4ffa1a15d1f70328bd57f0fc676a463f4fd5e38191f3",
+      "scene_sha256": "sha256:47366164f5b7ff3e47982aef37aa65a6917185eae9df065ecfa73881bfc3dfc9",
       "resolution": 1024,
       "rgba_sha256": "sha256:3b5ec006ab9929c27bfbbfe04a3b27005e166efa713b193ffa3213d1f849d906",
       "rerender_rgba_sha256": "sha256:3b5ec006ab9929c27bfbbfe04a3b27005e166efa713b193ffa3213d1f849d906"

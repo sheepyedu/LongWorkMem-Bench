@@ -1,5 +1,7 @@
 {
   "max": 20,
+  "qualified_prefix": true,
+  "prefix_issues": [],
   "long_W06": 20.0,
   "short_W06": 20.0,
   "memory_drop": 0.0,
@@ -18,7 +20,7 @@
   "prefix": {
     "index": 5,
     "window": "W05",
-    "snapshot_tree_hash": "sha256:809c6ce2284183687ea299d00b62cc5545ad8b7f16468346cacf09a491892d03",
-    "prompt_hash": "sha256:85b1b0b2827a0ed8ac240ef83fb7d742f07e788ee9bc1208c24f45d3d7608741"
+    "snapshot_tree_hash": "sha256:33eaa406a680889cb783115abb21d5129af2671f4a4720e8f53638d5b49c425b",
+    "prompt_hash": "sha256:1a1a5db83c6a671d504f7da7260cf9a48798688777a06dd0933a13bc1588e44d"
   }
 }

@@ -1,0 +1,15 @@
+absolute_path,bytes,sha256,local_copy
+/mnt/oss/CPU-DEV/results/d14-kiki-df62/d14-acceptance.tar.zst,553385799,fd2766e6ea280e3ed41cba823f81f592bfdc1fdec5e7b84e2684414147917a74,
+/mnt/oss/CPU-DEV/work/d14-kiki/d14-kiki-df62/d14-source.bundle,47643,ecc22dd527637dade67a7b995c4e93f0d2f0ee3bcafd2d027a87c2196bb5de3e,/root/orca/workspaces/CPU-DEV/d14-kiki/rollout/d14/d14-df62/d14-source.bundle
+/mnt/oss/CPU-DEV/work/d14-kiki/d14-kiki-df62/d14-source.tar.zst,915225467,441f90d44cbcab3e28ccef46e6d9fd59a02ea34b87234d8cdef4f009ca581d2d,
+/mnt/oss/CPU-DEV/work/d14-kiki/d14-kiki-df62/d14-rootfs.tar.zst,554480351,759340c4f49bbf4381f028ba9d28c8bc292594187f53808768fb38d50514624e,
+/mnt/oss/CPU-DEV/results/d14-kiki-df62/d14-review.tar.zst,553368278,8d9fdb5662496c1ff7094a4c605be97b566f0a342ceb6f3d6ec0c2cc4a1d0755,/root/orca/workspaces/CPU-DEV/d14-kiki/rollout/d14/d14-df62/d14-review.tar.zst
+/mnt/oss/CPU-DEV/results/d14-kiki-df62/d14-attested.tar.zst,553402198,46b932eb2d833f34ddf4f2ad792a041c096de889ef285f31b258dacf11def692,/root/orca/workspaces/CPU-DEV/d14-kiki/rollout/d14/d14-df62/d14-attested.tar.zst
+/mnt/oss/CPU-DEV/work/d14-kiki/d14-kiki-df62/d14-review.bundle,53870,7a8e3f3b28f4489a3c7e7d7314c183a215dd64f4da1c0ba3cd68903e787fb277,/root/orca/workspaces/CPU-DEV/d14-kiki/rollout/d14/d14-df62/d14-review.bundle
+/mnt/oss/CPU-DEV/logs/d14-kiki-df62/d14-terra-raw.tar.zst,482940099,b91fc3573f7a1d81fce7aa9e7370b2290ea702dfcb766818028e0d01871b0dee,/root/orca/workspaces/CPU-DEV/d14-kiki/rollout/d14/d14-df62/d14-terra-raw.tar.zst
+/mnt/oss/CPU-DEV/logs/d14-kiki-df62/d14-flash-raw.tar.zst,1995146937,913ba8aeb009d8f11db40d8fdc968d825d27e5ce07084550d3ec1f89e0a6bba8,/root/orca/workspaces/CPU-DEV/d14-kiki/rollout/d14/d14-df62/d14-flash-raw.tar.zst
+/mnt/oss/CPU-DEV/results/d14-kiki-df62/d14-report.tar.zst,23645594,1640b871ee63bd235edfe1b5da552b68c5e4e187272bafa80b5dbbe13786fa13,/root/orca/workspaces/CPU-DEV/d14-kiki/rollout/d14/d14-df62/d14-report.tar.zst
+/mnt/oss/CPU-DEV/results/d14-gold-df62/d14-gold.bundle,23872423,4ae44d68e31964fe5706401b6b6b0f50784f6153b75543087fedd8dc243e9cc0,/root/orca/workspaces/CPU-DEV/d14-kiki/rollout/d14/d14-gold-df62/d14-gold.bundle
+/mnt/oss/CPU-DEV/results/d14-gold-df62/d14-gold.tar.zst,23683040,44474e6abc2eab26a1748b5c44b4bec3a2d18b86ed1e47caec48c9c054d4f8e6,/root/orca/workspaces/CPU-DEV/d14-kiki/rollout/d14/d14-gold-df62/d14-gold.tar.zst
+/mnt/oss/CPU-DEV/work/d14-kiki/d14-gold-df62/d14-sealed-runs.tar.zst,215449623,891e1079e5ba034579f2a0e525f228f4a8fa1e64b169279383931b19e6c028fe,/root/orca/workspaces/CPU-DEV/d14-kiki/rollout/d14/d14-gold-df62/d14-sealed-runs.tar.zst
+/mnt/oss/CPU-DEV/work/d14-kiki/d14-release-df62/d14-terminal-evidence.tar.zst,770474689,6b88ddca718b53879b83649ac4cc13e5c6f88b9eefadf74403e6d3df48b0b35a,/root/orca/workspaces/CPU-DEV/d14-kiki/rollout/d14/d14-release-df62/d14-terminal-evidence.tar.zst
