@@ -315,19 +315,19 @@
     }
   },
   "d6": {
-    "material_version": "kiki-sheet-en/1",
-    "scoring_version": "kiki-sheet-score/2",
+    "material_version": "kiki-sheet-en/2",
+    "scoring_version": "kiki-sheet-score/3",
     "seed": 17217,
     "variants": {
       "single": {
-        "W01": "sha256:cdb6638de0e2ba65c33c7ca48c3410c014dfdfd68f85be2ce975102235fa0b7a",
+        "W01": "sha256:724f262e4764c9676853b51fcf2c302e9c1a4d29be43460c787142ff83658f99",
         "W02": "sha256:d0539db6d0a9e613c2035ad76bb2875460de88a4c27b83b5623ae3dacca090ff",
-        "W03": "sha256:4cd62885f0e76f04faaa920cbdb1100f2e938fb05a542fb11fe35af7ad4909a4",
-        "W04": "sha256:dacafd29c07c2eae37ad7fb6cb1c20569cf1680939665fe2fe19f2ada4d7230e",
-        "W05": "sha256:85b1b0b2827a0ed8ac240ef83fb7d742f07e788ee9bc1208c24f45d3d7608741",
-        "W06": "sha256:7d3049a53e24b9f45f5344b7b7abce5932e54388690833b828153b0cca9c7421",
-        "W07": "sha256:6a0483fe8e6fbb360520e386d8468180a647698570b70affc7a782b20a1f05c8",
-        "W08": "sha256:e39e6094a728999a7c1519526e942509359d6a8cd495ceede78df947a2de2a1c"
+        "W03": "sha256:a1b18b1e6fc54c854b8e4512ebb209d293536d11c5d844976106008ecd79532b",
+        "W04": "sha256:0c4f2e77aa01730c541e8e6b298a361bf5ba6fdbcb11106414e2cfad629e10e9",
+        "W05": "sha256:1a1a5db83c6a671d504f7da7260cf9a48798688777a06dd0933a13bc1588e44d",
+        "W06": "sha256:473511aefc2ed4f71b95eae3af42dd53a8a051c5606397f9bd6bcd351efbda16",
+        "W07": "sha256:80b8d99667e5870e74c815a3ef9047dbf50fc6f437463cdf45248859cc4631f1",
+        "W08": "sha256:70cd41e1793da37f6b483ebf14818247bf8fe007f96928494738fec5f93111ef"
       }
     }
   }

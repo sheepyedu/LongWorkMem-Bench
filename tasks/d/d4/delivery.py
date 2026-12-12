@@ -96,25 +96,31 @@ def has_role(name, role):
     return bool(re.fullmatch(re.escape(role) + r"(?:[._-].*)?", suffix))
 
 
-def embedded(path):
+def embedded_document(path):
     """Require a binary GLB without sidecar resources before Blender import."""
     try:
         if not path or not 20 < path.stat().st_size <= 64_000_000:
-            return False
+            return None
         with path.open("rb") as f:
             magic, version, length, size, chunk = unpack("<4sIII4s", f.read(20))
             if ((magic, version, length, chunk) != (b"glTF", 2, path.stat().st_size, b"JSON")
                     or size % 4 or size > min(8_000_000, length - 20)):
-                return False
+                return None
             doc = json.loads(f.read(size), object_pairs_hook=unique, parse_constant=reject, parse_float=number)
-        return (isinstance(doc, dict) and all(isinstance(doc.get(k), list) and doc[k]
+        valid = (isinstance(doc, dict) and all(isinstance(doc.get(k), list) and doc[k]
                 for k in ("meshes", "skins", "materials", "buffers", "nodes"))
                 and not doc.get("cameras") and not doc.get("extensions", {}).get("KHR_lights_punctual")
                 and all(isinstance(v, dict) and ("uri" not in v or folded(v["uri"]).startswith("data:"))
                         for k in ("buffers", "images") for v in doc.get(k, []))
-                and all(not has_role(n.get("name"), "case") for n in doc["nodes"]))
+                and all(isinstance(n, dict) for n in doc["nodes"]))
+        return doc if valid else None
     except (ValueError, OSError, TypeError, AttributeError, RecursionError, StructError):
-        return False
+        return None
+
+
+def embedded(path):
+    doc = embedded_document(path)
+    return bool(doc and all(not has_role(n.get("name"), "case") for n in doc["nodes"]))
 
 
 def material_matches(before, after):

@@ -49,7 +49,9 @@ def read_image(run, rel):
     work = run / "work"
     path = artifact(work, rel)
     if not path or path.stat().st_size > 16_000_000:
-        raise ValueError("PNG unavailable. Render the requested view and resolution first.")
+        raise ValueError(
+            "PNG unavailable. Check the requested region or render the same pose, view and resolution first."
+        )
     try:
         with Image.open(path) as image:
             if image.format != "PNG" or image.width * image.height > 24000000:
@@ -73,12 +75,16 @@ def call(run, config, name, args):
     image, work = config["image"], run / "work"
     if name not in {s["name"] for s in tools(config)}:
         raise ValueError("Tool unavailable")
+    if not isinstance(args, dict):
+        raise ValueError("Expected an argument object")
     if name == "execute_bpy":
+        if not isinstance(args.get("code"), str) or type(args.get("open_existing", True)) is not bool:
+            raise ValueError("Expected Blender Python code and an optional boolean open_existing")
         return execute(
             image, work, args["code"], args.get("open_existing", True), writable=WRITABLE, prefix="d14-edit"
         )
     if name == "read_reference":
-        region = args["region"]
+        region = args.get("region")
         if region not in ("full", *CROPS):
             raise ValueError("Invalid region")
         return read_image(run, f"input/references/{region}.png")

@@ -26,7 +26,9 @@ if tool == "get_scene_hierarchy":
             for o in objects
             if o.type == "MESH" and o.data.shape_keys
         },
-        objects=[dict(name=o.name, type=o.type, parent=o.parent.name if o.parent else None) for o in objects],
+        objects=[
+            dict(name=o.name, type=o.type, parent=o.parent.name if o.parent else None) for o in objects
+        ],
     )
 elif tool == "get_bounding_box":
     obj = objects[args["name"]].evaluated_get(graph)
@@ -62,6 +64,9 @@ else:
                     area += abs((b - a).cross(c - a)) / 2
             parts[obj.name]["uv_area"] = area
             parts[obj.name]["faces"] = len(mesh.polygons)
-            parts[obj.name]["volume"] *= abs(obj.evaluated_get(graph).matrix_world.to_3x3().determinant())
+            if item.get("volume") is not None:
+                parts[obj.name]["volume"] *= abs(
+                    obj.evaluated_get(graph).matrix_world.to_3x3().determinant()
+                )
     data = dict(parts=parts, triangles=sum(p["triangles"] or 0 for p in parts.values()))
 Path("/output/report.json").write_text(json.dumps(data, allow_nan=False))

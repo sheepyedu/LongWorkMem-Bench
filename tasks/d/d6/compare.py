@@ -6,7 +6,7 @@ from pathlib import Path
 
 from tasks.creation import desk
 
-from . import grade
+from . import grade, regrade
 from . import checks
 from .runtime import probe
 
@@ -31,7 +31,16 @@ def score_window(scenes):
     return {r.check_id: r.awarded for r in rows}
 
 
+def baseline_issues(prefix):
+    """Keep compromised baselines diagnostic without treating them as clean ablations."""
+    rows = grade.rubric(dict(scenes={str(i): prefix[str(i)] for i in range(1, 6)}, views={}))
+    return [f"{r.window}/{r.check_id}" for r in rows if r.window <= "W05" and not r.passed]
+
+
 def load_run(run):
+    identity = desk.read(run / "manifest.json")
+    if (identity.get("material_version"), identity.get("scoring_version")) in regrade.LEGACY:
+        return regrade.verified_source(run)
     manifest = desk.load(run, "d6")
     desk.verify(run, manifest)
     audit = desk.read(run / "audit.json")["integrity"]
@@ -79,8 +88,11 @@ def compare(long_run, short_run):
     prefix = {str(i): measure(long_run, i) for i in range(1, 6)}
     a, b = [score_window({**prefix, "6": measure(p, 6)}) for p in (long_run, short_run)]
     left, right = sum(a.values()), sum(b.values())
+    issues = baseline_issues(prefix)
     return dict(
         max=20,
+        qualified_prefix=not issues,
+        prefix_issues=issues,
         long_W06=left,
         short_W06=right,
         memory_drop=right - left,

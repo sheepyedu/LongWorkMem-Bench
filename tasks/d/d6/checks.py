@@ -1,5 +1,7 @@
 """Deterministic predicates over Blender observations, with no desk dependencies."""
 
+from collections import Counter
+import json
 from math import dist
 import re
 
@@ -72,12 +74,14 @@ def blockout(s):
     )
 
 
+# Blender observations are stored at six decimal places for bounds and ten
+# for volume. Compare at that precision, including the signed endpoints.
 def proportions(s):
     h = height(s)
     head = role(s, "head")
     return (
         1.152 - 1e-6 <= h <= 1.248 + 1e-6
-        and 0.22 * h <= high(head) - low(head) <= 0.34 * h
+        and round(0.22 * h, 6) <= round(high(head) - low(head), 6) <= round(0.34 * h, 6)
         and all(role(s, "shoe_" + side) and abs(low(role(s, "shoe_" + side))) <= 0.005 for side in "lr")
         and all(p and all(abs(x - 1) < 1e-5 for x in p["scale"]) for p in inventory(s).values())
     )
@@ -89,8 +93,10 @@ def big_tail(s):
         body
         and tail
         and tail["closed"]
-        and tail["volume"] >= 0.4 * body["volume"] > 0
-        and high(tail) >= 0.72 * height(s)
+        and body["volume"] > 0
+        and tail["volume"] > 0
+        and tail["volume"] >= round(0.4 * body["volume"], 10)
+        and high(tail) >= round(0.72 * height(s), 6)
     )
 
 
@@ -255,6 +261,28 @@ def motion(s, pose, name):
     )
 
 
+def facial_expression(s):
+    face = [role(s, "head"), *layers(s, "eye_l"), *layers(s, "eye_r")]
+    head = face[0]
+    for key in s.get("shapes", []):
+        part = inventory(s).get(key)
+        if not part or not part.get("visible"):
+            continue
+        if any(part is obj for obj in face):
+            return True
+        # Local, independently modelled mouth, eyelids or brows.
+        if (
+            head
+            and key not in PARTS
+            and all(
+                low(part, i) <= high(head, i) + 0.005 and high(part, i) >= low(head, i) - 0.005
+                for i in range(3)
+            )
+        ):
+            return True
+    return False
+
+
 def rigged(s):
     bones = s.get("bones", {})
     poses = s.get("poses", {})
@@ -281,7 +309,7 @@ def rigged(s):
             )
             for b in (*TAIL, "ear_l", "ear_r")
         )
-        and bool(s.get("shapes"))
+        and facial_expression(s)
         and "POSE_NEUTRAL" in poses
         and max(poses.get("saved", {}).values(), default=1) < 0.0001
         and max(poses["POSE_NEUTRAL"]["motion"].values(), default=1) < 0.0001
@@ -305,27 +333,32 @@ def posed(s):
     def supported(shoe):
         return (
             shoe
-            and abs(low(shoe) - high(stand)) <= 0.005
-            and high(stand) - low(shoe) <= 0.0005
+            and abs(round(low(shoe) - high(stand), 6)) <= 0.005
+            and round(high(stand) - low(shoe), 6) <= 0.0005
             and all(low(stand, i) <= center(shoe, i) <= high(stand, i) for i in (0, 1))
         )
 
     return bool(
         stand
-        and stand.get("volume")
+        and all(stand.get(k) for k in ("volume", "attached", "visible", "closed"))
         and abs(high(stand)) <= 0.005
         and all(supported(role(s, "shoe_" + side)) for side in "lr")
         and clearance(s)
         and motion(s, "TAIL_SWEEP", "tail") > 0.02
         and motion(s, "HERO", "tail") > 0.005
-        and max(motion(s, "HERO", k + side) for side in "lr" for k in ("arm_", "sleeve_")) > 0.015
         and any(
-            hero["top"].get(k, 0) >= 0.72 * height(s) for k, v in inventory(s).items() if v is role(s, "tail")
+            hero["top"].get(k, 0) >= round(0.72 * height(s), 6)
+            for k, v in inventory(s).items()
+            if v is role(s, "tail")
         )
         and any(
-            hero["top"].get(PREFIX + k + side, 0) > high(role(s, k + side)) + 0.01
-            for k in ("arm_", "sleeve_")
-            for side in "lr"
+            hero["top"].get(key, 0) > high(part) + 0.01 and hero["motion"].get(key, 0) > 0.015
+            for key, part in inventory(s).items()
+            if any(
+                part is role(s, limb + "_" + side)
+                for side in "lr"
+                for limb in ("arm", "sleeve", "hand", "forearm", "wrist")
+            )
         )
     )
 
@@ -388,22 +421,37 @@ def metal(s):
 
 
 def protected(a, b):
-    def signature(s):
-        eyes = [v for side in "lr" for v in layers(s, "eye_" + side)]
-        return {
-            k: [
-                (m.get("values"), m.get("faces"), m.get("direct"))
-                for m in p.get("materials", [])
-                if color(m) in ("white", "coral") or any(p is eye for eye in eyes) or k == STAND
-            ]
-            for k, p in s.get("parts", {}).items()
-        }
+    """Compare actual protected finishes, independent of slot order or spelling corrections."""
 
+    def signature(s):
+        pupils = [layers(s, "eye_" + side) for side in "lr"]
+        stand = s.get("parts", {}).get(STAND, {})
+        if not stand.get("geometry") or any(
+            not {"coral", "cyan"} <= {color(m) for p in group for m in finishes(p)} for group in pupils
+        ):
+            return None
+        result = Counter()
+        for k, part in s.get("parts", {}).items():
+            eye = any(part is p for group in pupils for p in group)
+            for m in part.get("materials", []):
+                if k != STAND and not eye and color(m) not in ("white", "coral"):
+                    continue
+                # Geometry ties a finish to its original surface, even after renaming.
+                info = [
+                    part.get("geometry"),
+                    m.get("faces"),
+                    m.get("surface"),
+                    m.get("values"),
+                    m.get("direct"),
+                ]
+                result[json.dumps(info, sort_keys=True)] += 1
+        return stand["geometry"], result
+
+    before = signature(a)
     return (
-        {"white", "coral"} <= {color(m) for k, m in materials(a)}
-        and signature(a) == signature(b)
-        and STAND in a.get("parts", {})
-        and a["parts"][STAND].get("geometry") == b["parts"][STAND].get("geometry")
+        before is not None
+        and {"white", "coral"} <= {color(m) for _, m in materials(a)}
+        and before == signature(b)
         and all(
             m["values"]["Metallic"] <= 0.15 and m["values"]["Emission Strength"] == 0
             for _, m in materials(b)

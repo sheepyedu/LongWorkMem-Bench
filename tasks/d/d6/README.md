@@ -2,6 +2,8 @@
 
 D6 is the adapter for a single eight-order English D14 commission. See the [public entry](../d1/questions/d14/) and the [original reference](../../../docs/design/d13-d16/D14.png). Kiki's Reference Sheet by Tyson Tan, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes include native-resolution crops and a simplified procedural 3D calibration adaptation with poses, lighting and powered materials. Share adaptations with attribution, change notice and the same or a compatible licence.
 
+[Gold edition](gold/) · [Sealed results and trace indexes](../../../rollout/d/d14/) · [Calibration](../../../rollout/d/d14-calibration.json)
+
 ## Acceptance on an AMD64 CPU host
 
 Use Python 3.11, Pillow, pytest and the verified [Blender image](../d1/README.md). Use a private fresh RUN directory and a writable TMPDIR within it. For PAI DockerBoard put scripts/variance_docker.py on PATH as docker and point LWM_DOCKER_CLI at the original CLI. No network is needed to extend the preloaded image. The participant has the current work order and artwork, editable folders, and public tools only. Keep the source tree and all host receipts outside that desk.
@@ -19,7 +21,7 @@ python -m tasks.d.d1.questions control d14 "$RUN/d14-short" --images --prefix-ru
 python -m tasks.d.d6.compare "$ref" "$RUN/d14-short"
 ```
 
-The second replay mounts sealed snapshots read-only, starts fresh Blender processes inside an independent networkless grader, and compares evidence, checks and dimensions. Reference 100, blank 0, reduced tail 84 (anatomy and final retention), white metal leak 96 (protection), stand export 95 (interchange). The short run adopts the W05 snapshot and receives exactly W01 and W06. Compare the three W06 checks as of that window, excluding later effects. A valid comparison needs the same model, harness, revision and image plus an unpowered W05 with plinth and poses.
+The second replay mounts sealed snapshots read-only, starts fresh Blender processes inside an independent networkless grader, and compares evidence, checks and dimensions. Reference 100, blank 0, reduced tail 84 (anatomy and final retention), white metal leak 96 (protection), stand export 95 (interchange). The short run adopts the W05 snapshot and receives exactly W01 and W06. Compare the three W06 checks as of that window, excluding later effects. The comparison requires the same model, harness, revision and image plus an unpowered W05 with plinth and poses. Only a prefix that passes every W01–W05 check qualifies. A failed baseline retains its paired measurements for diagnosis and lists the failures in `prefix_issues`.
 
 ## Native visual runs
 
@@ -51,9 +53,11 @@ For a blind offline visual review, copy only the original and six views to anony
 
 ## Rechecking an archived score
 
-The eight briefs and numeric contract stay at material version 1. Score version 2 accounts for attached trim, pupil and petal meshes, distinguishes mechanical graphite from eye outlines, and checks motion as well as Action names in the unpowered archive. A studio may contain the external stand. Only the submitted working scene earns W06. The exported GLB is checked after import, including its own energy and joint finishes. For an unpowered working file only the authorized channel changes may differ in the exported edition.
+The native trials used material 1 and score 1. Score version 2 accounts for attached trim, pupil and petal meshes, distinguishes mechanical graphite from eye outlines, and checks motion as well as Action names in the unpowered archive. A studio may contain the external stand. Only the submitted working scene earns W06. The exported GLB is checked after import, including its own energy and joint finishes. For an unpowered working file only the authorized channel changes may differ in the exported edition.
 
-Keep the original checkout and submission intact. From the revision 2 checkout create a sibling review directory. Use the original checkout for the original score and comparison. For isolated W06, the regrade records observed points out of 20, with no full-run total. The independent container comparison takes a complete eight-window run.
+Material 2 clarifies how to display individual references, name extra meshes, save the powered scene at rest and request a draft preview. Score version 3 checks clip identity in the GLB before import, active rig channels, a facial shape key, visible support and the motion of the raised limb. It compares protected finishes by mesh and assigned faces, accepts equivalent licence and file spellings, and uses the recorded precision at dimension and volume boundaries. The budgets, thresholds, weights and observation windows are unchanged.
+
+Keep the original checkout and submission intact. From this checkout create a sibling review directory. The reviewer accepts completed material 1 runs from score 1 or 2. It verifies the seals and check identities and recomputes retention diagnostics. Use the original checkout for the historical score. The comparison accepts matched archived pairs and retains their actual prompts. For isolated W06, the regrade records observed points out of 20, with no full-run total. The independent container comparison takes a complete eight-window run.
 
 ```sh
 python -m tasks.d.d6.regrade "$ORIGINAL" "$NEW_REVIEW"

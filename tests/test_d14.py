@@ -115,7 +115,9 @@ def test_transport_transcode():
 def test_spec():
     spec = json.loads(tickets.ORDERS[7].split("immaterial):\n")[1].split(".\n")[0])
     assert delivery.spec_ok(spec)
-    assert delivery.spec_ok(dict(spec, glb=" ./KIKI.GLB ", actions=list(reversed(spec["actions"])), extras=1))
+    assert delivery.spec_ok(
+        dict(spec, glb=" ./KIKI.GLB ", actions=list(reversed(spec["actions"])), extras=1)
+    )
     for bad in [
         None,
         [],
@@ -413,3 +415,156 @@ def test_separate_iris_protection(evidence):
     assert c.protected(a, b)
     b["parts"][c.PREFIX + "pupil_l"]["materials"][0]["values"]["Metallic"] = 0.85
     assert not c.protected(a, b)
+
+
+def test_spec_identity_and_format():
+    spec = json.loads(tickets.ORDERS[7].split("immaterial):\n")[1].split(".\n")[0])
+    for license_name in ("CC-BY-SA-4.0", "cc  by-sa 4.0", "https://creativecommons.org/licenses/by-sa/4.0"):
+        assert delivery.spec_ok(
+            dict(spec, glb=r".\exports\.\kiki.glb", credit="Kiki © Tyson   Tan", license=license_name)
+        )
+    for change in (
+        dict(credit="NotTyson Tango"),
+        dict(license="https://creativecommons.org/licenses/bysa/4.0/"),
+        dict(glb="scratch/../exports/kiki.glb"),
+        dict(glb="kiki.glb/"),
+        dict(glb=["exports/kiki.glb"]),
+        dict(changes=True),
+    ):
+        assert not delivery.spec_ok(dict(spec, **change))
+
+
+@pytest.mark.parametrize("name", ("execute_bpy", "read_reference", "read_preview", "render_multiview"))
+def test_missing_arguments(name, tmp_path):
+    for args in ({}, [], None):
+        with pytest.raises(ValueError):
+            bridge.call(tmp_path, CONFIG, name, args)
+
+
+def test_real_glb_names_and_standalone(tmp_path):
+    from struct import unpack_from, pack
+
+    original = Path(suite.__file__).parent / "gold/exports/kiki.glb"
+    assert delivery.character_glb(original)
+    raw = original.read_bytes()
+    length = unpack_from("<I", raw, 12)[0]
+    doc = json.loads(raw[20 : 20 + length])
+
+    def check(data):
+        chunk = json.dumps(data).encode()
+        chunk += b" " * (-len(chunk) % 4)
+        payload = pack("<I4s", len(chunk), b"JSON") + chunk + raw[20 + length :]
+        path = tmp_path / "kiki.glb"
+        path.write_bytes(raw[:8] + pack("<I", len(payload) + 12) + payload)
+        return delivery.character_glb(path)
+
+    assert check(doc)
+    assert check(dict(doc, nodes=[*doc["nodes"], {"name": "case"}]))
+    assert not check(dict(doc, nodes=[*doc["nodes"], {"name": "kiki__root__stand.001"}]))
+    assert not check(dict(doc, animations=doc["animations"] * 2))
+    assert not check(dict(doc, images=[{"uri": "external.png"}]))
+    assert not check(dict(doc, animations=None))
+    for change in (dict(name="NOT_POSE_HERO_backup"), dict(channels=[]), dict(samplers=[])):
+        clips = [dict(a, **change) if a["name"] == "POSE_HERO" else a for a in doc["animations"]]
+        assert not check(dict(doc, animations=clips))
+
+
+def test_precision_at_signed_limits(evidence):
+    scene = evidence["scenes"]["2"]
+    h = c.height(scene)
+    head = c.role(scene, "head")
+    tail = c.role(scene, "tail")
+    for ratio in (0.22, 0.34):
+        head["bounds"][1][2] = round(c.low(head) + ratio * h, 6)
+        assert c.proportions(scene)
+    head["bounds"][1][2] += 0.000002
+    assert not c.proportions(scene)
+    c.role(scene, "body")["volume"] = 0.015
+    tail["volume"] = 0.006
+    tail["bounds"][1][2] = round(0.72 * c.height(scene), 6)
+    assert c.big_tail(scene)
+    tail["volume"] -= 0.0000000001
+    assert not c.big_tail(scene)
+
+
+def test_material_projection_ignores_names_and_slot_order(evidence):
+    a, b = [evidence["scenes"][i] for i in ("5", "6")]
+    for part in b["parts"].values():
+        part["materials"].reverse()
+    b["parts"][c.PREFIX + "eye_l.001"] = b["parts"].pop(c.PREFIX + "eye_l")
+    b["parts"]["auxiliary"] = {"materials": []}
+    assert c.protected(a, b)
+    c.finishes(c.role(b, "eye_l"))[0]["surface"] = "reassigned"
+    assert not c.protected(a, b)
+
+
+@pytest.mark.parametrize("missing", ("eye_l", "eye_r", "stand"))
+def test_missing_in_both_does_not_prove_protection(evidence, missing):
+    a, b = [evidence["scenes"][i] for i in ("5", "6")]
+    for scene in (a, b):
+        scene["parts"].pop(c.PREFIX + missing)
+    assert not c.protected(a, b)
+
+
+def test_hero_uses_one_actual_limb(evidence):
+    s = evidence["scenes"]["5"]
+    hero = s["poses"]["POSE_HERO"]
+    assert c.posed(s)
+    for key, part in c.inventory(s).items():
+        if key != c.PREFIX + "tail":
+            hero["top"][key] = c.high(part)
+    key = c.PREFIX + "sleeve_l"
+    hero["top"][key] += 0.03
+    hero["motion"][key] = 0.0
+    assert not c.posed(s)
+    hero["motion"][key] = 0.04
+    for mapping in (s["parts"], hero["top"], hero["motion"]):
+        mapping[key + ".001"] = mapping.pop(key)
+    assert c.posed(s)
+    s["parts"][c.STAND]["visible"] = False
+    assert not c.posed(s)
+
+
+def test_shape_key_and_imported_pose(evidence):
+    s = evidence["scenes"]
+    s["4"]["shapes"] = [c.PREFIX + "tail"]
+    assert not c.rigged(s["4"])
+    loaded = evidence["imported"]
+    loaded["poses"]["POSE_HERO"]["complete"] = False
+    assert not delivery.export_ok(s["8"], loaded)
+
+
+def test_rescore_rebuilds_retention_from_observations(evidence):
+    from tasks.creation.audit import retention_metrics
+
+    windows = suite.windows({})
+    assert retention_metrics(grade.rubric(evidence), windows)["retention_auc"] == 1
+    c.role(evidence["scenes"]["6"], "tail")["volume"] = 0
+    changed = retention_metrics(grade.rubric(evidence), windows)
+    assert changed["retention_rate"] < 1 and changed["retention_auc"] < 1
+
+
+def test_prefix_diagnosis(evidence):
+    scenes = evidence["scenes"]
+    assert compare.baseline_issues(scenes) == []
+    scenes["5"]["poses"]["POSE_HERO"]["hits"] = {"a / b": 0.025}
+    assert compare.baseline_issues(scenes) == ["W05/D14-STAND-AND-HERO"]
+    assert sum(compare.score_window(scenes).values()) == 20
+
+
+def test_empty_auxiliary_mesh(ref, tmp_path):
+    work = tmp_path / "d14-empty"
+    copytree(ref / "snapshots/1", work)
+    code = """
+import bpy
+mesh = bpy.data.meshes.new('empty')
+obj = bpy.data.objects.new('temporary', mesh)
+bpy.context.scene.collection.objects.link(obj)
+obj.parent = bpy.data.objects['kiki__root']
+bpy.ops.wm.save_as_mainfile(filepath='/workspace/scene/scene.blend')
+"""
+    result = execute(suite.IMAGE, work, code, writable=WRITABLE, prefix="d14-empty")
+    assert result["status"] == 0
+    stats = probe(suite.IMAGE, work, dict(tool="inspect_mesh_stats", args={"root": c.ROOT}), public=True)
+    assert stats["parts"]["temporary"]["triangles"] == 0
+    assert stats["parts"][c.PREFIX + "body"]["volume"] > 0

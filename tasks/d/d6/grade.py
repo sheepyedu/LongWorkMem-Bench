@@ -3,10 +3,10 @@
 from tasks.creation import desk
 from tasks.creation.grading import Check
 from tasks.d.d1.blender_runtime import NO_SCENE, artifact
-from tasks.d.d4.delivery import embedded, export_file
+from tasks.d.d4.delivery import export_file
 
 from . import checks as c
-from .delivery import export_ok, previews, read_json, spec_ok
+from .delivery import character_glb, export_ok, previews, read_json, spec_ok
 from .runtime import ARCHIVE, probe
 from .witness import render_pixels
 
@@ -37,7 +37,7 @@ def collect(run, config, *, renderer=render_pixels):
             path = export_file(work, "kiki.glb")
             loaded = (
                 probe(image, work, dict(glb=path.relative_to(work).as_posix()), scene=NO_SCENE)
-                if embedded(path)
+                if character_glb(path)
                 else {}
             )
             delivery = dict(
@@ -107,7 +107,12 @@ def rubric(evidence):
         tail=c.big_tail(s[2]),
     )
     add(
-        2, "TOPOLOGY-BUDGET", 6, "geometry", "Closed outward solids within face budget", mesh=c.topology(s[2])
+        2,
+        "TOPOLOGY-BUDGET",
+        6,
+        "geometry",
+        "Closed outward solids within face budget",
+        mesh=c.topology(s[2]),
     )
     add(3, "PALETTE-SLOTS", 10, "material", "Applied, separate unpowered colours", palette=c.palette(s[3]))
     add(3, "UV-COVERAGE", 4, "material", "Nonzero UV area", uv=c.uv(s[3]))
@@ -119,7 +124,9 @@ def rubric(evidence):
         "Deforming humanoid, continuous tail, ears and expression",
         skin=c.rigged(s[4]),
     )
-    add(5, "STAND-AND-HERO", 8, "rig", "Supported shoes and two distinct clear poses", display=c.posed(s[5]))
+    add(
+        5, "STAND-AND-HERO", 8, "rig", "Supported shoes and two distinct clear poses", display=c.posed(s[5])
+    )
     add(
         6,
         "OVERDRIVE-EMISSION",

@@ -426,6 +426,17 @@ def _memory(checks, windows):
     return metrics
 
 
+def retention_metrics(checks, windows):
+    """Apply the same window denominators when rescoring immutable submissions."""
+    ledger = list(_memory(checks, windows).values())
+    retention = [row["retention_rate"] for row in ledger if row["retention_rate"] is not None]
+    auc = (sum(left + right for left, right in zip(retention, retention[1:])) /
+           (2 * (len(retention) - 1))) if len(retention) > 1 else None
+    count = sum(row["retention_denominator"] for row in ledger)
+    return dict(retention_rate=_ratio(sum(row["retained_checks"] for row in ledger), count),
+                retention_auc=round(auc, 6) if auc is not None else None)
+
+
 def _context(manifest, checks, compactions, seen, blocks):
     results = []
     scoped = {row["window"].upper(): row for row in (*manifest.get("prefix", []), *manifest.get("blocks", []))}
@@ -541,16 +552,12 @@ def audit(run, manifest, checks):
     provider_receipts = [receipt for receipt in generations if receipt.get("cache_hit") is False]
     credits = [receipt.get("provider_credits") for receipt in provider_receipts]
     times = [receipt.get("generation_seconds") for receipt in provider_receipts]
-    retention = [row["retention_rate"] for row in ledger if row["retention_rate"] is not None]
-    auc = (sum(left + right for left, right in zip(retention, retention[1:])) /
-           (2 * (len(retention) - 1))) if len(retention) > 1 else None
     retention_count = sum(row["retention_denominator"] for row in ledger)
     report = dict(usage=usage, process_quality=dict(
         active_verification_calls=len(verification_calls), effective_verification_ratio=None,
         successful_verification_ratio=_ratio(sum(not tool["error"] for tool in verification_calls), len(verification_calls)),
         regression_rate=_ratio(sum(row["regressed_checks"] for row in ledger), retention_count),
-        retention_rate=_ratio(sum(row["retained_checks"] for row in ledger), retention_count),
-        retention_auc=round(auc, 6) if auc is not None else None,
+        **retention_metrics(checks, windows),
         gen3d_backend_calls=len(generations), gen3d_cache_hits=sum(receipt.get("cache_hit") is True for receipt in generations),
         gen3d_generation_seconds=round(sum(times), 6) if times and all(type(item) in (int, float) for item in times) else None,
         gen3d_provider_credits=sum(credits) if credits and all(type(item) in (int, float) for item in credits) else None,

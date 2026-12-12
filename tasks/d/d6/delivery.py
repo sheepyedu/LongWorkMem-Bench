@@ -2,10 +2,11 @@
 
 from math import dist
 from pathlib import Path
+import posixpath
 import re
 
 from tasks.d.d1.blender_runtime import artifact
-from tasks.d.d4.delivery import image_facts, materials_match, read_json, folded
+from tasks.d.d4.delivery import embedded_document, image_facts, materials_match, read_json, folded
 from . import checks as c
 from .runtime import VIEWS, view_path
 from .witness import witnessed
@@ -15,19 +16,40 @@ def spec_ok(spec):
     if not isinstance(spec, dict):
         return False
     path = folded(spec.get("glb")).replace("\\", "/")
+    if ".." in path.split("/") or path.endswith(("/", "/.")):
+        return False
+    path = posixpath.normpath(path)
     actions = spec.get("actions")
-    license_key = re.sub("[ _-]", "", folded(spec.get("license")))
+    license_text = folded(spec.get("license"))
+    license_key = re.sub(r"[\s_-]", "", license_text)
     return (
         folded(spec.get("root")) == c.ROOT
-        and path.removeprefix("./") in ("kiki.glb", "exports/kiki.glb", "/workspace/exports/kiki.glb")
+        and path in ("kiki.glb", "exports/kiki.glb", "/workspace/exports/kiki.glb")
         and isinstance(actions, list)
         and len(actions) == 3
         and {folded(a).upper() for a in actions} == c.ACTIONS
         and spec.get("stand_included") is False
-        and "tyson tan" in folded(spec.get("credit"))
-        and license_key in ("ccbysa4.0", "https://creativecommons.org/licenses/bysa/4.0/")
+        and bool(re.search(r"\btyson\s+tan\b", folded(spec.get("credit"))))
+        and (
+            license_key == "ccbysa4.0"
+            or license_text.rstrip("/") == "https://creativecommons.org/licenses/by-sa/4.0"
+        )
         and bool(folded(spec.get("changes")))
     )
+
+
+def character_glb(path):
+    """Validate actual clip identities before Blender adds its own object suffixes."""
+    doc = embedded_document(path)
+    if not doc or not isinstance(doc.get("animations"), list):
+        return False
+    if any(re.fullmatch(re.escape(c.STAND) + r"(?:[.]\d+)?", folded(n.get("name"))) for n in doc["nodes"]):
+        return False
+    for name in c.ACTIONS:
+        clips = [a for a in doc["animations"] if isinstance(a, dict) and a.get("name") == name]
+        if len(clips) != 1 or not clips[0].get("channels") or not clips[0].get("samplers"):
+            return False
+    return True
 
 
 def export_slots(part, joints):
@@ -53,13 +75,14 @@ def export_ok(s, loaded):
     if (
         not parts
         or any(
-            re.fullmatch(re.escape(c.STAND) + r"(?:[.]\d+)?", name, re.I) for name in loaded.get("names", [])
+            re.fullmatch(re.escape(c.STAND) + r"(?:[.]\d+)?", name, re.I)
+            for name in loaded.get("names", [])
         )
         or not any(part.get("uv_area", 0) > 1e-8 for part in parts.values())
         or set(parts) != set(loaded.get("parts", {}))
         or not c.chain(loaded, True)
         or not set(s.get("bones", {})) <= set(loaded.get("bones", {}))
-        or not c.ACTIONS <= loaded.get("poses", {}).keys()
+        or not all(loaded.get("poses", {}).get(name, {}).get("complete") for name in c.ACTIONS)
         or not c.energy(loaded)
         or not c.metal(loaded)
     ):

@@ -6,10 +6,11 @@ import json
 from pathlib import Path
 
 from tasks.creation import desk, grading
+from tasks.creation.audit import retention_metrics
 
 from . import grade, suite
 
-LEGACY = {("kiki-sheet-en/1", f"kiki-sheet-score/{version}") for version in (1,)}
+LEGACY = {("kiki-sheet-en/1", f"kiki-sheet-score/{version}") for version in (1, 2)}
 
 
 def verified_source(run):
@@ -83,7 +84,7 @@ def regrade(run, dest):
                 )
             )
     observed = sum(dimensions.values())
-    memory.update({k: frozen["memory_diagnostics"][k] for k in ("retention_rate", "retention_auc")})
+    memory.update(retention_metrics(checks, windows))
     result = dict(
         task="d6",
         scoring_version=suite.SCORING,

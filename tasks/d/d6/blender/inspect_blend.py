@@ -51,7 +51,9 @@ def surfaces(obj, mesh, verts):
         if not values:
             result.append({})
             continue
-        outputs = [n for n in material.node_tree.nodes if n.type == "OUTPUT_MATERIAL" and n.is_active_output]
+        outputs = [
+            n for n in material.node_tree.nodes if n.type == "OUTPUT_MATERIAL" and n.is_active_output
+        ]
         shader = next((link.from_node for n in outputs for link in n.inputs["Surface"].links), None)
         direct = bool(
             shader
@@ -67,6 +69,7 @@ def surfaces(obj, mesh, verts):
                 direct=direct,
                 values=values,
                 faces=len(faces),
+                surface=digest([face.index for face in faces]),
                 low=numbers(points.min(axis=0)),
                 high=numbers(points.max(axis=0)),
             )
@@ -100,7 +103,14 @@ def binding(obj):
         return []
     if obj.parent == rig and obj.parent_type == "BONE" and obj.parent_bone in rig.data.bones:
         return [obj.parent_bone]
-    if not any(m.type == "ARMATURE" and m.object == rig and m.show_viewport for m in obj.modifiers):
+    if not any(
+        m.type == "ARMATURE"
+        and m.object == rig
+        and m.show_viewport
+        and m.show_render
+        and m.use_vertex_groups
+        for m in obj.modifiers
+    ):
         return []
     groups = {
         g.index: g.name
@@ -196,6 +206,15 @@ def movement(original, current):
     }
 
 
+def rig_action(name):
+    # glTF import appends the target name. Do not count a substring of a different clip.
+    for candidate in (name, name + "_" + rig.name) if importing else (name,):
+        action = bpy.data.actions.get(candidate)
+        if action and any(f.data_path.startswith("pose.bones[") for f in action.fcurves):
+            return action
+    return None
+
+
 def poses(geometry):
     if not rig:
         return {}
@@ -220,7 +239,7 @@ def poses(geometry):
                 result["drive"][key] = movement(rest, points())
                 b.matrix_basis = Matrix.Identity(4)
     for name in ACTIONS:
-        action = next((a for a in bpy.data.actions if name == a.name or importing and name in a.name), None)
+        action = rig_action(name)
         if not action or not action.fcurves:
             continue
         for b in rig.pose.bones:
@@ -251,7 +270,7 @@ def poses(geometry):
 
 if importing and rig:
     rig.animation_data_create().use_nla = False
-    rig.animation_data.action = next((a for a in bpy.data.actions if "POSE_NEUTRAL" in a.name), None)
+    rig.animation_data.action = rig_action("POSE_NEUTRAL")
     scene.frame_set(1)
     bpy.context.view_layer.update()
 parts, geometry = inventory()
