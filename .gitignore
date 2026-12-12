@@ -5,6 +5,12 @@ __pycache__/
 
 /rollout/*/*/
 
+!/rollout/d/d16-rinne-v2/
+/rollout/d/d16-rinne-v2/*
+!/rollout/d/d16-rinne-v2/*.md
+!/rollout/d/d16-rinne-v2/*.csv
+!/rollout/d/d16-rinne-v2/*.json
+
 !/rollout/c4/trajectories/
 !/rollout/c8/official/
 !/rollout/s9/trajectories/

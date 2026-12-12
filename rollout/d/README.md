@@ -1,6 +1,10 @@
 # 3D design rollouts
 
-Use the public question IDs `d01` through `d12` for rollout folders. Keep the manifest, checkpoint scores, frozen evidence and native trace together. Record the variant and whether the model received image tool results. [Question catalogue and replay commands](../../tasks/d/d1/questions/).
+Use the registered public question ID for each rollout folder. Keep the manifest, checkpoint scores, frozen evidence and native trace together. Record the variant and whether the model received image tool results. [Question catalogue and replay commands](../../tasks/d/d1/questions/).
+
+## D16 · Rinne
+
+[Final review, scores and replay evidence](d16-rinne-v2/) cover the two original client runs, isolated W06 comparisons, six controls and two gold builds. The [audit index](d16-rinne-v2/audit.md) contains sanitized metadata only. Access to the source art, original traces and character assets is restricted.
 
 ## D11 · Release d11-lamp-v1.0
 

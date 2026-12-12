@@ -2,6 +2,8 @@
 
 This single eight-order English commission uses d8. See the [sheet handoff](../../../docs/design/d13-d16/README.md) for credit and rights. Keep the sheet, crops, models and traces private. Check permissions before formal evaluation or distribution. No 3D truth or calibrated cameras exist. The calibration mannequin exercises the pipeline and is never a similarity target.
 
+[Final review and per-check results](../../../rollout/d/d16-rinne-v2/) · [Client evidence index](../../../rollout/d/d16-rinne-v2/audit.md) · [Restricted gold](https://github.com/sheepyedu/LongWorkMem-Bench-artifacts/tree/5f353c3e6635cfc2d2fb0524fec8cbbd29df7cee/tasks/d/d8/gold)
+
 ## Offline acceptance
 
 Run at repository root with Python 3.11, Pillow, the preloaded AMD64 D1 image and a private empty output path. On managed PAI put scripts/variance_docker.py on PATH as docker and set LWM_DOCKER_CLI to the real executable. Use a private d16 TMPDIR. Supply D12_MATRIX for the optional D12 integration tests.

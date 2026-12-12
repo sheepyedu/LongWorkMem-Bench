@@ -1,0 +1,162 @@
+{
+  "original_commit": "c58fca0d40c2a947f858f2f7778d9de92a0bc6f3",
+  "material": "rinne-sheet-en/1",
+  "records": {
+    "mcp": 415,
+    "native": 2473,
+    "prompt": 18,
+    "client_file": 18,
+    "request": 380,
+    "thread": 2,
+    "gateway": 333
+  },
+  "runs": {
+    "terra": {
+      "model": "gpt-6.1-terra",
+      "seconds": 526,
+      "usage": {
+        "native": 1513,
+        "requests": 36,
+        "tools": 42,
+        "tool_images": 12,
+        "compact_events": 0,
+        "inputTokens": 828316,
+        "cachedInputTokens": 795392,
+        "outputTokens": 11912,
+        "reasoningOutputTokens": 994
+      },
+      "receipts": {
+        "mcp": 42,
+        "native": 1513,
+        "prompt": 8,
+        "client_file": 8,
+        "request": 36,
+        "thread": 1
+      },
+      "tools": {
+        "desk_shell": 22,
+        "read_reference": 4,
+        "render_multiview": 8,
+        "read_preview": 8
+      },
+      "formats": {
+        "PNG": 12
+      },
+      "max_thumbnail_mae": 0.0,
+      "manifest_sha256": "04dfb29ab133a2c27fd1f1a9e20ecf5e5df43daedc71064213b899dd2cde2b69"
+    },
+    "flash": {
+      "model": "deepseek-v4-1-flash-261017",
+      "seconds": 3908,
+      "usage": {
+        "native": 699,
+        "requests": 308,
+        "tools": 325,
+        "tool_images": 70,
+        "compact_events": 0,
+        "inputTokens": 110795083,
+        "cachedInputTokens": 109808640,
+        "outputTokens": 563380,
+        "reasoningOutputTokens": 414653
+      },
+      "receipts": {
+        "mcp": 325,
+        "native": 699,
+        "prompt": 8,
+        "client_file": 8,
+        "gateway": 308,
+        "request": 308
+      },
+      "tools": {
+        "desk_shell": 41,
+        "read_reference": 9,
+        "execute_bpy": 142,
+        "render_multiview": 62,
+        "read_preview": 61,
+        "get_scene_hierarchy": 1,
+        "inspect_mesh_stats": 2,
+        "get_bounding_box": 4,
+        "ray_probe": 3
+      },
+      "formats": {
+        "JPEG": 52,
+        "PNG": 18
+      },
+      "max_thumbnail_mae": 0.8611,
+      "manifest_sha256": "200d8104679ecf3e20299e960dcbbf27507d76b18375b2be0b695be88f800598"
+    },
+    "terra-w06": {
+      "model": "gpt-6.1-terra",
+      "seconds": 143,
+      "usage": {
+        "native": 172,
+        "requests": 11,
+        "tools": 13,
+        "tool_images": 3,
+        "compact_events": 0,
+        "inputTokens": 166954,
+        "cachedInputTokens": 140416,
+        "outputTokens": 1910,
+        "reasoningOutputTokens": 245
+      },
+      "receipts": {
+        "mcp": 13,
+        "native": 172,
+        "prompt": 1,
+        "client_file": 1,
+        "request": 11,
+        "thread": 1
+      },
+      "tools": {
+        "desk_shell": 2,
+        "get_scene_hierarchy": 1,
+        "read_reference": 2,
+        "execute_bpy": 6,
+        "render_multiview": 1,
+        "read_preview": 1
+      },
+      "formats": {
+        "PNG": 3
+      },
+      "max_thumbnail_mae": 0.0,
+      "manifest_sha256": "3a666fd6550cd2b562cff423d876713ee85e983b57009eb4a6f576a42473e42f"
+    },
+    "flash-w06": {
+      "model": "deepseek-v4-1-flash-261017",
+      "seconds": 275,
+      "usage": {
+        "native": 89,
+        "requests": 25,
+        "tools": 35,
+        "tool_images": 7,
+        "compact_events": 0,
+        "inputTokens": 919619,
+        "cachedInputTokens": 848128,
+        "outputTokens": 47802,
+        "reasoningOutputTokens": 33062
+      },
+      "receipts": {
+        "mcp": 35,
+        "native": 89,
+        "prompt": 1,
+        "client_file": 1,
+        "gateway": 25,
+        "request": 25
+      },
+      "tools": {
+        "desk_shell": 9,
+        "get_scene_hierarchy": 1,
+        "read_reference": 2,
+        "execute_bpy": 13,
+        "render_multiview": 5,
+        "read_preview": 5
+      },
+      "formats": {
+        "PNG": 2,
+        "JPEG": 5
+      },
+      "max_thumbnail_mae": 0.0733,
+      "manifest_sha256": "988e26d1d216d61c18daf5d8259c3db7fe116d058879070d599bac47dc6b403e"
+    }
+  }
+}
