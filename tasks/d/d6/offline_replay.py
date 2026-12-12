@@ -96,12 +96,23 @@ def inside():
     )
 
 
-def compare(run):
+def compare(run, review=None):
     import PIL
 
-    manifest = desk.load(run, "d6")
-    review = run
-    desk.verify(run, manifest)
+    if review is None:
+        manifest = desk.load(run, "d6")
+        review = run
+        desk.verify(run, manifest)
+    else:
+        from .regrade import verified_source
+
+        manifest = verified_source(run)
+        source = desk.read(review / "grade.json")["source"]
+        if any(
+            source[name] != desk.file_digest(run / name)
+            for name in ("manifest.json", "checks.csv", "grade.json", "review/d14/evidence.json")
+        ):
+            raise ValueError("Mismatched review source")
     if manifest["sealed"] != 8:
         raise ValueError("Expected all eight windows")
     pillow = Path(PIL.__file__).resolve().parent
@@ -173,8 +184,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", nargs="?", type=Path)
     parser.add_argument("--inside", action="store_true")
+    parser.add_argument("--review", type=Path, help="Separate regrade output for a sealed revision 1 run")
     args = parser.parse_args()
     if args.inside:
         inside()
     else:
-        print(json.dumps(compare(args.run.resolve()), indent=2))
+        print(json.dumps(compare(args.run.resolve(), args.review), indent=2))

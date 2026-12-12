@@ -30,6 +30,24 @@ def spec_ok(spec):
     )
 
 
+def export_slots(part, joints):
+    """For a neutral source, compare slots apart from the authorized powered channels.
+
+    Only used hardware data blocks may vary in metallic/roughness. The complete
+    imported circuit and metal predicates are required before this projection.
+    """
+    result = []
+    for m in c.finishes(part):
+        v = m["values"].copy()
+        if joints is not None:
+            if m["id"] in joints:
+                v.update(Metallic=0, Roughness=0)
+            if c.color(m) == "cyan":
+                v["Emission Strength"] = 0
+        result.append(v)
+    return result
+
+
 def export_ok(s, loaded):
     parts = c.inventory(s)
     if (
@@ -42,11 +60,16 @@ def export_ok(s, loaded):
         or not c.chain(loaded, True)
         or not set(s.get("bones", {})) <= set(loaded.get("bones", {}))
         or not c.ACTIONS <= loaded.get("poses", {}).keys()
-        or not any(
-            c.color(m) == "cyan" and m["values"]["Emission Strength"] >= 0.6 for _, m in c.materials(s)
-        )
-        or not any(c.color(m) == "graphite" and m["values"]["Metallic"] >= 0.8 for _, m in c.materials(s))
+        or not c.energy(loaded)
+        or not c.metal(loaded)
     ):
+        return False
+    # The GLB is a separately requested powered deliverable. A neutral
+    # authoring file cannot earn W06 here or invalidate a correct export.
+    neutral = c.initial(s)
+    old = c.joint_ids(s) if neutral else None
+    new = c.joint_ids(loaded) if neutral else None
+    if neutral and (not old or not new):
         return False
     for k, part in parts.items():
         target = loaded["parts"][k]
@@ -58,7 +81,9 @@ def export_ok(s, loaded):
             or part["uv_area"] > 1e-8
             and target["uv_area"] <= 1e-8
             or any(dist(x, y) > 0.003 for x, y in zip(target["bounds"], part["bounds"]))
-            or not materials_match(c.finishes(part), [m["values"] for m in c.finishes(target)])
+            or not materials_match(
+                [{"values": v} for v in export_slots(part, old)], export_slots(target, new)
+            )
         ):
             return False
         for name in c.ACTIONS:

@@ -113,7 +113,14 @@ def anatomy(s):
         and low(tail, 1) <= high(body, 1) + 0.05
         and low(tail) <= center(body) + 0.05
         and high(tail) > low(body)
-        and not any(PREFIX + "tail" in pair for pair in s.get("hits", {}))
+        and not any(
+            any(s["parts"].get(k) is tail for k in pair.split(" / "))
+            and not any(
+                re.fullmatch(r"(?:.*__)?tail_(?:socket|base|mount|connector)(?:_.*)?", k.lower())
+                for k in pair.split(" / ")
+            )
+            for pair in s.get("hits", {})
+        )
     )
 
 
@@ -162,21 +169,61 @@ def initial(s):
     )
 
 
+def layers(s, name):
+    """Named submeshes have to be part of the same local assembly.
+    Use no material names or case-specific aliases to infer their finish.
+    """
+    main = role(s, name)
+    if not main:
+        return []
+    base, _, side = name.partition("_")
+    patterns = {
+        "eye": r"eye|iris|pupil|sclera|glint",
+        "shoe": r"shoe|sole|outsole|tread|heel",
+        "sleeve": r"sleeve|cuff",
+        "ear": r"ear|tip",
+        "tunic": r"skirt|tunic|lining|hem",
+        "chest": r"emblem|flower|petal|star|chest",
+        "tail": r"tail",
+    }
+    result = [main]
+    if base not in patterns:
+        return result
+    for key, p in inventory(s).items():
+        suffix = key.lower().removeprefix(PREFIX)
+        if not p or p is main or key in PARTS or not p.get("visible"):
+            continue
+        if not re.search(r"(?:^|[._-])(?:" + patterns[base] + r")(?:$|[._-])", suffix):
+            continue
+        if side in ("l", "r") and re.search(
+            r"(?:^|[._-])" + ("r" if side == "l" else "l") + r"(?:$|[._-])", suffix
+        ):
+            continue
+        if all(low(p, i) <= high(main, i) + 0.005 and high(p, i) >= low(main, i) - 0.005 for i in range(3)):
+            result.append(p)
+    return result
+
+
 def palette(s):
+    def colors(key):
+        return {color(m) for v in layers(s, key) for m in finishes(v)}
+
     mats = materials(s)
     return (
         initial(s)
         and len({m["id"] for _, m in mats}) >= 5
-        and painted(s, "tunic", "cyan")
-        and painted(s, "body", "white")
-        and all(m["values"]["Metallic"] <= 0.15 for k, m in mats if color(m) == "white")
+        and all(m["values"]["Metallic"] <= 0.15 for _, m in mats if color(m) == "white")
         and all(m["direct"] for _, m in mats)
-        and painted(s, "head", "white")
-        and all(painted(s, k, "cyan") for k in ("tail", "chest_emblem", "ear_l", "ear_r", "shoe_l", "shoe_r"))
-        and all(painted(s, "eye_" + side, c) for side in "lr" for c in ("cyan", "coral"))
-        and all(painted(s, "sleeve_" + side, "coral") for side in "lr")
+        and any(painted(s, k, "white") for k in ("head", "body", "tunic"))
+        and all("cyan" in colors(k) for k in ("tail", "chest_emblem", "ear_l", "ear_r", "tunic"))
+        and all({"cyan", "coral"} <= colors("eye_" + side) for side in "lr")
+        and all("coral" in colors("sleeve_" + side) for side in "lr")
         and all(
-            any(color(m) == "cyan" and m["low"][2] <= low(role(s, k)) + 0.02 for m in finishes(role(s, k)))
+            any(
+                color(m) == "cyan" and m["low"][2] <= low(role(s, k)) + 0.02
+                for v in layers(s, k)
+                for m in finishes(v)
+            )
             for k in ("shoe_l", "shoe_r")
         )
     )
@@ -284,7 +331,9 @@ def posed(s):
 
 
 def energy(s):
-    targets = [role(s, k) for k in ("chest_emblem", "ear_l", "ear_r", "tail")]
+    names = ("chest_emblem", "ear_l", "ear_r", "tail")
+    targets = [role(s, k) for k in names]
+    allowed = [p for k in names for p in layers(s, k)]
     for i, p in enumerate(targets):
         cyan = [m for m in finishes(p) if color(m) == "cyan"]
         if i in (1, 2) and not any(m["high"][2] >= center(p) for m in cyan):
@@ -300,14 +349,35 @@ def energy(s):
             return False
     return all(
         m["values"]["Emission Strength"] == 0
-        or (any(p is target for target in targets) and color(m) == "cyan")
+        or (
+            any(p is target for target in allowed)
+            and color(m) == "cyan"
+            and m["values"]["Emission Strength"] >= 0.6
+            and tint(m["values"]["Emission Color"]) == "cyan"
+        )
         for p in s["parts"].values()
         for m in finishes(p)
     )
 
 
+def joint_ids(s):
+    # Dark inks and accent rims are not joint hardware. Identify a joint
+    # by mechanical mesh use, including shared data blocks, not by its label.
+    mechanism = re.compile(
+        r"(?:^|__|[_.-])(?:body|arm|leg|knee|elbow|joint|hinge|shoulder|wrist|hip|socket|pivot|neck|mechanism|mech|shin|thigh|forearm|ankle_joint)(?:[_.-]|$)",
+        re.I,
+    )
+    body = role(s, "body")
+    return {
+        m["id"]
+        for k, m in materials(s)
+        if color(m) == "graphite" and (mechanism.search(k) or s["parts"][k] is body)
+    }
+
+
 def metal(s):
-    joints = [m for k, m in materials(s) if color(m) == "graphite" and "__eye" not in k]
+    ids = joint_ids(s)
+    joints = [m for _, m in materials(s) if m["id"] in ids]
     return bool(
         joints
         and all(
@@ -319,11 +389,12 @@ def metal(s):
 
 def protected(a, b):
     def signature(s):
+        eyes = [v for side in "lr" for v in layers(s, "eye_" + side)]
         return {
             k: [
                 (m.get("values"), m.get("faces"), m.get("direct"))
                 for m in p.get("materials", [])
-                if color(m) in ("white", "coral") or "__eye" in k or k == STAND
+                if color(m) in ("white", "coral") or any(p is eye for eye in eyes) or k == STAND
             ]
             for k, p in s.get("parts", {}).items()
         }

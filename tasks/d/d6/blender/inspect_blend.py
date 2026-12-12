@@ -270,7 +270,7 @@ bones = (
 )
 studio = scene.render.engine == "CYCLES" and any(
     {"LIGHT", "CAMERA"} <= {o.type for o in c.all_objects if not o.hide_render}
-    and not any(o in meshes for o in c.all_objects)
+    and not any(o in meshes and o.name != STAND for o in c.all_objects)
     for c in scene.collection.children_recursive
 )
 report = dict(

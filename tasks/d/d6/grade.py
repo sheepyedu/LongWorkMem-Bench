@@ -54,6 +54,10 @@ def archive_ok(w4, s):
         and c.inventory(s) == c.inventory(w4)
         and s.get("bones") == w4.get("bones")
         and s.get("actions") == w4.get("actions")
+        and all(
+            s.get("poses", {}).get(action) == w4.get("poses", {}).get(action)
+            for action in ("POSE_NEUTRAL", "POSE_TAIL_SWEEP")
+        )
         and s.get("shapes") == w4.get("shapes")
         and c.STAND not in s.get("parts", {})
         and c.initial(s)

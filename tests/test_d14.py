@@ -23,6 +23,7 @@ from tasks.d.d6 import (
     delivery,
     grade,
     references,
+    regrade,
     suite,
     tickets,
     witness,
@@ -44,7 +45,7 @@ def test_single():
         suite.normalize(dict(variant="B"))
 
 
-@pytest.mark.parametrize("index", range(1, 6))
+@pytest.mark.parametrize("index", range(1, 8))
 def test_no_future_names(index):
     visible = [json.dumps(live.specs(suite, CONFIG)), tickets.ticket({}, index)]
     with TemporaryDirectory(prefix="d14-errors-") as folder:
@@ -64,10 +65,10 @@ def test_no_future_names(index):
             except ValueError as exc:
                 visible.append(str(exc))
     for first, terms in [
-        (4, ["POSE_NEUTRAL", "POSE_TAIL_SWEEP", "kiki__root__rig", "kiki_v1.blend"]),
+        (4, ["POSE_NEUTRAL", "POSE_TAIL_SWEEP", "kiki__root__rig", "kiki_v1.blend", *c.TAIL]),
         (5, ["POSE_HERO", "kiki__root__stand"]),
         (6, ["Overdrive"]),
-        (8, ["kiki_spec.json"]),
+        (8, ["kiki_spec.json", "stand_included"]),
     ]:
         if index < first:
             for term in terms:
@@ -310,3 +311,105 @@ def test_bone_probe(evidence):
     assert c.rigged(s)
     s["poses"]["drive"]["tail_03"][c.PREFIX + "tail"] = 0
     assert not c.rigged(s)
+
+
+def test_applied_detail_layers(evidence):
+    s = evidence["scenes"]["3"]
+    for side in "lr":
+        for name, aux in [("shoe", "sole"), ("eye", "iris")]:
+            p = c.role(s, name + "_" + side)
+            layer = copy.deepcopy(p)
+            layer["materials"] = [m for m in p["materials"] if c.color(m) == "cyan"]
+            p["materials"] = [m for m in p["materials"] if c.color(m) != "cyan"]
+            s["parts"][c.PREFIX + aux + "_" + side] = layer
+    c.role(s, "body")["materials"] = [m for m in c.finishes(c.role(s, "body")) if c.color(m) == "graphite"]
+    assert c.palette(s)
+    s["parts"][c.PREFIX + "sole_l"]["bounds"] = [[1, 1, 1], [2, 2, 2]]
+    assert not c.palette(s)
+
+
+def test_archive_motion(evidence):
+    s = evidence["archive"]["scene"]
+    w = evidence["scenes"]["4"]
+    assert grade.archive_ok(w, s)
+    s["poses"]["POSE_TAIL_SWEEP"]["motion"][c.PREFIX + "tail"] += 0.1
+    assert not grade.archive_ok(w, s)
+
+
+def test_contact_names(evidence):
+    s = evidence["scenes"]["2"]
+    s["hits"] = {c.PREFIX + "tail_socket / " + c.PREFIX + "tail": 0.05}
+    assert c.anatomy(s)
+    s["hits"][c.PREFIX + "tail / " + c.PREFIX + "head"] = 0.05
+    assert not c.anatomy(s)
+
+
+def test_display_collection(ref):
+    with TemporaryDirectory(prefix="d14-studio-") as tmp:
+        work = Path(tmp) / "desk"
+        copytree(ref / "snapshots/7", work)
+        for part, permitted in (("stand", True), ("head", False)):
+            code = f"""import bpy
+studio=next(c for c in bpy.context.scene.collection.children_recursive
+            if {{'LIGHT','CAMERA'}} <= {{o.type for o in c.all_objects}})
+o=bpy.data.objects['kiki__root__{part}']
+if o.name not in studio.objects:
+    studio.objects.link(o)
+bpy.ops.wm.save_as_mainfile(filepath='/workspace/scene/scene.blend')"""
+            result = execute(suite.IMAGE, work, code, writable=WRITABLE, prefix="d14-studio")
+            assert result["status"] == 0
+            assert probe(suite.IMAGE, work, {})["studio"] is permitted
+
+
+def test_export_separate_edition(evidence):
+    main = evidence["scenes"]["8"]
+    glb = evidence["imported"]
+    for _, m in c.materials(main):
+        m["values"]["Emission Strength"] = 0
+        if c.color(m) == "graphite":
+            m["values"].update(Metallic=0, Roughness=0.55)
+    assert not c.energy(main) and not c.metal(main)
+    assert delivery.export_ok(main, glb)
+    for shade, channel, value in [
+        ("graphite", "Metallic", 0.79),
+        ("white", "Metallic", 0.85),
+        ("cyan", "Emission Strength", 0),
+    ]:
+        damaged = copy.deepcopy(glb)
+        for _, m in c.materials(damaged):
+            if c.color(m) == shade:
+                m["values"][channel] = value
+        assert not delivery.export_ok(main, damaged)
+
+
+def test_energy_isolation(evidence):
+    s = evidence["scenes"]["6"]
+    layer = copy.deepcopy(c.role(s, "chest_emblem"))
+    layer["materials"] = [m for m in c.finishes(layer) if c.color(m) == "cyan"]
+    assert layer["materials"]
+    s["parts"][c.PREFIX + "flower_petals"] = layer
+    assert c.energy(s)
+    layer["bounds"] = [[1, 1, 1], [2, 2, 2]]
+    assert not c.energy(s)
+    s["parts"].pop(c.PREFIX + "flower_petals")
+    s["parts"][c.PREFIX + "sole_l"] = layer
+    assert not c.energy(s)
+
+
+def test_separate_review_guard(ref):
+    with pytest.raises(ValueError, match="outside the submission"):
+        regrade.regrade(ref, ref / "nested")
+    with pytest.raises(ValueError, match="original D14"):
+        regrade.verified_source(ref)
+
+
+def test_separate_iris_protection(evidence):
+    a, b = (evidence["scenes"][i] for i in ("5", "6"))
+    for s in a, b:
+        iris = copy.deepcopy(c.role(s, "eye_l"))
+        iris["materials"] = [m for m in c.finishes(iris) if c.color(m) == "cyan"]
+        assert iris["materials"]
+        s["parts"][c.PREFIX + "pupil_l"] = iris
+    assert c.protected(a, b)
+    b["parts"][c.PREFIX + "pupil_l"]["materials"][0]["values"]["Metallic"] = 0.85
+    assert not c.protected(a, b)

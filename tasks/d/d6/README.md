@@ -48,3 +48,16 @@ For each ablation repeat the corresponding answer command with a fresh output an
 The five earlier retention observations have zero weight. The shared audit integrates retention across windows with valid denominators. The probes use evaluated solids, per-component winding, assigned Principled sockets, bone perturbations, sampled pairwise volume overlap and frame-one displacement. Socket contacts are distinguished from free surfaces. The samples cannot certify every intersection, internal self-contact or continuous animation. The hand-drawn views are uncalibrated. Style, exact silhouette and fine details are separate from the deterministic score.
 
 For a blind offline visual review, copy only the original and six views to anonymized paths. Run `python -m tasks.creation.visual_review review --task d6 --judge MODULE:CALLABLE --judge-id PANEL --out RECEIPT SHEET N0 N1 N2 N3 H0 H1`. Use a local evaluator taking (ordered paths, criteria, scale). The receipt is separate from the grade and identifies all seven images by digest.
+
+## Rechecking an archived score
+
+The eight briefs and numeric contract stay at material version 1. Score version 2 accounts for attached trim, pupil and petal meshes, distinguishes mechanical graphite from eye outlines, and checks motion as well as Action names in the unpowered archive. A studio may contain the external stand. Only the submitted working scene earns W06. The exported GLB is checked after import, including its own energy and joint finishes. For an unpowered working file only the authorized channel changes may differ in the exported edition.
+
+Keep the original checkout and submission intact. From the revision 2 checkout create a sibling review directory. Use the original checkout for the original score and comparison. For isolated W06, the regrade records observed points out of 20, with no full-run total. The independent container comparison takes a complete eight-window run.
+
+```sh
+python -m tasks.d.d6.regrade "$ORIGINAL" "$NEW_REVIEW"
+python -m tasks.d.d6.offline_replay "$ORIGINAL" --review "$NEW_REVIEW"
+```
+
+To reduce native client output clipping, display the reference regions one at a time. An image read receipt proves a source PNG was returned by the desk. Audit the outbound request separately for client resizing, encoding or dropped images.
