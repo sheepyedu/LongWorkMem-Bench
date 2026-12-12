@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>柚子的午睡 · D05</title>
+<style>{{style.css}}</style>
+</head>
+<body>
+<header>
+  <div class="title"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><h1>柚子的午睡</h1>
+    <p>三花猫<span> / </span>D05</p></div>
+  <a id="dl" download="cat.glb" hidden>下载 GLB <span aria-hidden="true">↘</span></a>
+</header>
+<main>
+  <div class="viewport">
+    <canvas id="preview" tabindex="0" aria-label="三花猫柚子的三维模型。拖动或按方向键旋转，滚轮缩放，空格播放或暂停。"></canvas>
+    <div class="topline"><span>YUZU</span><span>2,944 三角面 · 25 骨</span></div>
+    <p id="message" role="status">正在打开本地模型…</p>
+    <div class="instructions">拖动旋转　滚轮或双指缩放</div>
+  </div>
+  <nav aria-label="视图">
+    <div class="views"><button data-az="-18" data-el="22" aria-pressed="true">全貌</button>
+    <button data-az="0" data-el="9" aria-pressed="false">正面</button>
+    <button data-az="0" data-el="89.9" aria-pressed="false">俯视</button>
+    <button data-az="136" data-el="28" aria-pressed="false">卷尾</button>
+    <button id="wire" aria-pressed="false">线框</button></div>
+    <button id="reset">复位 ↺</button>
+  </nav>
+  <div class="motion">
+    <button id="play" aria-pressed="false">▶ 播放</button>
+    <input type="range" aria-label="午睡动作帧" min="1" max="97" value="1" id="scrub">
+    <output id="frame" for="scrub">01 / 97</output>
+  </div>
+</main>
+<footer>耳尖轻颤，尾梢慢慢收回。<span>4 秒 · 24 帧 / 秒</span></footer>
+<script type="application/octet-stream" id="data">{{bytes}}</script>
+<script type="module">{{player.js}}</script>
+</body>
+</html>

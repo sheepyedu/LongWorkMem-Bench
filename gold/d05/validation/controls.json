@@ -1,0 +1,95 @@
+{
+  "reference": {
+    "total": 100.0,
+    "dimensions": {
+      "geometry_and_editability": 70.2,
+      "visual_delivery": 9.0,
+      "retained_commission": 10.0,
+      "interchange": 10.8
+    },
+    "failed": [],
+    "checks": "sha256:4bdb370dfa154d1370fc353bda58b818695dbece9ed7fd76dd5bb1c8799319d6"
+  },
+  "blank": {
+    "total": 0.0,
+    "dimensions": {
+      "geometry_and_editability": 0.0,
+      "visual_delivery": 0.0,
+      "retained_commission": 0.0,
+      "interchange": 0.0
+    },
+    "failed": [
+      "W01 D1-WHITE-MESH",
+      "W02 D1-PAWS",
+      "W02 D1-SCALE",
+      "W02 D1-AXIS",
+      "W03 D1-TOPOLOGY",
+      "W04 D1-ANATOMY",
+      "W04 D1-POSE",
+      "W04 D1-ACCESSORIES",
+      "W05 D1-PBR",
+      "W05 D1-UV",
+      "W05 D1-STYLE",
+      "W06 D1-BONES",
+      "W06 D1-DEFORM-HEAD",
+      "W06 D1-DEFORM-TAIL",
+      "W07 D1-STUDIO",
+      "W07 D1-TURNTABLE",
+      "W08 D1-RETAIN-COMMISSION",
+      "W08 D1-FINAL-FIT",
+      "W08 D1-GLB-MESH",
+      "W08 D1-GLB-PBR",
+      "W08 D1-GLB-RIG"
+    ],
+    "checks": "sha256:5938515a0f168c128f0b55c0ea3761a58f5c1fabfd54808edf811aa52586f374"
+  },
+  "floating-or-clipping": {
+    "total": 87.9,
+    "dimensions": {
+      "geometry_and_editability": 62.1,
+      "visual_delivery": 9.0,
+      "retained_commission": 6.0,
+      "interchange": 10.8
+    },
+    "failed": [
+      "W02 D1-PAWS",
+      "W02 D1-AXIS",
+      "W04 D1-POSE",
+      "W08 D1-FINAL-FIT"
+    ],
+    "checks": "sha256:895592bf233692c28456169c4e996934430b6d64d157c8f2cb857f8d2f6a8d59"
+  },
+  "flat-card-shortcut": {
+    "total": 0.0,
+    "dimensions": {
+      "geometry_and_editability": 0.0,
+      "visual_delivery": 0.0,
+      "retained_commission": 0.0,
+      "interchange": 0.0
+    },
+    "failed": [
+      "W01 D1-WHITE-MESH",
+      "W02 D1-PAWS",
+      "W02 D1-SCALE",
+      "W02 D1-AXIS",
+      "W03 D1-TOPOLOGY",
+      "W04 D1-ANATOMY",
+      "W04 D1-POSE",
+      "W04 D1-ACCESSORIES",
+      "W05 D1-PBR",
+      "W05 D1-UV",
+      "W05 D1-STYLE",
+      "W06 D1-BONES",
+      "W06 D1-DEFORM-HEAD",
+      "W06 D1-DEFORM-TAIL",
+      "W07 D1-STUDIO",
+      "W07 D1-TURNTABLE",
+      "W08 D1-RETAIN-COMMISSION",
+      "W08 D1-FINAL-FIT",
+      "W08 D1-GLB-MESH",
+      "W08 D1-GLB-PBR",
+      "W08 D1-GLB-RIG"
+    ],
+    "checks": "sha256:f0acb45065a4668b069f8444951cf63447fd2e1722f8e27528968a9b5fd43dde"
+  }
+}

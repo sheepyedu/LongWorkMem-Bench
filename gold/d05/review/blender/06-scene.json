@@ -1,0 +1,4387 @@
+{
+  "result": {
+    "camera": null,
+    "cats": {
+      "cat__root": {
+        "bounds": [
+          [
+            -0.220191,
+            -0.302132,
+            -0.0
+          ],
+          [
+            0.300271,
+            0.230939,
+            0.313158
+          ]
+        ],
+        "cloud": null,
+        "deform": {
+          "head": true,
+          "tail": true
+        },
+        "facing": true,
+        "finite": true,
+        "floor": 0.0,
+        "meshes": {
+          "cat__root__bell": {
+            "backward_z": 0.030402660369873047,
+            "bounds": [
+              [
+                -0.213165,
+                -0.16087,
+                0.008403
+              ],
+              [
+                -0.166165,
+                -0.11611,
+                0.055403
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.0284026600420475,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Slot",
+              "Brass",
+              "Polished"
+            ],
+            "material_sides": [
+              [
+                0.00016498458717251197,
+                0.00027078597486251965
+              ],
+              [
+                0.002335188870347338,
+                0.002288165855134139
+              ],
+              [
+                0.0006842934617452556,
+                0.0006842940265414654
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.05448,
+                  0.013702,
+                  0.0185,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.33,
+                "Roughness": 0.54,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.846873,
+                  0.309469,
+                  0.08022,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.83,
+                "Roughness": 0.27,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.964686,
+                  0.434154,
+                  0.114435,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.73,
+                "Roughness": 0.26,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6566373705863953,
+            "min_world_axis_normal": 0.65663743019104,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "98733fe3e70f41aad9e4009919ef82f25a33cd0f7e412773fba47ff04badc479",
+            "triangles": 216,
+            "uv": true,
+            "volume": 4.416251693945111e-05
+          },
+          "cat__root__body": {
+            "backward_z": 0.1600000113248825,
+            "bounds": [
+              [
+                -0.203101,
+                -0.227921,
+                0.002
+              ],
+              [
+                0.230209,
+                0.230939,
+                0.277265
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.07100000232458115,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Ivory",
+              "Persimmon",
+              "Ink",
+              "Burnt"
+            ],
+            "material_sides": [
+              [
+                0.09327879032935016,
+                0.1473122300740215
+              ],
+              [
+                0.06790301913861185,
+                0.06153034424642101
+              ],
+              [
+                0.029681038577109575,
+                0.09267520654248074
+              ],
+              [
+                0.002503424184396863,
+                0.002303055487573147
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  1.0,
+                  0.879622,
+                  0.693872,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.75,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.752942,
+                  0.198069,
+                  0.031896,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.67,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.039546,
+                  0.033105,
+                  0.048172,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.423268,
+                  0.064803,
+                  0.019382,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.5896987318992615,
+            "min_world_axis_normal": 0.5896987318992615,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "3450a04ca320ea78aa3aaa299a4e629fb664ec291d33ab3443b175a3e95b9372",
+            "triangles": 478,
+            "uv": true,
+            "volume": 0.02645673063064563
+          },
+          "cat__root__clasp": {
+            "backward_z": 0.08138566464185715,
+            "bounds": [
+              [
+                -0.195647,
+                -0.140147,
+                0.052794
+              ],
+              [
+                -0.177682,
+                -0.105832,
+                0.083822
+              ]
+            ],
+            "components": 1,
+            "euler": 0,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.052915509790182114,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Polished"
+            ],
+            "material_sides": [
+              [
+                0.000579838165322144,
+                0.0005798377269456978
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.964686,
+                  0.434154,
+                  0.114435,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.73,
+                "Roughness": 0.26,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.7068324685096741,
+            "min_world_axis_normal": 0.7068325281143188,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "56f3dc94cc50136c9d841194d31b23cd5cd8d961cb0f886da8f04f7448d5bebc",
+            "triangles": 96,
+            "uv": true,
+            "volume": 9.0543579365111e-07
+          },
+          "cat__root__collar": {
+            "backward_z": 0.2441323697566986,
+            "bounds": [
+              [
+                -0.203334,
+                -0.120138,
+                0.046403
+              ],
+              [
+                0.051343,
+                -0.044514,
+                0.25496
+              ]
+            ],
+            "components": 1,
+            "euler": 0,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.05604453757405281,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Copper",
+              "Polished",
+              "Enamel",
+              "Verdigris"
+            ],
+            "material_sides": [
+              [
+                0.003942957424442284,
+                0.004091148410225287
+              ],
+              [
+                0.0015904830288491212,
+                0.0016513902955921367
+              ],
+              [
+                0.005691951606422663,
+                0.0059155458002351224
+              ],
+              [
+                0.00970102910650894,
+                0.0100933913490735
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.617207,
+                  0.215861,
+                  0.078187,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.78,
+                "Roughness": 0.3,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.964686,
+                  0.434154,
+                  0.114435,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.73,
+                "Roughness": 0.26,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.008023,
+                  0.177888,
+                  0.174647,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.19,
+                "Roughness": 0.25,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.005182,
+                  0.061246,
+                  0.072272,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.3,
+                "Roughness": 0.42,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.5921412110328674,
+            "min_world_axis_normal": 0.5921412110328674,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "e7f63658d40e2d7d7a73253ba8e04d28ea470657818a42da5791265e61a40373",
+            "triangles": 240,
+            "uv": true,
+            "volume": 5.442831008143759e-05
+          },
+          "cat__root__ear_l": {
+            "backward_z": 0.2551393508911133,
+            "bounds": [
+              [
+                -0.220191,
+                -0.233673,
+                0.161532
+              ],
+              [
+                -0.122107,
+                -0.13928,
+                0.285375
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.2248726338148117,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Ink",
+              "Slate",
+              "Peach",
+              "Ear",
+              "Rose"
+            ],
+            "material_sides": [
+              [
+                0.014083789035794325,
+                0.007840607897378504
+              ],
+              [
+                0.0017002056411001831,
+                0.0012208118860144168
+              ],
+              [
+                0.0022726593888364732,
+                0.0017624919128138572
+              ],
+              [
+                0.0015643360238755122,
+                0.0004797098954441026
+              ],
+              [
+                0.0005047773011028767,
+                0.0
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.039546,
+                  0.033105,
+                  0.048172,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.088656,
+                  0.06301,
+                  0.097587,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.7,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  1.0,
+                  0.564712,
+                  0.361307,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.63,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.838799,
+                  0.270498,
+                  0.215861,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.59,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.514918,
+                  0.109462,
+                  0.095307,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.6,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6057302951812744,
+            "min_world_axis_normal": 0.6057302951812744,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "b72b1b2f27ddf84ff0a0fe41e66eb3417f84599dd10d1695ddf1bc0951601a07",
+            "triangles": 116,
+            "uv": true,
+            "volume": 0.0003019555382318807
+          },
+          "cat__root__ear_r": {
+            "backward_z": 0.2808105945587158,
+            "bounds": [
+              [
+                -0.045045,
+                -0.226139,
+                0.185871
+              ],
+              [
+                0.043022,
+                -0.120057,
+                0.313158
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.23219576478004456,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Persimmon",
+              "Honey",
+              "Peach",
+              "Ear",
+              "Rose"
+            ],
+            "material_sides": [
+              [
+                0.008501130971126258,
+                0.0134629157546442
+              ],
+              [
+                0.0007876978197600693,
+                0.002130869048414752
+              ],
+              [
+                0.0011674135457724333,
+                0.0028849234004155733
+              ],
+              [
+                0.00047717046982143074,
+                0.0015538936349912547
+              ],
+              [
+                0.0,
+                0.0005014131893403828
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.752942,
+                  0.198069,
+                  0.031896,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.67,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  1.0,
+                  0.603827,
+                  0.23074,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.72,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  1.0,
+                  0.564712,
+                  0.361307,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.63,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.838799,
+                  0.270498,
+                  0.215861,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.59,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.514918,
+                  0.109462,
+                  0.095307,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.6,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6172330975532532,
+            "min_world_axis_normal": 0.6172330975532532,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "61c958b87c8c458c5f4b902665f4e9fddfb2ea9c56b8b0252890d88ad29869eb",
+            "triangles": 116,
+            "uv": true,
+            "volume": 0.0003019556425803133
+          },
+          "cat__root__eye_l": {
+            "backward_z": 0.14716684818267822,
+            "bounds": [
+              [
+                -0.156674,
+                -0.255866,
+                0.133368
+              ],
+              [
+                -0.094115,
+                -0.228167,
+                0.181505
+              ]
+            ],
+            "components": 2,
+            "euler": 4,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.1421046257019043,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Lash",
+              "Lid",
+              "Milk"
+            ],
+            "material_sides": [
+              [
+                0.0005571074718773161,
+                0.000588290353789489
+              ],
+              [
+                0.00020266982028260827,
+                0.00020312876495154342
+              ],
+              [
+                7.269869917081451e-05,
+                7.351147812073577e-05
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.0185,
+                  0.012983,
+                  0.020289,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.64,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  1.0,
+                  0.64448,
+                  0.351533,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.6,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  1.0,
+                  0.938686,
+                  0.806952,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.72,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.5945590734481812,
+            "min_world_axis_normal": 0.5945590734481812,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "8d456a7eefae20029d5300c2e412f256be30ad702249ffbd9b2b1a4e029977ad",
+            "triangles": 86,
+            "uv": true,
+            "volume": 1.9294615249192e-06
+          },
+          "cat__root__eye_r": {
+            "backward_z": 0.1711055263876915,
+            "bounds": [
+              [
+                -0.043359,
+                -0.249864,
+                0.148244
+              ],
+              [
+                0.013489,
+                -0.213296,
+                0.194687
+              ]
+            ],
+            "components": 2,
+            "euler": 4,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.15157298743724823,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Lash",
+              "Lid",
+              "Honey"
+            ],
+            "material_sides": [
+              [
+                0.0005805212504128576,
+                0.0005519509620626195
+              ],
+              [
+                0.00020330375173216453,
+                0.00020335661247372627
+              ],
+              [
+                0.00014575283384488102,
+                0.0
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.0185,
+                  0.012983,
+                  0.020289,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.64,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  1.0,
+                  0.64448,
+                  0.351533,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.6,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  1.0,
+                  0.603827,
+                  0.23074,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.72,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6807788610458374,
+            "min_world_axis_normal": 0.6807789206504822,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "9d76c48fe1899eec7ed4c774d815ae2eb8e52845de96856c80c004d9aa3a6c9a",
+            "triangles": 86,
+            "uv": true,
+            "volume": 1.913608908968974e-06
+          },
+          "cat__root__head": {
+            "backward_z": 0.16203591227531433,
+            "bounds": [
+              [
+                -0.208353,
+                -0.264283,
+                0.055617
+              ],
+              [
+                0.056641,
+                -0.035569,
+                0.262623
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.10144385695457458,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Ivory",
+              "Persimmon",
+              "Ink",
+              "Burnt"
+            ],
+            "material_sides": [
+              [
+                0.04070906311972067,
+                0.043450240744277835
+              ],
+              [
+                0.002812148246448487,
+                0.04035910341190174
+              ],
+              [
+                0.041673097759485245,
+                0.0
+              ],
+              [
+                0.0,
+                0.002299588202731684
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  1.0,
+                  0.879622,
+                  0.693872,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.75,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.752942,
+                  0.198069,
+                  0.031896,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.67,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.039546,
+                  0.033105,
+                  0.048172,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.423268,
+                  0.064803,
+                  0.019382,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6003710031509399,
+            "min_world_axis_normal": 0.6003710627555847,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "aa51c6e0c49289a0408fb0749ce4508731501e78ea04fc88c7106bba4eb6d05d",
+            "triangles": 526,
+            "uv": true,
+            "volume": 0.0064438669046104294
+          },
+          "cat__root__muzzle": {
+            "backward_z": 0.12365353479981422,
+            "bounds": [
+              [
+                -0.205298,
+                -0.265116,
+                0.082153
+              ],
+              [
+                0.08577,
+                -0.224183,
+                0.160482
+              ]
+            ],
+            "components": 13,
+            "euler": 26,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.10423943400382996,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Whisker",
+              "Mouth"
+            ],
+            "material_sides": [
+              [
+                0.0010406792176986812,
+                0.0011729082011449066
+              ],
+              [
+                0.00020411945791209973,
+                0.00020441043123042846
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.181164,
+                  0.08022,
+                  0.068478,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.66,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.144128,
+                  0.040915,
+                  0.03434,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.68,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.7005187273025513,
+            "min_world_axis_normal": 0.7005187273025513,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "6bca38de48eec6eb0eaafcdf1b03c7712959ec21aab3af640f13a805f4bd2cc3",
+            "triangles": 224,
+            "uv": true,
+            "volume": 7.780484736413303e-07
+          },
+          "cat__root__nose": {
+            "backward_z": 0.12539516389369965,
+            "bounds": [
+              [
+                -0.076785,
+                -0.266894,
+                0.117246
+              ],
+              [
+                -0.051137,
+                -0.25902,
+                0.133483
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.12606796622276306,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Nose light",
+              "Nose edge",
+              "Nose"
+            ],
+            "material_sides": [
+              [
+                8.386561421502847e-05,
+                5.452799450722523e-05
+              ],
+              [
+                9.408544792677276e-05,
+                0.0001234228566318052
+              ],
+              [
+                0.0,
+                0.0003963020717492327
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  1.0,
+                  0.376262,
+                  0.332452,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.51,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.246201,
+                  0.048172,
+                  0.057805,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.52,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.686685,
+                  0.138432,
+                  0.127438,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.43,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6662974953651428,
+            "min_world_axis_normal": 0.6662974953651428,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "5c7c08c946550b57838aafb37c6e24c08e079ad910e50e29f4e431c4a2acf4a6",
+            "triangles": 28,
+            "uv": true,
+            "volume": 1.1684464345208797e-06
+          },
+          "cat__root__paw_bl": {
+            "backward_z": 0.03641400579363108,
+            "bounds": [
+              [
+                0.003875,
+                -0.208975,
+                -0.0
+              ],
+              [
+                0.090898,
+                -0.054158,
+                0.059173
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.017763298004865646,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Ivory"
+            ],
+            "material_sides": [
+              [
+                0.008978728030342609,
+                0.02071341237751767
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  1.0,
+                  0.879622,
+                  0.693872,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.75,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6573492288589478,
+            "min_world_axis_normal": 0.6573492884635925,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "e4e28a53414c121c605f92d4354862bd765dbe846de1046710938fdf83aa9859",
+            "triangles": 76,
+            "uv": true,
+            "volume": 0.000363375121054127
+          },
+          "cat__root__paw_br": {
+            "backward_z": 0.05589430034160614,
+            "bounds": [
+              [
+                0.104331,
+                -0.174319,
+                -0.0
+              ],
+              [
+                0.171669,
+                -0.033998,
+                0.070775
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.021246299147605896,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Ivory",
+              "Persimmon"
+            ],
+            "material_sides": [
+              [
+                0.008569050201913342,
+                0.010112735151778907
+              ],
+              [
+                0.004486214311327785,
+                0.002281133900396526
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  1.0,
+                  0.879622,
+                  0.693872,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.75,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.752942,
+                  0.198069,
+                  0.031896,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.67,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6046381592750549,
+            "min_world_axis_normal": 0.6046381592750549,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "62cc68d2638c65507ad098e46a43903de2d3f07abaabaa81daf10881626bfe47",
+            "triangles": 76,
+            "uv": true,
+            "volume": 0.00030293112421506563
+          },
+          "cat__root__paw_fl": {
+            "backward_z": 0.025408990681171417,
+            "bounds": [
+              [
+                -0.15779,
+                -0.218756,
+                -0.0
+              ],
+              [
+                -0.081974,
+                -0.038861,
+                0.063735
+              ]
+            ],
+            "components": 3,
+            "euler": 6,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.020549697801470757,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Ivory",
+              "Toe"
+            ],
+            "material_sides": [
+              [
+                0.010034755425294861,
+                0.02072771533858031
+              ],
+              [
+                8.537260523411305e-05,
+                8.537778764150517e-05
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  1.0,
+                  0.879622,
+                  0.693872,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.75,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.552011,
+                  0.215861,
+                  0.102242,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.72,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6340866684913635,
+            "min_world_axis_normal": 0.6340866684913635,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "a22148d7ce4f3e41dfae4375a585dfc8870495e0ab4798e4004cd03e8898e68f",
+            "triangles": 124,
+            "uv": true,
+            "volume": 0.00035491660209674495
+          },
+          "cat__root__paw_fr": {
+            "backward_z": 0.024547675624489784,
+            "bounds": [
+              [
+                -0.074183,
+                -0.216675,
+                -0.0
+              ],
+              [
+                0.003107,
+                -0.037552,
+                0.061574
+              ]
+            ],
+            "components": 3,
+            "euler": 6,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.020029155537486076,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Ivory",
+              "Toe"
+            ],
+            "material_sides": [
+              [
+                0.020116843457799405,
+                0.009608836204279214
+              ],
+              [
+                8.537298131017224e-05,
+                8.537758274940188e-05
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  1.0,
+                  0.879622,
+                  0.693872,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.75,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.552011,
+                  0.215861,
+                  0.102242,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.72,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6443679332733154,
+            "min_world_axis_normal": 0.6443679332733154,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "bbb6d0fa1faed317da0687a1f576341677f09e59736663dca04df900a5351d83",
+            "triangles": 124,
+            "uv": true,
+            "volume": 0.0003327503666728872
+          },
+          "cat__root__philtrum": {
+            "backward_z": 0.11424625664949417,
+            "bounds": [
+              [
+                -0.064096,
+                -0.262048,
+                0.109103
+              ],
+              [
+                -0.059979,
+                -0.259148,
+                0.119397
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.11918719112873077,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Mouth"
+            ],
+            "material_sides": [
+              [
+                4.313215822548955e-05,
+                4.230700051266467e-05
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.144128,
+                  0.040915,
+                  0.03434,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.68,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.7069992423057556,
+            "min_world_axis_normal": 0.7069992423057556,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "b3bbf35334074cf63ca4464a871dc3a185c2ecd93d480990ef178400ebaaa236",
+            "triangles": 12,
+            "uv": true,
+            "volume": 3.788318146363777e-08
+          },
+          "cat__root__tail": {
+            "backward_z": 0.09999999403953552,
+            "bounds": [
+              [
+                -0.062131,
+                -0.302132,
+                0.001203
+              ],
+              [
+                0.300271,
+                0.196238,
+                0.152125
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.04855382442474365,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Ink",
+              "Persimmon",
+              "Burnt",
+              "Ivory",
+              "Slate"
+            ],
+            "material_sides": [
+              [
+                0.02531280368566513,
+                0.046743092010729015
+              ],
+              [
+                0.019606945395935327,
+                0.04800556960981339
+              ],
+              [
+                0.0,
+                0.01698558300267905
+              ],
+              [
+                0.008541452254576143,
+                0.0362895168364048
+              ],
+              [
+                0.002571231801994145,
+                0.012686542933806777
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.039546,
+                  0.033105,
+                  0.048172,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.752942,
+                  0.198069,
+                  0.031896,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.67,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.423268,
+                  0.064803,
+                  0.019382,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  1.0,
+                  0.879622,
+                  0.693872,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.75,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.088656,
+                  0.06301,
+                  0.097587,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.7,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6360653042793274,
+            "min_world_axis_normal": 0.6360653042793274,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "a123f343d05389e5958758ab757d49da980ab18ea55b0dcb68556074d130a103",
+            "triangles": 320,
+            "uv": true,
+            "volume": 0.004612872923068936
+          }
+        },
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "overlaps": {
+          "cat__root__bell:body": {
+            "intersection_volume_ratio": 0.0,
+            "penetrating_ratio": 0.0,
+            "surface_pairs": 0
+          },
+          "cat__root__bell:head": {
+            "intersection_volume_ratio": 0,
+            "penetrating_ratio": 0,
+            "surface_pairs": 0
+          },
+          "cat__root__bell:paw_bl": {
+            "intersection_volume_ratio": 0,
+            "penetrating_ratio": 0,
+            "surface_pairs": 0
+          },
+          "cat__root__bell:paw_br": {
+            "intersection_volume_ratio": 0,
+            "penetrating_ratio": 0,
+            "surface_pairs": 0
+          },
+          "cat__root__bell:paw_fl": {
+            "intersection_volume_ratio": 0,
+            "penetrating_ratio": 0,
+            "surface_pairs": 0
+          },
+          "cat__root__bell:paw_fr": {
+            "intersection_volume_ratio": 0,
+            "penetrating_ratio": 0,
+            "surface_pairs": 0
+          },
+          "cat__root__bell:tail": {
+            "intersection_volume_ratio": 0,
+            "penetrating_ratio": 0,
+            "surface_pairs": 0
+          },
+          "cat__root__collar:body": {
+            "intersection_volume_ratio": 0.0,
+            "penetrating_ratio": 0.0,
+            "surface_pairs": 0
+          },
+          "cat__root__collar:head": {
+            "intersection_volume_ratio": 0.0,
+            "penetrating_ratio": 0.0,
+            "surface_pairs": 0
+          },
+          "cat__root__collar:paw_bl": {
+            "intersection_volume_ratio": 0.0,
+            "penetrating_ratio": 0.0,
+            "surface_pairs": 0
+          },
+          "cat__root__collar:paw_br": {
+            "intersection_volume_ratio": 0,
+            "penetrating_ratio": 0,
+            "surface_pairs": 0
+          },
+          "cat__root__collar:paw_fl": {
+            "intersection_volume_ratio": 0.0,
+            "penetrating_ratio": 0.0,
+            "surface_pairs": 0
+          },
+          "cat__root__collar:paw_fr": {
+            "intersection_volume_ratio": 0.0,
+            "penetrating_ratio": 0.0,
+            "surface_pairs": 0
+          },
+          "cat__root__collar:tail": {
+            "intersection_volume_ratio": 0.0,
+            "penetrating_ratio": 0.0,
+            "surface_pairs": 0
+          }
+        },
+        "physical": true,
+        "pose": {
+          "chest": {
+            "head": [
+              0.008,
+              0.073,
+              0.159
+            ],
+            "matrix": [
+              [
+                -0.69579,
+                -0.710763,
+                -0.103402,
+                0.008
+              ],
+              [
+                0.710763,
+                -0.702095,
+                0.043339,
+                0.073
+              ],
+              [
+                -0.103402,
+                -0.043339,
+                0.993695,
+                0.159
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              -0.074,
+              -0.008,
+              0.154
+            ]
+          },
+          "ear.l": {
+            "head": [
+              -0.170403,
+              -0.188474,
+              0.205871
+            ],
+            "matrix": [
+              [
+                0.812668,
+                -0.479171,
+                0.331611,
+                -0.170403
+              ],
+              [
+                0.479171,
+                0.225657,
+                -0.848218,
+                -0.188474
+              ],
+              [
+                0.331612,
+                0.848218,
+                0.412989,
+                0.205871
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              -0.209002,
+              -0.170296,
+              0.274199
+            ]
+          },
+          "ear.r": {
+            "head": [
+              0.003221,
+              -0.173283,
+              0.230366
+            ],
+            "matrix": [
+              [
+                0.974155,
+                0.182134,
+                -0.133603,
+                0.003221
+              ],
+              [
+                -0.182134,
+                0.283514,
+                -0.941513,
+                -0.173283
+              ],
+              [
+                -0.133603,
+                0.941513,
+                0.309359,
+                0.230366
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              0.017893,
+              -0.150445,
+              0.306209
+            ]
+          },
+          "fore.L": {
+            "head": [
+              -0.119,
+              -0.035,
+              0.102
+            ],
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                -0.119
+              ],
+              [
+                -0.0,
+                -0.657829,
+                0.753167,
+                -0.035
+              ],
+              [
+                0.0,
+                -0.753167,
+                -0.657829,
+                0.102
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              -0.119,
+              -0.104,
+              0.023
+            ]
+          },
+          "fore.R": {
+            "head": [
+              -0.036,
+              -0.035,
+              0.102
+            ],
+            "matrix": [
+              [
+                1.0,
+                -0.0,
+                0.0,
+                -0.036
+              ],
+              [
+                0.0,
+                -0.646808,
+                0.762654,
+                -0.035
+              ],
+              [
+                0.0,
+                -0.762654,
+                -0.646807,
+                0.102
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              -0.036,
+              -0.102,
+              0.023
+            ]
+          },
+          "head": {
+            "head": [
+              -0.082,
+              -0.081,
+              0.152
+            ],
+            "matrix": [
+              [
+                -1.0,
+                0.0,
+                0.0,
+                -0.082
+              ],
+              [
+                -0.0,
+                -1.0,
+                -0.0,
+                -0.081
+              ],
+              [
+                -0.0,
+                0.0,
+                1.0,
+                0.152
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              -0.082,
+              -0.223,
+              0.152
+            ]
+          },
+          "hind.L": {
+            "head": [
+              0.049,
+              -0.005,
+              0.129
+            ],
+            "matrix": [
+              [
+                1.000001,
+                0.0,
+                0.0,
+                0.049
+              ],
+              [
+                -0.0,
+                -0.582688,
+                0.812696,
+                -0.005
+              ],
+              [
+                -0.0,
+                -0.812696,
+                -0.582688,
+                0.129
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              0.049,
+              -0.081,
+              0.023
+            ]
+          },
+          "hind.R": {
+            "head": [
+              0.138,
+              -0.005,
+              0.129
+            ],
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                -0.0,
+                0.138
+              ],
+              [
+                1e-06,
+                -0.419601,
+                0.907709,
+                -0.005
+              ],
+              [
+                -0.0,
+                -0.907709,
+                -0.419601,
+                0.129
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              0.138,
+              -0.054,
+              0.023
+            ]
+          },
+          "neck": {
+            "head": [
+              -0.074,
+              -0.008,
+              0.154
+            ],
+            "matrix": [
+              [
+                -0.876405,
+                -0.108896,
+                -0.469102,
+                -0.074
+              ],
+              [
+                0.108896,
+                -0.99368,
+                0.027224,
+                -0.008
+              ],
+              [
+                -0.469102,
+                -0.027224,
+                0.882724,
+                0.154
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              -0.082,
+              -0.081,
+              0.152
+            ]
+          },
+          "paw.bl": {
+            "head": [
+              0.049,
+              -0.081,
+              0.023
+            ],
+            "matrix": [
+              [
+                1.000001,
+                -0.0,
+                -0.0,
+                0.049
+              ],
+              [
+                0.0,
+                -0.998527,
+                0.054268,
+                -0.081
+              ],
+              [
+                -0.0,
+                -0.054268,
+                -0.998527,
+                0.023
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              0.049,
+              -0.173,
+              0.018
+            ]
+          },
+          "paw.br": {
+            "head": [
+              0.138,
+              -0.054,
+              0.023
+            ],
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                0.0,
+                0.138
+              ],
+              [
+                0.0,
+                -0.998527,
+                0.054268,
+                -0.054
+              ],
+              [
+                -0.0,
+                -0.054268,
+                -0.998527,
+                0.023
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              0.138,
+              -0.146,
+              0.018
+            ]
+          },
+          "paw.fl": {
+            "head": [
+              -0.119,
+              -0.104,
+              0.023
+            ],
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                -0.0,
+                -0.119
+              ],
+              [
+                0.0,
+                -0.998526,
+                0.054268,
+                -0.104
+              ],
+              [
+                0.0,
+                -0.054268,
+                -0.998526,
+                0.023
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              -0.119,
+              -0.196,
+              0.018
+            ]
+          },
+          "paw.fr": {
+            "head": [
+              -0.036,
+              -0.102,
+              0.023
+            ],
+            "matrix": [
+              [
+                1.0,
+                0.0,
+                -0.0,
+                -0.036
+              ],
+              [
+                0.0,
+                -0.998527,
+                0.054268,
+                -0.102
+              ],
+              [
+                0.0,
+                -0.054268,
+                -0.998527,
+                0.023
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              -0.036,
+              -0.194,
+              0.018
+            ]
+          },
+          "pelvis": {
+            "head": [
+              0.098,
+              0.07,
+              0.092
+            ],
+            "matrix": [
+              [
+                0.98518,
+                -0.153789,
+                0.075951,
+                0.098
+              ],
+              [
+                0.153789,
+                0.595934,
+                -0.78817,
+                0.07
+              ],
+              [
+                0.075951,
+                0.78817,
+                0.610753,
+                0.092
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              0.09,
+              0.101,
+              0.133
+            ]
+          },
+          "pendant": {
+            "head": [
+              -0.184,
+              -0.107,
+              0.082
+            ],
+            "matrix": [
+              [
+                0.978363,
+                -0.101462,
+                -0.18031,
+                -0.184
+              ],
+              [
+                0.101462,
+                -0.52422,
+                0.845517,
+                -0.107
+              ],
+              [
+                -0.18031,
+                -0.845516,
+                -0.502583,
+                0.082
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              -0.19,
+              -0.138,
+              0.032
+            ]
+          },
+          "spine": {
+            "head": [
+              0.09,
+              0.101,
+              0.133
+            ],
+            "matrix": [
+              [
+                -0.189885,
+                -0.906423,
+                0.377281,
+                0.09
+              ],
+              [
+                0.906423,
+                -0.30951,
+                -0.287403,
+                0.101
+              ],
+              [
+                0.377281,
+                0.287402,
+                0.880374,
+                0.133
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              0.008,
+              0.073,
+              0.159
+            ]
+          },
+          "tail": {
+            "head": [
+              0.083,
+              0.11,
+              0.129
+            ],
+            "matrix": [
+              [
+                0.480543,
+                0.862204,
+                0.160258,
+                0.083
+              ],
+              [
+                -0.862204,
+                0.431102,
+                0.265999,
+                0.11
+              ],
+              [
+                0.160258,
+                -0.265999,
+                0.950559,
+                0.129
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              0.177,
+              0.157,
+              0.1
+            ]
+          },
+          "tail.01": {
+            "head": [
+              0.177,
+              0.157,
+              0.1
+            ],
+            "matrix": [
+              [
+                -0.462875,
+                0.58852,
+                0.662865,
+                0.177
+              ],
+              [
+                -0.58852,
+                -0.763237,
+                0.266673,
+                0.157
+              ],
+              [
+                0.662866,
+                -0.266673,
+                0.699639,
+                0.1
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              0.241,
+              0.074,
+              0.071
+            ]
+          },
+          "tail.02": {
+            "head": [
+              0.241,
+              0.074,
+              0.071
+            ],
+            "matrix": [
+              [
+                0.489497,
+                0.084987,
+                0.867853,
+                0.241
+              ],
+              [
+                -0.084987,
+                -0.985851,
+                0.144478,
+                0.074
+              ],
+              [
+                0.867854,
+                -0.144478,
+                -0.475348,
+                0.071
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              0.251,
+              -0.042,
+              0.054
+            ]
+          },
+          "tail.03": {
+            "head": [
+              0.251,
+              -0.042,
+              0.054
+            ],
+            "matrix": [
+              [
+                -0.958614,
+                -0.250625,
+                -0.135079,
+                0.251
+              ],
+              [
+                0.250625,
+                -0.96793,
+                0.017285,
+                -0.042
+              ],
+              [
+                -0.135079,
+                -0.017284,
+                0.990684,
+                0.054
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              0.222,
+              -0.154,
+              0.052
+            ]
+          },
+          "tail.04": {
+            "head": [
+              0.222,
+              -0.154,
+              0.052
+            ],
+            "matrix": [
+              [
+                -0.759422,
+                -0.645664,
+                0.079974,
+                0.222
+              ],
+              [
+                0.645664,
+                -0.763057,
+                -0.029348,
+                -0.154
+              ],
+              [
+                0.079974,
+                0.029348,
+                0.996365,
+                0.052
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              0.156,
+              -0.232,
+              0.055
+            ]
+          },
+          "tail.05": {
+            "head": [
+              0.156,
+              -0.232,
+              0.055
+            ],
+            "matrix": [
+              [
+                -0.246618,
+                -0.965696,
+                -0.081301,
+                0.156
+              ],
+              [
+                0.965696,
+                -0.251921,
+                0.06298,
+                -0.232
+              ],
+              [
+                -0.081301,
+                -0.06298,
+                0.994698,
+                0.055
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              0.064,
+              -0.256,
+              0.049
+            ]
+          },
+          "tail.06": {
+            "head": [
+              0.064,
+              -0.256,
+              0.049
+            ],
+            "matrix": [
+              [
+                0.116358,
+                -0.987679,
+                -0.104642,
+                0.064
+              ],
+              [
+                0.987679,
+                0.103966,
+                0.116962,
+                -0.256
+              ],
+              [
+                -0.104642,
+                -0.116962,
+                0.987608,
+                0.049
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              -0.012,
+              -0.248,
+              0.04
+            ]
+          },
+          "tail.07": {
+            "head": [
+              -0.012,
+              -0.248,
+              0.04
+            ],
+            "matrix": [
+              [
+                0.394168,
+                -0.918925,
+                -0.014424,
+                -0.012
+              ],
+              [
+                0.918925,
+                0.393825,
+                0.021879,
+                -0.248
+              ],
+              [
+                -0.014425,
+                -0.021879,
+                0.999656,
+                0.04
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              -0.054,
+              -0.23,
+              0.039
+            ]
+          },
+          "tail.08": {
+            "head": [
+              -0.054,
+              -0.23,
+              0.039
+            ],
+            "matrix": [
+              [
+                0.371359,
+                -0.904534,
+                0.209547,
+                -0.054
+              ],
+              [
+                0.904534,
+                0.30151,
+                -0.301511,
+                -0.23
+              ],
+              [
+                0.209547,
+                0.301511,
+                0.930151,
+                0.039
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "tail": [
+              -0.06,
+              -0.228,
+              0.041
+            ]
+          }
+        },
+        "roles": {
+          "bell": {
+            "backward_z": 0.030402660369873047,
+            "bounds": [
+              [
+                -0.213165,
+                -0.16087,
+                0.008403
+              ],
+              [
+                -0.166165,
+                -0.11611,
+                0.055403
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.0284026600420475,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Slot",
+              "Brass",
+              "Polished"
+            ],
+            "material_sides": [
+              [
+                0.00016498458717251197,
+                0.00027078597486251965
+              ],
+              [
+                0.002335188870347338,
+                0.002288165855134139
+              ],
+              [
+                0.0006842934617452556,
+                0.0006842940265414654
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.05448,
+                  0.013702,
+                  0.0185,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.33,
+                "Roughness": 0.54,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.846873,
+                  0.309469,
+                  0.08022,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.83,
+                "Roughness": 0.27,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.964686,
+                  0.434154,
+                  0.114435,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.73,
+                "Roughness": 0.26,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6566373705863953,
+            "min_world_axis_normal": 0.65663743019104,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "98733fe3e70f41aad9e4009919ef82f25a33cd0f7e412773fba47ff04badc479",
+            "triangles": 216,
+            "uv": true,
+            "volume": 4.416251693945111e-05
+          },
+          "body": {
+            "backward_z": 0.1600000113248825,
+            "bounds": [
+              [
+                -0.203101,
+                -0.227921,
+                0.002
+              ],
+              [
+                0.230209,
+                0.230939,
+                0.277265
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.07100000232458115,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Ivory",
+              "Persimmon",
+              "Ink",
+              "Burnt"
+            ],
+            "material_sides": [
+              [
+                0.09327879032935016,
+                0.1473122300740215
+              ],
+              [
+                0.06790301913861185,
+                0.06153034424642101
+              ],
+              [
+                0.029681038577109575,
+                0.09267520654248074
+              ],
+              [
+                0.002503424184396863,
+                0.002303055487573147
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  1.0,
+                  0.879622,
+                  0.693872,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.75,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.752942,
+                  0.198069,
+                  0.031896,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.67,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.039546,
+                  0.033105,
+                  0.048172,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.423268,
+                  0.064803,
+                  0.019382,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.5896987318992615,
+            "min_world_axis_normal": 0.5896987318992615,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "3450a04ca320ea78aa3aaa299a4e629fb664ec291d33ab3443b175a3e95b9372",
+            "triangles": 478,
+            "uv": true,
+            "volume": 0.02645673063064563
+          },
+          "collar": {
+            "backward_z": 0.2441323697566986,
+            "bounds": [
+              [
+                -0.203334,
+                -0.120138,
+                0.046403
+              ],
+              [
+                0.051343,
+                -0.044514,
+                0.25496
+              ]
+            ],
+            "components": 1,
+            "euler": 0,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.05604453757405281,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Copper",
+              "Polished",
+              "Enamel",
+              "Verdigris"
+            ],
+            "material_sides": [
+              [
+                0.003942957424442284,
+                0.004091148410225287
+              ],
+              [
+                0.0015904830288491212,
+                0.0016513902955921367
+              ],
+              [
+                0.005691951606422663,
+                0.0059155458002351224
+              ],
+              [
+                0.00970102910650894,
+                0.0100933913490735
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.617207,
+                  0.215861,
+                  0.078187,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.78,
+                "Roughness": 0.3,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.964686,
+                  0.434154,
+                  0.114435,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.73,
+                "Roughness": 0.26,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.008023,
+                  0.177888,
+                  0.174647,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.19,
+                "Roughness": 0.25,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.005182,
+                  0.061246,
+                  0.072272,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.3,
+                "Roughness": 0.42,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.5921412110328674,
+            "min_world_axis_normal": 0.5921412110328674,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "e7f63658d40e2d7d7a73253ba8e04d28ea470657818a42da5791265e61a40373",
+            "triangles": 240,
+            "uv": true,
+            "volume": 5.442831008143759e-05
+          },
+          "ear_l": {
+            "backward_z": 0.2551393508911133,
+            "bounds": [
+              [
+                -0.220191,
+                -0.233673,
+                0.161532
+              ],
+              [
+                -0.122107,
+                -0.13928,
+                0.285375
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.2248726338148117,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Ink",
+              "Slate",
+              "Peach",
+              "Ear",
+              "Rose"
+            ],
+            "material_sides": [
+              [
+                0.014083789035794325,
+                0.007840607897378504
+              ],
+              [
+                0.0017002056411001831,
+                0.0012208118860144168
+              ],
+              [
+                0.0022726593888364732,
+                0.0017624919128138572
+              ],
+              [
+                0.0015643360238755122,
+                0.0004797098954441026
+              ],
+              [
+                0.0005047773011028767,
+                0.0
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.039546,
+                  0.033105,
+                  0.048172,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.088656,
+                  0.06301,
+                  0.097587,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.7,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  1.0,
+                  0.564712,
+                  0.361307,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.63,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.838799,
+                  0.270498,
+                  0.215861,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.59,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.514918,
+                  0.109462,
+                  0.095307,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.6,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6057302951812744,
+            "min_world_axis_normal": 0.6057302951812744,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "b72b1b2f27ddf84ff0a0fe41e66eb3417f84599dd10d1695ddf1bc0951601a07",
+            "triangles": 116,
+            "uv": true,
+            "volume": 0.0003019555382318807
+          },
+          "ear_r": {
+            "backward_z": 0.2808105945587158,
+            "bounds": [
+              [
+                -0.045045,
+                -0.226139,
+                0.185871
+              ],
+              [
+                0.043022,
+                -0.120057,
+                0.313158
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.23219576478004456,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Persimmon",
+              "Honey",
+              "Peach",
+              "Ear",
+              "Rose"
+            ],
+            "material_sides": [
+              [
+                0.008501130971126258,
+                0.0134629157546442
+              ],
+              [
+                0.0007876978197600693,
+                0.002130869048414752
+              ],
+              [
+                0.0011674135457724333,
+                0.0028849234004155733
+              ],
+              [
+                0.00047717046982143074,
+                0.0015538936349912547
+              ],
+              [
+                0.0,
+                0.0005014131893403828
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.752942,
+                  0.198069,
+                  0.031896,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.67,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  1.0,
+                  0.603827,
+                  0.23074,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.72,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  1.0,
+                  0.564712,
+                  0.361307,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.63,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.838799,
+                  0.270498,
+                  0.215861,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.59,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.514918,
+                  0.109462,
+                  0.095307,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.6,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6172330975532532,
+            "min_world_axis_normal": 0.6172330975532532,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "61c958b87c8c458c5f4b902665f4e9fddfb2ea9c56b8b0252890d88ad29869eb",
+            "triangles": 116,
+            "uv": true,
+            "volume": 0.0003019556425803133
+          },
+          "eye_l": {
+            "backward_z": 0.14716684818267822,
+            "bounds": [
+              [
+                -0.156674,
+                -0.255866,
+                0.133368
+              ],
+              [
+                -0.094115,
+                -0.228167,
+                0.181505
+              ]
+            ],
+            "components": 2,
+            "euler": 4,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.1421046257019043,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Lash",
+              "Lid",
+              "Milk"
+            ],
+            "material_sides": [
+              [
+                0.0005571074718773161,
+                0.000588290353789489
+              ],
+              [
+                0.00020266982028260827,
+                0.00020312876495154342
+              ],
+              [
+                7.269869917081451e-05,
+                7.351147812073577e-05
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.0185,
+                  0.012983,
+                  0.020289,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.64,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  1.0,
+                  0.64448,
+                  0.351533,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.6,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  1.0,
+                  0.938686,
+                  0.806952,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.72,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.5945590734481812,
+            "min_world_axis_normal": 0.5945590734481812,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "8d456a7eefae20029d5300c2e412f256be30ad702249ffbd9b2b1a4e029977ad",
+            "triangles": 86,
+            "uv": true,
+            "volume": 1.9294615249192e-06
+          },
+          "eye_r": {
+            "backward_z": 0.1711055263876915,
+            "bounds": [
+              [
+                -0.043359,
+                -0.249864,
+                0.148244
+              ],
+              [
+                0.013489,
+                -0.213296,
+                0.194687
+              ]
+            ],
+            "components": 2,
+            "euler": 4,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.15157298743724823,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Lash",
+              "Lid",
+              "Honey"
+            ],
+            "material_sides": [
+              [
+                0.0005805212504128576,
+                0.0005519509620626195
+              ],
+              [
+                0.00020330375173216453,
+                0.00020335661247372627
+              ],
+              [
+                0.00014575283384488102,
+                0.0
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.0185,
+                  0.012983,
+                  0.020289,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.64,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  1.0,
+                  0.64448,
+                  0.351533,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.6,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  1.0,
+                  0.603827,
+                  0.23074,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.72,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6807788610458374,
+            "min_world_axis_normal": 0.6807789206504822,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "9d76c48fe1899eec7ed4c774d815ae2eb8e52845de96856c80c004d9aa3a6c9a",
+            "triangles": 86,
+            "uv": true,
+            "volume": 1.913608908968974e-06
+          },
+          "head": {
+            "backward_z": 0.16203591227531433,
+            "bounds": [
+              [
+                -0.208353,
+                -0.264283,
+                0.055617
+              ],
+              [
+                0.056641,
+                -0.035569,
+                0.262623
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.10144385695457458,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Ivory",
+              "Persimmon",
+              "Ink",
+              "Burnt"
+            ],
+            "material_sides": [
+              [
+                0.04070906311972067,
+                0.043450240744277835
+              ],
+              [
+                0.002812148246448487,
+                0.04035910341190174
+              ],
+              [
+                0.041673097759485245,
+                0.0
+              ],
+              [
+                0.0,
+                0.002299588202731684
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  1.0,
+                  0.879622,
+                  0.693872,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.75,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.752942,
+                  0.198069,
+                  0.031896,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.67,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.039546,
+                  0.033105,
+                  0.048172,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.423268,
+                  0.064803,
+                  0.019382,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6003710031509399,
+            "min_world_axis_normal": 0.6003710627555847,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "aa51c6e0c49289a0408fb0749ce4508731501e78ea04fc88c7106bba4eb6d05d",
+            "triangles": 526,
+            "uv": true,
+            "volume": 0.0064438669046104294
+          },
+          "nose": {
+            "backward_z": 0.12539516389369965,
+            "bounds": [
+              [
+                -0.076785,
+                -0.266894,
+                0.117246
+              ],
+              [
+                -0.051137,
+                -0.25902,
+                0.133483
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.12606796622276306,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Nose light",
+              "Nose edge",
+              "Nose"
+            ],
+            "material_sides": [
+              [
+                8.386561421502847e-05,
+                5.452799450722523e-05
+              ],
+              [
+                9.408544792677276e-05,
+                0.0001234228566318052
+              ],
+              [
+                0.0,
+                0.0003963020717492327
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  1.0,
+                  0.376262,
+                  0.332452,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.51,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.246201,
+                  0.048172,
+                  0.057805,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.52,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.686685,
+                  0.138432,
+                  0.127438,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.43,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6662974953651428,
+            "min_world_axis_normal": 0.6662974953651428,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "5c7c08c946550b57838aafb37c6e24c08e079ad910e50e29f4e431c4a2acf4a6",
+            "triangles": 28,
+            "uv": true,
+            "volume": 1.1684464345208797e-06
+          },
+          "paw_bl": {
+            "backward_z": 0.03641400579363108,
+            "bounds": [
+              [
+                0.003875,
+                -0.208975,
+                -0.0
+              ],
+              [
+                0.090898,
+                -0.054158,
+                0.059173
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.017763298004865646,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Ivory"
+            ],
+            "material_sides": [
+              [
+                0.008978728030342609,
+                0.02071341237751767
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  1.0,
+                  0.879622,
+                  0.693872,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.75,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6573492288589478,
+            "min_world_axis_normal": 0.6573492884635925,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "e4e28a53414c121c605f92d4354862bd765dbe846de1046710938fdf83aa9859",
+            "triangles": 76,
+            "uv": true,
+            "volume": 0.000363375121054127
+          },
+          "paw_br": {
+            "backward_z": 0.05589430034160614,
+            "bounds": [
+              [
+                0.104331,
+                -0.174319,
+                -0.0
+              ],
+              [
+                0.171669,
+                -0.033998,
+                0.070775
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.021246299147605896,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Ivory",
+              "Persimmon"
+            ],
+            "material_sides": [
+              [
+                0.008569050201913342,
+                0.010112735151778907
+              ],
+              [
+                0.004486214311327785,
+                0.002281133900396526
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  1.0,
+                  0.879622,
+                  0.693872,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.75,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.752942,
+                  0.198069,
+                  0.031896,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.67,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6046381592750549,
+            "min_world_axis_normal": 0.6046381592750549,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "62cc68d2638c65507ad098e46a43903de2d3f07abaabaa81daf10881626bfe47",
+            "triangles": 76,
+            "uv": true,
+            "volume": 0.00030293112421506563
+          },
+          "paw_fl": {
+            "backward_z": 0.025408990681171417,
+            "bounds": [
+              [
+                -0.15779,
+                -0.218756,
+                -0.0
+              ],
+              [
+                -0.081974,
+                -0.038861,
+                0.063735
+              ]
+            ],
+            "components": 3,
+            "euler": 6,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.020549697801470757,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Ivory",
+              "Toe"
+            ],
+            "material_sides": [
+              [
+                0.010034755425294861,
+                0.02072771533858031
+              ],
+              [
+                8.537260523411305e-05,
+                8.537778764150517e-05
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  1.0,
+                  0.879622,
+                  0.693872,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.75,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.552011,
+                  0.215861,
+                  0.102242,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.72,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6340866684913635,
+            "min_world_axis_normal": 0.6340866684913635,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "a22148d7ce4f3e41dfae4375a585dfc8870495e0ab4798e4004cd03e8898e68f",
+            "triangles": 124,
+            "uv": true,
+            "volume": 0.00035491660209674495
+          },
+          "paw_fr": {
+            "backward_z": 0.024547675624489784,
+            "bounds": [
+              [
+                -0.074183,
+                -0.216675,
+                -0.0
+              ],
+              [
+                0.003107,
+                -0.037552,
+                0.061574
+              ]
+            ],
+            "components": 3,
+            "euler": 6,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.020029155537486076,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Ivory",
+              "Toe"
+            ],
+            "material_sides": [
+              [
+                0.020116843457799405,
+                0.009608836204279214
+              ],
+              [
+                8.537298131017224e-05,
+                8.537758274940188e-05
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  1.0,
+                  0.879622,
+                  0.693872,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.75,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.552011,
+                  0.215861,
+                  0.102242,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.72,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6443679332733154,
+            "min_world_axis_normal": 0.6443679332733154,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "bbb6d0fa1faed317da0687a1f576341677f09e59736663dca04df900a5351d83",
+            "triangles": 124,
+            "uv": true,
+            "volume": 0.0003327503666728872
+          },
+          "tail": {
+            "backward_z": 0.09999999403953552,
+            "bounds": [
+              [
+                -0.062131,
+                -0.302132,
+                0.001203
+              ],
+              [
+                0.300271,
+                0.196238,
+                0.152125
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.04855382442474365,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Ink",
+              "Persimmon",
+              "Burnt",
+              "Ivory",
+              "Slate"
+            ],
+            "material_sides": [
+              [
+                0.02531280368566513,
+                0.046743092010729015
+              ],
+              [
+                0.019606945395935327,
+                0.04800556960981339
+              ],
+              [
+                0.0,
+                0.01698558300267905
+              ],
+              [
+                0.008541452254576143,
+                0.0362895168364048
+              ],
+              [
+                0.002571231801994145,
+                0.012686542933806777
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.039546,
+                  0.033105,
+                  0.048172,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.752942,
+                  0.198069,
+                  0.031896,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.67,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.423268,
+                  0.064803,
+                  0.019382,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  1.0,
+                  0.879622,
+                  0.693872,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.75,
+                "Subsurface Weight": 0.0
+              },
+              {
+                "Base Color": [
+                  0.088656,
+                  0.06301,
+                  0.097587,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.7,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.6360653042793274,
+            "min_world_axis_normal": 0.6360653042793274,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "a123f343d05389e5958758ab757d49da980ab18ea55b0dcb68556074d130a103",
+            "triangles": 320,
+            "uv": true,
+            "volume": 0.004612872923068936
+          }
+        },
+        "root_empty": true,
+        "root_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shape": [
+          "3450a04ca320ea78aa3aaa299a4e629fb664ec291d33ab3443b175a3e95b9372",
+          "aa51c6e0c49289a0408fb0749ce4508731501e78ea04fc88c7106bba4eb6d05d"
+        ],
+        "signature": "1b6e9f49c3b20abcebe1755ce30deeecc7bf274b42ab42b0f6840aae4738279d",
+        "silhouette": [
+          0.520461,
+          0.605358,
+          0.533072,
+          0.556426,
+          0.520461,
+          0.605358,
+          0.533072,
+          0.556426
+        ],
+        "stationary_signature": "4c98ff9c6f5d5f4cd123646e1ea182449d2f9725ba267e968689d37eb8e94e79",
+        "support_objects": [],
+        "thickness": 0.08197872435209996,
+        "triangles": 2944,
+        "yaw": 0.0
+      }
+    },
+    "engine": "BLENDER_EEVEE_NEXT",
+    "external_resources": [],
+    "scene_signature": "605a68e9be86e7b7e8c7b6e7e506e5965634c02b0f57d914468ebc1fa15ee3d6",
+    "self_contained": true,
+    "separate_collections": false
+  }
+}

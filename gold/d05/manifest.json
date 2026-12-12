@@ -1,0 +1,236 @@
+{
+  "question": "D05",
+  "title": "Yuzu · A windowsill nap",
+  "version": 1,
+  "builder": "71502f473cef9fd378e33c6b629623d2da252ada",
+  "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+  "protocol": "public-v1",
+  "scoring": "d1-score/1",
+  "material": "cat-pipeline-en/1",
+  "files": {
+    "README.md": {
+      "size": 8432,
+      "sha256": "7b446f6a6aaaa1cf3a625105bbbda71bdebab203194ed1896e7e9cae6ece15d2"
+    },
+    "build.py": {
+      "size": 4074,
+      "sha256": "590042c20c72ae0d156e4e307e0fa820414ed6af6a1a7fe5adf072c7afa6e930"
+    },
+    "exports/cat.glb": {
+      "size": 419536,
+      "sha256": "20450bea855b16b788e2edf573ccc43a01132cf33baa66904b3de426d0bea7a5"
+    },
+    "gallery/heart.png": {
+      "size": 1837415,
+      "sha256": "17cfd983859fee5175916a120c22da2d30677337a32e68bddf12b6698777939d"
+    },
+    "gallery/portrait.png": {
+      "size": 1652053,
+      "sha256": "929d99d80dee8639f98b3500b2c41bac9d4db40cfb42971033cce28e19f3f379"
+    },
+    "gallery/sweep.png": {
+      "size": 1790293,
+      "sha256": "ccc64e0f0c0790046e0c34ef950333fccf6ab995391a4749015fbd3cdc745054"
+    },
+    "gallery/window.png": {
+      "size": 2351106,
+      "sha256": "287846237c5fc979572ca45d4e24dd18bcae129f66bb44e9ae64fb55f1143bba"
+    },
+    "history/yuzu_v1.blend": {
+      "size": 145236,
+      "sha256": "c2f4e7e8564ca852157a41a660018d0e668db3482821a7346c6dc33bc09e852e"
+    },
+    "previews/view-00.png": {
+      "size": 680416,
+      "sha256": "c22fd03d43803f855a25c11e3ff9c4b3b85bf8aa97ecdf5b9dc7822da8d75ecf"
+    },
+    "previews/view-01.png": {
+      "size": 682637,
+      "sha256": "dbb6878fcdd9e4213820fa10ef808e03e90d0231d3521e1f048d04ca7230dc36"
+    },
+    "previews/view-02.png": {
+      "size": 654986,
+      "sha256": "74b21b93b31f4f48f93352e1e46d3100dc7fdad6c8a999cc5fba5e4a81c31563"
+    },
+    "previews/view-03.png": {
+      "size": 642762,
+      "sha256": "b1fc8ef35e83cdcf8d0cd0cc932845752bedec6b79dd23583ea2980c1702c880"
+    },
+    "previews/view-04.png": {
+      "size": 642516,
+      "sha256": "4c39ce57fbbefb51dd014be6606aca837425109597cc2a49aadc88f1c5c30f31"
+    },
+    "previews/view-05.png": {
+      "size": 669153,
+      "sha256": "80767a1616937d13d57e77e4a9ff6eb7e5d46f434d1656a7fbc2541a3afc1b7e"
+    },
+    "previews/view-06.png": {
+      "size": 671640,
+      "sha256": "71db70ac9d177626203031ab85de4acfc92f2196d5c52e6fa356202bc3673e00"
+    },
+    "previews/view-07.png": {
+      "size": 684062,
+      "sha256": "e8195514562da0d7b1f251dff5a7a83d6af52c925d256f617e0f35786ad22905"
+    },
+    "replay.py": {
+      "size": 5641,
+      "sha256": "dcd5c2208e7c8ce70cbbf0b554414b6a996cc207d0e3ff07c267cc2a6b36199c"
+    },
+    "review/blender/01-scene.json": {
+      "size": 41363,
+      "sha256": "95b5a2e634456114237f5b39aad5fd6e368d101162974036afc930b0865d351c"
+    },
+    "review/blender/02-scene.json": {
+      "size": 41363,
+      "sha256": "95b5a2e634456114237f5b39aad5fd6e368d101162974036afc930b0865d351c"
+    },
+    "review/blender/03-scene.json": {
+      "size": 44743,
+      "sha256": "54dd99041232da3a12c4c6586c274d47de774f54cdbdce151aba76d54e992b85"
+    },
+    "review/blender/04-scene.json": {
+      "size": 94954,
+      "sha256": "054c921ac4aab1115190bf34cc1a6f5a8e13c9cbea0be7da3b31f46f74c8df24"
+    },
+    "review/blender/05-scene.json": {
+      "size": 94922,
+      "sha256": "34e6f295662cde13c9d08ac0f925e9cc098a2f8e90d25bdafdcea1a8cc311297"
+    },
+    "review/blender/06-scene.json": {
+      "size": 114571,
+      "sha256": "3c4fbddaaea48a54363eb2e9ee3dc49dcd33e924b807baea5d5a6c18fe7910e8"
+    },
+    "review/blender/07-scene.json": {
+      "size": 253714,
+      "sha256": "d072f9df91f8b51e7c69e60f642abffe30f10fd0f6bbfbf9389f0ce99a15f6ac"
+    },
+    "review/blender/07-views.json": {
+      "size": 749,
+      "sha256": "051cbb79fa37076236aba585fb9147e7f3d5c855ad9c69923179ad451ab56adb"
+    },
+    "review/blender/08-roundtrip-cat__root.json": {
+      "size": 252,
+      "sha256": "2e7c35f34eb4e8ae8b8c2f052d215436a5799dc846376b4d36c200288c8a4ec6"
+    },
+    "review/blender/08-scene.json": {
+      "size": 253714,
+      "sha256": "d072f9df91f8b51e7c69e60f642abffe30f10fd0f6bbfbf9389f0ce99a15f6ac"
+    },
+    "scene/scene.blend": {
+      "size": 1030375,
+      "sha256": "f1ca277481ae9f125a20407a6f4370c937f426ddc10b1fc45508520fcd783f94"
+    },
+    "src/author.py": {
+      "size": 4290,
+      "sha256": "e1ebb0c98433b7a7eb65e42beb512d59e6bd0a7e1c5f18a54e2a1323e12f3a35"
+    },
+    "src/calico.py": {
+      "size": 18346,
+      "sha256": "348fe390e357b57faaf32fa7ada9e1306abe0cb6044899eddbfee537dddfbf02"
+    },
+    "src/occlusion.py": {
+      "size": 2004,
+      "sha256": "035fcbe15a19bb733edb94b1e78db19149864148e5c72d4c08b72ce24ed79b82"
+    },
+    "src/quality.py": {
+      "size": 1755,
+      "sha256": "a779e0be6df37ab4bf552e7703532210963b3887fee9ec46badb0f449a904f61"
+    },
+    "src/render.py": {
+      "size": 590,
+      "sha256": "8809d4fa440efee759b2f1fc4ac69744a8c303776c68b6b19741f6d86ed90b41"
+    },
+    "src/rig.py": {
+      "size": 8558,
+      "sha256": "55113da2f439c57d547eeba672fdacdaa83d9d2d9209958dc553ee745396f3bd"
+    },
+    "src/roundtrip.py": {
+      "size": 3465,
+      "sha256": "c38802822908645db1b2415f4386c730cd1b97ca95b93baecbacbced3e4598d7"
+    },
+    "src/shape.py": {
+      "size": 7238,
+      "sha256": "3d0d14380233f8174d12fd75f83e3f75dceed03e984c4c17cd80ee147e0f0ff8"
+    },
+    "src/sill.py": {
+      "size": 20390,
+      "sha256": "380224e4758c9240436374475d2da8940b08187e456f6578b2775db6456b79c9"
+    },
+    "validation/archive.json": {
+      "size": 312,
+      "sha256": "959a86e02681683a2f4b0c39c1d130fe35f061886baa04638006c5bbf79295f5"
+    },
+    "validation/asset.json": {
+      "size": 6313,
+      "sha256": "ee68849d0c4365240d9f2ca2005dcadcc96fe167c4e8f1a4b7b8e5796d4bc87f"
+    },
+    "validation/checks.csv": {
+      "size": 8847,
+      "sha256": "f93bf8f9bc7a70eec31cb45d62029b06713cf35cc3e2f99423111f29fbcb5d1d"
+    },
+    "validation/controls.json": {
+      "size": 2352,
+      "sha256": "98bdbe3beab7c1bd82b2cc83714b1eb5adf06cc1e694cb03f422beeb2c23ec43"
+    },
+    "validation/gltf-validator.json": {
+      "size": 14160,
+      "sha256": "9a04c495703525a90da7452a6e4eea8a0411affceffd77b5b267b7a15c7f31cb"
+    },
+    "validation/grade.json": {
+      "size": 2181,
+      "sha256": "7f549e983bbd24add53bfcb3f8ce89a90aad359e8817bfb9fc7b1ac9ab4b825b"
+    },
+    "validation/motion.json": {
+      "size": 3918,
+      "sha256": "831017628a42e55e4cd5dd5bb91a4621658937416e57942264047f34e6a89efb"
+    },
+    "validation/paired.json": {
+      "size": 616,
+      "sha256": "fc9030a251b3cc94d9feb1324c2e81b2f45db5025dd3eb626ccb42f48c553cd6"
+    },
+    "validation/parity.json": {
+      "size": 922,
+      "sha256": "7c81d941701eb320c5366e467bc817c8ec6f51b164f344ff51054f5c9135893e"
+    },
+    "validation/per_window_metrics.csv": {
+      "size": 484,
+      "sha256": "03ac087efbec10efd5d590563c5e38517b18a5bacd84bb7ec1276eb2535eac98"
+    },
+    "validation/roundtrip.json": {
+      "size": 571,
+      "sha256": "7bc4bf508111546601706ba650fab95f24421aa1a7a01543cb8610f5bf39147c"
+    },
+    "validation/sweep.json": {
+      "size": 562,
+      "sha256": "80772218291d92a926fa63044b8d5d2bee5e1ea104e7a07d16e2908ceb7f5870"
+    },
+    "validation/views.json": {
+      "size": 2523,
+      "sha256": "692dddc54c05fce6162be0c2ba421781a10161d346c75aa729d0e2c7b00380ad"
+    },
+    "verify.py": {
+      "size": 13276,
+      "sha256": "6bcce4211a7b8984cfbadd08df84a11aaa6942a7333e0f2926eda329d2495a01"
+    },
+    "viewer.py": {
+      "size": 1562,
+      "sha256": "10f493d47ca6eddd180492b0865c529a9e733ece6fc75b974334482e04de3547"
+    },
+    "web/player.js": {
+      "size": 12132,
+      "sha256": "2749d1457887c7ee03cda39c93499d4ce0572d71b9ef164ecd133dc8115570fe"
+    },
+    "web/style.css": {
+      "size": 2804,
+      "sha256": "2dac19518888db161b26b11e58544910a09e194ea15b4b5f4334f26ea2f196a2"
+    },
+    "web/template.html": {
+      "size": 1888,
+      "sha256": "339751f03723ac4ceae4ac96214f5332c7993387650b30e3ed276d620081e87a"
+    },
+    "yuzu.html": {
+      "size": 173901,
+      "sha256": "53363a91ca7770a10b0f7516c136f81115fd47a48b87c4c6268b7772fae0ffdf"
+    }
+  }
+}
