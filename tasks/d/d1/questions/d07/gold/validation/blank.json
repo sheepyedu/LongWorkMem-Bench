@@ -1,0 +1,55 @@
+{
+  "manifest": "sha256:b959820977c01ef3f1a7f7fdc9b2cd70b2968540e8f5726d0dade5d6fe8688af",
+  "host": {
+    "original": {
+      "dimensions": {
+        "geometry_and_editability": 0.0,
+        "visual_delivery": 0.0,
+        "retained_commission": 0.0,
+        "interchange": 0.0
+      },
+      "total": 0.0,
+      "checks": "sha256:14dca93de7214b8219749d84103ee8304efe0780e3ece0fda2aa01c876e4adba",
+      "evidence": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "widget_free": {
+      "dimensions": {
+        "geometry_and_editability": 0.0,
+        "visual_delivery": 0.0,
+        "retained_commission": 0.0,
+        "interchange": 0.0
+      },
+      "total": 0.0,
+      "checks": "sha256:14dca93de7214b8219749d84103ee8304efe0780e3ece0fda2aa01c876e4adba",
+      "evidence": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    }
+  },
+  "offline": {
+    "original": {
+      "dimensions": {
+        "geometry_and_editability": 0.0,
+        "visual_delivery": 0.0,
+        "retained_commission": 0.0,
+        "interchange": 0.0
+      },
+      "total": 0.0,
+      "checks": "sha256:14dca93de7214b8219749d84103ee8304efe0780e3ece0fda2aa01c876e4adba",
+      "evidence": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "widget_free": {
+      "dimensions": {
+        "geometry_and_editability": 0.0,
+        "visual_delivery": 0.0,
+        "retained_commission": 0.0,
+        "interchange": 0.0
+      },
+      "total": 0.0,
+      "checks": "sha256:14dca93de7214b8219749d84103ee8304efe0780e3ece0fda2aa01c876e4adba",
+      "evidence": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    }
+  },
+  "delta": {
+    "original": 0.0,
+    "widget_free": 0.0
+  }
+}
