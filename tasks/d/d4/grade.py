@@ -1,12 +1,14 @@
 """Pure rubric over immutable snapshots and fresh Blender evidence."""
+import re
+
 from tasks.creation import desk
 from tasks.creation.grading import Check
 from tasks.d.d1.blender_runtime import NO_SCENE, artifact
 
 from . import checks as c
 from .delivery import (HIDDEN, IDS, MATTE, SHARED, catalog_ok, embedded, export_file,
-                       export_ok, previews, read_json)
-from .runtime import ARCHIVE, probe
+                       export_ok, has_role, previews, read_json)
+from .runtime import ARCHIVE, VIEWS, probe, view_path
 from .witness import render_pixels
 
 ARRIVAL = dict(zip(IDS, (1, 2, 2, 3, 3, 5)))
@@ -51,15 +53,19 @@ def collect(run, config, *, renderer=render_pixels):
 
 
 def archive_ok(archived, w4):
-    if (set(archived.get("figures", {})) != set(IDS[:5])
-            or any(n.startswith(HIDDEN) or "__ring" in n.lower() for n in archived.get("names", []))):
+    if set(archived.get("figures", {})) != set(IDS[:5]):
         return False
+    for name in archived.get("names", []):
+        match = re.match(r"^(FIG-[0-9]+)(?:$|__|[.])", name.upper())
+        if match and (match[1] not in IDS[:5] or has_role(name, "ring")):
+            return False
     for key in IDS[:5]:
         fig = c.figure(archived, key)
         initial = c.figure(w4, key)
         if (not c.subject_present(fig.get("parts", {})) or fig.get("root") != initial.get("root")
                 or c.signature(fig) != c.signature(initial) or not c.seat(archived, key)
-                or not (c.matte(fig) if key == MATTE else c.cream(fig))):
+                or not (c.matte(fig) if key == MATTE else c.cream(fig))
+                or not all(c.color(m, c.CREAM, .04) for m in c.finishes(fig))):
             return False
     return True
 
@@ -85,7 +91,7 @@ def rubric(evidence):
 
     for key, first in ARRIVAL.items():
         for suffix, weight, expected, test in (
-            ("SEAT", 1, "Commissioned seat, axes, scale and base", lambda i: c.seat(scenes[i], key)),
+            ("SEAT", 1, "Commissioned seat, axes, scale and base", lambda i: c.seat(scenes[i], key, final=i == 10)),
             ("CONTACT", 1, "Grounded base and paws, accessory overlap at most 0.005", lambda i: c.contact(fig(i, key))),
             ("PROPORTION-PROP", 2, "Chibi proportions, height and fitted character prop", lambda i: c.prop(fig(i, key), key)),
             ("TOPO-UV", 1, "Closed outward shells, usable UVs and at most 3500 triangles", lambda i: c.topology(fig(i, key))),
@@ -134,12 +140,13 @@ def rubric(evidence):
     add(8, "PROTECT-UNTARGETED", 4, PROTECT, "memory_protect", "Unchanged other standard figures except trim",
         {k: bool(all(c.unchanged(fig(7, k), fig(i, k)) for i in revisions)) for k in SHARED})
 
+    required_views = {view_path(subject, i) for subject, count in VIEWS.items() for i in range(count)}
+    views = {str(i): evidence.get("views", {}).get(str(i), {}) for i in range(9, current+1)}
     add(9, "STUDIO-PREVIEWS", 4, "visual_delivery", "visual", "Cycles studio and six witnessed PNGs",
         {"studio": scenes[9].get("studio", False),
          "subjects": all(c.subject_present(fig(9, k).get("parts", {})) and
                          all(part.get("visible") for part in fig(9, k)["parts"].values()) for k in IDS),
-         **{w: len(values) == 6 and all(values.values())
-                                                     for w, values in evidence["views"].items()}})
+         **{w: set(values) == required_views and all(values.values()) for w, values in views.items()}})
     archive_data = evidence.get("archive", {})
     signed = archive_data.get("scene", {})
     reopen = bool(archive_data.get("same") and signed.get("packed") and signed.get("figures"))

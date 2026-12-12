@@ -41,7 +41,7 @@ python -m tasks.d.d1.run replay ../data/3d/runs/d01-preview
 python -m tasks.d.d1.run release ../data/3d/runs/d01-preview
 ```
 
-建好每轮场景后再封存。D10 的封存、下发和复评入口是 `tasks.d.d2.run`，D11 使用 [tasks.d.d3.run](../../d3/README.md)。若需新机器重建，按 [D1 镜像说明](../README.md) 构建镜像，如果使用 DSH，再安装 `tasks/d/d1/questions/requirements.txt`。
+建好每轮场景后再封存。D10 的封存、下发和复评入口是 `tasks.d.d2.run`，D11 使用 [tasks.d.d3.run](../../d3/README.md)，D12 使用 [tasks.d.d4.run](../../d4/README.md)。D12 还需按该说明在本机 D1 镜像上离线构建 `d12-blender:4.2.5`。若需新机器重建，按 [D1 镜像说明](../README.md) 构建镜像，如果使用 DSH，再安装 `tasks/d/d1/questions/requirements.txt`。
 
 ```sh
 python -m tasks.d.d1.questions control d11 ../data/3d/runs/d11-reference --control reference --checkpoints

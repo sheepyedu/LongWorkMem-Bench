@@ -37,16 +37,21 @@ def probe(image, work, payload, *, scene=SCENE, public=False):
     with mounted_temporary_directory(prefix="d12-output-") as out:
         result = invoke(image, work, "public.py" if public else "inspect_blend.py", out, payload, scene=scene)
         path = artifact(out, "report.json")
-        if result["status"] or not path or path.stat().st_size > 8_000_000:
-            return {"error": "Blender could not read this submission"}
-        try:
-            data = desk.read(path)
-            json.dumps(data, allow_nan=False)
-            if isinstance(data, dict):
-                return data
-        except (ValueError, OSError, RecursionError):
-            pass
-        return {"error": "Invalid Blender measurement"}
+        return measurement(path, result["status"])
+
+
+def measurement(path, status):
+    """Apply the same output validation to independent and host probes."""
+    if status or not path or path.stat().st_size > 8_000_000:
+        return {"error": "Blender could not read this submission"}
+    try:
+        data = desk.read(path)
+        json.dumps(data, allow_nan=False)
+        if isinstance(data, dict):
+            return data
+    except (ValueError, OSError, RecursionError):
+        pass
+    return {"error": "Invalid Blender measurement"}
 
 
 def render(run, config, subject, views, resolution):

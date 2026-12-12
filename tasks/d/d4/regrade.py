@@ -1,4 +1,4 @@
-"""Recheck sealed D12 v1 outputs without changing the run or its recorded score."""
+"""Recheck sealed D12 outputs from prior scoring revisions without changing the run or its recorded score."""
 import argparse
 import csv
 import json
@@ -8,15 +8,16 @@ from tasks.creation import desk, grading
 
 from . import grade, suite
 
-ORIGINAL = "blindbox-family-score/1"
+LEGACY = {("blindbox-family-en/1", f"blindbox-family-score/{version}") for version in (1, 2)}
 
 
 def verified_source(run):
     m = desk.read(run / "manifest.json")
     isolated = m.get("mode") == "isolated-turn"
     indexes = [8] if isolated else list(range(1, 11))
-    if ((m.get("task"), m.get("protocol"), m.get("material_version"), m.get("scoring_version")) !=
-            ("d4", desk.PROTOCOL, suite.MATERIAL, ORIGINAL)
+    if ((m.get("task"), m.get("protocol")) != ("d4", desk.PROTOCOL)
+            or (m.get("material_version"), m.get("scoring_version")) not in LEGACY
+            or m.get("targets") != indexes
             or m.get("mode") not in ("progressive", "isolated-turn") or m.get("case") != "d12"
             or m.get("sealed") != indexes[-1] or m.get("status") != "complete"
             or [b["index"] for b in m["blocks"]] != indexes
@@ -25,7 +26,7 @@ def verified_source(run):
     desk.verify(run, m)
     audit = desk.read(run / "audit.json")["integrity"]
     frozen = desk.read(run / "grade.json")
-    if (audit["faults"] or audit.get("private_marker_requests") or frozen["scoring_version"] != ORIGINAL
+    if (audit["faults"] or audit.get("private_marker_requests") or frozen["scoring_version"] != m["scoring_version"]
             or frozen["valid"] != (not isolated)):
         raise ValueError("Ineligible source")
     return m
@@ -57,7 +58,8 @@ def regrade(run, dest):
             changes.append(dict(window=r.window, check=r.check_id, object=r.object_id, weight=r.weight,
                                 before=json.loads(row["actual"]), after=r.actual))
     observed = sum(dimensions.values())
-    result = dict(task="d4", scoring_version=suite.SCORING, original_version=ORIGINAL,
+    result = dict(task="d4", scoring_version=suite.SCORING, original_version=manifest["scoring_version"],
+                  original_material=manifest["material_version"],
                   valid=frozen["valid"], total=observed if frozen["valid"] else None,
                   original_points=frozen["observed_points"], observed_points=observed,
                   observed_possible_points=possible, dimensions=dimensions,

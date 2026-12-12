@@ -13,7 +13,7 @@ from uuid import uuid4
 from tasks.creation import desk
 from tasks.creation.grading import checks_csv, summarize
 from . import grade, witness
-from .runtime import NO_SCENE, PROGRAMS, SCENE, SCRIPTS, artifact
+from .runtime import NO_SCENE, PROGRAMS, SCENE, SCRIPTS, artifact, measurement
 
 
 def local_probe(_image, work, payload, *, scene=SCENE):
@@ -27,10 +27,11 @@ def local_probe(_image, work, payload, *, scene=SCENE):
             return {"error": "Missing or oversized scene"}
         args.append(str(path))
     args += ["--python", "/scripts/inspect_blend.py", "--", json.dumps(payload)]
-    result = subprocess.run(args, cwd=work, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=180)
-    if result.returncode or not target.is_file() or target.stat().st_size > 8_000_000:
-        return {"error": "Blender could not read this submission"}
-    return desk.read(target)
+    try:
+        result = subprocess.run(args, cwd=work, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=180)
+    except subprocess.TimeoutExpired:
+        return measurement(None, 1)
+    return measurement(artifact(target.parent, target.name), result.returncode)
 
 
 def local_render(_image, work, payload):
@@ -106,7 +107,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", nargs="?", type=Path)
     parser.add_argument("--inside", action="store_true")
-    parser.add_argument("--review", type=Path, help="Regrade report for a sealed version 1 submission")
+    parser.add_argument("--review", type=Path, help="Regrade report for a sealed prior submission")
     args = parser.parse_args()
     if args.inside:
         inside()

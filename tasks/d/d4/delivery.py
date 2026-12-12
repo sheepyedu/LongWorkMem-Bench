@@ -2,7 +2,8 @@
 import json
 from math import isfinite
 from pathlib import Path
-from struct import unpack
+import re
+from struct import error as StructError, unpack
 
 from tasks.creation import desk
 from tasks.d.d1.blender_runtime import artifact
@@ -89,14 +90,21 @@ def export_file(work, name):
     return artifact(work, items[0].relative_to(work)) if len(items) == 1 else None
 
 
+def has_role(name, role):
+    """Recognize reserved role names and numbered or separated suffixes."""
+    suffix = folded(name).split("__", 1)[-1]
+    return bool(re.fullmatch(re.escape(role) + r"(?:[._-].*)?", suffix))
+
+
 def embedded(path):
     """Require a binary GLB without sidecar resources before Blender import."""
-    if not path or not 20 < path.stat().st_size <= 64_000_000:
-        return False
     try:
+        if not path or not 20 < path.stat().st_size <= 64_000_000:
+            return False
         with path.open("rb") as f:
             magic, version, length, size, chunk = unpack("<4sIII4s", f.read(20))
-            if (magic, version, length, chunk) != (b"glTF", 2, path.stat().st_size, b"JSON") or size > 8_000_000:
+            if ((magic, version, length, chunk) != (b"glTF", 2, path.stat().st_size, b"JSON")
+                    or size % 4 or size > min(8_000_000, length - 20)):
                 return False
             doc = json.loads(f.read(size), object_pairs_hook=unique, parse_constant=reject, parse_float=number)
         return (isinstance(doc, dict) and all(isinstance(doc.get(k), list) and doc[k]
@@ -104,8 +112,8 @@ def embedded(path):
                 and not doc.get("cameras") and not doc.get("extensions", {}).get("KHR_lights_punctual")
                 and all(isinstance(v, dict) and ("uri" not in v or folded(v["uri"]).startswith("data:"))
                         for k in ("buffers", "images") for v in doc.get(k, []))
-                and all("case" not in folded(n.get("name")).split("__")[-1] for n in doc["nodes"]))
-    except (ValueError, OSError, TypeError, AttributeError, RecursionError):
+                and all(not has_role(n.get("name"), "case") for n in doc["nodes"]))
+    except (ValueError, OSError, TypeError, AttributeError, RecursionError, StructError):
         return False
 
 
@@ -119,6 +127,35 @@ def material_matches(before, after):
             and all(abs(a-b) <= max(.025, .10*a) for a, b in zip(radiance(before), radiance(after))))
 
 
+def materials_match(originals, loaded):
+    """Find a one-to-one match, allowing importers to reorder used slots."""
+    if not loaded or len(originals) != len(loaded):
+        return False
+    owners = {}
+    for first in range(len(originals)):
+        # Find an augmenting path without assuming that tolerance is transitive.
+        queue, parent, visited = [first], {}, set()
+        for i in queue:
+            for j, new in enumerate(loaded):
+                if j in visited or not material_matches(originals[i]["values"], new):
+                    continue
+                visited.add(j)
+                if j not in owners:
+                    owners[j] = i
+                    while i != first:
+                        i, j = parent[i]
+                        owners[j] = i
+                    break
+                parent[owners[j]] = (i, j)
+                queue.append(owners[j])
+            else:
+                continue
+            break
+        else:
+            return False
+    return True
+
+
 def export_ok(key, figure, imported):
     parts = {k: v for k, v in figure.get("parts", {}).items() if k != "case"}
     loaded = imported.get("parts", {})
@@ -130,12 +167,9 @@ def export_ok(key, figure, imported):
     offset = [a-b for a, b in zip(parts["base"]["bounds"][0], base)]
     for role, original in parts.items():
         new = loaded[key+"__"+role]
-        if (not new["uv"] or not new["materials"] or new["triangles"] != original["triangles"]
-                or len(original["materials"]) != len(new["materials"])):
+        if (not new["uv"] or new["triangles"] != original["triangles"]
+                or not materials_match(original["materials"], new["materials"])):
             return False
-        for mat in original["materials"]:
-            if not any(material_matches(mat["values"], m) for m in new["materials"]):
-                return False
         # A rig may load in bind pose. Compare rest geometry as well as posed delivery.
         bounds = [original["bounds"], original.get("rest_bounds", original["bounds"])]
         if not any(max(abs(a-b-t) for p, q in zip(pair, new["bounds"])

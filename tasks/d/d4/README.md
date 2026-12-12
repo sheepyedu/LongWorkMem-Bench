@@ -1,6 +1,6 @@
 # D4 · D12 Blind-box family
 
-D12 is a single English ten-window commission for five standard collectibles and one hidden chase. The [participant brief](../d1/questions/d12/) describes the names and catalog. All scoring, reference code and receipts remain outside the participant mounts.
+D12 is a single English ten-window commission for five standard collectibles and one hidden chase. The current release uses `blindbox-family-en/2` and `blindbox-family-score/3`. The [participant brief](../d1/questions/d12/) describes the names and catalog. All scoring, reference code and receipts remain outside the participant mounts.
 
 ## Reproduce
 
@@ -30,7 +30,7 @@ python -m tasks.d.d1.questions answer d12 "$RUN/d12-terra" --harness codex --mod
 python -m tasks.d.d1.questions answer d12 "$RUN/d12-flash" --harness claude-code --model deepseek-v4-1-flash-261017 --checkpoints
 ```
 
-Only W01 supplies the signed contract and roster. W06 and W08 refer back to the affected tiers. For matched ablation use the same answer command with a new path and `--prefix-run LONG`. The isolated prompt contains W01 and W08, with the identical sealed W07 scene and its predecessors. The comparison reports short minus long across the five 30-point W08 checks. A reference comparison verifies the protocol only.
+Only W01 supplies the signed contract and roster. W06 and W08 refer back to the affected tiers. For matched ablation use the same answer command with a new path and `--prefix-run LONG`. The isolated prompt contains W01 and W08, with the identical sealed W07 scene and its predecessors. The comparison verifies seals, the exact prompt and W07 readiness, reopens both W08 scenes and reports short minus long across five checks worth 30 points in total. It stops at W08 to keep later changes out of the comparison. The ten-window grade still checks preservation through W10. A reference comparison verifies the protocol only.
 
 ## Host scoring
 
@@ -47,13 +47,18 @@ The first geometry delivery and the final state must both pass. The W07 promotio
 
 Reference and blank score 100 and 0. Independent material copies lose 12. The transient leak updates the matte product through the shared master and then splits the damaged material, isolating the 5-point finish failure. A remaining pointer leak also fails architecture. Removing every ring loses 8. Exporting the cover loses 6. See `checks.csv`, `review/d12/evidence.json`, `audit.json` and `context-audit.json` for evidence.
 
-## Rechecking original sealed runs
+## Version history and replay
 
-Material version 1 has one commission. Score revision 2 retains every check ID, weight, physical threshold and geometry naming requirement. The preservation, archive and export checks compare actual inventories, including every detail submitted under a noncanonical suffix. The studio requires visible subjects and a signed PNG per view. If another save changed the scene hash, a new render from the sealed W09 scene must match every RGBA pixel of that same signed PNG. Both the fresh host probes and offline grader support this check. The original score remains part of the audit.
+Material revision 2 specifies a main `__prop` per figure, bare bases before the promotion, an untrimmed opening edition and removal of all standard trim. The signed exception stays in the opening contract. The later batch and rollback orders refer to it by role.
 
-Use a new directory outside the original run. The input must be a complete sealed score revision 1 run with the original image available. The first command also accepts completed isolated W08 runs, which yield only observational points. The independent offline comparison requires all ten windows.
+Score revision 3 checks neutral initial orientation, all five opening finishes, the signed roster and all six expected image paths at both W09 and W10. It distinguishes reserved roles from unrelated names such as `ringlet`, checks for surviving repainted W07 trim and matches each exported material slot at most once. Host and independent probes apply the same report validation. The 35 weighted checks, their points and physical thresholds are unchanged. See the [calibration and sealed replay results](../../../rollout/d/README.md).
+
+Score revision 2 retained the geometry naming requirement. The preservation, archive and export checks compare actual inventories, including every detail submitted under a noncanonical suffix. The studio requires visible subjects and a signed PNG per view. If another save changed the scene hash, a new render from the sealed W09 scene must match every RGBA pixel of that same signed PNG. Both the fresh host probes and offline grader support this check. The original score remains part of the audit.
+
+Use a new directory outside the original run. The input must be a complete sealed material revision 1 run with scoring revision 1 or 2 and the original image available. The first command also accepts completed isolated W08 runs, which yield only observational points. The independent offline comparison requires all ten windows.
 
 ```sh
 python -m tasks.d.d4.regrade "$ORIGINAL" "$RUN/d12-review"
 python -m tasks.d.d4.offline_replay "$ORIGINAL" --review "$RUN/d12-review"
+python -m tasks.d.d4.compare --historical "$ORIGINAL" "$ORIGINAL_SHORT"
 ```

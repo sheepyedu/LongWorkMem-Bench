@@ -1,7 +1,7 @@
 """D12 predicates over deterministic, pointer-normalized Blender measurements."""
 from math import atan2, degrees, dist
 
-from .delivery import HIDDEN, IDS, MATTE, ROLES, SHARED, subject_present
+from .delivery import HIDDEN, IDS, MATTE, ROLES, SHARED, has_role, subject_present
 
 CREAM = (.86, .78, .68)
 CELADON = (.58, .78, .74)
@@ -85,7 +85,7 @@ def case(fig):
             and not fig["overlaps"].get("case"))
 
 
-def seat(scene, key):
+def seat(scene, key, *, final=False):
     fig = figure(scene, key)
     base = part(fig, "base")
     if not fig.get("empty") or not base or not fig.get("round") or scene.get("unit") != 1:
@@ -93,11 +93,12 @@ def seat(scene, key):
     i = IDS.index(key)
     xy = ((i%3-1)*.30, (i//3)*.30, 0.)
     matrix = fig["root"]
+    heading = fig.get("rig", {}).get("yaw", 0) if final and key == MATTE else 0
     return (all(abs(matrix[a][b] - float(a == b)) <= 1e-5 for a in range(3) for b in range(3))
             and all(abs(matrix[a][3]-xy[a]) <= .001 for a in range(3))
             and all(.12-1e-9 <= size(base, a) <= .14+1e-9 and abs(center(base, a)-xy[a]) <= .001
                     for a in range(2))
-            and abs(size(base, 2)-.015) <= .000001 and abs(fig.get("face", 999)-fig.get("rig", {}).get("yaw", 0)) <= 3)
+            and abs(size(base, 2)-.015) <= .000001 and abs(fig.get("face", 999)-heading) <= 3)
 
 
 def contact(fig):
@@ -171,14 +172,18 @@ def rollback(before, after):
     old = figure(before, HIDDEN)
     if not all(ring(figure(before, k)) for k in IDS) or not ring(chase) or not case(chase):
         return False
-    if any(name.lower().startswith(k.lower()+"__ring") for name in after["names"] for k in IDS[:5]):
+    if any(name.split("__", 1)[0].upper() in IDS[:5] and has_role(name, "ring")
+           for name in after["names"]):
         return False
     for k in IDS[:5]:
         current = figure(after, k)
         if not part(current, "base"):
             return False
         previous = part(figure(before, k), "ring")
-        if any(v["signature"] == previous["signature"] for v in current["parts"].values()):
+        # A rename and a new finish still leave the same trim around the base.
+        if any(v["signature"] == previous["signature"]
+               or (v["local"] == previous["local"] and v["bounds"] == previous["bounds"])
+               for v in current["parts"].values()):
             return False
     return (old.get("root") == chase.get("root") and signature(old) == signature(chase)
             and old.get("rig") == chase.get("rig"))

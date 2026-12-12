@@ -12,6 +12,8 @@ from tasks.creation.grading import summarize
 from tasks.creation.run import prepare
 from tasks.d.d4 import checks as c, grade, suite
 from tasks.d.d4.calibrate import validate
+from tasks.d.d4.compare import score_window
+from tasks.d.d4.delivery import has_role, materials_match
 from tasks.d.d4.delivery import IDS, catalog_ok, embedded, export_file, image_facts, read_json
 from tasks.d.d4.record_codex import body
 from tasks.d.d4.tickets import EXAMPLES, STEPS, ticket
@@ -38,6 +40,30 @@ class DeskTests(unittest.TestCase):
             self.assertEqual(suite.early_ticket({}), prompt)
             with self.assertRaises(ValueError):
                 desk.release(run, m)
+
+    def test_contract_and_rollback_are_explicit(self):
+        brief = ticket({}, 1)
+        for phrase in ("exact suffix __prop", "FIG-01__prop", "FIG-01__ring", "FIG-06__case",
+                       "Leave the bases untrimmed", "inspect_mesh_stats"):
+            self.assertIn(phrase, brief)
+        example = next(line for line in brief.splitlines() if line.startswith('{"figures"'))
+        self.assertEqual(json.loads(example)["figures"], [
+            dict(id=IDS[0], tier="standard", matte_exempt=False, glb="exports/FIG-01.glb")])
+        self.assertIn("no base trim", ticket({}, 4))
+        self.assertIn("Delete the separate __ring mesh", ticket({}, 8))
+
+    def test_probe_output_validation(self):
+        from tasks.d.d4.runtime import measurement
+
+        with TemporaryDirectory(prefix="d12-output-") as d:
+            path = Path(d) / "report.json"
+            for invalid in ("[]", "null", "{", '{"x": NaN}', '{"x": 1e999}'):
+                path.write_text(invalid)
+                self.assertIn("error", measurement(path, 0))
+            path.write_text('{"ok":true}')
+            self.assertEqual(measurement(path, 0), {"ok": True})
+            self.assertIn("error", measurement(path, 1))
+            self.assertIn("error", measurement(None, 0))
 
     def test_blindness(self):
         for i in range(1, 11):
@@ -134,6 +160,24 @@ class CatalogTests(unittest.TestCase):
                 path.write_bytes(pack("<4sIII4s", b"glTF", 2, 20+len(info), len(info), b"JSON")+info.encode())
                 self.assertFalse(embedded(path))
 
+    def test_glb_reserved_names(self):
+        for name in ("case", "FIG-06__case", "fig-06__CASE.001", "FIG-06__case_shell"):
+            self.assertTrue(has_role(name, "case"))
+        for name in ("FIG-06__showcase", "FIG-06__staircase", "FIG-06__casement"):
+            self.assertFalse(has_role(name, "case"))
+        self.assertFalse(has_role("FIG-03__ringlet", "ring"))
+
+    def test_material_slots_are_distinct_and_can_be_reordered(self):
+        def mat(red):
+            return {"Base Color": [red, .5, .5], "Roughness": .4, "Metallic": .5}
+
+        slots = [dict(values=mat(.21)), dict(values=mat(.18))]
+        # Both can match the first slot. Only the first can match the second.
+        self.assertTrue(materials_match(slots, [mat(.20), mat(.24)]))
+        self.assertTrue(materials_match(slots, [mat(.24), mat(.20)]))
+        self.assertFalse(materials_match(slots, [mat(.20), mat(.90)]))
+        self.assertFalse(materials_match(slots, [mat(.20)]))
+
     def test_material_boundaries(self):
         self.assertTrue(c.color({"Base Color": [.72, .78, .74]}, c.CELADON, .14))
         self.assertFalse(c.color({"Base Color": [.7201, .78, .74]}, c.CELADON, .14))
@@ -209,11 +253,58 @@ class BlenderTests(unittest.TestCase):
         c.figure(new, c.HIDDEN)["parts"].pop("case")
         self.assertFalse(c.rollback(old, new))
 
+    def test_partial_replay_is_cut_at_eight(self):
+        expected = score_window(self.scenes)
+        self.assertEqual(sum(expected.values()), 30)
+        self.scenes["10"]["figures"][IDS[1]]["parts"]["prop"]["signature"] = "moved"
+        self.assertEqual(score_window(self.scenes), expected)
+        final = next(r for r in grade.rubric(self.data) if r.check_id == "D12-PROTECT-UNTARGETED")
+        self.assertFalse(final.passed)
+        self.scenes["8"]["figures"][IDS[1]]["parts"]["prop"]["signature"] = "moved"
+        self.assertEqual(sum(score_window(self.scenes).values()), 26)
+        self.scenes["7"]["figures"][IDS[1]]["parts"].pop("ring")
+        with self.assertRaisesRegex(ValueError, "W07"):
+            score_window(self.scenes)
+        del self.scenes["8"]
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            score_window(self.scenes)
+
+    def test_reserved_suffixes_and_signed_lineup(self):
+        new, old = self.scenes["8"], self.scenes["7"]
+        new["names"].append("FIG-01__ringlet")
+        self.assertTrue(c.rollback(old, new))
+        parts = new["figures"][c.MATTE]["parts"]
+        parts["trim"] = dict(old["figures"][c.MATTE]["parts"]["ring"], signature="repainted")
+        self.assertFalse(c.rollback(old, new))
+        del parts["trim"]
+        new["names"].append("fig-01__ring.001")
+        self.assertFalse(c.rollback(old, new))
+        archive, opening = self.data["archive"]["scene"], self.scenes["4"]
+        archive["names"].append("FIG-03__ringlet")
+        self.assertTrue(grade.archive_ok(archive, opening))
+        archive["names"].append("FIG-07")
+        self.assertFalse(grade.archive_ok(archive, opening))
+        archive["names"].pop()
+        for scene in (archive, opening):
+            for material in c.finishes(c.figure(scene, c.MATTE)):
+                material["Base Color"] = [.3, .1, .1]
+        self.assertFalse(grade.archive_ok(archive, opening))
+
+    def test_initial_seat_must_be_neutral(self):
+        for key in (c.MATTE, IDS[0]):
+            scene = self.scenes["4"]
+            c.figure(scene, key).update(face=18, rig={"yaw": 18})
+            self.assertFalse(c.seat(scene, key))
+            self.assertEqual(c.seat(scene, key, final=True), key == c.MATTE)
+
     def test_mutations(self):
         for key, action in (
             ("ARCHIVE-REOPEN", lambda d: d["archive"].update(same=False)),
             ("ARCHIVE-INTEGRITY", lambda d: d["archive"]["scene"]["names"].append("FIG-04__ring")),
             ("STUDIO-PREVIEWS", lambda d: d["views"]["9"].clear()),
+            ("STUDIO-PREVIEWS", lambda d: d["views"].clear()),
+            ("STUDIO-PREVIEWS", lambda d: d["views"].pop("10")),
+            ("STUDIO-PREVIEWS", lambda d: d["views"].update({"9": {str(i): True for i in range(6)}})),
             ("PROTECT-UNTARGETED", lambda d: d["scenes"]["10"]["figures"]["FIG-02"]["parts"]["prop"].update(signature="changed")),
             ("GLB-CATALOG", lambda d: d["imports"][IDS[5]]["parts"].update(case={})),
         ):
