@@ -61,3 +61,26 @@ class VersionReview(unittest.TestCase):
                         int(not exists and frames == 0 and reason == "Fault: rejected init"),
                     )
                 self.assertEqual(initial, desk.tree_hash(p))
+
+
+class IndependentDiagnostic(unittest.TestCase):
+    def test_only_rejected_initialization_can_fall_back(self):
+        from .. import performance
+        from unittest.mock import Mock
+
+        for enabled, reason, fallback in [
+            (False, "rejected init", False),
+            (True, "rejected init", True),
+            (True, "rejected load_stage", False),
+            (True, "response timeout", False),
+        ]:
+            client = Mock()
+            state = {"ruleset": "classic"}
+            client.start.side_effect = [generations.eval_driver.Fault(reason), state]
+            if fallback:
+                self.assertEqual(performance.start_diagnostic(client, enabled), state)
+                client.start.assert_called_with(ruleset="classic")
+            else:
+                with self.assertRaises(generations.eval_driver.Fault):
+                    performance.start_diagnostic(client, enabled)
+            self.assertEqual(client.start.call_count, 1 + int(fallback))

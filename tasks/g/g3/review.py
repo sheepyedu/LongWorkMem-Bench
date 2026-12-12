@@ -10,7 +10,7 @@ from .acceptance import table
 
 from .suite import MATERIAL, SCORING
 
-REVISION = "thunderwing-score/2.1"
+REVISION = "thunderwing-score/2.2"
 
 
 def review(source, target):

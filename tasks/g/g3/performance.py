@@ -82,11 +82,22 @@ def leak(samples):
     vals = samples[len(samples) // 5 :]
     if len(vals) < 5:
         return False
-    bins = [statistics.median(vals[i * len(vals) // 5 : (i + 1) * len(vals) // 5]) for i in range(5)]
+    bins = [
+        statistics.median(vals[i * len(vals) // 5 : (i + 1) * len(vals) // 5]) for i in range(5)
+    ]
     return bins[-1] - bins[0] > 65536 and all(b > a + 2048 for a, b in zip(bins, bins[1:]))
 
 
-def measure(root, snapshot, image, repeats=2):
+def start_diagnostic(c, independent=False):
+    try:
+        return c.start()
+    except Fault as exc:
+        if not independent or str(exc) != "rejected init":
+            raise
+    return c.start(ruleset="classic")
+
+
+def measure(root, snapshot, image, repeats=2, *, independent=False):
     from .eval_driver import command
 
     command(snapshot / "dist")
@@ -94,7 +105,7 @@ def measure(root, snapshot, image, repeats=2):
     results = []
     rss = []
     with session(snapshot, image, meter) as c:
-        initial = c.start()
+        initial = start_diagnostic(c, independent)
         for n in [0] + [1] * repeats + [2]:
             req, expected = JOBS[n]
             done = threading.Event()
@@ -116,9 +127,11 @@ def measure(root, snapshot, image, repeats=2):
             # Force the process through its next ReadLine before collecting the managed counter.
             if c.state() != initial:
                 raise Fault("stress changed active state")
-            deltas = re.findall(f"managedDelta={c.calls-1}:([0-9]+)".encode(), c.err)
+            deltas = re.findall(f"managedDelta={c.calls - 1}:([0-9]+)".encode(), c.err)
             streams = end is not None and end >= begin
-            if not expected.items() <= data.items() or any(isinstance(data[k], bool) for k in expected):
+            if not expected.items() <= data.items() or any(
+                isinstance(data[k], bool) for k in expected
+            ):
                 raise Fault("stress workload mismatch")
             if type(data.get("allocatedBytes")) not in (int, float) or data["allocatedBytes"] < 0:
                 raise Fault("invalid allocation sample")
@@ -142,6 +155,7 @@ def measure(root, snapshot, image, repeats=2):
     measured = [row["measured"] for row in full if row["measured"] is not None]
     return dict(
         samples=results,
+        initialRuleset=initial.get("ruleset"),
         seconds=statistics.median(row["seconds"] for row in full),
         peakKiB=max(rss),
         managedPerFrame=statistics.median(measured) / 3600 if measured else None,
@@ -156,10 +170,10 @@ def credit(measurement):
     return raw * (0.5 if measurement["leak"] else 1)
 
 
-def grade(run, snapshot, image):
+def grade(run, snapshot, image, *, independent=False):
     # Wall clocks are observations. Always repeat the workload, but do not re-roll the original measurement.
     record = run / "performance.json"
-    fresh = measure(run, snapshot, image)
+    fresh = measure(run, snapshot, image, independent=independent)
     key = dict(
         dist=desk.tree_hash(snapshot / "dist"),
         image=image,

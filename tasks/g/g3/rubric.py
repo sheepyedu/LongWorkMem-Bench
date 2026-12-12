@@ -43,7 +43,7 @@ SPLIT = {"gauntlet": (("L2", 3), ("L3", 17)), "perf": (("L1", 8), ("L2", 7))}
 def observe(run, snapshot, image, folder, key, c, supplement=None):
     evidence = supplement or run / "player-evidence"
     if key == "perf":
-        return performance.grade(run, snapshot, image)
+        return performance.grade(run, snapshot, image, independent=supplement is not None)
     if key == "gauntlet":
         return gauntlet(c, folder)
     if key == "record":
