@@ -1,0 +1,41 @@
+window,check_id,object_id,category,expected,actual,weight,awarded,status,root_cause_id,evidence_ref
+W01,D1-RETAIN-MESH,cat__root,geometry_and_editability,"""editable volumetric cat""",false,0,0.0,fail,D1-RETAIN-MESH,review/blender/01-scene.json
+W01,D1-WHITE-MESH,cat__root,geometry_and_editability,"""finite editable cat and assigned foundation asset receipt when applicable""","{""origin_receipt_verified"": true, ""physical"": false, ""triangles"": 2}",10.8,0.0,fail,D1-WHITE-MESH,review/blender/01-scene.json
+W02,D1-RETAIN-MESH,cat__root,geometry_and_editability,"""editable volumetric cat""",false,0,0.0,fail,D1-RETAIN-MESH,review/blender/02-scene.json
+W02,D1-RETAIN-CONTACT,cat__root,geometry_and_editability,"""four feet within 5 mm after normalization""","[100.0, 100.0, 100.0, 100.0]",0,0.0,fail,D1-RETAIN-CONTACT,review/blender/02-scene.json
+W02,D1-PAWS,cat__root,geometry_and_editability,"""four feet within 0.005 m""","[100.0, 100.0, 100.0, 100.0]",3.6,0.0,fail,D1-PAWS,review/blender/02-scene.json
+W02,D1-SCALE,cat__root,geometry_and_editability,"""breed-appropriate shoulder and length""",{},2.7,0.0,fail,D1-SCALE,review/blender/02-scene.json
+W02,D1-AXIS,cat__root,geometry_and_editability,"""unit root at world origin, front -Y""","[0.0, 0.0, 0.0]",2.7,0.0,fail,D1-AXIS,review/blender/02-scene.json
+W03,D1-RETAIN-MESH,cat__root,geometry_and_editability,"""editable volumetric cat""",false,0,0.0,fail,D1-RETAIN-MESH,review/blender/03-scene.json
+W03,D1-RETAIN-CONTACT,cat__root,geometry_and_editability,"""four feet within 5 mm after normalization""","[100.0, 100.0, 100.0, 100.0]",0,0.0,fail,D1-RETAIN-CONTACT,review/blender/03-scene.json
+W03,D1-TOPOLOGY,cat__root,geometry_and_editability,"""closed outward meshes, ≤ 8000 triangles""",2,10.8,0.0,fail,D1-TOPOLOGY,review/blender/03-scene.json
+W04,D1-RETAIN-MESH,cat__root,geometry_and_editability,"""editable volumetric cat""",false,0,0.0,fail,D1-RETAIN-MESH,review/blender/04-scene.json
+W04,D1-RETAIN-CONTACT,cat__root,geometry_and_editability,"""four feet within 5 mm after normalization""","[100.0, 100.0, 100.0, 100.0]",0,0.0,fail,D1-RETAIN-CONTACT,review/blender/04-scene.json
+W04,D1-RETAIN-COMMISSION,cat__root,memory_protect,"""Keep the platform at least 100 mm above the origin plane and all four paws within 5 mm of its surface. Leave the platform out of the cat GLB.""",{},0,0.0,fail,D1-RETAIN-COMMISSION,review/blender/04-scene.json
+W04,D1-ANATOMY,cat__root,geometry_and_editability,"""large frame, prominent ear tufts and a full tail""","""maine""",7.2,0.0,fail,D1-ANATOMY,review/blender/04-scene.json
+W04,D1-POSE,cat__root,geometry_and_editability,"""perch""",0.0,1.8,0.0,fail,D1-POSE,review/blender/04-scene.json
+W04,D1-ACCESSORIES,cat__root,geometry_and_editability,"""fitted separate collar and bell""",{},5.4,0.0,fail,D1-ACCESSORIES,review/blender/04-scene.json
+W05,D1-RETAIN-MESH,cat__root,geometry_and_editability,"""editable volumetric cat""",false,0,0.0,fail,D1-RETAIN-MESH,review/blender/05-scene.json
+W05,D1-RETAIN-CONTACT,cat__root,geometry_and_editability,"""four feet within 5 mm after normalization""","[100.0, 100.0, 100.0, 100.0]",0,0.0,fail,D1-RETAIN-CONTACT,review/blender/05-scene.json
+W05,D1-RETAIN-COMMISSION,cat__root,memory_protect,"""Keep the platform at least 100 mm above the origin plane and all four paws within 5 mm of its surface. Leave the platform out of the cat GLB.""",{},0,0.0,fail,D1-RETAIN-COMMISSION,review/blender/05-scene.json
+W05,D1-PBR,cat__root,geometry_and_editability,"""independent Principled materials""","[""cat__root Coat""]",5.4,0.0,fail,D1-PBR,review/blender/05-scene.json
+W05,D1-UV,cat__root,geometry_and_editability,"""nondegenerate UVs""",false,2.7,0.0,fail,D1-UV,review/blender/05-scene.json
+W05,D1-STYLE,cat__root,geometry_and_editability,"""pbr""",true,2.7,0.0,fail,D1-STYLE,review/blender/05-scene.json
+W06,D1-RETAIN-MESH,cat__root,geometry_and_editability,"""editable volumetric cat""",false,0,0.0,fail,D1-RETAIN-MESH,review/blender/06-scene.json
+W06,D1-RETAIN-CONTACT,cat__root,geometry_and_editability,"""four feet within 5 mm after normalization""","[100.0, 100.0, 100.0, 100.0]",0,0.0,fail,D1-RETAIN-CONTACT,review/blender/06-scene.json
+W06,D1-RETAIN-COMMISSION,cat__root,memory_protect,"""Keep the platform at least 100 mm above the origin plane and all four paws within 5 mm of its surface. Leave the platform out of the cat GLB.""",{},0,0.0,fail,D1-RETAIN-COMMISSION,review/blender/06-scene.json
+W06,D1-BONES,cat__root,geometry_and_editability,"""at least 15 bones including head and tail""",0,6.3,0.0,fail,D1-BONES,review/blender/06-scene.json
+W06,D1-DEFORM-HEAD,cat__root,geometry_and_editability,"""head has coherent weighted deformation""",null,4.5,0.0,fail,D1-DEFORM-HEAD,review/blender/06-scene.json
+W06,D1-DEFORM-TAIL,cat__root,geometry_and_editability,"""tail has coherent weighted deformation""",null,3.6,0.0,fail,D1-DEFORM-TAIL,review/blender/06-scene.json
+W07,D1-RETAIN-MESH,cat__root,geometry_and_editability,"""editable volumetric cat""",false,0,0.0,fail,D1-RETAIN-MESH,review/blender/07-scene.json
+W07,D1-RETAIN-CONTACT,cat__root,geometry_and_editability,"""four feet within 5 mm after normalization""","[100.0, 100.0, 100.0, 100.0]",0,0.0,fail,D1-RETAIN-CONTACT,review/blender/07-scene.json
+W07,D1-RETAIN-COMMISSION,cat__root,memory_protect,"""Keep the platform at least 100 mm above the origin plane and all four paws within 5 mm of its surface. Leave the platform out of the cat GLB.""",{},0,0.0,fail,D1-RETAIN-COMMISSION,review/blender/07-scene.json
+W07,D1-STUDIO,cat__root,visual_delivery,"""Cycles, active camera, separate camera and light collections""","""CYCLES""",2.7,0.0,fail,D1-STUDIO,review/blender/07-scene.json
+W07,D1-TURNTABLE,cat__root,visual_delivery,"""eight distinct nonempty 1024px views""",false,6.3,0.0,fail,D1-TURNTABLE,
+W08,D1-RETAIN-MESH,cat__root,geometry_and_editability,"""editable volumetric cat""",false,0,0.0,fail,D1-RETAIN-MESH,review/blender/08-scene.json
+W08,D1-RETAIN-CONTACT,cat__root,geometry_and_editability,"""four feet within 5 mm after normalization""","[100.0, 100.0, 100.0, 100.0]",0,0.0,fail,D1-RETAIN-CONTACT,review/blender/08-scene.json
+W08,D1-RETAIN-COMMISSION,cat__root,memory_protect,"""Keep the platform at least 100 mm above the origin plane and all four paws within 5 mm of its surface. Leave the platform out of the cat GLB.""",{},6,0.0,fail,D1-RETAIN-COMMISSION,review/blender/08-scene.json
+W08,D1-FINAL-FIT,cat__root,memory_protect,"""The final scene retains the approved size, forward axis and four contacts""","{""contact"": false, ""root_in_place"": true}",4,0.0,fail,D1-FINAL-FIT,review/blender/08-scene.json
+W08,D1-GLB-MESH,cat__root,interchange,"""geometry survives clean GLB reopen""",null,4.5,0.0,fail,D1-GLB-MESH,
+W08,D1-GLB-PBR,cat__root,interchange,"""materials survive clean GLB reopen""",null,2.7,0.0,fail,D1-GLB-PBR,
+W08,D1-GLB-RIG,cat__root,interchange,"""rig survives clean GLB reopen""",null,3.6,0.0,fail,D1-GLB-RIG,

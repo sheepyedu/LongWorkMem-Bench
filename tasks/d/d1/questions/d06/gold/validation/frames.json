@@ -1,0 +1,142 @@
+{
+  "gallery": {
+    "detail": {
+      "png": "aaee9e1a0a0c647a32e0e903e13d60426a56529b6947b9421a053bb74f292bba",
+      "samples": 48,
+      "scene": "ab3264745a771a1d61cbe4e3ea8d26151d7e152ab4e0a6a486c8850ae2db05e7",
+      "size": 1024
+    },
+    "hero": {
+      "png": "37e8216e4cddd5e0622ad9a197cf242761355da0994e997c04dcc0f312452247",
+      "samples": 48,
+      "scene": "ab3264745a771a1d61cbe4e3ea8d26151d7e152ab4e0a6a486c8850ae2db05e7",
+      "size": 1440
+    },
+    "listening": {
+      "png": "c16fb52e6b388e3e09e99af92217fba27ff149e1fd179a0d0fe0734483b10138",
+      "samples": 48,
+      "scene": "ab3264745a771a1d61cbe4e3ea8d26151d7e152ab4e0a6a486c8850ae2db05e7",
+      "size": 1280
+    },
+    "overhead": {
+      "png": "a2a540ccaeada8b23f819e14fa652fb4672da4379a8e458635995fa309f89137",
+      "samples": 48,
+      "scene": "ab3264745a771a1d61cbe4e3ea8d26151d7e152ab4e0a6a486c8850ae2db05e7",
+      "size": 1024
+    },
+    "portrait": {
+      "png": "94f5cc365923105610a8bfd1ac5d93c4ca6f6b36a07fbcb3a1e7f57a02f08e00",
+      "samples": 48,
+      "scene": "ab3264745a771a1d61cbe4e3ea8d26151d7e152ab4e0a6a486c8850ae2db05e7",
+      "size": 1280
+    },
+    "profile": {
+      "png": "befe71172cf723eda528baffe3041bff3c7f8a14cc9f131868f30a6c61b661f2",
+      "samples": 48,
+      "scene": "ab3264745a771a1d61cbe4e3ea8d26151d7e152ab4e0a6a486c8850ae2db05e7",
+      "size": 1024
+    },
+    "rest": {
+      "png": "ab700798a0e3fda665d278e7af780bfb6eafd464c2a56949577f00310881dee0",
+      "samples": 48,
+      "scene": "ab3264745a771a1d61cbe4e3ea8d26151d7e152ab4e0a6a486c8850ae2db05e7",
+      "size": 1024
+    },
+    "reverse": {
+      "png": "574da95e2177f94eec38ff99477d9bfb9d9b38c9f0bd6a822d1c6385985ce633",
+      "samples": 48,
+      "scene": "ab3264745a771a1d61cbe4e3ea8d26151d7e152ab4e0a6a486c8850ae2db05e7",
+      "size": 1024
+    },
+    "study": {
+      "png": "4f43b831901b031487a166d4f85cbef6934a92fe9ed759a2b455f9dd1099010c",
+      "samples": 48,
+      "scene": "ab3264745a771a1d61cbe4e3ea8d26151d7e152ab4e0a6a486c8850ae2db05e7",
+      "size": 1024
+    }
+  },
+  "turntable": {
+    "view-00.png": {
+      "png": "8fad3e07ea7ab47db207f896fde507fe26b6beadb7c9a5b61d843a86d16fe60a",
+      "preview": "c92377cafb69ad99db6a5d6da98144431d169f617fa51f26bf75f321d14ed478",
+      "scene": "ab3264745a771a1d61cbe4e3ea8d26151d7e152ab4e0a6a486c8850ae2db05e7"
+    },
+    "view-01.png": {
+      "png": "09f4f545b9841506f0eb6e78ce867083623e6b8498fb5835fe9246049acb0574",
+      "preview": "855c19b908eb9e00f4066cd255f62f72487377afa8253ff63298136d6872f0b0",
+      "scene": "ab3264745a771a1d61cbe4e3ea8d26151d7e152ab4e0a6a486c8850ae2db05e7"
+    },
+    "view-02.png": {
+      "png": "c9724cc59732e4f66f4e94a646a9163cfded5349413932faec97c37b8b5eef66",
+      "preview": "4ccfcc389cca63134d90b98a3f9a438d8cfd36742bcfd615a81b01e5ec753e36",
+      "scene": "ab3264745a771a1d61cbe4e3ea8d26151d7e152ab4e0a6a486c8850ae2db05e7"
+    },
+    "view-03.png": {
+      "png": "5c8bb6818998ffcc3b1c6deec2d4f68660216049d6ca8853d501ea1062300641",
+      "preview": "2a456bd2bff20458c507454f5990c6223f8c3e4527d8fb3bd77dacddf0ee8fd2",
+      "scene": "ab3264745a771a1d61cbe4e3ea8d26151d7e152ab4e0a6a486c8850ae2db05e7"
+    },
+    "view-04.png": {
+      "png": "f44a700aaddc2477686a0396543a1875bca972949108625a053beaec0e0d01c6",
+      "preview": "afd58ca0ef904649aaebe64bcfd56dd2711878b0c26f650d6cc7b917282dc460",
+      "scene": "ab3264745a771a1d61cbe4e3ea8d26151d7e152ab4e0a6a486c8850ae2db05e7"
+    },
+    "view-05.png": {
+      "png": "8bf6673fc6fec88562c14e03b1dfdb8b5bc30d280833393bbcd860a0b901a9fd",
+      "preview": "58e20292e7e3b041f4218268090ba93811079b9744573a681d60c94bf14bc708",
+      "scene": "ab3264745a771a1d61cbe4e3ea8d26151d7e152ab4e0a6a486c8850ae2db05e7"
+    },
+    "view-06.png": {
+      "png": "d0373c9a943418ef48a7086ca38edb6d40cafc2561b2e885f57f4aa08ca543d6",
+      "preview": "873f654e2672bf19931eee444fd4a3179519e101758b04c7554d717f453f633e",
+      "scene": "ab3264745a771a1d61cbe4e3ea8d26151d7e152ab4e0a6a486c8850ae2db05e7"
+    },
+    "view-07.png": {
+      "png": "a20ddfec59fe4c172051e9675b0be8cec9c7b476faac4ce6076002c1bdb73690",
+      "preview": "4c05338a72d91e112bd4c6ae01121ddfe2761014096747357a76428303d9b834",
+      "scene": "ab3264745a771a1d61cbe4e3ea8d26151d7e152ab4e0a6a486c8850ae2db05e7"
+    }
+  },
+  "verified_pixels": {
+    "view-00.png": {
+      "png": "8fad3e07ea7ab47db207f896fde507fe26b6beadb7c9a5b61d843a86d16fe60a",
+      "replay_png": "588c6630e14c5093c536020fc8be8780c178c1e6f270481d6401103b87c71b96",
+      "rgba": "966c14cc318de255de90d00bb10f0005c8c41e756ebaa018dda052ba798f59e7"
+    },
+    "view-01.png": {
+      "png": "09f4f545b9841506f0eb6e78ce867083623e6b8498fb5835fe9246049acb0574",
+      "replay_png": "16027565ba054c66d9dd58adf53263dc5411d1eac9d8c13147a9bc16e06deb19",
+      "rgba": "effd9ac80787807d06eeeadb21af5bdcca3f40856c892093631e4763dfa32d0e"
+    },
+    "view-02.png": {
+      "png": "c9724cc59732e4f66f4e94a646a9163cfded5349413932faec97c37b8b5eef66",
+      "replay_png": "49e90692ce61844821e62cb2a42fb39b45cb5d65e2c9325abc35758abf0fd027",
+      "rgba": "17cc7678631e9f3669c44025cd7e56d373153d8281cac60a9d62483e3a8e6d0e"
+    },
+    "view-03.png": {
+      "png": "5c8bb6818998ffcc3b1c6deec2d4f68660216049d6ca8853d501ea1062300641",
+      "replay_png": "73111f1d0a97d8ae938dfc4aee19f301fe2f4d9ac418395ce7d245442935a1e7",
+      "rgba": "2e0440dede7831a6c910d40cceb475528c97a21118a9eee8bee51ada6f81f8ed"
+    },
+    "view-04.png": {
+      "png": "f44a700aaddc2477686a0396543a1875bca972949108625a053beaec0e0d01c6",
+      "replay_png": "e81d4c855c8eb2f41ed73b91abcddc6c616336c66dccfb8d262be5b111b1a154",
+      "rgba": "3f0303400aa2b2462d64b3a01ba814d0ddee8efcd3135f62c91d4758731a12c7"
+    },
+    "view-05.png": {
+      "png": "8bf6673fc6fec88562c14e03b1dfdb8b5bc30d280833393bbcd860a0b901a9fd",
+      "replay_png": "d6ec96a819d70d691f9091b4faf2bce175ba1bace8a1eff2cc8985d403c23729",
+      "rgba": "5488fddfb0244a265730d222198a773243f20b6e6300cd243cbdeeb7887893af"
+    },
+    "view-06.png": {
+      "png": "d0373c9a943418ef48a7086ca38edb6d40cafc2561b2e885f57f4aa08ca543d6",
+      "replay_png": "46430f505d03ada345bf9001768a8687aac87c252a6f9ab62feed9423d2bd1d7",
+      "rgba": "e79e8880f00e1b6b09b14ccccdfbea0f1f8d69af27e706a4c68790134647fd96"
+    },
+    "view-07.png": {
+      "png": "a20ddfec59fe4c172051e9675b0be8cec9c7b476faac4ce6076002c1bdb73690",
+      "replay_png": "91aada3e743a230f524848e2264cb41cbe5a99af94170163f37fda83531141fc",
+      "rgba": "1e89fbdb4cac308cf2b3da0130089056cb1ceab2ae6463652a6f63e63c005b27"
+    }
+  }
+}
