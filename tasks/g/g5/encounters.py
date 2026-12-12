@@ -2,6 +2,7 @@
 
 from itertools import product
 from tasks.g.g2.scenario import scaled_quality
+from .observations import play
 from .catalog import CLASSES, WORDS, GEAR
 from .probes import (
     DIFFICULTIES,
@@ -72,7 +73,7 @@ def scenario(c, i, d, p, v):
     violations = []
 
     def check(lock):
-        s = c.state()
+        s = play(c)
         mobs = s.get("enemies") or []
         actual = [s.get("hp"), s.get("mp"), s.get("lock"), mobs[0]["hp"] if mobs else 0, len(mobs)]
         expect = [hp, mp, lock, enemy, int(enemy > 0)]
@@ -196,7 +197,7 @@ def tour(c, cls, seed):
     c.start(cls, lab=False, seed=seed)
     completed = []
     for zone in range(1, 21):
-        s = c.state()
+        s = play(c)
         if s["zone"] != zone or not s["enemies"]:
             break
         start = s["kills"]
@@ -211,7 +212,7 @@ def tour(c, cls, seed):
             if s["hp"] < 500 and any(s["belt"][:2]):
                 c.act(op("drink", column=int(not s["belt"][0])))
             c.step(30, repeat=op("shoot"))
-            s = c.state()
+            s = play(c)
         if s.get("enemies") or s["kills"] <= start or s["hp"] <= 0:
             break
         completed.append(zone)
@@ -226,10 +227,10 @@ def tour(c, cls, seed):
     if len(completed) == 20:
         c.start(cls, lab=False, seed=seed + 92, zone=20, difficulty="Hell", mode="Rush")
         c.act(op("hire", kind="maul"))
-        s = c.state()
+        s = play(c)
         if any(m["boss"] for m in s["enemies"]):
             c.step(600, repeat=op("shoot"))
-            s = c.state()
+            s = play(c)
             boss = bool(s.get("won") and s["kills"] and s["hp"] > 0 and not s["enemies"])
     return dict(rooms=completed, boss=boss, utility=(len(completed) + int(boss)) / 21)
 

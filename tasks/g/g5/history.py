@@ -3,6 +3,7 @@
 from tasks.creation import desk
 from . import eval_driver as driver
 from .catalog import WORDS
+from .observations import inventory, standard
 import shutil
 
 GENERATIONS = (5, 10, 14)
@@ -170,11 +171,10 @@ def verify(c, run, n):
     new = c.state()
     if hash_state(new) != hash_state(old) or new.get("class") != old.get("class"):
         return False
-    for k in ("items", "loot"):
-        if not same_items(old.get(k), new.get(k)):
-            return False
+    if not same_items(inventory(old), inventory(new)) or not same_items(old.get("loot"), new.get("loot")):
+        return False
     if n == 10:
-        if new["mode"] != "Standard" or new["bonus"].get("aura") != 85:
+        if not standard(new) or new["bonus"].get("aura") != 85:
             return False
     c.step()
     return c.state()["tick"] == new["tick"] + int(new["hp"] > 0)

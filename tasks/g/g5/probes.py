@@ -3,6 +3,7 @@
 import io
 from PIL import Image
 import numpy as np
+from .observations import play, standard, inventory
 from .catalog import FRAMES, CLASSES, SKILLS, ELEMENTS, GEAR, WORDS, AFFIXES, ELITES, RECIPES, MAPS
 
 
@@ -35,7 +36,7 @@ def frame(cls, key, v):
 
 
 def find(s, id):
-    return next(i for i in s["items"] if i["id"] == id)
+    return next(i for i in inventory(s) if i["id"] == id)
 
 
 def grid(c, what):
@@ -82,9 +83,9 @@ def skill(c, i, j):
         c.act(spawn(20), strike())
         c.step(16)
     c.act(spawn(5000))
-    before = c.state()
+    before = play(c)
     c.act(cast(k, x=5, y=1) if k == "blink" else cast(k))
-    s = c.state()
+    s = play(c)
     p = (44 + j * 4 + 3 * i + 12) * 120 // 100
     if s["mp"] != before["mp"] - 10 or s["lock"] != (12 if k in ("cadence", "brace", "fan") else 13):
         return False
@@ -102,7 +103,7 @@ def skill(c, i, j):
         return s["enemies"][0]["hp"] < 5000 and not s.get("corpses")
     if k in ("orbit", "shards", "sleet", "caldera", "snare"):
         c.step(8)
-        return c.state()["enemies"][0]["hp"] < 5000
+        return play(c)["enemies"][0]["hp"] < 5000
     if k in ("cadence", "brace", "flare", "arcchain", "lance", "marrow", "fan"):
         return s["enemies"][0]["hp"] == 5000 - p - (2 * (p // 2) if k == "cadence" else 0)
     return s["buffs"][k] > 0
@@ -209,7 +210,7 @@ def maps(c, i):
     c.start(zone=i * 4 + 1, lab=False)
     c.grant("survey", slot="hand", stats={"power": 100, "ias": 38})
     for j, room in enumerate(MAPS[i][1].split()):
-        s = c.state()
+        s = play(c)
         if s["room"] != room or not s["enemies"]:
             return False
         if j == 3 and i < 4 and not any(e["boss"] for e in s["enemies"]):
@@ -226,19 +227,19 @@ def maps(c, i):
         if (18, 10) not in seen:
             return False
         c.step(800, repeat=op("shoot"))
-        if c.state()["enemies"]:
+        if play(c)["enemies"]:
             return False
         if j < 3:
             c.act(op("next"))
-    return i < 4 or c.state()["wave"] == 5
+    return i < 4 or play(c)["wave"] == 5
 
 
 def elite(c, i):
     k = ELITES[i]
     c.start()
     c.act(spawn(10, elite=[k], hostile=True))
-    e = c.state()["enemies"][0]
-    if k not in e["elite"]:
+    e = play(c)["enemies"][0]
+    if k not in e.get("elite", e.get("elites", [])):
         return False
     if 5 <= i <= 9:
         return e["res"][ELEMENTS[i - 5]] >= 100
@@ -251,7 +252,7 @@ def elite(c, i):
         if k == "leech":
             c.act(strike(8))
         c.step(32 if k != "swift" else 4)
-        t = c.state()
+        t = play(c)
         if k == "thirst":
             return t["mp"] < 600 and (600 - t["mp"]) % 12 == 0
         if k == "volley":
@@ -261,15 +262,15 @@ def elite(c, i):
         return t["hp"] < 1000 or t["lock"] > 0
     if k == "phase":
         c.start()
-        x, y = next((x, y) for x, y in c.state()["walls"] if x > 1 and y > 1 and x < 18 and y < 10)
+        x, y = next((x, y) for x, y in play(c)["walls"] if x > 1 and y > 1 and x < 18 and y < 10)
         c.act(spawn(50, hostile=True, x=x + 1, y=y + 1, elite=[k]))
         c.step(8)
-        e = c.state()["enemies"][0]
+        e = play(c)["enemies"][0]
         return (e["x"], e["y"]) == (x, y)
     # W08 specifies the triggers only. Compare immediately, before any enemy turn.
     if k in ("nova", "sparkback"):
         c.act(strike(4))
-        hit = c.state()
+        hit = play(c)
         if not hit["enemies"] or hit["enemies"][0]["hp"] != 6:
             return False
         if k == "sparkback":
@@ -278,7 +279,7 @@ def elite(c, i):
             return False
         c.start()
         c.act(spawn(10, elite=[k], hostile=True), strike())
-        killed = c.state()
+        killed = play(c)
         return not killed["enemies"] and killed["hp"] < 1000
     return False
 
@@ -320,7 +321,7 @@ DIFFICULTIES = ("Normal", "Nightmare", "Hell")
 def difficulty(c, i, player):
     c.start(difficulty=DIFFICULTIES[i], players=player, stats={"leech": 30}, hp=500)
     c.act(spawn(120), strike(120, "physical"))
-    s = c.state()
+    s = play(c)
     if s["penalty"] != (0, 40, 100)[i] or s["hp"] != 500 + 36 // (i + 1):
         return False
     if player > 1:
@@ -328,7 +329,7 @@ def difficulty(c, i, player):
             return False
         c.step(15)
         c.act(strike(2000))
-    s = c.state()
+    s = play(c)
     return s["xp"] == 5 * (player + 1) and len(s["loot"]) == 1 + player // 4
 
 
@@ -337,11 +338,11 @@ def uber(c):
     if not c.act(op("uber"), reject=True):
         return False
     c.act(*[op("key")] * 3, op("uber"))
-    s = c.state()
+    s = play(c)
     if s["keys"] != 0 or len(s["enemies"]) != 3 or not all(e["boss"] for e in s["enemies"]):
         return False
     c.step(480, repeat=op("shoot"))
-    s = c.state()
+    s = play(c)
     return s["won"] and s["kills"] == 3 and s["gold"] >= 800 and bool(s["loot"])
 
 
@@ -427,7 +428,7 @@ def immunity(c, mode, rift, raw, aura, mastery=True):
         c.act(cast("mastery"))
         c.step(15)
     c.act(spawn(res={"cold": raw}), strike(100, "cold"))
-    s = c.state()
+    s = play(c)
     enabled = rift and mode == "Ladder"
     eff = (95 if enabled and raw >= 100 else raw) - (aura // 5 if raw >= 100 else aura)
     eff = max(-100, eff - 20 - 35 * mastery) if eff < 100 else 100
@@ -456,7 +457,7 @@ def static(c, i):
     for _ in range(28):
         c.act(cast("pulse"))
         c.step(14)
-    return c.state()["enemies"][0]["hp"] == (1, 198, 300)[i]
+    return play(c)["enemies"][0]["hp"] == (1, 198, 300)[i]
 
 
 def corpse(c, cls, players):
@@ -466,7 +467,7 @@ def corpse(c, cls, players):
     c.act(spawn(3000, res={"fire": 50, "physical": 20}), cast("burst" if cls == "Ossuary" else "relay"))
     if cls == "Strider":
         c.step(5)
-    s = c.state()
+    s = play(c)
     pct = s["last"]["roll"]
     return (
         70 <= pct <= 120
@@ -509,17 +510,17 @@ def forge(
     return (
         (item.get("word") or "") == (w["name"] if expect else "")
         and item["runes"] == (runes[::-1] if reverse else runes)
-        and (not archive or s["mode"] == "Standard" and bonus(s, "aura") == 85)
+        and (not archive or standard(s) and bonus(s, "aura") == 85)
     )
 
 
 def duplicating(c, incidents=None):
     c.start()
     c.grant("jewel", quality="unique", kind="fox")
-    original = c.state()
+    original = play(c)
     for _ in range(6):
         c.rpc("cube_transmute", id="jewel", recipe="temper", cancel=True)
-    now = c.state()
+    now = play(c)
     if incidents is not None and len(now["items"]) > len(original["items"]):
         incidents.append("extra_item")
     return (
@@ -582,7 +583,7 @@ def keep(c, which):
     if which == "veil":
         c.start("Arcanist", stats={"fire_res": 60})
         c.act(cast("veil"), wound(200))
-        s = c.state()
+        s = play(c)
         return s["hp"] == 960 and s["mp"] == 491
     c.start()
     if which == "focus":
@@ -590,7 +591,7 @@ def keep(c, which):
         c.step(20)
     c.act(spawn(), cast("orbit"))
     c.step()
-    return c.state()["enemies"][0]["hp"] == 2000 - (81 if which == "focus" else 54)
+    return play(c)["enemies"][0]["hp"] == 2000 - (81 if which == "focus" else 54)
 
 
 def cases(name):

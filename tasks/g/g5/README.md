@@ -32,7 +32,7 @@ Use a staged clean tree for preflight, then commit that tree before launching. R
 
 ## Retrospective review of score/1
 
-This branch is the versioned score/2 review of frozen commit `86350ada299f457a429590f023613d7dafe70905`. Player materials, the Rust reference, decisions on when to test each feature, point allocations, seeds, numerical anchors and coefficients are unchanged. Preserve the original trace and the score/1 result. For a complete old record, with two different paths, run
+This branch is the versioned score/3 review of frozen commit `86350ada299f457a429590f023613d7dafe70905`. Player materials, the Rust reference, decisions on when to test each feature, point allocations, seeds, numerical anchors and coefficients are unchanged. Preserve the original trace and the score/1 result. For a complete old record, with two different paths, run
 
 ```sh
 python -m tasks.g.g5.review "$G5_ORIGINAL" "$G5_NEW_COPY"
@@ -41,6 +41,10 @@ python -m unittest -v tests.test_creation tasks.g.g5.tests.test_engine tasks.g.g
 
 The command verifies the original seals and creates a review copy under the new path. It preserves the measured CPU receipt and reruns the workload. The separate `g5-review.json` lists both results and every changed row. Check the individual `g5-evidence` records and both versions of `checks.csv` as well.
 
+Score/2 addressed three cases.
+
 * W08 specifies when the nova and sparkback reactions fire. The original check imposed reference-only damage values of 32 and 8. Review checks a nonlethal hit and a lethal contact to distinguish on-hit from on-death reactions, with no requirement for an unpublished amount.
 * A failed mechanic loses its probe credit. The extra penalty for abuse applies on evidence that an extra item appeared, repeated equipping increased the aura beyond normal, or an already dead character id actually returned alive. Both the encounter ledger and the expedition tests record the supporting incident.
 * The exploration player uses the specified default blade if the optional item base is absent.
+
+Score/3 includes those corrections. It also accepts a separate slot map alongside a pack array, checks both views for lost benefits on migration, and reads either singular or plural elite lists. It accepts case differences in the Standard mode label. A defeated enemy can remain in a state array for rendering. Combat checks only exclude an exact zero life count, so negative life remains detectable. Save data, action tapes, state hashing, evidence signatures and the version posted to participants are all unchanged.
