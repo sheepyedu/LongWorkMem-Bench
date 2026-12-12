@@ -37,6 +37,17 @@ All 200 historical control awards agree. Only the independently timed performanc
 
 The separate [gold executable](../../../tasks/g/g4/gold/) earned **100.00** on its initial container run, a sealed repeat and the host replay. Its 300-unit workload took 0.24 seconds of process CPU at the median. All 48 matrix cases passed. All three commanders passed on each of six maps. The 32,400 archived tick digests agreed on both newly generated and preexisting histories.
 
+## Shared test environment
+
+Two hosted jobs failed while importing the shared D13 adapter in [the upstream run](https://github.com/sheepyedu/LongWorkMem-Bench/actions/runs/49006516157) and [the initial publication run](https://github.com/sheepyedu/LongWorkMem-Bench/actions/runs/49028470131). The game job lacked Pillow and the RuleShift job lacked NumPy. The same shared creation, RuleShift and G4 unit tests passed together in a clean host interpreter with the two dependencies available. The published branch leaves repository-wide workflows unchanged.
+
+```sh
+python3.12 -c 'import PIL, numpy; print(PIL.__version__, numpy.__version__)'
+python3.12 -m unittest tests.test_creation tasks.g.g2.tests.test_ruleshift tasks.g.g4.tests.test_g4 tasks.g.g4.tests.test_release
+```
+
+This check ran 56 tests in addition to the separate full offline acceptance. Some of these tests are included in the earlier counts.
+
 ## Source provenance
 
 The public code commit `d3490b82f79446e7c9e14f53390dc7965eca6450` has the exact file tree of the complete review branch at `85023a4984822e9edfae63ff1df43ee4913f865f`. The [review notes](../../../tasks/g/g4/REVIEW.md) map historical IDs to their archive. The [independent public build receipt](../../../tasks/g/g4/gold/proof/g4-public.json) checks the published referee and executable.

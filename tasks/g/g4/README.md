@@ -8,7 +8,9 @@ Read the [release notes](REVIEW.md) for the changes to the wire contract and sco
 
 ## Running the commission
 
-Use the repository root, Python 3.11, pytest, Pillow, aiohttp, zstandard, .NET SDK 8 and a local Docker daemon. Use the SDK image with manifest digest 1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5. The sealed build context includes an offline archive of Debian Bookworm Python 3.11 and Pillow with their shared libraries (SHA-256 7678e4c06951eeb5d4a8e16b9c80f7c8f347768be170e35b851cc97b176abbb0). Only these optional test utilities, the configuration and Dockerfile enter the context. PNG encoding is BCL-only. On managed PAI use the project Docker adapter to apply no-new-privileges and remove capabilities with setpriv. Use new g4-prefixed local directories on every run.
+Use the repository root, Python 3.11 or 3.12, pytest, Pillow 11.1.0, NumPy, aiohttp, zstandard, .NET SDK 8 and a local Docker daemon. Use the SDK image with manifest digest 1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5. The sealed build context includes an offline archive of Debian Bookworm Python 3.11 and Pillow with their shared libraries (SHA-256 7678e4c06951eeb5d4a8e16b9c80f7c8f347768be170e35b851cc97b176abbb0). Only these optional test utilities, the configuration and Dockerfile enter the context. PNG encoding is BCL-only. On managed PAI use the project Docker adapter to apply no-new-privileges and remove capabilities with setpriv. Use new g4-prefixed local directories on every run.
+
+The host acceptance command imports the shared creation registry, including the D13 sheet and metric modules. Prepare Pillow and NumPy in the host interpreter before running `tests.test_creation`. We verified the shared tests on Python 3.12 with Pillow 11.1.0 and NumPy 2.5.5. These imports do not add any package to the C# game or require network access in the participant container.
 
 ```sh
 # G4 is an absolute, empty run directory. G4_CONTEXT holds the unpacked offline context.
