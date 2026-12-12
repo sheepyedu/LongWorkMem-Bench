@@ -16,6 +16,8 @@ def run_claude(run, turn, gw, session, prompt, client, *, config, context, allow
            "DISABLE_ERROR_REPORTING":"1", "CLAUDE_CODE_DISABLE_AUTO_MEMORY":"1",
            "CLAUDE_CODE_ATTRIBUTION_HEADER":"0", "ENABLE_TOOL_SEARCH":"false",
            "NO_PROXY":"127.0.0.1,localhost", "LANG": "en_US.UTF-8"}
+    if sandbox := os.environ.get("LWM_CLAUDE_SANDBOX"):
+        env["LWM_CLAUDE_SANDBOX"] = sandbox
     if compact_percent is not None:
         if type(compact_percent) is not int or not 1 <= compact_percent <= 100:
             raise ValueError("Expected a compaction percentage from 1 to 100")
