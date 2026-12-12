@@ -55,4 +55,4 @@ if __name__ == "__main__":
             "the engine computes power. For ambiguous wild cards select one of the offered powers."
         )
     transport.TOOLS = TOOLS
-    transport.serve(*args)
+    transport.serve(*args, tools=TOOLS)
