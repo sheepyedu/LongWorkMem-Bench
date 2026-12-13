@@ -20,7 +20,7 @@ python -m tasks.d.d1.questions answer d01 ../data/3d/runs/d01-codex \
   --harness codex --model MODEL --images --checkpoints
 ```
 
-`--checkpoints` 会在每轮封存后写入 `stage-acceptance/WNN.json`。`--images` 让 Codex 能读取 256 像素检查图，正式 1024 像素图仍写入 `work/previews/`。
+`--checkpoints` 会在每轮封存后写入 `stage-acceptance/WNN.json`。`--images` 让 Codex、DSH 和 Claude Code 能读取 256 像素检查图，正式 1024 像素图仍写入 `work/previews/`。
 
 ## 交付约定
 
