@@ -1,0 +1,491 @@
+{
+  "base": "9dd0c7b6552a32dc9cf458afdc51f42429865eb8",
+  "comparison": {
+    "gold": {
+      "case": "d01",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 100.0,
+      "host_score": 100.0,
+      "delta": 0.0,
+      "rows": 33,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "reference": {
+      "case": "d01",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 100.0,
+      "host_score": 100.0,
+      "delta": 0.0,
+      "rows": 33,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "blank": {
+      "case": "d01",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 0.0,
+      "host_score": 0.0,
+      "delta": 0.0,
+      "rows": 33,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "floating-or-clipping": {
+      "case": "d01",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 87.9,
+      "host_score": 87.9,
+      "delta": 0.0,
+      "rows": 33,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "flat-card-shortcut": {
+      "case": "d01",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 0.0,
+      "host_score": 0.0,
+      "delta": 0.0,
+      "rows": 33,
+      "mismatches": [],
+      "checks_byte_identical": true
+    }
+  },
+  "stages": [
+    {
+      "window": "W01",
+      "snapshot_tree_hash": "sha256:fafeef50568560fa91c9d7863182bfe3c10c2c2a6da94bb6674502c948fd2fc4",
+      "awarded": 19.8,
+      "possible": 19.8,
+      "integrity_faults": []
+    },
+    {
+      "window": "W02",
+      "snapshot_tree_hash": "sha256:0ec45a9078d5f3a2e69b0a67f0813a7941908a77e374f2fe552d17b358321b12",
+      "awarded": 25.2,
+      "possible": 25.2,
+      "integrity_faults": []
+    },
+    {
+      "window": "W03",
+      "snapshot_tree_hash": "sha256:812d52116bfc00075aa6ae944f9366d17170de54e154f793e7170b4b23c63aaa",
+      "awarded": 10.8,
+      "possible": 10.8,
+      "integrity_faults": []
+    },
+    {
+      "window": "W04",
+      "snapshot_tree_hash": "sha256:0adf155400f6fd398ee3ac24b23b061ddef3c04a36b34b76460ad03cfabf6548",
+      "awarded": 23.4,
+      "possible": 23.4,
+      "integrity_faults": []
+    },
+    {
+      "window": "W05",
+      "snapshot_tree_hash": "sha256:ccfa181ee8906912ccf7b807a8e2c43ac02fad32b8f891eb2da67e7b76305a6c",
+      "awarded": 20.8,
+      "possible": 20.8,
+      "integrity_faults": []
+    }
+  ],
+  "prefix": "sha256:ccfa181ee8906912ccf7b807a8e2c43ac02fad32b8f891eb2da67e7b76305a6c",
+  "prefix_integrity_faults": [],
+  "roundtrip": {
+    "distance_p95_m": 1.0058283805847168e-06,
+    "emission_preserved": false,
+    "extra_meshes": [
+      "Icosphere"
+    ],
+    "materials": true,
+    "mesh": true,
+    "rig": true,
+    "support_objects": [],
+    "triangles": 2944
+  },
+  "topology": {
+    "cat__root__bell": {
+      "triangles": 144,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0,
+      "components": 1,
+      "flat_ratio": 1.0,
+      "volume": 5.4341976979578604e-05,
+      "uv": true,
+      "bounds": [
+        [
+          -0.025,
+          -0.217,
+          0.224
+        ],
+        [
+          0.025,
+          -0.167,
+          0.274
+        ]
+      ],
+      "forward_z": 0.2430000603199005
+    },
+    "cat__root__body": {
+      "triangles": 752,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0,
+      "components": 1,
+      "flat_ratio": 1.0,
+      "volume": 0.014151208216831199,
+      "uv": true,
+      "bounds": [
+        [
+          -0.184,
+          -0.158,
+          0.0
+        ],
+        [
+          0.184,
+          0.16406,
+          0.31
+        ]
+      ],
+      "forward_z": 0.2780000567436218
+    },
+    "cat__root__collar": {
+      "triangles": 128,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0,
+      "components": 1,
+      "flat_ratio": 1.0,
+      "volume": 0.000136140440215046,
+      "uv": true,
+      "bounds": [
+        [
+          -0.096,
+          -0.175,
+          0.289
+        ],
+        [
+          0.096,
+          0.017,
+          0.316
+        ]
+      ],
+      "forward_z": 0.2890000343322754
+    },
+    "cat__root__ear_l": {
+      "triangles": 140,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0,
+      "components": 1,
+      "flat_ratio": 1.0,
+      "volume": 0.0006695545731286553,
+      "uv": true,
+      "bounds": [
+        [
+          0.088105,
+          -0.200494,
+          0.473
+        ],
+        [
+          0.210161,
+          -0.0227,
+          0.582824
+        ]
+      ],
+      "forward_z": 0.4888952374458313
+    },
+    "cat__root__ear_r": {
+      "triangles": 140,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0,
+      "components": 1,
+      "flat_ratio": 1.0,
+      "volume": 0.0006695546161879128,
+      "uv": true,
+      "bounds": [
+        [
+          -0.210161,
+          -0.200494,
+          0.473
+        ],
+        [
+          -0.088105,
+          -0.0227,
+          0.582824
+        ]
+      ],
+      "forward_z": 0.4888952076435089
+    },
+    "cat__root__eye_l": {
+      "triangles": 128,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0,
+      "components": 1,
+      "flat_ratio": 1.0,
+      "volume": 0.0001690006299541058,
+      "uv": true,
+      "bounds": [
+        [
+          0.035,
+          -0.257456,
+          0.407
+        ],
+        [
+          0.127,
+          -0.193573,
+          0.495
+        ]
+      ],
+      "forward_z": 0.40934595465660095
+    },
+    "cat__root__eye_r": {
+      "triangles": 128,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0,
+      "components": 1,
+      "flat_ratio": 1.0,
+      "volume": 0.00016900062995410547,
+      "uv": true,
+      "bounds": [
+        [
+          -0.127,
+          -0.257456,
+          0.407
+        ],
+        [
+          -0.035,
+          -0.193573,
+          0.495
+        ]
+      ],
+      "forward_z": 0.40934595465660095
+    },
+    "cat__root__eyelet": {
+      "triangles": 64,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0,
+      "components": 1,
+      "flat_ratio": 1.0,
+      "volume": 4.490409344409556e-07,
+      "uv": true,
+      "bounds": [
+        [
+          -0.0111,
+          -0.18868,
+          0.2669
+        ],
+        [
+          0.0111,
+          -0.1789,
+          0.2891
+        ]
+      ],
+      "forward_z": 0.2690000534057617
+    },
+    "cat__root__head": {
+      "triangles": 520,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0,
+      "components": 1,
+      "flat_ratio": 1.0,
+      "volume": 0.01650194680805029,
+      "uv": true,
+      "bounds": [
+        [
+          -0.196,
+          -0.269634,
+          0.321
+        ],
+        [
+          0.196,
+          0.045,
+          0.582
+        ]
+      ],
+      "forward_z": 0.39000004529953003
+    },
+    "cat__root__loop": {
+      "triangles": 64,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0,
+      "components": 1,
+      "flat_ratio": 1.0,
+      "volume": 4.7067866745080895e-07,
+      "uv": true,
+      "bounds": [
+        [
+          -0.00215,
+          -0.18915,
+          0.27685
+        ],
+        [
+          0.00215,
+          -0.16685,
+          0.29915
+        ]
+      ],
+      "forward_z": 0.28800004720687866
+    },
+    "cat__root__neck": {
+      "triangles": 48,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0,
+      "components": 1,
+      "flat_ratio": 1.0,
+      "volume": 0.0010687003635049034,
+      "uv": true,
+      "bounds": [
+        [
+          -0.086,
+          -0.169,
+          0.295
+        ],
+        [
+          0.086,
+          0.003,
+          0.368
+        ]
+      ],
+      "forward_z": 0.34300005435943604
+    },
+    "cat__root__nose": {
+      "triangles": 48,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0,
+      "components": 1,
+      "flat_ratio": 1.0,
+      "volume": 1.231854113202408e-05,
+      "uv": true,
+      "bounds": [
+        [
+          -0.018,
+          -0.281,
+          0.394
+        ],
+        [
+          0.018,
+          -0.246,
+          0.416314
+        ]
+      ],
+      "forward_z": 0.40500006079673767
+    },
+    "cat__root__paw_bl": {
+      "triangles": 80,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0,
+      "components": 1,
+      "flat_ratio": 1.0,
+      "volume": 0.00018070971513394038,
+      "uv": true,
+      "bounds": [
+        [
+          0.078958,
+          -0.072,
+          0.0
+        ],
+        [
+          0.155042,
+          0.022,
+          0.044
+        ]
+      ],
+      "forward_z": 0.012000001966953278
+    },
+    "cat__root__paw_br": {
+      "triangles": 80,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0,
+      "components": 1,
+      "flat_ratio": 1.0,
+      "volume": 0.0001807096690317089,
+      "uv": true,
+      "bounds": [
+        [
+          -0.155042,
+          -0.072,
+          0.0
+        ],
+        [
+          -0.078958,
+          0.022,
+          0.044
+        ]
+      ],
+      "forward_z": 0.012000001966953278
+    },
+    "cat__root__paw_fl": {
+      "triangles": 80,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0,
+      "components": 1,
+      "flat_ratio": 1.0,
+      "volume": 0.00018070966383477126,
+      "uv": true,
+      "bounds": [
+        [
+          0.007958,
+          -0.18,
+          0.0
+        ],
+        [
+          0.084042,
+          -0.086,
+          0.044
+        ]
+      ],
+      "forward_z": 0.012000012211501598
+    },
+    "cat__root__paw_fr": {
+      "triangles": 80,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0,
+      "components": 1,
+      "flat_ratio": 1.0,
+      "volume": 0.00018070969876384852,
+      "uv": true,
+      "bounds": [
+        [
+          -0.084042,
+          -0.18,
+          -0.0
+        ],
+        [
+          -0.007958,
+          -0.086,
+          0.044
+        ]
+      ],
+      "forward_z": 0.011999998241662979
+    },
+    "cat__root__tail": {
+      "triangles": 320,
+      "nonmanifold": 0.0,
+      "inconsistent": 0.0,
+      "components": 1,
+      "flat_ratio": 1.0,
+      "volume": 0.004255500531976002,
+      "uv": true,
+      "bounds": [
+        [
+          -0.024108,
+          -0.276142,
+          0.003725
+        ],
+        [
+          0.309283,
+          0.270087,
+          0.113455
+        ]
+      ],
+      "forward_z": 0.05988770350813866
+    }
+  },
+  "sealed_docker_replay": {
+    "grade.json": "b8b961c6946783e9c3ab6b961c80675fbfd742e537c2d395fdc70123f2059885",
+    "checks.csv": "1bf7d12673c5cfb398ccaa6feea185d0be348f6a7e1bde3d65a72b17843f7d6d"
+  }
+}
