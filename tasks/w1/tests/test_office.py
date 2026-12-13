@@ -1,6 +1,5 @@
-import json
 from pathlib import Path
-import platform
+from unittest.mock import patch
 import tempfile
 import unittest
 
@@ -27,42 +26,24 @@ class OfficeTest(unittest.TestCase):
             freeze(run, 5)
             self.assertFalse((run / "snapshots/5/bad").exists())
 
-    @unittest.skipUnless(platform.system() == "Darwin", "macOS profile")
-    def test_model_tool_boundary(self):
+    def test_unsupported_host_or_backend_stops_before_workspace_creation(self):
+        from tasks.w1.pilot import blinded_office
         with tempfile.TemporaryDirectory() as root:
             run = Path(root) / "run"
-            work = prepare(run)
-            (run / "private-marker").write_text("blind")
-            (work / "input/notice").write_text("public")
-            probe = """python3 - <<'END'
-import pathlib, socket
-from openpyxl import Workbook
-p = pathlib.Path
-assert p('input/notice').read_text() == 'public'
-Workbook().save('out/book.xlsx')
-for action in [lambda: p('../private-marker').read_text(), lambda: p('input/notice').write_text('bad'), lambda: socket.socket().connect(('127.0.0.1', 80))]:
-    try:
-        action()
-    except PermissionError:
-        continue
-    raise SystemExit('office boundary failed')
-print('access-checked')
-END"""
-            result = shell(work, probe, "seatbelt")
-            self.assertEqual(result["status"], 0, result)
-            self.assertIn("access-checked", result["output"])
+            for host, backend in (("Darwin", "docker"), ("Linux", "seatbelt")):
+                with self.subTest(host=host), patch("platform.system", return_value=host):
+                    with self.assertRaisesRegex(ValueError, "Linux"):
+                        with blinded_office(run, backend):
+                            self.fail("unsupported office opened")
+                    self.assertFalse(run.exists())
+                    with self.assertRaisesRegex(ValueError, "Linux"):
+                        shell(Path(root), "true", backend)
 
-    @unittest.skipUnless(platform.system() == "Darwin", "macOS profile")
-    def test_blinded_seatbelt_working_directory_and_recovery(self):
-        from tasks.w1.pilot import blinded_office, isolation_check
-        with tempfile.TemporaryDirectory() as root:
-            run = Path(root) / "variant-name-A"
-            with blinded_office(run,"seatbelt") as work:
-                isolation_check(work,"seatbelt")
-                result = shell(work, "pwd -P; echo saved > out/document", "seatbelt")
-                self.assertNotIn(str(run),result["output"])
-            self.assertFalse((run/"work").is_symlink())
-            self.assertEqual((run/"work/out/document").read_text().strip(),"saved")
+    def test_engineering_shell_defaults_to_docker(self):
+        from tasks.c1 import sandbox
+        with patch.object(sandbox, "isolated_shell") as execute:
+            sandbox.shell(".", "true")
+            self.assertEqual(execute.call_args.args[2], "docker")
 
 
 class SubmissionPolicyTest(unittest.TestCase):

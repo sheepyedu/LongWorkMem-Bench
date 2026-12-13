@@ -1,5 +1,7 @@
 # Public evaluation protocol
 
+Use [native Linux x86-64](operations/linux-acceptance.md) for new formal evaluations. Record the platform, image IDs and task release with each result. Keep historical measurements in their original platform and version cohorts.
+
 | Task | Fixed instance | Evidence at the deadline |
 |---|---|---|
 | W1 | 17217/A, level 8, nine shifts | Frozen procurement and payroll files, actual mail attachments, dated reserves and workbook recalculation |
@@ -22,7 +24,8 @@
 | C15 · ThermalTwin | Material `c15-thermaltwin/1.1`, desk and private scorer 1.2, six releases | Sealed constitutive file and B0 build, scoped metrology and platform revisions, 31 held-out cases and independent native field replay. [Task](../tasks/c15/) · [Native records](../rollout/c15/) |
 | C16 · AeroCore-3D | `aerocore-3d-continuous/1`, material `aerocore-en/1.2`, R1–R6 in one native conversation | Sealed C++20 source and flow fields, five historical continuations, eight principal CFD cases, and paired CPU measurements. [Task](../tasks/c16/) · [Archive](../rollout/c16/) |
 | C17 · FaultForge | `faultforge-continuous/17217`, material `faultforge-en/1.4`, R1–R6 in one native conversation | Sealed Go snapshots, archived WAL_V1 disks, mixed-version replica binaries, and independent consensus and transaction replay. [Task](../tasks/c17/) · [Continuous archive](../rollout/c17/) |
-| S1 | 17217/A, ten districts, eighty turns | Registration, shipping and a fresh session with the submitted note at turn 41 |
+| [S1 default](../tasks/s1v2/) | 17217/A, six districts, 48 windows, S1v2 3.4 | One continuous session with four tools. Seal inventory decisions at each window and audit them against the recorded trajectory. Formal multi-model calibration is pending. |
+| [S1 legacy](../tasks/s1/) | 17217/A, ten districts, 80 turns | Replay registration, shipping and the session handover at turn 41. Report scores separately. |
 | S2 · Fab Yield Lab | 17217/A, English Arm-B, 20 sprints and 80 windows, fab-yield-en/2 | Deterministic replay of tool and material genealogy, interventions, equipment wear, Q-time, customer shipments and dated qualifications. [Protocol](../tasks/s2/) · [Calibration and review](../rollout/s2/) |
 | S3 · Iron Bastion | 17217, English Arm-B, 25 waves and 75 windows, `iron-bastion-en/3`, `iron-bastion-score/3` | Independent replay of occupied cells, physical supply, electricity, hostile attrition and adaptive arrivals. [Protocol](../tasks/s3/) · [Trajectories and calibration](../rollout/s3/) |
 | S4 | Board seed 17211, forty turns | Engine events, trades, reserves and construction during the authorized window |
@@ -39,7 +42,7 @@
 | S17 · MetroFlow | 17217, 16 weeks, 80 windows, material `metroflow-en/1.1`, tools `metroflow-tools/1.2`, scoring `metroflow-score/1.2` | Eight rail tools, a frozen evidence vault, and matched native trajectories with independently verified seals and grades. [Task](../tasks/s17/) · [Replay archive](../rollout/s17/) |
 | G2 · RuleShift | 17217/B, ten campaign windows, `ruleshift-native-en/2`, `ruleshift-native-score/3` | Frozen C# desktop projects, original Classic inputs and saves, native keyboard and pointer events, an independent interpreter and bounded exact challenge search. [Task](../tasks/g/g2/) |
 
-Start independent trials in fresh run directories. Use the same seed, harness settings, tools and budget for comparisons. Instance seeds determine the business inputs. Model sampling and cache hits can vary between runs. The [English material fingerprints](../tests/english-materials.json) cover the nine W1 releases, seven C1 releases and S1 public bulletins.
+Start independent trials in fresh run directories. Use the same seed, harness settings, tools and budget for comparisons. Instance seeds determine the business inputs. Model sampling and cache hits can vary between runs. The [English material fingerprints](../tests/english-materials.json) cover the nine W1 releases, seven C1 releases and legacy S1 public bulletins. Use the [S1v2 release fingerprints](../tests/s1v2-materials.json) for the current 48-window task.
 
 The host freezes state at business deadlines and runs a deterministic scorer outside the participant sandbox. Record incomplete runs and missing usage separately. An optional request cap, early pickup or ERP job limit is an experimental setting and must be disclosed. Cumulative input includes repeated history. Report cached input, output, request count and observed native compactions separately.
 

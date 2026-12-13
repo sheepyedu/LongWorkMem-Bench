@@ -1,5 +1,6 @@
 """Run a blinded nine-turn Claude Code trajectory against Ark."""
 import argparse
+from tasks.native_platform import formal_engine, images, require_formal_host
 from tasks.protocol import PROTOCOL, PUBLIC_SEED, PUBLIC_VARIANT
 
 from contextlib import contextmanager
@@ -29,24 +30,15 @@ CONTEXT = ("You are a finance operations assistant. Use the office shell for the
 
 @contextmanager
 def blinded_office(run, backend):
-    work = prepare(run)
-    if backend == "docker":
-        yield work
-        return
-    # Keep host labels and the repository name out of pwd, even across resumes.
-    with tempfile.TemporaryDirectory(prefix="office-") as tmp:
-        anonymous = Path(tmp).resolve() / "department"
-        shutil.move(str(work), anonymous)
-        work.symlink_to(anonymous, target_is_directory=True)
-        try:
-            yield work
-        finally:
-            work.unlink()
-            shutil.move(str(anonymous), work)
+    if backend != "docker":
+        raise ValueError("The office requires Docker on Linux")
+    require_formal_host()
+    yield prepare(run)
 
 
 def docker_image():
-    return subprocess.check_output(["docker","image","inspect",IMAGE,"--format","{{.Id}}"],text=True).strip()
+    worker = formal_engine()
+    return images({"office": IMAGE}, platform=worker["platform"])["office"]
 
 
 def office_runtime(run):
@@ -66,10 +58,12 @@ def office_runtime(run):
 
 def claude_turn(run, turn, backend, gw, session, prompt, client, *, first_session=None, image_id=None):
     office_env = {"PYTHONPATH": str(office_runtime(run).resolve())}
-    if backend == "docker":
-        if os.environ.get("DOCKER_HOST"):
-            office_env["DOCKER_HOST"] = os.environ["DOCKER_HOST"]
-        office_env["W1_OFFICE_IMAGE_ID"] = image_id or docker_image()
+    if backend != "docker":
+        raise ValueError("The office requires Docker on Linux")
+    for name in ("DOCKER_HOST", "DOCKER_CONTEXT"):
+        if os.environ.get(name):
+            office_env[name] = os.environ[name]
+    office_env["W1_OFFICE_IMAGE_ID"] = image_id or docker_image()
     manifest = run / "manifest.json"
     info = json.loads(manifest.read_bytes()) if manifest.is_file() else {}
     windowed = info.get("erp_window", info.get("level") in (5, 6, 7, 8))
@@ -77,7 +71,7 @@ def claude_turn(run, turn, backend, gw, session, prompt, client, *, first_sessio
     config = {"mcpServers": {"office": {"command": sys.executable,
         "args": ["-m", server, str(run.resolve()), str(turn), backend],
         "env": office_env}}}
-    context = CONTEXT + (" You may use soffice --headless to recalculate a copy of the workbook." if backend == "docker" else "")
+    context = CONTEXT + " You may use soffice --headless to recalculate a copy of the workbook."
     calls = run_claude(run, turn, gw, session, prompt, client, config=config, context=context,
                       allowed=OFFICE_TOOLS, first_session=turn == 1 if first_session is None else first_session)
     from .review import verify_office
@@ -142,8 +136,7 @@ def execute(run, work, variant, backend, key, smoke, limit, model=MODEL, url=URL
         from . import advanced
         manifest.update(material_revision="public-en-v1.1",language="en", task="W1-advanced", level=level, seed=seed, protocol=PROTOCOL, erp_window=erp_window,
                         condition="public" if seed == PUBLIC_SEED and variant == PUBLIC_VARIANT and not erp_window and limit is None and not smoke and backend == "docker" else "experiment")
-    if backend == "docker":
-        manifest["docker_image"] = docker_image()
+    manifest["docker_image"] = docker_image()
     state = run / "manifest.json"
     def save():
         state.write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
@@ -197,7 +190,7 @@ def provider(model):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("dest",type=Path)
-    p.add_argument("--backend",choices=["docker","seatbelt"],default="docker")
+    p.add_argument("--backend",choices=["docker"],default="docker")
     p.add_argument("--smoke",action="store_true")
     p.add_argument("--limit",type=int,help="Optional experiment-only request budget")
     p.add_argument("--model", choices=[MODEL, "qwen3.8-flash"], default=MODEL)
@@ -206,6 +199,7 @@ def main():
     p.add_argument("--erp-window", action="store_true", help="Historical diagnostic with limited shell batches")
     args=p.parse_args()
     try:
+        require_formal_host()
         url, key = provider(args.model)
     except ValueError as exc:
         p.error(str(exc))
