@@ -119,6 +119,11 @@ class ExchangeTests(unittest.TestCase):
                     )
         g = Sea()
         g.start(1)
+        before = g.look()["clearing"]["draft"]
+        rejected = g.tool("act", {"operations": [["tender", "cutter", "Alder-A", "store"]]})
+        self.assertEqual(rejected["error"], "Unknown tender desk. Choose one of: store, assay, ferry")
+        self.assertEqual(rejected["receipts"], [])
+        self.assertEqual(g.look()["clearing"]["draft"], before)
         for args in (
             ["tender", "fery", "Cinder-A/primary", "reed-1"],
             ["tender", "store", "Cinder-A/primary", "absent"],

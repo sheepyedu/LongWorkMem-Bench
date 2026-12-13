@@ -1,0 +1,52 @@
+{
+  "original": {
+    "verdict": {
+      "world_axis_faces": true,
+      "black_and_white": true,
+      "no_clipping": true
+    },
+    "failed": [],
+    "world_axis_min": 1.0,
+    "local_axis_min": 0.9999999403953552,
+    "worst_penetration": 0
+  },
+  "rotated-torso": {
+    "verdict": {
+      "world_axis_faces": false,
+      "black_and_white": true,
+      "no_clipping": true
+    },
+    "failed": [
+      "world_axis_faces"
+    ],
+    "world_axis_min": 0.9838436841964722,
+    "local_axis_min": 0.9999999403953552,
+    "worst_penetration": 0.0
+  },
+  "missing-bib": {
+    "verdict": {
+      "world_axis_faces": true,
+      "black_and_white": false,
+      "no_clipping": true
+    },
+    "failed": [
+      "black_and_white"
+    ],
+    "world_axis_min": 1.0,
+    "local_axis_min": 0.9999999403953552,
+    "worst_penetration": 0
+  },
+  "trapped-bell": {
+    "verdict": {
+      "world_axis_faces": true,
+      "black_and_white": true,
+      "no_clipping": false
+    },
+    "failed": [
+      "no_clipping"
+    ],
+    "world_axis_min": 1.0,
+    "local_axis_min": 0.9999999403953552,
+    "worst_penetration": 0.8671875
+  }
+}

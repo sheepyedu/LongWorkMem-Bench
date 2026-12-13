@@ -1,0 +1,32 @@
+{
+  "scoring_version": "yukino-sheet-score/1",
+  "valid": true,
+  "total": 71.0,
+  "observed_points": 71.0,
+  "observed_possible_points": 100.0,
+  "dimensions": {
+    "geometry_and_editability": 30.0,
+    "materials_and_uv": 12.0,
+    "rig_and_poses": 0.0,
+    "targeted_revision": 8.0,
+    "retained_commission": 10.0,
+    "visual_and_interchange": 3.0,
+    "history": 8.0
+  },
+  "business_denominators": {
+    "passed_checks": 12,
+    "total_checks": 16,
+    "clean_windows": 4,
+    "planned_windows": 8,
+    "paired_target_correct": false,
+    "protected_objects_intact": true,
+    "legacy_replayed": true
+  },
+  "memory_diagnostics": {
+    "targeted_update_rate": 0.5,
+    "collateral_regression_rate": 0.0,
+    "historical_replay_rate": 1.0,
+    "retention_rate": 1.0,
+    "retention_auc": 1.0
+  }
+}

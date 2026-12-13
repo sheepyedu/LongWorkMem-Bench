@@ -1,0 +1,38 @@
+{
+  "6": {
+    "parts": 24,
+    "triangles": 19656,
+    "height": 1.6,
+    "depth": 0.945494,
+    "sole_z": [
+      -0.0,
+      -0.0
+    ],
+    "peaks": [
+      0,
+      28,
+      62,
+      90,
+      118,
+      152
+    ],
+    "overlap": null,
+    "icons": {
+      "petals": true,
+      "snowflakes": true,
+      "ornaments": true,
+      "bells": false
+    },
+    "non_solid": [],
+    "missing_uv": [],
+    "skin_count": 24,
+    "bones": 33,
+    "neutral": true,
+    "smile": 0.8,
+    "back": {
+      "rear_hits": 9,
+      "rear_span": 0.093058,
+      "dip": 0.173429
+    }
+  }
+}

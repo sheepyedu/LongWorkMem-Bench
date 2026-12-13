@@ -1,0 +1,389 @@
+{
+  "importer_bone_helpers": [
+    "Icosphere"
+  ],
+  "poses": [
+    {
+      "action": "Loaf",
+      "blink": false,
+      "by_mesh_m": {
+        "cat__root__bail": 1.2013700256829907e-07,
+        "cat__root__bell": 1.2731557319511921e-07,
+        "cat__root__bell_keyhole": 1.2731557319511921e-07,
+        "cat__root__bell_slot": 1.2287812012345967e-07,
+        "cat__root__body": 1.2731557319511921e-07,
+        "cat__root__brow_l0": 1.5237301909110101e-07,
+        "cat__root__brow_l1": 1.5237301909110101e-07,
+        "cat__root__brow_r0": 1.5237301909110101e-07,
+        "cat__root__brow_r1": 1.5237301909110101e-07,
+        "cat__root__chin": 1.497548112183722e-07,
+        "cat__root__collar": 1.497548112183722e-07,
+        "cat__root__ear_l": 8.56006536764653e-08,
+        "cat__root__ear_r": 1.3677447441295953e-07,
+        "cat__root__eye_l": 1.5017124610494648e-07,
+        "cat__root__eye_r": 1.5017124610494648e-07,
+        "cat__root__head": 1.519626238177807e-07,
+        "cat__root__lid_l": 1.5017124610494648e-07,
+        "cat__root__lid_r": 1.5017124610494648e-07,
+        "cat__root__muzzle_l": 1.4994003549873014e-07,
+        "cat__root__muzzle_r": 1.4994003549873014e-07,
+        "cat__root__nose": 1.4903780254371668e-07,
+        "cat__root__nostril_l": 1.490232506284883e-07,
+        "cat__root__nostril_r": 1.490232506284883e-07,
+        "cat__root__paw_bl": 1.1175870895385742e-07,
+        "cat__root__paw_br": 7.598131190889035e-08,
+        "cat__root__paw_fl": 1.37583796799845e-07,
+        "cat__root__paw_fr": 1.274866292533261e-07,
+        "cat__root__smile_l": 1.498590336268535e-07,
+        "cat__root__smile_r": 1.498590336268535e-07,
+        "cat__root__spark_l": 1.4943012160983926e-07,
+        "cat__root__spark_r": 1.49197759924391e-07,
+        "cat__root__sun_l": 1.49197759924391e-07,
+        "cat__root__sun_r": 1.5017124610494648e-07,
+        "cat__root__tail": 2.1593834276245616e-07,
+        "cat__root__whisker_l0": 1.519626238177807e-07,
+        "cat__root__whisker_l1": 1.4943012160983926e-07,
+        "cat__root__whisker_l2": 1.5269147013441398e-07,
+        "cat__root__whisker_l3": 1.4980113860474376e-07,
+        "cat__root__whisker_l4": 1.2489448408814496e-07,
+        "cat__root__whisker_r0": 1.519626238177807e-07,
+        "cat__root__whisker_r1": 1.4943012160983926e-07,
+        "cat__root__whisker_r2": 1.5269147013441398e-07,
+        "cat__root__whisker_r3": 1.4980113860474376e-07,
+        "cat__root__whisker_r4": 1.2489448408814496e-07
+      },
+      "frame": 1,
+      "max_vertex_distance_m": 2.1593834276245616e-07
+    },
+    {
+      "action": "Teatime",
+      "blink": false,
+      "by_mesh_m": {
+        "cat__root__bail": 1.50044130009519e-07,
+        "cat__root__bell": 1.5333766612002364e-07,
+        "cat__root__bell_keyhole": 1.2157238415966276e-07,
+        "cat__root__bell_slot": 1.389013846164744e-07,
+        "cat__root__body": 1.2731557319511921e-07,
+        "cat__root__brow_l0": 1.2219861389439757e-07,
+        "cat__root__brow_l1": 1.359603345463256e-07,
+        "cat__root__brow_r0": 1.6726511375964037e-07,
+        "cat__root__brow_r1": 1.4542952442297974e-07,
+        "cat__root__chin": 9.46152240999254e-08,
+        "cat__root__collar": 1.497548112183722e-07,
+        "cat__root__ear_l": 1.9631255554486415e-07,
+        "cat__root__ear_r": 2.1283115358983196e-07,
+        "cat__root__eye_l": 8.503133130943752e-08,
+        "cat__root__eye_r": 1.5200828329398064e-07,
+        "cat__root__head": 1.832600560192077e-07,
+        "cat__root__lid_l": 9.570444348128149e-08,
+        "cat__root__lid_r": 1.2578027508425293e-07,
+        "cat__root__muzzle_l": 8.97168703772877e-08,
+        "cat__root__muzzle_r": 1.0058283805847168e-07,
+        "cat__root__nose": 9.064022776783531e-08,
+        "cat__root__nostril_l": 9.132661205057957e-08,
+        "cat__root__nostril_r": 9.064022776783531e-08,
+        "cat__root__paw_bl": 1.1175870895385742e-07,
+        "cat__root__paw_br": 7.598131190889035e-08,
+        "cat__root__paw_fl": 1.37583796799845e-07,
+        "cat__root__paw_fr": 1.274866292533261e-07,
+        "cat__root__smile_l": 6.155189424816854e-08,
+        "cat__root__smile_r": 9.490355523666949e-08,
+        "cat__root__spark_l": 6.143906006172983e-08,
+        "cat__root__spark_r": 1.2644053981603065e-07,
+        "cat__root__sun_l": 6.505939609269262e-08,
+        "cat__root__sun_r": 1.2578027508425293e-07,
+        "cat__root__tail": 2.8529498763418815e-07,
+        "cat__root__whisker_l0": 1.043081283569336e-07,
+        "cat__root__whisker_l1": 9.42432194506182e-08,
+        "cat__root__whisker_l2": 9.094592456904138e-08,
+        "cat__root__whisker_l3": 7.598131190889035e-08,
+        "cat__root__whisker_l4": 6.989264278445262e-08,
+        "cat__root__whisker_r0": 2.1696418173178245e-07,
+        "cat__root__whisker_r1": 2.1811248984704434e-07,
+        "cat__root__whisker_r2": 2.0005883527574042e-07,
+        "cat__root__whisker_r3": 2.1798518901050556e-07,
+        "cat__root__whisker_r4": 2.1348220968775422e-07
+      },
+      "frame": 16,
+      "max_vertex_distance_m": 2.8529498763418815e-07
+    },
+    {
+      "action": "Teatime",
+      "blink": true,
+      "by_mesh_m": {
+        "cat__root__bail": 1.50044130009519e-07,
+        "cat__root__bell": 1.5333766612002364e-07,
+        "cat__root__bell_keyhole": 1.2157238415966276e-07,
+        "cat__root__bell_slot": 1.389013846164744e-07,
+        "cat__root__body": 1.2731557319511921e-07,
+        "cat__root__brow_l0": 1.2219861389439757e-07,
+        "cat__root__brow_l1": 1.359603345463256e-07,
+        "cat__root__brow_r0": 1.6726511375964037e-07,
+        "cat__root__brow_r1": 1.4542952442297974e-07,
+        "cat__root__chin": 9.46152240999254e-08,
+        "cat__root__collar": 1.497548112183722e-07,
+        "cat__root__ear_l": 1.9631255554486415e-07,
+        "cat__root__ear_r": 2.1283115358983196e-07,
+        "cat__root__eye_l": 8.330002287948446e-08,
+        "cat__root__eye_r": 1.5269147013441398e-07,
+        "cat__root__head": 1.832600560192077e-07,
+        "cat__root__lid_l": 8.88620377281768e-08,
+        "cat__root__lid_r": 1.2561466178340197e-07,
+        "cat__root__muzzle_l": 8.97168703772877e-08,
+        "cat__root__muzzle_r": 1.0058283805847168e-07,
+        "cat__root__nose": 9.064022776783531e-08,
+        "cat__root__nostril_l": 9.132661205057957e-08,
+        "cat__root__nostril_r": 9.064022776783531e-08,
+        "cat__root__paw_bl": 1.1175870895385742e-07,
+        "cat__root__paw_br": 7.598131190889035e-08,
+        "cat__root__paw_fl": 1.37583796799845e-07,
+        "cat__root__paw_fr": 1.274866292533261e-07,
+        "cat__root__smile_l": 6.155189424816854e-08,
+        "cat__root__smile_r": 9.490355523666949e-08,
+        "cat__root__spark_l": 7.233205678858212e-08,
+        "cat__root__spark_r": 1.22028140481234e-07,
+        "cat__root__sun_l": 6.537857899502342e-08,
+        "cat__root__sun_r": 1.519626238177807e-07,
+        "cat__root__tail": 2.8529498763418815e-07,
+        "cat__root__whisker_l0": 1.043081283569336e-07,
+        "cat__root__whisker_l1": 9.42432194506182e-08,
+        "cat__root__whisker_l2": 9.094592456904138e-08,
+        "cat__root__whisker_l3": 7.598131190889035e-08,
+        "cat__root__whisker_l4": 6.989264278445262e-08,
+        "cat__root__whisker_r0": 2.1696418173178245e-07,
+        "cat__root__whisker_r1": 2.1811248984704434e-07,
+        "cat__root__whisker_r2": 2.0005883527574042e-07,
+        "cat__root__whisker_r3": 2.1798518901050556e-07,
+        "cat__root__whisker_r4": 2.1348220968775422e-07
+      },
+      "frame": 16,
+      "max_vertex_distance_m": 2.8529498763418815e-07
+    }
+  ],
+  "sheen_before": {
+    "Boot": {
+      "factor": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "roughness": 0.62
+    },
+    "Brush": {
+      "factor": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "roughness": 0.62
+    },
+    "Cheek": {
+      "factor": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "roughness": 0.62
+    },
+    "Lynx": {
+      "factor": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "roughness": 0.62
+    },
+    "Mask": {
+      "factor": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "roughness": 0.62
+    },
+    "Ruff": {
+      "factor": [
+        0.27,
+        0.27,
+        0.27
+      ],
+      "roughness": 0.48
+    },
+    "Saddle": {
+      "factor": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "roughness": 0.62
+    }
+  },
+  "sheen_imported": {
+    "Boot": {
+      "factor": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "roughness": 0.62
+    },
+    "Brush": {
+      "factor": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "roughness": 0.62
+    },
+    "Cheek": {
+      "factor": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "roughness": 0.62
+    },
+    "Lynx": {
+      "factor": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "roughness": 0.62
+    },
+    "Mask": {
+      "factor": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "roughness": 0.62
+    },
+    "Ruff": {
+      "factor": [
+        0.27,
+        0.27,
+        0.27
+      ],
+      "roughness": 0.48
+    },
+    "Saddle": {
+      "factor": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "roughness": 0.62
+    }
+  },
+  "texture_bytes_identical": true,
+  "texture_sha256": [
+    "0723ad81fe6900d2e2710dff4be66e3ec9ce5c3d7a632ea3f19899ab80ac4798",
+    "0b14b9cd8ea3e040fb9ad031cf6a31f226fb3a468666aa75c207c6fc7a240e5e",
+    "38b297111ae065ce2b0eabbfa7df7818ca1986365dea57f85515467227d8866b",
+    "503d41dbbfef75efe2addbcdcb39c14f15a7c92c7aec9d5c895cecf73294ea21",
+    "50a9a5f0fa8399ed5263628a08d4a0e6d0db04286c39db2e5948ccb25ae5e756",
+    "593febb892efbfaf802360804ae1338afbfd704e3eff666b55de023cc776c5be",
+    "699dd15fd0ce759acefda1bc443dd786cde4bb7e81076b146232187cba619584",
+    "846214f9c98610ebfc27fad548f7c44f9f74af3b13478b2504b015730ecc0733",
+    "9169d994c7de8448e856ee0c1eedb2eb9168ece58b5e7222673a00db8971553c",
+    "d46dc41a0ae2e6a2fde553316e7412ef3c0e1e14ded881a7a9bc6947ee230718",
+    "e3526b62c2cb8caa5e2e8496d1e9064a508f200ac79b4d258d22a5b5df08fe45",
+    "e723e8ae2e422b03dad651584a7b5358f4a9268d18bc3555382cc6603c7b52bf",
+    "f55c954859fb33bf50a8bab311f9e9c2101e67d44cc229a32c6277d4f5648a52"
+  ],
+  "uv_samples_before": {
+    "bib": [
+      0.976471,
+      0.945098,
+      0.894118
+    ],
+    "bl": [
+      0.317647,
+      0.227451,
+      0.247059
+    ],
+    "body": [
+      0.980392,
+      0.92549,
+      0.854902
+    ],
+    "br": [
+      0.317647,
+      0.227451,
+      0.247059
+    ],
+    "eye_l": [
+      0.392157,
+      0.662745,
+      0.811765
+    ],
+    "eye_r": [
+      0.392157,
+      0.662745,
+      0.811765
+    ],
+    "fl": [
+      0.317647,
+      0.227451,
+      0.247059
+    ],
+    "fr": [
+      0.317647,
+      0.227451,
+      0.247059
+    ],
+    "mask": [
+      0.180392,
+      0.117647,
+      0.14902
+    ]
+  },
+  "uv_samples_imported": {
+    "bib": [
+      0.976471,
+      0.945098,
+      0.894118
+    ],
+    "bl": [
+      0.317647,
+      0.227451,
+      0.247059
+    ],
+    "body": [
+      0.980392,
+      0.92549,
+      0.854902
+    ],
+    "br": [
+      0.317647,
+      0.227451,
+      0.247059
+    ],
+    "eye_l": [
+      0.392157,
+      0.662745,
+      0.811765
+    ],
+    "eye_r": [
+      0.392157,
+      0.662745,
+      0.811765
+    ],
+    "fl": [
+      0.317647,
+      0.227451,
+      0.247059
+    ],
+    "fr": [
+      0.317647,
+      0.227451,
+      0.247059
+    ],
+    "mask": [
+      0.180392,
+      0.117647,
+      0.14902
+    ]
+  }
+}

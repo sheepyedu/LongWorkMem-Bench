@@ -1,0 +1,18 @@
+{
+  "triangles": 2944,
+  "joints": 27,
+  "meshes": 17,
+  "glb_sha256": "b58c08aeab35f67d53f8a0db1105feeee27d302f9185840a69996b7ebeffee85",
+  "packed_png_sha256": {
+    "11 Cast bell": "669c4f0f2d996000b1214b4c841a7c0edea2b29be3d28ba9d91c33732fc764ab",
+    "01 Marmalade": "c915006aa238e2e3ebef9e22e9a99fc2b77971b66eb50068d775b769d55a0452",
+    "10 Champlev\u00e9": "f5ee62813a140e3586cf61ab6d6ab439e07ef56d9c1f540ff632093de9e91f58",
+    "03 Cinnamon": "39703903ba1cf102c6d9be8894f0cae6f87dbf0330f61b060eb4d447c87b7770",
+    "05 Jade L": "f0cf4466a20076d26308dfeca2ce98558928a4acdb7f5b9ae189221721256060",
+    "06 Jade R": "be20dd27b765c0df364b42cbf18c6241dc65e515c520278e30c9425c06332abd",
+    "02 Chestnut": "21d8bc1d8a3ad32006a254dd93fef8d07cae27e64ebb54f7c678030755d902a8",
+    "04 Rosehip": "0f13a9e851d3fcc1683061a2448c56aff3728db774009e3e351bd1ec66a147d9",
+    "08 Socks": "14bc3ee807df0bafdbbcdc07986aa3a90e602ec998f8dd8129f98cda6af47911",
+    "09 Quill": "03927736c77f75859a25b0bab696bfc037f98db65edbda2e3d9cd5973e0d9469"
+  }
+}

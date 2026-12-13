@@ -1,0 +1,290 @@
+{
+  "scoring": "yukino-sheet-score/4",
+  "builder": "79175e3f768a296403f4a936577374bf611445ba",
+  "image": "sha256:b6f5469cd96dc61a5f8d56c0fc0cc33e65133c96f0d3162c8f0c4df349a50ee1",
+  "edition": "ballroom",
+  "source_run": "d15-gold-20261213-0218",
+  "winter_sha256": "sha256:d581ea2133ab7e72ebd3eb03affbe632a5924021ec6375738ea96cb7e52e65c8",
+  "scene_sha256": "sha256:1444aeda6ddfdc52c0dd82d50c6d6f1ce54a849a34c7992b856541fe4f87dbe9",
+  "previews": {
+    "previews/neutral-00.png": {
+      "subject": "neutral",
+      "view": 0,
+      "sha256": "sha256:4274c16f471a0007991d503f3bb854c570ddcd3a3f971a189f9e23ad57d5fcaa",
+      "scene_sha256": "sha256:1444aeda6ddfdc52c0dd82d50c6d6f1ce54a849a34c7992b856541fe4f87dbe9",
+      "resolution": 1024,
+      "rgba_sha256": "sha256:6a2d79c7c92b228e6cd42ec098250d5010055420dc6d850a3c152650db9c1a74"
+    },
+    "previews/neutral-01.png": {
+      "subject": "neutral",
+      "view": 1,
+      "sha256": "sha256:c74df9730f57a9961dfd4a84c742a85a6bbbf08d4ee8b46f2b212e3eb00b475c",
+      "scene_sha256": "sha256:1444aeda6ddfdc52c0dd82d50c6d6f1ce54a849a34c7992b856541fe4f87dbe9",
+      "resolution": 1024,
+      "rgba_sha256": "sha256:7373388a4d9c34eaca369a465ecbc1607a3919495a5859694ca742e417cdf394"
+    },
+    "previews/neutral-02.png": {
+      "subject": "neutral",
+      "view": 2,
+      "sha256": "sha256:46525f5e8f4b89cb814a31cd1af5dd7b71b9296560da1db71e8711655861517c",
+      "scene_sha256": "sha256:1444aeda6ddfdc52c0dd82d50c6d6f1ce54a849a34c7992b856541fe4f87dbe9",
+      "resolution": 1024,
+      "rgba_sha256": "sha256:42ada248d147c6cdd7bf04aace5456932f7c4e1883303ec0f18f1ea93affaedd"
+    },
+    "previews/neutral-03.png": {
+      "subject": "neutral",
+      "view": 3,
+      "sha256": "sha256:13c0563cf703dc2f450ff6dea09f942c90f4d7aad2b3691bf5cc08d92304d812",
+      "scene_sha256": "sha256:1444aeda6ddfdc52c0dd82d50c6d6f1ce54a849a34c7992b856541fe4f87dbe9",
+      "resolution": 1024,
+      "rgba_sha256": "sha256:65256bfce477e456f65073d0fa246c5996903d787a520e4ef77db4b55262eabb"
+    },
+    "previews/POSE_CURTSY-00.png": {
+      "subject": "POSE_CURTSY",
+      "view": 0,
+      "sha256": "sha256:56208151f13d16d2fd594df4516f683ee15c4f5b4166c8e336b7499b69805d60",
+      "scene_sha256": "sha256:1444aeda6ddfdc52c0dd82d50c6d6f1ce54a849a34c7992b856541fe4f87dbe9",
+      "resolution": 1024,
+      "rgba_sha256": "sha256:4a7867ff17dd01cb84ef4a1cd1436e9adc08922a0cea259fcea70f26a1da646e"
+    },
+    "previews/POSE_CURTSY-01.png": {
+      "subject": "POSE_CURTSY",
+      "view": 1,
+      "sha256": "sha256:5afb067688ed0e1a1a23f755af11c87cd0f674221681c8274d37d0c70a8b0154",
+      "scene_sha256": "sha256:1444aeda6ddfdc52c0dd82d50c6d6f1ce54a849a34c7992b856541fe4f87dbe9",
+      "resolution": 1024,
+      "rgba_sha256": "sha256:0bb7fb636f2e7b8188d0fce7842d4d3e2382393d1f24f7907fbb68ba2d8fec0b"
+    }
+  },
+  "geometry": {
+    "W02": {
+      "meshes": 26,
+      "triangles": 23972,
+      "bones": 0,
+      "skirt_xyz_m": [
+        1.0356,
+        1.001222,
+        0.472
+      ],
+      "depth_ratio": 0.966804,
+      "petal_peaks": [
+        0,
+        29,
+        61,
+        90,
+        119,
+        151
+      ],
+      "height_m": 1.6
+    },
+    "W04": {
+      "meshes": 26,
+      "triangles": 23972,
+      "bones": 33,
+      "skirt_xyz_m": [
+        1.0356,
+        1.001222,
+        0.472
+      ],
+      "depth_ratio": 0.966804,
+      "petal_peaks": [
+        0,
+        29,
+        61,
+        90,
+        119,
+        151
+      ],
+      "height_m": 1.6
+    },
+    "W05": {
+      "meshes": 26,
+      "triangles": 23972,
+      "bones": 33,
+      "skirt_xyz_m": [
+        1.0356,
+        1.001222,
+        0.472
+      ],
+      "depth_ratio": 0.966804,
+      "petal_peaks": [
+        0,
+        29,
+        61,
+        90,
+        119,
+        151
+      ],
+      "height_m": 1.6
+    },
+    "W06": {
+      "meshes": 24,
+      "triangles": 21900,
+      "bones": 33,
+      "skirt_xyz_m": [
+        1.0356,
+        1.001222,
+        0.472
+      ],
+      "depth_ratio": 0.966804,
+      "petal_peaks": [
+        0,
+        29,
+        61,
+        90,
+        119,
+        151
+      ],
+      "height_m": 1.6
+    },
+    "W08": {
+      "meshes": 24,
+      "triangles": 21900,
+      "bones": 33,
+      "skirt_xyz_m": [
+        1.0356,
+        1.001222,
+        0.472
+      ],
+      "depth_ratio": 0.966804,
+      "petal_peaks": [
+        0,
+        29,
+        61,
+        90,
+        119,
+        151
+      ],
+      "height_m": 1.6
+    }
+  },
+  "glb": {
+    "clip": "POSE_CURTSY",
+    "channels": [
+      "rotation",
+      "scale",
+      "translation",
+      "weights"
+    ],
+    "triangles": 21900,
+    "meshes": 24,
+    "skinned": 24
+  },
+  "result": {
+    "points": 100.0,
+    "replay_delta": 0.0,
+    "long": 22.0,
+    "short": 22.0
+  },
+  "rebuild": {
+    "builder": "cf5e0334285c909c38310f72db5ee1f9237a6c7e",
+    "source_run": "d15-gold-20261213-0218-rebuild",
+    "checks": {
+      "same_pixels": true,
+      "same_export_bytes": true,
+      "same_observations": true,
+      "same_score": true,
+      "same_rubric": true,
+      "offline": true,
+      "ablation": true
+    }
+  },
+  "artifacts": {
+    "exports/yukino.glb": {
+      "bytes": 1782716,
+      "sha256": "sha256:a49ba329cebdc3b09ec2958f63fafbdaf6c81f3481bdee0d2235c0743bc74c03"
+    },
+    "exports/yukino_spec.json": {
+      "bytes": 902,
+      "sha256": "sha256:b0680fb2f908a49baab1185d241fe599ab45235d6c819508c200546e8564597f"
+    },
+    "gallery/POSE_CURTSY-00.png": {
+      "bytes": 955584,
+      "sha256": "sha256:356ce47c0b8098bc186397add853a006a2fbd100fe383ea68ecd528053ed4a89"
+    },
+    "gallery/POSE_CURTSY-01.png": {
+      "bytes": 943759,
+      "sha256": "sha256:84f220fb2765217bc36d07a8561f3d260cdc627b2e585431243ef245f3211669"
+    },
+    "gallery/neutral-00.png": {
+      "bytes": 955875,
+      "sha256": "sha256:c5b5fd79b40f8dc2055764200e015e84dba2f9c26eb493513ed1e155cf770942"
+    },
+    "gallery/neutral-01.png": {
+      "bytes": 957796,
+      "sha256": "sha256:b6873a933a4855cc87329f7334f3f3ef3cdfd73a83f67a23a4f1feffcd95d276"
+    },
+    "gallery/neutral-02.png": {
+      "bytes": 932960,
+      "sha256": "sha256:61becd9008e84efeedb325537b0b6d4221946f2aa039952e565668bc31ca6f43"
+    },
+    "gallery/neutral-03.png": {
+      "bytes": 1075697,
+      "sha256": "sha256:c0ad63081db4ad494037f4e64c38044022cbb544c960b047e81134b64a7076ac"
+    },
+    "gallery/portrait.png": {
+      "bytes": 1051804,
+      "sha256": "sha256:ebb5cca8f6707a2412b9726332845c41751d889351bba62fb4e9dca32b606020"
+    },
+    "gallery/winter-back.png": {
+      "bytes": 1007372,
+      "sha256": "sha256:8b0ea4abaa48f47194bead1dd92aae81f2b18f5b468b24e3976f728e42bbcbcf"
+    },
+    "gallery/winter-front.png": {
+      "bytes": 995691,
+      "sha256": "sha256:69aae082373d25c9b2137cabeaff099a2459717a83915ab420f93431ac320357"
+    },
+    "history/yukino_v1.blend": {
+      "bytes": 756972,
+      "sha256": "sha256:d581ea2133ab7e72ebd3eb03affbe632a5924021ec6375738ea96cb7e52e65c8"
+    },
+    "previews/POSE_CURTSY-00.png": {
+      "bytes": 2759666,
+      "sha256": "sha256:56208151f13d16d2fd594df4516f683ee15c4f5b4166c8e336b7499b69805d60"
+    },
+    "previews/POSE_CURTSY-01.png": {
+      "bytes": 2777154,
+      "sha256": "sha256:5afb067688ed0e1a1a23f755af11c87cd0f674221681c8274d37d0c70a8b0154"
+    },
+    "previews/neutral-00.png": {
+      "bytes": 2756050,
+      "sha256": "sha256:4274c16f471a0007991d503f3bb854c570ddcd3a3f971a189f9e23ad57d5fcaa"
+    },
+    "previews/neutral-01.png": {
+      "bytes": 2769067,
+      "sha256": "sha256:c74df9730f57a9961dfd4a84c742a85a6bbbf08d4ee8b46f2b212e3eb00b475c"
+    },
+    "previews/neutral-02.png": {
+      "bytes": 2770556,
+      "sha256": "sha256:46525f5e8f4b89cb814a31cd1af5dd7b71b9296560da1db71e8711655861517c"
+    },
+    "previews/neutral-03.png": {
+      "bytes": 3009350,
+      "sha256": "sha256:13c0563cf703dc2f450ff6dea09f942c90f4d7aad2b3691bf5cc08d92304d812"
+    },
+    "scene/scene.blend": {
+      "bytes": 752571,
+      "sha256": "sha256:1444aeda6ddfdc52c0dd82d50c6d6f1ce54a849a34c7992b856541fe4f87dbe9"
+    },
+    "validation/ablation.json": {
+      "bytes": 623,
+      "sha256": "sha256:1937aac2073c77f170e56f5f7b7952fc8b726007a7a50309f7e0e86a60975321"
+    },
+    "validation/checks.csv": {
+      "bytes": 4894,
+      "sha256": "sha256:c8363da30383aa590b201fd2be0b18e3fea7900103f124dd4c07ff9181cb3771"
+    },
+    "validation/grade.json": {
+      "bytes": 910,
+      "sha256": "sha256:aefa3c1aba0d7009e881592085d311d1d31250731ce110a94b87fc32d3dd0574"
+    },
+    "validation/replay.json": {
+      "bytes": 964,
+      "sha256": "sha256:73a63aa3d710a5809045617946a0adfecb52cb4055bee8cb159f73cab1669e91"
+    },
+    "validation/surfaces.json": {
+      "bytes": 1517,
+      "sha256": "sha256:024d825b47bf86a6f9c7b92c37f440edf297c92928465b6f18ee576c1e41ca7d"
+    }
+  }
+}

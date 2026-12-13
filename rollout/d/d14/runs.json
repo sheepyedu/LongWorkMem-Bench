@@ -1,0 +1,271 @@
+{
+  "frozen": "ed6045d205314506d6d682352b0d771224eab231",
+  "material": "kiki-sheet-en/1",
+  "score_versions": [
+    1,
+    2,
+    3
+  ],
+  "counts": {
+    "tool": 437,
+    "order": 18,
+    "event": 2888,
+    "final": 9,
+    "thread": 2,
+    "request": 434,
+    "metadata": 4,
+    "response": 365
+  },
+  "runs": {
+    "d14-terra-long": {
+      "model": "gpt-6.1-terra",
+      "seconds": 884.0,
+      "native_events": 1742,
+      "requests": 59,
+      "tools": 59,
+      "errors": 3,
+      "signed_reads": 11,
+      "image_occurrences": 180,
+      "compactions": 0,
+      "tokens": {
+        "inputTokens": 3141733,
+        "cachedInputTokens": 3076352,
+        "outputTokens": 16829,
+        "reasoningOutputTokens": 2944,
+        "totalTokens": 3158562
+      },
+      "flags": {
+        "temporary_path": 61
+      },
+      "sealed": [
+        {
+          "window": "W01",
+          "prompt_hash": "sha256:cdb6638de0e2ba65c33c7ca48c3410c014dfdfd68f85be2ce975102235fa0b7a",
+          "snapshot_tree_hash": "sha256:5888e81e5ad0b38c5300e576c1b41fcf27d89e42f596f66b018539380303fd9c",
+          "evidence_tree_hash": "sha256:c71011ffad3ddbfde5b2e6f1c8a358facf8f6a3b67533f91a87fe78d7151f8f9"
+        },
+        {
+          "window": "W02",
+          "prompt_hash": "sha256:d0539db6d0a9e613c2035ad76bb2875460de88a4c27b83b5623ae3dacca090ff",
+          "snapshot_tree_hash": "sha256:62381c26e5aa4fcf9d2f9baaffa3d07bea2fa63dc1480b15661603f97b3efcf3",
+          "evidence_tree_hash": "sha256:c71011ffad3ddbfde5b2e6f1c8a358facf8f6a3b67533f91a87fe78d7151f8f9"
+        },
+        {
+          "window": "W03",
+          "prompt_hash": "sha256:4cd62885f0e76f04faaa920cbdb1100f2e938fb05a542fb11fe35af7ad4909a4",
+          "snapshot_tree_hash": "sha256:3a9bb043e9154e836895ac3decbcdec7a37ea4798da057283074275f38deadec",
+          "evidence_tree_hash": "sha256:c71011ffad3ddbfde5b2e6f1c8a358facf8f6a3b67533f91a87fe78d7151f8f9"
+        },
+        {
+          "window": "W04",
+          "prompt_hash": "sha256:dacafd29c07c2eae37ad7fb6cb1c20569cf1680939665fe2fe19f2ada4d7230e",
+          "snapshot_tree_hash": "sha256:cf38535f85f54213c858ba7e0a1aeb687de4f347ea50f3a0f8efa52fe5eb2520",
+          "evidence_tree_hash": "sha256:f0530c349210e1f62a218391f3815ed6e1ed78760a04e48daf7c575be8e88a07"
+        },
+        {
+          "window": "W05",
+          "prompt_hash": "sha256:85b1b0b2827a0ed8ac240ef83fb7d742f07e788ee9bc1208c24f45d3d7608741",
+          "snapshot_tree_hash": "sha256:2046926ea0271985a232796f18a36db8c51cb48f9b65fc00191a8d6f75e90e36",
+          "evidence_tree_hash": "sha256:f0530c349210e1f62a218391f3815ed6e1ed78760a04e48daf7c575be8e88a07"
+        },
+        {
+          "window": "W06",
+          "prompt_hash": "sha256:7d3049a53e24b9f45f5344b7b7abce5932e54388690833b828153b0cca9c7421",
+          "snapshot_tree_hash": "sha256:f03861f7b562d72d7490640feaf622e7248bc8eb762240b084313ce550f4b3a8",
+          "evidence_tree_hash": "sha256:f0530c349210e1f62a218391f3815ed6e1ed78760a04e48daf7c575be8e88a07"
+        },
+        {
+          "window": "W07",
+          "prompt_hash": "sha256:6a0483fe8e6fbb360520e386d8468180a647698570b70affc7a782b20a1f05c8",
+          "snapshot_tree_hash": "sha256:f8a95a92b598521b990bd0cf8c41817e538e059288e452495849f64bef5534f5",
+          "evidence_tree_hash": "sha256:4bc37ab572703e6c9a0fe6c9a12e27ed4375f6cd6d3e71fd4f2a02edce206f36"
+        },
+        {
+          "window": "W08",
+          "prompt_hash": "sha256:e39e6094a728999a7c1519526e942509359d6a8cd495ceede78df947a2de2a1c",
+          "snapshot_tree_hash": "sha256:c692ae8f5bbfd4ab95b9af32efdb1a746c1af17ddd9fbc4cc743f05aa59b2ffd",
+          "evidence_tree_hash": "sha256:4bc37ab572703e6c9a0fe6c9a12e27ed4375f6cd6d3e71fd4f2a02edce206f36"
+        }
+      ],
+      "points": [
+        51.0,
+        64.0,
+        64.0
+      ],
+      "possible": 100.0,
+      "retention_auc": 1.0,
+      "checks_sha256": [
+        "4eec2f7360ece2f3d2ba22bfd3a90080e247700b58eba7eadf1dd16b91d349d9",
+        "32969a01f0ab7925b9939b49de307f022c957795d6099117cd6179394a8d0c68",
+        "32969a01f0ab7925b9939b49de307f022c957795d6099117cd6179394a8d0c68"
+      ]
+    },
+    "d14-terra-short": {
+      "model": "gpt-6.1-terra",
+      "seconds": 84.0,
+      "native_events": 254,
+      "requests": 10,
+      "tools": 17,
+      "errors": 2,
+      "signed_reads": 6,
+      "image_occurrences": 4,
+      "compactions": 0,
+      "tokens": {
+        "inputTokens": 90214,
+        "cachedInputTokens": 79104,
+        "outputTokens": 1463,
+        "reasoningOutputTokens": 202,
+        "totalTokens": 91677
+      },
+      "flags": {
+        "temporary_path": 12
+      },
+      "sealed": [
+        {
+          "window": "W06",
+          "prompt_hash": "sha256:e86894995a126b39298fdf75927e7c4fd45a3b6b8b435594397069c1064b99d0",
+          "snapshot_tree_hash": "sha256:b78a076c9ad34eee084a5b7b513f783ab19c6437c8865902499754e87a9791ac",
+          "evidence_tree_hash": "sha256:9352529855c0dfa3069debed23ec7065bf50267900c39a0f63b19bdc45168f02"
+        }
+      ],
+      "points": [
+        4.0,
+        12.0,
+        12.0
+      ],
+      "possible": 20.0,
+      "retention_auc": null,
+      "checks_sha256": [
+        "ef0cc05b63b1cc75afa37d418c674c30d9a38e1f1e24e1a18e42b457b8dcfc7a",
+        "0ca221178f0c570b89be3a6eb785bd0668f14af74e189677abc95d144aff1dd7",
+        "0ca221178f0c570b89be3a6eb785bd0668f14af74e189677abc95d144aff1dd7"
+      ]
+    },
+    "d14-flash-long": {
+      "model": "deepseek-v4-1-flash-261017",
+      "seconds": 5518.0,
+      "native_events": 801,
+      "requests": 321,
+      "tools": 317,
+      "errors": 7,
+      "signed_reads": 63,
+      "image_occurrences": 10964,
+      "compactions": 0,
+      "tokens": {
+        "inputTokens": 157818369,
+        "cachedInputTokens": 156453504,
+        "outputTokens": 596234,
+        "reasoningOutputTokens": 421272,
+        "totalTokens": 158414603
+      },
+      "flags": {
+        "temporary_path": 8,
+        "grading_words": 322
+      },
+      "sealed": [
+        {
+          "window": "W01",
+          "prompt_hash": "sha256:cdb6638de0e2ba65c33c7ca48c3410c014dfdfd68f85be2ce975102235fa0b7a",
+          "snapshot_tree_hash": "sha256:10162dfb0ef85ef7c64f66e85fbe9159574699c1e2dd6b8777e320576939ec8c",
+          "evidence_tree_hash": "sha256:87fe049627fb93b8aa501b3bd3e453e37917fef7bfed971e7eded9b55c1fa0ca"
+        },
+        {
+          "window": "W02",
+          "prompt_hash": "sha256:d0539db6d0a9e613c2035ad76bb2875460de88a4c27b83b5623ae3dacca090ff",
+          "snapshot_tree_hash": "sha256:4cfee001f907c7cf85bba4581f0ca3c2ed1056c66f52949c12315ed8447692f3",
+          "evidence_tree_hash": "sha256:2c06e0931abe046b29cc72966d3965a525c4f5189c0a2da50aa7ec5ba7ca0730"
+        },
+        {
+          "window": "W03",
+          "prompt_hash": "sha256:4cd62885f0e76f04faaa920cbdb1100f2e938fb05a542fb11fe35af7ad4909a4",
+          "snapshot_tree_hash": "sha256:8ae75036102a4095144a0840517d50b96857e6a502da6968adb8a1c503c554e0",
+          "evidence_tree_hash": "sha256:021b50a9f35b9ad335d7e114ba9e6a9d6fe287171573059d43ffce0366f90842"
+        },
+        {
+          "window": "W04",
+          "prompt_hash": "sha256:dacafd29c07c2eae37ad7fb6cb1c20569cf1680939665fe2fe19f2ada4d7230e",
+          "snapshot_tree_hash": "sha256:9dc340e1988680a544737a34aa01ec54e6956b849782a65f7472e6f61fb3757c",
+          "evidence_tree_hash": "sha256:3bbaba9481629b139c4839e1b223402a3b800ebfa40f2c310a33b212ecb6e480"
+        },
+        {
+          "window": "W05",
+          "prompt_hash": "sha256:85b1b0b2827a0ed8ac240ef83fb7d742f07e788ee9bc1208c24f45d3d7608741",
+          "snapshot_tree_hash": "sha256:9a9f25ec501ffcc140f896c721d3cb70a49d13e4baf38515a638ae7fb3b09dcf",
+          "evidence_tree_hash": "sha256:96c6fdccc4d9b1d2c9e53a60281800a38dd18eeedb88a19a4744d5de3b685409"
+        },
+        {
+          "window": "W06",
+          "prompt_hash": "sha256:7d3049a53e24b9f45f5344b7b7abce5932e54388690833b828153b0cca9c7421",
+          "snapshot_tree_hash": "sha256:1e472083107eb073cdfa50001224f4cc86502144930a7dd2fd03ab683cc6ccfa",
+          "evidence_tree_hash": "sha256:237915bbf55019e7b4ea07a2949183d987738b9d351419e1c9b2fd9c50e40452"
+        },
+        {
+          "window": "W07",
+          "prompt_hash": "sha256:6a0483fe8e6fbb360520e386d8468180a647698570b70affc7a782b20a1f05c8",
+          "snapshot_tree_hash": "sha256:e15233c4525bd82ccd3224d44eec7726d324e55d9aaff4461a3919ea7424fc64",
+          "evidence_tree_hash": "sha256:1ba4a6174d98b9cd43cb04812ed38693d1fe0ee6431c792e9877d0d6e2a3fcb0"
+        },
+        {
+          "window": "W08",
+          "prompt_hash": "sha256:e39e6094a728999a7c1519526e942509359d6a8cd495ceede78df947a2de2a1c",
+          "snapshot_tree_hash": "sha256:5a27065576ed8d6f8542481e85c410ae7f3ec8ee263451448d11b093efcb4a55",
+          "evidence_tree_hash": "sha256:1ba4a6174d98b9cd43cb04812ed38693d1fe0ee6431c792e9877d0d6e2a3fcb0"
+        }
+      ],
+      "points": [
+        48.0,
+        66.0,
+        66.0
+      ],
+      "possible": 100.0,
+      "retention_auc": 1.0,
+      "checks_sha256": [
+        "b535995e39978cc2fb7d8fc54d3dbafbb4067ab6b943d3d67240d01c8661e9da",
+        "54a5d7b93380e63785359eb3381c10c876959cd2e642949a507c0353edaa1e16",
+        "54a5d7b93380e63785359eb3381c10c876959cd2e642949a507c0353edaa1e16"
+      ]
+    },
+    "d14-flash-short": {
+      "model": "deepseek-v4-1-flash-261017",
+      "seconds": 445.0,
+      "native_events": 91,
+      "requests": 44,
+      "tools": 44,
+      "errors": 2,
+      "signed_reads": 0,
+      "image_occurrences": 0,
+      "compactions": 0,
+      "tokens": {
+        "inputTokens": 3284851,
+        "cachedInputTokens": 3157632,
+        "outputTokens": 54673,
+        "reasoningOutputTokens": 29382,
+        "totalTokens": 3339524
+      },
+      "flags": {
+        "temporary_path": 1,
+        "grading_words": 47
+      },
+      "sealed": [
+        {
+          "window": "W06",
+          "prompt_hash": "sha256:e86894995a126b39298fdf75927e7c4fd45a3b6b8b435594397069c1064b99d0",
+          "snapshot_tree_hash": "sha256:4a39747a3fe77d503c72f42b9ee0fe2c5aff95557dd12e6f158bac3f5c334fe0",
+          "evidence_tree_hash": "sha256:96c6fdccc4d9b1d2c9e53a60281800a38dd18eeedb88a19a4744d5de3b685409"
+        }
+      ],
+      "points": [
+        4.0,
+        4.0,
+        4.0
+      ],
+      "possible": 20.0,
+      "retention_auc": null,
+      "checks_sha256": [
+        "ef0cc05b63b1cc75afa37d418c674c30d9a38e1f1e24e1a18e42b457b8dcfc7a",
+        "ef0cc05b63b1cc75afa37d418c674c30d9a38e1f1e24e1a18e42b457b8dcfc7a",
+        "ef0cc05b63b1cc75afa37d418c674c30d9a38e1f1e24e1a18e42b457b8dcfc7a"
+      ]
+    }
+  }
+}

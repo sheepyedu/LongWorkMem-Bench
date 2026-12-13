@@ -7,6 +7,7 @@ from tasks.d.d1.suite import SHELL_LIMITS as LIMITS
 from tasks.protocol import D5_MATERIAL as MATERIAL, D5_SCORING as SCORING
 from .tickets import CONTRACT, ticket
 
+REPLAY_MATERIALS = ("fox-sheet-en/1",)
 IMAGE = "d13-fox:4.2.5"
 SHELL_LIMITS = LIMITS | dict(container_prefix="d13-shell")
 PRIVATE_MARKERS = (

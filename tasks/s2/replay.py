@@ -1,6 +1,7 @@
 """Read-only offline replay of every public handover, call, error and commitment."""
 import argparse
 from dataclasses import asdict
+from itertools import chain
 import json
 from pathlib import Path
 
@@ -21,10 +22,17 @@ def entries(path):
 def replay(journal, vault_path, source_model, instance, *, complete=True):
     templates = json.loads(source_model.read_bytes())["wafer"]
     vault = Vault(vault_path, templates, instance)
-    desk = Desk(instance, vault)
     try:
-        for index, event in enumerate(entries(journal), 1):
+        stream = entries(journal)
+        first = next(stream, None)
+        if first is None or first.get("type") != "handover":
+            raise ValueError("Expected an opening handover")
+        version = first.get("settlement_version", 1)
+        desk = Desk(instance, vault, settlement_version=version)
+        for index, event in enumerate(chain((first,), stream), 1):
             if event.get("type") == "handover":
+                if event.get("settlement_version", 1) != version:
+                    raise ValueError(f"Mixed settlement versions at journal line {index}")
                 result = desk.open()
             elif event.get("type") == "call":
                 result = desk.call(event["name"], event["args"])

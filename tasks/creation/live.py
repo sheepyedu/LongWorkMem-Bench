@@ -42,6 +42,8 @@ def specs(adapter, config):
 
 
 def execute(run, adapter, config, command):
+    if hasattr(adapter, "execute"):
+        return adapter.execute(run, config, command)
     limits = dict(memory="2g", pids=256, tmpfs="512m", timeout=90)
     limits.update(getattr(adapter, "SHELL_LIMITS", {}))
     return shell(run / "work", command, "docker", writable=desk.writable(adapter),
@@ -55,8 +57,10 @@ def tool_count(run):
 
 def current_tools(manifest):
     runtime = manifest["runtime"]
-    window = manifest["windows"][max(1,manifest["turn"])-1]
-    return runtime.get("window_tools",{}).get(window,runtime["tool_specs"])
+    if "window_tools" not in runtime:
+        return runtime["tool_specs"]
+    window = manifest["windows"][max(1, manifest["turn"]) - 1]
+    return runtime["window_tools"][window]
 
 
 def dispatch(run, manifest, name, args):
@@ -118,32 +122,45 @@ def codex(run, manifest, options):
     kwargs = {}
     if runtime.get("provider") == "openai-responses":
         kwargs["provider_url"] = os.environ["OPENAI_BASE_URL"]
-    if manifest.get("task") in ("d3", "d4", "d5", "d9"):
+    if manifest.get("task") in ("d3", "d4", "d5", "g4", "g5", "d6", "d7", "d8", "d9"):
         kwargs["single_agent"] = True
     if "window_tools" in runtime:
         kwargs["mcp_command"] = [sys.executable, "-m", "tasks.creation.run", "serve", str(run),
                                  "--task", manifest["task"]]
     with ExitStack() as stack:
-        if manifest.get("task") == "d5" and "provider_url" in kwargs:
+        if manifest.get("task") in ("d5", "d8") and "provider_url" in kwargs:
             from tasks.codex_provider import restricted_endpoint
-            from tasks.d.d5.transport import recorder
+            if manifest["task"] == "d8":
+                from tasks.d.d8.transport import recorder
+            else:
+                from tasks.d.d5.transport import recorder
             kwargs["provider_url"] = stack.enter_context(restricted_endpoint(
                 kwargs["provider_url"], run / "trace", runtime["model"], runtime["tool_specs"],
                 inspect_body=recorder(run, manifest)))
-        client = stack.enter_context(Client(run, runtime["model"], runtime["effort"], **kwargs))
+        capture = None
+        client = Client(run, runtime["model"], runtime["effort"], **kwargs)
+        if manifest.get("task") == "g4" and not kwargs.get("provider_url"):
+            from tasks.g.g4.receipts import journal
+            capture, client.request_journal_url = stack.enter_context(journal(run))
+        if manifest.get("task") == "g5" and not kwargs.get("provider_url"):
+            from tasks.g.g5.receipts import journal
+            capture, client.request_journal_url = stack.enter_context(journal(run))
+        client = stack.enter_context(client)
         session = client.start(runtime.get("context", CONTEXT), runtime["tool_specs"], language="en")
 
         def turn(index, prompt):
             nonlocal session
+            if capture is not None:
+                capture.index = index
             if reset_session(manifest) and index != manifest["targets"][0]:
-                session = client.start(CONTEXT, runtime["tool_specs"], language="en")
+                session = client.start(runtime.get("context", CONTEXT), runtime["tool_specs"], language="en")
             if "window_tools" in runtime:
                 client.sync_mcp(current_tools(manifest))
             reply, _ = client.turn(
                 index, prompt, lambda name, args: dispatch(run, manifest, name, args),
                 image_results=bool(manifest["config"].get("images")),
             )
-            if recorded_turn(run, index, session, prompt, client.specs) != reply:
+            if recorded_turn(run, index, session, prompt, client.specs, creation_mcp="window_tools" in runtime) != reply:
                 raise ValueError("The Codex reply differs from its native trace")
             save_reply(run, index, reply)
             return dict(session=session)
@@ -193,10 +210,14 @@ def claude(run, manifest, options):
     env = {name: value for name in ("DOCKER_HOST", "DOCKER_CONTEXT", "DOCKER_CONFIG")
            if (value := os.environ.get(name))}
     session = str(uuid4())
-    with TemporaryDirectory(prefix="d13-claude-" if manifest.get("task") == "d5" else "creation-claude-") as directory, Gateway(
+    prefix = {"d5": "d13-claude-", "d6": "d14-claude-", "d7": "d15-claude-", "d8": "d16-claude-"}.get(manifest["task"], manifest["task"] + "-creation-claude-")
+    with TemporaryDirectory(prefix=prefix) as directory, Gateway(
         key, run, runtime["request_cap"], model=runtime["model"], url=url,
         allowed=allowed, private_markers=(PRIVATE_MARKER, *manifest["private_markers"]), timeout=600,
+        native_messages=os.environ.get("CREATION_NATIVE_MESSAGES") == "1",
     ) as gateway:
+        if manifest["task"] == "g5":
+            gateway.native_journal = run / "trace/claude-bodies.jsonl"
         client = Path(directory)
         (client / "desk").mkdir()
         adapter = desk.suite(manifest["task"])

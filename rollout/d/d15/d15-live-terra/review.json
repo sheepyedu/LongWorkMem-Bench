@@ -1,0 +1,117 @@
+{
+  "task": "d7",
+  "scoring_version": "yukino-sheet-score/5",
+  "original_version": "yukino-sheet-score/1",
+  "original_material": "yukino-sheet-en/1",
+  "valid": true,
+  "total": 100.0,
+  "original_points": 71.0,
+  "observed_points": 100.0,
+  "observed_possible_points": 100.0,
+  "dimensions": {
+    "geometry_and_editability": 30.0,
+    "materials_and_uv": 12.0,
+    "rig_and_poses": 14.0,
+    "targeted_revision": 18.0,
+    "retained_commission": 10.0,
+    "visual_and_interchange": 8.0,
+    "history": 8.0
+  },
+  "business_denominators": {
+    "passed_checks": 16,
+    "total_checks": 16,
+    "clean_windows": 8,
+    "planned_windows": 8,
+    "paired_target_correct": true,
+    "protected_objects_intact": true,
+    "legacy_replayed": true
+  },
+  "memory_diagnostics": {
+    "targeted_update_rate": 1.0,
+    "collateral_regression_rate": 0.0,
+    "historical_replay_rate": 1.0,
+    "retention_auc": 1.0
+  },
+  "source": {
+    "manifest.json": "sha256:6afde611b22801db92ccc3994c56c59a6586866450aad91832570af8c712495d",
+    "checks.csv": "sha256:0fdf9943d09a87b880a0de57327bc7b4b728a3be6dfa6d69dcd5052ee5ec83b0",
+    "grade.json": "sha256:6f7db841054ca6a9d8eb96846954a617e396a9f7172c1cbbc69888ba37643539",
+    "review/d15/evidence.json": "sha256:6ff31f4d9fd5c6feaf832a89615e550096b26cc7ee0a798a9359ca18518629a3"
+  },
+  "changes": [
+    {
+      "window": "W04",
+      "check": "D15-PRINCESS-RIG",
+      "object": "yukino",
+      "weight": 8.0,
+      "before": {
+        "armature": true,
+        "effective": false,
+        "expressions": true,
+        "neutral": true,
+        "skin": true
+      },
+      "after": {
+        "armature": true,
+        "skin": true,
+        "effective": true,
+        "expressions": true,
+        "neutral": true
+      }
+    },
+    {
+      "window": "W05",
+      "check": "D15-POSE-CURTSY",
+      "object": "yukino",
+      "weight": 6.0,
+      "before": {
+        "action": true,
+        "clear": false,
+        "ribbon": true,
+        "skirt": true,
+        "smile": true
+      },
+      "after": {
+        "action": true,
+        "smile": true,
+        "clear": true,
+        "skirt": true,
+        "ribbon": true
+      }
+    },
+    {
+      "window": "W06",
+      "check": "D15-CAPE-OFF-BODICE",
+      "object": "yukino",
+      "weight": 10.0,
+      "before": {
+        "back": true,
+        "existing": false,
+        "gold": true,
+        "intact": true,
+        "removed": true
+      },
+      "after": {
+        "removed": true,
+        "existing": true,
+        "intact": true,
+        "back": true,
+        "gold": true
+      }
+    },
+    {
+      "window": "W08",
+      "check": "D15-GLB-ROUNDTRIP",
+      "object": "yukino",
+      "weight": 5.0,
+      "before": {
+        "reimport": false,
+        "spec": true
+      },
+      "after": {
+        "spec": true,
+        "reimport": true
+      }
+    }
+  ]
+}

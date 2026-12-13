@@ -25,7 +25,7 @@ def shell_key(command, output, code):
     return command, sha256(output.encode()).hexdigest(), code
 
 
-def inspect_turn(root, stage, sid):
+def inspect_turn(root, stage, sid, model=MODEL):
     trace = root / "trace"
     isolation = json.loads((trace / f"desk-isolation-{stage}.json").read_bytes())
     verify_report(isolation, stage)
@@ -111,7 +111,7 @@ def inspect_turn(root, stage, sid):
                         replies[ident] = ("executed", shell_key(calls[ident], response["output"], response["exit_code"]))
                 elif block["type"] == "text" and kind == "assistant":
                     answers.append(block["text"])
-    if native_init != [(MODEL, [TOOL])] or len(terminal) != 1 or terminal[0].get("is_error"):
+    if native_init != [(model, [TOOL])] or len(terminal) != 1 or terminal[0].get("is_error"):
         raise ValueError(f"unexpected native tool inventory, model or terminal state in R{stage}")
     expected = Counter(shell_key(r["command"], r["shown"], r["exit"]) for r in shell)
     if set(calls) != set(replies) or Counter(v for k,v in replies.values() if k == "executed") != expected:
@@ -145,11 +145,11 @@ def inspect_turn(root, stage, sid):
                               if kind == "executed"}}
 
 
-def audit(root):
+def audit(root, *, model=MODEL):
     meta = json.loads((root / "manifest.json").read_bytes())
-    if len(meta["turns"]) != 5 or meta["model"] != MODEL:
+    if len(meta["turns"]) != 5 or meta["model"] != model:
         raise ValueError("five completed native turns required")
-    rows = [inspect_turn(root,n,meta["session"]) for n in range(1,6)]
+    rows = [inspect_turn(root,n,meta["session"],model) for n in range(1,6)]
     by_stage = {row["stage"]: row for row in rows}
     for row in rows:
         row.update(api_attempts=0, upstream_replies=0, api_success=0, prompt_tokens=0, peak_prompt_tokens=0, completion_tokens=0, cached_tokens=0,
@@ -190,7 +190,7 @@ def audit(root):
             unknown.append({"attempt":request["n"],"stage":request["turn"],"status":request.get("status")})
             continue
         result = request["response"]
-        if result.get("model") != MODEL or request["request"]["model"] != MODEL:
+        if result.get("model") != model or request["request"]["model"] != model:
             raise ValueError("unexpected upstream model")
         if any(t["function"]["name"] != TOOL for t in request["request"].get("tools", [])):
             raise ValueError("unexpected upstream tool")
@@ -215,12 +215,15 @@ def audit(root):
         stage["first_upstream_tool_results"] = dict(Counter(
             first_return.get(ident, "unobserved") for ident,(number,_) in expected.items()
             if number == stage["stage"]))
-    result = {"model":MODEL, "session":meta["session"], "stages":rows, "attempts_without_upstream_usage":unknown}
+    result = {"model":model, "session":meta["session"], "stages":rows, "attempts_without_upstream_usage":unknown}
     (root / "trace-audit.json").write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n")
     return result
 
 
 if __name__ == "__main__":
-    parser=ArgumentParser(description=__doc__);parser.add_argument("run",type=Path)
-    data=audit(parser.parse_args().run)
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("run", type=Path)
+    parser.add_argument("--model", default=MODEL)
+    args = parser.parse_args()
+    data = audit(args.run, model=args.model)
     print("Reconciled five native turns,",sum(r["executed"] for r in data["stages"]),"shell operations")

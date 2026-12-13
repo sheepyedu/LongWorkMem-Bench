@@ -1,0 +1,245 @@
+{
+  "frames": 61,
+  "fitted_plates": 20,
+  "collisions": [],
+  "hardware_contacts": [
+    [
+      "bell",
+      "link"
+    ],
+    [
+      "collar",
+      "link"
+    ]
+  ],
+  "max_floor_error_mm": 4e-06,
+  "lowest_vertex_mm": -0.0,
+  "rest_interfaces": [
+    [
+      "bell",
+      "link"
+    ],
+    [
+      "bib",
+      "body"
+    ],
+    [
+      "body",
+      "foreleg_l"
+    ],
+    [
+      "body",
+      "foreleg_r"
+    ],
+    [
+      "body",
+      "head"
+    ],
+    [
+      "body",
+      "mantle_l"
+    ],
+    [
+      "body",
+      "mantle_r"
+    ],
+    [
+      "body",
+      "service"
+    ],
+    [
+      "body",
+      "tail"
+    ],
+    [
+      "body",
+      "thigh_l"
+    ],
+    [
+      "body",
+      "thigh_r"
+    ],
+    [
+      "brow_l",
+      "head"
+    ],
+    [
+      "brow_r",
+      "head"
+    ],
+    [
+      "cheek_l",
+      "head"
+    ],
+    [
+      "cheek_r",
+      "head"
+    ],
+    [
+      "collar",
+      "link"
+    ],
+    [
+      "crest",
+      "head"
+    ],
+    [
+      "ear_drive_l",
+      "ear_l"
+    ],
+    [
+      "ear_drive_l",
+      "head"
+    ],
+    [
+      "ear_drive_r",
+      "ear_r"
+    ],
+    [
+      "ear_drive_r",
+      "head"
+    ],
+    [
+      "ear_l",
+      "head"
+    ],
+    [
+      "ear_r",
+      "head"
+    ],
+    [
+      "eye_l",
+      "head"
+    ],
+    [
+      "eye_r",
+      "head"
+    ],
+    [
+      "filament_0_l",
+      "head"
+    ],
+    [
+      "filament_0_r",
+      "head"
+    ],
+    [
+      "filament_1_l",
+      "head"
+    ],
+    [
+      "filament_1_r",
+      "head"
+    ],
+    [
+      "filament_2_l",
+      "head"
+    ],
+    [
+      "filament_2_r",
+      "head"
+    ],
+    [
+      "foreleg_l",
+      "mantle_l"
+    ],
+    [
+      "foreleg_l",
+      "paw_fl"
+    ],
+    [
+      "foreleg_l",
+      "shin_l"
+    ],
+    [
+      "foreleg_r",
+      "mantle_r"
+    ],
+    [
+      "foreleg_r",
+      "paw_fr"
+    ],
+    [
+      "foreleg_r",
+      "shin_r"
+    ],
+    [
+      "head",
+      "nose"
+    ],
+    [
+      "head",
+      "receiver"
+    ],
+    [
+      "head",
+      "smile_l"
+    ],
+    [
+      "head",
+      "smile_r"
+    ],
+    [
+      "hip_drive_l",
+      "thigh_l"
+    ],
+    [
+      "hip_drive_r",
+      "thigh_r"
+    ],
+    [
+      "mantle_l",
+      "rotor_l"
+    ],
+    [
+      "mantle_r",
+      "rotor_r"
+    ],
+    [
+      "nose",
+      "seam"
+    ],
+    [
+      "paw_bl",
+      "thigh_l"
+    ],
+    [
+      "paw_br",
+      "thigh_r"
+    ],
+    [
+      "seam",
+      "smile_l"
+    ],
+    [
+      "seam",
+      "smile_r"
+    ],
+    [
+      "smile_l",
+      "smile_r"
+    ]
+  ],
+  "min_band_vertex_body_mm": 2.445,
+  "min_bell_vertex_body_mm": 0.581,
+  "max_body_tail_edge_relative_change": 0.12523,
+  "excursion_mm": {
+    "head": 53.447,
+    "tail": 47.94
+  },
+  "max_glb_vertex_error_mm": {
+    "1": 0.000445,
+    "11": 0.000435,
+    "23": 0.000451,
+    "31": 0.000474,
+    "41": 0.000445,
+    "53": 0.000419,
+    "61": 0.000445
+  },
+  "mesh_count": 46,
+  "bones": 33,
+  "glb_images": 15,
+  "packed_images": 15,
+  "animation": "N09 | Perimeter sweep",
+  "glb_triangles": 7848
+}

@@ -196,7 +196,7 @@ class D17(unittest.TestCase):
                 dict(role="user", content=[dict(type="tool_result", tool_use_id="op", content=blocks)])
             ],
         )
-        self.assertIn("data:image/png;base64,Zm9v", json.dumps(translate(q, {})))
+        self.assertIn("data:image/png;base64,Zm9v", json.dumps(translate(q, {}, allowed={"mcp__creation__canvas_view"})))
 
         def hashed(data):
             return _receipt_hash(("canvas_view", {}, dict(type="image", data=data)))

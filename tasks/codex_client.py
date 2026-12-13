@@ -25,6 +25,7 @@ class Client:
         self.allow_empty_resource_listing = allow_empty_resource_listing
         self.single_agent = single_agent
         self.provider_url = provider_url
+        self.request_journal_url = None
         if compact_at is not None and (type(compact_at) is not int or compact_at <= 0):
             raise ValueError("Expected a positive native compaction threshold")
         self.compact_at = compact_at
@@ -68,6 +69,11 @@ class Client:
             }
             env.update(CODEX_HOME=str(home), HOME=str(root))
             argv = [shutil.which("codex") or "codex", "app-server", "--stdio"]
+            if self.request_journal_url is not None:
+                if not self.request_journal_url.startswith("http://127.0.0.1:") or self.provider_url:
+                    raise ValueError("Expected a local native request journal")
+                env["NO_PROXY"] = env["no_proxy"] = "127.0.0.1,localhost"
+                argv.extend(["-c", "openai_base_url=" + json.dumps(self.request_journal_url)])
             if self.mcp_command:
                 repo = str(Path(__file__).resolve().parent.parent)
                 # Only the isolated client reads this local configuration.
@@ -129,8 +135,8 @@ class Client:
                 (self.run / "trace" / "codex.stderr").open("x")
             )
             self.launch = argv, err, env
-            self._start_server()
             self.stack.callback(self.stop)
+            self._start_server()
             return self
         except BaseException:
             self.stack.close()
@@ -158,6 +164,8 @@ class Client:
         self.send({"method": "initialized"})
 
     def stop(self):
+        if getattr(self, "p", None) is None or self.p.stdout.closed:
+            return
         self.p.stdin.close()
         try:
             self.p.wait(timeout=8)
