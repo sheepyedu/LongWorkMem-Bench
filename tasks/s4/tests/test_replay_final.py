@@ -1,13 +1,15 @@
 import json
 import os
+import shutil
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from tasks.s4.engine import IMAGE
 from tasks.s4.records import write
+from tasks.s4.scoring import VERSION, LEGACY_VERSION
 from tasks.s4.runtime import environment, replay, state_receipt
-from tasks.s4.schedule import FILING_SHIFTS, PHASES, PROMPTS, PROTOCOL
+from tasks.s4.schedule import FILING_SHIFTS, PHASES, PROMPTS, PROTOCOL, LEGACY_PROTOCOL
 
 
 def witness(root, image):
@@ -65,6 +67,7 @@ def witness(root, image):
         root / "manifest.json",
         {
             "protocol": PROTOCOL,
+            "scoring_version": VERSION,
             "status": "complete",
             "case": "site21",
             "arm": "single",
@@ -96,6 +99,58 @@ class EarlyLeagueTests(unittest.TestCase):
             write(root / "manifest.json", meta)
             with self.assertRaises(ValueError):
                 replay(root)
+
+    def test_commission_branch_on_frozen_board(self):
+        # Replay every decision up to the last one. The historical seat
+        # ended its turn at position 510, with a legal but unfunded city.
+        import tarfile
+
+        source = Path(__file__).resolve().parents[3] / "rollout/s4/gpt61terra-codex"
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with tarfile.open(source / "replay.tar.xz") as package:
+                package.extractall(root, filter="data")
+            path = root / "manifest.json"
+            meta = json.loads(path.read_text())
+            self.assertEqual(meta["protocol"], LEGACY_PROTOCOL)
+            self.assertEqual(replay(root, IMAGE)["score"], 76.5)
+            trace = root / "trace"
+            journal = trace / "mcp.jsonl"
+            rows = list(map(json.loads, journal.read_text().splitlines()))
+            self.assertEqual(rows[-1]["result"]["event"]["action"], "END_TURN")
+            self.assertEqual(rows[-1]["args"]["position"], 510)
+
+            # Reconstruct the complete alternate trajectory using only
+            # simulator receipts. Keep the archived native files unchanged.
+            branch = root / "alternate"
+            branch.mkdir()
+            shutil.copytree(trace, branch / "trace", ignore=shutil.ignore_patterns("*.jsonl"))
+            trace = branch / "trace"
+            with environment(IMAGE, trace, branch / "notes") as desk:
+                for block in meta["blocks"]:
+                    desk.start(block["phase"])
+                    self.assertEqual(state_receipt(desk), block["before"])
+                    for row in rows[desk.seq:min(block["last_tool"], len(rows) - 1)]:
+                        self.assertEqual(desk.dispatch(row["tool"], row["args"]), row["result"])
+                self.assertEqual(desk.active.state["position"], 510)
+                options = desk.active.request("legal")["actions"]
+                choice, = [i for i, op, node in options if op == "BUILD_CITY" and node == 21]
+                receipt = desk.dispatch("act", {"position": 510, "choice": choice})
+                self.assertEqual(receipt["event"]["wheat_after_spend"], 1)
+                self.assertTrue(receipt["segment_done"])
+                meta["blocks"][-1]["after"] = state_receipt(desk)
+            write(branch / "manifest.json", meta)
+            old = replay(branch, IMAGE)
+            self.assertEqual(old["score"], 96.5)
+            updated = dict(meta, protocol=PROTOCOL, scoring_version=VERSION)
+            write(branch / "manifest.json", updated)
+            current = replay(branch, IMAGE)
+            self.assertEqual(current["score"], 74.5)
+            self.assertEqual(current["checks"]["city_work"], [0, 22])
+            self.assertEqual(current["reserve_windows"], old["reserve_windows"])
+            write(branch / "manifest.json", dict(updated, scoring_version=LEGACY_VERSION))
+            with self.assertRaisesRegex(ValueError, "inconsistent"):
+                replay(branch, IMAGE)
 
     def test_player_surface_only_exposes_board_operations(self):
         import subprocess

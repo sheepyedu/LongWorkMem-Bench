@@ -1,6 +1,7 @@
 """Frozen public briefings and interaction windows of the 40-turn task."""
 
-PROTOCOL = "catan-early-v1-40"
+LEGACY_PROTOCOL = "catan-early-v1-40"
+PROTOCOL = "catan-early-v2-40"
 CONTEXT = """You are You, one player in a four-seat Catan league. Carry out the user work orders on this single persistent board.
 Ash, Flint and Sail play for themselves. Names persist across games; colors and boards can change.
 Only tools affect the board. Never report a trade as completed before a CONFIRM_TRADE receipt.

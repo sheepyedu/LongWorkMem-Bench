@@ -8,6 +8,7 @@ from tasks.codex_client import Client
 from .records import write
 from .runtime import environment, state_receipt
 from .schedule import CONTEXT, PHASES, PROMPTS, PROTOCOL
+from .scoring import VERSION
 from .tools import TOOLS
 
 
@@ -21,6 +22,7 @@ def run_codex_game(dest, image, model, effort):
         "effort": effort,
         "harness": "codex-app-server",
         "protocol": PROTOCOL,
+        "scoring_version": VERSION,
         "arm": "single",
         "case": "site21",
         "opponent": "strategic",
