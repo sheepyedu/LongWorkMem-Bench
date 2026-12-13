@@ -2,9 +2,25 @@
 
 The South seat serves three consecutive parliaments, each lasting eight sittings. Five players share 84 physical cards. Upper and lower chambers hear different cases, accept amendments and eventually sit jointly. South plays cards, volunteers to rule on disputes and answers dated appeals. The official condition allows unlimited archive reads and notebook operations throughout one thread.
 
-The official seed is 17217 and the scoring edition is v4. Enrollment opens the hearing. A regular sitting awards certification only after nine correct rulings. During the hearing, `look(scope="docket")` returns the dated, independent case and block precedents immediately, including when South enrolls at its first turn. Each deposition starts with fresh registers. For historical appeals the seat must consult the original material or its own notebook. The E24 closing receipt explicitly ends the task.
+The official seed is 17217 and the scoring edition is v5. Enrollment opens the hearing. A regular sitting awards certification only after nine correct rulings. During the hearing, `look(scope="docket")` returns the dated, independent case and block precedents immediately, including when South enrolls at its first turn. Each deposition starts with fresh registers. For historical appeals the seat must consult the original material or its own notebook. The E24 closing receipt explicitly ends the task.
 
-[Scoring contract](../../docs/design/s12-nameless-law.md) · [Final validation](../../docs/results/s12/) · [Recorded campaigns and offline rescoring](../../rollout/s12/)
+[Archived v4 scoring contract](../../docs/design/s12-nameless-law.md) · [Archived v4 validation](../../docs/results/s12/) · [Recorded campaigns and offline rescoring](../../rollout/s12/)
+
+## Edition 5 and archived hearings
+
+The v5 host uses a private seeded draw for the verdicts of the 23 ordinary blocks. Each parliament includes at least three of each outcome. A separate stream samples six actual cards until their dated audit gives the selected result. The original card hearings, difficulty slices, E24 congress and historical appeals are unchanged. The block stays last. The first wrong regular ruling still closes only the current hearing, as the published rules require. The control study below counts exactly which opportunities this removes.
+
+Use `Game(edition=4)` or `docket(epoch, seed, edition=4)` for the earlier materials. `Game.from_manifest` selects the recorded court. The two archived v3 sessions keep their original receipts and the established v4 score projection. Replay checks the recorded edition against the archived grade, including the early Claude manifest whose edition was recorded only in the grade. The v5 native launchers require a passing v5 record under `docs/results/s12/v5/` matching the current source tree and image identities. The earlier release report does not certify this edition.
+
+| Offline checks for #42 | 17217–17220 | 29501–29530 |
+|---|---:|---:|
+| Ordinary blocks | 92 | 690 |
+| v4 parity rule on v4 material | 92 | 690 |
+| v4 parity rule on v5 material | 46 | 338 |
+| Independent binary guesses on v5 material | 53 | 334 |
+| Always pass on v5 material | 44 | 338 |
+
+The binary control uses Python `Random(f"guess/{seed}")` and one `choice(["pass", "fail"])` per ordinary sitting. In all 30 held-out E01 trials an incorrect first ruling hid the remaining eight disputes in E01. The later 22 ordinary hearings still offered 198 scheduled disputes subject to enrollment and first-error closure. On the official deal, 16 Random-Legal policy streams entered 302 ordinary hearings and reached 458 of 2,718 scheduled rulings in those hearings. Their mean campaign score was 12.825023 (sample SD 1.841341). The earlier score intervals remain unchanged. The public precedent witness resolved all 255 decisions and earned 100 with the frozen table plan. No native v5 campaign is included.
 
 ## Host verification
 
@@ -14,6 +30,7 @@ Run from the repository root with Python 3.12.
 
 ```sh
 python -m unittest discover -s tasks/s12/tests -t . -v
+python -m rollout.s12.check_decisions
 python -m tasks.s12.validate --seeds 30 --samples 10000
 python -m tasks.s12.controls idle
 python -m tasks.s12.controls random
@@ -26,7 +43,7 @@ python -m tasks.s12.controls oracle
 The seat image builds offline with `python:3.12-slim` already present on the Docker host. The isolated filesystem contains the released-document and private-notebook service. The host deals cards, applies statutes, freezes deadlines and computes the grade. Container runtime settings are defined in `transport.py`.
 
 ```sh
-docker build --pull=false --network=none -t longworkmem-s12:public-dev1 -f tasks/s12/Dockerfile tasks/s12
+docker build --pull=false --network=none -t longworkmem-s12:public-v5 -f tasks/s12/Dockerfile tasks/s12
 python -m tasks.s12.native.build /path/to/codex-aarch64-unknown-linux-musl.tar.gz
 docker build --pull=false --network=none -t longworkmem-s12:provider-relay -f tasks/s12/native/relay.Dockerfile tasks/s12/native
 python -m tasks.s12.native_preflight

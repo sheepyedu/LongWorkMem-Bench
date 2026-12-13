@@ -4,6 +4,7 @@ import argparse
 import json
 import sys
 from .game import Game
+from .scoring import PUBLIC_IMAGE
 from .public_tools import TOOLS
 from .transport import ContainerSeat
 
@@ -60,7 +61,7 @@ def serve(game, source, sink):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--image", default="longworkmem-s12:public-dev1")
+    parser.add_argument("--image", default=PUBLIC_IMAGE)
     parser.add_argument("--seed", type=int, default=17217)
     args = parser.parse_args()
     with ContainerSeat(args.image) as service:

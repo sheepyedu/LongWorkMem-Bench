@@ -19,4 +19,4 @@ python -m rollout.s12.replay_public rollout/s12/deepseek-cc.tar.gz
 python -m rollout.s12.check_decisions
 ```
 
-The witness uses a host-planned sequence for table play. Its 237 current and 18 historical rulings come exclusively from the dated precedents available through the player interface. [Task](../../tasks/s12/) · [Validation](../../docs/results/s12/) · [Scoring contract](../../docs/design/s12-nameless-law.md)
+The two replay commands preserve the historical versions. The separate witness runs the current v5 docket using a host-planned sequence for table play. Its 237 current and 18 historical rulings come exclusively from the dated precedents available through the player interface. [Task](../../tasks/s12/) · [Validation](../../docs/results/s12/) · [Scoring contract](../../docs/design/s12-nameless-law.md)

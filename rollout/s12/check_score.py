@@ -140,7 +140,7 @@ def check(g):
 
 
 def replay(actions, negatives=False):
-    g = Game()
+    g = Game(edition=4)  # Frozen v4 oracle and projected v3 decisions.
     tested = set()
     for tool, args in actions:
         phase = g.phase

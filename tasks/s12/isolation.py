@@ -7,6 +7,7 @@ import hashlib
 import re
 from .transport import ContainerSeat
 from .game import Game
+from .scoring import PUBLIC_IMAGE
 from .public_tools import TOOLS
 
 
@@ -161,7 +162,7 @@ def verify(public, native):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--public", default="longworkmem-s12:public-dev1")
+    p.add_argument("--public", default=PUBLIC_IMAGE)
     p.add_argument("--native", default="longworkmem-s12:codex-0.172.0")
     a = p.parse_args()
     print(json.dumps(verify(a.public, a.native), indent=2))

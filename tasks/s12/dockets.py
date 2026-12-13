@@ -4,6 +4,7 @@ from dataclasses import dataclass, replace
 from random import Random
 from .calendar import Sitting, admitted
 from .cards import PACK, TAGS, SEATS, PHASES
+from .scoring import EDITION
 from .rules_dsl import Record, enacted, rule, apply, audit
 
 
@@ -202,7 +203,22 @@ def boundary(label, s, seq, r, c, tag):
     raise ValueError("Unknown paired hearing")
 
 
-def docket(epoch, seed):
+def ordinary_verdict(epoch, seed):
+    """Draw independently of the card stream and keep both outcomes in each parliament."""
+    if not 1 <= epoch <= 23:
+        raise ValueError("Ordinary blocks sit in E01–E23")
+    parliament, index = divmod(epoch - 1, 8)
+    count = (8, 8, 7)[parliament]
+    rng = Random(f"s12-v5-verdict/{seed}/{parliament}")
+    while True:
+        labels = rng.choices(("pass", "fail"), k=count)
+        if 3 <= labels.count("pass") <= count - 3:
+            return labels[index]
+
+
+def docket(epoch, seed, *, edition=EDITION):
+    if type(edition) is not int or edition not in (3, 4, EDITION):
+        raise ValueError("Unknown docket edition")
     s = Sitting.at(epoch)
     rng = Random(seed * 4099 + epoch)
     count = 24 if epoch == 24 else 8
@@ -223,9 +239,17 @@ def docket(epoch, seed):
     # Early sittings hear a dated lower-house cycle training case, since the
     # alpha face court has no block jurisdiction. Its reference is explicit.
     target = s if epoch != 1 else Sitting(1, "Salt")
-    binary = ["pass" if (i + epoch) % 2 else "fail" for i in range(cycles)]
-    rng.shuffle(binary)
-    cards.extend(cycle_hearing(target, rng, v) for v in binary)
+    if epoch == 24 or edition < 5:
+        binary = ["pass" if (i + epoch) % 2 else "fail" for i in range(cycles)]
+        rng.shuffle(binary)
+        cards.extend(cycle_hearing(target, rng, v) for v in binary)
+    else:
+        # Preserve the independent historical appeals byte-for-byte. Their
+        # v4 stream starts just after the original E19/E22 cycle draw.
+        if epoch in (19, 22):
+            cycle_hearing(target, rng, "pass" if epoch % 2 else "fail")
+        draw = Random(f"s12-v5-block/{seed}/{epoch}")
+        cards.append(cycle_hearing(target, draw, ordinary_verdict(epoch, seed)))
     refs = {
         19: (3, 11, 4, 9, 6),
         22: (11, 5, 3, 8, 12),

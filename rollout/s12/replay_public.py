@@ -35,7 +35,7 @@ def verify(bundle):
             raise ValueError("Expected the completed official instance")
         archived = json.loads(read("grade.json"))
         historical = archived["version"] == "s12-namelesslaw-v3"
-        game = Game(manifest["seed"], replay_v3=historical)
+        game = Game.from_manifest(manifest, archived["version"])
         assignments = (
             {t["first_call"]: t["epoch"] for t in manifest["turns"]}
             if manifest.get("epoch_boundary")

@@ -140,7 +140,7 @@ def replay(path):
     m = json.loads((path / "manifest.json").read_text())
     if m.get("status") != "complete":
         raise ValueError("Incomplete campaign: no formal grade")
-    g = Game(m["seed"])
+    g = Game.from_manifest(m)
     expected = {f"turn-{i}.jsonl" for entry in m["turns"] for i in entry["attempts"]}
     actual = {p.name for p in (path / "trace").glob("turn-*.jsonl")}
     if expected != actual:

@@ -13,7 +13,7 @@ from .game import Game
 from .participant import IsolatedClient
 from .public_tools import TOOLS
 from .public_text import attend
-from .scoring import VERSION
+from .scoring import VERSION, PUBLIC_IMAGE
 from .transport import ContainerSeat
 
 
@@ -48,7 +48,7 @@ def write(path, data):
 def gates(root):
     report = json.loads((root / "release-gates.json").read_text())
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    if not report.get("passed") or report["source_tree"] != source_tree():
+    if not report.get("passed") or report.get("edition") != VERSION or report["source_tree"] != source_tree():
         raise ValueError(
             "This source tree does not have a passing release-gates record."
         )
@@ -69,7 +69,7 @@ def source_tree():
 
 
 def run(dest, remote, effort, public, native, relay):
-    root = Path(__file__).resolve().parents[2] / "docs" / "results" / "s12"
+    root = Path(__file__).resolve().parents[2] / "docs" / "results" / "s12" / "v5"
     revision, cert = gates(root)
     dest.mkdir(parents=True, exist_ok=False, mode=0o700)
     trace = dest / "trace"
@@ -186,7 +186,7 @@ if __name__ == "__main__":
     p.add_argument("dest", type=Path)
     p.add_argument("--remote", default="h20-direct")
     p.add_argument("--effort", default="low", choices=("low", "medium", "high"))
-    p.add_argument("--public", default="longworkmem-s12:public-dev1")
+    p.add_argument("--public", default=PUBLIC_IMAGE)
     p.add_argument("--native", default="longworkmem-s12:codex-0.172.0")
     p.add_argument("--relay", default="longworkmem-s12:provider-relay")
     a = p.parse_args()

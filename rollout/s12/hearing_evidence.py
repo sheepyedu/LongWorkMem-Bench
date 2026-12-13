@@ -19,9 +19,9 @@ from .check_decisions import (
 
 
 def inspect(root):
-    historical = json.loads((root / "grade.json").read_text())["version"] == "s12-namelesslaw-v3"
-    game = Game(replay_v3=historical)
+    version = json.loads((root / "grade.json").read_text())["version"]
     meta = json.loads((root / "manifest.json").read_text())
+    game = Game.from_manifest(meta, version)
     turns = {t["first_call"]: t["epoch"] for t in meta["turns"]}
     shown, models, prior = set(), {}, defaultdict(lambda: ([], []))
     logs, courts, findings = defaultdict(list), {}, []
@@ -51,7 +51,7 @@ def inspect(root):
                     )["text"]
                     for p in names
                 ]
-                if not historical and ref == epoch and panel["phase"] == "hearing":
+                if not game.replay_v3 and ref == epoch and panel["phase"] == "hearing":
                     texts.extend(game.hearing_precedents().values())
                 ev = evidence(ref, texts, logs[ref])
                 models[cache] = ev, infer(ref, ev)
