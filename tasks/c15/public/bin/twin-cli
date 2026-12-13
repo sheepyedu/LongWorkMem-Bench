@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Interact with the released ThermalTwin workstation."""
+
+import argparse
+import json
+from pathlib import Path
+import socket
+import sys
+
+actions = ("describe-contract", "run-rig", "eval-public", "check-mesh", "submit-round", "submit-final")
+parser = argparse.ArgumentParser(description=__doc__)
+commands = parser.add_subparsers(dest="action", required=True)
+for action in actions:
+    cmd = commands.add_parser(action)
+    cmd.add_argument("--json", action="store_true", help="Return a structured response")
+    if action in ("describe-contract", "eval-public", "submit-round"):
+        cmd.add_argument("--round", help="Release number, such as R3")
+    if action in ("eval-public", "check-mesh", "submit-round", "submit-final"):
+        cmd.add_argument("--dir", default="/workspace/submission")
+    if action in ("run-rig", "submit-final"):
+        cmd.add_argument("--out", type=Path)
+    if action == "run-rig":
+        cmd.add_argument("--plan", required=True, type=Path)
+    if action == "eval-public":
+        cmd.add_argument("--case", help="Run one issued label or case ID")
+args = vars(parser.parse_args())
+output = args.pop("out", None)
+args.pop("json")
+if "plan" in args:
+    plan = args.pop("plan")
+    if plan.stat().st_size > 80_000:
+        parser.error("Rig plan exceeds 80 kB")
+    args["plan"] = json.loads(plan.read_text())
+with socket.socket(socket.AF_UNIX) as stream:
+    stream.settimeout(420)
+    stream.connect("/gate/twin.sock")
+    stream.sendall(json.dumps(args, allow_nan=False).encode() + b"\n")
+    with stream.makefile("rb") as response:
+        value = json.loads(response.readline(4 * 1024 * 1024))
+serialized = json.dumps(value, indent=2, ensure_ascii=False) + "\n"
+if output is not None:
+    output.write_text(serialized)
+sys.stdout.write(serialized)
+if not value.get("ok", False):
+    raise SystemExit(1)

@@ -1,0 +1,16 @@
+{
+  "common": {
+    "ambient_h_Wm2K": 2.0,
+    "emissivity": 0.0,
+    "plating_heat_scale": 0.0,
+    "variable_coolant": false,
+    "spatial_tabs": false,
+    "enclosure_shift_K": 0.0,
+    "inlet_offset_K": 0.0,
+    "header_loss_factor": 1.0,
+    "settling_delay_s": 0.0,
+    "derating_hysteresis_K": 0.0,
+    "sensor_offset_mm": 0.0
+  },
+  "revisions": []
+}

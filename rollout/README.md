@@ -30,6 +30,7 @@
 | [C12](c12/) | SymCore-to-C · [Final scoring audit](c12/final/README.md), three [native-client trajectories and sealed sources](c12/trajectories/README.md). |
 | [C13](c13/) | SQLGlot-to-C · English five-release native Codex / Terra campaigns, per-request evidence, offline anchors and independent clean replays. |
 | [C14](c14/) | SiliconECO 1.3 · Six-release case, full native Codex and Claude Code trajectories, and clean offline regrades of 75.71 and 90.00. |
+| [C15](c15/) | ThermalTwin · Three six-release native trials. Final scores are 78.88 for continuous Terra, 85.27 for continuous DeepSeek Flash and 81.99 for reset Terra. [Scores, native trajectories and provider exchanges](c15/README.md) |
 | [C16](c16/) | AeroCore-3D 1.2. Six releases in one session per harness, archived native Codex and Claude Code trajectories, and clean CPU regrades of 35.60 and 45.36. |
 | [C17](c17/) | FaultForge 1.4. Latest case, two original six-release native trajectories, and independent clean-room regrades of both sealed submissions. |
 | [S1](s1/) | DeepSeek 4.1 Flash · 59.712/100 |

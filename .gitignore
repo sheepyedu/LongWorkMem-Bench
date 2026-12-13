@@ -28,6 +28,7 @@ __pycache__/
 !/rollout/s3/archives/
 
 /.w3-build/
+/.c15-build/
 
 /.c16-build/
 

@@ -1,0 +1,10 @@
+{
+  "round_id": "R1",
+  "entrypoint": "solver/predict_case.py",
+  "openfoam_case_dir": "openfoam_case",
+  "params_paths": [
+    "params/cell_constitutive_v1.json",
+    "params/pack_cht_calibrated.json",
+    "params/platform_policies.json"
+  ]
+}

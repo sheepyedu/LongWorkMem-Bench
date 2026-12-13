@@ -1,0 +1,8 @@
+numpy==2.2.6
+scipy==1.15.3
+pybamm==25.10.2
+pybammsolvers==0.3.3
+pandas==2.2.3
+meshio==5.3.5
+xarray==2025.6.1
+python-dateutil==2.9.0.post0

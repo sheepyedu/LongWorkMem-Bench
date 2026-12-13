@@ -1,0 +1,16 @@
+{
+  "resistance_ohm": 0.027,
+  "resistance_temp_K": 1650.0,
+  "k_radial_WmK": 0.55,
+  "k_axial_WmK": 25.5,
+  "tim_k_WmK": 2.6,
+  "contact_m2KW": {"base": 0.00015},
+  "tab_ohm": {"base": 0.0003},
+  "channel_friction_factor": 1.0,
+  "current_sharing": false,
+  "coupled_interface": false,
+  "mesh_resolution": 6,
+  "exchange_iterations": 1,
+  "time_step_s": 10,
+  "aged_cells": {}
+}

@@ -1,0 +1,5 @@
+{
+  "M50": {"cp_JkgK": 950.0, "mass_kg": 0.068, "radial_K_W": 1.65, "ambient_K_W": 19.0, "entropy_scale": 1.0, "voltage_offset_V": 0.0},
+  "HG2": {"cp_JkgK": 980.0, "mass_kg": 0.048, "radial_K_W": 1.85, "ambient_K_W": 21.0, "entropy_scale": 1.0, "voltage_offset_V": 0.0},
+  "reversible_heat": false
+}
