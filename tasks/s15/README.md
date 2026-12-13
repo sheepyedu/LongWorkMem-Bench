@@ -8,6 +8,7 @@ and 16,636 immutable, publication-gated records.
 
 - [Participant contract](participant/TASK.md) is the only task document mounted in the model's container.
 - [Pressure edition](design/pressure-edition.md) describes the current dispatch and score changes.
+- [Fixed-dispatch sensitivity study](design/pressure-edition.md#固定出清轨迹的敏感性对照) compares reserve requests, value of lost load and wind bias under v4.
 - [Original benchmark design and validation](design/operator-evaluation.md) documents the scenario and source transformations. Its scoring section records the original edition.
 - [Data provenance and attribution](data/README.md) describes the frozen inputs and source archives.
 - [Public-source lock](source-lock.json) lists SHA-256 digests and exact retrieval URLs. It stays outside the participant container.
