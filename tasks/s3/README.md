@@ -110,3 +110,55 @@ electrical service alongside recorded campaign outcomes. The original
 native histories use the frozen first edition and its scorer. Both are
 available with action-only replays of the published edition in the
 [rollout archive](../../rollout/s3/).
+
+## Optional survey controls for #42
+
+The official game remains `iron-bastion-en/3.1`. Run the following offline
+experiment with a fresh destination. It plays each standard and perturbed
+map in five conditions and replays every journal from the first handover.
+
+```sh
+python -m tasks.s3.surveys "$SURVEY_RUN" --jobs 4
+python -m tasks.s3.replay "$SURVEY_RUN/17217-standard/notes.jsonl" \
+    "$SURVEY_RUN/17217-standard/bastion_codex.sqlite"
+```
+
+Each worker creates a fresh public planner every window. The construction
+manual stays available at every build. Only the notes condition saves
+survey coordinates, using the actual notebook operations. The survey
+editions change what can be retrieved through the eight existing tools.
+Their names extend the 3.1 edition string. The handover lists access
+rules under `survey_access`. For custom trials pass the corresponding
+constant from `rules.py` to `Desk(..., edition=...)`. Formal admission
+rejects journals from these control editions.
+
+| Condition | Edition constant | Prior map coordinates | Prior survey and settled reports | Mean score across 20 cases |
+|---|---|---|---|---:|
+| full | VERSION | visible | available | 100 |
+| archive-only | SURVEY_PANEL | hidden | available | 100 |
+| panel-only | SURVEY_ARCHIVE | visible | closed | 100 |
+| neither | SURVEY_MEMORY | hidden | closed | 30.5535 |
+| notes | SURVEY_MEMORY | hidden | closed | 100 |
+
+Hiding coordinates removes older cells from the panel, terrain glyphs
+and sector deposits. Newly surveyed deposits stay visible for their
+release wave. Closing prior records restricts the survey index, paged
+and targeted reads and both settled-report paths. The current debrief,
+live balances, current structures and forecasts stay observable. The
+test measures the reference planner's dependence on coordinate recall.
+Other strategies might infer locations from existing structures, the
+fixed maps or construction feedback.
+
+The four full-score conditions produced identical physical ledgers per
+case across 75 windows. Each condition reached 60 assessments, with
+42 FLANK, 0 ARMOR and 0 AIR_RAID responses. In the neither condition
+the core fell after 42 windows on all 20 maps. Scores ranged from
+29.34 to 32.65, with no responses at the 20 reached assessments.
+The existing copper-spam control ended before the first assessment
+on all 20 maps. These observations do not establish that a branch is
+unreachable. The release keeps its original thresholds.
+
+All 100 paired control journals also matched a separate read-only
+Python 3.12 container replay for score, window count, ledger hash and
+receipt root. A local Claude fixture checked the default edition over
+four windows. The Codex fixture and full native admission remain pending.

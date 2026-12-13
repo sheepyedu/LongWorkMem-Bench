@@ -7,6 +7,11 @@ import json
 
 LEGACY_VERSION = "iron-bastion-en/3"
 VERSION = "iron-bastion-en/3.1"
+# Optional paired survey controls. Neither flag alters the physical rules.
+SURVEY_PANEL = "iron-bastion-en/3.1-survey-panel"
+SURVEY_ARCHIVE = "iron-bastion-en/3.1-survey-archive"
+SURVEY_MEMORY = "iron-bastion-en/3.1-survey-memory"
+SURVEY_EDITIONS = (SURVEY_PANEL, SURVEY_ARCHIVE, SURVEY_MEMORY)
 SCORE_VERSION = "iron-bastion-score/3"
 SIZE = 48
 SCALE = 1000

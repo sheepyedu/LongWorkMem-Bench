@@ -160,9 +160,9 @@ class Codex:
     def connect(self):
         return sqlite3.connect(self.path.resolve().as_uri()+"?mode=ro&immutable=1",uri=True)
 
-    def read(self,channel,wave,discovered,record_id=None,keywords=None,limit=8,offset=0):
+    def read(self,channel,wave,discovered,record_id=None,keywords=None,limit=8,offset=0,*,current_only=False):
         found=tuple(sorted(discovered))
-        filters=["channel=?","release_wave<=?"]
+        filters=["channel=?", "release_wave=?" if current_only else "release_wave<=?"]
         args=[channel,wave]
         if found:
             filters.append("(unlock IS NULL OR unlock IN ("+",".join("?" for _ in found)+"))")
