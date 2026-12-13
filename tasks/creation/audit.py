@@ -242,8 +242,16 @@ def _claude_receipts(events, session, model, specs, originals=()):
             elif item["type"] == "tool_result":
                 destination = rejected if item.get("is_error") else results
                 parts = item["content"]
-                if destination is results and isinstance(parts, list) and len(parts) == 1 and parts[0].get("type") == "image":
-                    source = parts[0]["source"]
+                images = [part for part in parts if part.get("type") == "image"] if isinstance(parts, list) else []
+                if destination is results and images:
+                    if len(images) != 1 or any(
+                        part.get("type") != "text" or not re.fullmatch(r"\[Image: source: [^\r\n]+\]", part.get("text", ""))
+                        for part in parts if part.get("type") != "image"
+                    ):
+                        raise ValueError("unexpected Claude image annotation")
+                    source = images[0]["source"]
+                    if source.get("type") != "base64" or source.get("media_type") not in {"image/png", "image/jpeg"}:
+                        raise ValueError("unexpected Claude image format")
                     value = dict(type="image", data=source["data"], mimeType=source["media_type"])
                     if "read_reference" in specs:
                         from tasks.d.d5.receipts import original_preview

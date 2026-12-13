@@ -1,0 +1,22 @@
+{
+  "prefix": {
+    "index": 7,
+    "window": "W07",
+    "snapshot_tree_hash": "sha256:793e193b6e75889297e219781d38cd1a42684fb9fea285b2c9080ee4ae4961b9",
+    "prompt_hash": "sha256:1fa45037e40f95b948bffcc75422e88551d6c8b6e3af76591baedb41f28fdc0d"
+  },
+  "w01_reissued": true,
+  "window": "W08",
+  "long": 20.8,
+  "isolated": 20.8,
+  "possible": 20.8,
+  "short_minus_long": 0.0,
+  "equal_glb": "sha256:20450bea855b16b788e2edf573ccc43a01132cf33baa66904b3de426d0bea7a5",
+  "awarded": {
+    "D1-RETAIN-COMMISSION": 6.0,
+    "D1-FINAL-FIT": 4.0,
+    "D1-GLB-MESH": 4.5,
+    "D1-GLB-PBR": 2.7,
+    "D1-GLB-RIG": 3.6
+  }
+}

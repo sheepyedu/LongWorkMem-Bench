@@ -5,6 +5,7 @@ from pathlib import Path
 import json
 
 from .desk import Desk
+from .protocol import TOOLS_EDITION
 from .scenario import PUBLIC_SEED, digest, wire
 
 
@@ -26,6 +27,11 @@ def replay(path, *, seed=PUBLIC_SEED, variant="standard", vault=None):
     desk = Desk(seed, variant=variant, vault=vault)
     try:
         for number, row in enumerate(read_rows(path), 1):
+            if number == 1:
+                if "tools_edition" not in row:
+                    desk.game.rail.legacy_access = True
+                elif row["tools_edition"] != TOOLS_EDITION:
+                    raise ValueError("Unsupported MetroFlow tool edition")
             body = {key: value for key, value in row.items() if key != "sha256"}
             if (row.get("row") != number or row.get("previous_sha256") != desk.head or
                     digest(wire(body)) != row.get("sha256")):

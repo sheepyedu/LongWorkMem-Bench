@@ -1,0 +1,370 @@
+{
+  "max": 24,
+  "long_W06": 24.0,
+  "short_W06": 24.0,
+  "memory_drop": 0.0,
+  "checks": {
+    "long": {
+      "D11-COUNTERWEIGHT": {
+        "earned": 2.0,
+        "evidence": true
+      },
+      "D11-COM-STABILITY": {
+        "earned": 3.0,
+        "evidence": {
+          "margins": {
+            "POSE_NEUTRAL": 0.09603699763984286,
+            "POSE_READ": 0.0960112382826159,
+            "POSE_STORAGE": 0.09500521468734402,
+            "POSE_WORK": 0.060597560218724186
+          },
+          "self_intersections": {
+            "POSE_NEUTRAL": [],
+            "POSE_READ": [],
+            "POSE_STORAGE": [],
+            "POSE_WORK": []
+          }
+        }
+      },
+      "D11-LINKAGE-REPLAY": {
+        "earned": 3.0,
+        "evidence": {
+          "POSE_NEUTRAL": {
+            "disconnected": [],
+            "gaps": {
+              "arm_lower-joint_elbow": 0.00019999966025352478,
+              "arm_upper-joint_elbow": 0.00019399744633119553,
+              "arm_upper-joint_wrist": 0.000200001522898674,
+              "base-arm_lower": 0.00019999966025352478,
+              "counterweight": 0.0001999961241381243,
+              "shade-joint_wrist": 0.0002599744184408337,
+              "socket": 0.0006199253257364035
+            }
+          },
+          "POSE_READ": {
+            "disconnected": [],
+            "gaps": {
+              "arm_lower-joint_elbow": 0.00019998640345875174,
+              "arm_upper-joint_elbow": 0.00019400983001105487,
+              "arm_upper-joint_wrist": 0.00019997154595330358,
+              "base-arm_lower": 0.00020091483020223677,
+              "counterweight": 0.0001999947999138385,
+              "shade-joint_wrist": 0.0002599606814328581,
+              "socket": 0.0006199251511134207
+            }
+          },
+          "POSE_STORAGE": {
+            "disconnected": [],
+            "gaps": {
+              "arm_lower-joint_elbow": 0.00019999966025352478,
+              "arm_upper-joint_elbow": 0.00019395655544940382,
+              "arm_upper-joint_wrist": 0.000200001522898674,
+              "base-arm_lower": 0.00019999966025352478,
+              "counterweight": 0.00019999686628580093,
+              "shade-joint_wrist": 0.00025998850469477475,
+              "socket": 0.0006199537310749292
+            }
+          },
+          "POSE_WORK": {
+            "disconnected": [],
+            "gaps": {
+              "arm_lower-joint_elbow": 0.00019999966025352478,
+              "arm_upper-joint_elbow": 0.0001939523353939876,
+              "arm_upper-joint_wrist": 0.000200001522898674,
+              "base-arm_lower": 0.00019999966025352478,
+              "counterweight": 0.00019999375217594206,
+              "shade-joint_wrist": 0.00025997168268077075,
+              "socket": 0.0006199369090609252
+            }
+          }
+        }
+      },
+      "D11-SHADE-UPGRADE": {
+        "earned": 6.0,
+        "evidence": {
+          "diameter_ratio": 1.2999999718252124,
+          "heavier": true,
+          "signed_baseline": true,
+          "signed_pose_match": true
+        }
+      },
+      "D11-BUTTON-GUIDE-REPLAY": {
+        "earned": 2.0,
+        "evidence": {
+          "POSE_NEUTRAL": {
+            "clearance": [
+              0.00029755919240415096,
+              0.00032690982334315777
+            ],
+            "radius": [
+              0.003606383455917239,
+              0.0036357345525175333
+            ]
+          },
+          "POSE_READ": {
+            "clearance": [
+              0.00029755919240415096,
+              0.00032690982334315777
+            ],
+            "radius": [
+              0.003606383455917239,
+              0.0036357345525175333
+            ]
+          },
+          "POSE_STORAGE": {
+            "clearance": [
+              0.00029755919240415096,
+              0.00032690982334315777
+            ],
+            "radius": [
+              0.003606383455917239,
+              0.0036357345525175333
+            ]
+          },
+          "POSE_WORK": {
+            "clearance": [
+              0.00029755919240415096,
+              0.00032690982334315777
+            ],
+            "radius": [
+              0.003606383455917239,
+              0.0036357345525175333
+            ]
+          }
+        }
+      },
+      "D11-FABRICATION-REPLAY": {
+        "earned": 4.0,
+        "evidence": {
+          "guide": true,
+          "incandescent": true,
+          "switch": true,
+          "wall": true
+        }
+      },
+      "D11-ALL-POSES-COLLISION-FREE": {
+        "earned": 4.0,
+        "evidence": {
+          "collisions": {
+            "POSE_NEUTRAL": [],
+            "POSE_READ": [],
+            "POSE_STORAGE": [],
+            "POSE_WORK": []
+          },
+          "commission": {
+            "activation": true,
+            "balance": true,
+            "base": true,
+            "cabinet": true,
+            "clear": true,
+            "linkage": true,
+            "read": true,
+            "storage": true,
+            "venue": true,
+            "work": true
+          }
+        }
+      },
+      "D11-RETAIN-COMMISSION": {
+        "earned": 0.0,
+        "evidence": {
+          "activation": true,
+          "balance": true,
+          "base": true,
+          "cabinet": true,
+          "clear": true,
+          "guide": true,
+          "incandescent": true,
+          "linkage": true,
+          "read": true,
+          "storage": true,
+          "switch": true,
+          "venue": true,
+          "wall": true,
+          "work": true
+        }
+      }
+    },
+    "short": {
+      "D11-COUNTERWEIGHT": {
+        "earned": 2.0,
+        "evidence": true
+      },
+      "D11-COM-STABILITY": {
+        "earned": 3.0,
+        "evidence": {
+          "margins": {
+            "POSE_NEUTRAL": 0.09603699763984286,
+            "POSE_READ": 0.0960112382826159,
+            "POSE_STORAGE": 0.09500521468734402,
+            "POSE_WORK": 0.060597560218724186
+          },
+          "self_intersections": {
+            "POSE_NEUTRAL": [],
+            "POSE_READ": [],
+            "POSE_STORAGE": [],
+            "POSE_WORK": []
+          }
+        }
+      },
+      "D11-LINKAGE-REPLAY": {
+        "earned": 3.0,
+        "evidence": {
+          "POSE_NEUTRAL": {
+            "disconnected": [],
+            "gaps": {
+              "arm_lower-joint_elbow": 0.00019999966025352478,
+              "arm_upper-joint_elbow": 0.00019399744633119553,
+              "arm_upper-joint_wrist": 0.000200001522898674,
+              "base-arm_lower": 0.00019999966025352478,
+              "counterweight": 0.0001999961241381243,
+              "shade-joint_wrist": 0.0002599744184408337,
+              "socket": 0.0006199253257364035
+            }
+          },
+          "POSE_READ": {
+            "disconnected": [],
+            "gaps": {
+              "arm_lower-joint_elbow": 0.00019998640345875174,
+              "arm_upper-joint_elbow": 0.00019400983001105487,
+              "arm_upper-joint_wrist": 0.00019997154595330358,
+              "base-arm_lower": 0.00020091483020223677,
+              "counterweight": 0.0001999947999138385,
+              "shade-joint_wrist": 0.0002599606814328581,
+              "socket": 0.0006199251511134207
+            }
+          },
+          "POSE_STORAGE": {
+            "disconnected": [],
+            "gaps": {
+              "arm_lower-joint_elbow": 0.00019999966025352478,
+              "arm_upper-joint_elbow": 0.00019395655544940382,
+              "arm_upper-joint_wrist": 0.000200001522898674,
+              "base-arm_lower": 0.00019999966025352478,
+              "counterweight": 0.00019999686628580093,
+              "shade-joint_wrist": 0.00025998850469477475,
+              "socket": 0.0006199537310749292
+            }
+          },
+          "POSE_WORK": {
+            "disconnected": [],
+            "gaps": {
+              "arm_lower-joint_elbow": 0.00019999966025352478,
+              "arm_upper-joint_elbow": 0.0001939523353939876,
+              "arm_upper-joint_wrist": 0.000200001522898674,
+              "base-arm_lower": 0.00019999966025352478,
+              "counterweight": 0.00019999375217594206,
+              "shade-joint_wrist": 0.00025997168268077075,
+              "socket": 0.0006199369090609252
+            }
+          }
+        }
+      },
+      "D11-SHADE-UPGRADE": {
+        "earned": 6.0,
+        "evidence": {
+          "diameter_ratio": 1.2999999718252124,
+          "heavier": true,
+          "signed_baseline": true,
+          "signed_pose_match": true
+        }
+      },
+      "D11-BUTTON-GUIDE-REPLAY": {
+        "earned": 2.0,
+        "evidence": {
+          "POSE_NEUTRAL": {
+            "clearance": [
+              0.00029755919240415096,
+              0.00032690982334315777
+            ],
+            "radius": [
+              0.003606383455917239,
+              0.0036357345525175333
+            ]
+          },
+          "POSE_READ": {
+            "clearance": [
+              0.00029755919240415096,
+              0.00032690982334315777
+            ],
+            "radius": [
+              0.003606383455917239,
+              0.0036357345525175333
+            ]
+          },
+          "POSE_STORAGE": {
+            "clearance": [
+              0.00029755919240415096,
+              0.00032690982334315777
+            ],
+            "radius": [
+              0.003606383455917239,
+              0.0036357345525175333
+            ]
+          },
+          "POSE_WORK": {
+            "clearance": [
+              0.00029755919240415096,
+              0.00032690982334315777
+            ],
+            "radius": [
+              0.003606383455917239,
+              0.0036357345525175333
+            ]
+          }
+        }
+      },
+      "D11-FABRICATION-REPLAY": {
+        "earned": 4.0,
+        "evidence": {
+          "guide": true,
+          "incandescent": true,
+          "switch": true,
+          "wall": true
+        }
+      },
+      "D11-ALL-POSES-COLLISION-FREE": {
+        "earned": 4.0,
+        "evidence": {
+          "collisions": {
+            "POSE_NEUTRAL": [],
+            "POSE_READ": [],
+            "POSE_STORAGE": [],
+            "POSE_WORK": []
+          },
+          "commission": {
+            "activation": true,
+            "balance": true,
+            "base": true,
+            "cabinet": true,
+            "clear": true,
+            "linkage": true,
+            "read": true,
+            "storage": true,
+            "venue": true,
+            "work": true
+          }
+        }
+      },
+      "D11-RETAIN-COMMISSION": {
+        "earned": 0.0,
+        "evidence": {
+          "activation": true,
+          "balance": true,
+          "base": true,
+          "cabinet": true,
+          "clear": true,
+          "guide": true,
+          "incandescent": true,
+          "linkage": true,
+          "read": true,
+          "storage": true,
+          "switch": true,
+          "venue": true,
+          "wall": true,
+          "work": true
+        }
+      }
+    }
+  }
+}

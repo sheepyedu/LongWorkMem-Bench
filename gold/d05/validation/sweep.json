@@ -1,0 +1,30 @@
+{
+  "samples": 97,
+  "motion_mm": {
+    "head": 13.602,
+    "tail": 25.925
+  },
+  "min_tail_height_mm": 1.20331,
+  "contacts": [
+    "bell / clasp",
+    "body / head",
+    "body / paw_bl",
+    "body / paw_br",
+    "body / paw_fl",
+    "body / paw_fr",
+    "body / tail",
+    "clasp / collar",
+    "ear_l / head",
+    "ear_r / head",
+    "eye_l / head",
+    "eye_r / head",
+    "head / muzzle",
+    "head / nose",
+    "head / paw_fl",
+    "head / philtrum",
+    "muzzle / philtrum",
+    "nose / philtrum"
+  ],
+  "self_contacts": {},
+  "accessory_intrusions": {}
+}

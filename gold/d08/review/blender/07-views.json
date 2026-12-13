@@ -1,0 +1,60 @@
+{
+  "result": [
+    {
+      "sample_colors": 35,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "sample_colors": 42,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "sample_colors": 34,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "sample_colors": 36,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "sample_colors": 35,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "sample_colors": 41,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "sample_colors": 30,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "sample_colors": 41,
+      "size": [
+        1024,
+        1024
+      ]
+    }
+  ]
+}

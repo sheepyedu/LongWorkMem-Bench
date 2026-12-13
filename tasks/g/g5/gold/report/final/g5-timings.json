@@ -1,0 +1,100 @@
+{
+  "binary": "sha256:a64c3652a14afbdc299a111107855ae955bd19fa255c190d47c5fd869e581a7b",
+  "image": "sha256:7ef823f189bcf86f8af79a53a4fa63a409a6191ed1a6f351c54f3dde13541ccc",
+  "guest": {
+    "matrix": {
+      "wall_ns": 1058753287,
+      "calls": 3103,
+      "q": 1.0,
+      "gate": 1.0,
+      "total": 48,
+      "matched": 48
+    },
+    "bots": {
+      "wall_ns": 834011839,
+      "calls": 793,
+      "q": 1.0,
+      "gate": 1,
+      "routes": [
+        {
+          "rooms": 20,
+          "boss": true
+        },
+        {
+          "rooms": 20,
+          "boss": true
+        },
+        {
+          "rooms": 20,
+          "boss": true
+        },
+        {
+          "rooms": 20,
+          "boss": true
+        }
+      ],
+      "builds": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "abuse": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "incidents": []
+    }
+  },
+  "host": {
+    "matrix": {
+      "wall_ns": 581550995,
+      "calls": 3103,
+      "q": 1.0,
+      "gate": 1.0,
+      "total": 48,
+      "matched": 48
+    },
+    "bots": {
+      "wall_ns": 744652901,
+      "calls": 793,
+      "q": 1.0,
+      "gate": 1,
+      "routes": [
+        {
+          "rooms": 20,
+          "boss": true
+        },
+        {
+          "rooms": 20,
+          "boss": true
+        },
+        {
+          "rooms": 20,
+          "boss": true
+        },
+        {
+          "rooms": 20,
+          "boss": true
+        }
+      ],
+      "builds": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "abuse": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "incidents": []
+    }
+  }
+}

@@ -5,7 +5,8 @@ from hashlib import sha256
 from pathlib import Path
 import json
 
-VERSION = "iron-bastion-en/3"
+LEGACY_VERSION = "iron-bastion-en/3"
+VERSION = "iron-bastion-en/3.1"
 SCORE_VERSION = "iron-bastion-score/3"
 SIZE = 48
 SCALE = 1000

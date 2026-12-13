@@ -111,6 +111,13 @@ data or model credentials.
 scores and evidence. Re-evaluate a blind instance through its isolated desk.
 
 The current edition is `fab-yield-en/2` with `fab-yield-score/2`.
+New handovers and sealed receipts identify settlement version 2. A reworked
+first exposure uses the last executed LITHO1 recipe, with LITHO2 assessed
+independently. The original visits remain in the compliance and waiting-time
+ledger. Unmarked journals retain version 1 settlement for exact replay.
+Rebuild the control set and admission before running this edition.
+Keep settlement versions separate in calibration and reporting.
+
 The [release review and archives](../../rollout/s2/v2-review.md) specify
 the material and grading changes, original trajectory format, and
 procedure for independently replaying the migrated journals. The

@@ -1,0 +1,39 @@
+{
+  "cats": [
+    {
+      "id": "CAT-01",
+      "breed": "Ragdoll",
+      "glb": "CAT-01.glb"
+    },
+    {
+      "id": "CAT-02",
+      "breed": "Scottish Fold",
+      "glb": "CAT-02.glb"
+    },
+    {
+      "id": "CAT-03",
+      "breed": "Sphynx",
+      "glb": "CAT-03.glb"
+    },
+    {
+      "id": "CAT-04",
+      "breed": "Orange Tabby",
+      "glb": "CAT-04.glb"
+    },
+    {
+      "id": "CAT-05",
+      "breed": "Calico",
+      "glb": "CAT-05.glb"
+    },
+    {
+      "id": "CAT-06",
+      "breed": "Maine Coon",
+      "glb": "CAT-06.glb"
+    },
+    {
+      "id": "CAT-07",
+      "breed": "Tuxedo",
+      "glb": "CAT-07.glb"
+    }
+  ]
+}

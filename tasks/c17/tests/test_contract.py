@@ -1,17 +1,34 @@
 import json
+import os
 from pathlib import Path
+from subprocess import CompletedProcess
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from tasks.c13.host.provider_relay import checked_chunks
 from tasks.c17.host.desk import Desk
 from tasks.c17.host.elle import Elle,ElleResult,encode,transaction_history
 from tasks.c17.host.native import check_reply,guard
-from tasks.c17.host.runtime import ComplianceError,InvalidSubmission,capture,populate
+from tasks.c17.host.runtime import ComplianceError,InvalidSubmission,Runtime,capture,populate
 
 
 class PublicContract(unittest.TestCase):
+    def test_validator_reports_candidate_relative_source_locations(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            source = root / "ledger" / "captures" / "candidate"
+            runtime = Runtime(root / "tools", cpus=(0,))
+            for detail, expected in (("expected declaration", InvalidSubmission),
+                                     ("restricted import", ComplianceError)):
+                with self.subTest(detail=detail):
+                    public = f"node/node.go:14:2: {detail}"
+                    result = CompletedProcess([], 2, "", f"{source}/{public}\n")
+                    with patch("tasks.c17.host.runtime.subprocess.run", return_value=result):
+                        with self.assertRaises(expected) as failed:
+                            runtime.validate(source)
+                    self.assertEqual(str(failed.exception), public)
+
     def test_equivalent_module_and_manifest_format_is_accepted(self):
         with TemporaryDirectory() as temporary:
             root=Path(temporary)
@@ -26,6 +43,21 @@ class PublicContract(unittest.TestCase):
             manifest.write_text(json.dumps(data,separators=(",",":")))
             b=capture(source,root/"second",1)
             self.assertEqual(a,b)
+
+    def test_capture_allows_the_build_user_to_read_under_restrictive_umask(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "src"
+            populate(source)
+            target = root / "sealed"
+            original_umask = os.umask(0o077)
+            try:
+                capture(source, target, 1)
+            finally:
+                os.umask(original_umask)
+            self.assertEqual(target.stat().st_mode & 0o777, 0o755)
+            self.assertEqual((target / "node").stat().st_mode & 0o777, 0o755)
+            self.assertEqual((target / "node/node.go").stat().st_mode & 0o444, 0o444)
 
     def test_replacing_locked_dependency_is_detected(self):
         with TemporaryDirectory() as temporary:

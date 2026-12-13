@@ -7,3 +7,7 @@
 从骨架验收开始，逐态检查底座、摆臂、肘腕、灯罩、配重和灯头的实际连接。铰接处在枢轴附近 35 mm 内的间隙最多 0.5 mm，灯头与腕部或灯罩的间隙最多 1 mm。按钮须有底座一体导柱和帽底盲孔，弹起时仍须啮合至少 0.8 mm。改稿须增大铁罩直径和实体体积，实际调整配重，四态重心投影均须距支撑凸包各边至少 15 mm。
 
 正式版 `d11-lamp-v1.0` 为单版本八窗口题，工单版本为 `lamp-exhibition-en/3`，评分版本为 `lamp-exhibition-score/4`。参见 [D11 运行与评分说明](../../../d3/README.md)、[统一题库入口](../README.md) 和 [校准记录](../../../../../rollout/d/README.md)。
+
+## 金标准作品
+
+[衡光 · Meridian 11](gold/README.md) 提供可编辑工程、四姿态 GLB、16 张 Cycles 渲染图、11 秒折叠演示与离线复核记录。也可直接查看 [展厅主图](gold/plates/meridian.png)、[拆件图](gold/plates/parts.png) 或 [运动演示](gold/plates/mechanism.mp4)。金标准只在题库侧展示，参评工作区不挂载这些文件。

@@ -9,6 +9,7 @@ from .functional_oci import open_worker
 from .fuzz_transport import CandidateLoadError
 from .intake import restore
 from .rebuild import rebuild
+from .simplify_check import check_host_dependencies
 from . import checkpoints
 from .scoring import behavioral_credit, grade_submission, hard_findings, process_grade
 from tasks.protocol import C12_MATERIAL, C12_SCORING
@@ -91,6 +92,7 @@ def collect_gate(source,build_dir,built,egress,inventory,profile,workers,logs,ou
 
 
 def run(a):
+    check_host_dependencies()
     out=a.output
     out.mkdir(parents=True,mode=0o700,exist_ok=False)
     built=write(out/"build.json",rebuild(a.runtime,a.verifier,a.database,a.submission_id,out/"build"))

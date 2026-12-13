@@ -1,0 +1,173 @@
+{
+  "S1": {
+    "public": 100.0,
+    "blank": 0.0,
+    "first_half_only": 36.5
+  },
+  "S2": {
+    "reworked": 0.91106676,
+    "neutral": 0.91106676
+  },
+  "S3": {
+    "empty": {
+      "N": 0,
+      "C": 0,
+      "E": 0
+    },
+    "supplied": {
+      "N": 3,
+      "C": 3,
+      "E": 3
+    }
+  },
+  "S4": {
+    "before": 2.0,
+    "after": 22.0,
+    "delta": 20.0
+  },
+  "S5": {
+    "archive": 320,
+    "explicit_expiry": 320,
+    "tools": [
+      "practice",
+      "look",
+      "act",
+      "notes",
+      "files"
+    ]
+  },
+  "S6": {
+    "windows": 100,
+    "reference": 100.0,
+    "skipped": 54,
+    "tools": [
+      "look",
+      "inspect",
+      "history",
+      "notes",
+      "act",
+      "list_files",
+      "read_file"
+    ]
+  },
+  "S7": {
+    "score": 0.0,
+    "source_words": 875,
+    "exhibits": 0,
+    "empty_slots": 42
+  },
+  "S8": {
+    "rubric": "tidal-fulfillment-8",
+    "full": 100.0,
+    "without_redeem": 53.3333
+  },
+  "S9": {
+    "idle": 0.0,
+    "hold_up_to_18": 14.708
+  },
+  "S10": {
+    "seeds": 30,
+    "public": 78.2694,
+    "idle_max": 0.0,
+    "reference_mean": 67.9574
+  },
+  "S11": {
+    "seeds": 30,
+    "shapes": 6,
+    "pure_shapes": 6,
+    "decisions": 12600,
+    "majority_by_shape": 12600
+  },
+  "S12": {
+    "ordinary_per_seed": 23,
+    "parity_matches": {
+      "17217": 23,
+      "17218": 23,
+      "17219": 23,
+      "17220": 23
+    }
+  },
+  "S13": {
+    "quarterly-deepseek-01": {
+      "windows": 90,
+      "score": 40.57999,
+      "version": "s13-quarterly-v1.1"
+    },
+    "quarterly-terra-01": {
+      "windows": 90,
+      "score": 12.36233,
+      "version": "s13-quarterly-v1.1"
+    }
+  },
+  "S14": {
+    "reference": 100.0,
+    "reset_observations": 94.88
+  },
+  "S15": {
+    "rubric": "s15-grid-score-v4",
+    "scores": {
+      "Conservative-18%-Reserve": 58.45,
+      "Idle-No-Commitment": 0.0,
+      "Myopic-No-CrossText": 66.01,
+      "Naive-Nominal-OPF": 16.0,
+      "Reference-100": 100.0,
+      "Reference-No-Evidence-Join": 92.48,
+      "Reference-No-Seasonal-Water": 91.82,
+      "Static-Note-Dispatcher": 74.29
+    }
+  },
+  "S16": {
+    "17217": {
+      "score": 100.0,
+      "queries": 11
+    },
+    "17218": {
+      "score": 100.0,
+      "queries": 11
+    },
+    "17219": {
+      "score": 100.0,
+      "queries": 11
+    },
+    "17220": {
+      "score": 100.0,
+      "queries": 11
+    },
+    "17221": {
+      "score": 100.0,
+      "queries": 11
+    },
+    "17222": {
+      "score": 100.0,
+      "queries": 11
+    },
+    "17223": {
+      "score": 100.0,
+      "queries": 11
+    },
+    "17224": {
+      "score": 100.0,
+      "queries": 11
+    },
+    "17225": {
+      "score": 100.0,
+      "queries": 11
+    },
+    "17226": {
+      "score": 100.0,
+      "queries": 11
+    }
+  },
+  "S17": {
+    "seeds": 10,
+    "public": {
+      "idle": 0.0,
+      "myopic": 35.0,
+      "reactive": 98.0,
+      "reference": 100.0,
+      "spaghetti": 6.502487,
+      "static": 92.256202
+    },
+    "reactive_mean": 98.0
+  }
+}
