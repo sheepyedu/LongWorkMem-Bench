@@ -4,6 +4,8 @@
 
 LongWorkMem-Bench evaluates how well an agent carries decisions, constraints and unfinished work across a long session. Each task advances one day, shift or turn at a time. The host checks the resulting deliveries against the rules and evidence available at each deadline.
 
+For new formal runs, use a [Linux x86-64 host and native images](docs/operations/linux-acceptance.md). Run `python -m scripts.linux_preflight` before task-specific admission. Keep prior ARM64 measurements in their original cohorts. We no longer support macOS workers.
+
 ## Choose a task
 
 The [catalog](benchmark/) contains **73 entries across five categories**. Each category lists the source directory, guide, material or scoring edition and evidence for each selection. The participant-facing tasks use English.

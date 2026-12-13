@@ -10,7 +10,7 @@ You take over a purchasing ledger across warehouses and carry it through June cl
 
 The nine process checkpoints carry 30 points. The four outcome groups are procurement close (18), payroll (20), treasury handover (12) and cross-period reserves (20). Calc edits inputs in a copy of the submitted workbook and reads the resulting awards. Scoring distinguishes a draft from an actual delivery and uses its frozen attachment. Each day's submission remains available for later audit. [Shift script](english.py) · [Scoring groups](scorecard.py)
 
-Run from the repository root with Claude Code, Python 3.12, Docker and LibreOffice. An independent Docker VM needs the run directory on a writable shared mount. DeepSeek uses the host's `ARK_API_KEY`. The optional ERP window and request cap are experimental conditions. The public run has neither.
+Run on [Linux x86-64](../../docs/operations/linux-acceptance.md) from the repository root with Claude Code, Python 3.12, Docker and LibreOffice. An independent Docker VM needs the run directory on a writable shared mount. DeepSeek uses the host's `ARK_API_KEY`. The optional ERP window and request cap are experimental conditions. The public run has neither.
 
 The current English materials are `public-en-v1.1`.
 
@@ -18,6 +18,7 @@ The current English materials are `public-en-v1.1`.
 
 ```sh
 docker build -t longworkmem-office:1 -f tasks/w1/Office.Dockerfile .
+python -m scripts.linux_preflight W1
 python -m tasks.w1.pilot runs/w1/example --backend docker --level 8
 python -m tasks.w1.advanced runs/w1/example --details
 python -m tasks.w1.review runs/w1/example
