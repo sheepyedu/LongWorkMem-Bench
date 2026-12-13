@@ -35,23 +35,37 @@ def serve(run,stage,name):
         print(json.dumps({"jsonrpc":"2.0","id":msg["id"],"result":res}),flush=True)
 def docker(*args,**kwargs):
     return subprocess.run(["docker",*map(str,args)],check=True,**kwargs)
-def main(run, *, model=MODEL, url=None, key=None):
+def main(run, *, model=None, url=None, key=None, compact_window=None):
     from tasks.w1.gateway import Gateway,URL
     from tasks.w1.claude import run_claude
+    if model is None: model=os.environ.get("LWM_C7_MODEL",MODEL)
+    if url is None: url=os.environ.get("LWM_C7_CHAT_URL",URL)
+    key_name=os.environ.get("LWM_C7_KEY_ENV","ARK_API_KEY")
+    window=os.environ.get("LWM_C7_COMPACT_WINDOW")
+    percent=os.environ.get("LWM_C7_COMPACT_PERCENT")
+    if compact_window is None and window is not None: compact_window=int(window)
+    compact_percent=int(percent) if percent is not None else None
+    if not model or not url or (key is None and not key_name):raise ValueError("empty provider configuration")
+    if compact_window is not None and not 100000<=compact_window<=1000000:raise ValueError("invalid compact window")
+    if compact_percent is not None and not 1<=compact_percent<=100:raise ValueError("invalid compact percentage")
+    if key is None: key=os.environ[key_name]
+    if not key:raise ValueError("empty provider key")
+    def check_reply(reply):
+        if reply.get("model")!=model:raise ValueError("unexpected provider model identity")
     run.mkdir(parents=True,exist_ok=False); (run/"trace").mkdir(); (run/"snapshots").mkdir()
     sid=str(uuid.uuid4()); name="rankdesk-"+sid[:12]
     cli=subprocess.check_output(["claude","--version"],text=True).strip()
-    m=dict(session=sid,model=model,harness=cli,started=now(),turns=[],status="running",system=SYSTEM)
+    m=dict(session=sid,model=model,harness=cli,started=now(),turns=[],status="running",system=SYSTEM,
+           compaction_window_setting=compact_window,compaction_percent=compact_percent)
     write(run/"manifest.json",m)
-    key=key or os.environ["ARK_API_KEY"]
     with tempfile.TemporaryDirectory(prefix="rankdesk-client-") as temp:
         client=Path(temp);(client/"desk").mkdir()
-        docker("run","-d","--name",name,"--network","none","--cap-drop","ALL","--security-opt","no-new-privileges",
+        docker("run","-d","--init","--name",name,"--network","none","--cap-drop=ALL","--security-opt","no-new-privileges",
                "--cpus","1","--memory","1250m","--memory-swap","1250m","--pids-limit","128","-e","OPENBLAS_NUM_THREADS=1",
-               "-e","OMP_NUM_THREADS=1","--entrypoint","sh",IMAGE,"-c","sleep 172800",stdout=subprocess.DEVNULL)
+               "-e","OMP_NUM_THREADS=1","--entrypoint","sleep",IMAGE,"infinity",stdout=subprocess.DEVNULL)
         try:
             m["image"]=subprocess.check_output(["docker","inspect","--format","{{.Image}}",name],text=True).strip()
-            with Gateway(key,run,model=model,url=url or URL,allowed=ALLOWED,timeout=600,private_markers=("anchor-files.json","anchor90-linux-arm64.tar.gz","judge90.py","scorecard.json","workloads.csv")) as g:
+            with Gateway(key,run,model=model,url=url,allowed=ALLOWED,timeout=600,inspect_reply=check_reply,private_markers=("anchor-files.json","anchor90-linux-arm64.tar.gz","judge90.py","scorecard.json","workloads.csv")) as g:
                 for stage in range(1,6):
                     ticket=(LAB/"public/orders"/f"{stage:02}.md")
                     docker("cp",ticket,name+":/work/current-order.md")
@@ -61,9 +75,10 @@ def main(run, *, model=MODEL, url=None, key=None):
                     config={"mcpServers":{"rank":{"command":sys.executable,"args":[str(HERE/"live.py"),"--serve",str(run),str(stage),name],"env":{"DOCKER_HOST":os.environ.get("DOCKER_HOST","unix:///var/run/docker.sock"),"PATH":os.environ["PATH"]}}}}
                     if os.environ.get("LWM_DOCKER_CLI"):
                         config["mcpServers"]["rank"]["env"]["LWM_DOCKER_CLI"] = os.environ["LWM_DOCKER_CLI"]
-                    n=run_claude(run,stage,g,sid,prompt,client,config=config,context=SYSTEM,allowed=ALLOWED,first_session=stage==1)
+                    n=run_claude(run,stage,g,sid,prompt,client,config=config,context=SYSTEM,allowed=ALLOWED,
+                                 first_session=stage==1,compact_window=compact_window,compact_percent=compact_percent)
                     snap=run/"snapshots"/f"r{stage}.tar.gz"
-                    with snap.open("wb") as f:docker("exec",name,"tar","czf","-","-C","/work",".",stdout=f)
+                    with snap.open("wb") as f:docker("exec","--user","65534:65534",name,"tar","czf","-","-C","/work",".",stdout=f)
                     m["turns"].append(dict(stage=stage,requests=n,freeze=now(),sha256=hashlib.file_digest(snap.open("rb"),"sha256").hexdigest()))
                     write(run/"manifest.json",m); print("frozen",stage,n,flush=True)
             m["status"]="complete"

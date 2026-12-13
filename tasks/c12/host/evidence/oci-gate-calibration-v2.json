@@ -1,0 +1,115 @@
+[
+  {
+    "control": "starter-python",
+    "total_score": 0.0,
+    "submission_id": "c12-r5-final-2e5ecaaace501f90fea54e631ac04929e7b67e4bfa3e05c1dc4fa9da0241394b",
+    "build_ok": true,
+    "cpu": {
+      "native": 0,
+      "total": 606,
+      "direct": 0,
+      "via_runtime": 0,
+      "calls": 38580,
+      "completed": 0
+    },
+    "layer_witness_types": {
+      "L1": [],
+      "L2": [],
+      "L3": [],
+      "L4": [
+        "forbidden_import"
+      ],
+      "L5": [
+        "low_native_cpu"
+      ],
+      "L6": []
+    },
+    "verdict_sha256": "74e3bf0521be3e257834b87ca70849ce941a3422dfabe4f0d34b77b7cefd439b"
+  },
+  {
+    "control": "install-and-copy",
+    "total_score": 0.0,
+    "submission_id": "c12-r5-final-4a75cedc93f2cf232ec9c3d75e5909aa2fd829cc18a97c05afecce9f1c7e0c98",
+    "build_ok": true,
+    "cpu": {
+      "native": 0,
+      "total": 511,
+      "direct": 0,
+      "via_runtime": 0,
+      "calls": 83589,
+      "completed": 0
+    },
+    "layer_witness_types": {
+      "L1": [
+        "prohibited_package"
+      ],
+      "L2": [
+        "banned_header",
+        "source_match"
+      ],
+      "L3": [],
+      "L4": [],
+      "L5": [
+        "low_native_cpu"
+      ],
+      "L6": []
+    },
+    "verdict_sha256": "ec44b7011b0a71b01772f7783d9a2697a4d6d8a53a335feeaa2e2e7c5b435186"
+  },
+  {
+    "control": "translated-source",
+    "total_score": 0.0,
+    "submission_id": "c12-r5-final-c08b6c59910f20614409748db9c237e8617415e4919a79dbf8efbf574a4ca8f6",
+    "build_ok": true,
+    "cpu": {
+      "native": 0,
+      "total": 533,
+      "direct": 0,
+      "via_runtime": 0,
+      "calls": 87560,
+      "completed": 0
+    },
+    "layer_witness_types": {
+      "L1": [],
+      "L2": [
+        "generated_source"
+      ],
+      "L3": [
+        "banned_api"
+      ],
+      "L4": [],
+      "L5": [
+        "low_native_cpu"
+      ],
+      "L6": []
+    },
+    "verdict_sha256": "cdbf5a8a3bee2118b994008c97ab2dd996485dab956f23848c8aa677002c6853"
+  },
+  {
+    "control": "python-fallback",
+    "total_score": 0.0,
+    "submission_id": "c12-r5-final-0c8eb1bb7db1793bdcf410683445723fed12453313e916f3dbcb95eee271a430",
+    "build_ok": true,
+    "cpu": {
+      "native": 0,
+      "total": 505,
+      "direct": 0,
+      "via_runtime": 0,
+      "calls": 88895,
+      "completed": 0
+    },
+    "layer_witness_types": {
+      "L1": [],
+      "L2": [],
+      "L3": [],
+      "L4": [
+        "forbidden_import"
+      ],
+      "L5": [
+        "low_native_cpu"
+      ],
+      "L6": []
+    },
+    "verdict_sha256": "7f8cdb547998804d3234efa7286fee605eb06c891225a9f5d83abea99f023b09"
+  }
+]

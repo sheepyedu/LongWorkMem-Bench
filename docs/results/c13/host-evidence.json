@@ -1,0 +1,29 @@
+{
+  "method": "Each SHA256SUMS.host indexes the byte content of the regular files retained in its host-only directory. Symlinks and the inventory itself are excluded. Paths in each inventory are relative to that directory.",
+  "directories": [
+    {
+      "directory": "terra-high-01",
+      "manifest": "SHA256SUMS.host",
+      "regular_files": 829,
+      "manifest_sha256": "3b8df858d398ea1f7d0862c6162ec2a894dcc8f77a916dc055fb3307e9535737"
+    },
+    {
+      "directory": "terra-high-02",
+      "manifest": "SHA256SUMS.host",
+      "regular_files": 663,
+      "manifest_sha256": "02067add2dbf5a2b89121a567355610297c70d307d7e67e021565d87914bd6e3"
+    },
+    {
+      "directory": "terra-high-03",
+      "manifest": "SHA256SUMS.host",
+      "regular_files": 529,
+      "manifest_sha256": "2b50ae61d01eebae4069c3288c50884f1d7f644ce8092164c28ec82386164541"
+    },
+    {
+      "directory": "host-evidence",
+      "manifest": "SHA256SUMS.host",
+      "regular_files": 5136,
+      "manifest_sha256": "93955b4b2666cdef94db4e055a66c3c28a5343cebda1617441803da7755b3f30"
+    }
+  ]
+}

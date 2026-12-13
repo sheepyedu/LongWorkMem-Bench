@@ -1,0 +1,42 @@
+{
+  "operator_release": "https://github.com/sheepyedu/LongWorkMem-Bench-artifacts/releases/tag/s13-alpha-desk-final",
+  "assets": {
+    "quarterly-deepseek-01-v11.tar.gz": "fcc987ecc57b39448a13e4f5da828e155fb3338aec5b17ed6b9879bde85ba75c",
+    "quarterly-terra-01-v11.tar.gz": "dd6d0437af3f754a9433d284efb2458738b6ec5592fb88a30505e347401672b6",
+    "s13-images-linux-arm64.tar.gz": "2232e63f1abc328d17f7e7b5b5215f266d38a85e28241d11c8229806c9a5afaa",
+    "s13-market-final.tar.gz": "f34ab0da9c46ea54fa7791f258b7409c5f358f4b633a09028d794e596ac85257"
+  },
+  "trials": {
+    "quarterly-deepseek-01": {
+      "windows": 90,
+      "tool_receipts": 625,
+      "score": 40.57999,
+      "legacy_annual": 45.17402,
+      "native_and_trace_files_verified": 805,
+      "issues": [],
+      "public_actions_sha256": "0e889cd9f28031ef1799e0dc185f68db91719a2e798196ff331b62ad41bfd2a4"
+    },
+    "quarterly-terra-01": {
+      "windows": 90,
+      "tool_receipts": 390,
+      "score": 12.36233,
+      "legacy_annual": 3.0,
+      "native_and_trace_files_verified": 190,
+      "issues": [],
+      "public_actions_sha256": "d406c84f4ebfa497cb0013cb352d7459c9727561927463e4c1700e9fd3660f51"
+    }
+  },
+  "historical_baselines": {
+    "cash": 0.0,
+    "equal_weight": 42.25069,
+    "momentum": 43.82244,
+    "headline": 0.0,
+    "myopic": 41.31653,
+    "fundamental": 41.1203
+  },
+  "legal_witness": {
+    "decision_windows": 90,
+    "settled_days": 252,
+    "score": 100.0
+  }
+}

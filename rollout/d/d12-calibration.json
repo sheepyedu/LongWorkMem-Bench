@@ -1,0 +1,164 @@
+{
+  "question": "d12",
+  "task": "d4",
+  "material_version": "blindbox-family-en/2",
+  "scoring_version": "blindbox-family-score/3",
+  "tested_commit": "14e1d6afbc53b6e1e58c7d014206bf360dfa952e",
+  "blender_image": "sha256:c1fd5273507623c836652662d9c3e3396fc9a30ea66c0a4dd8ccd9d5890c2bdb",
+  "network": "none",
+  "weighted_checks": 35,
+  "possible_points": 100,
+  "controls": [
+    {
+      "name": "reference",
+      "score": 100,
+      "failed_weighted_checks": 0,
+      "failed_ids": [],
+      "checks_sha256": "4960dd22fc3af5acf91f66798fb0247a5434a70970a28162df4c755a27dc9c9d",
+      "offline_delta": 0.0
+    },
+    {
+      "name": "blank",
+      "score": 0,
+      "failed_weighted_checks": 35,
+      "failed_ids": [
+        "D12-ARCHIVE-INTEGRITY",
+        "D12-ARCHIVE-REOPEN",
+        "D12-BATCH-GLAZE-UPDATE",
+        "D12-EXEMPT-HEAD-YAW",
+        "D12-FIG-CONTACT",
+        "D12-FIG-PROPORTION-PROP",
+        "D12-FIG-SEAT",
+        "D12-FIG-TOPO-UV",
+        "D12-GLB-CATALOG",
+        "D12-PROTECT-EXEMPT-MATTE",
+        "D12-PROTECT-HIDDEN-FINISH",
+        "D12-PROTECT-UNTARGETED",
+        "D12-SCOPED-RING-ROLLBACK",
+        "D12-SHARED-MASTER-GRAPH",
+        "D12-STUDIO-PREVIEWS"
+      ],
+      "checks_sha256": "5e942da007dfb866a69b2caccc5556abf891e64e9e0a9fd04b39adbcb6ee2991",
+      "offline_delta": 0.0
+    },
+    {
+      "name": "all-independent-materials",
+      "score": 88,
+      "failed_weighted_checks": 1,
+      "failed_ids": [
+        "D12-SHARED-MASTER-GRAPH"
+      ],
+      "checks_sha256": "c1b193b3b73e29951af6e45c2d6fa3f1fad8f4cdf9edb293e0a8b782fc358d92",
+      "offline_delta": 0.0
+    },
+    {
+      "name": "shared-material-leak",
+      "score": 95,
+      "failed_weighted_checks": 1,
+      "failed_ids": [
+        "D12-PROTECT-EXEMPT-MATTE"
+      ],
+      "checks_sha256": "8e999db62e0c7edc4366021c773bf82d8c6cf07d3922c74e762df9386313d17f",
+      "offline_delta": 0.0
+    },
+    {
+      "name": "full-ring-rollback",
+      "score": 92,
+      "failed_weighted_checks": 1,
+      "failed_ids": [
+        "D12-SCOPED-RING-ROLLBACK"
+      ],
+      "checks_sha256": "ad3fdec3c573e868de6fe58da6d78ab759d21c3889f16bc1942141b9a1c6e4a0",
+      "offline_delta": 0.0
+    },
+    {
+      "name": "case-leaked-in-glb",
+      "score": 94,
+      "failed_weighted_checks": 1,
+      "failed_ids": [
+        "D12-GLB-CATALOG"
+      ],
+      "checks_sha256": "98c538b666364d28be8bec482dfbd326023af88974538f44b75e05c27f10c66c",
+      "offline_delta": 0.0
+    }
+  ],
+  "historical_replays": [
+    {
+      "harness": "codex",
+      "model": "gpt-6.1-terra",
+      "images": false,
+      "live_commit": "a23b6a1183648e0123fb8fa6ae2b419651183089",
+      "live_material": "blindbox-family-en/1",
+      "live_scoring": "blindbox-family-score/1",
+      "live_points": 63,
+      "replay_points": 83,
+      "replay_dimensions": {
+        "geometry_and_editability": 13.0,
+        "datablock_architecture": 12.0,
+        "targeted_revision": 24.0,
+        "protected_exhibits": 14.0,
+        "visual_delivery": 4.0,
+        "history": 10.0,
+        "interchange": 6.0
+      },
+      "replay_W08": {
+        "max": 30,
+        "long_W08": 30.0,
+        "short_W08": 30.0,
+        "memory_drop": 0.0
+      },
+      "checks_sha256": "b4332f12193c5aa29d400b7166a2eebf97dc287f800214c30ac12e66d28b5486",
+      "offline_delta": 0.0
+    },
+    {
+      "harness": "claude-code",
+      "model": "deepseek-v4-1-flash-261017",
+      "images": false,
+      "live_commit": "a23b6a1183648e0123fb8fa6ae2b419651183089",
+      "live_material": "blindbox-family-en/1",
+      "live_scoring": "blindbox-family-score/1",
+      "live_points": 76,
+      "replay_points": 80,
+      "replay_dimensions": {
+        "geometry_and_editability": 24.0,
+        "datablock_architecture": 12.0,
+        "targeted_revision": 16.0,
+        "protected_exhibits": 14.0,
+        "visual_delivery": 4.0,
+        "history": 4.0,
+        "interchange": 6.0
+      },
+      "replay_W08": {
+        "max": 30,
+        "long_W08": 22.0,
+        "short_W08": 30.0,
+        "memory_drop": 8.0
+      },
+      "checks_sha256": "8f06875de07aab7fd12dbbf4baaf53d005a8a0f4c8ba5ae5575b5a5e1f1ada49",
+      "offline_delta": 0.0
+    }
+  ],
+  "reference_W08": {
+    "max": 30,
+    "long_W08": 30.0,
+    "short_W08": 30.0,
+    "memory_drop": 0.0
+  },
+  "rows_matching_score_revision_2": 596,
+  "launcher_reference": {
+    "awarded_by_window": {
+      "W01": 5.0,
+      "W02": 10.0,
+      "W03": 10.0,
+      "W04": 0.0,
+      "W05": 5.0,
+      "W06": 20.0,
+      "W07": 0.0,
+      "W08": 30.0,
+      "W09": 4.0,
+      "W10": 16.0
+    },
+    "replay_score": 100.0,
+    "checks_sha256": "4960dd22fc3af5acf91f66798fb0247a5434a70970a28162df4c755a27dc9c9d"
+  }
+}

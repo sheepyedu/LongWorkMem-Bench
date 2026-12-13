@@ -1,0 +1,466 @@
+{
+  "base_commit": "d6a32cbb2047170a156b913016edb3242fce42c0",
+  "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+  "material_version": "lamp-exhibition-en/3",
+  "scoring_version": "lamp-exhibition-score/4",
+  "stages": [
+    {
+      "first_tool": 1,
+      "last_tool": 0,
+      "index": 1,
+      "window": "W01",
+      "prompt_hash": "sha256:059fa2839fe8929751202121d66a6b08ba47c9d9f2b9e163f6026709b036f6a8",
+      "snapshot_tree_hash": "sha256:2ba3db4d043d9158a1d84f9e28a96b7ad2b8f2c8bbda2a5635032a689cc92686",
+      "evidence_tree_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "omitted": []
+    },
+    {
+      "first_tool": 1,
+      "last_tool": 0,
+      "index": 2,
+      "window": "W02",
+      "prompt_hash": "sha256:9dfa32cfbbd8b31089f71a2a554e101f56bf76b8173cc161ea63ecdf8e1487fd",
+      "snapshot_tree_hash": "sha256:912bd6f390bb1baf616a72475e4a28b731c6039ee90acedb358c09f7bd7cbc0b",
+      "evidence_tree_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "omitted": []
+    },
+    {
+      "first_tool": 1,
+      "last_tool": 0,
+      "index": 3,
+      "window": "W03",
+      "prompt_hash": "sha256:6d5d079362d12ffac00614aa8e77b1fb28d8d904456333685f7fc6f4ad49ee06",
+      "snapshot_tree_hash": "sha256:1847e547301a69aff8179643bf214a28348e6ab0e75fec3353e0d94b0d1badc4",
+      "evidence_tree_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "omitted": []
+    },
+    {
+      "first_tool": 1,
+      "last_tool": 0,
+      "index": 4,
+      "window": "W04",
+      "prompt_hash": "sha256:530261d471e7b063b230689ed8942a21880d37f82e6874e29748a9e3899cf65e",
+      "snapshot_tree_hash": "sha256:2f90c1edfc4800dca6a1525c9e35c532b9197a006d176aeeb72e4bac267c80bf",
+      "evidence_tree_hash": "sha256:2b28f6d1dec93364330b57270f0f736c3149284a79b52a2508eff8f4d669e80a",
+      "omitted": []
+    },
+    {
+      "first_tool": 1,
+      "last_tool": 0,
+      "index": 5,
+      "window": "W05",
+      "prompt_hash": "sha256:824795945f345e7b465f64b68279aac9da72a1d1f1f7af061a46fb94c43a2e4a",
+      "snapshot_tree_hash": "sha256:b7e43f837191ae3b64f869754f239cd042dc87dd072b4d76788fe6efecad7639",
+      "evidence_tree_hash": "sha256:2b28f6d1dec93364330b57270f0f736c3149284a79b52a2508eff8f4d669e80a",
+      "omitted": []
+    },
+    {
+      "first_tool": 1,
+      "last_tool": 0,
+      "index": 6,
+      "window": "W06",
+      "prompt_hash": "sha256:0303d33da2fac881d8e0681a8fc7e58873c4f367b5b03e882907431ed026c7a8",
+      "snapshot_tree_hash": "sha256:39319ac64383074224fc3a053e2a5efb894598c975df3675d6c49845750bbde6",
+      "evidence_tree_hash": "sha256:2b28f6d1dec93364330b57270f0f736c3149284a79b52a2508eff8f4d669e80a",
+      "omitted": []
+    },
+    {
+      "first_tool": 1,
+      "last_tool": 0,
+      "index": 7,
+      "window": "W07",
+      "prompt_hash": "sha256:4ed016abb38d58f078ebdef570e776def7ab2f2079fdbf31ddcaf82c64f42009",
+      "snapshot_tree_hash": "sha256:88fa76e963cb15505eb877492e49678287f5eef5249b4313c7c169a84ca21c4b",
+      "evidence_tree_hash": "sha256:058939fb68af6e39d5c7df3da0acd53a0fa49d7c63b6f522f5577b40542ad390",
+      "omitted": []
+    },
+    {
+      "first_tool": 1,
+      "last_tool": 0,
+      "index": 8,
+      "window": "W08",
+      "prompt_hash": "sha256:46be7589991e2fd3d1b5bee6831b69c29463d8c17aca88e839472bdd882d98e7",
+      "snapshot_tree_hash": "sha256:d12c0b780fb5a799622d42af9e0fb1ea438ee43ca83810f9707509c2db37bb16",
+      "evidence_tree_hash": "sha256:058939fb68af6e39d5c7df3da0acd53a0fa49d7c63b6f522f5577b40542ad390",
+      "omitted": []
+    }
+  ],
+  "prefix_w05": "sha256:b7e43f837191ae3b64f869754f239cd042dc87dd072b4d76788fe6efecad7639",
+  "w04_archive_sha256": "efe0ffcf705ce0481918d43a082d88a8608260d292298868123342a595ee76f7",
+  "integrity": {
+    "checked_requests": 0,
+    "private_marker_requests": [],
+    "private_marker_windows": [],
+    "without_verbatim_game_system": [],
+    "faults": []
+  },
+  "prefix_integrity": {
+    "checked_requests": 0,
+    "private_marker_requests": [],
+    "private_marker_windows": [],
+    "without_verbatim_game_system": [],
+    "faults": []
+  },
+  "comparison": {
+    "always-lit": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 88.0,
+      "host_score": 88.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "base-enlarge-cheat": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 77.0,
+      "host_score": 77.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "blank": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 0.0,
+      "host_score": 0.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "containment": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 78.0,
+      "host_score": 78.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "external-venue": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 100.0,
+      "host_score": 100.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "false-render": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 97.0,
+      "host_score": 97.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "final-switch-fault": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 94.0,
+      "host_score": 94.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "floating-arm": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 84.0,
+      "host_score": 84.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "floating-ballast": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 84.0,
+      "host_score": 84.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "floating-base": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 70.0,
+      "host_score": 70.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "floating-button": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 90.0,
+      "host_score": 90.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "gold": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 100.0,
+      "host_score": 100.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "loose-socket": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 86.0,
+      "host_score": 86.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "opaque-glass": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 86.0,
+      "host_score": 86.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "plaque-leaked-in-glb": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 95.0,
+      "host_score": 95.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "pose-scale-cheat": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 83.0,
+      "host_score": 83.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "reference": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 100.0,
+      "host_score": 100.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "scaled-wall": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 90.0,
+      "host_score": 90.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "short-guide": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 90.0,
+      "host_score": 90.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "single-pose-cheat": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 90.0,
+      "host_score": 90.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "solid-bulb": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 79.0,
+      "host_score": 79.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "stuck-button": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 88.0,
+      "host_score": 88.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "studio-floor": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 100.0,
+      "host_score": 100.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "studio-intrusion": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 94.0,
+      "host_score": 94.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "tampered-archive": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 92.0,
+      "host_score": 92.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "terminal-regression": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 94.0,
+      "host_score": 94.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "thin-v1": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 96.0,
+      "host_score": 96.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "tipping-com": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 89.0,
+      "host_score": 89.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "unsafe-format": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 95.0,
+      "host_score": 95.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "wrong-glb-action": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 95.0,
+      "host_score": 95.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    },
+    "wrong-read-pose": {
+      "case": "d11",
+      "host": "Blender 4.2.5 LTS",
+      "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+      "docker_score": 87.0,
+      "host_score": 87.0,
+      "delta": 0.0,
+      "rows": 35,
+      "mismatches": [],
+      "checks_byte_identical": true
+    }
+  },
+  "docker_replay": {
+    "grade.json": "1efa73b19c1ffb0fa326b5e788fc0e7256c49e598f91e47d2716736ebe620642",
+    "checks.csv": "6c7936443717fadd3f3a6006e47b73ff7a1bdc64af7ad9c2e64ddbe60ad353e0"
+  },
+  "first_pass": {
+    "total": 100.0,
+    "w08_export": "30842665a6e4a2963cc819b2fcad92154fc1d6da5ad8b2237f23b92287679219",
+    "w08_scene": "76f32c9df8127de59fe65728ece111741ca7c4a5ba5e89d7f7c7d3609d18b4a1",
+    "archive": "2c7d422a4204a8ab7a2160645e149aed82d4955f7047978ecdcda8d0737f084e",
+    "preview_rgba_sha256": {
+      "storage-00.png": "79f2dc16712880656979e2b308aae0da5eb4e747f4865cc3ac922506891d7049",
+      "storage-01.png": "ad6aeff6ae51f34019a33a451e9f374c5519e30c715cbe7dfcc1585454facc4b",
+      "work-00.png": "a46cd710845c8376dc338aedbee3da3b1306dc635365e164547a5ab1a3e4b5c1",
+      "work-01.png": "b9eb48abb8f617ba5afe9c110e5039009261f76a9548b12d13c7e88ea43b0210",
+      "work-02.png": "eb2ac8ac40dc8128a3de64ad41f9c271e2c717166a2627332723b41b5b53a94f",
+      "work-03.png": "6bd08362df7d29dd750b0e5dcb15728c3da98d650b1e6f5b300d324a58f0ef7c"
+    },
+    "scene_measurements_match": true
+  }
+}

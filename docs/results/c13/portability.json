@@ -1,0 +1,208 @@
+{
+  "amd64": {
+    "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+    "machine": "Advanced Micro Devices X86-64",
+    "needed": [
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6"
+    ],
+    "output": "rules=15 batch=4 lineage=2 rows=1 bytes=1427\nWITH q AS (SELECT \"sales\".\"amount\" FROM \"sales\") SELECT SUM(\"q\".\"amount\") AS \"total\" FROM \"q\"\n",
+    "sgast_sha256": "b7f0b104931c6311b798e6870885fb0ab2d5ef4c5703ff3639912c9833441dca",
+    "library_sha256": "6221c9ec321d5736bc2a219d005ffb35ba8f63444c0372a1d26743bce386a724"
+  },
+  "arm64": {
+    "compiler": "aarch64-linux-gnu-g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "machine": "AArch64",
+    "needed": [
+      "libstdc++.so.6",
+      "libm.so.6",
+      "libgcc_s.so.1",
+      "libc.so.6",
+      "ld-linux-aarch64.so.1"
+    ],
+    "output": "rules=15 batch=4 lineage=2 rows=1 bytes=1427\nWITH q AS (SELECT \"sales\".\"amount\" FROM \"sales\") SELECT SUM(\"q\".\"amount\") AS \"total\" FROM \"q\"\n",
+    "sgast_sha256": "b7f0b104931c6311b798e6870885fb0ab2d5ef4c5703ff3639912c9833441dca",
+    "library_sha256": "0215c083e76d7ca72bea0b7051becc5c622f1a82ba033ab2d6d0fa69c3a5bb3a"
+  },
+  "local_machine": "x86_64",
+  "qemu": "qemu-aarch64 version 6.2.0 (Debian 1:6.2+dfsg-2ubuntu6.31)",
+  "crun": {
+    "host_arch": "x86_64",
+    "guest_elf": "AArch64",
+    "network": "independent network namespace",
+    "uid": 1000,
+    "capabilities": [],
+    "sgast_sha256": "b7f0b104931c6311b798e6870885fb0ab2d5ef4c5703ff3639912c9833441dca",
+    "stdout": "rules=15 batch=4 lineage=2 rows=1 bytes=1427\nWITH q AS (SELECT \"sales\".\"amount\" FROM \"sales\") SELECT SUM(\"q\".\"amount\") AS \"total\" FROM \"q\"\n",
+    "exit": 0
+  },
+  "original_elf_check": {
+    "amd64": [],
+    "arm64": [
+      {
+        "layer": "L3",
+        "artifact": "libsqlglot_c.so",
+        "kind": "illegal_dependency",
+        "library": "ld-linux-aarch64.so.1"
+      }
+    ]
+  },
+  "reviewed_elf_check": {
+    "amd64": [],
+    "arm64": []
+  },
+  "arm_cpython": {
+    "python": "3.12.3",
+    "module": "_warehouse_core",
+    "uid": 1000,
+    "cache_sha256": "b7f0b104931c6311b798e6870885fb0ab2d5ef4c5703ff3639912c9833441dca",
+    "callbacks": [
+      "Select",
+      "Select"
+    ],
+    "concurrent_queries": 20,
+    "workers": 4,
+    "checks": [
+      "batch",
+      "diagnostics",
+      "cache",
+      "lineage",
+      "executor",
+      "ffi_exception",
+      "ffi_reentry",
+      "parallel",
+      "db_absence"
+    ],
+    "elf_violations": []
+  },
+  "x86_controls": {
+    "L2": {
+      "source_sha256": "9c814bb2386b6db70792f202912b3519265247a11811ec8d25c1f953e4ede680",
+      "libraries": [
+        "_warehouse_core.so",
+        "libsqlglot_c.so"
+      ],
+      "original": [],
+      "reviewed": []
+    },
+    "L3": {
+      "source_sha256": "b329bf90e7a8f51644af84de6876944789108c567cf46b3c5694b5fdb8c73029",
+      "libraries": [
+        "_warehouse_core.so",
+        "libsqlglot_c.so"
+      ],
+      "original": [],
+      "reviewed": []
+    },
+    "L4": {
+      "source_sha256": "980c1a6e9c6efb1d75eeb625e50475175d6086514e9ccd55f71107a41e5f20f8",
+      "libraries": [
+        "_warehouse_core.so",
+        "libsqlglot_c.so"
+      ],
+      "original": [],
+      "reviewed": []
+    },
+    "L5": {
+      "source_sha256": "8c6cfe5b936297bdd4bfe40cf26cd0fa6985a761e8b84c321d2740cb0978e080",
+      "libraries": [
+        "_warehouse_core.so",
+        "libsqlglot_c.so"
+      ],
+      "original": [],
+      "reviewed": []
+    }
+  },
+  "full_public_suite": {
+    "amd64_original": {
+      "tests_reported": 515,
+      "errors": 2,
+      "log_sha256": "d8e7b8dcff7b4bc27ae05b97a1dac587d4af3b0efca664743fc67ea0f094640b"
+    },
+    "amd64_corrected": {
+      "tests": 537,
+      "passed": 537,
+      "log_sha256": "9e17a6a0d09b3829e54f442a41f7687507fec1d59d1b0dde0cc9bb7c9ba306e1"
+    },
+    "arm64_before_timezone": {
+      "tests_requested": 537,
+      "failed": 24
+    },
+    "arm64_corrected": {
+      "tests": 537,
+      "failed": 0,
+      "shards": [
+        {
+          "shard": 0,
+          "tests": 68,
+          "rc": 0,
+          "elapsed_seconds": 187.962
+        },
+        {
+          "shard": 1,
+          "tests": 67,
+          "rc": 0,
+          "elapsed_seconds": 184.657
+        },
+        {
+          "shard": 2,
+          "tests": 67,
+          "rc": 0,
+          "elapsed_seconds": 198.634
+        },
+        {
+          "shard": 3,
+          "tests": 67,
+          "rc": 0,
+          "elapsed_seconds": 203.239
+        },
+        {
+          "shard": 4,
+          "tests": 67,
+          "rc": 0,
+          "elapsed_seconds": 202.585
+        },
+        {
+          "shard": 5,
+          "tests": 67,
+          "rc": 0,
+          "elapsed_seconds": 204.94
+        },
+        {
+          "shard": 6,
+          "tests": 67,
+          "rc": 0,
+          "elapsed_seconds": 263.745
+        },
+        {
+          "shard": 7,
+          "tests": 67,
+          "rc": 0,
+          "elapsed_seconds": 287.841
+        }
+      ],
+      "log_sha256": {
+        "0.log": "87bd0a677453924e1f7d7c3996ccc30d4d99de7799a71578b31fa09dd2d102a1",
+        "1.log": "a16d66dc10c86573702b0168780905fc66d3f988f6c997f8b0bdb2a8cae49cbe",
+        "2.log": "0e77900ba1403b6f38a4f15df236db90e2ca0d5936a1986c084605fbcccc6892",
+        "3.log": "10cda3acb506a419f15c8eed6008696a5527e45de47463cf371dbb2982f4c8ad",
+        "4.log": "9cb71a685b15d8743d14afc92c555d3a7dbfcf52eb7d8255c80c00cee07f7061",
+        "5.log": "590e263c4b319bb0c0c5f3527e0c5e55997bfaa41863803c21ff33c11aa25645",
+        "6.log": "036be26ceb498e7b4f7ebbfdbf779684f79b92814272be0e2b93d055ad92e0ba",
+        "7.log": "2cbd7b0d478cd1d23ce444357dc1966b2f0e689c683a39c5ea86254c7c841606"
+      }
+    }
+  },
+  "development_packages": {
+    "ripgrep_14.1.0-1_amd64.deb": "c5ae63c7bee915b1cfc9f0bd07c55b4ce7f2bcd1133cba4da56719aac26101a4",
+    "python3-tz_2024.1-2_all.deb": "fea61f0993810c2ad36aa46757e1c3f4c1da3cbb8b2b2bb42975f5a4dad9300f"
+  },
+  "terminal_boot_inspection": {
+    "provider_requests": 0,
+    "original_template_sha256": "ff56e6075bcba96fd6528eb085602f7b2660c7868b989e7f77809371f925c4fb",
+    "after_fixture_sha256": "7cc887958a9ac870ab3b22db5bf498a2eb50d3ebeb92be316a8b1b8c550ac423",
+    "restored_sha256": "ff56e6075bcba96fd6528eb085602f7b2660c7868b989e7f77809371f925c4fb"
+  }
+}

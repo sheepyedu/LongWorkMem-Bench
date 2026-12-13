@@ -1,0 +1,63 @@
+{
+  "edition": "1",
+  "owner": "ledger",
+  "method": "POST",
+  "path": "/v1/changes",
+  "description": "Page independently committed movements after a journal position.",
+  "request": {
+    "type": "object",
+    "required": {
+      "after": "units"
+    },
+    "optional": {
+      "limit": "limit"
+    }
+  },
+  "related_operations": [
+    {
+      "path": "/v1/bind-folio",
+      "description": "Bind the next contiguous span of issued accounting numbers, including surrendered stationery. Send the previous book label, or null for the first book. Retrying an identical binding returns the filed certificate.",
+      "request": {
+        "type": "object",
+        "required": {
+          "book": {
+            "type": "string",
+            "min": 1,
+            "max": 128
+          },
+          "through": "index"
+        },
+        "optional": {
+          "previous": {
+            "type": "string",
+            "min": 1,
+            "max": 128,
+            "nullable": true
+          }
+        }
+      }
+    },
+    {
+      "path": "/v1/open-folio",
+      "description": "Read an original bound book in ascending number order. Use the returned after marker to request its next page. Every page identifies the same certificate.",
+      "request": {
+        "type": "object",
+        "required": {
+          "book": {
+            "type": "string",
+            "min": 1,
+            "max": 128
+          }
+        },
+        "optional": {
+          "after": "units",
+          "count": {
+            "type": "integer",
+            "min": 1,
+            "max": 256
+          }
+        }
+      }
+    }
+  ]
+}

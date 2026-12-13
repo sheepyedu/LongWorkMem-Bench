@@ -1,0 +1,15 @@
+{
+  "edition": "1",
+  "owner": "ledger",
+  "method": "POST",
+  "path": "/v1/publish",
+  "description": "Deliver independent journal changes to the statement and partner.",
+  "request": {
+    "type": "object",
+    "required": {},
+    "optional": {
+      "limit": "limit",
+      "fleet_mode": "id"
+    }
+  }
+}

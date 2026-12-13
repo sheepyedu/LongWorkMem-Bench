@@ -1,0 +1,17 @@
+{
+  "edition": "1",
+  "owner": "cache",
+  "method": "POST",
+  "path": "/v1/write",
+  "description": "Replace one permitted regional value.",
+  "request": {
+    "type": "object",
+    "required": {
+      "tenant": "id",
+      "key": "id",
+      "value": {
+        "type": "object"
+      }
+    }
+  }
+}

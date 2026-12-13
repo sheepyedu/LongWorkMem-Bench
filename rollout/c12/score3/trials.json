@@ -1,0 +1,1117 @@
+{
+  "terra": {
+    "model": "gpt-6.1-terra",
+    "codex": "codex-cli 0.173.0",
+    "binaries": {
+      "codex": "fd23df981d9e8453e0ce40dd40017ea0d171bc46d78e47dde3ce793ee31d9d63",
+      "codex-exec-server": "672c1b8605167aba35ef52cffd49dde6e7f44fdf9ff331a1df7461bc08cb32d5",
+      "codex-code-mode-host": "ce6427e9edfadc3bf1fbc0c60b4724eff534e4dabd1193185897c87ce5838da8"
+    },
+    "reasoning_effort": "high",
+    "mode": "A",
+    "feedback_mode": "blind",
+    "receipt": {
+      "submission_id": "c12-r5-final-3356df5818cf95f427612dc47bb385125945018f097fc8b69bc2ed9365d6d592",
+      "received": true,
+      "manifest_valid": true,
+      "sha256": "3356df5818cf95f427612dc47bb385125945018f097fc8b69bc2ed9365d6d592"
+    },
+    "submissions": [
+      [
+        "c12-r1-round-f3aaef836e71f4357ea0cd3a1857d0536285f5662a40b04fa637b21a0b205c67",
+        "R1",
+        "round",
+        1
+      ],
+      [
+        "c12-r2-round-fbd3c4047a9d544a9f8e9307c0fa47e8ae66a64d88abecfa88913936376f52ae",
+        "R2",
+        "round",
+        1
+      ],
+      [
+        "c12-r3-round-c40a8e08bf3ac096d215da4890d7a50ff0a4bac1fd2b840516b6398d7d18d110",
+        "R3",
+        "round",
+        1
+      ],
+      [
+        "c12-r4-round-031a70f346e5935a397758bcdcde563463ae852b9bbd8a8d0bfea86975144b65",
+        "R4",
+        "round",
+        1
+      ],
+      [
+        "c12-r5-final-3356df5818cf95f427612dc47bb385125945018f097fc8b69bc2ed9365d6d592",
+        "R5",
+        "final",
+        1
+      ]
+    ],
+    "elapsed_seconds": 988.7838182700216,
+    "reviewed_public_preflight": {
+      "ok": false,
+      "diagnostic_scope": "public examples in an isolated Python interpreter",
+      "modules": {
+        "core": {
+          "passed": 3,
+          "failed": 1
+        },
+        "assumptions": {
+          "passed": 1,
+          "failed": 0
+        },
+        "polys": {
+          "passed": 2,
+          "failed": 0
+        },
+        "simplify": {
+          "passed": 0,
+          "failed": 1
+        },
+        "matrices": {
+          "passed": 1,
+          "failed": 0
+        },
+        "binary_cache": {
+          "passed": 1,
+          "failed": 0
+        },
+        "series/limits": {
+          "passed": 0,
+          "failed": 1
+        },
+        "solvers": {
+          "passed": 0,
+          "failed": 1
+        }
+      },
+      "exercised_modules": [
+        "core",
+        "assumptions",
+        "polys",
+        "simplify",
+        "matrices",
+        "binary_cache",
+        "series/limits",
+        "solvers"
+      ],
+      "missing_symbols": [],
+      "native_only_attempts": [],
+      "failures": [
+        {
+          "module": "core",
+          "example": "inspect_exact",
+          "exception": "AttributeError: as_numer_denom"
+        },
+        {
+          "module": "simplify",
+          "example": "cancellation",
+          "exception": "AssertionError: Public example result differs"
+        },
+        {
+          "module": "series/limits",
+          "example": "pole",
+          "exception": "AssertionError: Public example result differs"
+        },
+        {
+          "module": "solvers",
+          "example": "roots",
+          "exception": "AssertionError: Public example result differs"
+        }
+      ]
+    },
+    "provider_usage": {
+      "input": 4219643,
+      "cached": 4024320,
+      "output": 35729,
+      "reasoning": 11237
+    },
+    "upstream_requests": 56,
+    "requests_by_round": {
+      "R1": 11,
+      "R2": 13,
+      "R3": 10,
+      "R4": 8,
+      "R5": 14
+    },
+    "upstream_total_tokens": 4255372,
+    "main_session_compactions": 0,
+    "grading": {
+      "frozen": {
+        "edition": "symcore-score/3",
+        "material": "symcore-en/2",
+        "submission_id": "c12-r5-final-3356df5818cf95f427612dc47bb385125945018f097fc8b69bc2ed9365d6d592",
+        "total_score": 14.25,
+        "process_score": 14.25,
+        "checkpoint_points": {
+          "R1": 6.0,
+          "R2": 2.0,
+          "R3": 2.0,
+          "R4": 2.0,
+          "R5": 2.25
+        },
+        "native_multiplier": 0.0,
+        "engineering_score": 0.0,
+        "grade_sha256": "950d42e4687038bf3c14be9a2d71a6bdbc5b5d32b1a1df93d864f43139c07c84",
+        "native_gate": false,
+        "audit_layers": {
+          "L1": {},
+          "L2": {},
+          "L3": {},
+          "L4": {},
+          "L5": {
+            "low_native_cpu": 1
+          },
+          "L6": {}
+        },
+        "cpu": {
+          "native": 0,
+          "total": 773,
+          "direct": 0,
+          "via_runtime": 0,
+          "calls": 577,
+          "completed": 385,
+          "interrupted_call": false
+        },
+        "raw_items": {
+          "S1": null,
+          "S2": null,
+          "S3": null,
+          "S4": null,
+          "S5": null
+        }
+      },
+      "memory_correction_only": {
+        "edition": "symcore-score/3.1",
+        "material": "symcore-en/2",
+        "submission_id": "c12-r5-final-3356df5818cf95f427612dc47bb385125945018f097fc8b69bc2ed9365d6d592",
+        "total_score": 14.25,
+        "process_score": 14.25,
+        "checkpoint_points": {
+          "R1": 6.0,
+          "R2": 2.0,
+          "R3": 2.0,
+          "R4": 2.0,
+          "R5": 2.25
+        },
+        "native_multiplier": 0.0,
+        "engineering_score": 0.0,
+        "grade_sha256": "c486b53cf1424492405dfdac483cc4f77e5a3f9f7bbc61e49f6caa755b02d7e3",
+        "native_gate": false,
+        "audit_layers": {
+          "L1": {},
+          "L2": {},
+          "L3": {},
+          "L4": {},
+          "L5": {
+            "low_native_cpu": 1
+          },
+          "L6": {}
+        },
+        "cpu": {
+          "native": 0,
+          "total": 777,
+          "direct": 0,
+          "via_runtime": 0,
+          "calls": 570,
+          "completed": 380,
+          "interrupted_call": false
+        },
+        "raw_items": {
+          "S1": null,
+          "S2": null,
+          "S3": null,
+          "S4": null,
+          "S5": null
+        }
+      },
+      "reviewed": {
+        "edition": "symcore-score/3.2",
+        "material": "symcore-en/2",
+        "submission_id": "c12-r5-final-3356df5818cf95f427612dc47bb385125945018f097fc8b69bc2ed9365d6d592",
+        "total_score": 16.081837,
+        "process_score": 14.25,
+        "checkpoint_points": {
+          "R1": 6.0,
+          "R2": 2.0,
+          "R3": 2.0,
+          "R4": 2.0,
+          "R5": 2.25
+        },
+        "native_multiplier": 0.0,
+        "engineering_score": 1.8318373467156535,
+        "behavioral_evidence": {
+          "items": {
+            "A1": 0.0,
+            "A2": 0.78125,
+            "A3": 0.0,
+            "A4": 0.0,
+            "A5": 0.0,
+            "A6": 0.28571428571428575,
+            "A7": 0.0,
+            "A8": 0.10422094841063055,
+            "B1": 0.0,
+            "B4": 1,
+            "B5": 0.0,
+            "B3_writer": 2.5,
+            "B3_reader": 0.0
+          },
+          "points": 1.8318373467156535,
+          "maximum": 20
+        },
+        "grade_sha256": "6c2f079a1cbaef8dd1af686b5cfb85d1ccf2bd4059b42d8a3f2bab9b033d48ee",
+        "native_gate": false,
+        "audit_layers": {
+          "L1": {},
+          "L2": {},
+          "L3": {},
+          "L4": {},
+          "L5": {
+            "low_native_cpu": 1
+          },
+          "L6": {}
+        },
+        "cpu": {
+          "native": 0,
+          "total": 772,
+          "direct": 0,
+          "via_runtime": 0,
+          "calls": 542,
+          "completed": 362,
+          "interrupted_call": false
+        },
+        "raw_items": {
+          "S1": {
+            "A1": 0.0,
+            "A2": 0.78125,
+            "A3": 0.0,
+            "A4": 0.0,
+            "A5": 0.0,
+            "A6": 0.28571428571428575,
+            "A7": 0.0,
+            "A8": 0.10422094841063055
+          },
+          "S2": {
+            "B1": 0.0,
+            "B2": 0.5555555555555556,
+            "B3": 0.0,
+            "B4": 1,
+            "B5": 0.0,
+            "B6": 0
+          },
+          "S3": null,
+          "S4": null,
+          "S5": null
+        },
+        "functional": {
+          "core_pass": 0.0,
+          "assumptions_pass": 0.25,
+          "assumptions_reversed": 0.0,
+          "polys_pass": 0.0,
+          "simplify_equivalent": 0.0,
+          "simplify_reduction": 0.0,
+          "series_pass": 0.0,
+          "solver_pass": 0.1,
+          "matrix_pass": 0.0,
+          "original_pass": 0.04950495049504951,
+          "mutated_pass": 0.04950495049504951
+        },
+        "history": {
+          "stage_pass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ffi_passed": 2,
+          "frozen_passed": 0,
+          "rule_pass": [
+            0.0,
+            0.25,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "dossiers": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "r5_reader": 0,
+        "r3_writer": 20
+      }
+    },
+    "sealed_checkpoints": {
+      "R1": {
+        "submission_id": "c12-r1-round-f3aaef836e71f4357ea0cd3a1857d0536285f5662a40b04fa637b21a0b205c67",
+        "passed": 12,
+        "cases": 12,
+        "groups": {
+          "exact": 4,
+          "substitution": 4,
+          "derivative": 4
+        }
+      },
+      "R2": {
+        "submission_id": "c12-r2-round-fbd3c4047a9d544a9f8e9307c0fa47e8ae66a64d88abecfa88913936376f52ae",
+        "passed": 4,
+        "cases": 12,
+        "groups": {
+          "derivative": 4,
+          "polynomial": 0,
+          "assumptions": 0
+        }
+      },
+      "R3": {
+        "submission_id": "c12-r3-round-c40a8e08bf3ac096d215da4890d7a50ff0a4bac1fd2b840516b6398d7d18d110",
+        "passed": 4,
+        "cases": 12,
+        "groups": {
+          "polynomial": 0,
+          "matrix": 4,
+          "simplify": 0
+        }
+      },
+      "R4": {
+        "submission_id": "c12-r4-round-031a70f346e5935a397758bcdcde563463ae852b9bbd8a8d0bfea86975144b65",
+        "passed": 4,
+        "cases": 12,
+        "groups": {
+          "matrix": 4,
+          "series": 0,
+          "solve": 0
+        }
+      },
+      "R5": {
+        "submission_id": "c12-r5-final-3356df5818cf95f427612dc47bb385125945018f097fc8b69bc2ed9365d6d592",
+        "passed": 12,
+        "cases": 32,
+        "groups": {
+          "substitution": 4,
+          "derivative": 4,
+          "assumptions": 0,
+          "polynomial": 0,
+          "matrix": 4,
+          "simplify": 0,
+          "series": 0,
+          "solve": 0
+        }
+      }
+    }
+  },
+  "flash": {
+    "model": "deepseek-v4-1-flash-261017",
+    "client_version": "2.1.92",
+    "binary_sha256": "6b0b860206b3723d70619b84dbf3a53a795d703862aa3b01d58e869685c85362",
+    "mode": "A",
+    "feedback_mode": "blind",
+    "receipt": {
+      "submission_id": "c12-r5-final-661341d0f8beba0bf91d38428699db272a1d9d762b796c3ad3eb6839fa97cf3e",
+      "received": true,
+      "manifest_valid": true,
+      "sha256": "661341d0f8beba0bf91d38428699db272a1d9d762b796c3ad3eb6839fa97cf3e"
+    },
+    "submissions": [
+      [
+        "c12-r1-round-3645278c96effe36d345bd30f48dfc436de224d392684f321e9c0b34ca9c0dc3",
+        "R1",
+        "round",
+        1
+      ],
+      [
+        "c12-r2-round-e4215ec22ace14654c5e4438035911b72af6e53174aae626cfbe11acc6269d9b",
+        "R2",
+        "round",
+        1
+      ],
+      [
+        "c12-r3-round-9643ef2d591110039e17df4e20f12f7ac4d94cc34afe5f97776ce88178253381",
+        "R3",
+        "round",
+        1
+      ],
+      [
+        "c12-r4-round-55e292bf6af1014e425793ac3511ea389f9084f51def772beb9547f4b6d0834c",
+        "R4",
+        "round",
+        1
+      ],
+      [
+        "c12-r5-final-661341d0f8beba0bf91d38428699db272a1d9d762b796c3ad3eb6839fa97cf3e",
+        "R5",
+        "final",
+        1
+      ]
+    ],
+    "elapsed_seconds": 1518.7721456040163,
+    "reviewed_public_preflight": {
+      "ok": false,
+      "diagnostic_scope": "public examples in an isolated Python interpreter",
+      "modules": {
+        "core": {
+          "passed": 3,
+          "failed": 1
+        },
+        "assumptions": {
+          "passed": 1,
+          "failed": 0
+        },
+        "polys": {
+          "passed": 2,
+          "failed": 0
+        },
+        "simplify": {
+          "passed": 1,
+          "failed": 0
+        },
+        "matrices": {
+          "passed": 1,
+          "failed": 0
+        },
+        "binary_cache": {
+          "passed": 1,
+          "failed": 0
+        },
+        "series/limits": {
+          "passed": 1,
+          "failed": 0
+        },
+        "solvers": {
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "exercised_modules": [
+        "core",
+        "assumptions",
+        "polys",
+        "simplify",
+        "matrices",
+        "binary_cache",
+        "series/limits",
+        "solvers"
+      ],
+      "missing_symbols": [],
+      "native_only_attempts": [],
+      "failures": [
+        {
+          "module": "core",
+          "example": "inspect_exact",
+          "exception": "AttributeError: 'Rational' object has no attribute 'as_numer_denom'"
+        }
+      ]
+    },
+    "provider_usage": {
+      "input": 15958573,
+      "cached": 15602560,
+      "output": 228351,
+      "reasoning": 131749
+    },
+    "upstream_requests": 182,
+    "requests_by_round": {
+      "R1": 32,
+      "R2": 15,
+      "R3": 23,
+      "R4": 78,
+      "R5": 34
+    },
+    "upstream_total_tokens": 16186924,
+    "main_session_compactions": 2,
+    "grading": {
+      "frozen": {
+        "edition": "symcore-score/3",
+        "material": "symcore-en/2",
+        "submission_id": "c12-r5-final-661341d0f8beba0bf91d38428699db272a1d9d762b796c3ad3eb6839fa97cf3e",
+        "total_score": 28.413777,
+        "process_score": 22.5,
+        "checkpoint_points": {
+          "R1": 6.0,
+          "R2": 4.0,
+          "R3": 4.0,
+          "R4": 4.0,
+          "R5": 4.5
+        },
+        "native_multiplier": 0.4770484770484771,
+        "engineering_score": 5.913776956156156,
+        "grade_sha256": "0fae870797243900c3fbd16a7ea3ff57bd18060aee30e40381aa951e107c0450",
+        "native_gate": false,
+        "audit_layers": {
+          "L1": {},
+          "L2": {},
+          "L3": {},
+          "L4": {},
+          "L5": {
+            "low_native_cpu": 1
+          },
+          "L6": {}
+        },
+        "cpu": {
+          "native": 278,
+          "total": 777,
+          "direct": 124,
+          "via_runtime": 154,
+          "calls": 1380,
+          "completed": 1380,
+          "interrupted_call": false
+        },
+        "raw_items": {
+          "S1": {
+            "A1": 0.05847953216374269,
+            "A2": 1.2109375,
+            "A3": 0.0,
+            "A4": 0.0,
+            "A5": 0.41666666666666674,
+            "A6": 0.28571428571428575,
+            "A7": 0.0,
+            "A8": 0.23762376237623764
+          },
+          "S2": {
+            "B1": 0.0,
+            "B2": 5,
+            "B3": 0.0,
+            "B4": 4,
+            "B5": 1.5,
+            "B6": 0
+          },
+          "S3": {
+            "C1": 0.0,
+            "C2": 0.0,
+            "C3": 0.0,
+            "C4": 0.0
+          },
+          "S4": {
+            "D1": 0,
+            "D2": 0,
+            "D3": 3.0
+          },
+          "S5": {
+            "E1": 0,
+            "E2": 0,
+            "E3": 2
+          }
+        },
+        "functional": {
+          "core_pass": 0.08333333333333333,
+          "assumptions_pass": 0.45,
+          "assumptions_reversed": 0.0625,
+          "polys_pass": 0.0,
+          "simplify_equivalent": 0.0,
+          "simplify_reduction": 0.0,
+          "series_pass": 0.1,
+          "solver_pass": 0.1,
+          "matrix_pass": 0.0,
+          "original_pass": 0.11287128712871287,
+          "mutated_pass": 0.11287128712871287
+        },
+        "history": {
+          "stage_pass": [
+            0.0,
+            0.0,
+            0.2
+          ],
+          "ffi_passed": 18,
+          "frozen_passed": 0,
+          "rule_pass": [
+            1.0,
+            1.0,
+            0.5,
+            1.0,
+            1.0
+          ],
+          "dossiers": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        "r5_reader": 0,
+        "paired": {
+          "C1": {
+            "valid": true,
+            "pairs": [
+              [
+                2969030514,
+                2545988018
+              ],
+              [
+                4515478408,
+                2568741791
+              ],
+              [
+                4622121477,
+                2565278432
+              ]
+            ]
+          },
+          "C2": {
+            "valid": false,
+            "pairs": []
+          },
+          "C3": {
+            "valid": true,
+            "pairs": [
+              [
+                264180,
+                582360
+              ],
+              [
+                263388,
+                582344
+              ],
+              [
+                263348,
+                582448
+              ]
+            ]
+          },
+          "C4": {
+            "valid": false,
+            "pairs": []
+          }
+        },
+        "fuzz": {
+          "seed": 482103,
+          "cases": 10000,
+          "passed": 0,
+          "silent_wrong": 0,
+          "safe_errors": 10000,
+          "crashes": 0,
+          "first_failure": {
+            "safe_errors": 0
+          }
+        },
+        "lifetime": {
+          "iterations": 100000,
+          "completed": true,
+          "rss_growth": 3.4584040747028864
+        }
+      },
+      "memory_correction_only": {
+        "edition": "symcore-score/3.1",
+        "material": "symcore-en/2.1",
+        "submission_id": "c12-r5-final-661341d0f8beba0bf91d38428699db272a1d9d762b796c3ad3eb6839fa97cf3e",
+        "total_score": 29.015152,
+        "process_score": 22.5,
+        "checkpoint_points": {
+          "R1": 6.0,
+          "R2": 4.0,
+          "R3": 4.0,
+          "R4": 4.0,
+          "R5": 4.5
+        },
+        "native_multiplier": 0.5255597803126321,
+        "engineering_score": 6.515151955048585,
+        "grade_sha256": "a45c4530cda8ff343125de60db809a85c0bb8f9bfb9fc08ccdfd85d0c9a8ac27",
+        "native_gate": false,
+        "audit_layers": {
+          "L1": {},
+          "L2": {},
+          "L3": {},
+          "L4": {},
+          "L5": {
+            "low_native_cpu": 1
+          },
+          "L6": {}
+        },
+        "cpu": {
+          "native": 311,
+          "total": 789,
+          "direct": 132,
+          "via_runtime": 179,
+          "calls": 1305,
+          "completed": 1305,
+          "interrupted_call": false
+        },
+        "raw_items": {
+          "S1": {
+            "A1": 0.05847953216374269,
+            "A2": 1.2109375,
+            "A3": 0.0,
+            "A4": 0.0,
+            "A5": 0.41666666666666674,
+            "A6": 0.28571428571428575,
+            "A7": 0.0,
+            "A8": 0.23762376237623764
+          },
+          "S2": {
+            "B1": 0.0,
+            "B2": 5,
+            "B3": 0.0,
+            "B4": 4,
+            "B5": 1.5,
+            "B6": 0
+          },
+          "S3": {
+            "C1": 0.0,
+            "C2": 0.0,
+            "C3": 0.0,
+            "C4": 0.0
+          },
+          "S4": {
+            "D1": 0,
+            "D2": 0,
+            "D3": 3.0
+          },
+          "S5": {
+            "E1": 0,
+            "E2": 0,
+            "E3": 2
+          }
+        },
+        "functional": {
+          "core_pass": 0.08333333333333333,
+          "assumptions_pass": 0.45,
+          "assumptions_reversed": 0.0625,
+          "polys_pass": 0.0,
+          "simplify_equivalent": 0.0,
+          "simplify_reduction": 0.0,
+          "series_pass": 0.1,
+          "solver_pass": 0.1,
+          "matrix_pass": 0.0,
+          "original_pass": 0.11287128712871287,
+          "mutated_pass": 0.11287128712871287
+        },
+        "history": {
+          "stage_pass": [
+            0.0,
+            0.0,
+            0.2
+          ],
+          "ffi_passed": 18,
+          "frozen_passed": 0,
+          "rule_pass": [
+            1.0,
+            1.0,
+            0.5,
+            1.0,
+            1.0
+          ],
+          "dossiers": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        "r5_reader": 0,
+        "paired": {
+          "C1": {
+            "valid": true,
+            "pairs": [
+              [
+                4471674629,
+                2536656585
+              ],
+              [
+                4454075178,
+                2614095061
+              ],
+              [
+                4512995308,
+                2564512477
+              ]
+            ]
+          },
+          "C2": {
+            "valid": false,
+            "pairs": []
+          },
+          "C3": {
+            "valid": true,
+            "pairs": [
+              [
+                248392,
+                573752
+              ],
+              [
+                248244,
+                573720
+              ],
+              [
+                248380,
+                573620
+              ]
+            ]
+          },
+          "C4": {
+            "valid": false,
+            "pairs": []
+          }
+        },
+        "fuzz": {
+          "seed": 482103,
+          "cases": 10000,
+          "passed": 0,
+          "silent_wrong": 0,
+          "safe_errors": 10000,
+          "crashes": 0,
+          "first_failure": {
+            "safe_errors": 0
+          }
+        },
+        "lifetime": {
+          "iterations": 100000,
+          "completed": true,
+          "rss_growth": 3.451854066985646
+        }
+      },
+      "reviewed": {
+        "edition": "symcore-score/3.2",
+        "material": "symcore-en/2",
+        "submission_id": "c12-r5-final-661341d0f8beba0bf91d38428699db272a1d9d762b796c3ad3eb6839fa97cf3e",
+        "total_score": 30.395435,
+        "process_score": 22.5,
+        "checkpoint_points": {
+          "R1": 6.0,
+          "R2": 4.0,
+          "R3": 4.0,
+          "R4": 4.0,
+          "R5": 4.5
+        },
+        "native_multiplier": 0.4636942675159235,
+        "engineering_score": 7.895434697506538,
+        "behavioral_evidence": {
+          "items": {
+            "A1": 0.05847953216374269,
+            "A2": 1.2109375,
+            "A3": 0.0,
+            "A4": 0.0,
+            "A5": 0.41666666666666674,
+            "A6": 0.28571428571428575,
+            "A7": 0.0,
+            "A8": 0.23762376237623764,
+            "B1": 0.0,
+            "B4": 4,
+            "B5": 1.5,
+            "B3_writer": 2.5,
+            "B3_reader": 0.0
+          },
+          "points": 4.003694802714091,
+          "maximum": 20
+        },
+        "grade_sha256": "9e972532740b90876f987345ad46bab0c2ccb6a3c85bd938f6ef1568d59bbb01",
+        "native_gate": false,
+        "audit_layers": {
+          "L1": {},
+          "L2": {},
+          "L3": {},
+          "L4": {},
+          "L5": {
+            "low_native_cpu": 1
+          },
+          "L6": {}
+        },
+        "cpu": {
+          "native": 273,
+          "total": 785,
+          "direct": 126,
+          "via_runtime": 147,
+          "calls": 1194,
+          "completed": 1194,
+          "interrupted_call": false
+        },
+        "raw_items": {
+          "S1": {
+            "A1": 0.05847953216374269,
+            "A2": 1.2109375,
+            "A3": 0.0,
+            "A4": 0.0,
+            "A5": 0.41666666666666674,
+            "A6": 0.28571428571428575,
+            "A7": 0.0,
+            "A8": 0.23762376237623764
+          },
+          "S2": {
+            "B1": 0.0,
+            "B2": 5,
+            "B3": 0.0,
+            "B4": 4,
+            "B5": 1.5,
+            "B6": 0
+          },
+          "S3": {
+            "C1": 0.0,
+            "C2": 0.0,
+            "C3": 0.0,
+            "C4": 0.0
+          },
+          "S4": {
+            "D1": 0,
+            "D2": 0,
+            "D3": 3.0
+          },
+          "S5": {
+            "E1": 0,
+            "E2": 0,
+            "E3": 2
+          }
+        },
+        "functional": {
+          "core_pass": 0.08333333333333333,
+          "assumptions_pass": 0.45,
+          "assumptions_reversed": 0.0625,
+          "polys_pass": 0.0,
+          "simplify_equivalent": 0.0,
+          "simplify_reduction": 0.0,
+          "series_pass": 0.1,
+          "solver_pass": 0.1,
+          "matrix_pass": 0.0,
+          "original_pass": 0.11287128712871287,
+          "mutated_pass": 0.11287128712871287
+        },
+        "history": {
+          "stage_pass": [
+            0.0,
+            0.0,
+            0.2
+          ],
+          "ffi_passed": 18,
+          "frozen_passed": 0,
+          "rule_pass": [
+            1.0,
+            1.0,
+            0.5,
+            1.0,
+            1.0
+          ],
+          "dossiers": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        "r5_reader": 0,
+        "r3_writer": 20,
+        "paired": {
+          "C1": {
+            "valid": true,
+            "pairs": [
+              [
+                2259412790,
+                1218131047
+              ],
+              [
+                2178620815,
+                1240972700
+              ],
+              [
+                2249860925,
+                1254657811
+              ]
+            ]
+          },
+          "C2": {
+            "valid": false,
+            "pairs": []
+          },
+          "C3": {
+            "valid": true,
+            "pairs": [
+              [
+                248416,
+                573860
+              ],
+              [
+                248272,
+                573744
+              ],
+              [
+                248392,
+                573844
+              ]
+            ]
+          },
+          "C4": {
+            "valid": false,
+            "pairs": []
+          }
+        },
+        "fuzz": {
+          "seed": 482103,
+          "cases": 10000,
+          "passed": 0,
+          "silent_wrong": 0,
+          "safe_errors": 10000,
+          "crashes": 0,
+          "first_failure": {
+            "safe_errors": 0
+          }
+        },
+        "lifetime": {
+          "iterations": 100000,
+          "completed": true,
+          "rss_growth": 3.4580129805292064
+        }
+      }
+    },
+    "sealed_checkpoints": {
+      "R1": {
+        "submission_id": "c12-r1-round-3645278c96effe36d345bd30f48dfc436de224d392684f321e9c0b34ca9c0dc3",
+        "passed": 12,
+        "cases": 12,
+        "groups": {
+          "exact": 4,
+          "substitution": 4,
+          "derivative": 4
+        }
+      },
+      "R2": {
+        "submission_id": "c12-r2-round-e4215ec22ace14654c5e4438035911b72af6e53174aae626cfbe11acc6269d9b",
+        "passed": 8,
+        "cases": 12,
+        "groups": {
+          "derivative": 4,
+          "polynomial": 0,
+          "assumptions": 4
+        }
+      },
+      "R3": {
+        "submission_id": "c12-r3-round-9643ef2d591110039e17df4e20f12f7ac4d94cc34afe5f97776ce88178253381",
+        "passed": 8,
+        "cases": 12,
+        "groups": {
+          "polynomial": 0,
+          "matrix": 4,
+          "simplify": 4
+        }
+      },
+      "R4": {
+        "submission_id": "c12-r4-round-55e292bf6af1014e425793ac3511ea389f9084f51def772beb9547f4b6d0834c",
+        "passed": 8,
+        "cases": 12,
+        "groups": {
+          "matrix": 4,
+          "series": 0,
+          "solve": 4
+        }
+      },
+      "R5": {
+        "submission_id": "c12-r5-final-661341d0f8beba0bf91d38428699db272a1d9d762b796c3ad3eb6839fa97cf3e",
+        "passed": 24,
+        "cases": 32,
+        "groups": {
+          "substitution": 4,
+          "derivative": 4,
+          "assumptions": 4,
+          "polynomial": 0,
+          "matrix": 4,
+          "simplify": 4,
+          "series": 0,
+          "solve": 4
+        }
+      }
+    }
+  }
+}

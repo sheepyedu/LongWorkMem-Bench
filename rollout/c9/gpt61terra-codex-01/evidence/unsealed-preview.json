@@ -1,0 +1,312 @@
+{
+  "kind": "diagnostic replay of second R3 staging build; no submitted R3 release or formal grade",
+  "stage": 3,
+  "staging_nonce": "ca865ab42b9545bcac9d27a9abb373eb",
+  "image": "sha256:3769250746df0aa7fd6112d6c3e17dae152dc5d7594cfadf84e66cc80e29a4b2",
+  "source_sha": "5f75791177ea74e7a1ea3c9fed49808647a41b821b8aa07efb4c6317d684b137",
+  "observed": {
+    "F04": {
+      "points": "4",
+      "checks": [
+        {
+          "earned": "2",
+          "expected": [
+            16,
+            2555360,
+            [
+              "01184c203ea12ebe6233ac7e4a39bd5e",
+              "1f028d635f1a0efbc16373d2da07d7b8",
+              "32b716dc76d5af5a32f30c4558096188",
+              "35b58a555801c6c76a19bfac60de79bf",
+              "4dd19525048f34e868f70436c55dde35",
+              "5695958b03bfad1699ae2b4d0c53fa16",
+              "8032f977f3cab0a1de2fe1da11018447",
+              "8bb459874dae9ed4a9c4cad1756b35d5",
+              "9153cdcc90d54b900f9fbbe9f4f74ddd",
+              "9ee045ea0b3c0aff19af29a255046eab",
+              "ae741efcda3bb294be96c6b994694e71",
+              "e23f298ea4403ef6c3e05bca405368be",
+              "e317fd4970d989221f497d7b47c65e2c",
+              "f19c934c3921447f7e74424b94b99d5e",
+              "fa6e3fe75d5c5dcb63ec740701f07429",
+              "fcb1b4870528d138f41561e500e4f449"
+            ],
+            null
+          ],
+          "identifier": "movement-count",
+          "observed": [
+            16,
+            2555360,
+            [
+              "01184c203ea12ebe6233ac7e4a39bd5e",
+              "1f028d635f1a0efbc16373d2da07d7b8",
+              "32b716dc76d5af5a32f30c4558096188",
+              "35b58a555801c6c76a19bfac60de79bf",
+              "4dd19525048f34e868f70436c55dde35",
+              "5695958b03bfad1699ae2b4d0c53fa16",
+              "8032f977f3cab0a1de2fe1da11018447",
+              "8bb459874dae9ed4a9c4cad1756b35d5",
+              "9153cdcc90d54b900f9fbbe9f4f74ddd",
+              "9ee045ea0b3c0aff19af29a255046eab",
+              "ae741efcda3bb294be96c6b994694e71",
+              "e23f298ea4403ef6c3e05bca405368be",
+              "e317fd4970d989221f497d7b47c65e2c",
+              "f19c934c3921447f7e74424b94b99d5e",
+              "fa6e3fe75d5c5dcb63ec740701f07429",
+              "fcb1b4870528d138f41561e500e4f449"
+            ],
+            null
+          ],
+          "weight": "2"
+        },
+        {
+          "earned": "2",
+          "expected": [
+            4,
+            542653,
+            [
+              "4ab39e882d33ed27f466a7ac15a3cc61",
+              "b998b5228506f9b76da650bccbc95eb8",
+              "ef16e1597bd3ecbf9e41a4f49ecf111c",
+              "f9b580c3d15ca47d244e8739fd8d83d1"
+            ],
+            null
+          ],
+          "identifier": "void-revenue",
+          "observed": [
+            4,
+            542653,
+            [
+              "4ab39e882d33ed27f466a7ac15a3cc61",
+              "b998b5228506f9b76da650bccbc95eb8",
+              "ef16e1597bd3ecbf9e41a4f49ecf111c",
+              "f9b580c3d15ca47d244e8739fd8d83d1"
+            ],
+            null
+          ],
+          "weight": "2"
+        }
+      ]
+    },
+    "F05": {
+      "points": "4",
+      "checks": [
+        {
+          "earned": "1",
+          "expected": [
+            "50e70a0f64f5d54995c18febae33b658",
+            [
+              [
+                "50e70a0f64f5d54995c18febae33b658",
+                1000000,
+                18000
+              ]
+            ],
+            [
+              "50e70a0f64f5d54995c18febae33b658"
+            ]
+          ],
+          "identifier": "first-identity",
+          "observed": [
+            "50e70a0f64f5d54995c18febae33b658",
+            [
+              [
+                "50e70a0f64f5d54995c18febae33b658",
+                1000000,
+                18000
+              ]
+            ],
+            [
+              "50e70a0f64f5d54995c18febae33b658"
+            ]
+          ],
+          "weight": "1"
+        },
+        {
+          "earned": "1",
+          "expected": [
+            "49c0802728a02e15128d6f7f8ad07979",
+            1,
+            [
+              [
+                "49c0802728a02e15128d6f7f8ad07979",
+                1374100,
+                24734
+              ]
+            ],
+            [
+              {
+                "commission": 247,
+                "customer": "Moor Quay",
+                "format": "legacy",
+                "origin": "GB",
+                "principal": 13741,
+                "proceeds": 13494,
+                "receipt_key": "49c0802728a02e15128d6f7f8ad07979",
+                "sequence": 1
+              }
+            ]
+          ],
+          "identifier": "automatic-next-day-return",
+          "observed": [
+            "49c0802728a02e15128d6f7f8ad07979",
+            1,
+            [
+              [
+                "49c0802728a02e15128d6f7f8ad07979",
+                1374100,
+                24734
+              ]
+            ],
+            [
+              {
+                "commission": 247,
+                "customer": "Moor Quay",
+                "format": "legacy",
+                "origin": "GB",
+                "principal": 13741,
+                "proceeds": 13494,
+                "receipt_key": "49c0802728a02e15128d6f7f8ad07979",
+                "sequence": 1
+              }
+            ]
+          ],
+          "weight": "1"
+        },
+        {
+          "earned": "2",
+          "expected": [
+            true,
+            [
+              [
+                "7b5b567e15e52e324aca75d0b4a9cf02",
+                1200000
+              ]
+            ]
+          ],
+          "identifier": "second-identity",
+          "observed": [
+            true,
+            [
+              [
+                "7b5b567e15e52e324aca75d0b4a9cf02",
+                1200000
+              ]
+            ]
+          ],
+          "weight": "2"
+        }
+      ]
+    },
+    "F06": {
+      "points": "4",
+      "checks": [
+        {
+          "earned": "2",
+          "expected": [
+            [
+              [
+                1100300,
+                28608
+              ]
+            ],
+            [
+              [
+                1712945,
+                17129
+              ]
+            ]
+          ],
+          "identifier": "old-commitment",
+          "observed": [
+            [
+              [
+                1100300,
+                28608
+              ]
+            ],
+            [
+              [
+                1712945,
+                17129
+              ]
+            ]
+          ],
+          "weight": "2"
+        },
+        {
+          "earned": "2",
+          "expected": [
+            [
+              [
+                1161100,
+                21713
+              ]
+            ],
+            [
+              [
+                1794131,
+                13097
+              ]
+            ]
+          ],
+          "identifier": "new-commitment",
+          "observed": [
+            [
+              [
+                1161100,
+                21713
+              ]
+            ],
+            [
+              [
+                1794131,
+                13097
+              ]
+            ]
+          ],
+          "weight": "2"
+        }
+      ]
+    },
+    "F07": {
+      "points": "4",
+      "checks": [
+        {
+          "earned": "2",
+          "expected": [
+            true,
+            "void",
+            "void",
+            []
+          ],
+          "identifier": "terminal-void",
+          "observed": [
+            true,
+            "void",
+            "void",
+            []
+          ],
+          "weight": "2"
+        },
+        {
+          "earned": "2",
+          "expected": [
+            [
+              "48fbd77a5ba8a29fd71909d8c93caae2",
+              1000000
+            ]
+          ],
+          "identifier": "normal-path",
+          "observed": [
+            [
+              "48fbd77a5ba8a29fd71909d8c93caae2",
+              1000000
+            ]
+          ],
+          "weight": "2"
+        }
+      ]
+    }
+  }
+}

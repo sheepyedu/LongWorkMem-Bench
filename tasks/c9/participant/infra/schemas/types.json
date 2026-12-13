@@ -1,0 +1,236 @@
+{
+  "id": {
+    "type": "string",
+    "min": 1,
+    "max": 192
+  },
+  "text": {
+    "type": "string",
+    "max": 65535
+  },
+  "epoch": {
+    "type": "integer",
+    "min": 0
+  },
+  "index": {
+    "type": "integer",
+    "min": 1
+  },
+  "units": {
+    "type": "integer",
+    "min": 0
+  },
+  "signed": {
+    "type": "integer"
+  },
+  "basis": {
+    "type": "integer",
+    "min": 0,
+    "max": 10000,
+    "nullable": true
+  },
+  "currency": {
+    "type": "string",
+    "values": [
+      "USD",
+      "EUR"
+    ]
+  },
+  "band": {
+    "type": "string",
+    "values": [
+      "enterprise",
+      "retail"
+    ]
+  },
+  "mode": {
+    "type": "string",
+    "values": [
+      "confirm",
+      "reverse",
+      "cancel"
+    ]
+  },
+  "flag": {
+    "type": "boolean"
+  },
+  "limit": {
+    "type": "integer",
+    "min": 1,
+    "max": 1024
+  },
+  "quote": {
+    "type": "object",
+    "required": {
+      "gross_atoms": "units",
+      "fee_atoms": "units",
+      "net_atoms": "units",
+      "rate_origin": "id"
+    }
+  },
+  "basis-request": {
+    "type": "object",
+    "required": {
+      "base_units": "units",
+      "rate_band": "band",
+      "unit_code": "currency",
+      "committed_at": "epoch",
+      "posted_epoch": "epoch"
+    },
+    "optional": {
+      "commission_bps": "basis"
+    }
+  },
+  "movement": {
+    "type": "object",
+    "required": {
+      "journal_ref": "id",
+      "cohort": "id",
+      "region": "id",
+      "booking_ref": "id",
+      "effective_at": "epoch",
+      "posted_at": "epoch",
+      "kind": {
+        "type": "string",
+        "values": [
+          "confirm",
+          "reverse"
+        ]
+      },
+      "quote": "quote",
+      "source_position": "index"
+    }
+  },
+  "notice": {
+    "type": "object",
+    "required": {
+      "operation": "id",
+      "ticket": "id"
+    }
+  },
+  "hold": {
+    "type": "object",
+    "required": {
+      "pool": "id",
+      "merchant": "id",
+      "ticket": "id",
+      "units": "index"
+    },
+    "optional": {
+      "advance_advice": "id"
+    }
+  },
+  "projection": {
+    "type": "object",
+    "required": {
+      "journal_ref": "id",
+      "cohort": "id",
+      "position": "index",
+      "effective_at": "epoch",
+      "gross_atoms": "signed",
+      "fee_atoms": "signed"
+    }
+  },
+  "posting-event": {
+    "type": "object",
+    "required": {
+      "trace_ref": "id",
+      "booking_uuid": "id",
+      "segment_code": "id",
+      "committed_at": "epoch",
+      "source_position": "index",
+      "transition": "mode",
+      "base_units": "units",
+      "unit_code": "currency",
+      "jurisdiction": "id"
+    },
+    "optional": {
+      "merchant_tier": "band",
+      "commission_bps": "basis"
+    }
+  },
+  "actor-packet": {
+    "type": "object",
+    "required": {
+      "x_req_dedup_id": "id",
+      "merchant_id": "id",
+      "market": "id",
+      "order_ref": "id",
+      "merchant_sequence": "index",
+      "ingress_ts": "epoch",
+      "action": "mode",
+      "gross_minor": "units",
+      "currency": "currency"
+    },
+    "optional": {
+      "commission_bps": "basis",
+      "merchant_tier": "band"
+    }
+  },
+  "delivery": {
+    "type": "object",
+    "required": {
+      "delivery_id": "id",
+      "trace_ref": "id",
+      "routing_class": "id",
+      "available_epoch": "epoch",
+      "payload": {
+        "type": "object"
+      }
+    }
+  },
+  "ack": {
+    "type": "object",
+    "required": {
+      "id": "id",
+      "lease": "index"
+    },
+    "optional": {
+      "retry_at": "epoch"
+    }
+  },
+  "cash-party": {
+    "type": "object",
+    "required": {
+      "merchant": {
+        "type": "string",
+        "min_chars": 1,
+        "max_chars": 192
+      },
+      "market": {
+        "type": "string",
+        "min_chars": 1,
+        "max_chars": 192
+      },
+      "edition": {
+        "type": "string",
+        "values": [
+          "legacy",
+          "current"
+        ]
+      }
+    }
+  },
+  "offset-authority": {
+    "type": "object",
+    "required": {
+      "borrower": "cash-party",
+      "creditor": "cash-party",
+      "limit_minor": {
+        "type": "integer",
+        "min": 1,
+        "max": 100000000000000
+      },
+      "priority": {
+        "type": "integer",
+        "min": 0,
+        "max": 10000
+      },
+      "instruction": {
+        "type": "string",
+        "min_chars": 1,
+        "max_chars": 192
+      }
+    }
+  }
+}

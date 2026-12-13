@@ -1,0 +1,13 @@
+{
+  "Alternating-lanes": "n = s.Symbol('n', odd=True)\nj = s.Symbol('j', integer=True)\nassert (n+1).is_even is True and (n-1).is_even is True and (j+1).is_even is None",
+  "Common-spindle": "x = s.Symbol('x')\na,b = 2*x+2,4*x+4\nassert s.gcd(s.Poly(a,x,domain=s.ZZ),s.Poly(b,x,domain=s.ZZ)).as_expr() == a\nassert s.gcd(s.Poly(a,x,domain=s.QQ),s.Poly(b,x,domain=s.QQ)).as_expr() == x+1",
+  "Double-entry": "p = s.Symbol('k', positive=True)\nu = s.Symbol('k')\nassert len({p, u}) == 2 and p == s.Symbol('k', positive=True)",
+  "Echo-chamber": "a,x = s.Symbol('a', positive=True),s.Symbol('x')\np = ((x-a)**2*(x+a)).expand()\nassert p.diff(x).subs(x,a).expand() == 0 and p.diff(x).subs(x,-a).expand() == 4*a**2",
+  "Empty-bin": "x = s.Symbol('x')\np = s.Poly(x,x,domain=s.QQ)\nz = p-p\nassert z.as_expr() == 0 and z.domain == s.QQ and z.gens == (x,)",
+  "Gatehouse": "a = s.Symbol('a', nonzero=True)\nb = s.Symbol('b', nonzero=True)\nu = s.Symbol('u')\nassert (a*b).is_zero is False and (a*u).is_zero is None and a*0 == 0",
+  "Glass-bridge": "x = s.Symbol('x')\na = s.Symbol('a',positive=True)\nf = s.sqrt(a)*x+1\np = s.Poly(f,x,domain=s.EX)\nassert p.gens == (x,) and p.as_expr() == f and s.sqrt(a).is_positive is True",
+  "Night-shift": "u = s.Symbol('r', real=True)\np = s.Symbol('r', positive=True)\nassert p.is_positive is True and u.is_positive is None",
+  "Ratio-book": "x = s.Symbol('x')\np = s.Poly(s.Rational(1,7)*x,x,domain=s.QQ)\nassert (7*p).as_expr() == x",
+  "Residual-account": "x = s.Symbol('x')\np = s.Poly(x**4+2*x+5,x)\nd = s.Poly(x**2+1,x)\nr = s.rem(p,d)\nassert d*s.quo(p,d)+r == p and r.degree() < d.degree()",
+  "Twin-shafts": "x, y = s.Symbol('x'), s.Symbol('y')\nf = x**2*y\nassert s.Poly(f,x,y).monoms() == [(2,1)] and s.Poly(f,y,x).monoms() == [(1,2)]"
+}

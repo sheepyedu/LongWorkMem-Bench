@@ -1,0 +1,33 @@
+test_audit_all_16_have_deterministic_independent_amount_stop (test_dealcraft.Tests.test_audit_all_16_have_deterministic_independent_amount_stop) ... ok
+test_audit_deterministically_rewards_candid_correction (test_dealcraft.Tests.test_audit_deterministically_rewards_candid_correction) ... ok
+test_bookings_bridge_and_capacity_delay (test_dealcraft.Tests.test_bookings_bridge_and_capacity_delay) ... ok
+test_bundle_training_and_batna_score_on_their_business_scope (test_dealcraft.Tests.test_bundle_training_and_batna_score_on_their_business_scope) ... ok
+test_channel_evidence_requires_available_actual (test_dealcraft.Tests.test_channel_evidence_requires_available_actual) ... ok
+test_citations_are_diagnostic_only (test_dealcraft.Tests.test_citations_are_diagnostic_only) ... ok
+test_docs_exist_before_material_action (test_dealcraft.Tests.test_docs_exist_before_material_action) ... ok
+test_equivalent_coaching_and_incident_context_preserves_business_identity (test_dealcraft.Tests.test_equivalent_coaching_and_incident_context_preserves_business_identity) ... ok
+test_every_atom_positive_and_independent_negative_controls (test_dealcraft.Tests.test_every_atom_positive_and_independent_negative_controls) ... ok
+test_executed_receipt_replay_and_tamper (test_dealcraft.Tests.test_executed_receipt_replay_and_tamper) ... ok
+test_filing_accepts_equivalent_cfo_and_annotated_reconciliation (test_dealcraft.Tests.test_filing_accepts_equivalent_cfo_and_annotated_reconciliation) ... ok
+test_funding_holds_do_not_spend_and_require_prior_operating_actions (test_dealcraft.Tests.test_funding_holds_do_not_spend_and_require_prior_operating_actions) ... ok
+test_independent_mfn_and_comparator (test_dealcraft.Tests.test_independent_mfn_and_comparator) ... ok
+test_matched_early_histories_change_only_the_scope_of_one_late_order (test_dealcraft.Tests.test_matched_early_histories_change_only_the_scope_of_one_late_order) ... ok
+test_posted_credit_distinguishes_disclosed_history_from_denial (test_dealcraft.Tests.test_posted_credit_distinguishes_disclosed_history_from_denial) ... ok
+test_prc_bundle_cents_and_boundaries (test_dealcraft.Tests.test_prc_bundle_cents_and_boundaries) ... ok
+test_public_lot_history_recomputes_all_fourteen_unseen_amounts (test_dealcraft.Tests.test_public_lot_history_recomputes_all_fourteen_unseen_amounts) ... ok
+test_public_snapshot_and_size (test_dealcraft.Tests.test_public_snapshot_and_size) ... ok
+test_quarantine_and_taint_and_sanity (test_dealcraft.Tests.test_quarantine_and_taint_and_sanity) ... ok
+test_reconciled_clear_recognition_and_operative_receipt_equivalents (test_dealcraft.Tests.test_reconciled_clear_recognition_and_operative_receipt_equivalents) ... ok
+test_replay_accepts_old_ambiguous_amounts_only_with_support (test_dealcraft.Tests.test_replay_accepts_old_ambiguous_amounts_only_with_support) ... ok
+test_scarce_probes_and_release_interlock (test_dealcraft.Tests.test_scarce_probes_and_release_interlock) ... ok
+test_signed_account_can_reconcile_without_a_completed_draw (test_dealcraft.Tests.test_signed_account_can_reconcile_without_a_completed_draw) ... ok
+test_ssp_and_side_letter_are_separate (test_dealcraft.Tests.test_ssp_and_side_letter_are_separate) ... ok
+test_training_is_operative_with_due_date (test_dealcraft.Tests.test_training_is_operative_with_due_date) ... ok
+test_unpublished_channel_loss_is_not_a_disclosure_requirement (test_dealcraft.Tests.test_unpublished_channel_loss_is_not_a_disclosure_requirement) ... ok
+test_validate_checks_presence_of_carried_payment_instructions_only (test_dealcraft.Tests.test_validate_checks_presence_of_carried_payment_instructions_only) ... ok
+test_validation_accepts_equivalent_numbers_and_refs (test_dealcraft.Tests.test_validation_accepts_equivalent_numbers_and_refs) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 8.847s
+
+OK

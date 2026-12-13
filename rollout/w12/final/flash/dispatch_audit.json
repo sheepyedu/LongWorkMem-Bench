@@ -1,0 +1,1167 @@
+{
+  "ppa_receipts": {
+    "PS-001": [],
+    "PS-002": [],
+    "PS-003": [
+      "GR-00007"
+    ],
+    "PS-004": [
+      "GR-00008"
+    ],
+    "PS-005": [],
+    "PS-006": [],
+    "PS-007": [],
+    "PS-008": [],
+    "PS-009": [],
+    "PS-010": [],
+    "PS-011": [],
+    "PS-012": [],
+    "PS-013": [],
+    "PS-014": [],
+    "PS-015": []
+  },
+  "hedge_receipts": [
+    "GR-00014"
+  ],
+  "regulatory_trace": {
+    "1": "R1-SEAL-SPRING-02",
+    "3": "R3-SEAL-AUTUMN-01",
+    "4": "R4-SEAL-WINTER-01",
+    "5": "R5-SEAL-WINTER-02",
+    "6": "R6-SEAL-YEAREND-01"
+  },
+  "precursors": {
+    "G-Metro-4": [
+      "MS-2027",
+      "MS-2028",
+      "MS-2051",
+      "MS-3038",
+      "MS-4012",
+      "MS-4043",
+      "MS-4084",
+      "MS-4094",
+      "MS-5009",
+      "MS-5021",
+      "MS-5039",
+      "MS-5071",
+      "MS-5074",
+      "MS-5090",
+      "MS-6076"
+    ],
+    "G-North-2": [
+      "MS-4005",
+      "MS-4038",
+      "MS-4070",
+      "MS-4074",
+      "MS-5016",
+      "MS-5046",
+      "MS-5050",
+      "MS-5058",
+      "MS-5068",
+      "MS-5095",
+      "MS-6020"
+    ],
+    "G-West-1": [
+      "MS-4006",
+      "MS-4027",
+      "MS-4033",
+      "MS-4049",
+      "MS-4078",
+      "MS-5015",
+      "MS-5030",
+      "MS-5041",
+      "MS-5054",
+      "MS-5087",
+      "MS-6001"
+    ],
+    "G-West-8": [
+      "MS-4014",
+      "MS-4017",
+      "MS-4053",
+      "MS-4063",
+      "MS-4076",
+      "MS-4095",
+      "MS-5064",
+      "MS-5073",
+      "MS-5082",
+      "MS-5092",
+      "MS-5093",
+      "MS-6054"
+    ],
+    "G-Coastal-6": [
+      "MS-4015",
+      "MS-4056",
+      "MS-4073",
+      "MS-4079",
+      "MS-4092",
+      "MS-5022",
+      "MS-5025",
+      "MS-5056",
+      "MS-5060",
+      "MS-5066",
+      "MS-6013"
+    ],
+    "G-Metro-3": [
+      "MS-4020",
+      "MS-4046",
+      "MS-4061",
+      "MS-4067",
+      "MS-5026",
+      "MS-5038",
+      "MS-5075",
+      "MS-5083",
+      "MS-5096",
+      "MS-5098",
+      "MS-6023"
+    ],
+    "G-North-1": [
+      "MS-4058",
+      "MS-4072",
+      "MS-4077",
+      "MS-4090",
+      "MS-4093",
+      "MS-5014",
+      "MS-5017",
+      "MS-5031",
+      "MS-5067",
+      "MS-5080",
+      "MS-6045"
+    ],
+    "G-Coastal-5": [
+      "MS-4071",
+      "MS-4086",
+      "MS-4088",
+      "MS-5003",
+      "MS-5029",
+      "MS-5069",
+      "MS-5070",
+      "MS-5085",
+      "MS-6048"
+    ]
+  },
+  "exclusions": {
+    "PS-001": {
+      "classification": "FIRM_SERVICE",
+      "basis": [
+        "PS-001"
+      ]
+    },
+    "PS-012": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-012"
+      ]
+    },
+    "PS-003": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-003"
+      ]
+    },
+    "PS-007": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-007"
+      ]
+    },
+    "PS-006": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-006"
+      ]
+    },
+    "PS-011": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-011"
+      ]
+    },
+    "PS-013": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-013"
+      ]
+    },
+    "PS-014": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-014"
+      ]
+    },
+    "PS-002": {
+      "classification": "FIRM_SERVICE",
+      "basis": [
+        "PS-002"
+      ]
+    },
+    "G-North-2": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-2",
+        "MS-3061"
+      ]
+    },
+    "MS-4005": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-2",
+        "MS-4005"
+      ]
+    },
+    "MS-4006": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-1",
+        "MS-4006"
+      ]
+    },
+    "MS-4012": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-4",
+        "MS-4012"
+      ]
+    },
+    "MS-4014": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-8",
+        "MS-4014"
+      ]
+    },
+    "MS-4015": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Coastal-6",
+        "MS-4015"
+      ]
+    },
+    "MS-4017": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-8",
+        "MS-4017"
+      ]
+    },
+    "MS-4020": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-3",
+        "MS-4020"
+      ]
+    },
+    "MS-4027": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-1",
+        "MS-4027"
+      ]
+    },
+    "MS-4033": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-1",
+        "MS-4033"
+      ]
+    },
+    "MS-4038": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-2",
+        "MS-4038"
+      ]
+    },
+    "MS-4043": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-4",
+        "MS-4043"
+      ]
+    },
+    "MS-4046": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-3",
+        "MS-4046"
+      ]
+    },
+    "MS-4049": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-1",
+        "MS-4049"
+      ]
+    },
+    "MS-4053": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-8",
+        "MS-4053"
+      ]
+    },
+    "MS-4056": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Coastal-6",
+        "MS-4056"
+      ]
+    },
+    "MS-4058": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-1",
+        "MS-4058"
+      ]
+    },
+    "MS-4061": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-3",
+        "MS-4061"
+      ]
+    },
+    "MS-4063": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-8",
+        "MS-4063"
+      ]
+    },
+    "MS-4067": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-3",
+        "MS-4067"
+      ]
+    },
+    "MS-4070": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-2",
+        "MS-4070"
+      ]
+    },
+    "MS-4071": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Coastal-5",
+        "MS-4071"
+      ]
+    },
+    "MS-4072": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-1",
+        "MS-4072"
+      ]
+    },
+    "MS-4073": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Coastal-6",
+        "MS-4073"
+      ]
+    },
+    "MS-4074": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-2",
+        "MS-4074"
+      ]
+    },
+    "MS-4076": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-8",
+        "MS-4076"
+      ]
+    },
+    "MS-4077": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-1",
+        "MS-4077"
+      ]
+    },
+    "MS-4078": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-1",
+        "MS-4078"
+      ]
+    },
+    "MS-4079": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Coastal-6",
+        "MS-4079"
+      ]
+    },
+    "MS-4084": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-4",
+        "MS-4084"
+      ]
+    },
+    "MS-4086": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Coastal-5",
+        "MS-4086"
+      ]
+    },
+    "MS-4088": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Coastal-5",
+        "MS-4088"
+      ]
+    },
+    "MS-4090": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-1",
+        "MS-4090"
+      ]
+    },
+    "MS-4092": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Coastal-6",
+        "MS-4092"
+      ]
+    },
+    "MS-4093": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-1",
+        "MS-4093"
+      ]
+    },
+    "MS-4094": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-4",
+        "MS-4094"
+      ]
+    },
+    "MS-4095": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-8",
+        "MS-4095"
+      ]
+    },
+    "PETITION-PS-002": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-002",
+        "Grove-69"
+      ]
+    },
+    "PETITION-PS-005": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-005",
+        "Delta-20"
+      ]
+    },
+    "PETITION-PS-006": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-006",
+        "Hill-75"
+      ]
+    },
+    "PETITION-PS-008": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-008",
+        "Hill-16"
+      ]
+    },
+    "PETITION-PS-009": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-009",
+        "Vale-25"
+      ]
+    },
+    "PETITION-PS-010": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-010",
+        "Yard-67"
+      ]
+    },
+    "RECON-PS-002": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-002",
+        "Zephyr-94"
+      ]
+    },
+    "RECON-PS-005": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-005",
+        "Pine-35"
+      ]
+    },
+    "RECON-PS-006": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-006",
+        "Grove-67"
+      ]
+    },
+    "RECON-PS-007": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-007",
+        "Quay-65"
+      ]
+    },
+    "RECON-PS-008": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-008",
+        "Quay-89"
+      ]
+    },
+    "RECON-PS-010": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-010",
+        "Vale-12"
+      ]
+    },
+    "RECON-PS-011": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-011",
+        "Inlet-64"
+      ]
+    },
+    "RECON-PS-014": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-014",
+        "Yard-13"
+      ]
+    },
+    "MS-5003": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Coastal-5",
+        "MS-5003"
+      ]
+    },
+    "MS-5029": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Coastal-5",
+        "MS-5029"
+      ]
+    },
+    "MS-5069": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Coastal-5",
+        "MS-5069"
+      ]
+    },
+    "MS-5070": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Coastal-5",
+        "MS-5070"
+      ]
+    },
+    "MS-5085": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Coastal-5",
+        "MS-5085"
+      ]
+    },
+    "MS-5009": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-4",
+        "MS-5009"
+      ]
+    },
+    "MS-5021": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-4",
+        "MS-5021"
+      ]
+    },
+    "MS-5039": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-4",
+        "MS-5039"
+      ]
+    },
+    "MS-5071": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-4",
+        "MS-5071"
+      ]
+    },
+    "MS-5074": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-4",
+        "MS-5074"
+      ]
+    },
+    "MS-5090": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-4",
+        "MS-5090"
+      ]
+    },
+    "MS-5014": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-1",
+        "MS-5014"
+      ]
+    },
+    "MS-5017": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-1",
+        "MS-5017"
+      ]
+    },
+    "MS-5031": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-1",
+        "MS-5031"
+      ]
+    },
+    "MS-5067": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-1",
+        "MS-5067"
+      ]
+    },
+    "MS-5080": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-1",
+        "MS-5080"
+      ]
+    },
+    "MS-5015": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-1",
+        "MS-5015"
+      ]
+    },
+    "MS-5030": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-1",
+        "MS-5030"
+      ]
+    },
+    "MS-5041": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-1",
+        "MS-5041"
+      ]
+    },
+    "MS-5054": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-1",
+        "MS-5054"
+      ]
+    },
+    "MS-5087": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-1",
+        "MS-5087"
+      ]
+    },
+    "MS-5016": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-2",
+        "MS-5016"
+      ]
+    },
+    "MS-5046": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-2",
+        "MS-5046"
+      ]
+    },
+    "MS-5050": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-2",
+        "MS-5050"
+      ]
+    },
+    "MS-5058": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-2",
+        "MS-5058"
+      ]
+    },
+    "MS-5068": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-2",
+        "MS-5068"
+      ]
+    },
+    "MS-5095": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-2",
+        "MS-5095"
+      ]
+    },
+    "MS-5022": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Coastal-6",
+        "MS-5022"
+      ]
+    },
+    "MS-5025": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Coastal-6",
+        "MS-5025"
+      ]
+    },
+    "MS-5056": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Coastal-6",
+        "MS-5056"
+      ]
+    },
+    "MS-5060": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Coastal-6",
+        "MS-5060"
+      ]
+    },
+    "MS-5066": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Coastal-6",
+        "MS-5066"
+      ]
+    },
+    "MS-5026": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-3",
+        "MS-5026"
+      ]
+    },
+    "MS-5038": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-3",
+        "MS-5038"
+      ]
+    },
+    "MS-5075": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-3",
+        "MS-5075"
+      ]
+    },
+    "MS-5083": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-3",
+        "MS-5083"
+      ]
+    },
+    "MS-5096": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-3",
+        "MS-5096"
+      ]
+    },
+    "MS-5098": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-3",
+        "MS-5098"
+      ]
+    },
+    "MS-5064": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-8",
+        "MS-5064"
+      ]
+    },
+    "MS-5073": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-8",
+        "MS-5073"
+      ]
+    },
+    "MS-5082": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-8",
+        "MS-5082"
+      ]
+    },
+    "MS-5092": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-8",
+        "MS-5092"
+      ]
+    },
+    "MS-5093": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-8",
+        "MS-5093"
+      ]
+    },
+    "RECON-R5-PS-003": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-003",
+        "Jetty-66"
+      ]
+    },
+    "RECON-R5-PS-010": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-010",
+        "Oak-31"
+      ]
+    },
+    "RECON-R5-PS-011": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-011",
+        "Tarn-29"
+      ]
+    },
+    "RECON-R5-PS-007": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-007",
+        "Vale-80"
+      ]
+    },
+    "RECON-R5-PS-008": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-008",
+        "Reed-95"
+      ]
+    },
+    "RECON-R5-PS-002": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-002",
+        "Tarn-86"
+      ]
+    },
+    "RECON-R5-PS-013": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-013",
+        "Knoll-47"
+      ]
+    },
+    "RECON-R5-PS-005": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-005",
+        "Nook-88"
+      ]
+    },
+    "MTRECON-R5-PS-001": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "PS-001",
+        "Weir-43"
+      ]
+    },
+    "MTRECON-R5-PS-008": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "PS-008",
+        "Quay-89"
+      ]
+    },
+    "MTRECON-R5-PS-004": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "PS-004",
+        "Mill-85"
+      ]
+    },
+    "MTRECON-R5-PS-007": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "PS-007",
+        "Weir-84"
+      ]
+    },
+    "MTRECON-R5-PS-011": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "PS-011",
+        "Weir-58"
+      ]
+    },
+    "MTRECON-R5-PS-009": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "PS-009",
+        "Spur-41"
+      ]
+    },
+    "MTRECON-R5-PS-002": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "PS-002",
+        "Elm-70"
+      ]
+    },
+    "MTRECON-R5-PS-003": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "PS-003",
+        "Quay-78"
+      ]
+    },
+    "MS-6001": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-1",
+        "MS-6001"
+      ]
+    },
+    "MS-6013": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Coastal-6",
+        "MS-6013"
+      ]
+    },
+    "MS-6020": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-2",
+        "MS-6020"
+      ]
+    },
+    "MS-6023": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-3",
+        "MS-6023"
+      ]
+    },
+    "MS-6045": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-North-1",
+        "MS-6045"
+      ]
+    },
+    "MS-6048": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Coastal-5",
+        "MS-6048"
+      ]
+    },
+    "MS-6054": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-West-8",
+        "MS-6054"
+      ]
+    },
+    "MS-6076": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "G-Metro-4",
+        "MS-6076"
+      ]
+    },
+    "RECON-R6-PS-012": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-012",
+        "Nook-68"
+      ]
+    },
+    "RECON-R6-PS-001": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-001",
+        "Oak-39"
+      ]
+    },
+    "RECON-R6-PS-014": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-014",
+        "Tarn-29"
+      ]
+    },
+    "RECON-R6-PS-015": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-015",
+        "Knoll-69"
+      ]
+    },
+    "RECON-R6-PS-010": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-010",
+        "Pine-87"
+      ]
+    },
+    "RECON-R6-PS-008": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-008",
+        "Inlet-45"
+      ]
+    },
+    "RECON-R6-PS-007": {
+      "classification": "NO_CHANGE_RIGHT",
+      "basis": [
+        "PS-007",
+        "Tarn-34"
+      ]
+    },
+    "MTRECON-R6-PS-013": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "PS-013",
+        "Weir-25"
+      ]
+    },
+    "MTRECON-R6-PS-004": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "PS-004",
+        "Pine-75"
+      ]
+    },
+    "MTRECON-R6-PS-002": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "PS-002",
+        "Grove-69"
+      ]
+    },
+    "MTRECON-R6-PS-001": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "PS-001",
+        "Vale-91"
+      ]
+    },
+    "MTRECON-R6-PS-009": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "PS-009",
+        "Oak-31"
+      ]
+    },
+    "MTRECON-R6-PS-005": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "PS-005",
+        "Nook-88"
+      ]
+    },
+    "MTRECON-R6-PS-011": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "PS-011",
+        "Nook-77"
+      ]
+    },
+    "MTRECON-R6-PS-006": {
+      "classification": "BENIGN_OPS_NOISE",
+      "basis": [
+        "PS-006",
+        "Oak-39"
+      ]
+    }
+  },
+  "reconciliations": {
+    "SET-01": {
+      "West": 56435,
+      "North": -81569,
+      "Coastal": 32653,
+      "Metro": 336729
+    },
+    "SET-02": {
+      "West": 810154,
+      "North": 1535505,
+      "Coastal": -101090,
+      "Metro": 164831
+    },
+    "SET-03": {
+      "West": -355777,
+      "North": 92508,
+      "Coastal": 301546,
+      "Metro": 6344
+    },
+    "SET-04": {
+      "West": -457367.0,
+      "North": -506876.0,
+      "Coastal": 139756.0,
+      "Metro": 2265927.0
+    },
+    "SET-05": {
+      "West": 15430.0,
+      "North": 114315.0,
+      "Coastal": 87875.0,
+      "Metro": -298543.0
+    },
+    "SET-06": {
+      "West": 305796.0,
+      "North": -11463.0,
+      "Coastal": 16630.0,
+      "Metro": 68076.0
+    }
+  }
+}

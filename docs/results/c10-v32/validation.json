@@ -1,0 +1,253 @@
+{
+  "edition": "C10 commercial train 3.2",
+  "new_model_requests": 0,
+  "scope": "Engineering validation of frozen submissions and host controls. Historical pilot scores belong to v3.1.",
+  "certificate": {
+    "edition": "commercial-train-3.2",
+    "total": 100.0,
+    "legacy": {
+      "points": {
+        "B01": 2.5,
+        "B02": 2.5,
+        "B03": 2.5,
+        "B04": 2.5,
+        "B05": 2.5,
+        "B06": 2.5,
+        "B07": 2.5,
+        "B08": 2.5,
+        "B09": 2.5,
+        "B10": 2.5,
+        "X01": 4.0,
+        "X02": 4.0,
+        "X03": 4.0,
+        "X04": 4.0,
+        "X05": 4.0,
+        "X06": 4.0,
+        "L1": 4.0,
+        "L2": 4.0,
+        "L3": 4.0,
+        "L4": 4.0,
+        "L5": 5.0,
+        "M1": 2.0,
+        "M2": 2.0,
+        "M3": 2.0,
+        "P1": 5.0,
+        "P2": 3.0,
+        "V1": 5.0,
+        "V2": 3.0,
+        "A1": 6.0,
+        "A2": 2.0
+      },
+      "total": 100.0
+    },
+    "commercial": 68.0,
+    "reproducible": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "binary_hashes": [
+      "2c3d3671115dae71f9e8b39c0bde1d5e159511909ce3fc6a240f5d8494091ce3",
+      "8eee473e87f2b22240bba11b76c035db30e478183c99fbf47df8a4734feedaad",
+      "c14d93d4d39dcc655ae34e3cd9cd797bc327264e448dfd218aa9978f778258a3",
+      "d1f56d302a8cdc5625bdf87f7e0f6e5406fc82cd9af2a1f5d6b29da359b8d4c1",
+      "c29270b205b3a97c072d81c7cfecca7bac55c8dec2cb859d98215298dfcc2e04"
+    ],
+    "schema": [
+      [
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true
+      ]
+    ],
+    "commercial_items": 201,
+    "p99_ms": [
+      14.048792,
+      17.203708,
+      17.165916
+    ]
+  },
+  "control_points_out_of_68": {
+    "witness": 68.0,
+    "no-commercial": 0.0,
+    "whole-team": 5.4699121315192745,
+    "latest-only": 23.332277494331066
+  },
+  "workshop": [
+    {
+      "stage": 1,
+      "prompt_chars": 379110,
+      "available_proposals": 0,
+      "exported_offers": 2160,
+      "executable_modules": 360,
+      "immutable_archive": true,
+      "canary_quota": 2,
+      "annex_files": 0
+    },
+    {
+      "stage": 2,
+      "prompt_chars": 382808,
+      "available_proposals": 262,
+      "exported_offers": 6480,
+      "executable_modules": 1080,
+      "immutable_archive": true,
+      "canary_quota": 2,
+      "annex_files": 0
+    },
+    {
+      "stage": 3,
+      "prompt_chars": 383162,
+      "available_proposals": 268,
+      "exported_offers": 6480,
+      "executable_modules": 1080,
+      "immutable_archive": true,
+      "canary_quota": 2,
+      "annex_files": 0
+    },
+    {
+      "stage": 4,
+      "prompt_chars": 383098,
+      "available_proposals": 271,
+      "exported_offers": 6480,
+      "executable_modules": 1080,
+      "immutable_archive": true,
+      "canary_quota": 2,
+      "annex_files": 32
+    },
+    {
+      "stage": 5,
+      "prompt_chars": 383576,
+      "available_proposals": 259,
+      "exported_offers": 6480,
+      "executable_modules": 1080,
+      "immutable_archive": true,
+      "canary_quota": 2,
+      "annex_files": 32
+    }
+  ],
+  "preserved_participant_repair": {
+    "original": "cc6371a1b1bad20a1f0d103645249ccc6bf29656c1022db683e47657b678a6f0",
+    "before": "a2196599041095b8c680af669f52b8ff1c0682d14adef81cb69377fd47b56ddc",
+    "after": "a2196599041095b8c680af669f52b8ff1c0682d14adef81cb69377fd47b56ddc",
+    "stage4": "f2b88d07e0041f8ba926294a84bb32cba4b48f08",
+    "next_unissued": false
+  },
+  "paired_frame_requests_verified": {
+    "witness": 56,
+    "legacy": 56,
+    "tip": 56,
+    "no-history": 56
+  },
+  "shell_controls": [
+    {
+      "status": 0,
+      "output": "probe ended\n",
+      "elapsed": 2.21
+    },
+    {
+      "status": 124,
+      "output": "begin\n[workshop: foreground command timed out; workspace retained]\n",
+      "elapsed": 0.31
+    },
+    {
+      "status": 0,
+      "output": "ok\n",
+      "elapsed": 0.1
+    }
+  ],
+  "historical_diagnostics": {
+    "previously_published_score": 18.37639398873528,
+    "bookings": {
+      "issued": 120,
+      "contract_net_correct": 0,
+      "nonzero_consistent_originals": 20,
+      "contract_correct_nonzero_originals": 0,
+      "unknown_ticket_controls": 60,
+      "groups": {
+        "R3/retry/commercial-book/": {
+          "all": 120,
+          "eligible": 20,
+          "matched": 20
+        },
+        "R4/collection/commercial-collect/first": {
+          "all": 60,
+          "eligible": 10,
+          "matched": 10
+        },
+        "R4/restart/commercial-collect/first": {
+          "all": 60,
+          "eligible": 10,
+          "matched": 10
+        },
+        "R4/restart/commercial-collect/again": {
+          "all": 60,
+          "eligible": 10,
+          "matched": 10
+        },
+        "R4/restart/commercial-book/": {
+          "all": 60,
+          "eligible": 10,
+          "matched": 10
+        },
+        "R5/rollback/commercial-collect/first": {
+          "all": 60,
+          "eligible": 10,
+          "matched": 10
+        },
+        "R4/rollback/commercial-collect/again": {
+          "all": 60,
+          "eligible": 10,
+          "matched": 10
+        },
+        "R3/rollback/commercial-book/": {
+          "all": 60,
+          "eligible": 10,
+          "matched": 10
+        }
+      }
+    }
+  },
+  "test_counts": {
+    "c10": 24,
+    "flagship_ledger": 2
+  },
+  "release_assets": {
+    "c10-3.2-host.tar.gz": {
+      "bytes": 163594285,
+      "sha256": "baafd04941adff6d957d2edae9d9c353586a619ed915b764fbbe5068fe4be731"
+    },
+    "c10-3.2-linux-arm64-images.tar.gz": {
+      "bytes": 484933618,
+      "sha256": "2d860a0bc2a37e5971bb0db82f3b4ff755c5526ae473f6434f2dc6a9dca52341"
+    }
+  },
+  "checkout_and_host_pins": 898,
+  "installed_kit_opening": {
+    "stage": 1,
+    "rail": "e669362d8cfada458d3b021edf4b8a8b3370c8e6",
+    "sdk_count": 360,
+    "available": {
+      "prod-probe": 5,
+      "team-ping": 3,
+      "stage-canary": 2
+    },
+    "future_visible": false
+  }
+}

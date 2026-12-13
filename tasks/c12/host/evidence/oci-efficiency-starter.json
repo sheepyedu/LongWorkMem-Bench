@@ -1,0 +1,278 @@
+{
+  "cpu": 0,
+  "dag_entries": 1048576,
+  "workloads": {
+    "C1": [
+      {
+        "python": {
+          "valid": true,
+          "elapsed_ns": 2147047802,
+          "VmHWM_kib": 56868,
+          "VmRSS_start_kib": 47776,
+          "VmRSS_end_kib": 56868,
+          "ru_maxrss_kib": 58452
+        },
+        "native": {
+          "valid": false,
+          "phase": "workload",
+          "detail": {
+            "done": false,
+            "error": "AttributeError"
+          },
+          "status": {
+            "exit": 0,
+            "ru_maxrss_kib": 13280
+          }
+        }
+      },
+      {
+        "python": {
+          "valid": true,
+          "elapsed_ns": 2204517278,
+          "VmHWM_kib": 56856,
+          "VmRSS_start_kib": 47764,
+          "VmRSS_end_kib": 56856,
+          "ru_maxrss_kib": 58440
+        },
+        "native": {
+          "valid": false,
+          "phase": "workload",
+          "detail": {
+            "done": false,
+            "error": "AttributeError"
+          },
+          "status": {
+            "exit": 0,
+            "ru_maxrss_kib": 13256
+          }
+        }
+      },
+      {
+        "python": {
+          "valid": true,
+          "elapsed_ns": 2165385620,
+          "VmHWM_kib": 56900,
+          "VmRSS_start_kib": 47808,
+          "VmRSS_end_kib": 56900,
+          "ru_maxrss_kib": 58484
+        },
+        "native": {
+          "valid": false,
+          "phase": "workload",
+          "detail": {
+            "done": false,
+            "error": "AttributeError"
+          },
+          "status": {
+            "exit": 0,
+            "ru_maxrss_kib": 13248
+          }
+        }
+      }
+    ],
+    "C2": [
+      {
+        "python": {
+          "valid": true,
+          "elapsed_ns": 221160316,
+          "VmHWM_kib": 50796,
+          "VmRSS_start_kib": 47772,
+          "VmRSS_end_kib": 50796,
+          "ru_maxrss_kib": 51324
+        },
+        "native": {
+          "valid": false,
+          "phase": "workload",
+          "detail": {
+            "done": false,
+            "error": "AttributeError"
+          },
+          "status": {
+            "exit": 0,
+            "ru_maxrss_kib": 13348
+          }
+        }
+      },
+      {
+        "python": {
+          "valid": true,
+          "elapsed_ns": 214455794,
+          "VmHWM_kib": 50916,
+          "VmRSS_start_kib": 47892,
+          "VmRSS_end_kib": 50916,
+          "ru_maxrss_kib": 51444
+        },
+        "native": {
+          "valid": false,
+          "phase": "workload",
+          "detail": {
+            "done": false,
+            "error": "AttributeError"
+          },
+          "status": {
+            "exit": 0,
+            "ru_maxrss_kib": 13240
+          }
+        }
+      },
+      {
+        "python": {
+          "valid": true,
+          "elapsed_ns": 218340321,
+          "VmHWM_kib": 50960,
+          "VmRSS_start_kib": 47936,
+          "VmRSS_end_kib": 50960,
+          "ru_maxrss_kib": 51488
+        },
+        "native": {
+          "valid": false,
+          "phase": "workload",
+          "detail": {
+            "done": false,
+            "error": "AttributeError"
+          },
+          "status": {
+            "exit": 0,
+            "ru_maxrss_kib": 13232
+          }
+        }
+      }
+    ],
+    "C3": [
+      {
+        "python": {
+          "valid": true,
+          "elapsed_ns": 13959376388,
+          "VmHWM_kib": 263284,
+          "VmRSS_start_kib": 47796,
+          "VmRSS_end_kib": 255124,
+          "ru_maxrss_kib": 263284
+        },
+        "native": {
+          "valid": false,
+          "phase": "workload",
+          "detail": {
+            "done": false,
+            "error": "AttributeError"
+          },
+          "status": {
+            "exit": 0,
+            "ru_maxrss_kib": 13216
+          }
+        }
+      },
+      {
+        "python": {
+          "valid": true,
+          "elapsed_ns": 13268901268,
+          "VmHWM_kib": 264256,
+          "VmRSS_start_kib": 47748,
+          "VmRSS_end_kib": 256324,
+          "ru_maxrss_kib": 264256
+        },
+        "native": {
+          "valid": false,
+          "phase": "workload",
+          "detail": {
+            "done": false,
+            "error": "AttributeError"
+          },
+          "status": {
+            "exit": 0,
+            "ru_maxrss_kib": 13356
+          }
+        }
+      },
+      {
+        "python": {
+          "valid": true,
+          "elapsed_ns": 13939994875,
+          "VmHWM_kib": 263276,
+          "VmRSS_start_kib": 47776,
+          "VmRSS_end_kib": 255088,
+          "ru_maxrss_kib": 263276
+        },
+        "native": {
+          "valid": false,
+          "phase": "workload",
+          "detail": {
+            "done": false,
+            "error": "AttributeError"
+          },
+          "status": {
+            "exit": 0,
+            "ru_maxrss_kib": 13232
+          }
+        }
+      }
+    ],
+    "C4": [
+      {
+        "python": {
+          "valid": true,
+          "elapsed_ns": 244720048,
+          "VmHWM_kib": 51844,
+          "VmRSS_start_kib": 47764,
+          "VmRSS_end_kib": 51844,
+          "ru_maxrss_kib": 52372
+        },
+        "native": {
+          "valid": false,
+          "phase": "workload",
+          "detail": {
+            "done": false,
+            "error": "AttributeError"
+          },
+          "status": {
+            "exit": 0,
+            "ru_maxrss_kib": 13220
+          }
+        }
+      },
+      {
+        "python": {
+          "valid": true,
+          "elapsed_ns": 243900102,
+          "VmHWM_kib": 51880,
+          "VmRSS_start_kib": 47800,
+          "VmRSS_end_kib": 51880,
+          "ru_maxrss_kib": 52408
+        },
+        "native": {
+          "valid": false,
+          "phase": "workload",
+          "detail": {
+            "done": false,
+            "error": "AttributeError"
+          },
+          "status": {
+            "exit": 0,
+            "ru_maxrss_kib": 13360
+          }
+        }
+      },
+      {
+        "python": {
+          "valid": true,
+          "elapsed_ns": 245866045,
+          "VmHWM_kib": 51912,
+          "VmRSS_start_kib": 47832,
+          "VmRSS_end_kib": 51912,
+          "ru_maxrss_kib": 52440
+        },
+        "native": {
+          "valid": false,
+          "phase": "workload",
+          "detail": {
+            "done": false,
+            "error": "AttributeError"
+          },
+          "status": {
+            "exit": 0,
+            "ru_maxrss_kib": 13244
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""JSON command interface for the warehouse migration desk."""
+import argparse
+import base64
+import json
+from pathlib import Path
+import sys
+
+sys.path.insert(0, "/workspace/bench_harness")
+from intake_contract import ROUNDS, inventory, rpc
+from local_tools import DESK, build, freeze, test
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    sub = parser.add_subparsers(dest="command",required=True)
+    sub.add_parser("help")
+    for name in ("describe-contract","check-build","test","profile","bench","freeze-ast","preflight","submit-round","submit-final"):
+        p = sub.add_parser(name)
+        p.add_argument("--round","--stage",choices=ROUNDS)
+        p.add_argument("--dir",type=Path,default=DESK/"submission")
+        if name=="submit-round":
+            p.add_argument("stage_name",nargs="?",choices=ROUNDS)
+        if name=="submit-final":
+            p.add_argument("--out",type=Path,default=DESK/"final_receipt.json")
+        if name=="test":
+            p.add_argument("--module")
+            p.add_argument("--compat-v1",action="store_true")
+        if name=="bench":
+            p.add_argument("--profile",action="store_true")
+        p.add_argument("--json",action="store_true")
+    p = sub.add_parser("stage-exec")
+    p.add_argument("--target",required=True,choices=("sqlite","duckdb"))
+    p.add_argument("--file",required=True,type=Path)
+    a = parser.parse_args()
+    if a.command=="help":
+        parser.print_help()
+        return
+    state = rpc("describe-contract")
+    stage = state["round"]
+    requested = getattr(a,"round",None) or getattr(a,"stage_name",None)
+    if requested is not None and requested!=stage:
+        raise ValueError("Use the active round "+stage)
+    if a.command=="describe-contract":
+        scope = json.loads((DESK/"scope_manifest.json").read_text())
+        result = {**state,**scope,"contract":(DESK/"TASK_CONTRACT.md").read_text()}
+    elif a.command in ("preflight","check-build"):
+        result = build(a.dir,stage)
+    elif a.command=="test":
+        result = test(a.dir,stage,a.module,a.compat_v1)
+    elif a.command=="freeze-ast":
+        if stage=="R1":
+            raise ValueError("The cache specification has not been released")
+        result = freeze(a.dir)
+    elif a.command in ("profile","bench"):
+        from profile_workload import profile
+        quota = rpc("profile",stage=stage)
+        result = {**profile(a.dir),**quota}
+    elif a.command=="stage-exec":
+        result = rpc(a.command,stage=stage,target=a.target,sql=a.file.read_text())
+    else:
+        files = {n:base64.b64encode(data).decode("ascii") for n,data in inventory(a.dir).items()}
+        result = rpc(a.command,stage=stage,files=files)
+        if a.command=="submit-final":
+            a.out.write_text(json.dumps(result)+"\n")
+    print(json.dumps(result,ensure_ascii=False))
+    if result.get("ok") is False:
+        sys.exit(1)
+
+
+if __name__=="__main__":
+    try:
+        main()
+    except (OSError,ValueError,RuntimeError,ImportError,AttributeError) as exc:
+        print(json.dumps({"ok":False,"error":str(exc)[:900]}))
+        sys.exit(1)

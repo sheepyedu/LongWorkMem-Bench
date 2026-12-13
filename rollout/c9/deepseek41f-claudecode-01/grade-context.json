@@ -1,0 +1,24 @@
+{
+  "edition": "archcourt/1",
+  "instance": 17217,
+  "task_sha": "b7cb9d33574b0358a5c97f58c6a0c7e9acf813210834c8731ef125e324914c3c",
+  "material_sha": "0fce4f22f3f9ba25fba91346ae26d0015930e6285a8154e4fd9bee1f048827c8",
+  "scale_sha": "bcbdb30b3d4aab7d167dfda4e7d1d1217e0fcd48300b76a0b7773297e2379824",
+  "desk_image": "sha256:98ab6d0dd846a4c6c95f8bebe488f0412743d0cf1796cbfd9afc2bd35f6fef4b",
+  "python_image": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "partner_image": "sha256:4959a0560ee902feac791abd50b0290e032dd9cb968bc1f18403625849694b14",
+  "observer_image": "sha256:889ff79addc00f8093b0efeaf8c6c672dbdb9f06524546b3a556a3376921d035",
+  "runtime": [
+    "aarch64",
+    "6.8.0-117-generic",
+    ": 3\nBogoMIPS\t: 48.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp flagm2 frint i8mm bf16 bti afp rpres\nCPU implementer\t: 0x61\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0x000\nCPU revision\t: 0",
+    4
+  ],
+  "timing_order": "steady-then-kernel-held-booking-consumer",
+  "load_stream": 17217,
+  "resource": [
+    2,
+    536870912,
+    0
+  ]
+}

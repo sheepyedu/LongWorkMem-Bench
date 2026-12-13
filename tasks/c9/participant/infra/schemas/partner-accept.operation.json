@@ -1,0 +1,26 @@
+{
+  "edition": "1",
+  "owner": "partner",
+  "method": "POST",
+  "path": "/v1/accept",
+  "description": "Sign an accepted remittance or return its original receipt.",
+  "request": {
+    "type": "object",
+    "required": {
+      "customer": "id",
+      "origin": "id",
+      "receipt_key": "id",
+      "sequence": "index",
+      "principal": "signed",
+      "commission": "signed",
+      "proceeds": "signed",
+      "format": {
+        "type": "string",
+        "values": [
+          "legacy",
+          "current"
+        ]
+      }
+    }
+  }
+}

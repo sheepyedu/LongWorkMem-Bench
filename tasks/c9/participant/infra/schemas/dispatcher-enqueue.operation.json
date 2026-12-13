@@ -1,0 +1,12 @@
+{
+  "edition": "1",
+  "owner": "dispatcher",
+  "method": "POST",
+  "path": "/v1/enqueue",
+  "description": "Atomically register envelopes. Identical retries preserve their registration.",
+  "request": {
+    "type": "array",
+    "max": 1024,
+    "items": "delivery"
+  }
+}

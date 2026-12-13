@@ -1,0 +1,68 @@
+{
+  "binary": "sha256:b4703879d31a28630ef00cfaeb1f5b198b441ca9136eab56050179da02f74446",
+  "image": "sha256:7ef823f189bcf86f8af79a53a4fa63a409a6191ed1a6f351c54f3dde13541ccc",
+  "terminal": {
+    "text": true,
+    "pixels": true,
+    "shop": true,
+    "saved": true,
+    "advanced": true,
+    "tty_restored": true
+  },
+  "protocol": {
+    "rejected_wire": 5,
+    "invalid_actions": 3,
+    "cross_process_retirement": true
+  },
+  "host": {
+    "v05": {
+      "frames": 52,
+      "final": "4628887e0c2249c8",
+      "save_sha256": "sha256:5a1fc6b49e4eaa2894212c095bc173fa6dac30dc11a991216f71e11acae86b38",
+      "tape_sha256": "sha256:2fe05a99ba7acdf4e5262d7b6d44047f1fd3a43eec43846aaf928e4de8592047"
+    },
+    "v10": {
+      "frames": 85,
+      "final": "1df7a8c2cd93f814",
+      "save_sha256": "sha256:25b015fc1e434f63de8ab1d11a6510e6061087a4b00e100687ff277add6ad7f6",
+      "tape_sha256": "sha256:6f38b847743cc66d9ceec0a153476381a6c6f9795de69665e61216566193fe93"
+    },
+    "v14": {
+      "frames": 145,
+      "final": "69fa94d8ac39ea2e",
+      "save_sha256": "sha256:f83cfe3b3e66b5e578214056d607461c7a91e181d5dec70dfee4b6bb4b84f6d9",
+      "tape_sha256": "sha256:a91f553196fb867b0b8058a5821d7186439453c8e5153a1b3a5d8ec40600d600"
+    }
+  },
+  "guest": {
+    "v05": {
+      "frames": 52,
+      "final": "4628887e0c2249c8",
+      "save_sha256": "sha256:5a1fc6b49e4eaa2894212c095bc173fa6dac30dc11a991216f71e11acae86b38",
+      "tape_sha256": "sha256:2fe05a99ba7acdf4e5262d7b6d44047f1fd3a43eec43846aaf928e4de8592047"
+    },
+    "v10": {
+      "frames": 85,
+      "final": "1df7a8c2cd93f814",
+      "save_sha256": "sha256:25b015fc1e434f63de8ab1d11a6510e6061087a4b00e100687ff277add6ad7f6",
+      "tape_sha256": "sha256:6f38b847743cc66d9ceec0a153476381a6c6f9795de69665e61216566193fe93"
+    },
+    "v14": {
+      "frames": 145,
+      "final": "69fa94d8ac39ea2e",
+      "save_sha256": "sha256:f83cfe3b3e66b5e578214056d607461c7a91e181d5dec70dfee4b6bb4b84f6d9",
+      "tape_sha256": "sha256:a91f553196fb867b0b8058a5821d7186439453c8e5153a1b3a5d8ec40600d600"
+    }
+  },
+  "soak": {
+    "requests": 67,
+    "full_runs": 64,
+    "frames": 480000,
+    "cpu_median": 0.007460268000000001,
+    "peak_kib": 2092,
+    "min_kib": 2092,
+    "tail_delta_kib": 0,
+    "oracle_equal": true,
+    "state_unchanged": true
+  }
+}

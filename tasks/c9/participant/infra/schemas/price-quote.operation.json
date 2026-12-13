@@ -1,0 +1,365 @@
+{
+  "edition": "1",
+  "owner": "price",
+  "method": "POST",
+  "path": "/v1/quote",
+  "description": "Compute an exact clearing principal and priced commission.",
+  "request": "basis-request",
+  "related_operations": [
+    {
+      "path": "/v1/credit-consideration",
+      "method": "POST",
+      "description": "Explain the difference between an attached credit and the original cost of the returned face. Use positive cash amounts on both attachments. Each sheet must have been issued by the same cashier. Effects are expressed in half-atoms.",
+      "request": {
+        "type": "object",
+        "required": {
+          "sale": {
+            "type": "object",
+            "required": {
+              "reference": {
+                "type": "string",
+                "min_chars": 1,
+                "max_chars": 160
+              },
+              "merchant": {
+                "type": "string",
+                "min_chars": 1,
+                "max_chars": 160
+              },
+              "booking": {
+                "type": "string",
+                "min_chars": 1,
+                "max_chars": 160
+              },
+              "market": {
+                "type": "string",
+                "min_chars": 1,
+                "max_chars": 160
+              },
+              "band": {
+                "type": "string",
+                "min_chars": 1,
+                "max_chars": 160
+              },
+              "currency": "currency",
+              "committed_at": {
+                "type": "integer",
+                "min": 0,
+                "max": 4611686018427387904
+              },
+              "face": {
+                "type": "integer",
+                "min": 1,
+                "max": 100000000000000
+              },
+              "gross_atoms": {
+                "type": "integer",
+                "min": 0,
+                "max": 9223372036854775807
+              },
+              "fee_atoms": {
+                "type": "integer",
+                "min": 0,
+                "max": 9223372036854775807
+              },
+              "sheet": {
+                "type": "string",
+                "min": 64,
+                "max": 64
+              }
+            },
+            "optional": {
+              "commission_bps": "basis"
+            }
+          },
+          "credit": {
+            "type": "object",
+            "required": {
+              "reference": {
+                "type": "string",
+                "min_chars": 1,
+                "max_chars": 160
+              },
+              "merchant": {
+                "type": "string",
+                "min_chars": 1,
+                "max_chars": 160
+              },
+              "booking": {
+                "type": "string",
+                "min_chars": 1,
+                "max_chars": 160
+              },
+              "market": {
+                "type": "string",
+                "min_chars": 1,
+                "max_chars": 160
+              },
+              "band": {
+                "type": "string",
+                "min_chars": 1,
+                "max_chars": 160
+              },
+              "currency": "currency",
+              "committed_at": {
+                "type": "integer",
+                "min": 0,
+                "max": 4611686018427387904
+              },
+              "face": {
+                "type": "integer",
+                "min": 1,
+                "max": 100000000000000
+              },
+              "gross_atoms": {
+                "type": "integer",
+                "min": 0,
+                "max": 9223372036854775807
+              },
+              "fee_atoms": {
+                "type": "integer",
+                "min": 0,
+                "max": 9223372036854775807
+              },
+              "sheet": {
+                "type": "string",
+                "min": 64,
+                "max": 64
+              }
+            },
+            "optional": {
+              "commission_bps": "basis"
+            }
+          }
+        },
+        "optional": {
+          "previously_used_face": {
+            "type": "integer",
+            "min": 0,
+            "max": 100000000000000
+          }
+        }
+      }
+    },
+    {
+      "path": "/v1/forward-offer",
+      "method": "POST",
+      "description": "Issue or replay a dealer edition. A successor identifies the preceding sealed offer. Quotes retain the executed customer and currency.",
+      "request": {
+        "type": "object",
+        "required": {
+          "dealer": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 160
+          },
+          "number": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 160
+          },
+          "revision": {
+            "type": "integer",
+            "min": 1,
+            "max": 65535
+          },
+          "merchant": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 160
+          },
+          "currency": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 160
+          },
+          "market": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 160
+          },
+          "band": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 160
+          },
+          "units": {
+            "type": "integer",
+            "min": 1,
+            "max": 1000000000000
+          },
+          "quoted_at": {
+            "type": "integer",
+            "min": 0,
+            "max": 4611686018427387904
+          },
+          "expires_at": {
+            "type": "integer",
+            "min": 0,
+            "max": 4611686018427387904
+          },
+          "authority": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 160
+          }
+        },
+        "optional": {
+          "commission_bps": "basis",
+          "volume": {
+            "type": "integer",
+            "min": 0,
+            "max": 1152921504606846976
+          },
+          "predecessor": {
+            "type": "string",
+            "min": 64,
+            "max": 64,
+            "nullable": true
+          }
+        }
+      }
+    },
+    {
+      "path": "/v1/forward-nominate",
+      "method": "POST",
+      "description": "Bind a portion of a quoted quantity to one booking. The receipt records the cash and fee allocated to this portion.",
+      "request": {
+        "type": "object",
+        "required": {
+          "offer_seal": {
+            "type": "string",
+            "min": 64,
+            "max": 64
+          },
+          "ticket": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 160
+          },
+          "booking": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 160
+          },
+          "sequence": "index",
+          "committed_at": {
+            "type": "integer",
+            "min": 0,
+            "max": 4611686018427387904
+          },
+          "units": {
+            "type": "integer",
+            "min": 1,
+            "max": 1000000000000
+          }
+        }
+      }
+    },
+    {
+      "path": "/v1/withdraw-offer",
+      "method": "POST",
+      "description": "Withdraw the unfilled balance. Existing nominations can still be presented or retrieved under their receipts.",
+      "request": {
+        "type": "object",
+        "required": {
+          "offer_seal": {
+            "type": "string",
+            "min": 64,
+            "max": 64
+          },
+          "at": {
+            "type": "integer",
+            "min": 0,
+            "max": 4611686018427387904
+          },
+          "instruction": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 160
+          }
+        }
+      }
+    },
+    {
+      "path": "/v1/forward-consideration",
+      "method": "POST",
+      "description": "Redeem the originally bound portion by presenting the booking and its signed nomination scope.",
+      "request": {
+        "type": "object",
+        "required": {
+          "ticket": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 160
+          },
+          "receipt": {
+            "type": "string",
+            "min": 64,
+            "max": 64
+          },
+          "merchant": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 160
+          },
+          "market": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 160
+          },
+          "currency": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 160
+          },
+          "booking": {
+            "type": "string",
+            "min_chars": 1,
+            "max_chars": 160
+          },
+          "committed_at": {
+            "type": "integer",
+            "min": 0,
+            "max": 4611686018427387904
+          },
+          "sequence": "index",
+          "units": {
+            "type": "integer",
+            "min": 1,
+            "max": 1000000000000
+          },
+          "action": {
+            "type": "string",
+            "values": [
+              "confirm"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "path": "/v1/forward-blotter",
+      "method": "POST",
+      "description": "Page the desk's original nominations in issue order, with the committed and remaining face.",
+      "request": {
+        "type": "object",
+        "required": {
+          "offer_seal": {
+            "type": "string",
+            "min": 64,
+            "max": 64
+          }
+        },
+        "optional": {
+          "after": "units",
+          "limit": {
+            "type": "integer",
+            "min": 1,
+            "max": 256
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "seed": 4203221509,
+  "serial": 12,
+  "residue": 0,
+  "focus": "p12",
+  "state": {
+    "stage": "day",
+    "ruleset": "classic",
+    "phase": "playing",
+    "rows": 5,
+    "cols": 9,
+    "elapsed": 18100,
+    "wave": 2,
+    "waveCount": 3,
+    "speed": 1,
+    "sun": 50,
+    "selected": null,
+    "muted": false,
+    "plants": [
+      {
+        "id": "p3",
+        "health": 110,
+        "age": 18100,
+        "asleep": false,
+        "type": "seedcaster",
+        "row": 0,
+        "col": 1
+      },
+      {
+        "id": "p4",
+        "health": 90,
+        "age": 18100,
+        "asleep": false,
+        "type": "sunbloom",
+        "row": 1,
+        "col": 1
+      },
+      {
+        "id": "p12",
+        "health": 480,
+        "age": 0,
+        "asleep": false,
+        "type": "barkshield",
+        "row": 1,
+        "col": 3
+      }
+    ],
+    "zombies": [
+      {
+        "id": "z2",
+        "health": 100,
+        "armor": 0,
+        "attack": 0,
+        "diving": false,
+        "slowed": 0,
+        "vaulted": false,
+        "type": "shambler",
+        "row": 1,
+        "x": 2.9029999999996634
+      },
+      {
+        "id": "z9",
+        "health": 100,
+        "armor": 90,
+        "attack": 0,
+        "diving": false,
+        "slowed": 0,
+        "vaulted": false,
+        "type": "scrapguard",
+        "row": 1,
+        "x": 8.688099999999997
+      },
+      {
+        "id": "z10",
+        "health": 80,
+        "armor": 0,
+        "attack": 0,
+        "diving": false,
+        "slowed": 0,
+        "vaulted": false,
+        "type": "shambler",
+        "row": 0,
+        "x": 9.059299999999997
+      },
+      {
+        "id": "z11",
+        "health": 100,
+        "armor": 0,
+        "attack": 0,
+        "diving": false,
+        "slowed": 0,
+        "vaulted": false,
+        "type": "shambler",
+        "row": 2,
+        "x": 9.759299999999998
+      }
+    ],
+    "sunDrops": [
+      {
+        "id": "s5",
+        "row": 4,
+        "col": 8,
+        "value": 20,
+        "source": "sky"
+      },
+      {
+        "id": "s6",
+        "row": 1,
+        "col": 1,
+        "value": 20,
+        "source": "plant"
+      },
+      {
+        "id": "s7",
+        "row": 2,
+        "col": 8,
+        "value": 20,
+        "source": "sky"
+      },
+      {
+        "id": "s8",
+        "row": 1,
+        "col": 1,
+        "value": 20,
+        "source": "plant"
+      }
+    ],
+    "cooldowns": {
+      "seedcaster": 0,
+      "sunbloom": 0,
+      "barkshield": 6000
+    },
+    "mowers": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "rules": {
+      "plants": {
+        "sunbloom": {
+          "cost": 40,
+          "cooldown": 4000,
+          "health": 90,
+          "sun": 20,
+          "interval": 8000
+        },
+        "seedcaster": {
+          "cost": 90,
+          "cooldown": 3000,
+          "health": 110,
+          "damage": 20,
+          "interval": 1000
+        },
+        "barkshield": {
+          "cost": 60,
+          "cooldown": 6000,
+          "health": 480
+        },
+        "frostvine": {
+          "cost": 175,
+          "cooldown": 5000,
+          "health": 105,
+          "damage": 12,
+          "interval": 1000,
+          "slow": 0.5,
+          "duration": 4000
+        },
+        "rootmine": {
+          "cost": 25,
+          "cooldown": 7000,
+          "health": 70,
+          "damage": 180,
+          "arm": 14000,
+          "radius": 1
+        },
+        "emberbud": {
+          "cost": 135,
+          "cooldown": 12000,
+          "health": 65,
+          "damage": 260,
+          "delay": 1100,
+          "radius": 1
+        }
+      },
+      "zombies": {
+        "shambler": {
+          "health": 100,
+          "armor": 0,
+          "speed": 0.37,
+          "damage": 25,
+          "interval": 1000
+        },
+        "scrapguard": {
+          "health": 100,
+          "armor": 90,
+          "speed": 0.29,
+          "damage": 30,
+          "interval": 1000
+        },
+        "ironback": {
+          "health": 130,
+          "armor": 180,
+          "speed": 0.21,
+          "damage": 36,
+          "interval": 1000
+        },
+        "vaulter": {
+          "health": 120,
+          "armor": 0,
+          "speed": 0.48,
+          "damage": 28,
+          "interval": 1000,
+          "vault": true
+        }
+      }
+    },
+    "unlocked": [],
+    "defeated": 1,
+    "gravestones": []
+  }
+}

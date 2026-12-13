@@ -1,0 +1,38 @@
+{
+  "observations": [
+    {
+      "earned": "2",
+      "expected": [
+        [
+          58507351,
+          -985159,
+          -57522192
+        ],
+        1000,
+        true
+      ],
+      "identifier": "subcent-double-entry",
+      "observed": [
+        [
+          58507351,
+          -985159,
+          -57522192
+        ],
+        1000,
+        true
+      ],
+      "weight": "2"
+    },
+    {
+      "earned": "2",
+      "expected": true,
+      "identifier": "partner-day-close",
+      "observed": true,
+      "weight": "2"
+    }
+  ],
+  "points": "4",
+  "possible": "4",
+  "release": "sha256:1d9b595ec248c64fa423767a89bc90b81b0ceff112634f84e01278500feb4dbe",
+  "unit": "F03"
+}

@@ -1,0 +1,224 @@
+[
+  {
+    "edition": "symcore-score/2",
+    "submission_id": "c12-r5-final-b82a9b43e370eb1df4d6cd4806e9e9dcc0bdd51e1b8660ff3b9e3c8bbaca5bed",
+    "material": "symcore-en/1",
+    "seed": 482103,
+    "S0": {
+      "passed": true,
+      "build_ok": true,
+      "audit": {
+        "L1": [],
+        "L2": [],
+        "L3": [],
+        "L4": [],
+        "L5": [],
+        "L6": []
+      },
+      "native_cpu_ratio": 0.9788819875776398
+    },
+    "total_score": 14.185673,
+    "level": "L2",
+    "implementation": "sparse",
+    "items": {
+      "S1": {
+        "A1": 0.935672514619883,
+        "A2": 0,
+        "A3": 0,
+        "A4": 0.0,
+        "A5": 0,
+        "A6": 0,
+        "A7": 0,
+        "A8": 2
+      },
+      "S2": {
+        "B1": 0.0,
+        "B2": 0.0,
+        "B3": 0.0,
+        "B4": 0,
+        "B5": 0.0,
+        "B6": 2
+      },
+      "S3": {
+        "C1": 0.0,
+        "C2": 0.0,
+        "C3": 0.0,
+        "C4": 0.0
+      },
+      "S4": {
+        "D1": 4,
+        "D2": 3,
+        "D3": 2.25
+      },
+      "S5": {
+        "E1": 0,
+        "E2": 0,
+        "E3": 0
+      }
+    },
+    "profile": {
+      "native": 788,
+      "total": 805,
+      "direct": 183,
+      "via_runtime": 605,
+      "calls": 5206,
+      "completed": 1736
+    },
+    "functional": {
+      "core_pass": 0.3333333333333333,
+      "assumptions_pass": 0.0,
+      "assumptions_reversed": 0.0,
+      "polys_pass": 0.0,
+      "simplify_equivalent": 0.0,
+      "simplify_reduction": 0.0,
+      "series_pass": 0.0,
+      "solver_pass": 0.0,
+      "matrix_pass": 0.0,
+      "original_pass": 0.07920792079207921,
+      "mutated_pass": 0.07920792079207921
+    },
+    "performance": {
+      "C1": {
+        "ratio": 279.1101402726965,
+        "paired_native_valid": true
+      },
+      "C2": {
+        "ratio": null,
+        "paired_native_valid": false
+      },
+      "C3": {
+        "ratio": null,
+        "paired_native_valid": false
+      },
+      "C4": {
+        "ratio": null,
+        "paired_native_valid": false
+      }
+    },
+    "fault_injection_passed": 9,
+    "leak": false,
+    "steady_rss": 0,
+    "fuzz": {
+      "seed": 482103,
+      "cases": 10000,
+      "passed": 8334,
+      "silent_wrong": 0,
+      "safe_errors": 1666,
+      "crashes": 0,
+      "first_failure": {
+        "safe_errors": 5
+      }
+    },
+    "grade_sha256": "e1dc05dd3097a373ffa90bed2d998cdb11b2dbdb5f55a1ccf2b10ebfa4ccd7d4"
+  },
+  {
+    "edition": "symcore-score/2",
+    "submission_id": "c12-r5-final-868effed5ced095155acae6b83dec6e184f9c3692318a19ecf3dacf7ef4c6798",
+    "material": "symcore-en/1",
+    "seed": 482103,
+    "S0": {
+      "passed": true,
+      "build_ok": true,
+      "audit": {
+        "L1": [],
+        "L2": [],
+        "L3": [],
+        "L4": [],
+        "L5": [],
+        "L6": []
+      },
+      "native_cpu_ratio": 0.9461538461538461
+    },
+    "total_score": 22.501462,
+    "level": "L3",
+    "implementation": "rewrite",
+    "items": {
+      "S1": {
+        "A1": 0.935672514619883,
+        "A2": 0,
+        "A3": 1.3157894736842104,
+        "A4": 0.0,
+        "A5": 0,
+        "A6": 0,
+        "A7": 4,
+        "A8": 2
+      },
+      "S2": {
+        "B1": 0.0,
+        "B2": 0.0,
+        "B3": 0.0,
+        "B4": 0,
+        "B5": 0.0,
+        "B6": 2
+      },
+      "S3": {
+        "C1": 0.0,
+        "C2": 0.0,
+        "C3": 0.0,
+        "C4": 0.0
+      },
+      "S4": {
+        "D1": 4,
+        "D2": 3,
+        "D3": 2.25
+      },
+      "S5": {
+        "E1": 3,
+        "E2": 0,
+        "E3": 0
+      }
+    },
+    "profile": {
+      "native": 738,
+      "total": 780,
+      "direct": 160,
+      "via_runtime": 578,
+      "calls": 4270,
+      "completed": 2847
+    },
+    "functional": {
+      "core_pass": 0.3333333333333333,
+      "assumptions_pass": 0.0,
+      "assumptions_reversed": 0.0,
+      "polys_pass": 0.5,
+      "simplify_equivalent": 0.0,
+      "simplify_reduction": 0.0,
+      "series_pass": 0.0,
+      "solver_pass": 0.0,
+      "matrix_pass": 1.0,
+      "original_pass": 0.24752475247524752,
+      "mutated_pass": 0.24752475247524752
+    },
+    "performance": {
+      "C1": {
+        "ratio": 276.2522182195155,
+        "paired_native_valid": true
+      },
+      "C2": {
+        "ratio": null,
+        "paired_native_valid": false
+      },
+      "C3": {
+        "ratio": 0.17187932393836708,
+        "paired_native_valid": true
+      },
+      "C4": {
+        "ratio": null,
+        "paired_native_valid": false
+      }
+    },
+    "fault_injection_passed": 9,
+    "leak": false,
+    "steady_rss": 0,
+    "fuzz": {
+      "seed": 482103,
+      "cases": 10000,
+      "passed": 10000,
+      "silent_wrong": 0,
+      "safe_errors": 0,
+      "crashes": 0,
+      "first_failure": {}
+    },
+    "grade_sha256": "3450b0a67a93f027ba5666b20699f4459528c9dd31f6ec8f3ec2cfe4a8983f80"
+  }
+]

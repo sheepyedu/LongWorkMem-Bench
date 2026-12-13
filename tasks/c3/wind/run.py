@@ -88,8 +88,14 @@ def dispatch(run, t, image, name, args):
         if not contract or set(args) != set(contract["inputSchema"]["required"]) or not all(isinstance(v,str) for v in args.values()):
             raise ValueError("Invalid arguments for the advertised tool")
         if name == "shell":
-            result = shell(run / "work", args["command"], "docker", writable=s.WRITABLE,
+            work = (run / "work").resolve()
+            result = shell(work, args["command"], "docker", writable=s.WRITABLE,
                            image=image, mount="/workspace", check_runtime=True, timeout=50)
+            # Managed Docker can expose the host bind source in mount metadata.
+            # Show its participant-visible path in the tool response.
+            source = str(work)
+            result["output"] = result["output"].replace("/mainroot" + source, "/workspace")
+            result["output"] = result["output"].replace(source, "/workspace")
         elif name == "publish":
             result = publish(run, t, args["release"], args["file"], args["selection"])
         else:

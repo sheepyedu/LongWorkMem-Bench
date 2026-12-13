@@ -1,0 +1,135 @@
+{
+  "duration_seconds": 4758.038,
+  "evaluation_sha256": "4666c6782f7ffc01a1e3b94c269cd858e6cad295d6f41aad79bf336f2e0d6ec0",
+  "files": {
+    "client.jsonl.gz": {
+      "lines": 17,
+      "sha256": "562eebdd51b1c3a795ae8b6bdba1639e4ec4416025efb5046a68ba18812664f6",
+      "uncompressed_sha256": "c42580083112d300882bd3ba66cc8baa9b6e903eb63744420ea79a087cd9e6cf"
+    },
+    "desk.jsonl.gz": {
+      "lines": 160,
+      "sha256": "aaf3e8041bbf68cb1862bee0d81a3d62182700390d6024786ec06ca87c08dd59",
+      "uncompressed_sha256": "d7d73e36a44fbd99ded351ee1b55ac7fc0dd52b898f071d428956d90414967aa"
+    },
+    "provider.jsonl.gz": {
+      "lines": 123,
+      "sha256": "d3d6a6ae92f6281f94f710184a394b1c61f54bdd852245b13dc1cc6ab72d8149",
+      "uncompressed_sha256": "2334151d2e4e71acd3cc3b9c7a4d36eab3b5627936e3cf9453e039e24f47dc1e"
+    },
+    "transcript.jsonl.gz": {
+      "lines": 376,
+      "sha256": "c746476ade7c993fb63a875bef33d909ae47fec3f144dbe31ca8085f3a4f254a",
+      "uncompressed_sha256": "857b28daeb31a0fb1965dabe86dabce05be5e03a366f24b602d5dd5da815d287"
+    }
+  },
+  "format": "omnitax-public-trace/1",
+  "material": "omnitax-en/2",
+  "office": "omnitax-office/2",
+  "profile": {
+    "by_round": {
+      "1": {
+        "cached_input_tokens": 1954099,
+        "input_tokens": 2045618,
+        "output_tokens": 12041,
+        "provider_requests": 25,
+        "reasoning_tokens": 6138,
+        "terminal_responses": 25,
+        "total_tokens": 2057659,
+        "usage_responses": 25
+      },
+      "2": {
+        "cached_input_tokens": 1944883,
+        "input_tokens": 2427051,
+        "output_tokens": 11889,
+        "provider_requests": 16,
+        "reasoning_tokens": 5157,
+        "terminal_responses": 15,
+        "total_tokens": 2438940,
+        "usage_responses": 15
+      },
+      "3": {
+        "cached_input_tokens": 3740622,
+        "input_tokens": 3826814,
+        "output_tokens": 10802,
+        "provider_requests": 17,
+        "reasoning_tokens": 4271,
+        "terminal_responses": 17,
+        "total_tokens": 3837616,
+        "usage_responses": 17
+      },
+      "4": {
+        "cached_input_tokens": 4966044,
+        "input_tokens": 5322635,
+        "output_tokens": 45021,
+        "provider_requests": 33,
+        "reasoning_tokens": 34933,
+        "terminal_responses": 30,
+        "total_tokens": 5367656,
+        "usage_responses": 30
+      },
+      "5": {
+        "cached_input_tokens": 4386202,
+        "input_tokens": 4497042,
+        "output_tokens": 12998,
+        "provider_requests": 32,
+        "reasoning_tokens": 7268,
+        "terminal_responses": 32,
+        "total_tokens": 4510040,
+        "usage_responses": 32
+      }
+    },
+    "models_observed": [
+      "gpt-6.1-terra"
+    ],
+    "native_compactions": [
+      {
+        "checkpoint_request": {
+          "input_tokens": 232530,
+          "request": 79
+        },
+        "file": "native-home/.codex/sessions/2026/12/05/rollout-2026-12-05T12-43-15-01a2463a-e7f2-77e1-9b23-ee1da58c2894.jsonl",
+        "line": 911,
+        "provider_after": {
+          "input_tokens": 7422,
+          "request": 80
+        },
+        "provider_before": {
+          "input_tokens": 302253,
+          "request": 76
+        },
+        "replacement_history_items": 6,
+        "round": 4,
+        "timestamp": "2026-12-05T13:35:31.584Z"
+      }
+    ],
+    "totals": {
+      "cached_input_tokens": 16991850,
+      "input_tokens": 18119160,
+      "output_tokens": 92751,
+      "provider_requests": 123,
+      "reasoning_tokens": 57767,
+      "terminal_responses": 119,
+      "total_tokens": 18211911,
+      "usage_responses": 119
+    },
+    "transport_issues": [
+      "Request 30: status 200, WireError: A protected value crossed the gateway frame boundary",
+      "Request 77: status 400, TimeoutError",
+      "Request 78: status 400, TimeoutError",
+      "Request 86: response.failed"
+    ]
+  },
+  "rounds": 5,
+  "runtime": {
+    "client_version": "codex-cli 0.134.0",
+    "compact_at": 380000,
+    "context_window": 420000,
+    "family": "codex",
+    "model": "gpt-6.1-terra",
+    "reasoning": "high",
+    "started_at": "2026-12-05T12:43:13.815+00:00"
+  },
+  "score": 77.96,
+  "scoring": "omnitax-score/2"
+}

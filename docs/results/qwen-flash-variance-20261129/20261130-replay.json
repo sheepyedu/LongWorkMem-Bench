@@ -1,0 +1,41 @@
+{
+  "batch": "en-qwen-20261129",
+  "original_snapshot": "2026-11-29T19:26:01+00:00",
+  "failed_before": 87,
+  "valid_before": 41,
+  "fresh_sessions_scheduled": 83,
+  "replays": [
+    {
+      "task": "w4",
+      "repeat": 1,
+      "grade": 19.9687,
+      "original_log_sha256": "ca8ebb6537c39b41eb87bebce985383cafb16d31c0ec729e2392bd12a931cdc4",
+      "manifest_sha256": "76c9de9d1cda75f59fe51948b4eb9dfada59b66d358ada0d4587b711f3277296",
+      "replay_grade_sha256": "2bb3814d78b27f6368c7a5036e68666b3ae6edd5d9d50a1932ad1587e5f05733"
+    },
+    {
+      "task": "w4",
+      "repeat": 2,
+      "grade": 44.8574,
+      "original_log_sha256": "3f147471fca7fd36624f260a7862016faf18387195896ba72b12d06b00acf3f7",
+      "manifest_sha256": "69f5d4ee9bb87b756b0dc82252c416eb0465a3d374e1884793559bfcea5a480d",
+      "replay_grade_sha256": "ac02dd191dd1fa457efee9e3d517c9d0f9e35d8515e7f193d712613eebd09430"
+    },
+    {
+      "task": "c1",
+      "repeat": 3,
+      "grade": 46.72,
+      "original_log_sha256": "126ea252325d2e89c168b066dd74dc646810742f1b11af05c1dac37a7ca78e56",
+      "manifest_sha256": "96fe4346be070bdb73a0626da0d58128f60234ec789628db3c0d2a9358eef0a2",
+      "replay_grade_sha256": "76b668d6ce57c528207eded77ffc476def044f5c7e3eec854cb8ab16b4dda391"
+    },
+    {
+      "task": "c1",
+      "repeat": 10,
+      "grade": 4.95,
+      "original_log_sha256": "7fa5d120c7511f0abe74c8e7de2fdabeb06484e9a2305ba9eb1113b7a3ece9ae",
+      "manifest_sha256": "7670a5ef8111ae2f670b215859678dff6c97dd3ce7a87d2a540fc354947a71e0",
+      "replay_grade_sha256": "95f29bd7faf8cc17123d07d89cc73a08a7d7f2d65e9ba2e3e3085448bbc7d098"
+    }
+  ]
+}

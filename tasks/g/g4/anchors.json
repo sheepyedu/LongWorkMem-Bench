@@ -1,0 +1,334 @@
+{
+  "seconds": [
+    5.36,
+    1.61,
+    1.17
+  ],
+  "rows": {
+    "NAIVE": {
+      "samples": [
+        {
+          "cpu": 7.96,
+          "wall": 7.95021,
+          "rss": 71024640,
+          "hash": "54aa85d30bbc0deb",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 63186300,
+            "sightChecks": 322924348
+          },
+          "gc": [
+            1177641488,
+            10603712,
+            1281408
+          ],
+          "reportedBytes": 1177640408
+        },
+        {
+          "cpu": 5.36,
+          "wall": 5.36218,
+          "rss": 96260096,
+          "hash": "54aa85d30bbc0deb",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 63186300,
+            "sightChecks": 322924348
+          },
+          "gc": [
+            1177639472,
+            40988128,
+            4825344
+          ],
+          "reportedBytes": 1177638392
+        },
+        {
+          "cpu": 5.36,
+          "wall": 5.36807,
+          "rss": 95338496,
+          "hash": "54aa85d30bbc0deb",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 63186300,
+            "sightChecks": 322924348
+          },
+          "gc": [
+            1177640480,
+            18161288,
+            2643664
+          ],
+          "reportedBytes": 1177639400
+        },
+        {
+          "cpu": 5.32,
+          "wall": 5.32371,
+          "rss": 74620928,
+          "hash": "54aa85d30bbc0deb",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 63186300,
+            "sightChecks": 322924348
+          },
+          "gc": [
+            1177640480,
+            6214504,
+            1698472
+          ],
+          "reportedBytes": 1177639400
+        },
+        {
+          "cpu": 5.21,
+          "wall": 5.20791,
+          "rss": 97189888,
+          "hash": "54aa85d30bbc0deb",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 63186300,
+            "sightChecks": 322924348
+          },
+          "gc": [
+            1177639472,
+            35921568,
+            4885176
+          ],
+          "reportedBytes": 1177638392
+        }
+      ],
+      "seconds": 5.36,
+      "leak": false,
+      "verified": false,
+      "hash": "54aa85d30bbc0deb"
+    },
+    "REF": {
+      "samples": [
+        {
+          "cpu": 1.61,
+          "wall": 1.61639,
+          "rss": 39378944,
+          "hash": "54aa85d30bbc0deb",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 14355844,
+            "sightChecks": 322924348
+          },
+          "gc": [
+            1297056,
+            3018760,
+            0
+          ],
+          "reportedBytes": 1295984
+        },
+        {
+          "cpu": 1.6,
+          "wall": 1.60569,
+          "rss": 42127360,
+          "hash": "54aa85d30bbc0deb",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 14355844,
+            "sightChecks": 322924348
+          },
+          "gc": [
+            1297056,
+            5034584,
+            0
+          ],
+          "reportedBytes": 1295984
+        },
+        {
+          "cpu": 1.72,
+          "wall": 1.72769,
+          "rss": 43790336,
+          "hash": "54aa85d30bbc0deb",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 14355844,
+            "sightChecks": 322924348
+          },
+          "gc": [
+            1297056,
+            6591744,
+            0
+          ],
+          "reportedBytes": 1295984
+        },
+        {
+          "cpu": 1.64,
+          "wall": 1.641,
+          "rss": 46997504,
+          "hash": "54aa85d30bbc0deb",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 14355844,
+            "sightChecks": 322924348
+          },
+          "gc": [
+            1297056,
+            8148904,
+            0
+          ],
+          "reportedBytes": 1295984
+        },
+        {
+          "cpu": 0.63,
+          "wall": 0.63299,
+          "rss": 48582656,
+          "hash": "54aa85d30bbc0deb",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 14355844,
+            "sightChecks": 322924348
+          },
+          "gc": [
+            1297056,
+            9705968,
+            0
+          ],
+          "reportedBytes": 1295984
+        }
+      ],
+      "seconds": 1.61,
+      "leak": false,
+      "verified": false,
+      "hash": "54aa85d30bbc0deb"
+    },
+    "CEILING": {
+      "samples": [
+        {
+          "cpu": 1.16,
+          "wall": 1.16497,
+          "rss": 39489536,
+          "hash": "54aa85d30bbc0deb",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 14355844,
+            "sightChecks": 161504805
+          },
+          "gc": [
+            1301856,
+            3059624,
+            0
+          ],
+          "reportedBytes": 1300784
+        },
+        {
+          "cpu": 1.15,
+          "wall": 1.1494,
+          "rss": 41893888,
+          "hash": "54aa85d30bbc0deb",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 14355844,
+            "sightChecks": 161504805
+          },
+          "gc": [
+            1301856,
+            5051032,
+            0
+          ],
+          "reportedBytes": 1300784
+        },
+        {
+          "cpu": 1.17,
+          "wall": 1.16853,
+          "rss": 43679744,
+          "hash": "54aa85d30bbc0deb",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 14355844,
+            "sightChecks": 161504805
+          },
+          "gc": [
+            1301856,
+            6608192,
+            0
+          ],
+          "reportedBytes": 1300784
+        },
+        {
+          "cpu": 1.45,
+          "wall": 1.45663,
+          "rss": 45477888,
+          "hash": "54aa85d30bbc0deb",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 14355844,
+            "sightChecks": 161504805
+          },
+          "gc": [
+            1301856,
+            8173576,
+            0
+          ],
+          "reportedBytes": 1300784
+        },
+        {
+          "cpu": 1.25,
+          "wall": 1.25533,
+          "rss": 48033792,
+          "hash": "54aa85d30bbc0deb",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 14355844,
+            "sightChecks": 161504805
+          },
+          "gc": [
+            1301856,
+            9730648,
+            0
+          ],
+          "reportedBytes": 1300784
+        }
+      ],
+      "seconds": 1.17,
+      "leak": false,
+      "verified": false,
+      "hash": "54aa85d30bbc0deb"
+    }
+  },
+  "image": "sha256:c898521c62cfa02d24e945b3c9a241048761aab535eebdef25a777147c9fb920"
+}

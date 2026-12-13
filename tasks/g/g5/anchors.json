@@ -1,0 +1,29 @@
+{
+  "truth": [
+    {
+      "hash": "b02641e486d3c42c",
+      "ticks": 7500,
+      "updates": 5550000,
+      "hits": 839430,
+      "loot": 33095
+    },
+    {
+      "hash": "64caf3787b0e5516",
+      "ticks": 7500,
+      "updates": 5550000,
+      "hits": 847313,
+      "loot": 33367
+    },
+    {
+      "hash": "3c959a53fab20b99",
+      "ticks": 397,
+      "updates": 293780,
+      "hits": 44986,
+      "loot": 1670
+    }
+  ],
+  "image": "sha256:7ef823f189bcf86f8af79a53a4fa63a409a6191ed1a6f351c54f3dde13541ccc",
+  "base": 0.47296298,
+  "ref": 0.031512186,
+  "ceil": 0.017952003
+}

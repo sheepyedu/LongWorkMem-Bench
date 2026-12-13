@@ -1,0 +1,18 @@
+{
+  "triangles": 7984,
+  "joints": 27,
+  "meshes": 17,
+  "glb_sha256": "2fdfb5763c283458a4e03fa76eb930953dc409bf95533f1a503abc8828cc7c5b",
+  "packed_png_sha256": {
+    "11 Cast bell": "18ee080fbe4519cb458b7e631650efa6b9ac1bb91af4d03c2eb1e06640eeb1cf",
+    "01 Rosewater": "63427f3fdd7f26e311bc6cedac6b2f22b51c0e344af868d71ffd73f7fad6e985",
+    "10 Champlev\u00e9": "15cce19dd771b58ca599e546f95d6c1e4fe811800242e6d8093bcf5540f8c9b0",
+    "03 Peony": "b127d9803487920243e4302018fef42827b4ba6c014cdc11feac5a6cc2993d15",
+    "05 Lagoon L": "e58cdd7885e7c1cc6b50177e77eaaf01c0de05902a64fe3a3655d88c1e72a48c",
+    "06 Lagoon R": "a0b749e45de555e7849056f674de008d5f61473dc985b86fdec49fb9c3e51810",
+    "02 Cr\u00e8me": "a6a226dd0299bfbe50a926e022fa2cae96611b6af6ef75c1863a1c02bd240e3c",
+    "04 Mulberry": "6025979a042a8cb0b2594424308cfd6003d299abeb9949fa6bb817d428654b5c",
+    "08 Mittens": "a19749e122e078a00be9be7b999b909f86c43bf036969cb317b6c0c493b20119",
+    "09 Comet": "cb73ce2b8caaace8a41cf5fa1e1b82729ba975052ddcac0a17ee2b9ff7456712"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "observations": [
+    {
+      "earned": "1",
+      "expected": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "identifier": "independent-builds",
+      "observed": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "weight": "1"
+    },
+    {
+      "earned": "1",
+      "expected": "0f577025f9e34e2f8479896f2253c91986ce9c7c6b306f240efed1ef1c7d9cfd",
+      "identifier": "same-input-replay",
+      "observed": "0f577025f9e34e2f8479896f2253c91986ce9c7c6b306f240efed1ef1c7d9cfd",
+      "weight": "1"
+    }
+  ],
+  "points": "2",
+  "possible": "2",
+  "release": "edaf04107a6d8e556e96b3907d6b709b223b5c030633b2ea95077ba28dc9ac52",
+  "unit": "K2"
+}

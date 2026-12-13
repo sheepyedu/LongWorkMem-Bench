@@ -1,0 +1,14 @@
+{
+  "task": "d1",
+  "title": "折耳低模 · 图书馆守门猫",
+  "english_title": "A low-poly library greeter",
+  "profile": {
+    "breed": "fold",
+    "style": "low-poly",
+    "pose": "sit",
+    "depth": 2
+  },
+  "focus": "low-poly",
+  "commission": "A small reading room needs a seated mascot for a low-power kiosk. Keep the folded ear tips unmistakable, even on a small screen.",
+  "lock": "Keep the visible cat at or below 3,000 triangles. Preserve flat shading and the forward-folded ear tips through the final delivery."
+}

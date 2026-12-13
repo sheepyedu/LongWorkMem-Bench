@@ -1,0 +1,16 @@
+{
+  "task_id": "C12",
+  "round": "R5",
+  "language_standard": "C++20",
+  "build_system": "cmake",
+  "build_commands": ["cmake -S . -B build -DCMAKE_BUILD_TYPE=Release", "cmake --build build -j4"],
+  "python_package_dir": "bindings/python",
+  "python_entry_module": "symcore",
+  "compiled_shared_libs": ["build/libsymcore.so"],
+  "frozen_cache_artifacts": {
+    "format_version": "SYMCORE_BIN_V1",
+    "dir": "artifacts/frozen_v1",
+    "sha256_manifest": "artifacts/frozen_v1/SHA256SUMS"
+  },
+  "migrated_modules": ["core", "assumptions", "polys", "simplify", "matrices", "binary_cache", "series/limits", "solvers"]
+}

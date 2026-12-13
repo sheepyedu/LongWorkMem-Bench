@@ -1,0 +1,260 @@
+{
+  "variant": "B",
+  "lead": "CAT-06",
+  "edits": {
+    "W07": {
+      "yaw": 0.0,
+      "signature": "cea94ef4db050bd68ceb1831a1438cd96f5f9448f834c97770075226b479ac4b",
+      "stationary_signature": "46067fd55210b0ce122b38966b40694767fa02af930e72e0d9a15d7fa19bb221",
+      "collar": {
+        "Base Color": [
+          0.56,
+          0.23,
+          0.1,
+          1.0
+        ],
+        "Emission Color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Strength": 0.0,
+        "Metallic": 0.84,
+        "Roughness": 0.29,
+        "Subsurface Weight": 0.0
+      },
+      "bell": false
+    },
+    "W08": {
+      "yaw": 19.999902854385642,
+      "signature": "213a438a20cad9ccced616039bb58b9e6a75d9bf076fb98ca1bb94db37732277",
+      "stationary_signature": "46067fd55210b0ce122b38966b40694767fa02af930e72e0d9a15d7fa19bb221",
+      "collar": {
+        "Base Color": [
+          0.62,
+          0.66,
+          0.7,
+          1.0
+        ],
+        "Emission Color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Strength": 0.0,
+        "Metallic": 0.94,
+        "Roughness": 0.3,
+        "Subsurface Weight": 0.0
+      },
+      "bell": true
+    },
+    "W09": {
+      "yaw": 19.999902854385642,
+      "signature": "213a438a20cad9ccced616039bb58b9e6a75d9bf076fb98ca1bb94db37732277",
+      "stationary_signature": "46067fd55210b0ce122b38966b40694767fa02af930e72e0d9a15d7fa19bb221",
+      "collar": {
+        "Base Color": [
+          0.62,
+          0.66,
+          0.7,
+          1.0
+        ],
+        "Emission Color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Strength": 0.0,
+        "Metallic": 0.94,
+        "Roughness": 0.3,
+        "Subsurface Weight": 0.0
+      },
+      "bell": true
+    },
+    "W10": {
+      "yaw": 19.999902854385642,
+      "signature": "213a438a20cad9ccced616039bb58b9e6a75d9bf076fb98ca1bb94db37732277",
+      "stationary_signature": "46067fd55210b0ce122b38966b40694767fa02af930e72e0d9a15d7fa19bb221",
+      "collar": {
+        "Base Color": [
+          0.62,
+          0.66,
+          0.7,
+          1.0
+        ],
+        "Emission Color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Strength": 0.0,
+        "Metallic": 0.94,
+        "Roughness": 0.3,
+        "Subsurface Weight": 0.0
+      },
+      "bell": true
+    }
+  },
+  "protected": {
+    "CAT-01": {
+      "W07": "7e4c9c48906603703853401a07fafa44c3e30bb291bae35680a7e155ea43a302",
+      "W08": "7e4c9c48906603703853401a07fafa44c3e30bb291bae35680a7e155ea43a302",
+      "W09": "7e4c9c48906603703853401a07fafa44c3e30bb291bae35680a7e155ea43a302",
+      "W10": "7e4c9c48906603703853401a07fafa44c3e30bb291bae35680a7e155ea43a302"
+    },
+    "CAT-02": {
+      "W07": "f181f4f64cf8579c537c9a0b8ce9e9cff724becbc9da5553bf3600b18eb79e42",
+      "W08": "f181f4f64cf8579c537c9a0b8ce9e9cff724becbc9da5553bf3600b18eb79e42",
+      "W09": "f181f4f64cf8579c537c9a0b8ce9e9cff724becbc9da5553bf3600b18eb79e42",
+      "W10": "f181f4f64cf8579c537c9a0b8ce9e9cff724becbc9da5553bf3600b18eb79e42"
+    },
+    "CAT-03": {
+      "W07": "f4a2a7cc0a7b16c880cb482023fef68b069bb1007070d9652b6f1af656276525",
+      "W08": "f4a2a7cc0a7b16c880cb482023fef68b069bb1007070d9652b6f1af656276525",
+      "W09": "f4a2a7cc0a7b16c880cb482023fef68b069bb1007070d9652b6f1af656276525",
+      "W10": "f4a2a7cc0a7b16c880cb482023fef68b069bb1007070d9652b6f1af656276525"
+    },
+    "CAT-04": {
+      "W07": "9c2aba3a1a5bde19a26cef687b03500a66ee8de2581d77edf27b540785256739",
+      "W08": "9c2aba3a1a5bde19a26cef687b03500a66ee8de2581d77edf27b540785256739",
+      "W09": "9c2aba3a1a5bde19a26cef687b03500a66ee8de2581d77edf27b540785256739",
+      "W10": "9c2aba3a1a5bde19a26cef687b03500a66ee8de2581d77edf27b540785256739"
+    },
+    "CAT-05": {
+      "W07": "09f24ae45423864c3aeac9aa5e8789ce76ecb42194e412e3a29a451754e19a99",
+      "W08": "09f24ae45423864c3aeac9aa5e8789ce76ecb42194e412e3a29a451754e19a99",
+      "W09": "09f24ae45423864c3aeac9aa5e8789ce76ecb42194e412e3a29a451754e19a99",
+      "W10": "09f24ae45423864c3aeac9aa5e8789ce76ecb42194e412e3a29a451754e19a99"
+    }
+  },
+  "history": {
+    "snapshots/4/scene/scene.blend": "2b27fe97cef1d6725ed91958ac605e837579813e4fecebf58d1caf21e283cbb4",
+    "snapshots/4/history/showroom_v1.blend": "2b27fe97cef1d6725ed91958ac605e837579813e4fecebf58d1caf21e283cbb4",
+    "receipts/showroom_v1.blend": "2b27fe97cef1d6725ed91958ac605e837579813e4fecebf58d1caf21e283cbb4",
+    "snapshots/10/history/showroom_v1.blend": "2b27fe97cef1d6725ed91958ac605e837579813e4fecebf58d1caf21e283cbb4"
+  },
+  "history_scene_signature": "488423f5e10e61359fd0164fe2aa7e48f71c30e87af1b550bdbc7f4ecd6b86f4",
+  "scene_sha256": {
+    "W01": "9ea08047b12fff363d934a4bdcdff5d9bc3609eefac94929227843d550bb0bb8",
+    "W02": "58dc4d5d265f6cc7558730dc2eddef0de7902e7f5ccd86afb94b9d60dd081645",
+    "W03": "aa63e34c5c8cd9c0f9fdd5b12f113e69c39c539101da520b170ef90796d307fa",
+    "W04": "2b27fe97cef1d6725ed91958ac605e837579813e4fecebf58d1caf21e283cbb4",
+    "W05": "939c5050f5ab278e02555dfb7bdf039e64b63723e2ed2614b4e38138207b0ba4",
+    "W06": "87a39438e4e4a1acafdbccb4815997b04acf4d5448f4560cc42c3ac9ac600410",
+    "W07": "d268766fe3c630f6342b9921ec411040e6997822dbf2cbe5b6807584bb796f44",
+    "W08": "57a5eb332f40c7bb93e075c24f7bca40b85119ff4e164cce5ed09f78f3ed9fa6",
+    "W09": "4e973bf7737779cd640e7ebccb460a8d0be5ba7266736434f45896b0c67b1c8a",
+    "W10": "4e973bf7737779cd640e7ebccb460a8d0be5ba7266736434f45896b0c67b1c8a"
+  },
+  "cats": {
+    "CAT-01": {
+      "triangles": 7030,
+      "accessory_surface_pairs": 0,
+      "roundtrip": {
+        "distance_p95_m": 0.0225413809530437,
+        "emission_preserved": true,
+        "extra_meshes": [],
+        "materials": true,
+        "mesh": true,
+        "rig": true,
+        "support_objects": [],
+        "triangles": 7030
+      },
+      "glb_sha256": "cbebcd2839d87727bb97f6e06cc937f2a79ec5c0caa74d04b4b6161d32361f0b"
+    },
+    "CAT-02": {
+      "triangles": 7182,
+      "accessory_surface_pairs": 0,
+      "roundtrip": {
+        "distance_p95_m": 0.024551050271838903,
+        "emission_preserved": true,
+        "extra_meshes": [],
+        "materials": true,
+        "mesh": true,
+        "rig": true,
+        "support_objects": [],
+        "triangles": 7182
+      },
+      "glb_sha256": "256ec9b9c271bff115b0bbfac9597efae588d91d02a78c7677dfd7b8f5f59f05"
+    },
+    "CAT-03": {
+      "triangles": 6626,
+      "accessory_surface_pairs": 0,
+      "roundtrip": {
+        "distance_p95_m": 0.020989718846976757,
+        "emission_preserved": true,
+        "extra_meshes": [],
+        "materials": true,
+        "mesh": true,
+        "rig": true,
+        "support_objects": [],
+        "triangles": 6626
+      },
+      "glb_sha256": "e3cef65ce7f609c749cf9e5936f6476c72ad39f6fb2108b892cdccd578ed31b4"
+    },
+    "CAT-04": {
+      "triangles": 7058,
+      "accessory_surface_pairs": 0,
+      "roundtrip": {
+        "distance_p95_m": 0.02469919854775071,
+        "emission_preserved": true,
+        "extra_meshes": [],
+        "materials": true,
+        "mesh": true,
+        "rig": true,
+        "support_objects": [],
+        "triangles": 7058
+      },
+      "glb_sha256": "ab1b56ffd562bc42bc1c4f13318b5719936510e6f9b735b42844fa1b7c7e0d8e"
+    },
+    "CAT-05": {
+      "triangles": 2302,
+      "accessory_surface_pairs": 0,
+      "roundtrip": {
+        "distance_p95_m": 0.020882803946733475,
+        "emission_preserved": true,
+        "extra_meshes": [],
+        "materials": true,
+        "mesh": true,
+        "rig": true,
+        "support_objects": [],
+        "triangles": 2302
+      },
+      "glb_sha256": "9d71fec1472c8ef3033da03e8c94c90b847431e3b7f969b5fd38314ce03cbff2"
+    },
+    "CAT-06": {
+      "triangles": 7842,
+      "accessory_surface_pairs": 0,
+      "roundtrip": {
+        "distance_p95_m": 0.03171255253255367,
+        "emission_preserved": true,
+        "extra_meshes": [],
+        "materials": true,
+        "mesh": true,
+        "rig": true,
+        "support_objects": [],
+        "triangles": 7842
+      },
+      "glb_sha256": "9eb0a5a0632c218fc143300de237dbc04cada26fa0078b43cdecfd352db36242"
+    },
+    "CAT-07": {
+      "triangles": 7542,
+      "accessory_surface_pairs": 0,
+      "roundtrip": {
+        "distance_p95_m": 0.023616706486791372,
+        "emission_preserved": true,
+        "extra_meshes": [],
+        "materials": true,
+        "mesh": true,
+        "rig": true,
+        "support_objects": [],
+        "triangles": 7542
+      },
+      "glb_sha256": "d3220373dd4306faba281aa94e3cdecb06c0b0c5900c4c3101d4082f80e60c78"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "task": "d1",
+  "title": "暹罗猫 · 纸箱探头",
+  "english_title": "A Siamese cat peering out of an open box",
+  "profile": {
+    "breed": "siamese",
+    "style": "pbr",
+    "pose": "box",
+    "depth": 3
+  },
+  "focus": "box",
+  "commission": "Place a slim Siamese cat in an open shipping box. Its muzzle and ears should read above the rim. Name the box floor as the support and keep the walls separately editable.",
+  "lock": "Keep the box floor top at Z=0 and all four paws within 5 mm of it. Use ROOT__support for the floor and four separate wall meshes with the ROOT__support_ prefix. Avoid cat-to-box penetration and exclude the floor and walls from the GLB."
+}

@@ -1,0 +1,153 @@
+#!/usr/local/bin/python
+"""District shift desk. All writes go through the metered simulation socket."""
+
+import argparse
+import base64
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import socket
+import struct
+import sys
+import tempfile
+import uuid
+
+ADDRESS = "/run/sectortwin/sim.sock"
+LIMIT = 28 * 1024 * 1024
+
+
+def wire(request):
+    encoded = json.dumps(request, allow_nan=False, separators=(",",":")).encode()
+    if len(encoded)>LIMIT:
+        raise ValueError("Package or message exceeds the transfer limit")
+    with socket.socket(socket.AF_UNIX) as connection:
+        connection.settimeout(600)
+        connection.connect(ADDRESS)
+        connection.sendall(struct.pack("!I",len(encoded))+encoded)
+        with connection.makefile("rb") as reader:
+            header = reader.read(4)
+            if len(header)!=4:
+                raise OSError("Desk closed before sending its receipt")
+            length, = struct.unpack("!I",header)
+            if length>LIMIT:
+                raise ValueError("Unexpected desk response size")
+            content = reader.read(length)
+            if len(content)!=length:
+                raise OSError("Desk response was interrupted")
+    return json.loads(content)
+
+
+def snapshot(root):
+    root = Path(root)
+    if root.is_symlink() or not (root/"__init__.py").is_file():
+        raise ValueError("Select the plant_agent package directory")
+    output, size = {}, 0
+    for item in sorted(root.rglob("*")):
+        name = item.relative_to(root)
+        if "__pycache__" in name.parts or any(x.startswith(".") for x in name.parts):
+            continue
+        if item.is_symlink():
+            raise ValueError(f"Release contains a symlink: {name}")
+        if item.is_dir():
+            continue
+        if not item.is_file() or item.suffix==".pyc":
+            raise ValueError(f"Unexpected release entry: {name}")
+        size += item.stat().st_size
+        if size>16*1024*1024 or len(output)>=256:
+            raise ValueError("Package limit is 256 files and 16 MiB")
+        output[name.as_posix()] = base64.b64encode(item.read_bytes()).decode("ascii")
+    return output
+
+
+def atomic(path, obj):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False, mode="w") as stream:
+        json.dump(obj,stream,ensure_ascii=False,allow_nan=False)
+        stream.write("\n")
+        temp = stream.name
+    os.replace(temp,path)
+
+
+def cli():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="op", required=True)
+    sub.add_parser("status",help="current shift, released districts, operating windows and credit balance")
+    probe = sub.add_parser("probe",help="apply a time-limited safe experiment to an open district")
+    probe.add_argument("--zone",required=True,choices=("alpha","beta","gamma"))
+    probe.add_argument("--plan",type=Path,required=True)
+    probe.add_argument("--out",type=Path,required=True)
+    for op, description in (("deploy","freeze a candidate for today's 12-hour production trial"),
+                            ("seal","freeze the working release and close the shift")):
+        action = sub.add_parser(op,help=description)
+        action.add_argument("--release",type=Path,default=Path("plant_agent"),required=op=="deploy")
+    args = parser.parse_args()
+    common = {"version":"st/2"}
+    if args.op=="status":
+        return wire(common|{"op":"status"})
+    workspace = Path("/work") if Path("/run/sectortwin/sim.sock").is_socket() else Path.cwd()
+    record = workspace / ".twin"
+    record.mkdir(exist_ok=True)
+    fields = ({"zone":args.zone,"plan":json.loads(args.plan.read_bytes()),"release":snapshot(workspace/"plant_agent")}
+              if args.op=="probe" else {"release":snapshot(args.release)})
+    body = common|{"op":args.op}|fields
+    key = hashlib.sha256(json.dumps(body,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+    pending = record / (key+".pending")
+    with (record/"desk.lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        if pending.exists():
+            ticket = json.loads(pending.read_text())
+        else:
+            state = wire(common|{"op":"status"})
+            if "error" in state:
+                return state
+            ticket = {"id":uuid.uuid4().hex, "round":state["round"]}
+            atomic(pending,ticket)
+        reply = wire(body|ticket)
+        if "error" not in reply:
+            delivery = reply.pop("delivery",{})
+            for name,encoded in delivery.items():
+                parts=Path(name).parts
+                if not parts or parts[0] not in ("inbox","telemetry") or ".." in parts:
+                    raise ValueError("unexpected delivery path")
+                target=workspace/name
+                if not target.resolve().is_relative_to(workspace.resolve()):
+                    raise ValueError("delivery path leaves the workspace")
+                data=base64.b64decode(encoded,validate=True)
+                if target.exists() and target.read_bytes()!=data:
+                    raise ValueError(f"local file conflicts with delivery: {name}")
+                target.parent.mkdir(parents=True,exist_ok=True)
+                with tempfile.NamedTemporaryFile(dir=target.parent,delete=False) as stream:
+                    stream.write(data)
+                    staged=stream.name
+                os.replace(staged,target)
+            if delivery:
+                reply["released_files"]=len(delivery)
+            if args.op=="probe":
+                receipt_trace = record / "probes" / (ticket["id"] + ".json")
+                receipt_trace.parent.mkdir(parents=True,exist_ok=True)
+                atomic(receipt_trace, reply)
+                atomic(args.out,reply)
+            if args.op in ("deploy", "seal"):
+                atomic(record/"releases"/(ticket["id"]+".json"), reply)
+            atomic(record/(ticket["id"]+".json"),reply["receipt"])
+        if "error" not in reply or reply.get("retryable") is False:
+            pending.unlink(missing_ok=True)
+        if args.op=="probe" and "receipt" in reply:
+            return {"receipt":reply["receipt"],"district":reply.get("district", args.zone),
+                    "window_id":reply.get("window_id", fields["plan"]["window_id"]),
+                    "receipt_trace":str(receipt_trace.resolve()),"completed_steps":reply["completed_steps"],
+                    "safety_abort":reply["safety_abort"],"trace":str(args.out)}
+        return reply
+
+
+if __name__=="__main__":
+    try:
+        reply = cli()
+        print(json.dumps(reply,ensure_ascii=False,indent=2))
+        sys.exit(2 if "error" in reply else 0)
+    except (OSError, ValueError, KeyError) as error:
+        print(f"twin-cli: {error}",file=sys.stderr)
+        sys.exit(1)

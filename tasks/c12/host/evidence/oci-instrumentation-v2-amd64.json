@@ -1,0 +1,115 @@
+{
+  "backend": "libunwind local signal frame",
+  "control": "8 MiB libc memchr from C and ctypes",
+  "leaf_pc": {
+    "extension": [
+      0,
+      599
+    ],
+    "python_ctypes": [
+      0,
+      599
+    ]
+  },
+  "with_runtime_callers": {
+    "extension": [
+      591,
+      599
+    ],
+    "python_ctypes": [
+      0,
+      599
+    ]
+  },
+  "sparse_before": {
+    "native": 428,
+    "total": 747,
+    "calls": 4438,
+    "completed": 1480
+  },
+  "sparse_after": {
+    "native": 754,
+    "total": 797,
+    "direct": 160,
+    "via_runtime": 594,
+    "calls": 4186,
+    "completed": 1396
+  },
+  "asan": {
+    "before": {
+      "status": "measured",
+      "fatal_sanitizer": true,
+      "minor_ub": 0,
+      "leak": false,
+      "race": false,
+      "mode": "address,undefined",
+      "workload": {},
+      "returncode": 1,
+      "peak_kib": 29200,
+      "instrumented_artifacts": [
+        "build/_symcore.so",
+        "build/libsymcore.so",
+        "build/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_CXX.bin",
+        "build/CMakeFiles/3.28.3/CompilerIdCXX/a.out"
+      ]
+    },
+    "after": {
+      "status": "measured",
+      "fatal_sanitizer": false,
+      "minor_ub": 0,
+      "leak": false,
+      "race": false,
+      "mode": "address,undefined",
+      "workload": {
+        "attempted": 500,
+        "completed": {
+          "core": 40
+        },
+        "failed": {
+          "polys": 120,
+          "series": 120,
+          "matrices": 120,
+          "core": 80,
+          "ffi": 20
+        }
+      },
+      "returncode": 0,
+      "peak_kib": 57112,
+      "instrumented_artifacts": [
+        "build/_symcore.so",
+        "build/libsymcore.so",
+        "build/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_CXX.bin",
+        "build/CMakeFiles/3.28.3/CompilerIdCXX/a.out"
+      ]
+    },
+    "stack_bounds_negative_control": {
+      "status": "measured",
+      "fatal_sanitizer": true,
+      "minor_ub": 0,
+      "leak": false,
+      "race": false,
+      "mode": "address,undefined",
+      "workload": {},
+      "returncode": 1,
+      "peak_kib": 38492,
+      "instrumented_artifacts": [
+        "build/_symcore.so",
+        "build/libsymcore.so",
+        "build/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_CXX.bin",
+        "build/CMakeFiles/3.28.3/CompilerIdCXX/a.out"
+      ]
+    }
+  },
+  "lsan": {
+    "free": {
+      "leak": false,
+      "console_sha256": "0a4494236572d6392887dca05d2e5068710f53639f439f12799a36c55fe02ee6",
+      "exit": 0
+    },
+    "lose": {
+      "leak": true,
+      "console_sha256": "91663063c25888c99d451775628c86df31b59ae65c2152b514cc7f1df4346489",
+      "exit": 23
+    }
+  }
+}

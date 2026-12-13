@@ -1,0 +1,15 @@
+{
+  "edition": "1",
+  "owner": "dispatcher",
+  "method": "POST",
+  "path": "/v1/redrive",
+  "description": "Return a failed delivery under a new carrier ticket.",
+  "request": {
+    "type": "object",
+    "required": {
+      "source": "id",
+      "ticket": "id",
+      "release_at": "epoch"
+    }
+  }
+}

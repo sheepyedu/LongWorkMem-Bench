@@ -1,0 +1,96 @@
+{
+  "edition": "1",
+  "owner": "orders",
+  "method": "POST",
+  "path": "/v1/event",
+  "description": "Apply an admission to the booking state machine.",
+  "request": {
+    "type": "object",
+    "required": {
+      "now": "epoch",
+      "payload": "posting-event"
+    }
+  },
+  "related_operations": [
+    {
+      "path": "/v1/portfolio-close",
+      "method": "POST",
+      "description": "File the change in outstanding face, original cost and credited cash across all affected booking files. The opening receipt is exclusive and the final receipt inclusive. Omitting the final receipt fixes the current register once.",
+      "request": {
+        "type": "object",
+        "required": {
+          "certificate": "id",
+          "after_receipt": "units"
+        },
+        "optional": {
+          "through_receipt": "units"
+        }
+      }
+    },
+    {
+      "path": "/v1/portfolio-lines",
+      "method": "POST",
+      "description": "Read the frozen booking lines underlying an issued close, in denomination and market. Each seal binds the previous line and its sequence.",
+      "request": {
+        "type": "object",
+        "required": {
+          "certificate": "id"
+        },
+        "optional": {
+          "after": "units",
+          "limit": {
+            "type": "integer",
+            "min": 1,
+            "max": 256
+          }
+        }
+      }
+    },
+    {
+      "path": "/v1/booking-credit-file",
+      "method": "POST",
+      "description": "Trace credited face to the oldest preceding purchases for this booking in the same denomination and market. The clerk lists restated cost and the amount actually credited separately. A continuation keeps the original receipt cutoff when later instructions arrive.",
+      "request": {
+        "type": "object",
+        "required": {
+          "merchant": "id",
+          "booking": "id"
+        },
+        "optional": {
+          "through_receipt": "units",
+          "committed_through": "epoch",
+          "received_through": "epoch",
+          "limit": {
+            "type": "integer",
+            "min": 1,
+            "max": 256
+          },
+          "cursor": {
+            "type": "object",
+            "required": {
+              "scope": {
+                "type": "string",
+                "min": 64,
+                "max": 64
+              },
+              "through_receipt": "units",
+              "after": "units"
+            },
+            "optional": {
+              "committed_through": {
+                "type": "integer",
+                "min": 0,
+                "nullable": true
+              },
+              "received_through": {
+                "type": "integer",
+                "min": 0,
+                "nullable": true
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

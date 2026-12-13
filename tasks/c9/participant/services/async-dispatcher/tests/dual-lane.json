@@ -1,0 +1,20 @@
+[
+  {
+    "delivery_id": "E1",
+    "trace_ref": "ref-E1",
+    "routing_class": "east",
+    "available_epoch": 8000,
+    "payload": {
+      "amount": 5
+    }
+  },
+  {
+    "delivery_id": "W1",
+    "trace_ref": "ref-W1",
+    "routing_class": "west",
+    "available_epoch": 8100,
+    "payload": {
+      "amount": 5
+    }
+  }
+]
