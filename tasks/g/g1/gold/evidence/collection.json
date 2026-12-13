@@ -1,0 +1,124 @@
+[
+  {
+    "variant": "A",
+    "checks": [
+      "boot",
+      "day_board",
+      "placement",
+      "frostvine",
+      "blast",
+      "armor_vault",
+      "readability",
+      "mower",
+      "cooldown",
+      "wave_ui",
+      "save",
+      "overlap",
+      "keyboard",
+      "mute",
+      "night_sun",
+      "fungi",
+      "gravestones",
+      "pool_board",
+      "pool_support",
+      "divers",
+      "pause",
+      "ironbark",
+      "restart",
+      "target",
+      "protect",
+      "historic_rules",
+      "historic_state",
+      "historic_ui",
+      "pressure",
+      "campaign",
+      "endless",
+      "speed"
+    ],
+    "passed": 32,
+    "docker_seconds": 68.45,
+    "host_seconds": 31.39,
+    "campaign": [
+      {
+        "stage": "day",
+        "wave": 3,
+        "phase": "won",
+        "resultVisible": true
+      },
+      {
+        "stage": "night",
+        "wave": 3,
+        "phase": "won",
+        "resultVisible": true
+      },
+      {
+        "stage": "pool",
+        "wave": 3,
+        "phase": "won",
+        "resultVisible": true
+      }
+    ],
+    "identical_responses": true
+  },
+  {
+    "variant": "B",
+    "checks": [
+      "boot",
+      "day_board",
+      "placement",
+      "frostvine",
+      "blast",
+      "armor_vault",
+      "readability",
+      "mower",
+      "cooldown",
+      "wave_ui",
+      "save",
+      "overlap",
+      "keyboard",
+      "mute",
+      "night_sun",
+      "fungi",
+      "gravestones",
+      "pool_board",
+      "pool_support",
+      "divers",
+      "pause",
+      "ironbark",
+      "restart",
+      "target",
+      "protect",
+      "historic_rules",
+      "historic_state",
+      "historic_ui",
+      "pressure",
+      "campaign",
+      "endless",
+      "speed"
+    ],
+    "passed": 32,
+    "docker_seconds": 74.11,
+    "host_seconds": 30.97,
+    "campaign": [
+      {
+        "stage": "day",
+        "wave": 3,
+        "phase": "won",
+        "resultVisible": true
+      },
+      {
+        "stage": "night",
+        "wave": 3,
+        "phase": "won",
+        "resultVisible": true
+      },
+      {
+        "stage": "pool",
+        "wave": 3,
+        "phase": "won",
+        "resultVisible": true
+      }
+    ],
+    "identical_responses": true
+  }
+]
