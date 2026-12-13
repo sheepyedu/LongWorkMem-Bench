@@ -85,3 +85,25 @@ Replay a completed v8 voyage with `python -m tasks.s8.grade RUN` and verify the 
 ## Delivery outcomes
 
 Run `python -m tasks.s8.outcomes RUN` to report three different customer outcomes from the archived receipts: physical lab signatures out of 16, fully witnessed and contracted cases out of 48, and accepted whole consignments out of 16. A whole consignment needs its primary, duplicate and standard to qualify individually. Each consignment contributes 6.25 percentage points. The unit-level grade above preserves partial performance when individual cases miss deadlines.
+
+## Paired omission audit for v8
+
+Run `python -m tasks.s8.ablation` from the repository root. The host records one
+100-point public reference plan and replays the same calls through the engine.
+Each intervention removes only the indicated operations. Later calls are still
+submitted, including those that now lack prerequisites. The JSON lists those
+rejections by watch and operation. No adaptive repair is attempted. Booking,
+tendering and routing remain in all arms.
+
+| Omitted family | Watches with calls | Score if all omitted | Lowest score if one watch omitted | Single-watch trials with later rejections |
+| --- | ---: | ---: | ---: | ---: |
+| Navigation including charts, releases and freight | 72 | 90.4 | 99.1 | 16 |
+| Custody from commission to attachment | 62 | 83.5 | 97.4562 | 46 |
+| Receipt redemption | 16 | 53.3333 | 97.0833 | 0 |
+
+One missed redemption costs exactly 8 of the 6,144 warehouse units, two for
+timeliness and six for full acceptance. That is 0.09115 points before rounding.
+All 16 single-watch omissions leave 480 accepted boxes and lose 256 units each.
+The 46.6667-point gap for 512 missed redemptions is additive. The rubric places
+considerably more weight on timely customer acceptance than on navigation.
+Neither the material nor the v8 scoring weights change in this diagnostic.
