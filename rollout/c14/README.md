@@ -35,7 +35,33 @@ Install the Python `zstandard` package in the replay environment. Use a new dest
 python3 -m rollout.c14.replay /var/tmp/c14-replay
 ```
 
-On the recorded Linux amd64 Docker and Sky130 environment, supply the standard cell directory with `--pdk` to verify the 1.3 acceptance seal and repeat both hardware regrades. The directory contains `lib/`, `verilog/`, and the process layout files. See the [tool and source pins](../../tasks/c14/source-lock.json) and [reference calibration values](reference-metrics.json).
+### Reproduce the hardware verifier at the sealed revision
+
+The 1.3 code fingerprint covers the verifier, public seat, selected W10
+transport files and `tasks/protocol.py`. Later registrations in that shared
+file can change the fingerprint even when every C14 file is untouched.
+For a hardware replay, check out the complete publication commit in a fresh
+directory on the system disk and check the code seal before starting Docker.
+The offline command above verifies the archive and native evidence separately.
+
+```bash
+release=997249e39cd9532f770176fb94b903f065d8b09c
+git worktree add --detach /var/tmp/c14-source-1.3 "$release"
+cd /var/tmp/c14-source-1.3
+python3 - <<'CHECK'
+from pathlib import Path
+import json
+from tasks.c14.edition import code_fingerprint
+
+seal = json.loads(Path("rollout/c14/acceptance-1.3.json").read_bytes())
+if code_fingerprint() != seal["code_sha256"]:
+    raise SystemExit("C14 verifier differs from the 1.3 seal")
+CHECK
+```
+
+From that checkout on the recorded Linux amd64 Docker and Sky130 environment,
+supply the standard cell directory with `--pdk` to verify the complete 1.3
+acceptance seal and repeat both hardware regrades. The directory contains `lib/`, `verilog/`, and the process layout files. See the [tool and source pins](../../tasks/c14/source-lock.json) and [reference calibration values](reference-metrics.json).
 
 ```bash
 python3 -m rollout.c14.replay /var/tmp/c14-hardware-replay \

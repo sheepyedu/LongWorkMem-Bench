@@ -35,10 +35,10 @@ def verify_input(work, command, inputs, *, image=s.IMAGE):
     raise RuntimeError("Docker did not receive the current Nightline inputs")
 
 
-def handover(work, shift):
+def handover(work, shift, *, image=s.IMAGE):
     inputs = ("input/ticket.txt","input/publish.json","input/releases.json",
               f"input/bulletins/{shift:02d}.json")
-    verify_input(work, "sha256sum "+" ".join(inputs), inputs)
+    verify_input(work, "sha256sum "+" ".join(inputs), inputs, image=image)
 
 
 def run(root, model, effort):
