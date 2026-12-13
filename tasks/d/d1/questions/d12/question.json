@@ -1,0 +1,9 @@
+{
+  "task": "d4",
+  "title": "潮玩盲盒家族 · 共享母版材质、隐藏款与局部撤回",
+  "english_title": "A six-figure blind-box family with a chase edition",
+  "profile": {"asset_type": "blindbox_family", "windows": 10, "per_figure_triangle_budget": 3500},
+  "focus": "shared-master-and-rollback",
+  "commission": "A designer-toy brand is launching six collectible chibi vinyl cats, five standard figures and one hidden chase. Build the line one work order at a time. Preserve all accepted work unless explicitly revised.",
+  "lock": "Share one MAT_STD_VINYL on the bodies and heads of FIG-01, FIG-02, FIG-04 and FIG-05. FIG-03 is standard with a permanent independent matte exemption. FIG-06 is hidden with independent silver-blue plating and luminous star eyes. Exclude FIG-06__case from exports/FIG-06.glb."
+}

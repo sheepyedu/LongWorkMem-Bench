@@ -209,6 +209,22 @@ class WireAuditTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Unexpected tool"):
                 audit(d)
 
+    def test_nullable_cache_details_preserve_score_and_usage(self):
+        with TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            fixture(d)
+            before = audit(d)
+            for n, details in enumerate((None, {"cached_tokens": 0}, {"cached_tokens": 4}), 1):
+                path = d / f"trace/api-{n:04d}.json"
+                record = json.loads(path.read_bytes())
+                record["response"]["usage"]["prompt_tokens_details"] = details
+                write(path, record)
+            after = audit(d)
+            self.assertEqual(after["score"], before["score"])
+            self.assertEqual(after["usage"]["total_tokens"], before["usage"]["total_tokens"])
+            self.assertEqual(after["usage"]["cache_missing"], before["usage"]["cache_missing"] - 2)
+            self.assertEqual(after["usage"]["cached_tokens"], 4)
+
     def test_valid_and_tampered_wire(self):
         with TemporaryDirectory() as tmp:
             d = Path(tmp)

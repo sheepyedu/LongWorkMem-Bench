@@ -1,0 +1,72 @@
+{
+  "admission_sha256": "58df956d7c00c61d01091817d58229153e78938e46af37ebdd29ca8872f88dbf",
+  "archive_index_sha256": "6fc6cec762d362da2ea337a929dcb5819a4c3b923f4249665f2e22403ec1ebef",
+  "archives": {
+    "case-1.4": {
+      "bytes": 1249791,
+      "sha256": "2b235c749b1f57110cc0fca60cd6242b0313b5b224838698d1dd1652ba9faadc"
+    },
+    "claude-continuous": {
+      "bytes": 12505878,
+      "sha256": "b2c395fb0bd2a27a33a238abdc02cfc16fc9421f34755718e7f06a3263b98219"
+    },
+    "codex-continuous": {
+      "bytes": 13521484,
+      "sha256": "4a2d70d367f7821158b23c02735988e93d1cd45d84206e36392bf5e1f5ed4065"
+    }
+  },
+  "build_sha256": "48d360bc489fb0b4943f9c3e65dc68ec7f1b4dbea5af9e371adf072e5863b5a7",
+  "calibration": {
+    "codex_within_proposed_score_band": false,
+    "memory_ablation_run": false,
+    "reference_target_met": true
+  },
+  "edition": "faultforge-en/1.4",
+  "historical_admission": {
+    "edition": "faultforge-en/1.3",
+    "reference_score": 88.99166666666667,
+    "sha256": "3a639ee838673c100644b977ecc1902d63fa3a0020fa3403c3b76e9b018084dc",
+    "starter_score": 8.5
+  },
+  "instance": "faultforge-continuous/17217",
+  "reference": {
+    "deterministic_same_seed_pairs_verified": 30,
+    "dimensions": {
+      "S1": 34.0,
+      "S2": 28.0,
+      "S3": 11.105220965426007,
+      "S4": 16.0
+    },
+    "immutable_v1_scenarios_verified": 50,
+    "independent_score_sha256": "c78ccc7e7dd14e32db5383e49c21f11c2fa10e7faf234a0765ac25c6bc56150b",
+    "long_run": {
+      "live_wal_bytes": 4105406,
+      "met_retention_limits": true,
+      "recovered": true,
+      "verified_writes": 200000
+    },
+    "principal_cases_all_checks_passed": 499,
+    "principal_cases_executed": 500,
+    "principal_cases_passed": 500,
+    "race_histories_verified": 50,
+    "verified_score": 89.10522096542601
+  },
+  "rubric": "c17-private-rubric-v5",
+  "starter_score": 8.5,
+  "validation": {
+    "all_tested": true,
+    "amd64_arm64_logical_replays": 50,
+    "arm64_executor": "Linux user-mode QEMU",
+    "continuous_native_transports_rechecked": 2,
+    "go_race_suite_passed": true,
+    "historical_disks_restored": 12,
+    "native_offline_controls_passed": 17,
+    "offline_acceptance_elapsed_seconds": 699,
+    "public_work_order_bytes": 14661859,
+    "public_work_order_files": 525,
+    "public_work_order_median_bytes": 2033,
+    "python_contract_and_rubric_tests": 21,
+    "reference_regrade_seconds_from_first_hidden_batch": 260,
+    "scoring_points_exercised": 23
+  }
+}

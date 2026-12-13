@@ -1,0 +1,1602 @@
+{
+  "version": 1,
+  "replays": [
+    {
+      "level": {
+        "id": "lesson-1",
+        "grid": [
+          "###########",
+          "#...###...#",
+          "#...#.#...#",
+          "##........#",
+          "#.........#",
+          "#........##",
+          "##..#.#..##",
+          "#...###...#",
+          "###########"
+        ],
+        "entities": [
+          {
+            "id": "wall-2-5",
+            "kind": "wall",
+            "isText": false,
+            "row": 2,
+            "col": 5,
+            "dir": "right"
+          },
+          {
+            "id": "wall-3-5",
+            "kind": "wall",
+            "isText": false,
+            "row": 3,
+            "col": 5,
+            "dir": "right"
+          },
+          {
+            "id": "banner-3-8",
+            "kind": "banner",
+            "isText": false,
+            "row": 3,
+            "col": 8,
+            "dir": "right"
+          },
+          {
+            "id": "momo-4-2",
+            "kind": "momo",
+            "isText": false,
+            "row": 4,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "stone-4-4",
+            "kind": "stone",
+            "isText": false,
+            "row": 4,
+            "col": 4,
+            "dir": "right"
+          },
+          {
+            "id": "stone-4-5",
+            "kind": "stone",
+            "isText": false,
+            "row": 4,
+            "col": 5,
+            "dir": "right"
+          },
+          {
+            "id": "wall-5-5",
+            "kind": "wall",
+            "isText": false,
+            "row": 5,
+            "col": 5,
+            "dir": "right"
+          },
+          {
+            "id": "wall-6-5",
+            "kind": "wall",
+            "isText": false,
+            "row": 6,
+            "col": 5,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-1",
+            "kind": "momo",
+            "isText": true,
+            "row": 1,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-2",
+            "kind": "is",
+            "isText": true,
+            "row": 1,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-3",
+            "kind": "you",
+            "isText": true,
+            "row": 1,
+            "col": 3,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-7",
+            "kind": "banner",
+            "isText": true,
+            "row": 1,
+            "col": 7,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-8",
+            "kind": "is",
+            "isText": true,
+            "row": 1,
+            "col": 8,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-9",
+            "kind": "win",
+            "isText": true,
+            "row": 1,
+            "col": 9,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-1",
+            "kind": "stone",
+            "isText": true,
+            "row": 7,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-2",
+            "kind": "is",
+            "isText": true,
+            "row": 7,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-3",
+            "kind": "push",
+            "isText": true,
+            "row": 7,
+            "col": 3,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-7",
+            "kind": "wall",
+            "isText": true,
+            "row": 7,
+            "col": 7,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-8",
+            "kind": "is",
+            "isText": true,
+            "row": 7,
+            "col": 8,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-9",
+            "kind": "stop",
+            "isText": true,
+            "row": 7,
+            "col": 9,
+            "dir": "right"
+          }
+        ],
+        "ruleset": "classic",
+        "meta": {
+          "title": "First Light",
+          "hint": "Lead Momo to the golden banner. Stones slide together when pushed."
+        }
+      },
+      "actions": [
+        "right",
+        "right",
+        "right",
+        "right",
+        "right",
+        "up",
+        "right"
+      ]
+    },
+    {
+      "level": {
+        "id": "lesson-2",
+        "grid": [
+          "###########",
+          "#...###...#",
+          "##.#.##..##",
+          "#........##",
+          "#.........#",
+          "##....#...#",
+          "#.....#...#",
+          "##..##...##",
+          "###########"
+        ],
+        "entities": [
+          {
+            "id": "wall-3-4",
+            "kind": "wall",
+            "isText": false,
+            "row": 3,
+            "col": 4,
+            "dir": "right"
+          },
+          {
+            "id": "momo-4-3",
+            "kind": "momo",
+            "isText": false,
+            "row": 4,
+            "col": 3,
+            "dir": "right"
+          },
+          {
+            "id": "wall-5-4",
+            "kind": "wall",
+            "isText": false,
+            "row": 5,
+            "col": 4,
+            "dir": "right"
+          },
+          {
+            "id": "banner-5-8",
+            "kind": "banner",
+            "isText": false,
+            "row": 5,
+            "col": 8,
+            "dir": "right"
+          },
+          {
+            "id": "wall-6-4",
+            "kind": "wall",
+            "isText": false,
+            "row": 6,
+            "col": 4,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-1",
+            "kind": "momo",
+            "isText": true,
+            "row": 1,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-2",
+            "kind": "is",
+            "isText": true,
+            "row": 1,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-3",
+            "kind": "you",
+            "isText": true,
+            "row": 1,
+            "col": 3,
+            "dir": "right"
+          },
+          {
+            "id": "word-2-8",
+            "kind": "banner",
+            "isText": true,
+            "row": 2,
+            "col": 8,
+            "dir": "right"
+          },
+          {
+            "id": "word-3-8",
+            "kind": "is",
+            "isText": true,
+            "row": 3,
+            "col": 8,
+            "dir": "right"
+          },
+          {
+            "id": "word-4-7",
+            "kind": "win",
+            "isText": true,
+            "row": 4,
+            "col": 7,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-6",
+            "kind": "wall",
+            "isText": true,
+            "row": 7,
+            "col": 6,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-7",
+            "kind": "is",
+            "isText": true,
+            "row": 7,
+            "col": 7,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-8",
+            "kind": "stop",
+            "isText": true,
+            "row": 7,
+            "col": 8,
+            "dir": "right"
+          }
+        ],
+        "ruleset": "classic",
+        "meta": {
+          "title": "Loose Letters",
+          "hint": "A missing word can be pushed back into a sentence. Read down as well as across."
+        }
+      },
+      "actions": [
+        "right",
+        "right",
+        "right",
+        "right",
+        "down",
+        "right"
+      ]
+    },
+    {
+      "level": {
+        "id": "lesson-3",
+        "grid": [
+          "...####...#",
+          "#...###...#",
+          "##..###...#",
+          "#....###.##",
+          "#........##",
+          "#...####..#",
+          "#...#...###",
+          "###########",
+          ".....#....."
+        ],
+        "entities": [
+          {
+            "id": "banner-2-8",
+            "kind": "banner",
+            "isText": false,
+            "row": 2,
+            "col": 8,
+            "dir": "right"
+          },
+          {
+            "id": "key-4-3",
+            "kind": "key",
+            "isText": false,
+            "row": 4,
+            "col": 3,
+            "dir": "right"
+          },
+          {
+            "id": "gate-4-6",
+            "kind": "gate",
+            "isText": false,
+            "row": 4,
+            "col": 6,
+            "dir": "right"
+          },
+          {
+            "id": "momo-6-2",
+            "kind": "momo",
+            "isText": false,
+            "row": 6,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-0",
+            "kind": "momo",
+            "isText": true,
+            "row": 0,
+            "col": 0,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-1",
+            "kind": "is",
+            "isText": true,
+            "row": 0,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-2",
+            "kind": "you",
+            "isText": true,
+            "row": 0,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-7",
+            "kind": "banner",
+            "isText": true,
+            "row": 0,
+            "col": 7,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-8",
+            "kind": "is",
+            "isText": true,
+            "row": 0,
+            "col": 8,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-9",
+            "kind": "win",
+            "isText": true,
+            "row": 0,
+            "col": 9,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-0",
+            "kind": "key",
+            "isText": true,
+            "row": 8,
+            "col": 0,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-1",
+            "kind": "is",
+            "isText": true,
+            "row": 8,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-2",
+            "kind": "push",
+            "isText": true,
+            "row": 8,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-3",
+            "kind": "and",
+            "isText": true,
+            "row": 8,
+            "col": 3,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-4",
+            "kind": "open",
+            "isText": true,
+            "row": 8,
+            "col": 4,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-6",
+            "kind": "gate",
+            "isText": true,
+            "row": 8,
+            "col": 6,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-7",
+            "kind": "is",
+            "isText": true,
+            "row": 8,
+            "col": 7,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-8",
+            "kind": "shut",
+            "isText": true,
+            "row": 8,
+            "col": 8,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-9",
+            "kind": "and",
+            "isText": true,
+            "row": 8,
+            "col": 9,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-10",
+            "kind": "stop",
+            "isText": true,
+            "row": 8,
+            "col": 10,
+            "dir": "right"
+          }
+        ],
+        "ruleset": "classic",
+        "meta": {
+          "title": "Turn the Key",
+          "hint": "Push the key into the gate. Both will vanish. Undo with Z if the key gets stuck."
+        }
+      },
+      "actions": [
+        "up",
+        "up",
+        "right",
+        "right",
+        "right",
+        "right",
+        "right",
+        "right",
+        "up",
+        "up"
+      ]
+    },
+    {
+      "level": {
+        "id": "lab-1",
+        "grid": [
+          "...###...##",
+          "...########",
+          "##..##.####",
+          "#...##...##",
+          "#........##",
+          "##...#.#..#",
+          "##..##.#.##",
+          "#.....#####",
+          "#...#######"
+        ],
+        "entities": [
+          {
+            "id": "stone-4-3",
+            "kind": "stone",
+            "isText": false,
+            "row": 4,
+            "col": 3,
+            "dir": "right"
+          },
+          {
+            "id": "pool-4-6",
+            "kind": "pool",
+            "isText": false,
+            "row": 4,
+            "col": 6,
+            "dir": "right"
+          },
+          {
+            "id": "momo-6-2",
+            "kind": "momo",
+            "isText": false,
+            "row": 6,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-0",
+            "kind": "momo",
+            "isText": true,
+            "row": 0,
+            "col": 0,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-1",
+            "kind": "is",
+            "isText": true,
+            "row": 0,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-2",
+            "kind": "you",
+            "isText": true,
+            "row": 0,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-6",
+            "kind": "stone",
+            "isText": true,
+            "row": 0,
+            "col": 6,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-7",
+            "kind": "is",
+            "isText": true,
+            "row": 0,
+            "col": 7,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-8",
+            "kind": "push",
+            "isText": true,
+            "row": 0,
+            "col": 8,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-0",
+            "kind": "pool",
+            "isText": true,
+            "row": 1,
+            "col": 0,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-1",
+            "kind": "is",
+            "isText": true,
+            "row": 1,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-2",
+            "kind": "sink",
+            "isText": true,
+            "row": 1,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-1",
+            "kind": "stone",
+            "isText": true,
+            "row": 7,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-2",
+            "kind": "on",
+            "isText": true,
+            "row": 7,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-3",
+            "kind": "pool",
+            "isText": true,
+            "row": 7,
+            "col": 3,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-4",
+            "kind": "has",
+            "isText": true,
+            "row": 7,
+            "col": 4,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-5",
+            "kind": "key",
+            "isText": true,
+            "row": 7,
+            "col": 5,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-1",
+            "kind": "key",
+            "isText": true,
+            "row": 8,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-2",
+            "kind": "is",
+            "isText": true,
+            "row": 8,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-3",
+            "kind": "win",
+            "isText": true,
+            "row": 8,
+            "col": 3,
+            "dir": "right"
+          }
+        ],
+        "ruleset": "classic",
+        "meta": {
+          "title": "The Deep Well",
+          "hint": "Only a stone above water holds a key. Feed the well without stepping in."
+        }
+      },
+      "actions": [
+        "up",
+        "up",
+        "right",
+        "right",
+        "right",
+        "right"
+      ]
+    },
+    {
+      "level": {
+        "id": "lab-2",
+        "grid": [
+          "...#####...",
+          "...########",
+          "#...##....#",
+          "#.##.##.###",
+          "#....##...#",
+          "#..###..###",
+          "##..##..###",
+          ".....######",
+          "#####.....#"
+        ],
+        "entities": [
+          {
+            "id": "pool-2-3",
+            "kind": "pool",
+            "isText": false,
+            "row": 2,
+            "col": 3,
+            "dir": "right"
+          },
+          {
+            "id": "banner-2-8",
+            "kind": "banner",
+            "isText": false,
+            "row": 2,
+            "col": 8,
+            "dir": "right"
+          },
+          {
+            "id": "momo-4-4",
+            "kind": "momo",
+            "isText": false,
+            "row": 4,
+            "col": 4,
+            "dir": "right"
+          },
+          {
+            "id": "gate-4-7",
+            "kind": "gate",
+            "isText": false,
+            "row": 4,
+            "col": 7,
+            "dir": "right"
+          },
+          {
+            "id": "key-4-8",
+            "kind": "key",
+            "isText": false,
+            "row": 4,
+            "col": 8,
+            "dir": "right"
+          },
+          {
+            "id": "pool-6-6",
+            "kind": "pool",
+            "isText": false,
+            "row": 6,
+            "col": 6,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-0",
+            "kind": "momo",
+            "isText": true,
+            "row": 0,
+            "col": 0,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-1",
+            "kind": "is",
+            "isText": true,
+            "row": 0,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-2",
+            "kind": "you",
+            "isText": true,
+            "row": 0,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-8",
+            "kind": "banner",
+            "isText": true,
+            "row": 0,
+            "col": 8,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-9",
+            "kind": "is",
+            "isText": true,
+            "row": 0,
+            "col": 9,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-10",
+            "kind": "win",
+            "isText": true,
+            "row": 0,
+            "col": 10,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-0",
+            "kind": "pool",
+            "isText": true,
+            "row": 1,
+            "col": 0,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-1",
+            "kind": "is",
+            "isText": true,
+            "row": 1,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-2",
+            "kind": "tele",
+            "isText": true,
+            "row": 1,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-0",
+            "kind": "gate",
+            "isText": true,
+            "row": 7,
+            "col": 0,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-1",
+            "kind": "is",
+            "isText": true,
+            "row": 7,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-2",
+            "kind": "shut",
+            "isText": true,
+            "row": 7,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-3",
+            "kind": "and",
+            "isText": true,
+            "row": 7,
+            "col": 3,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-4",
+            "kind": "stop",
+            "isText": true,
+            "row": 7,
+            "col": 4,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-5",
+            "kind": "key",
+            "isText": true,
+            "row": 8,
+            "col": 5,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-6",
+            "kind": "is",
+            "isText": true,
+            "row": 8,
+            "col": 6,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-7",
+            "kind": "move",
+            "isText": true,
+            "row": 8,
+            "col": 7,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-8",
+            "kind": "and",
+            "isText": true,
+            "row": 8,
+            "col": 8,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-9",
+            "kind": "open",
+            "isText": true,
+            "row": 8,
+            "col": 9,
+            "dir": "right"
+          }
+        ],
+        "ruleset": "classic",
+        "meta": {
+          "title": "Clockwork Lock",
+          "hint": "The key moves on its own. Cross the pools and let the key open your way."
+        }
+      },
+      "actions": [
+        "left",
+        "left",
+        "left",
+        "up",
+        "up",
+        "right",
+        "right",
+        "right",
+        "up",
+        "up",
+        "up",
+        "up",
+        "right"
+      ]
+    },
+    {
+      "level": {
+        "id": "season_1",
+        "grid": [
+          "...#####...",
+          ".....#...#.",
+          "#..###.....",
+          "#..###.##.#",
+          "#.......#.#",
+          "##..#..##.#",
+          "#########.#",
+          ".....#.....",
+          ".....######"
+        ],
+        "entities": [
+          {
+            "id": "momo-2-1",
+            "kind": "momo",
+            "isText": false,
+            "row": 2,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "gate-3-6",
+            "kind": "gate",
+            "isText": false,
+            "row": 3,
+            "col": 6,
+            "dir": "right"
+          },
+          {
+            "id": "stone-4-3",
+            "kind": "stone",
+            "isText": false,
+            "row": 4,
+            "col": 3,
+            "dir": "right"
+          },
+          {
+            "id": "ember-4-5",
+            "kind": "ember",
+            "isText": false,
+            "row": 4,
+            "col": 5,
+            "dir": "right"
+          },
+          {
+            "id": "banner-6-9",
+            "kind": "banner",
+            "isText": false,
+            "row": 6,
+            "col": 9,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-0",
+            "kind": "momo",
+            "isText": true,
+            "row": 0,
+            "col": 0,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-1",
+            "kind": "is",
+            "isText": true,
+            "row": 0,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-2",
+            "kind": "you",
+            "isText": true,
+            "row": 0,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-8",
+            "kind": "banner",
+            "isText": true,
+            "row": 0,
+            "col": 8,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-9",
+            "kind": "is",
+            "isText": true,
+            "row": 0,
+            "col": 9,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-10",
+            "kind": "win",
+            "isText": true,
+            "row": 1,
+            "col": 10,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-0",
+            "kind": "stone",
+            "isText": true,
+            "row": 1,
+            "col": 0,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-1",
+            "kind": "is",
+            "isText": true,
+            "row": 1,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-2",
+            "kind": "push",
+            "isText": true,
+            "row": 1,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-3",
+            "kind": "and",
+            "isText": true,
+            "row": 1,
+            "col": 3,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-4",
+            "kind": "melt",
+            "isText": true,
+            "row": 1,
+            "col": 4,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-6",
+            "kind": "ember",
+            "isText": true,
+            "row": 1,
+            "col": 6,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-7",
+            "kind": "is",
+            "isText": true,
+            "row": 1,
+            "col": 7,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-8",
+            "kind": "hot",
+            "isText": true,
+            "row": 1,
+            "col": 8,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-0",
+            "kind": "key",
+            "isText": true,
+            "row": 7,
+            "col": 0,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-1",
+            "kind": "is",
+            "isText": true,
+            "row": 7,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-2",
+            "kind": "push",
+            "isText": true,
+            "row": 7,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-3",
+            "kind": "and",
+            "isText": true,
+            "row": 7,
+            "col": 3,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-4",
+            "kind": "open",
+            "isText": true,
+            "row": 7,
+            "col": 4,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-6",
+            "kind": "gate",
+            "isText": true,
+            "row": 7,
+            "col": 6,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-7",
+            "kind": "is",
+            "isText": true,
+            "row": 7,
+            "col": 7,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-8",
+            "kind": "stop",
+            "isText": true,
+            "row": 7,
+            "col": 8,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-9",
+            "kind": "and",
+            "isText": true,
+            "row": 7,
+            "col": 9,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-10",
+            "kind": "shut",
+            "isText": true,
+            "row": 7,
+            "col": 10,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-0",
+            "kind": "stone",
+            "isText": true,
+            "row": 8,
+            "col": 0,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-1",
+            "kind": "on",
+            "isText": true,
+            "row": 8,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-2",
+            "kind": "ember",
+            "isText": true,
+            "row": 8,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-3",
+            "kind": "has",
+            "isText": true,
+            "row": 8,
+            "col": 3,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-4",
+            "kind": "key",
+            "isText": true,
+            "row": 8,
+            "col": 4,
+            "dir": "right"
+          }
+        ],
+        "ruleset": "season",
+        "meta": {
+          "title": "Ember Foundry",
+          "hint": "A stone remembers its shape. Push it through the fire, then finish the last sentence."
+        }
+      },
+      "actions": [
+        "right",
+        "down",
+        "down",
+        "right",
+        "right",
+        "right",
+        "down",
+        "right",
+        "up",
+        "up",
+        "up",
+        "right",
+        "right",
+        "right",
+        "right",
+        "up",
+        "down",
+        "left",
+        "down",
+        "down",
+        "down",
+        "down"
+      ]
+    },
+    {
+      "level": {
+        "id": "season_2",
+        "grid": [
+          "...####...#",
+          "...#.....##",
+          "#..#.#.....",
+          "#.#..#..##.",
+          "#.#.##.###.",
+          "#...##.##..",
+          "#...##.###.",
+          "......#...#",
+          "#...#######"
+        ],
+        "entities": [
+          {
+            "id": "pool-2-4",
+            "kind": "pool",
+            "isText": false,
+            "row": 2,
+            "col": 4,
+            "dir": "right"
+          },
+          {
+            "id": "stone-2-8",
+            "kind": "stone",
+            "isText": false,
+            "row": 2,
+            "col": 8,
+            "dir": "right"
+          },
+          {
+            "id": "ember-2-9",
+            "kind": "ember",
+            "isText": false,
+            "row": 2,
+            "col": 9,
+            "dir": "right"
+          },
+          {
+            "id": "momo-3-1",
+            "kind": "momo",
+            "isText": false,
+            "row": 3,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "ember-3-3",
+            "kind": "ember",
+            "isText": false,
+            "row": 3,
+            "col": 3,
+            "dir": "right"
+          },
+          {
+            "id": "stone-5-3",
+            "kind": "stone",
+            "isText": false,
+            "row": 5,
+            "col": 3,
+            "dir": "right"
+          },
+          {
+            "id": "pool-6-6",
+            "kind": "pool",
+            "isText": false,
+            "row": 6,
+            "col": 6,
+            "dir": "right"
+          },
+          {
+            "id": "banner-6-10",
+            "kind": "banner",
+            "isText": false,
+            "row": 6,
+            "col": 10,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-0",
+            "kind": "momo",
+            "isText": true,
+            "row": 0,
+            "col": 0,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-1",
+            "kind": "is",
+            "isText": true,
+            "row": 0,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-2",
+            "kind": "you",
+            "isText": true,
+            "row": 0,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-7",
+            "kind": "banner",
+            "isText": true,
+            "row": 0,
+            "col": 7,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-8",
+            "kind": "is",
+            "isText": true,
+            "row": 0,
+            "col": 8,
+            "dir": "right"
+          },
+          {
+            "id": "word-0-9",
+            "kind": "win",
+            "isText": true,
+            "row": 0,
+            "col": 9,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-0",
+            "kind": "stone",
+            "isText": true,
+            "row": 1,
+            "col": 0,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-1",
+            "kind": "is",
+            "isText": true,
+            "row": 1,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-2",
+            "kind": "push",
+            "isText": true,
+            "row": 1,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-4",
+            "kind": "momo",
+            "isText": true,
+            "row": 1,
+            "col": 4,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-5",
+            "kind": "on",
+            "isText": true,
+            "row": 1,
+            "col": 5,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-6",
+            "kind": "stone",
+            "isText": true,
+            "row": 1,
+            "col": 6,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-7",
+            "kind": "is",
+            "isText": true,
+            "row": 1,
+            "col": 7,
+            "dir": "right"
+          },
+          {
+            "id": "word-1-8",
+            "kind": "float",
+            "isText": true,
+            "row": 1,
+            "col": 8,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-0",
+            "kind": "stone",
+            "isText": true,
+            "row": 7,
+            "col": 0,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-1",
+            "kind": "on",
+            "isText": true,
+            "row": 7,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-2",
+            "kind": "ember",
+            "isText": true,
+            "row": 7,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-3",
+            "kind": "is",
+            "isText": true,
+            "row": 7,
+            "col": 3,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-4",
+            "kind": "not",
+            "isText": true,
+            "row": 7,
+            "col": 4,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-5",
+            "kind": "push",
+            "isText": true,
+            "row": 7,
+            "col": 5,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-7",
+            "kind": "pool",
+            "isText": true,
+            "row": 7,
+            "col": 7,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-8",
+            "kind": "is",
+            "isText": true,
+            "row": 7,
+            "col": 8,
+            "dir": "right"
+          },
+          {
+            "id": "word-7-9",
+            "kind": "tele",
+            "isText": true,
+            "row": 7,
+            "col": 9,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-1",
+            "kind": "ember",
+            "isText": true,
+            "row": 8,
+            "col": 1,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-2",
+            "kind": "is",
+            "isText": true,
+            "row": 8,
+            "col": 2,
+            "dir": "right"
+          },
+          {
+            "id": "word-8-3",
+            "kind": "defeat",
+            "isText": true,
+            "row": 8,
+            "col": 3,
+            "dir": "right"
+          }
+        ],
+        "ruleset": "season",
+        "meta": {
+          "title": "The Sky Ferry",
+          "hint": "Give the flame a stepping stone. Step off the second pool before it sends you back."
+        }
+      },
+      "actions": [
+        "down",
+        "down",
+        "right",
+        "down",
+        "right",
+        "up",
+        "up",
+        "up",
+        "right",
+        "up",
+        "up",
+        "up",
+        "up",
+        "right",
+        "up",
+        "right",
+        "right",
+        "right",
+        "down",
+        "down",
+        "down",
+        "down"
+      ]
+    }
+  ]
+}

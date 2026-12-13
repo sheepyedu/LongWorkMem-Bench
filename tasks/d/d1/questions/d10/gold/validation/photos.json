@@ -1,0 +1,234 @@
+{
+  "previews/view-00.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 16,
+    "sha256": "a418774ab705df76bb77b574eeed342e95ec2c435c4538c022c4a83518fa809e"
+  },
+  "previews/view-01.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 16,
+    "sha256": "ec5dcf6f5f1552568793ed48e48c71d83fc26c9d55b4e5770280ece023ec0204"
+  },
+  "previews/view-02.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 16,
+    "sha256": "cc404c76c940ed6d20dddd83ddbb5fd1f361c3a7ad21f41d64ac3509f7c190e6"
+  },
+  "previews/view-03.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 16,
+    "sha256": "922490e5b492fb5fec408774c7faf472d639d451e1c78acf41345448ef1ae088"
+  },
+  "previews/view-04.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 16,
+    "sha256": "28938046da1ecb1f1bad01a0c389e76ae84bf4119917cd1e656e9e31b55278fe"
+  },
+  "previews/view-05.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 16,
+    "sha256": "9fee1202f74115ebe17a04484b7a53aa5718cd9edf819c346292655d3fdd9049"
+  },
+  "previews/view-06.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 16,
+    "sha256": "25fe525be8741e7c64035e15c1c2c6b67119295f12db22ba21c1f0d902cdc23f"
+  },
+  "previews/view-07.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 16,
+    "sha256": "8eccc790dafa1bc32db2dddac29ff6224ad49238a17433e2816c201cb32810e7"
+  },
+  "gallery/hero.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 72,
+    "sha256": "005b58d02c9bdcf4981d7e3350fe0a2a3d59cbf9d5a092881ae509526cdf832c"
+  },
+  "gallery/front.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 72,
+    "sha256": "1cf2733d9270465355d32d9b61aba60ca4df6abd32de5c7c8b3133ad644914fe"
+  },
+  "gallery/plan.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 72,
+    "sha256": "27225b027fd6726711d5f92fbb17291fb399b5574f97148d111766eef9380868"
+  },
+  "gallery/arcade.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 72,
+    "sha256": "1c37be20413823be886f37fad678bb6bbfd0f529234b2530c45fc841487ae62c"
+  },
+  "gallery/reverse.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 72,
+    "sha256": "5c995e21f2ca5352ac66c2775b1c594535657fd5188c11532f9a11261cd42522"
+  },
+  "gallery/dusk.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 72,
+    "sha256": "1e249636a3b9a30033566ee64314aa190d7ecd61fce5003f5f714021d53b8995"
+  },
+  "gallery/service.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 72,
+    "sha256": "c5bd276983bfb534821b6eb58a5a732d367e35155bef79aa127a51bc0b98f2e3"
+  },
+  "gallery/glb-lineup.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "reimport",
+    "resolution": 1024,
+    "samples": 72,
+    "sha256": "afdb2fb3a197853dfc9315595d240cadfce1e83e2826539734be2a6f22233dda"
+  },
+  "gallery/glb-back.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "reimport",
+    "resolution": 1024,
+    "samples": 72,
+    "sha256": "db603892438d69842dfa0899b4709ea13720b686b6e9cedb8ed8f27049da5841"
+  },
+  "gallery/cat-01.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 72,
+    "sha256": "c545782176e019aeec25fd0dc5fbac7009e8696ae79cbb2f63a695cec347e381"
+  },
+  "gallery/cat-02.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 72,
+    "sha256": "5f7e6d2a0514e9116c215b0b8180ceb29877a5f4cb05f9db117227980749c3ff"
+  },
+  "gallery/cat-03.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 72,
+    "sha256": "d6df75e5fa17dfa2f974979d4ef36bcca25ac43cd89f2c4654378d68326d110b"
+  },
+  "gallery/cat-04.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 72,
+    "sha256": "9e89c94fe2eccb35c0682f8ea2ef2eb7173acbb66b9a60b6d648bf1a0080b5ee"
+  },
+  "gallery/cat-05.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 72,
+    "sha256": "15aa9cf375b3d76a97ecb4f0695e3fb739a76ae47a778adfe58ffc8668845ca5"
+  },
+  "gallery/cat-06.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 72,
+    "sha256": "c57b42620161a6931c16c87316cf4766196e8d3f87b17f84e17345ac78b4e795"
+  },
+  "gallery/cat-07.png": {
+    "variant": "A",
+    "window": 10,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 72,
+    "sha256": "2a5b27cba25b84398b7b9be5a30fe7fea72ffc6f90054a1e2c7440ebe6b1d136"
+  },
+  "gallery/opening.png": {
+    "variant": "A",
+    "window": 4,
+    "source": "history",
+    "resolution": 1024,
+    "samples": 72,
+    "sha256": "24ad06479e4c7a753829ff619dab3a05186e03bd4cf67294df897a69d088d701"
+  },
+  "gallery/before.png": {
+    "variant": "A",
+    "window": 7,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 72,
+    "sha256": "430e55e3e064c8955986ed97756b084b5eecd57e5974a3390a6cdde6da10b847"
+  },
+  "gallery/after.png": {
+    "variant": "A",
+    "window": 8,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 72,
+    "sha256": "3146239fc64ebc850119c5a557d9f336a2ef0cec74b7772756ff7368d1d5a2e1"
+  },
+  "gallery/detail.png": {
+    "variant": "A",
+    "window": 8,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 72,
+    "sha256": "682e9de79994664d44e40cc1d09d2ffb99c99dff36f0cbdd46a0fa3537f33f25"
+  },
+  "gallery/maine.png": {
+    "variant": "B",
+    "window": 8,
+    "source": "scene",
+    "resolution": 1024,
+    "samples": 72,
+    "sha256": "5fc6ab4053286dec21a37dc681b5e420a0574bad6e90bc7a71ebcb0691c42ddc"
+  }
+}

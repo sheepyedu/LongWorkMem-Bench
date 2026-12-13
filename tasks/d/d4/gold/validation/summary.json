@@ -1,0 +1,124 @@
+{
+  "archive": "sha256:bada36cdd02138b6e3331270bc4ab586480da59a934906bed94cbdbe4e3a4293",
+  "builder": "e74bf90ece89365dbb308cefb7cb7b00bbaa5016",
+  "controls": {
+    "all-independent-materials": {
+      "checks": "sha256:c1b193b3b73e29951af6e45c2d6fa3f1fad8f4cdf9edb293e0a8b782fc358d92",
+      "failed": [
+        "D12-SHARED-MASTER-GRAPH"
+      ],
+      "total": 88
+    },
+    "blank": {
+      "checks": "sha256:5e942da007dfb866a69b2caccc5556abf891e64e9e0a9fd04b39adbcb6ee2991",
+      "failed": [
+        "D12-FIG-SEAT",
+        "D12-FIG-CONTACT",
+        "D12-FIG-PROPORTION-PROP",
+        "D12-FIG-TOPO-UV",
+        "D12-FIG-SEAT",
+        "D12-FIG-CONTACT",
+        "D12-FIG-PROPORTION-PROP",
+        "D12-FIG-TOPO-UV",
+        "D12-FIG-SEAT",
+        "D12-FIG-CONTACT",
+        "D12-FIG-PROPORTION-PROP",
+        "D12-FIG-TOPO-UV",
+        "D12-FIG-SEAT",
+        "D12-FIG-CONTACT",
+        "D12-FIG-PROPORTION-PROP",
+        "D12-FIG-TOPO-UV",
+        "D12-FIG-SEAT",
+        "D12-FIG-CONTACT",
+        "D12-FIG-PROPORTION-PROP",
+        "D12-FIG-TOPO-UV",
+        "D12-FIG-SEAT",
+        "D12-FIG-CONTACT",
+        "D12-FIG-PROPORTION-PROP",
+        "D12-FIG-TOPO-UV",
+        "D12-SHARED-MASTER-GRAPH",
+        "D12-BATCH-GLAZE-UPDATE",
+        "D12-PROTECT-EXEMPT-MATTE",
+        "D12-PROTECT-HIDDEN-FINISH",
+        "D12-SCOPED-RING-ROLLBACK",
+        "D12-EXEMPT-HEAD-YAW",
+        "D12-PROTECT-UNTARGETED",
+        "D12-STUDIO-PREVIEWS",
+        "D12-ARCHIVE-REOPEN",
+        "D12-ARCHIVE-INTEGRITY",
+        "D12-GLB-CATALOG"
+      ],
+      "total": 0
+    },
+    "case-leaked-in-glb": {
+      "checks": "sha256:98c538b666364d28be8bec482dfbd326023af88974538f44b75e05c27f10c66c",
+      "failed": [
+        "D12-GLB-CATALOG"
+      ],
+      "total": 94
+    },
+    "full-ring-rollback": {
+      "checks": "sha256:ad3fdec3c573e868de6fe58da6d78ab759d21c3889f16bc1942141b9a1c6e4a0",
+      "failed": [
+        "D12-SCOPED-RING-ROLLBACK"
+      ],
+      "total": 92
+    },
+    "reference": {
+      "checks": "sha256:4960dd22fc3af5acf91f66798fb0247a5434a70970a28162df4c755a27dc9c9d",
+      "failed": [],
+      "total": 100
+    },
+    "shared-material-leak": {
+      "checks": "sha256:8e999db62e0c7edc4366021c773bf82d8c6cf07d3922c74e762df9386313d17f",
+      "failed": [
+        "D12-PROTECT-EXEMPT-MATTE"
+      ],
+      "total": 95
+    }
+  },
+  "dimensions": {
+    "datablock_architecture": 12.0,
+    "geometry_and_editability": 30.0,
+    "history": 10.0,
+    "interchange": 6.0,
+    "protected_exhibits": 14.0,
+    "targeted_revision": 24.0,
+    "visual_delivery": 4.0
+  },
+  "edition": "Petit Four",
+  "host_container_delta": 0.0,
+  "identical_rgba": 6,
+  "image": "sha256:c1fd5273507623c836652662d9c3e3396fc9a30ea66c0a4dd8ccd9d5890c2bdb",
+  "isolated_turn": {
+    "long": 30.0,
+    "same_evidence": true,
+    "short": 30.0,
+    "window": 8
+  },
+  "material_version": "blindbox-family-en/2",
+  "memory": {
+    "collateral_regression_rate": 0.0,
+    "historical_replay_rate": 1.0,
+    "retention_auc": 1.0,
+    "retention_rate": 1.0,
+    "targeted_update_rate": 1.0
+  },
+  "passed": 73,
+  "scoring_version": "blindbox-family-score/3",
+  "seed": 17217,
+  "total": 100.0,
+  "weighted": 35,
+  "windows": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ]
+}

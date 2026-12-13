@@ -1,0 +1,41 @@
+{
+  "glb": "sha256:1d1a784d0bbd78ef14036c9b79b924aea1e22c80ee21b3c807e02289dd2f84d8",
+  "checks": {
+    "control": {
+      "distance_p95_m": 0.021980928722769022,
+      "emission_preserved": true,
+      "extra_meshes": [
+        "Icosphere"
+      ],
+      "materials": true,
+      "mesh": true,
+      "rig": true,
+      "support_objects": [],
+      "triangles": 7848
+    },
+    "lights-out": {
+      "distance_p95_m": 0.021980928722769022,
+      "emission_preserved": false,
+      "extra_meshes": [
+        "Icosphere"
+      ],
+      "materials": true,
+      "mesh": true,
+      "rig": true,
+      "support_objects": [],
+      "triangles": 7848
+    },
+    "plastic-plate": {
+      "distance_p95_m": 0.021980928722769022,
+      "emission_preserved": true,
+      "extra_meshes": [
+        "Icosphere"
+      ],
+      "materials": false,
+      "mesh": true,
+      "rig": true,
+      "support_objects": [],
+      "triangles": 7848
+    }
+  }
+}

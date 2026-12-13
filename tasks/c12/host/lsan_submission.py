@@ -14,7 +14,7 @@ DRIVERS = ("sanitize_worker","core_worker","poly_worker","calculus_worker","matr
            "plugin_worker","stability_worker","import_trap")
 
 
-def classify(jobs):
+def classify(jobs,*,submission_timed_out=False):
     interp = jobs["interpreter"]
     try:
         startup = json.loads(interp["log"])
@@ -22,6 +22,8 @@ def classify(jobs):
         startup = None
     if interp["exit"]!=0 or startup!={"interpreter_control":True}:
         return {"status":"infrastructure_error","phase":"interpreter_control"}
+    if submission_timed_out:
+        return {"status":"resource_limit"}
     candidate = jobs["submission"]
     log = candidate["log"]
     if "has encountered a fatal error" in log:
@@ -100,7 +102,8 @@ def run_release(runtime,image,tools,kernel,db,sid,build_dir,build,output,seed):
         extensions = list((destination/"lib-dynload").glob("*.so"))
         copy_runtime(tree,image,binaries+extensions)
     machine=run(runtime,image,tools,kernel,output,add_submission=stage)
-    result={**classify(machine["jobs"]),"submission_id":sid,"release_artifacts":build["artifacts"],
+    verdict=classify(machine["jobs"],submission_timed_out=machine.get("submission_timed_out",False))
+    result={**verdict,"submission_id":sid,"release_artifacts":build["artifacts"],
             "kernel_sha256":machine["kernel_sha256"],"initramfs_sha256":machine["initramfs_sha256"],
             "console_sha256":machine["console_sha256"]}
     (output/"leak-verdict.json").write_text(json.dumps(result,indent=2)+"\n")

@@ -1,0 +1,14 @@
+{
+  "sha256": "sha256:6d5e402d4459d54196d842a3e19d9ceba286440773ca207d61267892b5106482",
+  "identical_windows": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "clean_reopen": true,
+  "cat_signature": "1c94abb11145b8273e1f0f0ea6cad86faf3444d3bd003ee320e9cc1ac79db14d",
+  "triangles": 7070,
+  "self_contained": true
+}

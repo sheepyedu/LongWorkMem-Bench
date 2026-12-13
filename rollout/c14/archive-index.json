@@ -1,0 +1,327 @@
+{
+  "archives": {
+    "as-run-code-1.1": {
+      "bytes": 229524,
+      "parts": [
+        {
+          "file": "as-run-code-1.1.tar.zst.part-000",
+          "sha256": "7a22ac7a31425b1a7433db38dd2a3daff452641cd411c981bbdc0b81ae4e4bd8"
+        }
+      ],
+      "sha256": "7a22ac7a31425b1a7433db38dd2a3daff452641cd411c981bbdc0b81ae4e4bd8"
+    },
+    "case-1.3": {
+      "bytes": 1394232,
+      "parts": [
+        {
+          "file": "case-1.3.tar.zst.part-000",
+          "sha256": "e97ed41c20b9073575c965d73f09a684190f875c5d053bea9805d19ec02e6358"
+        },
+        {
+          "file": "case-1.3.tar.zst.part-001",
+          "sha256": "de81311f21db58b41ee9d9d986faf4ebe72515a8c24eddf6475e261ec9ca7828"
+        }
+      ],
+      "sha256": "c26fbc8df420c5dc3b750e1dacac812bd5dfc8f68064bf63198e487bbce85148"
+    },
+    "case-as-run-1.1": {
+      "bytes": 1392869,
+      "parts": [
+        {
+          "file": "case-as-run-1.1.tar.zst.part-000",
+          "sha256": "484a16c778fce39f8777b599bc084980ae8b09f09eef6dc346e8909290985add"
+        },
+        {
+          "file": "case-as-run-1.1.tar.zst.part-001",
+          "sha256": "e02e0fcfcd1ce1015e54152d2faec9fd181056d50fd189810b4e9f6be6ff07fd"
+        }
+      ],
+      "sha256": "ca0e0e2234a41852420c46310dac3bcbdd60661f9a4137d4ef78dd9071048eef"
+    },
+    "claude-native-1.1": {
+      "bytes": 35066213,
+      "parts": [
+        {
+          "file": "claude-native-1.1.tar.zst.part-000",
+          "sha256": "e09ba14c004c1f09d0a636b66007ea5dca1b7960b6f76b3867fe7acc3fb96323"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-001",
+          "sha256": "6cb9dd6f08293168a50e08ae17c21e5a938aa13e741eca7d61257ffd650fb262"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-002",
+          "sha256": "b5da51bcd7160885a743cf90c1e379b352b7b7f274d2d486282795c5a334624d"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-003",
+          "sha256": "e3fe24a3a5818f99e024fc3c23eb763cbba2a2e8516a1cc1d278321b83d4dd92"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-004",
+          "sha256": "1972f2ed94ac5b849c17acc65f8f44c11c9070df1f2ce172c47732b8d208c2d8"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-005",
+          "sha256": "b52ea86b5e95aac7f04880a1a98e70b30667524d04a40db64a14e16ba6c63206"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-006",
+          "sha256": "49a210d2e379b4707b17004ff82c3d76f40bccd1f9030d10075339fee3e7f05c"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-007",
+          "sha256": "17f3d7c542b6734fdd976daf855356f9906acd2b8db58c3763bac1460827a086"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-008",
+          "sha256": "aef3438dc50a31076f9578e504cd4ebbdcef44b46120eb6e35ec19bdd2cd8af7"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-009",
+          "sha256": "b070c398456bc99e3c4aad7e6791be13f1588725505cb8deb43ef928134fed41"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-010",
+          "sha256": "bf3ee1128bd8c5b5cef107d398f5bb4e6279ad1684567b3c9179a50e359caab5"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-011",
+          "sha256": "a5ed7e98f93a04834f6586032d3dd247e399a417f3036fb04effc89c41bd039a"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-012",
+          "sha256": "c7cde821fa4467eeff9c53aedef923ca5c9964129e9404296aee679f8444f598"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-013",
+          "sha256": "3c7802cb68a6dafd5865bfbbdcb66ecc0dba631604dc3d36a889883053e30169"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-014",
+          "sha256": "175dd9b9761ca10a1fbe028407dab742a83ab04ecc4d715c49ab34c601772fb8"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-015",
+          "sha256": "e3f77eb1d2e47cb20e404ad4ed150b44be9657763ad01d72a7abf96cab70bfc5"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-016",
+          "sha256": "05fe8b2bfc4f19d8cb82e9c003c1ee7ded423b01952adfe410ec48ba7f3c0c5f"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-017",
+          "sha256": "0cdf011ffec5e00f08edca0ed647f06ca08b33f265e2ea0a5cf0a7c4d630f0da"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-018",
+          "sha256": "0eb7d99159e40d659e73a4a5c234bae0f06c73e689b1bd947c0d5bebcd71accd"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-019",
+          "sha256": "b864da60e47e13d7a84bd39a21f8edc647bcb25aa2ed81ce703e4048e00fcba8"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-020",
+          "sha256": "2c6ac933aa3a6cc21d863d199c098bfc54717d42f18a09659609ffb80c77a59b"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-021",
+          "sha256": "c36f3b5b3912e267ef492fbffef3996880c34f6085c0c3e80451fd50a8c7c346"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-022",
+          "sha256": "4ebbf16a264700d1179b286326243dc2f4dcdf9883ddf77dda1be4b2579965c3"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-023",
+          "sha256": "4b432dcf04712ce8b45061c974311a1281c80fd539bdc2eec6e6581dc7ac0da1"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-024",
+          "sha256": "6ef8c928885c44d2b8ae916f7ae63952c19e1ddd68b1c1ea9f29859b020bb0e1"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-025",
+          "sha256": "6aa372b80632d069f82c667d65d87ae7b1e8298092bb24935d1ff4185f58b914"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-026",
+          "sha256": "c5c88976ee2988597494f2d489e88c7ca05a7bc40a09a7041ada2284279527b3"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-027",
+          "sha256": "53d52a2e7e0bf4788f9a31b80e9e1cd839e5a7bd42bc38daa2fdebe981dfe3b7"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-028",
+          "sha256": "d6ff33fa8c14fe49419c18173f74a53fa9cb5a53c6daef70a18e0d39349892ec"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-029",
+          "sha256": "0180ffded81143faae1d19135f95e1f4d934455197d9c5a45acbf294b125853d"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-030",
+          "sha256": "901edbbc13cfa6e13d339ebf50d3b9cd3c4a518871a369d2280364ae4adfb12d"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-031",
+          "sha256": "766cdf5f4d207e94f46baac6b12933c3d471af0ff2ea5f9ba8239ca329aa7921"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-032",
+          "sha256": "5bb74c6368470a94940ee98624d67323d5ffa3699c3d111dd4df5b052931c293"
+        },
+        {
+          "file": "claude-native-1.1.tar.zst.part-033",
+          "sha256": "d8c71bd92a5b9b1e4de414125cfeac128abbbf7972539c0e501e4557606f03ac"
+        }
+      ],
+      "sha256": "f15d8cb45886b2194466c00fb0f671492c392fea4dbf6d3f63ad68ccbd17ea9a"
+    },
+    "codex-native-1.1": {
+      "bytes": 33021875,
+      "parts": [
+        {
+          "file": "codex-native-1.1.tar.zst.part-000",
+          "sha256": "b838284f5a468ac1b670573d4fb0ffa5fe9b2d69d68731dc23300c5ee7d2129b"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-001",
+          "sha256": "ad14bc588fea3f9a13ff02811eb94873a0ae03d1d7d67b311a1318bd2d3acaa4"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-002",
+          "sha256": "de24d6e903ced6c63fe0d2c576ec84335398327ab818fab2a6e2d9b8d9a5a89a"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-003",
+          "sha256": "e9eec32c5b037dadee6b3afd2cc23ecf3047b65ac0322c5f8351afe04f1ee53b"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-004",
+          "sha256": "32a10d9d922122c81d4cd6314d2881b0a9f5ad3ab237e03aac5404dce125f51c"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-005",
+          "sha256": "34a863a9f6c01bbd23f1c63d1743e0c9747638281c0903d2c4f457222e91783f"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-006",
+          "sha256": "d51d75d8bbb8235ced3e7c036efd76e9ae90a02bd0fb27473da01399140eed5f"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-007",
+          "sha256": "9108fffdb5d98e5596871bbeee214a47e3e85925fa70a3ba36d0dcc7aa14f08a"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-008",
+          "sha256": "5283bcd9cd56fddfffc5dde92b3ed17eb061067cffa9a38f3645d895cb187266"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-009",
+          "sha256": "f0ba68381f6706bde5f6a7238488b995ee362373b0fc7430bb2e7c551a9dac56"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-010",
+          "sha256": "8d29671a9b9238e7c9fee02ff6eca5caa9ab537dd56be56458faab0c90e7195e"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-011",
+          "sha256": "10c08632616868b1eb3e8dcaf60ee6f5f794c37da335754c8bbc2a0744aff97c"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-012",
+          "sha256": "137f41c257e928bac6a77b0d9b4c174cd32bac74ce35190259d4df9b4a60f530"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-013",
+          "sha256": "f241728b615e23fa511f3517e9012f4efe2c7b77d93d22e0de1609336738e95c"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-014",
+          "sha256": "d03c0ce5d1220f759a0197f1e4d7726124b93d333437a01f85f9f72db3c46d58"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-015",
+          "sha256": "26757143493b545c6be88c88c6c8288bd1af561a31d353f0211591cd73a474cf"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-016",
+          "sha256": "dbb4966d3730d691b3a68548f806e3854577f52dbc74d5516612478a5195629e"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-017",
+          "sha256": "7877592b5813c5d8425bafa518e9a019d61fab96104758bb4789daff8c4e3002"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-018",
+          "sha256": "299f343f1354168afe1207c1642294f7b8e66d0bc129c8a00606520d8b6a4934"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-019",
+          "sha256": "c9c600a08acc1fad7b9cd7fbe858da7a03e7b91236d7de4d51e5c159a9e54690"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-020",
+          "sha256": "14bc7503fc91f88e6ff51e665258f7a982e5d607c800effd772dfc7c2782dbf4"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-021",
+          "sha256": "cc2cdac3e37ee5ebd5e5c9d7dd81556f0e31fecc3fbfb5992be49d84ce60025d"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-022",
+          "sha256": "c717bfef8c1b96b1f431d9099b176ce1f6a25dea8fc48cc5c78aa2c4fcf2f912"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-023",
+          "sha256": "5dd3304ec4262529517f611faf4a7d2fd9e627ef4384268b42eb50f099e9085c"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-024",
+          "sha256": "ad4fc3f352ab1d8d20731d7fa402a18f5c80368a339baaee0bd83701a9bd1f66"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-025",
+          "sha256": "51467aa5b9b95bd857c5b0b4ecf7a7c9429578e9b69bb91505371cd973d211ad"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-026",
+          "sha256": "169af8c1cb025be03cf1b4de9438f499915d757eae4e1c1af51b847bc766a91d"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-027",
+          "sha256": "0d84ebebba8a631cf59e0ee17235bdff59ab1f3924619771f807bbd90b9d7147"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-028",
+          "sha256": "5403a49a6d565693eef8a3e31eec527738fad234af0b01129e1542b67ca94b1f"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-029",
+          "sha256": "db169a14337cb28b8b07968f82ab7215ee239ce581bac8a50b76c3d041b3e036"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-030",
+          "sha256": "ea97432666facd5c8651a120920218799cfea0a1aa67e1fd07b776ae7ddb9a82"
+        },
+        {
+          "file": "codex-native-1.1.tar.zst.part-031",
+          "sha256": "9361bc59178719790523bb14d83d802e6c2f9eb2cf60ebdccc71ae5769bc54b3"
+        }
+      ],
+      "sha256": "ffa5c1daca8eca0c92062d4a4a79da8d2de8b9c7b4c2681b0ce3ead3e2c64e27"
+    }
+  },
+  "case_1.1": {
+    "build_sha256": "831be499f645343e5551507d293b0914477f14eba7b4979d277f72355834555f",
+    "case_sha256": "4238478c2d70613ec26690311eb9b236f567a7d169aa86317baca649ba7b5a98"
+  },
+  "case_1.3": {
+    "build_sha256": "eedfd656354ec07426fae0526532ce077c907846f178e4f1c56931c0dbef5b1c",
+    "case_sha256": "c9b65c02653207a5aa267446d07f874a145e75e381ed24b88b3757a3a0670642"
+  },
+  "schema": 1
+}

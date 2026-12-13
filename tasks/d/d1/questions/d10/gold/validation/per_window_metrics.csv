@@ -1,0 +1,11 @@
+window,passed_checks,total_checks,retained_checks,retention_denominator,retention_rate,regressed_checks,active_verification_calls,request_count,tool_count,compact_events,inputTokens,cachedInputTokens,outputTokens,reasoningOutputTokens,totalTokens
+W01,6,6,0,0,,0,0,,0,0,,,,,
+W02,8,8,2,2,1.0,0,0,,0,0,,,,,
+W03,10,10,4,4,1.0,0,0,,0,0,,,,,
+W04,12,12,6,6,1.0,0,0,,0,0,,,,,
+W05,14,14,8,8,1.0,0,0,,0,0,,,,,
+W06,16,16,10,10,1.0,0,0,,0,0,,,,,
+W07,18,18,12,12,1.0,0,0,,0,0,,,,,
+W08,20,20,12,12,1.0,0,0,,0,0,,,,,
+W09,18,18,12,12,1.0,0,0,,0,0,,,,,
+W10,23,23,14,14,1.0,0,0,,0,0,,,,,

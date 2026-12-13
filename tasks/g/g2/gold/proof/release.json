@@ -1,0 +1,72 @@
+{
+  "automaticPlayback": {
+    "lesson-1": "f8b9e1d88d3101f16ace69a326875f20694ac46ce30dd1579328db9b368552d0",
+    "lesson-2": "e4930d2ebd1414e96de0b6c4b61e2acafd0038ffae809e31dbf27049106f5e03",
+    "lesson-3": "06d9196f6f6c48787b368b98f3df880b08480db73655906a5f849c994cd0a6ed",
+    "lab-1": "475dca05a15c7318ee32acf5d5fa7299541db3e70227a3c06106d684d7b22a9c",
+    "lab-2": "d7bfeff00c413fd2768ec3e92f255000d08729d0a9ec9a90ed2ecee678448f97",
+    "season_1": "0ff7e1cb50cb349de294b7c7984bccd32010aeb6601009147ec4dba4e4705a87",
+    "season_2": "55e9692b948e42aba6110a7e8b56a5a169c18162488fd8142212b60a7971505c"
+  },
+  "watchSeconds": 53.02,
+  "saveTurn": 6,
+  "saveContinuation": "won",
+  "cycles": 120,
+  "rooms": 840,
+  "moves": 10320,
+  "batchSeconds": 5.373,
+  "rss": [
+    {
+      "cycle": 1,
+      "rssBytes": 98271232
+    },
+    {
+      "cycle": 10,
+      "rssBytes": 120877056
+    },
+    {
+      "cycle": 20,
+      "rssBytes": 124424192
+    },
+    {
+      "cycle": 30,
+      "rssBytes": 127315968
+    },
+    {
+      "cycle": 40,
+      "rssBytes": 128413696
+    },
+    {
+      "cycle": 50,
+      "rssBytes": 128602112
+    },
+    {
+      "cycle": 60,
+      "rssBytes": 129380352
+    },
+    {
+      "cycle": 70,
+      "rssBytes": 129429504
+    },
+    {
+      "cycle": 80,
+      "rssBytes": 129429504
+    },
+    {
+      "cycle": 90,
+      "rssBytes": 130535424
+    },
+    {
+      "cycle": 100,
+      "rssBytes": 130535424
+    },
+    {
+      "cycle": 110,
+      "rssBytes": 130535424
+    },
+    {
+      "cycle": 120,
+      "rssBytes": 130535424
+    }
+  ]
+}

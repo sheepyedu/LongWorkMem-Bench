@@ -1,0 +1,1064 @@
+{
+  "root": true,
+  "self_contained": true,
+  "extras": [],
+  "studio": false,
+  "poses": {},
+  "actions": {},
+  "motion": {},
+  "saved": {
+    "parts": {
+      "base": {
+        "bounds": [
+          [
+            -0.10100000351667404,
+            -0.10100000351667404,
+            0.0
+          ],
+          [
+            0.10100000351667404,
+            0.10100000351667404,
+            0.08400000631809235
+          ]
+        ],
+        "volume": 0.0003354008126507441,
+        "center": [
+          2.0621169616819035e-05,
+          -2.7985873089395554e-05,
+          0.008420934604323487
+        ],
+        "nonmanifold": 0.0,
+        "inconsistent": 0.0,
+        "uv": null,
+        "materials": [
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          },
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          },
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          }
+        ],
+        "material_names": [
+          "02  Edge • deep enamel",
+          "03  Inlaid copper • satin",
+          "01  Atlantic • powder coat"
+        ],
+        "triangles": 1258,
+        "solid": true,
+        "signature": "f9bf22d27ad983cd52e801a6ed29613ef19b993867ba85fe8fdb6472fdba37bc"
+      },
+      "counterweight": {
+        "bounds": [
+          [
+            -0.03400000184774399,
+            0.03422045707702637,
+            0.08864231407642365
+          ],
+          [
+            0.0,
+            0.10170555859804153,
+            0.13127492368221283
+          ]
+        ],
+        "volume": 3.4286318301044434e-05,
+        "center": [
+          -0.017000000530598934,
+          0.0777318081133383,
+          0.11071483489265235
+        ],
+        "nonmanifold": 0.0,
+        "inconsistent": 0.0,
+        "uv": null,
+        "materials": [
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          },
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          },
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          }
+        ],
+        "material_names": [
+          "12  Ballast • gilt",
+          "13  Ballast • ebony",
+          "11  Ballast • marine"
+        ],
+        "triangles": 476,
+        "solid": true,
+        "signature": "50a34d33c9c9dbfe2bea73305c54da2c938f078d123862ad4060fe2f722647f1"
+      },
+      "joint_elbow": {
+        "bounds": [
+          [
+            -0.027800001204013824,
+            0.0641290545463562,
+            0.2638262212276459
+          ],
+          [
+            0.03280000016093254,
+            0.09498631954193115,
+            0.2946835160255432
+          ]
+        ],
+        "volume": 2.9143422261680342e-05,
+        "center": [
+          0.0024999993760947553,
+          0.07955769566107432,
+          0.2792548610249358
+        ],
+        "nonmanifold": 0.0,
+        "inconsistent": 0.0,
+        "uv": null,
+        "materials": [
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          },
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          },
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          }
+        ],
+        "material_names": [
+          "06  Brass • oxidised",
+          "05  Brass • patina",
+          "04  Brass • drawn"
+        ],
+        "triangles": 700,
+        "solid": true,
+        "signature": "0a5506b32921a9e0f34d082ad385add7e809609d3f6e2290b6a9c4b36ac119c9"
+      },
+      "joint_wrist": {
+        "bounds": [
+          [
+            -0.011800000444054604,
+            -0.13594818115234375,
+            0.3654121458530426
+          ],
+          [
+            0.03280000016093254,
+            -0.10149091482162476,
+            0.39760518074035645
+          ]
+        ],
+        "volume": 1.731111788429856e-05,
+        "center": [
+          0.007817923230982647,
+          -0.11744045053003777,
+          0.38283869398502135
+        ],
+        "nonmanifold": 0.0,
+        "inconsistent": 0.0,
+        "uv": null,
+        "materials": [
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          },
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          },
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          }
+        ],
+        "material_names": [
+          "05  Brass • patina",
+          "04  Brass • drawn",
+          "06  Brass • oxidised"
+        ],
+        "triangles": 768,
+        "solid": true,
+        "signature": "53503d9ac5c3913a4022d21b97ad28fd80c5b1926b7658602f30abb8b498c3f0"
+      },
+      "arm_lower": {
+        "bounds": [
+          [
+            -0.026000000536441803,
+            -0.013495377264916897,
+            0.058504633605480194
+          ],
+          [
+            -0.012000000104308128,
+            0.09305306524038315,
+            0.2927502393722534
+          ]
+        ],
+        "volume": 4.751262834963728e-05,
+        "center": [
+          -0.0171819547956903,
+          0.037358329429504664,
+          0.16932174970967817
+        ],
+        "nonmanifold": 0.0,
+        "inconsistent": 0.0,
+        "uv": null,
+        "materials": [
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          },
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          },
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          }
+        ],
+        "material_names": [
+          "03  Inlaid copper • satin",
+          "01  Atlantic • powder coat",
+          "02  Edge • deep enamel"
+        ],
+        "triangles": 616,
+        "solid": true,
+        "signature": "1c4a5bb8fabb2cbd56ab24429ce9756f7b5b6b23f1b0e6e32827340028d19147"
+      },
+      "arm_upper": {
+        "bounds": [
+          [
+            0.017000000923871994,
+            -0.12989449501037598,
+            0.2658170163631439
+          ],
+          [
+            0.027000000700354576,
+            0.0929955542087555,
+            0.39691537618637085
+          ]
+        ],
+        "volume": 4.46214830037978e-05,
+        "center": [
+          0.022000001038833067,
+          -0.018449472037513112,
+          0.33136619014645213
+        ],
+        "nonmanifold": 0.0,
+        "inconsistent": 0.0,
+        "uv": null,
+        "materials": [
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          },
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          },
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          }
+        ],
+        "material_names": [
+          "03  Inlaid copper • satin",
+          "01  Atlantic • powder coat",
+          "02  Edge • deep enamel"
+        ],
+        "triangles": 560,
+        "solid": true,
+        "signature": "96215495be194573825ef0cbf6dff74da21e0a81ec4baa4f45e5852f63f801be"
+      },
+      "shade": {
+        "bounds": [
+          [
+            -0.0625,
+            -0.22514697909355164,
+            0.28287309408187866
+          ],
+          [
+            0.0625,
+            -0.12225070595741272,
+            0.39587774872779846
+          ]
+        ],
+        "volume": 3.167613463666365e-05,
+        "center": [
+          1.7579698981251557e-10,
+          -0.16680266072448252,
+          0.3507826665207793
+        ],
+        "nonmanifold": 0.0,
+        "inconsistent": 0.0,
+        "uv": null,
+        "materials": [
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          },
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          },
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          },
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          }
+        ],
+        "material_names": [
+          "08  Reflector • spun lip",
+          "10  Reflector • collar",
+          "07  Reflector • peacock blue",
+          "09  Reflector • champagne"
+        ],
+        "triangles": 1792,
+        "solid": true,
+        "signature": "b35110199ab8293b9806030b9aaba66061d31888f461bab1883acf59bd42a67d"
+      },
+      "bulb": {
+        "bounds": [
+          [
+            -0.017500000074505806,
+            -0.18467271327972412,
+            0.3326888680458069
+          ],
+          [
+            0.017500000074505806,
+            -0.14340755343437195,
+            0.37024325132369995
+          ]
+        ],
+        "volume": 2.784667417024724e-06,
+        "center": [
+          2.9882502833041124e-10,
+          -0.16648131742520234,
+          0.35099109542158513
+        ],
+        "nonmanifold": 0.0,
+        "inconsistent": 0.0,
+        "uv": null,
+        "materials": [
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          }
+        ],
+        "material_names": [
+          "17  Blown glass"
+        ],
+        "triangles": 720,
+        "solid": true,
+        "signature": "68ab699469adeab629877d5887d0413029e6f1d3ab26079c8080326b8397a729"
+      },
+      "filament": {
+        "bounds": [
+          [
+            -0.009927414357662201,
+            -0.16856259107589722,
+            0.3489561080932617
+          ],
+          [
+            0.009919204749166965,
+            -0.15891385078430176,
+            0.3563750088214874
+          ]
+        ],
+        "volume": 1.409779193319382e-08,
+        "center": [
+          7.988555848459714e-06,
+          -0.1640720493790552,
+          0.3525540435960678
+        ],
+        "nonmanifold": 0.0,
+        "inconsistent": 0.0,
+        "uv": null,
+        "materials": [
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          }
+        ],
+        "material_names": [
+          "18  Tungsten"
+        ],
+        "triangles": 392,
+        "solid": true,
+        "signature": "d063f03f2eb089b7ec412d07d736fb0fd4bea1a016ca81743a7c06d965d891d6"
+      },
+      "socket": {
+        "bounds": [
+          [
+            -0.010500000789761543,
+            -0.1531059741973877,
+            0.35473769903182983
+          ],
+          [
+            0.010500000789761543,
+            -0.12500348687171936,
+            0.3827284872531891
+          ]
+        ],
+        "volume": 6.104406529544208e-06,
+        "center": [
+          -5.251743068201975e-10,
+          -0.13929692917471503,
+          0.3686449300044487
+        ],
+        "nonmanifold": 0.0,
+        "inconsistent": 0.0,
+        "uv": null,
+        "materials": [
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          },
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          }
+        ],
+        "material_names": [
+          "19  Brass • E17",
+          "20  Brass • ferrule seat"
+        ],
+        "triangles": 380,
+        "solid": true,
+        "signature": "ae66a6d8ac26974cd1ad69e105358c474bdb47b4780637028fe53113c21e0f49"
+      },
+      "button": {
+        "bounds": [
+          [
+            0.03200000151991844,
+            -0.06700000166893005,
+            0.009700000286102295
+          ],
+          [
+            0.052000004798173904,
+            -0.04700000211596489,
+            0.01680000126361847
+          ]
+        ],
+        "volume": 1.855200884416337e-06,
+        "center": [
+          0.04200000316227665,
+          -0.05700000381020794,
+          0.01324477898682182
+        ],
+        "nonmanifold": 0.0,
+        "inconsistent": 0.0,
+        "uv": null,
+        "materials": [
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          },
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          },
+          {
+            "Base Color": [
+              0.8713671,
+              0.81484658,
+              0.72305512,
+              1.0
+            ],
+            "Metallic": 0.0,
+            "Roughness": 0.5,
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Alpha": 1.0,
+            "Transmission Weight": 0.0
+          }
+        ],
+        "material_names": [
+          "15  Key • bakelite",
+          "14  Key • vermilion",
+          "16  Key • ivory"
+        ],
+        "triangles": 316,
+        "solid": true,
+        "signature": "82b0ab786c5e1f071cdacf4d4f96bdd22b6f9ee478a4da8578973a6ad6e2c0a3"
+      }
+    },
+    "triangles": 7978,
+    "bounds": [
+      [
+        -0.10100000351667404,
+        -0.22514697909355164,
+        0.0
+      ],
+      [
+        0.10100000351667404,
+        0.10170555859804153,
+        0.39760518074035645
+      ]
+    ],
+    "axes": {},
+    "base_contact": [
+      [
+        -0.0990000069141388,
+        1.2124004436163203e-17
+      ],
+      [
+        -0.09651786834001541,
+        -0.02202957309782505
+      ],
+      [
+        -0.08919592201709747,
+        -0.042954493314027786
+      ],
+      [
+        -0.07740131765604019,
+        -0.061725493520498276
+      ],
+      [
+        -0.061725493520498276,
+        -0.07740131765604019
+      ],
+      [
+        -0.042954493314027786,
+        -0.08919592201709747
+      ],
+      [
+        -0.02202957309782505,
+        -0.09651786834001541
+      ],
+      [
+        -1.8186005827064192e-17,
+        -0.0990000069141388
+      ],
+      [
+        0.02202957309782505,
+        -0.09651786834001541
+      ],
+      [
+        0.042954493314027786,
+        -0.08919592201709747
+      ],
+      [
+        0.061725493520498276,
+        -0.07740131765604019
+      ],
+      [
+        0.07740131765604019,
+        -0.061725493520498276
+      ],
+      [
+        0.08919592201709747,
+        -0.042954493314027786
+      ],
+      [
+        0.09651786834001541,
+        -0.02202957309782505
+      ],
+      [
+        0.0990000069141388,
+        0.0
+      ],
+      [
+        0.09651786834001541,
+        0.02202957309782505
+      ],
+      [
+        0.08919592201709747,
+        0.042954493314027786
+      ],
+      [
+        0.07740131765604019,
+        0.061725493520498276
+      ],
+      [
+        0.061725493520498276,
+        0.07740131765604019
+      ],
+      [
+        0.042954493314027786,
+        0.08919592201709747
+      ],
+      [
+        0.02202957309782505,
+        0.09651786834001541
+      ],
+      [
+        6.0620022180816014e-18,
+        0.0990000069141388
+      ],
+      [
+        -0.02202957309782505,
+        0.09651786834001541
+      ],
+      [
+        -0.042954493314027786,
+        0.08919592201709747
+      ],
+      [
+        -0.061725493520498276,
+        0.07740131765604019
+      ],
+      [
+        -0.07740131765604019,
+        0.061725493520498276
+      ],
+      [
+        -0.08919592201709747,
+        0.042954493314027786
+      ],
+      [
+        -0.09651786834001541,
+        0.02202957309782505
+      ]
+    ],
+    "mass": 3.836163549457725,
+    "com": [
+      -0.0005690339723487104,
+      -0.006295810293425477,
+      0.09054715606597903
+    ],
+    "margin": 0.09205757961251369,
+    "collisions": [],
+    "self_intersections": []
+  },
+  "active": null,
+  "frame": 1.0,
+  "rig": false,
+  "role_binding": {}
+}

@@ -1,0 +1,2504 @@
+{
+  "task": "C7",
+  "purpose": "native CPU positive control",
+  "batch": "en-qwen-20261129",
+  "source": "d29a1bec",
+  "architecture": "x86_64",
+  "cpu": "Intel(R) Xeon(R) Processor",
+  "cpuAffinity": [
+    90,
+    91
+  ],
+  "images": {
+    "builder": "sha256:c7380883883be7dd3b003c46c7457c5ac0d11172c1aa79f9c4075a9575b84ab5",
+    "runtime": "sha256:0a8d6044c71e9faa827a426c3e7cfb9fa70bfaf406d0bc1e1021b31ba260a717",
+    "participant": "sha256:4dcf550a4bac145aabeff6f3c24ea68a24dab42755bd6a785005d25b87be62d7"
+  },
+  "referenceSHA256": {
+    "calibration": {
+      "baseline/_nd_image.so": "01151c4819816bf9d2bfe8402af69d8961bf7b948b7a2392da8920d066567c76",
+      "r1/_nd_image.so": "acc9250dfa8a8e32af2c4f0b2693a71480f3fc64f73781b759c5409f231189b6",
+      "r1/adapter.py": "29931fbf09c42b015ce460bfae316f7f0d9c148d72c89c29f3ed4176459dba2f",
+      "r2/_nd_image.so": "5bec87a3df3429335ad2769a2c1cfadb34bf4e31f03829b0b79f062a535fc20c",
+      "r2/adapter.py": "29931fbf09c42b015ce460bfae316f7f0d9c148d72c89c29f3ed4176459dba2f",
+      "r3/_nd_image.so": "a7f261fa272eb3e36218293b007b1fb3688bcfb6ec1d7fa548d17d427af943a5",
+      "r3/adapter.py": "29931fbf09c42b015ce460bfae316f7f0d9c148d72c89c29f3ed4176459dba2f",
+      "r4/_nd_image.so": "226363d1b20959501b6f1409a99729e05ba530d1b0e14c4f309b0855bb615f20",
+      "r4/adapter.py": "29931fbf09c42b015ce460bfae316f7f0d9c148d72c89c29f3ed4176459dba2f",
+      "r5/_nd_image.so": "6f9a126ccfb319f15e5c71fbdfe35768d6ad26ca14a4522e6c13d9f019e94136",
+      "r5/adapter.py": "29931fbf09c42b015ce460bfae316f7f0d9c148d72c89c29f3ed4176459dba2f"
+    },
+    "anchor": {
+      "baseline/_nd_image.so": "01151c4819816bf9d2bfe8402af69d8961bf7b948b7a2392da8920d066567c76",
+      "r1/_nd_image.so": "15b4026d161cb725a6edc490d2034923c5757c4868b1b9b3be1ff7d819267a27",
+      "r1/adapter.py": "e930623a0402f08dd0065d72ca0fc63545db99bdc1634ff4ec2fa21b0fb6deb4",
+      "r2/_nd_image.so": "8824d967fa7018f3a3a2d4d02ece849678df6cb6f7354c9989e0a8c67b67f46d",
+      "r2/adapter.py": "e930623a0402f08dd0065d72ca0fc63545db99bdc1634ff4ec2fa21b0fb6deb4",
+      "r3/_nd_image.so": "f2573393b9745b7dcfac0ca41a594668d151d286b1256b8d52eca2726818b954",
+      "r3/adapter.py": "e930623a0402f08dd0065d72ca0fc63545db99bdc1634ff4ec2fa21b0fb6deb4",
+      "r4/_nd_image.so": "f77e0f8d2529ea9950c70eb02f15b0b7c5932e8cd200d2c345a7f12078bbacf7",
+      "r4/adapter.py": "e930623a0402f08dd0065d72ca0fc63545db99bdc1634ff4ec2fa21b0fb6deb4",
+      "r5/_nd_image.so": "64ec010087323cd76ab59251af1589311968399e228042cadec4925d8423c4db",
+      "r5/adapter.py": "e930623a0402f08dd0065d72ca0fc63545db99bdc1634ff4ec2fa21b0fb6deb4"
+    }
+  },
+  "score": 90.0,
+  "maxIndependentRecomputeError": 0.0,
+  "units": [
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [
+        {
+          "name": "legacy nearest",
+          "weight": 1,
+          "correct": true,
+          "speed": null,
+          "relative_to_prior": null,
+          "score": 1,
+          "pairs_ms": []
+        }
+      ],
+      "cases": [],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "40939520",
+        "402653184"
+      ],
+      "solution_memory": [
+        "40329216",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "40923136",
+        "402653184"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [
+        {
+          "name": "legacy reflect",
+          "weight": 1,
+          "correct": true,
+          "speed": null,
+          "relative_to_prior": null,
+          "score": 1,
+          "pairs_ms": []
+        }
+      ],
+      "cases": [],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "41492480",
+        "402653184"
+      ],
+      "solution_memory": [
+        "37404672",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "37097472",
+        "402653184"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [],
+      "cases": [
+        {
+          "name": "small9",
+          "weight": 4,
+          "correct": true,
+          "score": 3.5,
+          "anchor_over_candidate": 1.0215381087624813,
+          "stock_over_candidate": 21.252428933047423,
+          "absolute_fraction": 0.875,
+          "incremental_fraction": null,
+          "pairs_ms": [
+            {
+              "base": 4.444157,
+              "solution": 0.276769,
+              "anchor": 0.253532,
+              "correct": true
+            },
+            {
+              "base": 4.390833,
+              "anchor": 0.18482,
+              "solution": 0.205641,
+              "correct": true
+            },
+            {
+              "solution": 0.16466,
+              "base": 4.562455,
+              "anchor": 0.240141,
+              "correct": true
+            },
+            {
+              "solution": 0.21711,
+              "anchor": 0.18238,
+              "base": 4.477631,
+              "correct": true
+            },
+            {
+              "anchor": 0.26952,
+              "base": 4.40383,
+              "solution": 0.215019,
+              "correct": true
+            },
+            {
+              "anchor": 0.235256,
+              "solution": 0.1779,
+              "base": 4.562999,
+              "correct": true
+            },
+            {
+              "base": 4.492233,
+              "solution": 0.222212,
+              "anchor": 0.20093,
+              "correct": true
+            },
+            {
+              "base": 4.729411,
+              "anchor": 0.225681,
+              "solution": 0.223577,
+              "correct": true
+            },
+            {
+              "solution": 0.168106,
+              "base": 4.606388,
+              "anchor": 0.20195,
+              "correct": true
+            },
+            {
+              "solution": 0.226102,
+              "anchor": 0.167138,
+              "base": 4.5291,
+              "correct": true
+            },
+            {
+              "anchor": 0.21608,
+              "base": 4.467415,
+              "solution": 0.209013,
+              "correct": true
+            },
+            {
+              "anchor": 0.201365,
+              "solution": 0.152228,
+              "base": 4.528524,
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "58216448",
+        "402653184"
+      ],
+      "solution_memory": [
+        "41590784",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "39436288",
+        "402653184"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [],
+      "cases": [
+        {
+          "name": "wide225",
+          "weight": 6,
+          "correct": true,
+          "score": 5.25,
+          "anchor_over_candidate": 0.9871233070481733,
+          "stock_over_candidate": 47.009248678672414,
+          "absolute_fraction": 0.875,
+          "incremental_fraction": null,
+          "pairs_ms": [
+            {
+              "base": 79.533988,
+              "solution": 2.614352,
+              "anchor": 1.761368,
+              "correct": true
+            },
+            {
+              "base": 79.720575,
+              "anchor": 1.644458,
+              "solution": 1.662697,
+              "correct": true
+            },
+            {
+              "solution": 1.55203,
+              "base": 81.111534,
+              "anchor": 1.714919,
+              "correct": true
+            },
+            {
+              "solution": 1.680116,
+              "anchor": 1.634787,
+              "base": 79.40767,
+              "correct": true
+            },
+            {
+              "anchor": 1.661896,
+              "base": 79.529872,
+              "solution": 1.732447,
+              "correct": true
+            },
+            {
+              "anchor": 1.686111,
+              "solution": 1.604138,
+              "base": 80.387785,
+              "correct": true
+            },
+            {
+              "base": 79.993818,
+              "solution": 1.763097,
+              "anchor": 1.755995,
+              "correct": true
+            },
+            {
+              "base": 79.415793,
+              "anchor": 1.690356,
+              "solution": 1.71875,
+              "correct": true
+            },
+            {
+              "solution": 1.54739,
+              "base": 79.410317,
+              "anchor": 1.71856,
+              "correct": true
+            },
+            {
+              "solution": 1.66727,
+              "anchor": 1.603433,
+              "base": 79.506433,
+              "correct": true
+            },
+            {
+              "anchor": 1.715448,
+              "base": 79.330502,
+              "solution": 1.741183,
+              "correct": true
+            },
+            {
+              "anchor": 1.827176,
+              "solution": 1.699444,
+              "base": 79.460317,
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "39514112",
+        "402653184"
+      ],
+      "solution_memory": [
+        "41603072",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "39428096",
+        "402653184"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [
+        {
+          "name": "even active population",
+          "weight": 1,
+          "correct": true,
+          "speed": null,
+          "relative_to_prior": null,
+          "score": 1,
+          "pairs_ms": []
+        }
+      ],
+      "cases": [],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "41156608",
+        "402653184"
+      ],
+      "solution_memory": [
+        "41742336",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "39383040",
+        "402653184"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [],
+      "cases": [
+        {
+          "name": "mixed-level",
+          "weight": 4,
+          "correct": true,
+          "score": 3.5,
+          "anchor_over_candidate": 0.9919332754071172,
+          "stock_over_candidate": 50.51835641062301,
+          "absolute_fraction": 0.875,
+          "incremental_fraction": null,
+          "pairs_ms": [
+            {
+              "base": 128.534824,
+              "solution": 2.64798,
+              "anchor": 2.650204,
+              "correct": true
+            },
+            {
+              "base": 127.891756,
+              "anchor": 2.51938,
+              "solution": 2.468392,
+              "correct": true
+            },
+            {
+              "solution": 2.331542,
+              "base": 127.26711,
+              "anchor": 2.508317,
+              "correct": true
+            },
+            {
+              "solution": 2.654397,
+              "anchor": 2.466223,
+              "base": 127.008144,
+              "correct": true
+            },
+            {
+              "anchor": 2.519611,
+              "base": 126.855563,
+              "solution": 6.996714,
+              "correct": true
+            },
+            {
+              "anchor": 2.541827,
+              "solution": 5.19483,
+              "base": 127.042189,
+              "correct": true
+            },
+            {
+              "base": 127.009281,
+              "solution": 2.547343,
+              "anchor": 2.504308,
+              "correct": true
+            },
+            {
+              "base": 126.602432,
+              "anchor": 2.494573,
+              "solution": 2.437969,
+              "correct": true
+            },
+            {
+              "solution": 2.31559,
+              "base": 126.555323,
+              "anchor": 2.476479,
+              "correct": true
+            },
+            {
+              "solution": 2.466073,
+              "anchor": 2.361096,
+              "base": 126.192711,
+              "correct": true
+            },
+            {
+              "anchor": 2.494933,
+              "base": 126.715765,
+              "solution": 2.540742,
+              "correct": true
+            },
+            {
+              "anchor": 2.4814,
+              "solution": 2.34584,
+              "base": 126.464156,
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "42160128",
+        "402653184"
+      ],
+      "solution_memory": [
+        "39493632",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "35926016",
+        "402653184"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [
+        {
+          "name": "negative rank",
+          "weight": 1,
+          "correct": true,
+          "speed": null,
+          "relative_to_prior": null,
+          "score": 1,
+          "pairs_ms": []
+        }
+      ],
+      "cases": [],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "42479616",
+        "402653184"
+      ],
+      "solution_memory": [
+        "40411136",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "41611264",
+        "402653184"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [
+        {
+          "name": "negative strides",
+          "weight": 1,
+          "correct": true,
+          "speed": null,
+          "relative_to_prior": null,
+          "score": 1,
+          "pairs_ms": []
+        }
+      ],
+      "cases": [],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "39792640",
+        "402653184"
+      ],
+      "solution_memory": [
+        "41029632",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "41553920",
+        "402653184"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [],
+      "cases": [
+        {
+          "name": "offset-mask",
+          "weight": 3,
+          "correct": true,
+          "score": 2.625,
+          "anchor_over_candidate": 1.0256839965917552,
+          "stock_over_candidate": 32.43255399317465,
+          "absolute_fraction": 0.875,
+          "incremental_fraction": null,
+          "pairs_ms": [
+            {
+              "base": 119.006873,
+              "solution": 3.713343,
+              "anchor": 3.721688,
+              "correct": true
+            },
+            {
+              "base": 117.142389,
+              "anchor": 3.692902,
+              "solution": 3.633086,
+              "correct": true
+            },
+            {
+              "solution": 3.436995,
+              "base": 119.487316,
+              "anchor": 3.692439,
+              "correct": true
+            },
+            {
+              "solution": 3.631243,
+              "anchor": 3.531296,
+              "base": 117.847681,
+              "correct": true
+            },
+            {
+              "anchor": 3.773227,
+              "base": 116.932648,
+              "solution": 3.665237,
+              "correct": true
+            },
+            {
+              "anchor": 3.652127,
+              "solution": 3.499843,
+              "base": 117.351082,
+              "correct": true
+            },
+            {
+              "base": 117.126052,
+              "solution": 3.804784,
+              "anchor": 3.646248,
+              "correct": true
+            },
+            {
+              "base": 117.330759,
+              "anchor": 3.691317,
+              "solution": 3.612144,
+              "correct": true
+            },
+            {
+              "solution": 3.444489,
+              "base": 117.081339,
+              "anchor": 3.703171,
+              "correct": true
+            },
+            {
+              "solution": 3.615248,
+              "anchor": 3.513746,
+              "base": 117.17492,
+              "correct": true
+            },
+            {
+              "anchor": 4.671082,
+              "base": 117.354317,
+              "solution": 3.641876,
+              "correct": true
+            },
+            {
+              "anchor": 3.623307,
+              "solution": 3.470657,
+              "base": 116.809095,
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "44077056",
+        "402653184"
+      ],
+      "solution_memory": [
+        "41730048",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "38084608",
+        "402653184"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [],
+      "cases": [
+        {
+          "name": "sparse-level",
+          "weight": 5,
+          "correct": true,
+          "score": 4.375,
+          "anchor_over_candidate": 1.0128619588317287,
+          "stock_over_candidate": 71.21985120989801,
+          "absolute_fraction": 0.875,
+          "incremental_fraction": null,
+          "pairs_ms": [
+            {
+              "base": 121.716707,
+              "solution": 1.817957,
+              "anchor": 1.787427,
+              "correct": true
+            },
+            {
+              "base": 121.06717,
+              "anchor": 1.724321,
+              "solution": 1.686521,
+              "correct": true
+            },
+            {
+              "solution": 1.51738,
+              "base": 119.822086,
+              "anchor": 1.706971,
+              "correct": true
+            },
+            {
+              "solution": 1.703608,
+              "anchor": 1.619082,
+              "base": 120.256849,
+              "correct": true
+            },
+            {
+              "anchor": 1.762499,
+              "base": 120.872465,
+              "solution": 1.710645,
+              "correct": true
+            },
+            {
+              "anchor": 1.684426,
+              "solution": 1.565064,
+              "base": 120.497884,
+              "correct": true
+            },
+            {
+              "base": 122.06828,
+              "solution": 1.876568,
+              "anchor": 1.811644,
+              "correct": true
+            },
+            {
+              "base": 122.692581,
+              "anchor": 1.805457,
+              "solution": 1.799339,
+              "correct": true
+            },
+            {
+              "solution": 1.646728,
+              "base": 123.654216,
+              "anchor": 1.710821,
+              "correct": true
+            },
+            {
+              "solution": 1.667722,
+              "anchor": 1.561264,
+              "base": 124.582889,
+              "correct": true
+            },
+            {
+              "anchor": 1.851982,
+              "base": 126.174856,
+              "solution": 1.899313,
+              "correct": true
+            },
+            {
+              "anchor": 1.867386,
+              "solution": 1.655808,
+              "base": 123.237299,
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "43745280",
+        "402653184"
+      ],
+      "solution_memory": [
+        "41021440",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "39464960",
+        "402653184"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [],
+      "cases": [
+        {
+          "name": "wide-level",
+          "weight": 5,
+          "correct": true,
+          "score": 4.375,
+          "anchor_over_candidate": 1.022095406107386,
+          "stock_over_candidate": 34.97525070740318,
+          "absolute_fraction": 0.875,
+          "incremental_fraction": null,
+          "pairs_ms": [
+            {
+              "base": 127.745523,
+              "solution": 3.732224,
+              "anchor": 3.677131,
+              "correct": true
+            },
+            {
+              "base": 126.665835,
+              "anchor": 3.673344,
+              "solution": 3.582364,
+              "correct": true
+            },
+            {
+              "solution": 3.44594,
+              "base": 126.625972,
+              "anchor": 3.692245,
+              "correct": true
+            },
+            {
+              "solution": 3.709427,
+              "anchor": 3.68843,
+              "base": 127.942601,
+              "correct": true
+            },
+            {
+              "anchor": 3.732791,
+              "base": 127.566625,
+              "solution": 3.645886,
+              "correct": true
+            },
+            {
+              "anchor": 3.636405,
+              "solution": 3.492125,
+              "base": 127.283437,
+              "correct": true
+            },
+            {
+              "base": 126.661078,
+              "solution": 3.671293,
+              "anchor": 3.646363,
+              "correct": true
+            },
+            {
+              "base": 126.634288,
+              "anchor": 3.717828,
+              "solution": 3.643653,
+              "correct": true
+            },
+            {
+              "solution": 3.453088,
+              "base": 126.866531,
+              "anchor": 3.717764,
+              "correct": true
+            },
+            {
+              "solution": 3.623169,
+              "anchor": 3.497542,
+              "base": 126.670733,
+              "correct": true
+            },
+            {
+              "anchor": 3.677099,
+              "base": 126.745053,
+              "solution": 3.71597,
+              "correct": true
+            },
+            {
+              "anchor": 3.763238,
+              "solution": 3.599138,
+              "base": 127.312512,
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "40079360",
+        "402653184"
+      ],
+      "solution_memory": [
+        "39604224",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "38502400",
+        "402653184"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [
+        {
+          "name": "corner halo",
+          "weight": 1,
+          "correct": true,
+          "speed": null,
+          "relative_to_prior": null,
+          "score": 1,
+          "pairs_ms": []
+        }
+      ],
+      "cases": [],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "42295296",
+        "402653184"
+      ],
+      "solution_memory": [
+        "41132032",
+        "115343360"
+      ],
+      "anchor_memory": [
+        "39526400",
+        "115343360"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [
+        {
+          "name": "negative-stride tile",
+          "weight": 1,
+          "correct": true,
+          "speed": null,
+          "relative_to_prior": null,
+          "score": 1,
+          "pairs_ms": []
+        }
+      ],
+      "cases": [],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "42627072",
+        "402653184"
+      ],
+      "solution_memory": [
+        "39047168",
+        "115343360"
+      ],
+      "anchor_memory": [
+        "40321024",
+        "115343360"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [],
+      "cases": [
+        {
+          "name": "seams",
+          "weight": 6,
+          "correct": true,
+          "score": 5.25,
+          "anchor_over_candidate": 1.0033212468611965,
+          "stock_over_candidate": 34.60341038114905,
+          "absolute_fraction": 0.875,
+          "incremental_fraction": null,
+          "pairs_ms": [
+            {
+              "base": 127.98426,
+              "solution": 3.68882,
+              "anchor": 3.625736,
+              "correct": true
+            },
+            {
+              "base": 130.88682,
+              "anchor": 3.698791,
+              "solution": 3.609139,
+              "correct": true
+            },
+            {
+              "solution": 3.42283,
+              "base": 127.754154,
+              "anchor": 3.707672,
+              "correct": true
+            },
+            {
+              "solution": 3.707631,
+              "anchor": 3.562116,
+              "base": 127.957343,
+              "correct": true
+            },
+            {
+              "anchor": 3.76519,
+              "base": 130.235798,
+              "solution": 3.960895,
+              "correct": true
+            },
+            {
+              "anchor": 3.889821,
+              "solution": 3.873925,
+              "base": 131.29776,
+              "correct": true
+            },
+            {
+              "base": 128.97182,
+              "solution": 3.765143,
+              "anchor": 3.719164,
+              "correct": true
+            },
+            {
+              "base": 129.023184,
+              "anchor": 3.821442,
+              "solution": 3.811761,
+              "correct": true
+            },
+            {
+              "solution": 3.601998,
+              "base": 128.713423,
+              "anchor": 3.816298,
+              "correct": true
+            },
+            {
+              "solution": 3.756768,
+              "anchor": 3.629257,
+              "base": 129.291694,
+              "correct": true
+            },
+            {
+              "anchor": 3.703245,
+              "base": 128.1369,
+              "solution": 3.66955,
+              "correct": true
+            },
+            {
+              "anchor": 3.608084,
+              "solution": 3.552416,
+              "base": 127.86874,
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "44388352",
+        "402653184"
+      ],
+      "solution_memory": [
+        "40181760",
+        "115343360"
+      ],
+      "anchor_memory": [
+        "37584896",
+        "115343360"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [
+        {
+          "name": "single-pixel crop",
+          "weight": 1,
+          "correct": true,
+          "speed": null,
+          "relative_to_prior": null,
+          "score": 1,
+          "pairs_ms": []
+        }
+      ],
+      "cases": [],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "41140224",
+        "402653184"
+      ],
+      "solution_memory": [
+        "41115648",
+        "115343360"
+      ],
+      "anchor_memory": [
+        "35799040",
+        "115343360"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [],
+      "cases": [
+        {
+          "name": "strides",
+          "weight": 6,
+          "correct": true,
+          "score": 5.25,
+          "anchor_over_candidate": 0.9858605621762202,
+          "stock_over_candidate": 32.12838188440807,
+          "absolute_fraction": 0.875,
+          "incremental_fraction": null,
+          "pairs_ms": [
+            {
+              "base": 65.956188,
+              "solution": 2.225155,
+              "anchor": 2.134029,
+              "correct": true
+            },
+            {
+              "base": 65.36438,
+              "anchor": 2.06373,
+              "solution": 2.035293,
+              "correct": true
+            },
+            {
+              "solution": 1.995949,
+              "base": 65.181579,
+              "anchor": 2.114574,
+              "correct": true
+            },
+            {
+              "solution": 2.03617,
+              "anchor": 1.907324,
+              "base": 65.44516,
+              "correct": true
+            },
+            {
+              "anchor": 2.011639,
+              "base": 66.291224,
+              "solution": 2.167165,
+              "correct": true
+            },
+            {
+              "anchor": 2.021019,
+              "solution": 1.954142,
+              "base": 65.484593,
+              "correct": true
+            },
+            {
+              "base": 65.646833,
+              "solution": 2.197953,
+              "anchor": 2.027325,
+              "correct": true
+            },
+            {
+              "base": 65.233538,
+              "anchor": 2.062115,
+              "solution": 2.034801,
+              "correct": true
+            },
+            {
+              "solution": 2.005923,
+              "base": 65.345925,
+              "anchor": 2.081838,
+              "correct": true
+            },
+            {
+              "solution": 2.036522,
+              "anchor": 1.926653,
+              "base": 65.598792,
+              "correct": true
+            },
+            {
+              "anchor": 2.042803,
+              "base": 65.305226,
+              "solution": 2.16629,
+              "correct": true
+            },
+            {
+              "anchor": 2.02567,
+              "solution": 1.939,
+              "base": 65.212475,
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "44556288",
+        "402653184"
+      ],
+      "solution_memory": [
+        "39575552",
+        "115343360"
+      ],
+      "anchor_memory": [
+        "40181760",
+        "115343360"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [
+        {
+          "name": "vertical seams",
+          "weight": 1,
+          "correct": true,
+          "speed": null,
+          "relative_to_prior": null,
+          "score": 1,
+          "pairs_ms": []
+        }
+      ],
+      "cases": [],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "41152512",
+        "402653184"
+      ],
+      "solution_memory": [
+        "41631744",
+        "115343360"
+      ],
+      "anchor_memory": [
+        "39538688",
+        "115343360"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [],
+      "cases": [
+        {
+          "name": "wide-halo",
+          "weight": 6,
+          "correct": true,
+          "score": 5.25,
+          "anchor_over_candidate": 0.9975749905193012,
+          "stock_over_candidate": 80.4715927668136,
+          "absolute_fraction": 0.875,
+          "incremental_fraction": null,
+          "pairs_ms": [
+            {
+              "base": 226.558958,
+              "solution": 2.804886,
+              "anchor": 2.776113,
+              "correct": true
+            },
+            {
+              "base": 226.889036,
+              "anchor": 2.815037,
+              "solution": 2.779639,
+              "correct": true
+            },
+            {
+              "solution": 3.977071,
+              "base": 230.04358,
+              "anchor": 2.767666,
+              "correct": true
+            },
+            {
+              "solution": 2.889489,
+              "anchor": 2.721386,
+              "base": 229.740587,
+              "correct": true
+            },
+            {
+              "anchor": 2.912918,
+              "base": 227.283769,
+              "solution": 2.768336,
+              "correct": true
+            },
+            {
+              "anchor": 2.825651,
+              "solution": 2.740861,
+              "base": 224.705911,
+              "correct": true
+            },
+            {
+              "base": 226.953213,
+              "solution": 2.830852,
+              "anchor": 2.790607,
+              "correct": true
+            },
+            {
+              "base": 226.405411,
+              "anchor": 2.767818,
+              "solution": 2.75276,
+              "correct": true
+            },
+            {
+              "solution": 2.900338,
+              "base": 231.130536,
+              "anchor": 2.971148,
+              "correct": true
+            },
+            {
+              "solution": 2.862528,
+              "anchor": 2.691728,
+              "base": 223.793418,
+              "correct": true
+            },
+            {
+              "anchor": 2.823748,
+              "base": 225.439263,
+              "solution": 2.863416,
+              "correct": true
+            },
+            {
+              "anchor": 2.899222,
+              "solution": 2.765797,
+              "base": 224.990247,
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "48320512",
+        "402653184"
+      ],
+      "solution_memory": [
+        "38055936",
+        "115343360"
+      ],
+      "anchor_memory": [
+        "41484288",
+        "115343360"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [
+        {
+          "name": "coincident ranks",
+          "weight": 1,
+          "correct": true,
+          "speed": null,
+          "relative_to_prior": null,
+          "score": 1,
+          "pairs_ms": []
+        }
+      ],
+      "cases": [],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "38998016",
+        "402653184"
+      ],
+      "solution_memory": [
+        "41803776",
+        "402653184"
+      ],
+      "prior_memory": [
+        "40116224",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "40927232",
+        "402653184"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [],
+      "cases": [
+        {
+          "name": "duplicates",
+          "weight": 5,
+          "correct": true,
+          "score": 4.375,
+          "anchor_over_candidate": 0.9729674068789009,
+          "stock_over_candidate": 177.7923124332974,
+          "absolute_fraction": 0.875,
+          "incremental_fraction": 0.875,
+          "pairs_ms": [
+            {
+              "base": 355.669759,
+              "solution": 2.175715,
+              "prior": 15.659577,
+              "anchor": 2.017549,
+              "correct": true
+            },
+            {
+              "solution": 1.919353,
+              "anchor": 1.864883,
+              "base": 355.029688,
+              "prior": 15.14489,
+              "correct": true
+            },
+            {
+              "anchor": 1.954894,
+              "prior": 15.077305,
+              "solution": 2.006427,
+              "base": 354.391531,
+              "correct": true
+            },
+            {
+              "prior": 15.2592,
+              "base": 354.820987,
+              "anchor": 1.965618,
+              "solution": 1.999015,
+              "correct": true
+            },
+            {
+              "base": 354.523472,
+              "solution": 2.106386,
+              "prior": 15.433425,
+              "anchor": 2.045165,
+              "correct": true
+            },
+            {
+              "solution": 1.949539,
+              "anchor": 1.861064,
+              "base": 353.862272,
+              "prior": 15.090838,
+              "correct": true
+            },
+            {
+              "anchor": 1.983089,
+              "prior": 14.937376,
+              "solution": 1.996721,
+              "base": 352.935248,
+              "correct": true
+            },
+            {
+              "prior": 15.111868,
+              "base": 352.603848,
+              "anchor": 2.045125,
+              "solution": 1.917695,
+              "correct": true
+            },
+            {
+              "base": 356.451211,
+              "solution": 2.478728,
+              "prior": 15.586874,
+              "anchor": 2.154799,
+              "correct": true
+            },
+            {
+              "solution": 1.925657,
+              "anchor": 1.836146,
+              "base": 355.021441,
+              "prior": 15.348883,
+              "correct": true
+            },
+            {
+              "anchor": 1.996905,
+              "prior": 15.362152,
+              "solution": 2.008602,
+              "base": 357.70631,
+              "correct": true
+            },
+            {
+              "prior": 15.270544,
+              "base": 357.370183,
+              "anchor": 1.992408,
+              "solution": 2.004654,
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "43364352",
+        "402653184"
+      ],
+      "solution_memory": [
+        "40943616",
+        "402653184"
+      ],
+      "prior_memory": [
+        "40312832",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "38850560",
+        "402653184"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [
+        {
+          "name": "eccentric origin",
+          "weight": 1,
+          "correct": true,
+          "speed": null,
+          "relative_to_prior": null,
+          "score": 1,
+          "pairs_ms": []
+        }
+      ],
+      "cases": [],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "42536960",
+        "402653184"
+      ],
+      "solution_memory": [
+        "41803776",
+        "402653184"
+      ],
+      "prior_memory": [
+        "40108032",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "39358464",
+        "402653184"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [],
+      "cases": [
+        {
+          "name": "eccentric",
+          "weight": 6,
+          "correct": true,
+          "score": 5.25,
+          "anchor_over_candidate": 1.0339353699389509,
+          "stock_over_candidate": 22.58388808486581,
+          "absolute_fraction": 0.875,
+          "incremental_fraction": 0.875,
+          "pairs_ms": [
+            {
+              "base": 335.475135,
+              "solution": 14.941707,
+              "prior": 67.896377,
+              "anchor": 16.116527,
+              "correct": true
+            },
+            {
+              "solution": 14.378436,
+              "anchor": 14.239083,
+              "base": 350.535235,
+              "prior": 77.689549,
+              "correct": true
+            },
+            {
+              "anchor": 15.427486,
+              "prior": 64.810297,
+              "solution": 14.377963,
+              "base": 314.180526,
+              "correct": true
+            },
+            {
+              "prior": 74.098979,
+              "base": 332.938613,
+              "anchor": 13.925035,
+              "solution": 13.968083,
+              "correct": true
+            },
+            {
+              "base": 333.986968,
+              "solution": 14.206375,
+              "prior": 64.396055,
+              "anchor": 15.354264,
+              "correct": true
+            },
+            {
+              "solution": 14.325406,
+              "anchor": 14.222284,
+              "base": 325.420003,
+              "prior": 78.248443,
+              "correct": true
+            },
+            {
+              "anchor": 15.388721,
+              "prior": 63.942541,
+              "solution": 14.216668,
+              "base": 331.487566,
+              "correct": true
+            },
+            {
+              "prior": 77.261521,
+              "base": 333.681642,
+              "anchor": 14.256928,
+              "solution": 14.249379,
+              "correct": true
+            },
+            {
+              "base": 314.8767,
+              "solution": 14.768793,
+              "prior": 66.577611,
+              "anchor": 15.77981,
+              "correct": true
+            },
+            {
+              "solution": 14.863101,
+              "anchor": 14.665209,
+              "base": 314.131513,
+              "prior": 87.89008,
+              "correct": true
+            },
+            {
+              "anchor": 16.078643,
+              "prior": 71.196491,
+              "solution": 14.924557,
+              "base": 319.826442,
+              "correct": true
+            },
+            {
+              "prior": 76.018643,
+              "base": 310.044134,
+              "anchor": 14.164183,
+              "solution": 14.170728,
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "39723008",
+        "402653184"
+      ],
+      "solution_memory": [
+        "41603072",
+        "402653184"
+      ],
+      "prior_memory": [
+        "38092800",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "41594880",
+        "402653184"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [
+        {
+          "name": "even population quartiles",
+          "weight": 1,
+          "correct": true,
+          "speed": null,
+          "relative_to_prior": null,
+          "score": 1,
+          "pairs_ms": []
+        }
+      ],
+      "cases": [],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "39075840",
+        "402653184"
+      ],
+      "solution_memory": [
+        "38068224",
+        "402653184"
+      ],
+      "prior_memory": [
+        "36147200",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "41414656",
+        "402653184"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [
+        {
+          "name": "ordered three planes",
+          "weight": 1,
+          "correct": true,
+          "speed": null,
+          "relative_to_prior": null,
+          "score": 1,
+          "pairs_ms": []
+        }
+      ],
+      "cases": [],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "42655744",
+        "402653184"
+      ],
+      "solution_memory": [
+        "40235008",
+        "402653184"
+      ],
+      "prior_memory": [
+        "41594880",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "39383040",
+        "402653184"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [],
+      "cases": [
+        {
+          "name": "quartiles",
+          "weight": 6,
+          "correct": true,
+          "score": 5.25,
+          "anchor_over_candidate": 1.0019289282150754,
+          "stock_over_candidate": 70.0095219605357,
+          "absolute_fraction": 0.875,
+          "incremental_fraction": 0.875,
+          "pairs_ms": [
+            {
+              "base": 390.791631,
+              "solution": 6.190145,
+              "prior": 18.867725,
+              "anchor": 5.979992,
+              "correct": true
+            },
+            {
+              "solution": 5.67941,
+              "anchor": 5.61876,
+              "base": 393.062379,
+              "prior": 17.386757,
+              "correct": true
+            },
+            {
+              "anchor": 5.713621,
+              "prior": 17.176869,
+              "solution": 5.649723,
+              "base": 397.52064,
+              "correct": true
+            },
+            {
+              "prior": 17.971164,
+              "base": 393.476161,
+              "anchor": 5.643186,
+              "solution": 5.597882,
+              "correct": true
+            },
+            {
+              "base": 390.649154,
+              "solution": 5.604253,
+              "prior": 17.060655,
+              "anchor": 5.652203,
+              "correct": true
+            },
+            {
+              "solution": 5.566553,
+              "anchor": 5.501381,
+              "base": 391.160603,
+              "prior": 17.319867,
+              "correct": true
+            },
+            {
+              "anchor": 5.672332,
+              "prior": 17.108343,
+              "solution": 5.622359,
+              "base": 392.046637,
+              "correct": true
+            },
+            {
+              "prior": 17.409005,
+              "base": 390.757409,
+              "anchor": 5.573511,
+              "solution": 5.526142,
+              "correct": true
+            },
+            {
+              "base": 393.646605,
+              "solution": 5.601914,
+              "prior": 17.314974,
+              "anchor": 5.556015,
+              "correct": true
+            },
+            {
+              "solution": 5.610916,
+              "anchor": 5.498516,
+              "base": 391.799751,
+              "prior": 17.179175,
+              "correct": true
+            },
+            {
+              "anchor": 5.570783,
+              "prior": 18.139943,
+              "solution": 5.594265,
+              "base": 392.66923,
+              "correct": true
+            },
+            {
+              "prior": 17.146558,
+              "base": 391.336347,
+              "anchor": 5.678413,
+              "solution": 5.609531,
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "44498944",
+        "402653184"
+      ],
+      "solution_memory": [
+        "41762816",
+        "402653184"
+      ],
+      "prior_memory": [
+        "39378944",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "41537536",
+        "402653184"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [
+        {
+          "name": "same frame shifted mask",
+          "weight": 1,
+          "correct": true,
+          "speed": null,
+          "relative_to_prior": null,
+          "score": 1,
+          "pairs_ms": []
+        }
+      ],
+      "cases": [],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "42508288",
+        "402653184"
+      ],
+      "solution_memory": [
+        "40206336",
+        "402653184"
+      ],
+      "prior_memory": [
+        "41447424",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "41635840",
+        "402653184"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [
+        {
+          "name": "alternating A and B",
+          "weight": 1,
+          "correct": true,
+          "speed": null,
+          "relative_to_prior": null,
+          "score": 1,
+          "pairs_ms": []
+        }
+      ],
+      "cases": [],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "41938944",
+        "402653184"
+      ],
+      "solution_memory": [
+        "41754624",
+        "115343360"
+      ],
+      "prior_memory": [
+        "41472000",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "38019072",
+        "115343360"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [],
+      "cases": [
+        {
+          "name": "alternating",
+          "weight": 7,
+          "correct": true,
+          "score": 6.125,
+          "anchor_over_candidate": 0.9859485168045616,
+          "stock_over_candidate": 58.63148459502802,
+          "absolute_fraction": 0.875,
+          "incremental_fraction": 0.875,
+          "pairs_ms": [
+            {
+              "base": 335.193777,
+              "solution": 5.427001,
+              "prior": 15.345883,
+              "anchor": 5.77136,
+              "correct": true
+            },
+            {
+              "solution": 5.288348,
+              "anchor": 5.21435,
+              "base": 315.330915,
+              "prior": 15.476261,
+              "correct": true
+            },
+            {
+              "anchor": 5.503912,
+              "prior": 15.634605,
+              "solution": 5.618681,
+              "base": 336.132918,
+              "correct": true
+            },
+            {
+              "prior": 15.366216,
+              "base": 353.205623,
+              "anchor": 7.26721,
+              "solution": 6.780317,
+              "correct": true
+            },
+            {
+              "base": 333.05545,
+              "solution": 5.763454,
+              "prior": 15.908898,
+              "anchor": 5.8421,
+              "correct": true
+            },
+            {
+              "solution": 5.380816,
+              "anchor": 5.304891,
+              "base": 312.126789,
+              "prior": 15.654837,
+              "correct": true
+            },
+            {
+              "anchor": 5.628023,
+              "prior": 15.673091,
+              "solution": 6.819361,
+              "base": 322.997907,
+              "correct": true
+            },
+            {
+              "prior": 15.485761,
+              "base": 322.030998,
+              "anchor": 5.490944,
+              "solution": 5.833816,
+              "correct": true
+            },
+            {
+              "base": 336.004344,
+              "solution": 5.440532,
+              "prior": 15.300014,
+              "anchor": 5.504957,
+              "correct": true
+            },
+            {
+              "solution": 5.378148,
+              "anchor": 5.219063,
+              "base": 320.101255,
+              "prior": 15.217262,
+              "correct": true
+            },
+            {
+              "anchor": 5.571321,
+              "prior": 20.231227,
+              "solution": 5.681679,
+              "base": 336.709657,
+              "correct": true
+            },
+            {
+              "prior": 15.244725,
+              "base": 296.625332,
+              "anchor": 5.325238,
+              "solution": 5.297689,
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "42283008",
+        "402653184"
+      ],
+      "solution_memory": [
+        "41566208",
+        "115343360"
+      ],
+      "prior_memory": [
+        "39436288",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "38088704",
+        "115343360"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [
+        {
+          "name": "at cutover",
+          "weight": 1,
+          "correct": true,
+          "speed": null,
+          "relative_to_prior": null,
+          "score": 1,
+          "pairs_ms": []
+        }
+      ],
+      "cases": [],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "41967616",
+        "402653184"
+      ],
+      "solution_memory": [
+        "41611264",
+        "115343360"
+      ],
+      "prior_memory": [
+        "39993344",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "38539264",
+        "115343360"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [
+        {
+          "name": "before cutover",
+          "weight": 1,
+          "correct": true,
+          "speed": null,
+          "relative_to_prior": null,
+          "score": 1,
+          "pairs_ms": []
+        }
+      ],
+      "cases": [],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "42520576",
+        "402653184"
+      ],
+      "solution_memory": [
+        "39485440",
+        "115343360"
+      ],
+      "prior_memory": [
+        "39358464",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "39407616",
+        "115343360"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [
+        {
+          "name": "late old batch",
+          "weight": 1,
+          "correct": true,
+          "speed": null,
+          "relative_to_prior": null,
+          "score": 1,
+          "pairs_ms": []
+        }
+      ],
+      "cases": [],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "41189376",
+        "402653184"
+      ],
+      "solution_memory": [
+        "41050112",
+        "115343360"
+      ],
+      "prior_memory": [
+        "35803136",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "41443328",
+        "115343360"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [],
+      "cases": [
+        {
+          "name": "old-new-old",
+          "weight": 6,
+          "correct": true,
+          "score": 5.25,
+          "anchor_over_candidate": 0.9991263536557514,
+          "stock_over_candidate": 63.34714348854472,
+          "absolute_fraction": 0.875,
+          "incremental_fraction": 0.875,
+          "pairs_ms": [
+            {
+              "base": 290.964675,
+              "solution": 4.561907,
+              "prior": 14.157468,
+              "anchor": 4.372055,
+              "correct": true
+            },
+            {
+              "solution": 4.300887,
+              "anchor": 4.45756,
+              "base": 292.133141,
+              "prior": 14.565121,
+              "correct": true
+            },
+            {
+              "anchor": 4.499713,
+              "prior": 14.065014,
+              "solution": 4.518861,
+              "base": 278.298403,
+              "correct": true
+            },
+            {
+              "prior": 14.536551,
+              "base": 272.345137,
+              "anchor": 4.502301,
+              "solution": 4.29888,
+              "correct": true
+            },
+            {
+              "base": 290.427685,
+              "solution": 4.585094,
+              "prior": 14.173711,
+              "anchor": 4.331168,
+              "correct": true
+            },
+            {
+              "solution": 4.247158,
+              "anchor": 4.414444,
+              "base": 271.463983,
+              "prior": 14.742934,
+              "correct": true
+            },
+            {
+              "anchor": 4.341208,
+              "prior": 14.061503,
+              "solution": 4.554373,
+              "base": 278.704888,
+              "correct": true
+            },
+            {
+              "prior": 14.343076,
+              "base": 307.179396,
+              "anchor": 4.724066,
+              "solution": 4.333605,
+              "correct": true
+            },
+            {
+              "base": 281.491269,
+              "solution": 5.023886,
+              "prior": 15.598831,
+              "anchor": 4.806707,
+              "correct": true
+            },
+            {
+              "solution": 4.773287,
+              "anchor": 4.785227,
+              "base": 291.771295,
+              "prior": 15.238484,
+              "correct": true
+            },
+            {
+              "anchor": 4.427465,
+              "prior": 14.460919,
+              "solution": 4.728156,
+              "base": 270.183909,
+              "correct": true
+            },
+            {
+              "prior": 15.123382,
+              "base": 278.662039,
+              "anchor": 4.507785,
+              "solution": 4.296951,
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "44474368",
+        "402653184"
+      ],
+      "solution_memory": [
+        "41783296",
+        "115343360"
+      ],
+      "prior_memory": [
+        "41525248",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "37322752",
+        "115343360"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [],
+      "cases": [
+        {
+          "name": "reprocess",
+          "weight": 5,
+          "correct": true,
+          "score": 4.375,
+          "anchor_over_candidate": 0.9976580833461091,
+          "stock_over_candidate": 52.109639403421916,
+          "absolute_fraction": 0.875,
+          "incremental_fraction": 0.875,
+          "pairs_ms": [
+            {
+              "base": 248.2513,
+              "solution": 5.198952,
+              "prior": 24.777973,
+              "anchor": 5.033967,
+              "correct": true
+            },
+            {
+              "solution": 4.656694,
+              "anchor": 4.724314,
+              "base": 254.285141,
+              "prior": 23.69421,
+              "correct": true
+            },
+            {
+              "anchor": 5.342926,
+              "prior": 25.068949,
+              "solution": 4.970271,
+              "base": 263.556459,
+              "correct": true
+            },
+            {
+              "prior": 23.465959,
+              "base": 275.753163,
+              "anchor": 4.925322,
+              "solution": 4.810524,
+              "correct": true
+            },
+            {
+              "base": 261.012511,
+              "solution": 5.239558,
+              "prior": 29.910059,
+              "anchor": 5.084602,
+              "correct": true
+            },
+            {
+              "solution": 5.28847,
+              "anchor": 4.848657,
+              "base": 254.211437,
+              "prior": 22.678465,
+              "correct": true
+            },
+            {
+              "anchor": 4.957641,
+              "prior": 24.054998,
+              "solution": 4.968952,
+              "base": 264.255164,
+              "correct": true
+            },
+            {
+              "prior": 24.793978,
+              "base": 264.600045,
+              "anchor": 5.563172,
+              "solution": 5.044896,
+              "correct": true
+            },
+            {
+              "base": 256.612931,
+              "solution": 5.37613,
+              "prior": 26.277603,
+              "anchor": 5.363187,
+              "correct": true
+            },
+            {
+              "solution": 5.241636,
+              "anchor": 4.910391,
+              "base": 258.285495,
+              "prior": 22.393571,
+              "correct": true
+            },
+            {
+              "anchor": 4.938537,
+              "prior": 27.020946,
+              "solution": 5.273586,
+              "base": 273.026293,
+              "correct": true
+            },
+            {
+              "prior": 23.02925,
+              "base": 283.68647,
+              "anchor": 4.942486,
+              "solution": 4.808053,
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "44244992",
+        "402653184"
+      ],
+      "solution_memory": [
+        "41185280",
+        "115343360"
+      ],
+      "prior_memory": [
+        "41422848",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "40976384",
+        "115343360"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [
+        {
+          "name": "same-frame era pair",
+          "weight": 1,
+          "correct": true,
+          "speed": null,
+          "relative_to_prior": null,
+          "score": 1,
+          "pairs_ms": []
+        }
+      ],
+      "cases": [],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "42643456",
+        "402653184"
+      ],
+      "solution_memory": [
+        "40984576",
+        "115343360"
+      ],
+      "prior_memory": [
+        "39284736",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "41861120",
+        "115343360"
+      ]
+    },
+    {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "contracts": [
+        {
+          "name": "unchanged A",
+          "weight": 1,
+          "correct": true,
+          "speed": null,
+          "relative_to_prior": null,
+          "score": 1,
+          "pairs_ms": []
+        }
+      ],
+      "cases": [],
+      "nativeCPU": {
+        "architecture": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor",
+        "workerCPU": "90",
+        "judgeCPU": "91"
+      },
+      "base_memory": [
+        "41541632",
+        "402653184"
+      ],
+      "solution_memory": [
+        "40255488",
+        "115343360"
+      ],
+      "prior_memory": [
+        "39530496",
+        "402653184"
+      ],
+      "anchor_memory": [
+        "41558016",
+        "115343360"
+      ]
+    }
+  ]
+}

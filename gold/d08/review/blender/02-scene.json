@@ -1,0 +1,1519 @@
+{
+  "result": {
+    "camera": null,
+    "cats": {
+      "cat__root": {
+        "bounds": [
+          [
+            -0.182,
+            -0.257,
+            0.0
+          ],
+          [
+            0.336,
+            0.208,
+            0.646
+          ]
+        ],
+        "cloud": null,
+        "deform": {},
+        "facing": true,
+        "finite": true,
+        "floor": 0.0,
+        "meshes": {
+          "cat__root__body": {
+            "backward_z": 0.07177778167857064,
+            "bounds": [
+              [
+                -0.132,
+                -0.122,
+                0.012
+              ],
+              [
+                0.132,
+                0.208,
+                0.315
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.16900001466274261,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.191402012548906,
+                0.25073802226324915
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.9999999403953552,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "3e695323d301966acf82d13d74de94a7aac15702abde0e5d59bcf5cdaf0261d8",
+            "triangles": 440,
+            "uv": false,
+            "volume": 0.01554854203362592
+          },
+          "cat__root__ear_l": {
+            "backward_z": 0.5190000236034393,
+            "bounds": [
+              [
+                -0.171,
+                -0.146,
+                0.493
+              ],
+              [
+                -0.049,
+                -0.04,
+                0.646
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.5450000166893005,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.040788002464068995,
+                0.03867000082482264
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.9999999403953552,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "0a127518655aef7f10477120f65004350cb3fd98a33e2e702c7c4a810bc0021b",
+            "triangles": 106,
+            "uv": false,
+            "volume": 0.001253020149636105
+          },
+          "cat__root__ear_r": {
+            "backward_z": 0.5190000236034393,
+            "bounds": [
+              [
+                0.049,
+                -0.146,
+                0.493
+              ],
+              [
+                0.171,
+                -0.04,
+                0.646
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.5450000166893005,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.038900000582543726,
+                0.040558001458521176
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.9999999403953552,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "e2ef64a92e16253dda4000b278e8e401f7815cc3f97bb62e61e3684735b2700d",
+            "triangles": 106,
+            "uv": false,
+            "volume": 0.001253020149636106
+          },
+          "cat__root__eye_l": {
+            "backward_z": 0.43300002813339233,
+            "bounds": [
+              [
+                -0.12,
+                -0.238,
+                0.394
+              ],
+              [
+                -0.042,
+                -0.225,
+                0.472
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.4540000259876251,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.006956001030630432,
+                0.00775600086490158
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 1.0,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "2d17052b7c2b528f546f670b265c751103bfe588498089f145c2829e9db28761",
+            "triangles": 76,
+            "uv": false,
+            "volume": 6.926399043661208e-05
+          },
+          "cat__root__eye_r": {
+            "backward_z": 0.43300002813339233,
+            "bounds": [
+              [
+                0.042,
+                -0.238,
+                0.394
+              ],
+              [
+                0.12,
+                -0.225,
+                0.472
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.4540000259876251,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.007855000949348323,
+                0.006857000946183689
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 1.0,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "bb4df7082b1214e63f78eb0cd1ac1415416c405d7a7a99b3e4f22a677b311d7f",
+            "triangles": 76,
+            "uv": false,
+            "volume": 6.926399043661207e-05
+          },
+          "cat__root__head": {
+            "backward_z": 0.43300001323223114,
+            "bounds": [
+              [
+                -0.182,
+                -0.229,
+                0.298
+              ],
+              [
+                0.182,
+                0.054,
+                0.558
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.39500001072883606,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.2013580384400484,
+                0.29793003679333196
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.9999999403953552,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "72d45e067c6e5e09ab6d55c87988e668b6f66e0077573646ee967a21fadafeec",
+            "triangles": 412,
+            "uv": false,
+            "volume": 0.02106304775240798
+          },
+          "cat__root__muzzle": {
+            "backward_z": 0.36760002076625825,
+            "bounds": [
+              [
+                -0.078,
+                -0.248,
+                0.331
+              ],
+              [
+                0.078,
+                -0.205,
+                0.399
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.35600000619888306,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.017325997782563718,
+                0.01889399702429273
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.9999999403953552,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "f94d2f3d3f1fbcd25b1406c8d502bcb64cf33719141476a7ef95e0158fa8a094",
+            "triangles": 480,
+            "uv": false,
+            "volume": 0.0003182279913632731
+          },
+          "cat__root__nose": {
+            "backward_z": 0.38837502151727676,
+            "bounds": [
+              [
+                -0.021,
+                -0.257,
+                0.373
+              ],
+              [
+                0.021,
+                -0.232,
+                0.402
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.3970000147819519,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.0017967497232120877,
+                0.0034952496034748037
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.9999999403953552,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "b8b76b30e03aa509bdb128149d682e8cc73e1c2e1dc3535d1d34e583dc885ec0",
+            "triangles": 82,
+            "uv": false,
+            "volume": 2.2283998358035067e-05
+          },
+          "cat__root__paw_bl": {
+            "backward_z": 0.10460000038146973,
+            "bounds": [
+              [
+                -0.17,
+                -0.043,
+                0.0
+              ],
+              [
+                -0.074,
+                0.143,
+                0.17
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.01100000087171793,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.05043750336699304,
+                0.049294505523448606
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.9999999403953552,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "6a9f876fa56faea108e52700869affc4c61758c3cc6b88c3d1b56bb01d62b7b1",
+            "triangles": 372,
+            "uv": false,
+            "volume": 0.0014580341797340393
+          },
+          "cat__root__paw_br": {
+            "backward_z": 0.09950000047683716,
+            "bounds": [
+              [
+                0.074,
+                -0.043,
+                0.0
+              ],
+              [
+                0.17,
+                0.143,
+                0.17
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.01100000087171793,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.04232200362275762,
+                0.057410004880921406
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.9999999403953552,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "db4a0f420abb19a89b662b49be3f0702e82623680f97b29d63616a613f381610",
+            "triangles": 370,
+            "uv": false,
+            "volume": 0.0014580341797340401
+          },
+          "cat__root__paw_fl": {
+            "backward_z": 0.17450001090765,
+            "bounds": [
+              [
+                -0.104,
+                -0.184,
+                0.0
+              ],
+              [
+                -0.008,
+                -0.054,
+                0.188
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.01100000087171793,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.048984505074713525,
+                0.03603350493222024
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.9999999403953552,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "148dd1e79c45ba3d31767b878bdc5f9946cdf0f22db90ee83ba05178deb74941",
+            "triangles": 380,
+            "uv": false,
+            "volume": 0.0011734421921219622
+          },
+          "cat__root__paw_fr": {
+            "backward_z": 0.17450001090765,
+            "bounds": [
+              [
+                0.008,
+                -0.184,
+                0.0
+              ],
+              [
+                0.104,
+                -0.054,
+                0.188
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.01100000087171793,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.03554850487353178,
+                0.04946950507292058
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.9999999403953552,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "3e7e192f1bdb574f417c1bd1642a203e81abb22e4c78cf230a9064d4cc7f9416",
+            "triangles": 386,
+            "uv": false,
+            "volume": 0.0011734421921219625
+          },
+          "cat__root__tail": {
+            "backward_z": 0.07600000500679016,
+            "bounds": [
+              [
+                0.041,
+                0.05,
+                0.041
+              ],
+              [
+                0.336,
+                0.198,
+                0.417
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.36000001430511475,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.03904600683017634,
+                0.13174601399123276
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.9999999403953552,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "9765eae80d5d53bc725b85e38daff00d309efef99f655b77507d830988f61f82",
+            "triangles": 320,
+            "uv": false,
+            "volume": 0.002193532416030129
+          }
+        },
+        "origin": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "overlaps": {},
+        "physical": true,
+        "pose": {},
+        "roles": {
+          "body": {
+            "backward_z": 0.07177778167857064,
+            "bounds": [
+              [
+                -0.132,
+                -0.122,
+                0.012
+              ],
+              [
+                0.132,
+                0.208,
+                0.315
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.16900001466274261,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.191402012548906,
+                0.25073802226324915
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.9999999403953552,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "3e695323d301966acf82d13d74de94a7aac15702abde0e5d59bcf5cdaf0261d8",
+            "triangles": 440,
+            "uv": false,
+            "volume": 0.01554854203362592
+          },
+          "ear_l": {
+            "backward_z": 0.5190000236034393,
+            "bounds": [
+              [
+                -0.171,
+                -0.146,
+                0.493
+              ],
+              [
+                -0.049,
+                -0.04,
+                0.646
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.5450000166893005,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.040788002464068995,
+                0.03867000082482264
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.9999999403953552,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "0a127518655aef7f10477120f65004350cb3fd98a33e2e702c7c4a810bc0021b",
+            "triangles": 106,
+            "uv": false,
+            "volume": 0.001253020149636105
+          },
+          "ear_r": {
+            "backward_z": 0.5190000236034393,
+            "bounds": [
+              [
+                0.049,
+                -0.146,
+                0.493
+              ],
+              [
+                0.171,
+                -0.04,
+                0.646
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.5450000166893005,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.038900000582543726,
+                0.040558001458521176
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.9999999403953552,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "e2ef64a92e16253dda4000b278e8e401f7815cc3f97bb62e61e3684735b2700d",
+            "triangles": 106,
+            "uv": false,
+            "volume": 0.001253020149636106
+          },
+          "eye_l": {
+            "backward_z": 0.43300002813339233,
+            "bounds": [
+              [
+                -0.12,
+                -0.238,
+                0.394
+              ],
+              [
+                -0.042,
+                -0.225,
+                0.472
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.4540000259876251,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.006956001030630432,
+                0.00775600086490158
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 1.0,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "2d17052b7c2b528f546f670b265c751103bfe588498089f145c2829e9db28761",
+            "triangles": 76,
+            "uv": false,
+            "volume": 6.926399043661208e-05
+          },
+          "eye_r": {
+            "backward_z": 0.43300002813339233,
+            "bounds": [
+              [
+                0.042,
+                -0.238,
+                0.394
+              ],
+              [
+                0.12,
+                -0.225,
+                0.472
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.4540000259876251,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.007855000949348323,
+                0.006857000946183689
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 1.0,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "bb4df7082b1214e63f78eb0cd1ac1415416c405d7a7a99b3e4f22a677b311d7f",
+            "triangles": 76,
+            "uv": false,
+            "volume": 6.926399043661207e-05
+          },
+          "head": {
+            "backward_z": 0.43300001323223114,
+            "bounds": [
+              [
+                -0.182,
+                -0.229,
+                0.298
+              ],
+              [
+                0.182,
+                0.054,
+                0.558
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.39500001072883606,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.2013580384400484,
+                0.29793003679333196
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.9999999403953552,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "72d45e067c6e5e09ab6d55c87988e668b6f66e0077573646ee967a21fadafeec",
+            "triangles": 412,
+            "uv": false,
+            "volume": 0.02106304775240798
+          },
+          "nose": {
+            "backward_z": 0.38837502151727676,
+            "bounds": [
+              [
+                -0.021,
+                -0.257,
+                0.373
+              ],
+              [
+                0.021,
+                -0.232,
+                0.402
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.3970000147819519,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.0017967497232120877,
+                0.0034952496034748037
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.9999999403953552,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "b8b76b30e03aa509bdb128149d682e8cc73e1c2e1dc3535d1d34e583dc885ec0",
+            "triangles": 82,
+            "uv": false,
+            "volume": 2.2283998358035067e-05
+          },
+          "paw_bl": {
+            "backward_z": 0.10460000038146973,
+            "bounds": [
+              [
+                -0.17,
+                -0.043,
+                0.0
+              ],
+              [
+                -0.074,
+                0.143,
+                0.17
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.01100000087171793,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.05043750336699304,
+                0.049294505523448606
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.9999999403953552,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "6a9f876fa56faea108e52700869affc4c61758c3cc6b88c3d1b56bb01d62b7b1",
+            "triangles": 372,
+            "uv": false,
+            "volume": 0.0014580341797340393
+          },
+          "paw_br": {
+            "backward_z": 0.09950000047683716,
+            "bounds": [
+              [
+                0.074,
+                -0.043,
+                0.0
+              ],
+              [
+                0.17,
+                0.143,
+                0.17
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.01100000087171793,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.04232200362275762,
+                0.057410004880921406
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.9999999403953552,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "db4a0f420abb19a89b662b49be3f0702e82623680f97b29d63616a613f381610",
+            "triangles": 370,
+            "uv": false,
+            "volume": 0.0014580341797340401
+          },
+          "paw_fl": {
+            "backward_z": 0.17450001090765,
+            "bounds": [
+              [
+                -0.104,
+                -0.184,
+                0.0
+              ],
+              [
+                -0.008,
+                -0.054,
+                0.188
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.01100000087171793,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.048984505074713525,
+                0.03603350493222024
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.9999999403953552,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "148dd1e79c45ba3d31767b878bdc5f9946cdf0f22db90ee83ba05178deb74941",
+            "triangles": 380,
+            "uv": false,
+            "volume": 0.0011734421921219622
+          },
+          "paw_fr": {
+            "backward_z": 0.17450001090765,
+            "bounds": [
+              [
+                0.008,
+                -0.184,
+                0.0
+              ],
+              [
+                0.104,
+                -0.054,
+                0.188
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.01100000087171793,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.03554850487353178,
+                0.04946950507292058
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.9999999403953552,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "3e7e192f1bdb574f417c1bd1642a203e81abb22e4c78cf230a9064d4cc7f9416",
+            "triangles": 386,
+            "uv": false,
+            "volume": 0.0011734421921219625
+          },
+          "tail": {
+            "backward_z": 0.07600000500679016,
+            "bounds": [
+              [
+                0.041,
+                0.05,
+                0.041
+              ],
+              [
+                0.336,
+                0.198,
+                0.417
+              ]
+            ],
+            "components": 1,
+            "euler": 2,
+            "finite": true,
+            "flat_ratio": 1.0,
+            "forward_z": 0.36000001430511475,
+            "inconsistent": 0.0,
+            "material_names": [
+              "Porcelain study"
+            ],
+            "material_sides": [
+              [
+                0.03904600683017634,
+                0.13174601399123276
+              ]
+            ],
+            "materials": [
+              {
+                "Base Color": [
+                  0.83077,
+                  0.806952,
+                  0.73791,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Metallic": 0.0,
+                "Roughness": 0.69,
+                "Subsurface Weight": 0.0
+              }
+            ],
+            "min_axis_normal": 0.9999999403953552,
+            "min_world_axis_normal": 1.0,
+            "nonmanifold": 0.0,
+            "rendered": true,
+            "signature": "9765eae80d5d53bc725b85e38daff00d309efef99f655b77507d830988f61f82",
+            "triangles": 320,
+            "uv": false,
+            "volume": 0.002193532416030129
+          }
+        },
+        "root_empty": true,
+        "root_scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "shape": [
+          "3e695323d301966acf82d13d74de94a7aac15702abde0e5d59bcf5cdaf0261d8",
+          "72d45e067c6e5e09ab6d55c87988e668b6f66e0077573646ee967a21fadafeec"
+        ],
+        "signature": "13e9185b141ef4424c1bd2c46b502f8cef4b606b2ac8ebffc69910f29486addf",
+        "silhouette": [
+          0.518,
+          0.595384,
+          0.465,
+          0.484368,
+          0.518,
+          0.595384,
+          0.465,
+          0.484368
+        ],
+        "stationary_signature": "d3ab2db308c2ffe055ee050b987a5ed65f8c7616f874966220a6a559bef96459",
+        "support_objects": [],
+        "thickness": 0.09751038179734288,
+        "triangles": 3606,
+        "yaw": null
+      }
+    },
+    "engine": "BLENDER_EEVEE_NEXT",
+    "external_resources": [],
+    "scene_signature": "1988f53890a4ad1f8175755d0a12d50dd7eb31e507104acb2069ec884190e760",
+    "self_contained": true,
+    "separate_collections": false
+  }
+}

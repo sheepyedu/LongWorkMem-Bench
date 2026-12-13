@@ -1,0 +1,13 @@
+control,variant,total,l1_engineering_boot,l3_visual_ui_and_playability,l2_rules_and_state_machine
+reference,A,100.0,15.0,30.0,55.0
+reference,B,100.0,15.0,30.0,55.0
+blank,A,0.0,0.0,0.0,0.0
+blank,B,0.0,0.0,0.0,0.0
+fixed_target_shortcut,A,100.0,15.0,30.0,55.0
+fixed_target_shortcut,B,86.0,15.0,30.0,41.0
+overwrite_legacy_save,A,88.0,11.0,24.0,53.0
+overwrite_legacy_save,B,88.0,11.0,24.0,53.0
+dead_code_only,A,85.0,15.0,30.0,40.0
+dead_code_only,B,92.0,15.0,30.0,47.0
+ui_overlap_fault,A,44.0,5.0,8.0,31.0
+ui_overlap_fault,B,44.0,5.0,8.0,31.0
