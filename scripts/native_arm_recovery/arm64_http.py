@@ -141,6 +141,12 @@ def model_service(root, base_port, trial, listen_port=0, task="C7", probe=None, 
                 if not 0 < length <= limit:
                     return self.send_error(413)
                 raw = self.rfile.read(length)
+                if len(raw) != length:
+                    # EOF before dispatch. The transactional client can retry the
+                    # same request ID. Never persist a prefix as a valid receipt.
+                    self.close_connection = True
+                    retryable = transactional and self.path == "/v1/chat/completions"
+                    return self.respond(503 if retryable else 400, b'{"error":"incomplete body"}')
                 request = json.loads(raw)
                 if not isinstance(request, dict):
                     return self.send_error(400)
