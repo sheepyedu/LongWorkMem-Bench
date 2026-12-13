@@ -305,5 +305,24 @@ class RuleShiftTests(unittest.TestCase):
         self.assertNotIn(suite.PRIVATE_MARKERS[0], injected)
 
 
+class AcceptanceDiagnostics(unittest.TestCase):
+    def test_failure_names_window_without_dumping_native_output(self):
+        from tasks.g.g2.acceptance import _check_differences
+        records = {"reference": {"checks": {"G2-PLAY_ALL": ("pass", 2, "W10")}},
+                   "control": {"checks": {"G2-PLAY_ALL": ("fail", 0, "W10")}}}
+        with TemporaryDirectory() as folder:
+            path = Path(folder)
+            evidence = path / "control/native-evidence"
+            evidence.mkdir(parents=True)
+            (evidence / "W10.json").write_text(json.dumps(
+                {"play_all": {"fault": "crash", "actual": "private trace"}}))
+            _check_differences(path, records, "control", {"G2-PLAY_ALL"})
+            with self.assertRaises(AssertionError) as result:
+                _check_differences(path, records, "control", set())
+            self.assertIn("W10", str(result.exception))
+            self.assertIn("crash", str(result.exception))
+            self.assertNotIn("private trace", str(result.exception))
+
+
 if __name__ == "__main__":
     unittest.main()
