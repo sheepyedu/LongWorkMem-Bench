@@ -68,7 +68,7 @@ W12_MATERIAL = "gridspan-17217-A/2.2"
 W12_SCORING = "gridspan-score/2.2"
 
 C12_MATERIAL = "symcore-en/2.2"
-C12_SCORING = "symcore-score/3.3"
+C12_SCORING = "symcore-score/3.4"
 
 C13_LEGACY_MATERIAL = "sqlglot-warehouse-25.34.1/1.1"
 C13_PREVIOUS_MATERIAL = "sqlglot-warehouse-25.34.1/1.2"
