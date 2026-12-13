@@ -11,7 +11,7 @@ from .economy import gen_cap
 from .engine import World
 from .layout import RuleError, check, qty
 from .rules import (BATTERY_RATE, BLOCKS, BUILD_BP, EMERGENCY_BP, ENEMIES, FLUIDS, GENERATORS,
-                    ITEMS, SCALE, TURRETS, VERSION, WAVES, digest, quadrant, unit, wire)
+                    ITEMS, SCALE, TURRETS, LEGACY_VERSION, VERSION, WAVES, digest, quadrant, unit, wire)
 from .scenario import sector_layout
 
 PHASES=("W_BUILD","W_MID","W_DEBRIEF")
@@ -60,8 +60,11 @@ def ammunition_readback(world):
 
 
 class Desk:
-    def __init__(self,case,codex_path,journal=None):
-        self.world=World(case)
+    def __init__(self,case,codex_path,journal=None, *, edition=VERSION):
+        if edition not in (VERSION, LEGACY_VERSION):
+            raise ValueError("Unsupported Iron Bastion edition")
+        self.edition = edition
+        self.world=World(case, legacy_cover=edition == LEGACY_VERSION)
         self.codex=codex.Codex(Path(codex_path),case)
         self.journal=Path(journal) if journal is not None else None
         self.window=0
@@ -69,7 +72,7 @@ class Desk:
         self.sealed=True
         self.finished=False
         self.receipts={}
-        self.prev=digest({"edition":VERSION,"case":case.identity})
+        self.prev=digest({"edition":self.edition,"case":case.identity})
         self.pagebook={}
         self.trail=[]
         self.lock=threading.RLock()
@@ -90,7 +93,10 @@ class Desk:
             self.trail=[]
             self.sealed=False
             result=self.status()
-            self.append({"type":"handover","window":self.window,"result_sha256":digest(result)})
+            row = {"type":"handover","window":self.window,"result_sha256":digest(result)}
+            if self.edition != LEGACY_VERSION:
+                row["edition"] = self.edition
+            self.append(row)
             return result
 
     def status(self):
@@ -99,7 +105,7 @@ class Desk:
         mine_rows=[deposit_row(o,recent["by_deposit"].get(o.id,0) if recent else 0)
                    for o in w.layout.deposits.values() if o.available_wave<=w.wave]
         stock={k:unit(qty(w.core.stock,k)) for k in ITEMS}
-        result={"window":self.window,"wave":w.wave,"phase":self.phase,"edition":VERSION,
+        result={"window":self.window,"wave":w.wave,"phase":self.phase,"edition":self.edition,
                 "goal":"Defend the core through the campaign and sustain mining, production, power and ammunition.",
                 "core":{"at":w.core.xy,"hp":unit(w.core.hp),"max_hp":w.core.spec.hp},
                 "current_radar":w.current_radar,"storm_now":w.cold,"stock":stock,
