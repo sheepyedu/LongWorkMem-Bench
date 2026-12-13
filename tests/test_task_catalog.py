@@ -29,6 +29,11 @@ class CatalogTests(unittest.TestCase):
                 records = catalog.load(domain)
                 self.assertEqual({row["id"] for row in records}, ids)
                 for row in records:
+                    if row["id"] == "S1":
+                        self.assertEqual(row["path"], "tasks/s1v2")
+                        self.assertIn("3.4", row["version"])
+                        self.assertIn("tasks/s1/README.md", catalog.references(row))
+                        continue
                     package = source / row["id"].lower()
                     self.assertTrue((catalog.ROOT / row["path"]).is_relative_to(package), row["key"])
 

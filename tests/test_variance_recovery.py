@@ -23,8 +23,8 @@ class VarianceRecovery(unittest.TestCase):
 
     def test_schedule_and_unscored_partial(self):
         jobs = list(batch.jobs())
-        self.assertEqual(len(set(jobs)), 224)
-        self.assertEqual(len(jobs), 224)
+        self.assertEqual(len(set(jobs)), 208)
+        self.assertEqual(len(jobs), 208)
         self.assertEqual([r for task,r in jobs if task == "c3"], list(range(1,17)))
         self.assertEqual(batch.TURNS["c3"], 10)
         self.assertEqual(batch.TURNS["s5"], len(schedule()))
@@ -71,3 +71,29 @@ class VarianceRecovery(unittest.TestCase):
             self.assertEqual(batch.read_job(root, "c2", 1)["status"], "failed")
             self.assertFalse((root/"recovery/c1/01.json").exists())
             self.assertEqual(batch.read_job(root, "s5", 1)["score"], 61)
+
+    def test_legacy_s1_reports_are_read_only_and_reject_current_scores(self):
+        self.assertNotIn("s1", batch.TASKS)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            previous = root / "s1/01"
+            with self.assertRaisesRegex(ValueError, "Unsupported Qwen"):
+                batch.run_task("s1", previous)
+            self.assertFalse(previous.exists())
+            (previous / "session").mkdir(parents=True)
+            batch.save(previous.with_suffix(".json"), dict(status="scored"))
+            batch.save(previous / "session/manifest.json", dict(
+                model=batch.MODEL, score_version=3, status="complete", calls=[[]] * 80))
+            batch.save(previous / "grade.json", dict(total=42))
+            current = root / "s1/02"
+            current.mkdir()
+            batch.save(current.with_suffix(".json"), dict(status="scored"))
+            batch.save(current / "manifest.json", dict(task="s1v2"))
+            batch.save(current / "grade.json", dict(total=90, scoring="s1v2-closedloop-score/3.4"))
+            snapshot = batch.report(root)
+            self.assertEqual(len(snapshot["runs"]), 224)
+            group = next(row for row in snapshot["summary"] if row["task"] == "S1")
+            self.assertTrue(group["historical"])
+            self.assertEqual((group["n"], group["mean"]), (1, 42))
+            self.assertEqual(batch.read_job(root, "s1", 1)["plannedTurns"], 80)
+            self.assertEqual(batch.read_job(root, "s1", 2)["status"], "invalid")

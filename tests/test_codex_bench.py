@@ -4,7 +4,9 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
+
+from tasks import codex_bench
 
 from tasks.codex_bench import native_usage, recorded_turn, specs_for, verify_threads
 from tasks.codex_client import Client
@@ -178,12 +180,79 @@ class CodexThreadConfigTest(unittest.TestCase):
                     thread=dict(id="session"),
                 )
             )
-            for task in ("c1", "c1", "w1", "s1"):
-                client.start("contract", specs_for(task))
+            for task in ("c1", "c1", "w1", "s1", None):
+                client.start("contract", specs_for(task) if task else [])
                 cfg = client.rpc.call_args.args[1]
                 self.assertEqual(cfg["environments"], [])
                 self.assertFalse(cfg["allowProviderModelFallback"])
                 self.assertEqual(
-                    cfg["sandbox"], "read-only" if task == "s1" else "workspace-write"
+                    cfg["sandbox"], "workspace-write" if task else "read-only"
                 )
-                self.assertEqual("developerInstructions" in cfg, task != "s1")
+                self.assertEqual("developerInstructions" in cfg, bool(task))
+
+
+class S1DispatchTest(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.run = Path(tmp.name).resolve() / "run"
+
+    def test_default_run_uses_current_native_runner_and_its_defaults(self):
+        self.assertCountEqual([s["name"] for s in specs_for("s1")], [
+            "s1v2_inbox_list", "s1v2_inbox_read", "s1v2_notes", "s1v2_submit_window",
+        ])
+        with patch("tasks.s1v2.eval_runner.run_task", return_value={}) as launch, patch("builtins.print"):
+            codex_bench.main(["s1", str(self.run)])
+            launch.assert_called_once_with(self.run)
+            codex_bench.main(["s1", str(self.run), "--model", "fixture", "--effort", "high"])
+            launch.assert_called_with(self.run, model="fixture", effort="high")
+        self.assertFalse(self.run.exists())
+
+    def test_current_offline_replay_and_version_rejection(self):
+        from tasks.s1v2.eval_runner import run_task
+        from tasks.s1v2.tests.test_runner import fake_engine
+
+        grade = run_task(self.run, "oracle", engine_factory=fake_engine)
+        self.assertEqual(grade["scoring"], "s1v2-closedloop-score/3.4")
+        with patch("builtins.print") as output:
+            codex_bench.main(["s1", str(self.run), "--replay"])
+            self.assertEqual(json.loads(output.call_args.args[0]), grade)
+        with self.assertRaisesRegex(ValueError, "Selected task"):
+            codex_bench.replay(self.run, selected_task="c1")
+        path = self.run / "manifest.json"
+        manifest = json.loads(path.read_text())
+        path.write_text(json.dumps(dict(manifest, task_id="s1")))
+        with self.assertRaisesRegex(ValueError, "Conflicting"):
+            codex_bench.replay(self.run)
+        path.write_text(json.dumps(dict(manifest, scoring="s1v2-closedloop-score/3.3")))
+        with self.assertRaisesRegex(ValueError, "Manifest protocol"):
+            codex_bench.replay(self.run)
+
+    def test_archived_codex_two_session_replay(self):
+        # A deliberately invalid answer and retry yield a blank receipt each turn.
+        trace = self.run / "trace"
+        trace.mkdir(parents=True)
+        meta = dict(task_id="s1", model="fixture", effort="low", language="en",
+                    harness="codex-app-server", seed=codex_bench.PUBLIC_SEED,
+                    variant=codex_bench.PUBLIC_VARIANT, protocol=codex_bench.PROTOCOL,
+                    status="complete", backend="docker", limit=None, turns=[])
+        circuit = codex_bench.Circuit(meta["seed"], meta["variant"], 10, 2, 2, version=3, language="en")
+        (trace / "threads.jsonl").write_text("".join(
+            json.dumps(dict(thread=t, model="fixture", effort="low", tools=[])) + "\n"
+            for t in ("first", "second")
+        ))
+        for turn in range(1, 81):
+            attempts = [turn, turn + 80]
+            meta["turns"].append(dict(turn=turn, session="first" if turn <= 40 else "second",
+                                      attempts=attempts))
+            for idx in attempts:
+                (trace / f"turn-{idx}.jsonl").touch()
+            (trace / f"prompt-{turn}.txt").write_text(circuit.prompt(turn, "handover", ""))
+            receipt = circuit.receipt(turn, {}, "handover")
+            (self.run / f"receipt-{turn}.json").write_text(json.dumps(receipt))
+        (self.run / "manifest.json").write_text(json.dumps(meta))
+        with patch.object(codex_bench, "recorded_turn", return_value="invalid"), \
+                patch.object(codex_bench, "native_usage", return_value={}):
+            grade = codex_bench.replay(self.run, selected_task="s1")
+        self.assertEqual(grade["total"], 0)
+        self.assertEqual(len(grade["desks"]), 10)

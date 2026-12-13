@@ -131,3 +131,10 @@ G3_SCORING = "thunderwing-score/3"
 
 G5_MATERIAL = "cindercrypt-en/2"
 G5_SCORING = "cindercrypt-score/8"
+
+S1V2_SEED = 17217
+S1V2_VARIANT = "A"
+S1V2_MATERIAL = "s1v2-closedloop-en/3.4"
+S1V2_SCORING = "s1v2-closedloop-score/3.4"
+S1V2_INTERFACE = "s1v2-pull-tools/3.4"
+S1V2_HANDOVER = "s1v2-native-continuous/3.4"

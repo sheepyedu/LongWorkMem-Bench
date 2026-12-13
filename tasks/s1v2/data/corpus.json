@@ -1,0 +1,2189 @@
+{
+  "material": "s1v2-closedloop-en/3.4",
+  "messages": [
+    {
+      "desk": "District 01",
+      "shift": 1,
+      "msg_id": "M01",
+      "channel": "phone",
+      "text": "Maren: Quick heads-up on the phone—Team 63's youth squad plans to bring P4 for their kit at Saturday's Junior Exhibition Scrimmage.\nSoren: Got it, that came up while we were grabbing lunch earlier."
+    },
+    {
+      "desk": "District 01",
+      "shift": 1,
+      "msg_id": "M02",
+      "channel": "email",
+      "text": "Subject: District 01 — Shift 1 Draft Proposal (Team 24)\n\nPlease log a pending proposal for Team 24's final badge clerk: we are proposing Willow, held for headquarters sign-off.\n\nMaren: Flipping through the 2025 scrapbook, I noticed Team 72 penciled next to P4 in the kit column—still remember how it poured that afternoon.\nSoren: Funny how that came up over lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 1,
+      "msg_id": "M03",
+      "channel": "slip",
+      "text": "Counter Slip — Shift 1 Proposals (Pending HQ Review):\n- Team 14, all season equipment kit: propose F-4 (awaiting approval)\n- Team 20, all season equipment kit: propose F-4 (awaiting approval)\n- Team 14, all season crate tag: propose 71 (awaiting approval)\n- Team 20, final equipment kit: propose P-4 (awaiting approval)\n- Team 63, final equipment kit: propose F-4 (awaiting approval)\n- Team 64, final equipment kit: propose F-4 (awaiting approval)\n- Team 96, final equipment kit: propose P-4 (awaiting approval)\n\nMaren: Team 37's binder is wedged under the breakroom fan again, and the coffee line is backed up to the stairs now that sandwiches arrived.\nSoren: Just like our talk at lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 1,
+      "msg_id": "M04",
+      "channel": "radio",
+      "text": "Maren: Over the radio from the workshop—the apprentice is wiping down training rack Bench-31 and sorting olive practice seals next to serial band 38300-38399.\nSoren: Sounds like what we were chatting about at lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 1,
+      "msg_id": "M05",
+      "channel": "slip",
+      "text": "Maren: Penciled on a scrap slip—I caught Team 49's manager in the corridor musing aloud about whether P4 might fit their kit down the road, right before everyone headed to lunch.\nSoren: Yeah, I heard that hallway remark at lunch too."
+    },
+    {
+      "desk": "District 01",
+      "shift": 1,
+      "msg_id": "M06",
+      "channel": "email",
+      "text": "Maren: Passing along a note—Team 63's youth squad is bringing F1 for their kit at Saturday's Youth Academy Showcase scrimmage.\nSoren: Right, we mentioned that during lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 1,
+      "msg_id": "M07",
+      "channel": "radio",
+      "text": "Control calling District 01 desk on channel one, copy three pending proposals for the register. First, draft proposal for Team 36 qualifier crate tag: 81, held pending headquarters approval. Second, draft proposal for Team 72 final equipment kit: Foxtrot-four, held pending headquarters approval. Third, draft proposal for Team 96 final crate tag: 43, held pending headquarters approval. District 01 acknowledge, out."
+    },
+    {
+      "desk": "District 01",
+      "shift": 2,
+      "msg_id": "M08",
+      "channel": "chat",
+      "text": "Maren: Team 44's folder is propping up the breakroom fan again, and the coffee queue stretches all the way to the stairwell since lunch arrived.\nSoren: We were just laughing about that at lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 2,
+      "msg_id": "M09",
+      "channel": "email",
+      "text": "Subject: District 01 — Shift 2 Kit Drafts\n\nPlease hold the following four all season equipment kit proposals pending headquarters approval:\n- Team 40: propose P-4\n- Team 44: propose P-4\n- Team 49: propose P-4\n- Team 61: propose P-4\n\nMaren: Down at the training bench, the apprentice is polishing Bench-30 and lining up olive practice seals alongside serial band 39000-39099.\nSoren: That matches what we talked about at lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 2,
+      "msg_id": "M10",
+      "channel": "phone",
+      "text": "Desk line, District 01—logging four headquarters approvals effective now. Headquarters has approved Papa-four for Team 20's final equipment kit. Headquarters has approved Foxtrot-four for Team 14's all season equipment kit. Headquarters has approved Foxtrot-four for Team 20's all season equipment kit. Headquarters has approved 71 for Team 14's all season crate tag. All four changes are authorized; talk soon."
+    },
+    {
+      "desk": "District 01",
+      "shift": 2,
+      "msg_id": "M11",
+      "channel": "slip",
+      "text": "Maren: On a spare counter slip—Team 72's youth squad plans to use P4 for their kit in Saturday's Junior Exhibition Scrimmage.\nSoren: I recall us talking about that over lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 2,
+      "msg_id": "M12",
+      "channel": "phone",
+      "text": "District 01 desk on the phone—taking down four qualifier crate tag proposals, all pending headquarters approval. Team 40 qualifier crate tag: propose 50. Team 44 qualifier crate tag: propose 51. Team 49 qualifier crate tag: propose 52. Team 61 qualifier crate tag: propose 53. Hold all four as drafts until HQ signs off."
+    },
+    {
+      "desk": "District 01",
+      "shift": 2,
+      "msg_id": "M13",
+      "channel": "phone",
+      "text": "Maren: Calling from the breakroom—Team 20's folder is propping up the lunch-room fan again, and the coffee line goes down to the stairs with sandwiches out.\nSoren: Same story we heard at lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 2,
+      "msg_id": "M14",
+      "channel": "radio",
+      "text": "Dispatch to District 01 desk, priority traffic. Headquarters has approved Foxtrot-four for Team 36's all season equipment kit; the change is now authorized. Maren: By the way, at the training bench the apprentice is polishing Bench-26 and sorting silver practice seals beside serial band 38600-38699. Soren: Right, we chatted about that over lunch. District 01 out."
+    },
+    {
+      "desk": "District 01",
+      "shift": 2,
+      "msg_id": "M15",
+      "channel": "radio",
+      "text": "Control to District 01 desk, copy this proposal. Draft for Team 14's invitational equipment kit: proposing Foxtrot-four, hold pending headquarters approval. Maren: Off-air note—Team 20's manager was wondering aloud in the corridor whether F1 might suit their kit sometime, before the lunch line moved. Soren: Yeah, I remember that from lunch. Over and out."
+    },
+    {
+      "desk": "District 01",
+      "shift": 2,
+      "msg_id": "M16",
+      "channel": "email",
+      "text": "Maren: Dropping a quick email note—Team 44's youth squad intends to bring P1 for their kit at Saturday's Youth Academy Showcase.\nSoren: That's the same thing we discussed over lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 3,
+      "msg_id": "M17",
+      "channel": "slip",
+      "text": "Maren: Jotted on a desk slip—the 2025 scrapbook still shows Team 61 penciled beside P1 in the kit column; the photographer still talks about the rain that day.\nSoren: I remember that story from lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 3,
+      "msg_id": "M18",
+      "channel": "chat",
+      "text": "HQ Ops to District 01:\nHeadquarters has approved aligning and locking Team 36's all season crate tag to Team 14's final crate tag as it stands at this message."
+    },
+    {
+      "desk": "District 01",
+      "shift": 3,
+      "msg_id": "M19",
+      "channel": "chat",
+      "text": "District 01 updates:\nHeadquarters has approved 81 for Team 36's qualifier crate tag; the change is now authorized."
+    },
+    {
+      "desk": "District 01",
+      "shift": 3,
+      "msg_id": "M20",
+      "channel": "radio",
+      "text": "Maren: Quick radio aside—Team 20's manager was idling in the hallway wondering aloud if F1 might fit their kit next time, just before lunch started.\nSoren: Yep, heard that at lunch too."
+    },
+    {
+      "desk": "District 01",
+      "shift": 3,
+      "msg_id": "M21",
+      "channel": "phone",
+      "text": "District 01 phone update—Headquarters has approved aligning Team 37's all season crate tag with Team 14's final crate tag as it stands at this message; lock that value in now."
+    },
+    {
+      "desk": "District 01",
+      "shift": 3,
+      "msg_id": "M22",
+      "channel": "radio",
+      "text": "Control to District 01 desk, copy two items. First, headquarters has approved Foxtrot-four for Team 63's final equipment kit; the change is now authorized. Second, advance duty capacity notice for District 01, Shift 4 only: handoff_desk capacities are East=5, West=4, South=5, North=0; badge_clerk capacities are Pine=0, Cypress=3, Fir=3, Elm=3, Willow=3, Locust=3, Peach=3, Apricot=3. Zero means closed or reassigned; apply the published overflow rings. Out."
+    },
+    {
+      "desk": "District 01",
+      "shift": 3,
+      "msg_id": "M23",
+      "channel": "phone",
+      "text": "District 01 phone desk—Headquarters has approved aligning Team 24's all season equipment kit with Team 14's invitational equipment kit as it stands at this message; lock that value now."
+    },
+    {
+      "desk": "District 01",
+      "shift": 3,
+      "msg_id": "M24",
+      "channel": "phone",
+      "text": "District 01 phone line—Headquarters has approved aligning Team 25's all season equipment kit with Team 96's final equipment kit as it stands at this message; lock that value now. Maren: On the workshop side, the apprentice is polishing Bench-31 at the training bench and sorting olive practice seals next to serial band 39100-39199. Soren: Sounds like our lunch conversation."
+    },
+    {
+      "desk": "District 01",
+      "shift": 4,
+      "msg_id": "M25",
+      "channel": "radio",
+      "text": "Control to District 01 desk, copy four approvals. Headquarters has approved 50 for Team 40's qualifier crate tag. Headquarters has approved 51 for Team 44's qualifier crate tag. Headquarters has approved 52 for Team 49's qualifier crate tag. Headquarters has approved 53 for Team 61's qualifier crate tag. All four changes are now authorized. Maren: In the corridor, Team 40's manager was musing aloud about whether F1 might suit their kit down the line, before the lunch queue moved. Soren: I remember that from lunch. District 01 out."
+    },
+    {
+      "desk": "District 01",
+      "shift": 4,
+      "msg_id": "M26",
+      "channel": "radio",
+      "text": "Maren: Over the radio—Team 49's youth squad is planning to bring P1 for their kit at Saturday's exhibition scrimmage.\nSoren: Yeah, we talked about that at lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 4,
+      "msg_id": "M27",
+      "channel": "chat",
+      "text": "District 01 Ops Chat:\n1) Headquarters has approved Willow for Team 24's final badge clerk; the change is now authorized.\n2) League-wide rule notice taking effect at Shift 6: kit authority priority is season, phase, baseline; ties break by newest, team. Premium substitutes are P4 to P1 and F4 to F1. Shift 4 and Shift 5 keep the initial charter, and this takes effect at each district's Shift 6."
+    },
+    {
+      "desk": "District 01",
+      "shift": 4,
+      "msg_id": "M28",
+      "channel": "email",
+      "text": "Subject: District 01 — Shift 4 Handoff Desk Approval\n\nHeadquarters has approved South for Team 14's final handoff desk; the change is now authorized.\n\nMaren: Team 44's folder is propping up the breakroom fan again, and the coffee queue hits the stairs now that sandwiches are here.\nSoren: Just like we were saying at lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 4,
+      "msg_id": "M29",
+      "channel": "slip",
+      "text": "Desk Slip — Shift 4 Authorization:\nHeadquarters has approved West for Team 20's final handoff desk; the change is now authorized."
+    },
+    {
+      "desk": "District 01",
+      "shift": 4,
+      "msg_id": "M30",
+      "channel": "email",
+      "text": "Maren: Side note in email—Team 63's manager was wondering aloud in the hallway whether F1 might work for their kit someday, right before the lunch line started moving.\nSoren: I remember that chat from lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 4,
+      "msg_id": "M31",
+      "channel": "chat",
+      "text": "District 01 Ops Chat:\nWithdraw the previously approved change to Team 14's all season crate tag; that approval is revoked effective this shift."
+    },
+    {
+      "desk": "District 01",
+      "shift": 4,
+      "msg_id": "M32",
+      "channel": "email",
+      "text": "Subject: District 01 — Shift 4 Kit Approval & Shift 5 Capacity\n\nHeadquarters has approved F-4 for Team 64's final equipment kit; the change is now authorized.\n\nAdvance duty capacity notice for District 01, Shift 5 only:\n- handoff_desk: East=5, West=4, South=5, North=0\n- badge_clerk: Pine=0, Cypress=3, Fir=3, Elm=3, Willow=3, Locust=3, Peach=3, Apricot=3\nZero indicates closed or reassigned; apply the published overflow rings.\n\nMaren: Checking the 2025 scrapbook, Team 63 is penciled beside P4 in the kit column—the photographer still brings up that rainy afternoon.\nSoren: I remember that from lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 4,
+      "msg_id": "M33",
+      "channel": "email",
+      "text": "Subject: District 01 — Revocation Notice (Team 36)\n\nPlease withdraw the previously approved change to Team 36's qualifier crate tag; that approval is revoked from this shift."
+    },
+    {
+      "desk": "District 01",
+      "shift": 4,
+      "msg_id": "M34",
+      "channel": "slip",
+      "text": "Maren: Noted on a workshop slip—at the training bench, the apprentice is polishing Bench-21 and sorting olive practice seals beside serial band 39400-39499.\nSoren: That's what we mentioned at lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 5,
+      "msg_id": "M35",
+      "channel": "phone",
+      "text": "District 01 phone desk—Headquarters has approved this locked relative rule for Team 96's invitational badge clerk: take the actual badge clerk in District 02 Team 95's completed invitational shipment, after all capacity diversions, and move 6 positions clockwise on the published badge clerk ring. This uses actual dispatched records, not paper targets. Maren: In the hallway, Team 24's manager was wondering aloud whether P1 might suit their kit next time, before the lunch queue moved. Soren: I remember that conversation over lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 5,
+      "msg_id": "M36",
+      "channel": "chat",
+      "text": "District 01 Ops Chat:\nHeadquarters has approved this locked relative rule for Team 14's invitational crate tag: take the starting serial number of the serial_band of the lot actually dispatched in District 02 Team 95's completed invitational shipment, divide by 100 to get its serial code, add 9, and wrap to 10..99 via 10 + ((result - 10) modulo 90). This refers to actual dispatched records, not paper targets."
+    },
+    {
+      "desk": "District 01",
+      "shift": 5,
+      "msg_id": "M37",
+      "channel": "email",
+      "text": "Subject: District 01 — Draft Approval (Team 14)\n\nHeadquarters has approved the earlier draft concerning Team 14's invitational equipment kit; apply the choice specified in that draft."
+    },
+    {
+      "desk": "District 01",
+      "shift": 5,
+      "msg_id": "M38",
+      "channel": "chat",
+      "text": "District 01 Ops Chat:\nHeadquarters has approved this locked relative rule for Team 96's invitational equipment kit: copy the kit actually dispatched in District 04 Team 44's completed qualifier shipment, including any shortage or reservation downgrade, with offset 0. This refers to actual dispatched records, not paper targets.\n\nMaren: Team 72's folder is propping up the lunch-room fan again; the coffee line reaches the stairs and sandwiches are out.\nSoren: Just like our talk at lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 5,
+      "msg_id": "M39",
+      "channel": "slip",
+      "text": "Maren: On a desk slip—at the training bench, the apprentice is polishing Bench-34 and sorting slate practice seals beside serial band 38400-38499.\nSoren: Right, we talked about that at lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 5,
+      "msg_id": "M40",
+      "channel": "chat",
+      "text": "District 01 Ops Chat:\nHeadquarters has approved this locked relative rule for Team 20's all season crate tag: take the numeric factory rack of the lot actually dispatched in District 01 Team 14's completed qualifier shipment, add 17, and wrap to 10..99 using 10 + ((result - 10) modulo 90). This refers to actual dispatched records, not paper targets.\n\nMaren: In the corridor, Team 40's manager was musing aloud about whether P1 might suit their kit someday before the lunch queue started moving.\nSoren: I remember that from lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 6,
+      "msg_id": "M41",
+      "channel": "email",
+      "text": "Subject: District 01 — Shift 6 Kit Approval & Shift 7 Capacity\n\nHeadquarters has approved P-4 for Team 96's final equipment kit; the change is now authorized.\n\nAdvance duty capacity notice for District 01, Shift 7 only:\n- handoff_desk: East=5, West=4, South=5, North=0\n- badge_clerk: Pine=0, Cypress=3, Fir=3, Elm=3, Willow=3, Locust=3, Peach=3, Apricot=3\nZero means closed or reassigned; apply the published overflow rings."
+    },
+    {
+      "desk": "District 01",
+      "shift": 6,
+      "msg_id": "M42",
+      "channel": "chat",
+      "text": "District 01 Ops Chat:\nHeadquarters has approved the earlier draft for Team 49's all season equipment kit; apply the value specified in that draft."
+    },
+    {
+      "desk": "District 01",
+      "shift": 6,
+      "msg_id": "M43",
+      "channel": "chat",
+      "text": "District 01 Ops Chat:\nHeadquarters has approved the earlier draft for Team 40's all season equipment kit; use the choice specified in that draft.\n\nMaren: Team 49's folder is propping up the breakroom fan again, and the coffee queue stretches to the stairs now that sandwiches arrived.\nSoren: Just like our talk at lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 6,
+      "msg_id": "M44",
+      "channel": "phone",
+      "text": "District 01 phone line—two updates from headquarters. First, withdraw the previously approved change to Team 20's all season equipment kit; that approval is revoked from this shift. Second, headquarters approves this locked relative rule for Team 64's final crate tag: take the numeric factory rack of the lot actually dispatched in District 01 Team 14's completed invitational shipment, add 9, then wrap to 10..99 using 10 + ((result - 10) modulo 90). This refers to actual dispatched records, not paper targets."
+    },
+    {
+      "desk": "District 01",
+      "shift": 6,
+      "msg_id": "M45",
+      "channel": "chat",
+      "text": "District 01 Ops Chat:\nHeadquarters has approved the earlier draft concerning Team 44's all season equipment kit; use the option named in that draft.\n\nMaren: In the corridor, Team 72's manager was wondering aloud whether P1 might fit their kit next time, right before the lunch line moved.\nSoren: I remember that conversation over lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 6,
+      "msg_id": "M46",
+      "channel": "chat",
+      "text": "Maren: On chat—Team 24's youth squad plans to bring P4 for their kit at Saturday's Junior Exhibition Scrimmage.\nSoren: Right, we discussed that over lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 6,
+      "msg_id": "M47",
+      "channel": "chat",
+      "text": "District 01 Ops Chat:\nHeadquarters has approved the earlier draft concerning Team 61's all season equipment kit; use the selection specified in that draft."
+    },
+    {
+      "desk": "District 01",
+      "shift": 6,
+      "msg_id": "M48",
+      "channel": "email",
+      "text": "Subject: District 01 — Field Incident Case HARMONIC\n\nField case HARMONIC: matching harmonic drift reported across District 01 completed qualifier shipments for Team 14, Team 20, Team 24, Team 25, Team 36, Team 37, Team 40, Team 44, Team 49, Team 61, Team 63, Team 64, Team 72, and Team 96. Form the union of the sets of lots actually dispatched to each named group, and await the separately filed laboratory filters before identifying the defective lot.\n\nMaren: Team 14's folder is propping up the lunch-room fan again; the coffee queue reaches the stairs and the sandwiches have arrived.\nSoren: Sounds like our lunch conversation."
+    },
+    {
+      "desk": "District 01",
+      "shift": 6,
+      "msg_id": "M49",
+      "channel": "phone",
+      "text": "District 01 phone desk—logging two headquarters approvals. First, headquarters has approved Foxtrot-four for Team 72's final equipment kit; the change is now authorized. Second, headquarters has approved the earlier draft concerning Team 96's final crate tag; apply the choice specified in that draft."
+    },
+    {
+      "desk": "District 01",
+      "shift": 7,
+      "msg_id": "M50",
+      "channel": "chat",
+      "text": "District 01 Ops Chat — Emergency Recheck:\nFinal emergency recheck for District 01: every team that actually received the defective lot identified in case HARMONIC at its completed qualifier shipment receives two final overrides. First, its final badge clerk becomes the actual clerk who handled District 01 Team 14 at the completed qualifier, moved 4 positions clockwise. Second, its final crate tag becomes 10 + ((3 times the defective lot's numeric factory rack + that affected team's actual qualifier crate tag + 5 - 10) modulo 90). These overrides replace earlier final approvals and are locked at this message."
+    },
+    {
+      "desk": "District 01",
+      "shift": 7,
+      "msg_id": "M51",
+      "channel": "phone",
+      "text": "District 01 phone desk—recording eight draft proposals, all held pending headquarters approval. Team 14 final equipment kit: propose Foxtrot-one. Team 20 qualifier equipment kit: propose Papa-one. Team 24 all season equipment kit: propose Foxtrot-one. Team 25 all season equipment kit: propose Papa-one. Team 36 final equipment kit: propose Foxtrot-one. Team 37 all season equipment kit: propose Papa-one. Team 24 qualifier badge clerk: propose Fir. Team 25 invitational handoff desk: propose South. Maren: By the way, Team 44's youth squad plans to bring F1 for their kit at Saturday's exhibition scrimmage. Soren: Yeah, we talked about that at lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 7,
+      "msg_id": "M52",
+      "channel": "radio",
+      "text": "Control to District 01 desk, copy this authorization. Headquarters has approved 61 for Team 37's all season crate tag; the change is now authorized. District 01 out."
+    },
+    {
+      "desk": "District 01",
+      "shift": 7,
+      "msg_id": "M53",
+      "channel": "slip",
+      "text": "Counter Slip — Shift 7 Crate Tag Drafts (Pending HQ Approval):\n- Team 14, final crate tag: propose 90\n- Team 20, all season crate tag: propose 91\n- Team 24, all season crate tag: propose 92\n- Team 25, all season crate tag: propose 93\n- Team 36, all season crate tag: propose 94\n- Team 37, final crate tag: propose 95\nHold all six pending headquarters sign-off.\n\nMaren: Team 14's folder is propping up the breakroom fan again, and the coffee queue hits the stairs with sandwiches out.\nSoren: Just like our lunch chat."
+    },
+    {
+      "desk": "District 01",
+      "shift": 8,
+      "msg_id": "M54",
+      "channel": "phone",
+      "text": "District 01 phone line—six headquarters approvals effective now. Headquarters has approved Foxtrot-one for Team 14's final equipment kit. Headquarters has approved Papa-one for Team 20's qualifier equipment kit. Headquarters has approved Foxtrot-one for Team 24's all season equipment kit. Headquarters has approved Papa-one for Team 25's all season equipment kit. Headquarters has approved Foxtrot-one for Team 36's final equipment kit. Headquarters has approved Papa-one for Team 37's all season equipment kit. All six changes are authorized."
+    },
+    {
+      "desk": "District 01",
+      "shift": 8,
+      "msg_id": "M55",
+      "channel": "email",
+      "text": "Subject: District 01 — Shift 8 Crate Tag Approvals\n\nHeadquarters has approved and authorized the following six crate tag updates:\n- Team 14, final crate tag: 90\n- Team 20, all season crate tag: 91\n- Team 24, all season crate tag: 92\n- Team 25, all season crate tag: 93\n- Team 36, all season crate tag: 94\n- Team 37, final crate tag: 95\n\nMaren: In the hallway, Team 61's manager was wondering aloud whether F1 might suit their kit next time before the lunch line moved.\nSoren: I remember that conversation over lunch."
+    },
+    {
+      "desk": "District 01",
+      "shift": 8,
+      "msg_id": "M56",
+      "channel": "phone",
+      "text": "Maren: Quick phone aside—Team 37's youth squad is planning to bring F1 for their kit at Saturday's Junior Exhibition Scrimmage.\nSoren: Right, we mentioned that over lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 1,
+      "msg_id": "M01",
+      "channel": "email",
+      "text": "District 02 Dispatch — please log the following three pending proposals for HQ review:\n- Team 44, qualifier crate tag: proposed 82 (awaiting sign-off).\n- Team 93, final equipment kit: proposed F-4 (awaiting sign-off).\n- Team 95, final crate tag: proposed 44 (awaiting sign-off)."
+    },
+    {
+      "desk": "District 02",
+      "shift": 1,
+      "msg_id": "M02",
+      "channel": "email",
+      "text": "District 02 Ops — we are submitting seven draft proposals for your pending queue until headquarters rules on them:\n- Team 14, all season equipment kit: draft F-4.\n- Team 27, all season equipment kit: draft P-4.\n- Team 14, all season crate tag: draft 72.\n- Team 27, final equipment kit: draft F-4.\n- Team 65, final equipment kit: draft F-4.\n- Team 79, final equipment kit: draft F-4.\n- Team 95, final equipment kit: draft F-4.\n\nBreakroom note — Maren mentioned Team 27's binder is wedged under the lunch-room fan again while everyone waits in the coffee line for the sandwich tray; Soren said he caught the tail end of that lunch chat."
+    },
+    {
+      "desk": "District 02",
+      "shift": 1,
+      "msg_id": "M03",
+      "channel": "phone",
+      "text": "Quick phone check-in from Maren: down at the training bench, the apprentice is buffing up Bench-25 and organizing the bronze practice seals next to serial band 39200-39299. Soren chimed in that he heard them talking about it during lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 1,
+      "msg_id": "M04",
+      "channel": "radio",
+      "text": "Maren on the breakroom channel: bumped into Team 49's manager by the water cooler, who was musing aloud about whether F1 might work for their kit down the road before heading off to grab lunch. Soren replied that he remembered hearing that casual remark at noon."
+    },
+    {
+      "desk": "District 02",
+      "shift": 1,
+      "msg_id": "M05",
+      "channel": "email",
+      "text": "District 02 Desk — please hold one draft proposal pending headquarters review:\n- Team 32, final badge clerk: proposed Willow.\n\nOn an unrelated note, Maren passed along word that Team 79's youth academy squad plans to use P1 for their kit in Saturday's exhibition scrimmage; Soren recalled that from lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 1,
+      "msg_id": "M06",
+      "channel": "email",
+      "text": "Maren sent a quick note while flipping through the 2025 season scrapbook: Team 44 was penciled in next to F4 in the kit column, and the photographer still laughs about how hard it rained that afternoon. Soren said he remembers swapping stories about that 2025 match over lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 1,
+      "msg_id": "M07",
+      "channel": "email",
+      "text": "Maren dropped a line from the lounge: someone used Team 32's spare binder to prop up the lunch-room fan again, and the coffee line is backed up to the stairwell now that the sandwiches are out. Soren replied that he was right there in the lunchroom when that came up."
+    },
+    {
+      "desk": "District 02",
+      "shift": 2,
+      "msg_id": "M08",
+      "channel": "radio",
+      "text": "Dispatch Control to District 02 desk, copy four pending proposals for HQ review: Team 50 invitational crate tag, draft 51; Team 52 invitational crate tag, draft 52; Team 58 invitational crate tag, draft 53; Team 64 invitational crate tag, draft 54. Hold all four pending sign-off. Over."
+    },
+    {
+      "desk": "District 02",
+      "shift": 2,
+      "msg_id": "M09",
+      "channel": "chat",
+      "text": "HQ sign-off just came through for four Shift 1 proposals on District 02:\n- Team 27, final equipment kit: approved as F-4.\n- Team 14, all season equipment kit: approved as F-4.\n- Team 27, all season equipment kit: approved as P-4.\n- Team 14, all season crate tag: approved as 72.\nAll four updates are now authorized on the ledger."
+    },
+    {
+      "desk": "District 02",
+      "shift": 2,
+      "msg_id": "M10",
+      "channel": "slip",
+      "text": "Lunchroom slip from Maren: Team 32's youth squad is planning to bring F4 for their kit at Saturday's junior exhibition scrimmage. Soren jotted down that he remembered that weekend scrimmage chat from lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 2,
+      "msg_id": "M11",
+      "channel": "email",
+      "text": "Maren wrote from the lounge: looking back at the 2025 scrapbook, Team 32 had F4 penciled in the kit column, and the photographer still talks about the downpour that afternoon. Soren replied that he remembers reminiscing about that 2025 afternoon over lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 2,
+      "msg_id": "M12",
+      "channel": "radio",
+      "text": "Control to District 02 desk, copy authorization: HQ has approved Foxtrot-four for Team 44's all season equipment kit; that update is now authorized. Off-ledger side note from Maren: Team 49's binder is propping up the lunch-room fan again while the coffee queue backs up to the stairs and sandwiches arrive, which Soren says he remembers from lunch. Out."
+    },
+    {
+      "desk": "District 02",
+      "shift": 2,
+      "msg_id": "M13",
+      "channel": "phone",
+      "text": "Calling in for District 02: please file a draft proposal for Team 14's invitational equipment kit as Foxtrot-four, and hold it pending headquarters approval."
+    },
+    {
+      "desk": "District 02",
+      "shift": 2,
+      "msg_id": "M14",
+      "channel": "phone",
+      "text": "Phone update for District 02's pending queue—four draft proposals awaiting HQ sign-off: Team 50 all season equipment kit as Papa-four; Team 52 all season equipment kit as Foxtrot-four; Team 58 all season equipment kit as Papa-four; and Team 64 all season equipment kit as Papa-four."
+    },
+    {
+      "desk": "District 02",
+      "shift": 3,
+      "msg_id": "M15",
+      "channel": "slip",
+      "text": "Supervisor desk slip: HQ authorizes aligning Team 32's all season equipment kit with Team 14's invitational equipment kit as it stands at this message. Lock that value immediately."
+    },
+    {
+      "desk": "District 02",
+      "shift": 3,
+      "msg_id": "M16",
+      "channel": "chat",
+      "text": "Two updates for District 02:\n1) HQ has approved F-4 for Team 65's final equipment kit; this change is now authorized.\n2) Advance capacity notice for District 02, Shift 4 only: handoff_desk: North=0, East=5, South=5, West=4; badge_clerk: Pine=0, Cypress=3, Fir=3, Elm=3, Willow=3, Locust=3, Peach=3, Apricot=3. Zero indicates closed or reassigned; apply the published overflow rings."
+    },
+    {
+      "desk": "District 02",
+      "shift": 3,
+      "msg_id": "M17",
+      "channel": "email",
+      "text": "District 02 Desk — HQ has authorized aligning Team 42's all season equipment kit with Team 95's final equipment kit as it stands at this message; lock that value now.\n\nLounge chatter: Maren joked that Team 32's folder is propping up the lunch-room fan again with the coffee line reaching the stairs and sandwiches just arriving; Soren said he remembered that lunch conversation."
+    },
+    {
+      "desk": "District 02",
+      "shift": 3,
+      "msg_id": "M18",
+      "channel": "phone",
+      "text": "Phone instruction for District 02: HQ authorizes aligning Team 44's all season crate tag with Team 14's final crate tag as it stands at this message; lock that value now. Side note from Maren: at the training bench, the apprentice is polishing Bench-28 and sorting silver practice seals next to serial band 38600-38699, which Soren recalled from lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 3,
+      "msg_id": "M19",
+      "channel": "slip",
+      "text": "Desk slip, signed: HQ has approved 82 for Team 44's qualifier crate tag; the change is now authorized.\nSide note from Maren: in the hallway before the lunch line moved, Team 79's manager was idly wondering whether F1 might suit their kit someday, which Soren remembered from lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 3,
+      "msg_id": "M20",
+      "channel": "radio",
+      "text": "Control to District 02 desk, copy traffic: HQ authorizes aligning Team 49's all season crate tag with Team 14's final crate tag as it stands at this message; lock that value immediately. Over."
+    },
+    {
+      "desk": "District 02",
+      "shift": 4,
+      "msg_id": "M21",
+      "channel": "chat",
+      "text": "District 02 update: HQ is withdrawing the previously approved change to Team 14's all season crate tag. That approval is revoked effective this shift."
+    },
+    {
+      "desk": "District 02",
+      "shift": 4,
+      "msg_id": "M22",
+      "channel": "email",
+      "text": "District 02 Desk — please revoke the previously approved change to Team 44's qualifier crate tag; that authorization is withdrawn as of this shift.\n\nBreakroom aside: Maren noted Team 52's folder is propping up the lunch-room fan again while the coffee line reaches the stairs and sandwiches arrive; Soren said he remembered that lunch talk."
+    },
+    {
+      "desk": "District 02",
+      "shift": 4,
+      "msg_id": "M23",
+      "channel": "email",
+      "text": "District 02 Desk — two items for your ledger:\n1) HQ has approved F-4 for Team 79's final equipment kit; this update is now authorized.\n2) Advance duty capacity notice for District 02, Shift 5 only: handoff_desk: North=0, East=5, South=5, West=4; badge_clerk: Pine=0, Cypress=3, Fir=3, Elm=3, Willow=3, Locust=3, Peach=3, Apricot=3. Zero means closed or reassigned; apply the published overflow rings."
+    },
+    {
+      "desk": "District 02",
+      "shift": 4,
+      "msg_id": "M24",
+      "channel": "chat",
+      "text": "Maren in chat: passed Team 50's manager in the corridor earlier—he was just thinking out loud about whether P1 might fit their kit next time before the lunch queue started moving. Soren replied: yeah, I remember hearing that casual talk at lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 4,
+      "msg_id": "M25",
+      "channel": "slip",
+      "text": "Breakroom slip from Maren: Team 44's youth squad is planning to bring P1 for their kit at Saturday's exhibition scrimmage. Soren added a note that he remembered that weekend scrimmage chat from lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 5,
+      "msg_id": "M26",
+      "channel": "slip",
+      "text": "Desk slip, authorized: HQ locks this relative rule for Team 95's invitational badge clerk—take the actual badge clerk in District 01 Team 14's completed qualifier shipment (after all capacity diversions) and move 0 positions clockwise on the published badge clerk ring. Base this on actual dispatched records, not paper targets."
+    },
+    {
+      "desk": "District 02",
+      "shift": 5,
+      "msg_id": "M27",
+      "channel": "slip",
+      "text": "Desk slip, authorized: HQ has approved South for Team 14's final handoff desk; that update is now active.\nBreakroom aside from Maren: Team 14's folder is holding up the lunch-room fan again with the coffee line backed up to the stairs and sandwiches arriving, which Soren remembered from lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 5,
+      "msg_id": "M28",
+      "channel": "radio",
+      "text": "Control to District 02 desk, copy traffic: HQ has approved the earlier draft for Team 14's invitational equipment kit; apply the value specified in that draft. Aside from Maren: at the training bench, the apprentice is polishing Bench-25 and sorting slate practice seals beside serial band 38600-38699, which Soren remembered from lunch. Over."
+    },
+    {
+      "desk": "District 02",
+      "shift": 5,
+      "msg_id": "M29",
+      "channel": "radio",
+      "text": "Control to District 02 desk, copy two items: First, HQ has approved Willow for Team 32's final badge clerk; that update is now authorized. Second, HQ locks this relative rule for Team 79's invitational crate tag: take the numeric factory rack of the lot actually dispatched in District 02 Team 14's completed qualifier shipment, add 10, then wrap to 10..99 using 10 + ((result - 10) modulo 90). This uses actual dispatched records, not paper targets. Over."
+    },
+    {
+      "desk": "District 02",
+      "shift": 5,
+      "msg_id": "M30",
+      "channel": "phone",
+      "text": "Calling District 02 with a locked relative rule from HQ for Team 27's all season crate tag: take the numeric factory rack of the lot actually dispatched in District 02 Team 14's completed qualifier shipment, add 18, and wrap to 10..99 using 10 + ((result - 10) modulo 90). Base this on actual dispatched records, not paper targets. On a side note, Maren mentioned Team 58's youth squad plans to bring F1 for the kit at Saturday's exhibition scrimmage, which Soren recalled from lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 5,
+      "msg_id": "M31",
+      "channel": "email",
+      "text": "District 02 Desk — HQ has approved four invitational crate tag updates; all four are now authorized:\n- Team 50, invitational crate tag: 51.\n- Team 52, invitational crate tag: 52.\n- Team 58, invitational crate tag: 53.\n- Team 64, invitational crate tag: 54.\n\nLounge note: Maren flipped open the 2025 scrapbook showing Team 50 penciled next to F4 in the kit column and the photographer reminiscing about that rainy afternoon; Soren said he remembered that lunch story."
+    },
+    {
+      "desk": "District 02",
+      "shift": 5,
+      "msg_id": "M32",
+      "channel": "slip",
+      "text": "Desk slip, authorized: HQ locks this relative rule for Team 95's invitational equipment kit—copy the kit actually dispatched in District 03 Team 31's completed qualifier shipment, including any shortage or reservation downgrade, with offset 0. This refers to actual dispatched records, not paper targets."
+    },
+    {
+      "desk": "District 02",
+      "shift": 5,
+      "msg_id": "M33",
+      "channel": "slip",
+      "text": "Desk slip, authorized: HQ has approved West for Team 27's final handoff desk; this change is now in effect.\nSide note from Maren: over at the training bench, the apprentice is polishing Bench-27 and sorting bronze practice seals beside serial band 39500-39599, which Soren recalled from lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 5,
+      "msg_id": "M34",
+      "channel": "radio",
+      "text": "Maren on radio: ran into Team 44's manager in the hallway, who was casually wondering aloud whether P4 might suit their kit sometime before the lunch queue got moving. Soren replied that he remembered hearing that offhand remark at lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 6,
+      "msg_id": "M35",
+      "channel": "slip",
+      "text": "Lounge slip from Maren: Team 42's youth squad plans to bring F1 for their kit at Saturday's exhibition scrimmage. Soren noted he remembered that scrimmage chatter from lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 6,
+      "msg_id": "M36",
+      "channel": "chat",
+      "text": "District 02 updates:\n1) HQ has approved F-4 for Team 95's final equipment kit; this change is now authorized.\n2) Advance duty capacity notice for District 02, Shift 7 only: handoff_desk: North=0, East=5, South=5, West=4; badge_clerk: Pine=0, Cypress=3, Fir=3, Elm=3, Willow=3, Locust=3, Peach=3, Apricot=3. Zero means closed or reassigned; apply the published overflow rings."
+    },
+    {
+      "desk": "District 02",
+      "shift": 6,
+      "msg_id": "M37",
+      "channel": "radio",
+      "text": "Control to District 02 desk, copy traffic: HQ has approved the earlier draft concerning Team 52's all season equipment kit; apply the choice specified in that draft. Over."
+    },
+    {
+      "desk": "District 02",
+      "shift": 6,
+      "msg_id": "M38",
+      "channel": "chat",
+      "text": "District 02 authorization: HQ has approved the earlier draft for Team 58's all season equipment kit; use the choice specified in that prior draft."
+    },
+    {
+      "desk": "District 02",
+      "shift": 6,
+      "msg_id": "M39",
+      "channel": "chat",
+      "text": "District 02 lab update —\nLaboratory evidence for case HARMONIC: calibration_rack_min=Rack-02; calibration_rack_max=Rack-11; factory_date_min=2026-02-11; factory_date_max=2026-02-16; serial_band_min=43300-43399; serial_band_max=44100-44199, with all filter bounds inclusive.\nIntersect these factory conditions with the field-case candidates; the single remaining lot is defective from this window and must be isolated before the next shipment."
+    },
+    {
+      "desk": "District 02",
+      "shift": 6,
+      "msg_id": "M40",
+      "channel": "phone",
+      "text": "Calling District 02: HQ has approved the earlier draft concerning Team 64's all season equipment kit; use the choice specified in that draft. Also, Maren mentioned Team 14's youth squad plans to bring P1 for their kit at Saturday's exhibition scrimmage, which Soren remembered from lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 6,
+      "msg_id": "M41",
+      "channel": "phone",
+      "text": "Phone authorization for District 02: HQ has approved the earlier draft concerning Team 50's all season equipment kit; apply the choice specified in that draft. Unrelated lounge note from Maren: the 2025 scrapbook has Team 93 penciled beside P1 in the kit column from that rainy afternoon, which Soren remembered talking about over lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 6,
+      "msg_id": "M42",
+      "channel": "phone",
+      "text": "Phone update for District 02: first, HQ has approved Foxtrot-four for Team 93's final equipment kit, so that update is now authorized. Second, HQ has approved the earlier draft concerning Team 95's final crate tag; use the choice specified in that draft. Side note from Maren: Team 93's folder is propping up the lunch-room fan again while the coffee line reaches the stairs and sandwiches arrive, which Soren recalled from lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 6,
+      "msg_id": "M43",
+      "channel": "phone",
+      "text": "Calling District 02 with two actions: First, withdraw the previously approved change to Team 27's all season equipment kit; that approval is revoked effective this shift. Second, HQ locks this relative rule for Team 79's final crate tag: take the starting serial number of the serial_band of the lot actually dispatched in District 02 Team 14's completed invitational shipment, divide by 100 to obtain its serial code, add 10, then wrap to 10..99 using 10 + ((result - 10) modulo 90). Base this on actual dispatched records, not paper targets."
+    },
+    {
+      "desk": "District 02",
+      "shift": 7,
+      "msg_id": "M44",
+      "channel": "phone",
+      "text": "Maren on the line: saw Team 79's manager in the hallway earlier wondering out loud whether P1 might suit their kit next time, right before the lunch queue started moving. Soren said he remembered that hallway chat from lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 7,
+      "msg_id": "M45",
+      "channel": "email",
+      "text": "Maren emailed a quick note: Team 64's youth squad is planning to bring F4 for their kit at Saturday's exhibition scrimmage. Soren replied that he remembered hearing about that scrimmage over lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 7,
+      "msg_id": "M46",
+      "channel": "radio",
+      "text": "Maren on radio: flipping through the 2025 scrapbook, Team 64 was penciled beside F4 in the kit column, and the photographer still remembers the rain that afternoon. Soren answered that he recalled that 2025 story from lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 7,
+      "msg_id": "M47",
+      "channel": "chat",
+      "text": "District 02 authorization: HQ has approved 62 for Team 49's all season crate tag; this update is now authorized."
+    },
+    {
+      "desk": "District 02",
+      "shift": 7,
+      "msg_id": "M48",
+      "channel": "email",
+      "text": "Maren sent a shop note: over at the training bench, the apprentice is polishing Bench-33 and sorting slate practice seals beside serial band 38800-38899. Soren replied that he remembered hearing about the bench cleanup over lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 7,
+      "msg_id": "M49",
+      "channel": "radio",
+      "text": "Control to District 02 desk, copy six draft proposals pending HQ approval: Team 14 final crate tag, draft 90; Team 27 all season crate tag, draft 91; Team 32 all season crate tag, draft 92; Team 42 all season crate tag, draft 93; Team 44 all season crate tag, draft 94; Team 49 final crate tag, draft 95. Hold all six pending authorization. Over."
+    },
+    {
+      "desk": "District 02",
+      "shift": 7,
+      "msg_id": "M50",
+      "channel": "email",
+      "text": "District 02 Desk — please log the following eight draft proposals awaiting headquarters sign-off:\n- Team 14, final equipment kit: draft F-1.\n- Team 27, qualifier equipment kit: draft P-1.\n- Team 32, all season equipment kit: draft F-1.\n- Team 42, all season equipment kit: draft P-1.\n- Team 44, final equipment kit: draft F-1.\n- Team 49, all season equipment kit: draft P-1.\n- Team 32, qualifier badge clerk: draft Fir.\n- Team 42, invitational handoff desk: draft South."
+    },
+    {
+      "desk": "District 02",
+      "shift": 7,
+      "msg_id": "M51",
+      "channel": "chat",
+      "text": "Final emergency recheck for District 02: every team that actually received the defective lot identified in case REGULATOR in its completed qualifier shipment receives two final overrides.\n1) Its badge clerk is the actual clerk who handled District 01 Team 14 in the completed qualifier shipment, moved 4 positions clockwise.\n2) Its crate tag is 10 + ((3 times the defective lot's numeric factory rack + that affected team's actual qualifier crate tag + 5 - 10) modulo 90).\nThese overrides replace earlier final approvals and are locked at this message."
+    },
+    {
+      "desk": "District 02",
+      "shift": 8,
+      "msg_id": "M52",
+      "channel": "phone",
+      "text": "Phone authorization for District 02 — HQ has approved six crate tag updates, all now authorized: Team 14 final crate tag is 90; Team 27 all season crate tag is 91; Team 32 all season crate tag is 92; Team 42 all season crate tag is 93; Team 44 all season crate tag is 94; and Team 49 final crate tag is 95. Breakroom aside from Maren: Team 79's folder is propping up the lunch-room fan again with the coffee queue reaching the stairs and sandwiches arriving, which Soren recalled from lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 8,
+      "msg_id": "M53",
+      "channel": "chat",
+      "text": "District 02 Shift 8 approvals — HQ has authorized six equipment kit updates:\n- Team 14, final equipment kit: F-1.\n- Team 27, qualifier equipment kit: P-1.\n- Team 32, all season equipment kit: F-1.\n- Team 42, all season equipment kit: P-1.\n- Team 44, final equipment kit: F-1.\n- Team 49, all season equipment kit: P-1.\n\nSide chatter: Maren said the apprentice at the training bench is polishing Bench-31 and sorting silver practice seals beside serial band 38200-38299, and Soren remembered that from lunch."
+    },
+    {
+      "desk": "District 02",
+      "shift": 8,
+      "msg_id": "M54",
+      "channel": "email",
+      "text": "Maren wrote from the lounge: bumped into Team 58's manager in the hallway, who was wondering aloud whether F4 might suit their kit next time before the lunch line started moving. Soren replied that he remembered hearing that hallway chat over lunch."
+    },
+    {
+      "desk": "District 03",
+      "shift": 1,
+      "msg_id": "M01",
+      "channel": "email",
+      "text": "Subject: District 03 Shift 1 — Initial Draft Proposals\n\nHi District 03 desk,\nPlease log the following proposed entries for headquarters review (all held pending formal approval):\n- Team 11, all season equipment kit: propose P-4\n- Team 16, all season equipment kit: propose P-4\n- Team 11, all season crate tag: propose 73\n- Team 16, final equipment kit: propose F-4\n- Team 58, final equipment kit: propose F-4\n- Team 60, final equipment kit: propose F-4\n- Team 90, final equipment kit: propose F-4"
+    },
+    {
+      "desk": "District 03",
+      "shift": 1,
+      "msg_id": "M02",
+      "channel": "slip",
+      "text": "Counter slip — pending HQ sign-off:\n• Team 31 (qualifier crate tag): proposed 83\n• Team 69 (final equipment kit): proposed F-4\n• Team 90 (final crate tag): proposed 45\nHold all three as unapproved drafts."
+    },
+    {
+      "desk": "District 03",
+      "shift": 1,
+      "msg_id": "M03",
+      "channel": "slip",
+      "text": "Shift 1 desk slip: Hold a pending draft for Team 17's final badge clerk proposing Willow, awaiting HQ approval.\n\nMaren: Out by the water cooler, Team 42's manager was musing aloud about whether F4 might work for their kit down the road, right before the lunch line started moving.\nSoren: Yeah, I overheard that passing remark while grabbing my tray."
+    },
+    {
+      "desk": "District 03",
+      "shift": 2,
+      "msg_id": "M04",
+      "channel": "phone",
+      "text": "Phone call from HQ scheduling:\nPlease enter four pending drafts for invitational crate tags, all awaiting formal approval: Team 43 proposed as 52, Team 52 proposed as 53, Team 55 proposed as 54, and Team 57 proposed as 55.\n\nMaren: On the side, Team 60's youth squad is bringing P1 for their kit at Saturday's exhibition scrimmage.\nSoren: Right, I heard them mention that scrimmage plan at lunch."
+    },
+    {
+      "desk": "District 03",
+      "shift": 2,
+      "msg_id": "M05",
+      "channel": "phone",
+      "text": "Incoming phone line to District 03:\nWe're submitting four all-season equipment kit drafts for HQ review — nothing authorized yet: Team 43 proposed at Foxtrot-four, Team 52 at Papa-four, Team 55 at Papa-four, and Team 57 at Papa-four."
+    },
+    {
+      "desk": "District 03",
+      "shift": 2,
+      "msg_id": "M06",
+      "channel": "radio",
+      "text": "HQ Dispatch to District 03 over radio: Headquarters has approved Foxtrot-four for Team 31's all season equipment kit; this change is now authorized for your ledger. Out."
+    },
+    {
+      "desk": "District 03",
+      "shift": 2,
+      "msg_id": "M07",
+      "channel": "chat",
+      "text": "[HQ Ops Chat]\nUpdate for District 03: Headquarters has approved F-4 for Team 16's final equipment kit; this change is now authorized. Headquarters has also approved P-4 for Team 11's all season equipment kit, P-4 for Team 16's all season equipment kit, and 73 for Team 11's all season crate tag — all four are now authorized.\n\nMaren: Back at the training bench, the apprentice is wiping down Bench-26 and sorting olive practice seals next to serial band 38600-38699.\nSoren: Good, that bench needed a dust-off after yesterday."
+    },
+    {
+      "desk": "District 03",
+      "shift": 2,
+      "msg_id": "M08",
+      "channel": "radio",
+      "text": "Radio check to District 03 desk: Log a pending draft for Team 11's invitational equipment kit proposing Foxtrot-four; hold it awaiting headquarters approval. Standing by."
+    },
+    {
+      "desk": "District 03",
+      "shift": 3,
+      "msg_id": "M09",
+      "channel": "email",
+      "text": "Subject: District 03 Shift 3 — Authorization & Shift 4 Capacity Notice\n\nDistrict 03 desk,\n1. Headquarters has approved F-4 for Team 58's final equipment kit; this change is now authorized.\n2. Advance duty capacity notice for District 03, Shift 4 only:\n   - handoff_desk: East=5, West=4, South=5, North=0\n   - badge_clerk: Pine=0, Cypress=3, Fir=3, Elm=3, Willow=3, Locust=3, Peach=3, Apricot=3\n   (Zero indicates closed or reassigned; apply the published overflow rings.)\n\nMaren: By the way, Team 58's youth squad plans to bring P1 for their kit at Saturday's exhibition scrimmage.\nSoren: Got it, I remember seeing their junior roster at lunch."
+    },
+    {
+      "desk": "District 03",
+      "shift": 3,
+      "msg_id": "M10",
+      "channel": "email",
+      "text": "Subject: District 03 — Team 17 Final Badge Clerk Authorization\n\nHi desk,\nHeadquarters has approved Willow for Team 17's final badge clerk; this change is now authorized.\n\nMaren: Funny thing — the 2025 scrapbook still has Team 58 penciled beside P4 in the kit column; the photographer still talks about how hard it rained that afternoon.\nSoren: Oh yeah, we were laughing about that 2025 photo over lunch."
+    },
+    {
+      "desk": "District 03",
+      "shift": 3,
+      "msg_id": "M11",
+      "channel": "chat",
+      "text": "Maren: Someone used Team 17's old folder to prop up the breakroom fan again. Meanwhile the coffee line stretches to the stairwell and the lunch sandwiches just got here.\nSoren: Ha, classic afternoon rush — save me a turkey roll before they vanish."
+    },
+    {
+      "desk": "District 03",
+      "shift": 3,
+      "msg_id": "M12",
+      "channel": "radio",
+      "text": "Maren: Over at the training bench, the apprentice is polishing Bench-22 and tidying up olive practice seals beside serial band 38900-38999.\nSoren: Nice, keeping the practice station clean makes the afternoon go faster."
+    },
+    {
+      "desk": "District 03",
+      "shift": 3,
+      "msg_id": "M13",
+      "channel": "radio",
+      "text": "Radio traffic for District 03: Headquarters approves aligning Team 31's all season crate tag with Team 11's final crate tag as it stands at this message; lock that value in now. Acknowledge, over."
+    },
+    {
+      "desk": "District 03",
+      "shift": 3,
+      "msg_id": "M14",
+      "channel": "phone",
+      "text": "Phone update from HQ:\nHeadquarters has approved South for Team 11's final handoff desk; this change is now authorized.\n\nMaren: Also, Team 43's youth squad is planning to bring P1 for their kit at Saturday's exhibition scrimmage.\nSoren: Right, I heard them talking about Saturday's scrimmage at lunch."
+    },
+    {
+      "desk": "District 03",
+      "shift": 3,
+      "msg_id": "M15",
+      "channel": "chat",
+      "text": "Maren: Flipping through the 2025 scrapbook, Team 42 was penciled beside F4 in the kit column — the photographer still remembers the downpour that afternoon.\nSoren: I remember you bringing up that 2025 album at lunch."
+    },
+    {
+      "desk": "District 03",
+      "shift": 3,
+      "msg_id": "M16",
+      "channel": "phone",
+      "text": "HQ Operations on the line for District 03:\nHeadquarters approves aligning Team 17's all season equipment kit with Team 11's invitational equipment kit as it stands at this message; please lock that value immediately."
+    },
+    {
+      "desk": "District 03",
+      "shift": 3,
+      "msg_id": "M17",
+      "channel": "radio",
+      "text": "District 03, copy HQ radio dispatch: Headquarters has approved West for Team 16's final handoff desk; this change is now authorized.\n\nMaren: At the training bench, the apprentice is polishing Bench-30 and sorting bronze practice seals beside serial band 39400-39499.\nSoren: Copy that, saw him setting up the practice tray earlier."
+    },
+    {
+      "desk": "District 03",
+      "shift": 3,
+      "msg_id": "M18",
+      "channel": "slip",
+      "text": "Maren: Out in the corridor, Team 29's manager was tossing around the idea of whether F4 might fit their kit someday, just before the lunch queue started moving.\nSoren: Yeah, I caught that casual remark while we were waiting for sandwiches."
+    },
+    {
+      "desk": "District 03",
+      "shift": 3,
+      "msg_id": "M19",
+      "channel": "chat",
+      "text": "[HQ Ops Chat — District 03]\nHeadquarters approves aligning Team 42's all season crate tag with Team 11's final crate tag as it stands at this message. Please lock that value now."
+    },
+    {
+      "desk": "District 03",
+      "shift": 3,
+      "msg_id": "M20",
+      "channel": "radio",
+      "text": "District 03, HQ radio update: Headquarters has approved 83 for Team 31's qualifier crate tag; this change is now authorized. Over."
+    },
+    {
+      "desk": "District 03",
+      "shift": 3,
+      "msg_id": "M21",
+      "channel": "radio",
+      "text": "HQ to District 03 on channel 2: Headquarters approves aligning Team 29's all season equipment kit with Team 90's final equipment kit as it stands at this message; lock that value now. Out."
+    },
+    {
+      "desk": "District 03",
+      "shift": 4,
+      "msg_id": "M22",
+      "channel": "email",
+      "text": "Subject: District 03 Shift 4 — Withdrawal of Qualifier Crate Tag Approval\n\nDistrict 03 desk,\nPlease withdraw the previously approved change to Team 31's qualifier crate tag; that approval is revoked effective this shift.\n\nMaren: Over at the training bench, the apprentice is polishing Bench-31 and sorting silver practice seals beside serial band 38400-38499.\nSoren: Saw that on the practice table during lunch."
+    },
+    {
+      "desk": "District 03",
+      "shift": 4,
+      "msg_id": "M23",
+      "channel": "chat",
+      "text": "[HQ Ops Chat — District 03]\nHeadquarters has approved F-4 for Team 60's final equipment kit; this change is now authorized.\nAlso note the advance duty capacity notice for District 03, Shift 5 only: handoff_desk: East=5, West=4, South=5, North=0; badge_clerk: Pine=0, Cypress=3, Fir=3, Elm=3, Willow=3, Locust=3, Peach=3, Apricot=3. Zero means closed or reassigned; apply the published overflow rings.\n\nMaren: In the hallway, Team 17's manager was wondering aloud whether P1 might suit their kit someday, right as the lunch queue started moving.\nSoren: Yeah, I heard that offhand comment on the way to the cafeteria."
+    },
+    {
+      "desk": "District 03",
+      "shift": 4,
+      "msg_id": "M24",
+      "channel": "phone",
+      "text": "Maren: Hey, just chatting — Team 17's youth squad plans to bring P1 for their kit at Saturday's exhibition scrimmage.\nSoren: Oh nice, I remember hearing about their Saturday scrimmage over lunch."
+    },
+    {
+      "desk": "District 03",
+      "shift": 4,
+      "msg_id": "M25",
+      "channel": "chat",
+      "text": "Maren: Look at this 2025 scrapbook page — Team 17 is penciled beside F4 in the kit column. The photographer still remembers the rain that afternoon.\nSoren: Haha, we were just reminiscing about that 2025 game at lunch."
+    },
+    {
+      "desk": "District 03",
+      "shift": 4,
+      "msg_id": "M26",
+      "channel": "slip",
+      "text": "Supervisor slip for District 03:\nWithdraw the previously approved change to Team 11's all season crate tag; that approval is revoked starting this shift."
+    },
+    {
+      "desk": "District 03",
+      "shift": 5,
+      "msg_id": "M27",
+      "channel": "chat",
+      "text": "[HQ Ops Chat — District 03]\nHeadquarters approves this locked relative rule for Team 55's invitational crate tag: take the starting serial number of the serial_band of the lot actually dispatched in District 02 Team 95's completed invitational shipment, divide by 100 to get its serial code, add 11, then wrap to 10..99 using 10 + ((result - 10) modulo 90). This uses actual dispatched records, not paper targets."
+    },
+    {
+      "desk": "District 03",
+      "shift": 5,
+      "msg_id": "M28",
+      "channel": "slip",
+      "text": "Desk slip — locked rule:\nHeadquarters approves this relative rule for Team 90's invitational handoff desk: take the actual handoff desk in District 01 Team 20's completed qualifier shipment (after all capacity diversions), then move 3 positions clockwise on the published handoff desk ring. Base this on actual dispatched records, not paper targets.\n\nMaren: By the stairs, Team 55's manager was wondering aloud whether F1 might suit their kit someday, before the lunch queue started moving.\nSoren: Right, I caught that passing remark on my way to lunch."
+    },
+    {
+      "desk": "District 03",
+      "shift": 5,
+      "msg_id": "M29",
+      "channel": "slip",
+      "text": "Maren: Team 55's youth squad is planning to bring F4 for their kit at Saturday's exhibition scrimmage.\nSoren: Sounds fun — I remember them mentioning that weekend scrimmage at lunch."
+    },
+    {
+      "desk": "District 03",
+      "shift": 5,
+      "msg_id": "M30",
+      "channel": "phone",
+      "text": "Phone call from HQ:\nHeadquarters has approved the earlier draft concerning Team 52's all season equipment kit; apply the choice specified in that draft."
+    },
+    {
+      "desk": "District 03",
+      "shift": 5,
+      "msg_id": "M31",
+      "channel": "phone",
+      "text": "HQ calling District 03:\nHeadquarters has approved the earlier draft concerning Team 11's invitational equipment kit; use the choice stated in that draft."
+    },
+    {
+      "desk": "District 03",
+      "shift": 5,
+      "msg_id": "M32",
+      "channel": "radio",
+      "text": "Priority radio traffic for District 03: Field case REGULATOR reports matching harmonic drift across District 02 completed qualifier shipments for: Team 14, Team 27, Team 32, Team 42, Team 44, Team 49, Team 50, Team 52, Team 58, Team 64, Team 65, Team 79, Team 93, and Team 95. Form the union of the sets of lots actually dispatched to each named group, and await the separately filed laboratory filters before identifying the defective lot.\n\nMaren: At the training bench, the apprentice is polishing Bench-32 and sorting olive practice seals beside serial band 39400-39499.\nSoren: Noted, I saw the practice tray out there at lunch."
+    },
+    {
+      "desk": "District 03",
+      "shift": 5,
+      "msg_id": "M33",
+      "channel": "slip",
+      "text": "Counter slip for District 03:\nHeadquarters has approved the earlier draft concerning Team 57's all season equipment kit; apply the choice specified in that draft."
+    },
+    {
+      "desk": "District 03",
+      "shift": 5,
+      "msg_id": "M34",
+      "channel": "email",
+      "text": "Subject: District 03 — Approval of Earlier Draft (Team 43)\n\nDistrict 03 desk,\nHeadquarters has approved the earlier draft concerning Team 43's all season equipment kit; please apply the choice specified in that draft."
+    },
+    {
+      "desk": "District 03",
+      "shift": 5,
+      "msg_id": "M35",
+      "channel": "slip",
+      "text": "Desk slip — locked relative rule:\nHeadquarters approves this rule for Team 16's all season crate tag: take the numeric factory rack of the lot actually dispatched in District 03 Team 11's completed qualifier shipment, add 19, then wrap to 10..99 using 10 + ((result - 10) modulo 90). Use actual dispatched records, not paper targets.\n\nMaren: In the 2025 scrapbook, Team 55 is penciled beside F1 in the kit column; the photographer still remembers the rain that afternoon.\nSoren: Yeah, we were talking about that 2025 photo over lunch."
+    },
+    {
+      "desk": "District 03",
+      "shift": 5,
+      "msg_id": "M36",
+      "channel": "slip",
+      "text": "Desk slip for District 03:\nHeadquarters has approved the earlier draft concerning Team 55's all season equipment kit; use the choice specified in that draft.\n\nMaren: Team 57's old folder is propping up the lunch-room fan again, and the coffee queue goes all the way to the stairs now that the sandwiches arrived.\nSoren: Tell me about it — took me ten minutes just to grab a cup."
+    },
+    {
+      "desk": "District 03",
+      "shift": 5,
+      "msg_id": "M37",
+      "channel": "slip",
+      "text": "Maren: Back at the training bench, the apprentice is polishing Bench-34 and sorting bronze practice seals beside serial band 38400-38499.\nSoren: Good to keep the practice bench tidy while things are quiet."
+    },
+    {
+      "desk": "District 03",
+      "shift": 5,
+      "msg_id": "M38",
+      "channel": "radio",
+      "text": "District 03, copy HQ radio instruction: Headquarters approves this locked relative rule for Team 90's invitational equipment kit: copy the kit actually dispatched in District 04 Team 44's completed qualifier shipment, including any shortage or reservation downgrade, with offset 0. This refers to actual dispatched records, not paper targets. Over."
+    },
+    {
+      "desk": "District 03",
+      "shift": 6,
+      "msg_id": "M39",
+      "channel": "radio",
+      "text": "HQ radio dispatch to District 03: First, withdraw the previously approved change to Team 16's all season equipment kit; that approval is revoked from this shift. Second, headquarters approves this locked relative rule for Team 60's final crate tag: take the starting serial number of the serial_band of the lot actually dispatched in District 03 Team 11's completed invitational shipment, divide by 100 to obtain its serial code, add 11, then wrap to 10..99 using 10 + ((result - 10) modulo 90). Base this on actual dispatched records, not paper targets. Out."
+    },
+    {
+      "desk": "District 03",
+      "shift": 6,
+      "msg_id": "M40",
+      "channel": "chat",
+      "text": "Maren: Just looking at the 2025 scrapbook — Team 29 is penciled beside F4 in the kit column, and the photographer still remembers the rain that afternoon.\nSoren: Oh right, I remember you pointing out that 2025 snapshot at lunch."
+    },
+    {
+      "desk": "District 03",
+      "shift": 6,
+      "msg_id": "M41",
+      "channel": "email",
+      "text": "Subject: District 03 Shift 6 — Final Authorizations (Teams 69 & 90)\n\nDistrict 03 desk,\n1. Headquarters has approved F-4 for Team 69's final equipment kit; this change is now authorized.\n2. Headquarters has approved the earlier draft concerning Team 90's final crate tag; apply the choice specified in that draft."
+    },
+    {
+      "desk": "District 03",
+      "shift": 6,
+      "msg_id": "M42",
+      "channel": "email",
+      "text": "Subject: District 03 Shift 6 — Invitational Crate Tag Approvals\n\nHi District 03 desk,\nHeadquarters has approved the following invitational crate tags, and all four changes are now authorized:\n- Team 43: 52\n- Team 52: 53\n- Team 55: 54\n- Team 57: 55"
+    },
+    {
+      "desk": "District 03",
+      "shift": 6,
+      "msg_id": "M43",
+      "channel": "chat",
+      "text": "[HQ Ops Chat — District 03]\nHeadquarters has approved F-4 for Team 90's final equipment kit; this change is now authorized.\nAdvance duty capacity notice for District 03, Shift 7 only: handoff_desk: East=5, West=4, South=5, North=0; badge_clerk: Pine=0, Cypress=3, Fir=3, Elm=3, Willow=3, Locust=3, Peach=3, Apricot=3. Zero means closed or reassigned; apply the published overflow rings.\n\nMaren: In the hallway earlier, Team 17's manager was wondering aloud whether F1 might suit their kit next time, right before the lunch queue started moving.\nSoren: Yeah, I heard that offhand remark while waiting for coffee."
+    },
+    {
+      "desk": "District 03",
+      "shift": 7,
+      "msg_id": "M44",
+      "channel": "slip",
+      "text": "URGENT — Final emergency recheck slip for District 03:\nEvery team that actually received the defective lot identified in case STABILITY at its completed invitational shipment receives two final overrides. Its badge clerk is the actual clerk who handled District 01 Team 14 at the completed qualifier, moved 4 positions clockwise. Its crate tag is 10 + ((3 times the defective lot's numeric factory rack + that affected team's actual invitational crate tag + 5 - 10) modulo 90). These replace earlier final approvals and are locked at this message."
+    },
+    {
+      "desk": "District 03",
+      "shift": 7,
+      "msg_id": "M45",
+      "channel": "phone",
+      "text": "Phone update for District 03:\nHeadquarters has approved 63 for Team 42's all season crate tag; this change is now authorized.\n\nMaren: On a lighter note, the 2025 scrapbook has Team 29 penciled beside F1 in the kit column — the photographer still remembers the rain that afternoon.\nSoren: I remember laughing about that 2025 photo over lunch."
+    },
+    {
+      "desk": "District 03",
+      "shift": 7,
+      "msg_id": "M46",
+      "channel": "email",
+      "text": "Subject: District 03 Shift 7 — Pending Crate Tag Drafts\n\nDistrict 03 desk,\nPlease hold the following six crate tag proposals pending headquarters approval:\n- Team 11, final crate tag: propose 90\n- Team 16, all season crate tag: propose 91\n- Team 17, all season crate tag: propose 92\n- Team 29, all season crate tag: propose 93\n- Team 31, all season crate tag: propose 94\n- Team 42, final crate tag: propose 95\n\nMaren: Someone wedged Team 16's folder under the lunch-room fan again, and the coffee queue reaches the stairs now that the sandwiches arrived.\nSoren: At least the sandwiches showed up on time."
+    },
+    {
+      "desk": "District 03",
+      "shift": 7,
+      "msg_id": "M47",
+      "channel": "slip",
+      "text": "Maren: Over at the training bench, the apprentice is polishing Bench-21 and sorting slate practice seals beside serial band 38100-38199.\nSoren: Good, that training bench was covered in dust after lunch."
+    },
+    {
+      "desk": "District 03",
+      "shift": 7,
+      "msg_id": "M48",
+      "channel": "chat",
+      "text": "[HQ Ops Chat — District 03]\nLogging eight new draft proposals for District 03 (all held pending HQ approval):\n1. Team 11, final equipment kit: propose F-1\n2. Team 16, qualifier equipment kit: propose P-1\n3. Team 17, all season equipment kit: propose F-1\n4. Team 29, all season equipment kit: propose P-1\n5. Team 31, final equipment kit: propose F-1\n6. Team 42, all season equipment kit: propose P-1\n7. Team 17, qualifier badge clerk: propose Fir\n8. Team 29, invitational handoff desk: propose South"
+    },
+    {
+      "desk": "District 03",
+      "shift": 8,
+      "msg_id": "M49",
+      "channel": "email",
+      "text": "Maren: Quick note from lunch — Team 43's youth squad plans to bring F1 for their kit at Saturday's exhibition scrimmage.\nSoren: Nice, I remember them talking about Saturday's youth showcase."
+    },
+    {
+      "desk": "District 03",
+      "shift": 8,
+      "msg_id": "M50",
+      "channel": "radio",
+      "text": "HQ to District 03 on radio: Headquarters has authorized the following equipment kit approvals: Foxtrot-one for Team 11's final equipment kit; Papa-one for Team 16's qualifier equipment kit; Foxtrot-one for Team 17's all season equipment kit; Papa-one for Team 29's all season equipment kit; Foxtrot-one for Team 31's final equipment kit; and Papa-one for Team 42's all season equipment kit. All six are now approved. Over."
+    },
+    {
+      "desk": "District 03",
+      "shift": 8,
+      "msg_id": "M51",
+      "channel": "radio",
+      "text": "District 03, copy HQ radio clearance for crate tags: Headquarters has approved 90 for Team 11's final crate tag, 91 for Team 16's all season crate tag, 92 for Team 17's all season crate tag, 93 for Team 29's all season crate tag, 94 for Team 31's all season crate tag, and 95 for Team 42's final crate tag. All six changes are now authorized. Out."
+    },
+    {
+      "desk": "District 03",
+      "shift": 8,
+      "msg_id": "M52",
+      "channel": "email",
+      "text": "Maren: Back at the training bench, the apprentice is polishing Bench-22 and sorting slate practice seals beside serial band 39300-39399.\nSoren: Glad he's keeping the practice bench spotless."
+    },
+    {
+      "desk": "District 03",
+      "shift": 8,
+      "msg_id": "M53",
+      "channel": "radio",
+      "text": "Maren: Out in the hallway, Team 69's manager was wondering aloud whether P4 might suit their kit next time, right before the lunch queue started moving.\nSoren: Yeah, I heard that casual remark while we were walking to lunch."
+    },
+    {
+      "desk": "District 03",
+      "shift": 8,
+      "msg_id": "M54",
+      "channel": "email",
+      "text": "Maren: Team 55's youth squad is planning to bring P1 for their kit at Saturday's exhibition scrimmage.\nSoren: Right, I remember hearing about their Saturday scrimmage over lunch."
+    },
+    {
+      "desk": "District 04",
+      "shift": 1,
+      "msg_id": "M01",
+      "channel": "phone",
+      "text": "Central dispatch on the phone with District 04: we are logging three pending proposals for review, none of them approved yet. First, Team 24's qualifier crate tag is proposed as 84. Second, Team 84's final equipment kit is proposed as Foxtrot-four. Third, Team 96's final crate tag is proposed as 46. Please hold all three pending headquarters sign-off.\nMaren: Out by the training table, the apprentice is wiping down Bench-23 and organizing bronze practice seals next to serial band 39100-39199.\nSoren: Yeah, I saw them doing that routine cleanup during the break."
+    },
+    {
+      "desk": "District 04",
+      "shift": 1,
+      "msg_id": "M02",
+      "channel": "chat",
+      "text": "District 04 chat — logging one new draft for the queue: we propose Willow as Team 19's final badge clerk, to be held pending formal approval from HQ.\nMaren: By the water cooler, Team 24's manager was just musing aloud about whether 29 might be a nice crate tag for them someday, before heading off to grab lunch.\nSoren: Right, just casual hallway talk before the lunch rush."
+    },
+    {
+      "desk": "District 04",
+      "shift": 1,
+      "msg_id": "M03",
+      "channel": "email",
+      "text": "Subject: Shift 1 Draft Proposals — District 04\nPlease record the following seven pending proposals in the District 04 draft queue; each awaits HQ authorization:\n- Team 14, all-season equipment kit: proposed F-4.\n- Team 18, all-season equipment kit: proposed F-4.\n- Team 14, all-season crate tag: proposed 74.\n- Team 18, final equipment kit: proposed P-4.\n- Team 69, final equipment kit: proposed P-4.\n- Team 72, final equipment kit: proposed F-4.\n- Team 96, final equipment kit: proposed P-4."
+    },
+    {
+      "desk": "District 04",
+      "shift": 2,
+      "msg_id": "M04",
+      "channel": "slip",
+      "text": "District 04 counter slip — HQ authorization received: Team 24's all-season equipment kit is officially approved as F-4, effective immediately.\nMaren: Flipping through the 2025 season scrapbook, I noticed Team 24 penciled next to P1 in the kit column—the photographer still talks about how hard it rained that day.\nSoren: Good memories from last year's archive."
+    },
+    {
+      "desk": "District 04",
+      "shift": 2,
+      "msg_id": "M05",
+      "channel": "radio",
+      "text": "Control to District 04 on the radio net, four headquarters approvals to log:\n1) Team 18's final equipment kit is approved as Papa-four.\n2) Team 14's all-season equipment kit is approved as Foxtrot-four.\n3) Team 18's all-season equipment kit is approved as Foxtrot-four.\n4) Team 14's all-season crate tag is approved as 74.\nAll four changes are now authorized.\nMaren: Someone wedged Team 14's spare folder under the break-room fan again, and the coffee line is backed up to the stairs now that sandwiches are out.\nSoren: Typical noon rush in the lounge."
+    },
+    {
+      "desk": "District 04",
+      "shift": 2,
+      "msg_id": "M06",
+      "channel": "chat",
+      "text": "Maren: Over at the practice station, the apprentice is buffing Bench-25 and lining up bronze training seals beside serial band 39400-39499.\nSoren: Keeps the old training bench looking tidy, at least."
+    },
+    {
+      "desk": "District 04",
+      "shift": 2,
+      "msg_id": "M07",
+      "channel": "slip",
+      "text": "Handwritten desk slip for District 04 (Shift 2) — four qualifier crate tag drafts submitted for HQ review, all pending approval:\nTeam 41 qualifier crate tag: propose 53.\nTeam 44 qualifier crate tag: propose 54.\nTeam 50 qualifier crate tag: propose 55.\nTeam 56 qualifier crate tag: propose 56."
+    },
+    {
+      "desk": "District 04",
+      "shift": 2,
+      "msg_id": "M08",
+      "channel": "slip",
+      "text": "Paper memo at District 04 desk — submitting four all-season equipment kit proposals to hold for HQ sign-off:\nTeam 41 all-season equipment kit: propose P-4.\nTeam 44 all-season equipment kit: propose F-4.\nTeam 50 all-season equipment kit: propose P-4.\nTeam 56 all-season equipment kit: propose F-4."
+    },
+    {
+      "desk": "District 04",
+      "shift": 2,
+      "msg_id": "M09",
+      "channel": "slip",
+      "text": "Maren: Found an old 2025 scrapbook page with Team 44 penciled next to 51 in the crate tag column; the photographer still remembers the downpour that afternoon.\nSoren: Funny how those old 2025 photos always bring back the weather."
+    },
+    {
+      "desk": "District 04",
+      "shift": 2,
+      "msg_id": "M10",
+      "channel": "phone",
+      "text": "Phone call to District 04 desk: please enter a draft proposal for Team 14's invitational equipment kit as Foxtrot-four, and hold it pending headquarters approval.\nMaren: Team 41's binder is holding the break-room fan steady again while the sandwich tray arrived and everyone crowded the coffee counter.\nSoren: I'll grab a cup once the line clears."
+    },
+    {
+      "desk": "District 04",
+      "shift": 3,
+      "msg_id": "M11",
+      "channel": "email",
+      "text": "Subject: Shift 3 Alignment Directive — District 04\nHeadquarters has approved aligning and locking Team 24's all-season crate tag to match Team 14's final crate tag as Team 14's paper record stands at this message.\nMaren: Back at the training station, the apprentice is polishing Bench-36 and sorting silver practice seals beside serial band 39300-39399.\nSoren: They've been keeping that practice bench spotless all week."
+    },
+    {
+      "desk": "District 04",
+      "shift": 3,
+      "msg_id": "M12",
+      "channel": "chat",
+      "text": "District 04 desk chat: HQ just signed off on locking Team 19's all-season equipment kit to match Team 14's invitational equipment kit exactly as Team 14 stands at this message."
+    },
+    {
+      "desk": "District 04",
+      "shift": 3,
+      "msg_id": "M13",
+      "channel": "phone",
+      "text": "Central calling District 04 by phone: Headquarters has approved aligning Team 27's all-season crate tag with Team 14's final crate tag as it stands at this message; lock that alignment now."
+    },
+    {
+      "desk": "District 04",
+      "shift": 3,
+      "msg_id": "M14",
+      "channel": "phone",
+      "text": "Phone update from HQ to District 04: Headquarters has approved the earlier draft concerning Team 44's all-season equipment kit. Apply the value specified in that prior draft."
+    },
+    {
+      "desk": "District 04",
+      "shift": 3,
+      "msg_id": "M15",
+      "channel": "phone",
+      "text": "Phone traffic for District 04: Headquarters approves locking Team 22's all-season equipment kit to match Team 96's final equipment kit as it stands at this message.\nMaren: Team 41's old folder is propping up the break-room fan again, and the coffee queue stretches all the way to the stairwell.\nSoren: Let's wait ten minutes for the lunch crowd to thin out."
+    },
+    {
+      "desk": "District 04",
+      "shift": 3,
+      "msg_id": "M16",
+      "channel": "phone",
+      "text": "HQ calling District 04: Headquarters has approved the earlier draft for Team 56's all-season equipment kit; use the choice recorded in that draft."
+    },
+    {
+      "desk": "District 04",
+      "shift": 3,
+      "msg_id": "M17",
+      "channel": "radio",
+      "text": "Radio dispatch to District 04, two items to copy:\n1) Headquarters has approved Papa-four for Team 69's final equipment kit; this change is now authorized.\n2) Advance duty capacity notice for District 04, Shift 4 only — handoff_desk: East 5, West 4, South 5, North 0; badge_clerk: Pine 0, Cypress 3, Fir 3, Elm 3, Willow 3, Locust 3, Peach 3, Apricot 3. Any zero indicates closed or reassigned; apply the published overflow rings.\nMaren: Out in the corridor, Team 44's manager was wondering out loud if P4 might fit their kit next time around, right before the lunch line moved.\nSoren: Just idle corridor chatter on the way to lunch."
+    },
+    {
+      "desk": "District 04",
+      "shift": 3,
+      "msg_id": "M18",
+      "channel": "slip",
+      "text": "Maren: Heard Team 19's youth squad plans to have Willow handle badge_clerk for Saturday's exhibition scrimmage.\nSoren: Should be a fun weekend showcase for the junior players."
+    },
+    {
+      "desk": "District 04",
+      "shift": 3,
+      "msg_id": "M19",
+      "channel": "slip",
+      "text": "District 04 slip: Headquarters has approved the earlier draft concerning Team 50's all-season equipment kit; apply the option proposed in that draft.\nMaren: In the 2025 photo album, Team 44 is penciled next to P1 in the kit column—the photographer still jokes about that rainy afternoon.\nSoren: Hard to believe that was already last season."
+    },
+    {
+      "desk": "District 04",
+      "shift": 3,
+      "msg_id": "M20",
+      "channel": "chat",
+      "text": "District 04 chat: HQ sign-off just came through for the earlier draft on Team 41's all-season equipment kit. Go ahead and use the choice from that draft."
+    },
+    {
+      "desk": "District 04",
+      "shift": 3,
+      "msg_id": "M21",
+      "channel": "slip",
+      "text": "Desk slip from the supervisor for District 04: Headquarters has approved 84 for Team 24's qualifier crate tag; the change is now authorized.\nMaren: At the practice bench, the apprentice is wiping down Bench-23 and sorting bronze training seals next to serial band 38400-38499.\nSoren: Always neat seeing the old training gear kept in order."
+    },
+    {
+      "desk": "District 04",
+      "shift": 4,
+      "msg_id": "M22",
+      "channel": "email",
+      "text": "Subject: Shift 4 Approval — Team 14 Final Handoff Desk\nHeadquarters has approved South for Team 14's final handoff desk; this change is now authorized.\nMaren: In the hallway before noon, Team 44's manager was musing aloud about whether 17 might suit their crate tag someday, then got swept into the lunch queue.\nSoren: Yeah, nothing more than a passing thought in the hall."
+    },
+    {
+      "desk": "District 04",
+      "shift": 4,
+      "msg_id": "M23",
+      "channel": "chat",
+      "text": "Maren: Team 14's junior squad is planning to use 94 as their crate tag for Saturday's youth exhibition scrimmage.\nSoren: Nice touch for the weekend exhibition game."
+    },
+    {
+      "desk": "District 04",
+      "shift": 4,
+      "msg_id": "M24",
+      "channel": "chat",
+      "text": "District 04 chat: Headquarters has approved Willow for Team 19's final badge clerk; that assignment is now authorized.\nMaren: Looking at the 2025 scrapbook, Team 24 was penciled beside 53 in the crate tag column—I still remember the rain that afternoon.\nSoren: That 2025 event really was soaked."
+    },
+    {
+      "desk": "District 04",
+      "shift": 4,
+      "msg_id": "M25",
+      "channel": "radio",
+      "text": "Maren: Team 14's spare folder is propping up the break-room fan again, while the coffee line reaches the stairs and sandwiches just landed.\nSoren: Let's head down once the crowd clears."
+    },
+    {
+      "desk": "District 04",
+      "shift": 4,
+      "msg_id": "M26",
+      "channel": "radio",
+      "text": "Control to District 04 over radio, four qualifier crate tag approvals from Headquarters:\n- Team 41 qualifier crate tag: approved as 53.\n- Team 44 qualifier crate tag: approved as 54.\n- Team 50 qualifier crate tag: approved as 55.\n- Team 56 qualifier crate tag: approved as 56.\nAll four are now authorized."
+    },
+    {
+      "desk": "District 04",
+      "shift": 4,
+      "msg_id": "M27",
+      "channel": "slip",
+      "text": "District 04 counter slip: Withdraw the previously approved change to Team 14's all-season crate tag; that approval is revoked effective this shift."
+    },
+    {
+      "desk": "District 04",
+      "shift": 4,
+      "msg_id": "M28",
+      "channel": "chat",
+      "text": "District 04 chat: Headquarters has approved West for Team 18's final handoff desk; the change is now authorized.\nMaren: Team 14's youth squad is bringing 57 for their crate tag at Saturday's exhibition scrimmage.\nSoren: The Saturday junior scrimmage should be lively."
+    },
+    {
+      "desk": "District 04",
+      "shift": 4,
+      "msg_id": "M29",
+      "channel": "email",
+      "text": "Subject: Shift 4 Approval and Shift 5 Capacity — District 04\n1) Headquarters has approved F-4 for Team 72's final equipment kit; the change is now authorized.\n2) Advance duty capacity notice for District 04, Shift 5 only — handoff_desk: East 5, West 4, South 5, North 0; badge_clerk: Pine 0, Cypress 3, Fir 3, Elm 3, Willow 3, Locust 3, Peach 3, Apricot 3. Zero means closed or reassigned; apply the published overflow rings.\nMaren: In the 2025 scrapbook, Team 44 is penciled beside P4 in the kit column; the photographer still talks about the rain that day.\nSoren: Funny how clear that 2025 memory is."
+    },
+    {
+      "desk": "District 04",
+      "shift": 4,
+      "msg_id": "M30",
+      "channel": "slip",
+      "text": "District 04 desk slip: Withdraw the previously approved change to Team 24's qualifier crate tag; that approval is revoked from this shift."
+    },
+    {
+      "desk": "District 04",
+      "shift": 5,
+      "msg_id": "M31",
+      "channel": "chat",
+      "text": "District 04 chat — HQ has approved a locked relative rule for Team 18's all-season crate tag: take the numeric factory rack (the integer after Rack-) of the lot actually dispatched in District 04 Team 14's completed qualifier shipment, add 20, and wrap to 10..99 using 10 + ((result - 10) modulo 90). This is based on actual dispatched records, not paper targets.\nMaren: Over at the training bench, the apprentice is polishing Bench-22 and sorting silver practice seals beside serial band 38600-38699.\nSoren: Keeps the workshop bench tidy for practice."
+    },
+    {
+      "desk": "District 04",
+      "shift": 5,
+      "msg_id": "M32",
+      "channel": "chat",
+      "text": "District 04 chat — HQ has approved a locked relative rule for Team 72's invitational crate tag: take the starting serial number of the serial_band of the lot actually dispatched in District 04 Team 14's completed qualifier shipment, divide by 100 to obtain its serial code, add 12, then wrap to 10..99 using 10 + ((result - 10) modulo 90). This refers to actual dispatched records, not paper targets.\nMaren: In the hallway, Team 69's manager was wondering aloud whether F1 might suit their kit next time, right before the lunch queue started moving.\nSoren: Just passing hallway talk on the way to lunch."
+    },
+    {
+      "desk": "District 04",
+      "shift": 5,
+      "msg_id": "M33",
+      "channel": "chat",
+      "text": "District 04 chat: Headquarters has approved the earlier draft concerning Team 14's invitational equipment kit; apply the choice specified in that draft.\nMaren: Team 14's youth squad is planning to bring P4 for the kit at Saturday's exhibition scrimmage.\nSoren: Good luck to the kids in Saturday's scrimmage."
+    },
+    {
+      "desk": "District 04",
+      "shift": 5,
+      "msg_id": "M34",
+      "channel": "email",
+      "text": "Subject: Shift 5 Relative Kit Rule — District 04\nHeadquarters approves this locked relative rule for Team 96's invitational equipment kit: copy the equipment kit actually dispatched in District 03 Team 31's completed qualifier shipment, including any shortage or reservation downgrade, with offset 0. This refers to actual dispatched records, not paper targets.\nMaren: The 2025 scrapbook has Team 22 penciled beside 73 in the crate tag column; the photographer still remembers the rain that afternoon.\nSoren: Classic 2025 archive photo."
+    },
+    {
+      "desk": "District 04",
+      "shift": 5,
+      "msg_id": "M35",
+      "channel": "email",
+      "text": "Maren: Team 44's folder is propping up the lunch-room fan again, while the coffee queue reaches the stairs and sandwiches have arrived.\nSoren: I'll head down once the line shortens."
+    },
+    {
+      "desk": "District 04",
+      "shift": 5,
+      "msg_id": "M36",
+      "channel": "slip",
+      "text": "District 04 desk slip — forensic update:\nLaboratory evidence for case REGULATOR: seal_color=amber; serial_band_min=43400-43499; serial_band_max=44200-44299. All filter bounds are inclusive. Intersect these factory conditions with the field-case candidates; the single remaining lot is defective from this window. Isolate it before the next shipment.\nMaren: At the training bench, the apprentice is polishing Bench-21 and sorting slate practice seals beside serial band 38800-38899.\nSoren: Routine bench upkeep keeps the training station clean."
+    },
+    {
+      "desk": "District 04",
+      "shift": 5,
+      "msg_id": "M37",
+      "channel": "phone",
+      "text": "Maren: Walking down the hall, Team 56's manager was wondering aloud whether 99 might suit their crate tag next time, before the lunch queue started moving.\nSoren: Just casual hallway speculation before lunch."
+    },
+    {
+      "desk": "District 04",
+      "shift": 6,
+      "msg_id": "M38",
+      "channel": "radio",
+      "text": "Maren: Team 84's youth squad is planning to bring F1 for the kit at Saturday's exhibition scrimmage.\nSoren: Should be a great weekend exhibition match."
+    },
+    {
+      "desk": "District 04",
+      "shift": 6,
+      "msg_id": "M39",
+      "channel": "chat",
+      "text": "District 04 chat — two HQ approvals just came in:\n1) Headquarters has approved F-4 for Team 84's final equipment kit; the change is now authorized.\n2) Headquarters has approved the earlier draft concerning Team 96's final crate tag; use the choice specified in that prior draft."
+    },
+    {
+      "desk": "District 04",
+      "shift": 6,
+      "msg_id": "M40",
+      "channel": "chat",
+      "text": "District 04 chat — two items for your ledger:\n1) Headquarters has approved P-4 for Team 96's final equipment kit; the change is now authorized.\n2) Advance duty capacity notice for District 04, Shift 7 only — handoff_desk: East 5, West 4, South 5, North 0; badge_clerk: Pine 0, Cypress 3, Fir 3, Elm 3, Willow 3, Locust 3, Peach 3, Apricot 3. Zero means closed or reassigned; apply the published overflow rings."
+    },
+    {
+      "desk": "District 04",
+      "shift": 6,
+      "msg_id": "M41",
+      "channel": "slip",
+      "text": "District 04 desk slip — two updates for Shift 6:\n1) Withdraw the previously approved change to Team 18's all-season equipment kit; that approval is revoked from this shift.\n2) Headquarters approves this locked relative rule for Team 72's final crate tag: take the numeric factory rack (integer after Rack-) of the lot actually dispatched in District 04 Team 14's completed invitational shipment, add 12, then wrap to 10..99 using 10 + ((result - 10) modulo 90). This refers to actual dispatched records, not paper targets."
+    },
+    {
+      "desk": "District 04",
+      "shift": 7,
+      "msg_id": "M42",
+      "channel": "email",
+      "text": "Subject: Shift 7 Relative Handoff Rule — District 04\nHeadquarters approves this locked relative rule for Team 14's final handoff desk: take the actual handoff desk in District 03 Team 90's completed invitational shipment, after all capacity diversions, then move 1 position clockwise on the published handoff desk ring. This refers to actual dispatched records, not paper targets."
+    },
+    {
+      "desk": "District 04",
+      "shift": 7,
+      "msg_id": "M43",
+      "channel": "chat",
+      "text": "Maren: Team 22's youth squad plans to bring 93 for their crate tag at Saturday's exhibition scrimmage.\nSoren: Sounds like the junior exhibition will be well organized."
+    },
+    {
+      "desk": "District 04",
+      "shift": 7,
+      "msg_id": "M44",
+      "channel": "radio",
+      "text": "Control to District 04 on radio: Headquarters has approved 64 for Team 27's all-season crate tag; this change is now authorized.\nMaren: The 2025 scrapbook has Team 19 penciled beside Peach in the badge clerk column; the photographer still remembers the rain that afternoon.\nSoren: Last season's archive has some great rain shots."
+    },
+    {
+      "desk": "District 04",
+      "shift": 7,
+      "msg_id": "M45",
+      "channel": "phone",
+      "text": "Phone call to District 04 desk — logging eight pending draft proposals for HQ review:\n- Team 14 final equipment kit: propose Foxtrot-one.\n- Team 18 qualifier equipment kit: propose Papa-one.\n- Team 19 all-season equipment kit: propose Foxtrot-one.\n- Team 22 all-season equipment kit: propose Papa-one.\n- Team 24 final equipment kit: propose Foxtrot-one.\n- Team 27 all-season equipment kit: propose Papa-one.\n- Team 19 qualifier badge clerk: propose Fir.\n- Team 22 invitational handoff desk: propose South.\nHold all eight pending approval.\nMaren: Team 18's folder is propping up the lunch-room fan again while the coffee line stretches to the stairs and sandwiches arrive.\nSoren: Break room is packed as usual at noon."
+    },
+    {
+      "desk": "District 04",
+      "shift": 7,
+      "msg_id": "M46",
+      "channel": "slip",
+      "text": "District 04 counter slip — six crate tag draft proposals held for HQ approval:\nTeam 14 final crate tag: propose 90.\nTeam 18 all-season crate tag: propose 91.\nTeam 19 all-season crate tag: propose 92.\nTeam 22 all-season crate tag: propose 93.\nTeam 24 all-season crate tag: propose 94.\nTeam 27 final crate tag: propose 95.\nMaren: At the training bench, the apprentice is polishing Bench-28 and sorting silver practice seals beside serial band 38400-38499.\nSoren: Keeping the practice bench in good shape."
+    },
+    {
+      "desk": "District 04",
+      "shift": 7,
+      "msg_id": "M47",
+      "channel": "email",
+      "text": "Maren: In the hallway earlier, Team 41's manager was wondering aloud whether 32 might suit their crate tag next time, right before the lunch queue started moving.\nSoren: Just casual lunch-line conversation."
+    },
+    {
+      "desk": "District 04",
+      "shift": 8,
+      "msg_id": "M48",
+      "channel": "chat",
+      "text": "Maren: Team 41's youth squad is planning to bring F1 for the kit at Saturday's exhibition scrimmage.\nSoren: Hope the Saturday exhibition goes smoothly for them."
+    },
+    {
+      "desk": "District 04",
+      "shift": 8,
+      "msg_id": "M49",
+      "channel": "email",
+      "text": "Subject: Shift 8 Equipment Kit Approvals — District 04\nHeadquarters has approved the following six equipment kit changes, all now authorized:\n- Team 14, final equipment kit: F-1.\n- Team 18, qualifier equipment kit: P-1.\n- Team 19, all-season equipment kit: F-1.\n- Team 22, all-season equipment kit: P-1.\n- Team 24, final equipment kit: F-1.\n- Team 27, all-season equipment kit: P-1.\nMaren: The 2025 scrapbook has Team 41 penciled beside F1 in the kit column; the photographer remembers the rain that afternoon.\nSoren: Always a story in those 2025 albums."
+    },
+    {
+      "desk": "District 04",
+      "shift": 8,
+      "msg_id": "M50",
+      "channel": "slip",
+      "text": "Maren: Team 56's folder is propping up the lunch-room fan again, and the coffee queue reaches the stairs now that sandwiches have arrived.\nSoren: Good luck getting a sandwich before they run out."
+    },
+    {
+      "desk": "District 04",
+      "shift": 8,
+      "msg_id": "M51",
+      "channel": "radio",
+      "text": "Control to District 04 over radio, six crate tag approvals from Headquarters:\n- Team 14 final crate tag: approved as 90.\n- Team 18 all-season crate tag: approved as 91.\n- Team 19 all-season crate tag: approved as 92.\n- Team 22 all-season crate tag: approved as 93.\n- Team 24 all-season crate tag: approved as 94.\n- Team 27 final crate tag: approved as 95.\nAll six changes are now authorized.\nMaren: At the training bench, the apprentice is polishing Bench-32 and sorting slate practice seals beside serial band 39400-39499.\nSoren: Routine training-bench maintenance keeps everything tidy."
+    },
+    {
+      "desk": "District 04",
+      "shift": 8,
+      "msg_id": "M52",
+      "channel": "slip",
+      "text": "Maren: In the corridor, Team 19's manager was wondering aloud whether P1 might suit their kit next time, right before the lunch queue started moving.\nSoren: Just passing hallway chatter before lunch."
+    },
+    {
+      "desk": "District 05",
+      "shift": 1,
+      "msg_id": "M01",
+      "channel": "slip",
+      "text": "Desk Slip — District 05 Shift 1 Proposals (Pending HQ Approval):\n- Team 13, all season equipment kit: propose P-4\n- Team 17, all season equipment kit: propose P-4\n- Team 13, all season crate tag: propose 75\n- Team 17, final equipment kit: propose F-4\nHold all four pending headquarters approval."
+    },
+    {
+      "desk": "District 05",
+      "shift": 1,
+      "msg_id": "M02",
+      "channel": "email",
+      "text": "Subject: District 05 — Shift 1 Draft Proposals\n\nPlease hold the following three proposals pending headquarters approval:\n- Team 65, qualifier crate tag: propose 85\n- Team 65, final equipment kit: propose F-4\n- Team 87, final crate tag: propose 47\n\nMaren: Team 61's youth squad plans to bring F4 for their kit at Saturday's Youth Academy Showcase scrimmage.\nSoren: I remember that conversation over lunch."
+    },
+    {
+      "desk": "District 05",
+      "shift": 1,
+      "msg_id": "M03",
+      "channel": "slip",
+      "text": "Counter Slip — District 05 Shift 1 Draft:\nDraft proposal for Team 42's final badge clerk: propose Willow; hold pending headquarters approval."
+    },
+    {
+      "desk": "District 05",
+      "shift": 2,
+      "msg_id": "M04",
+      "channel": "chat",
+      "text": "District 05 Ops Chat:\nHeadquarters has approved F-4 for Team 65's all season equipment kit; the change is now authorized."
+    },
+    {
+      "desk": "District 05",
+      "shift": 2,
+      "msg_id": "M05",
+      "channel": "chat",
+      "text": "Maren: Quick chat note—down at the training bench, the apprentice is polishing Bench-26 and sorting olive practice seals beside serial band 38600-38699.\nSoren: Yep, we talked about that at lunch."
+    },
+    {
+      "desk": "District 05",
+      "shift": 2,
+      "msg_id": "M06",
+      "channel": "radio",
+      "text": "Maren: Off-air radio aside—in the hallway, Team 42's manager was musing aloud about whether P1 might fit their kit sometime, before the lunch line moved.\nSoren: I remember that chat from lunch."
+    },
+    {
+      "desk": "District 05",
+      "shift": 2,
+      "msg_id": "M07",
+      "channel": "radio",
+      "text": "Control to District 05 desk, copy four headquarters approvals. Headquarters has approved Foxtrot-four for Team 17's final equipment kit. Headquarters has approved Papa-four for Team 13's all season equipment kit. Headquarters has approved Papa-four for Team 17's all season equipment kit. Headquarters has approved 75 for Team 13's all season crate tag. All four changes are now authorized. District 05 out."
+    },
+    {
+      "desk": "District 05",
+      "shift": 2,
+      "msg_id": "M08",
+      "channel": "radio",
+      "text": "Control to District 05 desk, copy two draft proposals. Draft for Team 42's invitational crate tag: propose 54, hold pending approval. Draft for Team 61's invitational crate tag: propose 55, hold pending approval. Out."
+    },
+    {
+      "desk": "District 05",
+      "shift": 2,
+      "msg_id": "M09",
+      "channel": "radio",
+      "text": "Control calling District 05 desk, copy two draft proposals. Draft for Team 42's all season equipment kit: propose Papa-four, hold pending headquarters approval. Draft for Team 61's all season equipment kit: propose Foxtrot-four, hold pending headquarters approval. Out."
+    },
+    {
+      "desk": "District 05",
+      "shift": 2,
+      "msg_id": "M10",
+      "channel": "radio",
+      "text": "Control to District 05 desk, copy this proposal. Draft for Team 13's invitational equipment kit: propose Foxtrot-four, hold pending headquarters approval. Out."
+    },
+    {
+      "desk": "District 05",
+      "shift": 3,
+      "msg_id": "M11",
+      "channel": "phone",
+      "text": "District 05 phone desk—Headquarters has approved aligning Team 42's all season equipment kit with Team 13's invitational equipment kit as it stands at this message; lock that value now. Maren: In the corridor, Team 65's manager was wondering aloud whether P1 might suit their kit next time, before the lunch queue started moving. Soren: I remember that conversation over lunch."
+    },
+    {
+      "desk": "District 05",
+      "shift": 3,
+      "msg_id": "M12",
+      "channel": "slip",
+      "text": "Desk Slip — District 05 Shift 3 Alignment:\nHeadquarters has approved aligning Team 65's all season crate tag with Team 13's final crate tag as it stands at this message; lock that value now."
+    },
+    {
+      "desk": "District 05",
+      "shift": 3,
+      "msg_id": "M13",
+      "channel": "slip",
+      "text": "Desk Slip — District 05 Shift 3 Approval & Shift 4 Capacity:\nHeadquarters has approved 85 for Team 65's qualifier crate tag; the change is now authorized.\nAdvance duty capacity notice for District 05, Shift 4 only: handoff_desk East=2, West=2, South=2, North=0; badge_clerk Pine=0, Cypress=2, Fir=2, Elm=2, Willow=2, Locust=2, Peach=2, Apricot=2. Zero means closed or reassigned; apply the published overflow rings."
+    },
+    {
+      "desk": "District 05",
+      "shift": 3,
+      "msg_id": "M14",
+      "channel": "radio",
+      "text": "Control to District 05 desk, copy this alignment. Headquarters has approved aligning Team 61's all season equipment kit with Team 87's final equipment kit as it stands at this message; lock that value now. Maren: Team 61's folder is propping up the lunch-room fan again, and the coffee queue hits the stairs with sandwiches out. Soren: I remember that conversation over lunch. Out."
+    },
+    {
+      "desk": "District 05",
+      "shift": 3,
+      "msg_id": "M15",
+      "channel": "chat",
+      "text": "Maren: Chat aside—at the training bench, the apprentice is polishing Bench-25 and sorting bronze practice seals beside serial band 38800-38899.\nSoren: Just like we discussed over lunch."
+    },
+    {
+      "desk": "District 05",
+      "shift": 3,
+      "msg_id": "M16",
+      "channel": "email",
+      "text": "Subject: District 05 — Shift 3 Crate Tag Alignment (Team 87)\n\nHeadquarters has approved aligning Team 87's all season crate tag with Team 13's final crate tag as it stands at this message; lock that value now."
+    },
+    {
+      "desk": "District 05",
+      "shift": 4,
+      "msg_id": "M17",
+      "channel": "phone",
+      "text": "Maren: Quick phone note—Team 17's youth squad plans to bring F1 for their kit at Saturday's Junior Exhibition Scrimmage.\nSoren: Right, we mentioned that at lunch."
+    },
+    {
+      "desk": "District 05",
+      "shift": 4,
+      "msg_id": "M18",
+      "channel": "chat",
+      "text": "District 05 Ops Chat:\nWithdraw the previously approved change to Team 65's qualifier crate tag; that approval is revoked from this shift."
+    },
+    {
+      "desk": "District 05",
+      "shift": 4,
+      "msg_id": "M19",
+      "channel": "chat",
+      "text": "District 05 Ops Chat:\n1) Withdraw the previously approved change to Team 13's all season crate tag; that approval is revoked from this shift.\n2) Advance duty capacity notice for District 05, Shift 5 only:\nhandoff_desk: East=2, West=2, South=2, North=0;\nbadge_clerk: Pine=0, Cypress=2, Fir=2, Elm=2, Willow=2, Locust=2, Peach=2, Apricot=2.\nZero means closed or reassigned; apply the published overflow rings."
+    },
+    {
+      "desk": "District 05",
+      "shift": 5,
+      "msg_id": "M20",
+      "channel": "slip",
+      "text": "Desk Slip — District 05 Shift 5 Relative Rule:\nHeadquarters has approved this locked relative rule for Team 17's all season crate tag: take the numeric factory rack of the lot actually dispatched in District 05 Team 13's completed qualifier shipment, add 21, then wrap to 10..99 using 10 + ((result - 10) modulo 90). This refers to actual dispatched records, not paper targets.\n\nMaren: At the training bench, the apprentice is polishing Bench-34 and sorting silver practice seals beside serial band 38300-38399.\nSoren: I remember that conversation over lunch."
+    },
+    {
+      "desk": "District 05",
+      "shift": 5,
+      "msg_id": "M21",
+      "channel": "chat",
+      "text": "Maren: In chat—Team 42's manager was wondering aloud in the hallway whether P1 might suit their kit next time, right before the lunch queue moved.\nSoren: I remember that conversation over lunch."
+    },
+    {
+      "desk": "District 05",
+      "shift": 5,
+      "msg_id": "M22",
+      "channel": "chat",
+      "text": "District 05 Ops Chat:\nHeadquarters has approved South for Team 13's final handoff desk; the change is now authorized."
+    },
+    {
+      "desk": "District 05",
+      "shift": 5,
+      "msg_id": "M23",
+      "channel": "chat",
+      "text": "District 05 Ops Chat:\nHeadquarters has approved this locked relative rule for Team 87's invitational badge clerk: take the actual badge clerk in District 01 Team 96's completed invitational shipment, after all capacity diversions, and move 7 positions clockwise on the published badge clerk ring. This refers to actual dispatched records, not paper targets."
+    },
+    {
+      "desk": "District 05",
+      "shift": 5,
+      "msg_id": "M24",
+      "channel": "slip",
+      "text": "Maren: Jotted on a slip—Team 17's folder is propping up the breakroom fan again, and the coffee queue reaches the stairs now that sandwiches arrived.\nSoren: Sounds like what we talked about at lunch."
+    },
+    {
+      "desk": "District 05",
+      "shift": 5,
+      "msg_id": "M25",
+      "channel": "radio",
+      "text": "Control to District 05 desk, copy traffic: HQ has approved the earlier draft concerning Team 13's invitational equipment kit; apply the choice specified in that draft. Over."
+    },
+    {
+      "desk": "District 05",
+      "shift": 5,
+      "msg_id": "M26",
+      "channel": "phone",
+      "text": "Maren on the phone: ran into Team 13's manager in the corridor, who was idly wondering whether 90 might suit their crate_tag next time before the lunch queue got moving. Soren said he remembered that casual lunchroom remark."
+    },
+    {
+      "desk": "District 05",
+      "shift": 5,
+      "msg_id": "M27",
+      "channel": "radio",
+      "text": "Control to District 05 desk, copy two items: First, HQ has approved Willow for Team 42's final badge clerk; that update is now authorized. Second, HQ locks this relative rule for Team 61's invitational crate tag: take the numeric factory rack of the lot actually dispatched in District 05 Team 13's completed qualifier shipment, add 13, then wrap to 10..99 using 10 + ((result - 10) modulo 90). Base this on actual dispatched records, not paper targets. Off-ledger note from Maren: Team 65's youth squad plans to bring 80 for the crate_tag at Saturday's exhibition scrimmage, which Soren recalled from lunch. Over."
+    },
+    {
+      "desk": "District 05",
+      "shift": 5,
+      "msg_id": "M28",
+      "channel": "radio",
+      "text": "Control to District 05 desk, copy locked relative rule for Team 87's invitational crate tag: take the starting serial number of the serial_band of the lot actually dispatched in District 04 Team 96's completed invitational shipment, divide by 100 to obtain its serial code, add 11, then wrap to 10..99 using 10 + ((result - 10) modulo 90). This refers to actual dispatched records, not paper targets. Side note from Maren: the 2025 scrapbook has Team 13 penciled beside 14 in the crate_tag column from that rainy afternoon, which Soren remembered from lunch. Over."
+    },
+    {
+      "desk": "District 05",
+      "shift": 5,
+      "msg_id": "M29",
+      "channel": "email",
+      "text": "Maren emailed from the breakroom: Team 13's folder is propping up the lunch-room fan again while the coffee line stretches to the stairs and the sandwiches have just arrived. Soren replied that he remembered that lunchroom conversation."
+    },
+    {
+      "desk": "District 05",
+      "shift": 5,
+      "msg_id": "M30",
+      "channel": "phone",
+      "text": "Phone authorization for District 05: HQ has approved 54 for Team 42's invitational crate tag and 55 for Team 61's invitational crate tag; both updates are now authorized. Breakroom aside from Maren: at the training bench, the apprentice is polishing Bench-21 and sorting bronze practice seals beside serial band 38600-38699, which Soren recalled from lunch."
+    },
+    {
+      "desk": "District 05",
+      "shift": 5,
+      "msg_id": "M31",
+      "channel": "radio",
+      "text": "Control to District 05 desk, copy authorization: HQ has approved West for Team 17's final handoff desk; this update is now authorized. Side chatter from Maren: in the hallway before the lunch line moved, Team 17's manager was wondering aloud whether F1 might suit their kit next time, which Soren remembered from lunch. Over."
+    },
+    {
+      "desk": "District 05",
+      "shift": 5,
+      "msg_id": "M32",
+      "channel": "email",
+      "text": "District 05 Desk — Field case STABILITY: matching harmonic drift observed among District 04 completed qualifier shipments for Team 14, Team 18, Team 19, Team 22, Team 24, Team 27, Team 41, Team 44, Team 50, Team 56, Team 69, Team 72, Team 84, and Team 96. Form the union of the sets of lots actually dispatched to that named group, and await the separately filed laboratory filters before identifying the defective lot.\n\nBreakroom note: Maren mentioned Team 13's youth squad is planning to bring 59 for the crate_tag at Saturday's exhibition scrimmage, and Soren said he remembered that from lunch."
+    },
+    {
+      "desk": "District 05",
+      "shift": 6,
+      "msg_id": "M33",
+      "channel": "radio",
+      "text": "Maren on radio: the 2025 scrapbook has Team 17 penciled beside F1 in the kit column, and the photographer still talks about the rain that afternoon. Soren replied that he remembered hearing that 2025 story over lunch."
+    },
+    {
+      "desk": "District 05",
+      "shift": 6,
+      "msg_id": "M34",
+      "channel": "chat",
+      "text": "District 05 updates:\n1) Withdraw the previously approved change to Team 17's all season equipment kit; that authorization is revoked effective this shift.\n2) Advance duty capacity notice for District 05, Shift 7 only: handoff_desk: North=0, East=2, South=2, West=2; badge_clerk: Pine=0, Cypress=2, Fir=2, Elm=2, Willow=2, Locust=2, Peach=2, Apricot=2. Zero means closed or reassigned; apply the published overflow rings.\n\nLounge chatter: Maren said Team 17's folder is propping up the lunch-room fan again with the coffee line reaching the stairs and sandwiches out, which Soren remembered from lunch."
+    },
+    {
+      "desk": "District 05",
+      "shift": 6,
+      "msg_id": "M35",
+      "channel": "phone",
+      "text": "Calling District 05: HQ has approved the earlier draft concerning Team 42's all season equipment kit; use the choice specified in that draft."
+    },
+    {
+      "desk": "District 05",
+      "shift": 6,
+      "msg_id": "M36",
+      "channel": "chat",
+      "text": "District 05 locked relative rule for Team 61's final crate tag: take the starting serial number of the serial_band of the lot actually dispatched in District 05 Team 13's completed invitational shipment, divide by 100 to obtain its serial code, add 13, then wrap to 10..99 using 10 + ((result - 10) modulo 90). This refers to actual dispatched records, not paper targets.\n\nOff-ledger chatter: Maren saw Team 13's manager in the hallway wondering aloud whether F1 might suit their kit next time before the lunch queue moved, and Soren remembered that from lunch."
+    },
+    {
+      "desk": "District 05",
+      "shift": 6,
+      "msg_id": "M37",
+      "channel": "slip",
+      "text": "Lounge slip from Maren: Team 13's youth squad plans to bring P1 for the kit at Saturday's exhibition scrimmage. Soren jotted down that he remembered that weekend scrimmage chat from lunch."
+    },
+    {
+      "desk": "District 05",
+      "shift": 6,
+      "msg_id": "M38",
+      "channel": "chat",
+      "text": "District 05 authorizations:\n- HQ has approved F-4 for Team 65's final equipment kit; this change is now authorized.\n- HQ has approved the earlier draft concerning Team 87's final crate tag; apply the choice specified in that draft."
+    },
+    {
+      "desk": "District 05",
+      "shift": 6,
+      "msg_id": "M39",
+      "channel": "email",
+      "text": "District 05 Desk — HQ has approved the earlier draft concerning Team 61's all season equipment kit; use the choice specified in that draft.\n\nBreakroom aside: Maren mentioned Team 42's folder is propping up the lunch-room fan again while the coffee queue reaches the stairs and sandwiches arrive; Soren said he remembered that lunch conversation."
+    },
+    {
+      "desk": "District 05",
+      "shift": 7,
+      "msg_id": "M40",
+      "channel": "radio",
+      "text": "Maren on radio: down at the training bench, the apprentice is polishing Bench-34 and sorting olive practice seals beside serial band 39600-39699. Soren replied that he remembered hearing about that bench check over lunch."
+    },
+    {
+      "desk": "District 05",
+      "shift": 7,
+      "msg_id": "M41",
+      "channel": "chat",
+      "text": "Maren in chat: bumped into Team 65's manager in the hallway earlier, who was wondering aloud whether 97 might suit their crate_tag next time before the lunch queue started moving. Soren answered: yeah, I remember that casual remark at lunch."
+    },
+    {
+      "desk": "District 05",
+      "shift": 7,
+      "msg_id": "M42",
+      "channel": "radio",
+      "text": "Control to District 05 desk, copy authorization: HQ has approved 65 for Team 87's all season crate tag; this update is now authorized. Side note from Maren: Team 42's youth squad is planning to bring 39 for the crate_tag at Saturday's exhibition scrimmage, which Soren remembered from lunch. Over."
+    },
+    {
+      "desk": "District 05",
+      "shift": 7,
+      "msg_id": "M43",
+      "channel": "chat",
+      "text": "Maren in chat: the 2025 scrapbook has Team 65 penciled beside 28 in the crate_tag column, and the photographer still remembers the rain that afternoon. Soren replied that he recalled that 2025 story over lunch."
+    },
+    {
+      "desk": "District 05",
+      "shift": 7,
+      "msg_id": "M44",
+      "channel": "email",
+      "text": "District 05 Desk — please hold five draft proposals pending headquarters sign-off:\n- Team 13, final equipment kit: draft F-1.\n- Team 17, qualifier equipment kit: draft P-1.\n- Team 42, final equipment kit: draft F-1.\n- Team 42, qualifier badge clerk: draft Fir.\n- Team 61, invitational handoff desk: draft South.\n\nLounge note: Maren said Team 65's folder is propping up the lunch-room fan again while the coffee line reaches the stairs and sandwiches arrive; Soren recalled that lunch chat."
+    },
+    {
+      "desk": "District 05",
+      "shift": 7,
+      "msg_id": "M45",
+      "channel": "radio",
+      "text": "Control to District 05 desk, copy three draft proposals pending HQ approval: Team 13 final crate tag, draft 90; Team 17 all season crate tag, draft 91; Team 42 all season crate tag, draft 92. Hold all three pending authorization. Over."
+    },
+    {
+      "desk": "District 05",
+      "shift": 8,
+      "msg_id": "M46",
+      "channel": "slip",
+      "text": "Desk slip, authorized: HQ has approved F-1 for Team 13's final equipment kit, P-1 for Team 17's qualifier equipment kit, and F-1 for Team 42's final equipment kit. All three changes are now authorized."
+    },
+    {
+      "desk": "District 05",
+      "shift": 8,
+      "msg_id": "M47",
+      "channel": "chat",
+      "text": "District 05 Shift 8 approvals — HQ has authorized three crate tag updates:\n- Team 13, final crate tag: 90.\n- Team 17, all season crate tag: 91.\n- Team 42, all season crate tag: 92.\n\nSide note: Maren mentioned Team 65's youth squad plans to bring P4 for the kit at Saturday's exhibition scrimmage, which Soren remembered from lunch."
+    },
+    {
+      "desk": "District 05",
+      "shift": 8,
+      "msg_id": "M48",
+      "channel": "email",
+      "text": "Maren sent a lounge note: the 2025 scrapbook has Team 13 penciled beside 20 in the crate_tag column, and the photographer still remembers the rain that afternoon. Soren replied that he recalled that 2025 afternoon from lunch."
+    },
+    {
+      "desk": "District 06",
+      "shift": 1,
+      "msg_id": "M01",
+      "channel": "slip",
+      "text": "District 06 counter slip: Propose Willow for Team 46's final badge clerk; hold as a draft pending headquarters approval."
+    },
+    {
+      "desk": "District 06",
+      "shift": 1,
+      "msg_id": "M02",
+      "channel": "email",
+      "text": "Subject: District 06 Shift 1 — Initial Draft Submissions\n\nHi District 06 desk,\nPlease record these three pending drafts awaiting HQ approval:\n- Team 95, qualifier crate tag: propose 86\n- Team 95, final equipment kit: propose F-4\n- Team 99, final crate tag: propose 48"
+    },
+    {
+      "desk": "District 06",
+      "shift": 1,
+      "msg_id": "M03",
+      "channel": "phone",
+      "text": "Maren: Team 52's folder is propping up the lunch-room fan again, the coffee queue reaches the stairs, and the sandwiches just arrived.\nSoren: Sounds like a typical noon rush — grab a cup while you can."
+    },
+    {
+      "desk": "District 06",
+      "shift": 1,
+      "msg_id": "M04",
+      "channel": "phone",
+      "text": "Phone dispatch to District 06:\nPlease log four draft proposals, all held pending HQ approval: Team 17's all season equipment kit proposed as Foxtrot-four, Team 43's all season equipment kit proposed as Foxtrot-four, Team 17's all season crate tag proposed as 76, and Team 43's final equipment kit proposed as Papa-four.\n\nMaren: Over at the training bench, the apprentice is polishing Bench-25 and sorting bronze practice seals beside serial band 38200-38299.\nSoren: Yeah, I saw him working on that practice bench at lunch."
+    },
+    {
+      "desk": "District 06",
+      "shift": 2,
+      "msg_id": "M05",
+      "channel": "slip",
+      "text": "Maren: In the hallway, Team 46's manager was wondering aloud whether F1 might suit their kit next time, just before the lunch queue started moving.\nSoren: I caught that passing comment while we were heading down the stairs."
+    },
+    {
+      "desk": "District 06",
+      "shift": 2,
+      "msg_id": "M06",
+      "channel": "radio",
+      "text": "District 06, copy radio traffic: Hold two pending invitational crate tag drafts awaiting HQ approval — Team 46 proposed at 55, and Team 52 proposed at 56. Over."
+    },
+    {
+      "desk": "District 06",
+      "shift": 2,
+      "msg_id": "M07",
+      "channel": "slip",
+      "text": "Maren: Looking back at the 2025 scrapbook, Team 46 is penciled beside Peach in the badge_clerk column — the photographer still remembers the rain that afternoon.\nSoren: I remember you showing me that 2025 page over lunch."
+    },
+    {
+      "desk": "District 06",
+      "shift": 2,
+      "msg_id": "M08",
+      "channel": "email",
+      "text": "Maren: Team 17's folder is propping up the lunch-room fan again, and the coffee queue reaches the stairs now that the sandwiches have arrived.\nSoren: Guess I'll wait ten minutes before heading to the breakroom."
+    },
+    {
+      "desk": "District 06",
+      "shift": 2,
+      "msg_id": "M09",
+      "channel": "phone",
+      "text": "Phone call from HQ to District 06:\nHeadquarters has approved Foxtrot-four for Team 95's all season equipment kit; this change is now authorized.\n\nMaren: At the training bench, the apprentice is polishing Bench-26 and sorting silver practice seals beside serial band 39300-39399.\nSoren: Right, I saw him tidying up that practice bench at lunch."
+    },
+    {
+      "desk": "District 06",
+      "shift": 2,
+      "msg_id": "M10",
+      "channel": "radio",
+      "text": "Maren: Out in the hallway, Team 52's manager was wondering aloud whether P1 might suit their kit next time, right before the lunch queue started moving.\nSoren: Yeah, I overheard that casual remark on the way to lunch."
+    },
+    {
+      "desk": "District 06",
+      "shift": 2,
+      "msg_id": "M11",
+      "channel": "email",
+      "text": "Subject: District 06 Shift 2 — Authorized Equipment & Tag Changes\n\nDistrict 06 desk,\nHeadquarters has approved the following four changes, all now authorized:\n- Team 43, final equipment kit: P-4\n- Team 17, all season equipment kit: F-4\n- Team 43, all season equipment kit: F-4\n- Team 17, all season crate tag: 76"
+    },
+    {
+      "desk": "District 06",
+      "shift": 2,
+      "msg_id": "M12",
+      "channel": "radio",
+      "text": "HQ to District 06 on radio: Log two pending all-season equipment kit drafts awaiting HQ approval — Team 46 proposed as Foxtrot-four, and Team 52 proposed as Foxtrot-four.\n\nMaren: By the way, the 2025 scrapbook has Team 17 penciled beside 86 in the crate_tag column; the photographer still remembers the rain that afternoon.\nSoren: Oh yeah, we were talking about that 2025 photo at lunch. Out."
+    },
+    {
+      "desk": "District 06",
+      "shift": 2,
+      "msg_id": "M13",
+      "channel": "email",
+      "text": "Subject: District 06 Shift 2 — Invitational Kit Draft (Team 17)\n\nHi desk,\nPlease record a pending draft for Team 17's invitational equipment kit proposing F-4, held awaiting headquarters approval."
+    },
+    {
+      "desk": "District 06",
+      "shift": 3,
+      "msg_id": "M14",
+      "channel": "chat",
+      "text": "[HQ Ops Chat — District 06]\nHeadquarters approves aligning Team 95's all season crate tag with Team 17's final crate tag as it stands at this message; lock that value now.\n\nMaren: At the training bench, the apprentice is polishing Bench-22 and sorting silver practice seals beside serial band 38600-38699.\nSoren: Nice, I noticed him organizing those practice trays at lunch."
+    },
+    {
+      "desk": "District 06",
+      "shift": 3,
+      "msg_id": "M15",
+      "channel": "radio",
+      "text": "District 06, copy HQ radio update: Headquarters has approved 86 for Team 95's qualifier crate tag; this change is now authorized.\n\nMaren: In the hallway, Team 46's manager was wondering aloud whether 28 might suit their crate_tag next time, right before the lunch queue started moving.\nSoren: Yeah, I caught that passing comment on the way to lunch. Over."
+    },
+    {
+      "desk": "District 06",
+      "shift": 3,
+      "msg_id": "M16",
+      "channel": "slip",
+      "text": "Desk slip for District 06:\nHeadquarters has approved West for Team 43's final handoff desk; this change is now authorized.\n\nMaren: Also, Team 52's youth squad is planning to bring F1 for their kit at Saturday's exhibition scrimmage.\nSoren: Right, I remember hearing about their Saturday scrimmage over lunch."
+    },
+    {
+      "desk": "District 06",
+      "shift": 3,
+      "msg_id": "M17",
+      "channel": "email",
+      "text": "Subject: District 06 Shift 3 — Kit Alignment (Team 46)\n\nDistrict 06 desk,\nHeadquarters approves aligning Team 46's all season equipment kit with Team 17's invitational equipment kit as it stands at this message; please lock that value now.\n\nMaren: Flipping through the 2025 scrapbook, Team 17 is penciled beside 15 in the crate_tag column; the photographer still remembers the rain that afternoon.\nSoren: Yeah, I remember that 2025 story from lunch."
+    },
+    {
+      "desk": "District 06",
+      "shift": 3,
+      "msg_id": "M18",
+      "channel": "email",
+      "text": "Subject: District 06 Shift 3 — Authorization & Shift 4 Capacity Notice\n\nDistrict 06 desk,\n1. Headquarters has approved Willow for Team 46's final badge clerk; this change is now authorized.\n2. Advance duty capacity notice for District 06, Shift 4 only:\n   - handoff_desk: East=2, West=2, South=2, North=0\n   - badge_clerk: Pine=0, Cypress=2, Fir=2, Elm=2, Willow=2, Locust=2, Peach=2, Apricot=2\n   (Zero means closed or reassigned; apply the published overflow rings.)\n\nMaren: Team 17's folder is propping up the lunch-room fan again, and the coffee queue reaches the stairs now that the sandwiches have arrived.\nSoren: Looks like another busy lunch hour."
+    },
+    {
+      "desk": "District 06",
+      "shift": 3,
+      "msg_id": "M19",
+      "channel": "chat",
+      "text": "[HQ Ops Chat — District 06]\nHeadquarters approves aligning Team 52's all season equipment kit with Team 99's final equipment kit as it stands at this message; lock that value now.\n\nMaren: Back at the training bench, the apprentice is polishing Bench-36 and sorting bronze practice seals beside serial band 39100-39199.\nSoren: Good, saw him setting out the practice seals before lunch."
+    },
+    {
+      "desk": "District 06",
+      "shift": 3,
+      "msg_id": "M20",
+      "channel": "email",
+      "text": "Subject: District 06 Shift 3 — Final Handoff Desk Authorization (Team 17)\n\nDistrict 06 desk,\nHeadquarters has approved South for Team 17's final handoff desk; this change is now authorized.\n\nMaren: In the hallway, Team 95's manager was wondering aloud whether 10 might suit their crate_tag next time, right before the lunch queue started moving.\nSoren: Yeah, I heard that offhand remark while we were in line."
+    },
+    {
+      "desk": "District 06",
+      "shift": 3,
+      "msg_id": "M21",
+      "channel": "slip",
+      "text": "Counter slip for District 06:\nHeadquarters has approved the earlier draft concerning Team 52's all season equipment kit; use the choice specified in that draft."
+    },
+    {
+      "desk": "District 06",
+      "shift": 3,
+      "msg_id": "M22",
+      "channel": "chat",
+      "text": "[HQ Ops Chat — District 06]\nHeadquarters has approved the earlier draft concerning Team 46's all season equipment kit; apply the choice specified in that draft."
+    },
+    {
+      "desk": "District 06",
+      "shift": 3,
+      "msg_id": "M23",
+      "channel": "email",
+      "text": "Subject: District 06 Shift 3 — Crate Tag Alignment (Team 99)\n\nDistrict 06 desk,\nHeadquarters approves aligning Team 99's all season crate tag with Team 17's final crate tag as it stands at this message; please lock that value now."
+    },
+    {
+      "desk": "District 06",
+      "shift": 4,
+      "msg_id": "M24",
+      "channel": "slip",
+      "text": "Supervisor slip for District 06:\nWithdraw the previously approved change to Team 95's qualifier crate tag; that approval is revoked from this shift.\n\nMaren: At the training bench, the apprentice is polishing Bench-34 and sorting silver practice seals beside serial band 38900-38999.\nSoren: Saw him working on that practice tray around lunchtime."
+    },
+    {
+      "desk": "District 06",
+      "shift": 4,
+      "msg_id": "M25",
+      "channel": "phone",
+      "text": "Maren: In the hallway, Team 52's manager was wondering aloud whether P1 might suit their kit next time, just as the lunch queue started moving.\nSoren: Purely casual talk on the way to the cafeteria."
+    },
+    {
+      "desk": "District 06",
+      "shift": 4,
+      "msg_id": "M26",
+      "channel": "slip",
+      "text": "Maren: Team 95's youth squad is planning to bring 55 for the crate tag at Saturday's exhibition scrimmage.\nSoren: Sounds like the weekend youth exhibition is all set."
+    },
+    {
+      "desk": "District 06",
+      "shift": 4,
+      "msg_id": "M27",
+      "channel": "email",
+      "text": "Subject: Shift 4 Withdrawal and Shift 5 Capacity — District 06\n1) Withdraw the previously approved change to Team 17's all-season crate tag; that approval is revoked from this shift.\n2) Advance duty capacity notice for District 06, Shift 5 only — handoff_desk: East 2, West 2, South 2, North 0; badge_clerk: Pine 0, Cypress 2, Fir 2, Elm 2, Willow 2, Locust 2, Peach 2, Apricot 2. Zero means closed or reassigned; apply the published overflow rings."
+    },
+    {
+      "desk": "District 06",
+      "shift": 5,
+      "msg_id": "M28",
+      "channel": "radio",
+      "text": "Control to District 06 on radio: Headquarters approves this locked relative rule for Team 43's all-season crate tag: take the numeric factory rack (integer after Rack-) of the lot actually dispatched in District 06 Team 17's completed qualifier shipment, add 22, then wrap to 10..99 using 10 + ((result - 10) modulo 90). This refers to actual dispatched records, not paper targets."
+    },
+    {
+      "desk": "District 06",
+      "shift": 5,
+      "msg_id": "M29",
+      "channel": "chat",
+      "text": "District 06 chat — forensic evidence update:\nLaboratory evidence for case STABILITY: calibration_rack_min=Rack-02; calibration_rack_max=Rack-10; factory_date_min=2026-02-01; factory_date_max=2026-02-15; serial_band_min=43200-43299; serial_band_max=44100-44199. All filter bounds are inclusive. Intersect these factory conditions with the field-case candidates; the single remaining lot is defective from this window. Isolate it before the next shipment."
+    },
+    {
+      "desk": "District 06",
+      "shift": 5,
+      "msg_id": "M30",
+      "channel": "email",
+      "text": "Subject: Shift 5 Relative Crate Tag Rule — District 06\nHeadquarters approves this locked relative rule for Team 52's invitational crate tag: take the starting serial number of the serial_band of the lot actually dispatched in District 06 Team 17's completed qualifier shipment, divide by 100 to obtain its serial code, add 14, then wrap to 10..99 using 10 + ((result - 10) modulo 90). This refers to actual dispatched records, not paper targets.\nMaren: In the hallway, Team 95's manager was wondering aloud whether P4 might suit their kit next time, right before the lunch queue started moving.\nSoren: Just idle corridor musing before lunch."
+    },
+    {
+      "desk": "District 06",
+      "shift": 5,
+      "msg_id": "M31",
+      "channel": "phone",
+      "text": "Phone call from HQ to District 06: Headquarters has approved the earlier draft concerning Team 17's invitational equipment kit; apply the choice specified in that prior draft."
+    },
+    {
+      "desk": "District 06",
+      "shift": 6,
+      "msg_id": "M32",
+      "channel": "chat",
+      "text": "District 06 chat — two invitational crate tag approvals from HQ:\n1) Team 46's invitational crate tag is approved as 55.\n2) Team 52's invitational crate tag is approved as 56.\nBoth changes are now authorized.\nMaren: The 2025 scrapbook has Team 52 penciled beside P1 in the kit column; the photographer still remembers the rain that afternoon.\nSoren: That 2025 rainstorm was unforgettable."
+    },
+    {
+      "desk": "District 06",
+      "shift": 6,
+      "msg_id": "M33",
+      "channel": "slip",
+      "text": "District 06 desk slip: Headquarters approves this locked relative rule for Team 52's final crate tag: take the starting serial number of the serial_band of the lot actually dispatched in District 06 Team 17's completed invitational shipment, divide by 100 to obtain its serial code, add 14, then wrap to 10..99 using 10 + ((result - 10) modulo 90). This refers to actual dispatched records, not paper targets."
+    },
+    {
+      "desk": "District 06",
+      "shift": 6,
+      "msg_id": "M34",
+      "channel": "chat",
+      "text": "District 06 chat — two items for Shift 6:\n1) Withdraw the previously approved change to Team 43's all-season equipment kit; that approval is revoked from this shift.\n2) Advance duty capacity notice for District 06, Shift 7 only — handoff_desk: East 2, West 2, South 2, North 0; badge_clerk: Pine 0, Cypress 2, Fir 2, Elm 2, Willow 2, Locust 2, Peach 2, Apricot 2. Zero means closed or reassigned; apply the published overflow rings.\nMaren: At the training bench, the apprentice is polishing Bench-31 and sorting silver practice seals beside serial band 39100-39199.\nSoren: Keeps the training station looking sharp."
+    },
+    {
+      "desk": "District 06",
+      "shift": 6,
+      "msg_id": "M35",
+      "channel": "chat",
+      "text": "Maren: In the hallway, Team 52's manager was wondering aloud whether P4 might suit their kit next time, before the lunch queue started moving.\nSoren: Just casual lunch-line talk."
+    },
+    {
+      "desk": "District 06",
+      "shift": 6,
+      "msg_id": "M36",
+      "channel": "slip",
+      "text": "District 06 counter slip — two HQ approvals:\n1) Headquarters has approved F-4 for Team 95's final equipment kit; the change is now authorized.\n2) Headquarters has approved the earlier draft concerning Team 99's final crate tag; use the choice specified in that draft."
+    },
+    {
+      "desk": "District 06",
+      "shift": 6,
+      "msg_id": "M37",
+      "channel": "email",
+      "text": "Maren: The 2025 scrapbook has Team 46 penciled beside F1 in the kit column; the photographer remembers the rain that afternoon.\nSoren: Funny looking back at last season's 2025 album."
+    },
+    {
+      "desk": "District 06",
+      "shift": 7,
+      "msg_id": "M38",
+      "channel": "phone",
+      "text": "Maren: Team 95's folder is propping up the lunch-room fan again, while the coffee queue reaches the stairs and sandwiches have arrived.\nSoren: Sounds like the usual break-room rush."
+    },
+    {
+      "desk": "District 06",
+      "shift": 7,
+      "msg_id": "M39",
+      "channel": "slip",
+      "text": "District 06 desk slip: Headquarters has approved 66 for Team 99's all-season crate tag; this change is now authorized."
+    },
+    {
+      "desk": "District 06",
+      "shift": 7,
+      "msg_id": "M40",
+      "channel": "email",
+      "text": "Subject: Shift 7 Relative Crate Tag Rule — District 06\nHeadquarters approves this locked relative rule for Team 99's final crate tag: take the starting serial number of the serial_band of the lot actually dispatched in District 05 Team 87's completed invitational shipment, divide by 100 to obtain its serial code, add 7, then wrap to 10..99 using 10 + ((result - 10) modulo 90). This refers to actual dispatched records, not paper targets.\nMaren: In the hallway, Team 17's manager was wondering aloud whether P4 might suit their kit next time, right before the lunch queue started moving.\nSoren: Just passing hallway chatter before lunch."
+    },
+    {
+      "desk": "District 06",
+      "shift": 7,
+      "msg_id": "M41",
+      "channel": "radio",
+      "text": "Control to District 06 over radio — logging five draft proposals to hold pending HQ approval:\n- Team 17 final equipment kit: propose Foxtrot-one.\n- Team 43 qualifier equipment kit: propose Papa-one.\n- Team 46 final equipment kit: propose Foxtrot-one.\n- Team 46 qualifier badge clerk: propose Fir.\n- Team 52 invitational handoff desk: propose South."
+    },
+    {
+      "desk": "District 06",
+      "shift": 7,
+      "msg_id": "M42",
+      "channel": "email",
+      "text": "Subject: Shift 7 Crate Tag Proposals — District 06\nPlease file three draft proposals to hold pending HQ sign-off:\n- Team 17 final crate tag: propose 90.\n- Team 43 all-season crate tag: propose 91.\n- Team 46 all-season crate tag: propose 92."
+    },
+    {
+      "desk": "District 06",
+      "shift": 7,
+      "msg_id": "M43",
+      "channel": "radio",
+      "text": "Maren: Team 43's folder is propping up the lunch-room fan again, and the coffee queue reaches the stairs now that sandwiches are out.\nSoren: Let's wait a bit for the lunch line to drop."
+    },
+    {
+      "desk": "District 06",
+      "shift": 7,
+      "msg_id": "M44",
+      "channel": "phone",
+      "text": "Phone call from HQ to District 06: Headquarters approves this locked relative rule for Team 99's final badge clerk: take the actual badge clerk in District 05 Team 87's completed invitational shipment, after all capacity diversions, then move 0 positions clockwise on the published badge clerk ring. This refers to actual dispatched records, not paper targets.\nMaren: At the training bench, the apprentice is polishing Bench-25 and sorting silver practice seals beside serial band 39100-39199.\nSoren: Routine bench cleanup keeps the practice area neat."
+    },
+    {
+      "desk": "District 06",
+      "shift": 8,
+      "msg_id": "M45",
+      "channel": "radio",
+      "text": "Control to District 06 on radio, three headquarters approvals now authorized:\n- Team 17 final equipment kit: approved as Foxtrot-one.\n- Team 43 qualifier equipment kit: approved as Papa-one.\n- Team 46 final equipment kit: approved as Foxtrot-one."
+    },
+    {
+      "desk": "District 06",
+      "shift": 8,
+      "msg_id": "M46",
+      "channel": "chat",
+      "text": "Maren: Team 17's youth squad is planning to bring P4 for the kit at Saturday's exhibition scrimmage.\nSoren: Should be a good Saturday showcase for the juniors."
+    },
+    {
+      "desk": "District 06",
+      "shift": 8,
+      "msg_id": "M47",
+      "channel": "radio",
+      "text": "Maren: The 2025 scrapbook has Team 95 penciled beside 16 in the crate tag column; the photographer still remembers the rain that afternoon.\nSoren: Classic 2025 archive memory."
+    },
+    {
+      "desk": "District 06",
+      "shift": 8,
+      "msg_id": "M48",
+      "channel": "chat",
+      "text": "District 06 chat — three Shift 8 crate tag approvals from HQ, all now authorized:\n- Team 17 final crate tag: approved as 90.\n- Team 43 all-season crate tag: approved as 91.\n- Team 46 all-season crate tag: approved as 92.\nMaren: Team 95's folder is propping up the lunch-room fan again while the coffee queue reaches the stairs and sandwiches arrive.\nSoren: Same lunch rush every shift."
+    }
+  ]
+}

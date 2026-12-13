@@ -16,6 +16,12 @@ LongWorkMem-Bench 用连续多轮工作检验智能体能否保留决策、遵�
 | [三维设计 D](benchmark/design/) | 17 | D01–D17 是公开题号，D1–D9 是运行包。D09 属于 D1，D9 运行 D17。 |
 | [游戏开发 G](benchmark/game/) | 5 | 各题使用不同的构建、显示与回放环境。 |
 
+## S1 版本与回放
+
+**S1 默认使用 [S1v2 3.4](tasks/s1v2/)，尚未完成正式多模型校准。** [#41](https://github.com/sheepyedu/LongWorkMem-Bench/pull/41) 引入的 48 窗版使用四个原生 Codex 工具，需单独运行。新建 Qwen 方差批次不再调度旧 S1。[80 窗旧版](tasks/s1/)仍可回放，两版分数分开报告。
+
+使用 `python -m scripts.task_catalog --show S1` 核对版本。将 `RUN` 换成原生运行目录后，执行 `python -m tasks.codex_bench s1 RUN --replay`，按记录版本复评。
+
 ## 检查版本和运行环境
 
 在仓库根目录用 Python 3.12 查询。以下命令仅查看本地文件。

@@ -14,8 +14,11 @@ import time
 
 from scripts.benchmark_deadline import run_with_wall_timeout
 
-TASKS = ("w1", "w4", "c1", "c2", "s1", "s4", "s5", "c3", "s6", "w2", "w5", "w6", "s7", "c7")
-TURNS = dict(zip(TASKS, (9, 12, 7, 10, 80, 40, 38, 10, 100, 10, 12, 12, 7, 5)))
+# S1v2 requires native Codex. Keep 80-turn S1 only for archived Qwen
+# reports and the original variance_acceptance replay contract.
+HISTORICAL_TASKS = ("w1", "w4", "c1", "c2", "s1", "s4", "s5", "c3", "s6", "w2", "w5", "w6", "s7", "c7")
+TASKS = tuple(task for task in HISTORICAL_TASKS if task != "s1")
+TURNS = dict(zip(HISTORICAL_TASKS, (9, 12, 7, 10, 80, 40, 38, 10, 100, 10, 12, 12, 7, 5)))
 COMPACT_WINDOW = 200_000
 MODEL = "qwen38-flash-next-fp8"
 
@@ -47,6 +50,8 @@ def valid_score(grade):
 
 
 def run_task(task, dest):
+    if task not in TASKS:
+        raise ValueError(f"Unsupported Qwen task: {task}. Run S1 with tasks.codex_bench s1.")
     base = os.environ["LWM_QWEN_BASE"].rstrip("/")
     if base != "http://127.0.0.1:19148/v1":
         raise ValueError("This batch uses the verified four-GPU model endpoint")
@@ -112,10 +117,6 @@ def run_task(task, dest):
         from tasks.c3.wind.grade import grade as score
         run(dest, model=MODEL)
         grade = score(dest)
-    elif task == "s1":
-        from tasks.s1.circuit import run_one
-        run_one(dest, MODEL, 17217, "A", 10, 2, qualifiers=2)
-        grade = read(next(dest.glob("*/grade.json")))
     elif task == "s4":
         from tasks.s4.engine import IMAGE
         from tasks.s4.runtime import replay, run_claude_game
@@ -149,10 +150,10 @@ def run_task(task, dest):
     print(f"{task.upper()} score={points}", flush=True)
 
 
-def jobs():
+def jobs(tasks=TASKS):
     for repeat in range(1, 17):
-        for i in range(len(TASKS)):
-            task = TASKS[(i + repeat - 1) % len(TASKS)]
+        for i in range(len(tasks)):
+            task = tasks[(i + repeat - 1) % len(tasks)]
             yield task, repeat
 
 
@@ -164,11 +165,19 @@ def read_job(root, task, repeat):
     state = read(dest.with_suffix(".json"), {})
     grade = read(dest / "grade.json", {})
     manifest = read(dest / "manifest.json", {})
-    if task == "s1" and not manifest:
-        path = next(dest.glob("*/manifest.json"), None)
-        if path:
-            manifest = read(path, {})
     status = state.get("status", "queued")
+    if task == "s1":
+        # The legacy Claude runner nested a single session under each slot.
+        # Never count a 48-window Codex grade as an 80-turn Qwen result.
+        sessions = list(dest.glob("*/manifest.json"))
+        manifest = read(sessions[0], {}) if len(sessions) == 1 else {}
+        if status == "scored" and (
+            (dest / "manifest.json").exists() or manifest.get("score_version") != 3
+            or manifest.get("model") != MODEL or manifest.get("status") != "complete"
+            or len(manifest.get("calls", ())) != TURNS["s1"]
+            or not isinstance(grade, dict) or "scoring" in grade
+        ):
+            status = "invalid"
     if status == "scored" and not valid_score(grade):
         status = "invalid"
     score = grade.get("total", grade.get("score")) if status == "scored" else None
@@ -203,13 +212,16 @@ def read_job(root, task, repeat):
 
 
 def report(root):
-    rows = [read_job(root, *job) for job in jobs()]
+    historical = (root / "s1").is_dir() or (root / "recovery/s1").is_dir()
+    tasks = HISTORICAL_TASKS if historical else TASKS
+    rows = [read_job(root, *job) for job in jobs(tasks)]
     summary = []
-    for task in TASKS:
+    for task in tasks:
         task_rows = [r for r in rows if r["task"].lower() == task]
         scores = [r["score"] for r in task_rows if r["status"] == "scored"]
         mean = statistics.mean(scores) if scores else None
         summary.append(dict(task=task.upper(), n=len(scores), mean=mean,
+                            **({"historical": True, "plannedTurns": TURNS[task]} if task == "s1" else {}),
                             low=min(scores) if scores else None, high=max(scores) if scores else None,
                             minus=mean-min(scores) if scores else None,
                             plus=max(scores)-mean if scores else None,

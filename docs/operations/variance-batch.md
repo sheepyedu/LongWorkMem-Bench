@@ -4,7 +4,9 @@
 
 ## Scope
 
-A fresh default batch schedules 16 repetitions for each of 14 tasks, covering **224 slots** with up to eight workers. The scheduler rotates W1, W4, C1, C2, S1, S4, S5, C3, S6, W2, W5, W6, S7 and C7. Existing batches may have different task sets. Use their stored revisions and status snapshots to interpret them.
+A fresh default batch schedules 16 repetitions for each of 13 tasks, covering **208 slots** with up to eight workers. The scheduler rotates W1, W4, C1, C2, S4, S5, C3, S6, W2, W5, W6, S7 and C7.
+
+[S1v2 3.4](../../tasks/s1v2/) requires a native Codex tool session. Run it separately. Historical 224-slot batches include the earlier 80-window S1 edition. Existing batches may have different task sets. Use their stored revisions and status snapshots to interpret them.
 
 Inspect the planned queue locally before launching.
 
