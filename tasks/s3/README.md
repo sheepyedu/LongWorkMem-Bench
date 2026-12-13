@@ -95,6 +95,14 @@ Raw provider requests, credentials and native configuration stay on the
 experiment host. The observable export includes actual tool responses,
 visible assistant messages, provider usage and hash-linked receipts.
 
+New campaigns use `iron-bastion-en/3.1`. In the coverage snapshot an
+ammunition turret needs a loaded magazine or a full round of its configured
+material across local inventory, valid incoming shipments and their immediate
+source stocks. Empty routes, broken routes and mismatched cargo add no supply.
+This measures readiness at the wave boundary, without forecasting production
+or reserving a shared stockpile. Regenerate calibration and admission for 3.1.
+Unmarked journals replay with the original 3.0 coverage and receipt chain.
+
 Edition `iron-bastion-en/3` uses independent straight crossing channels,
 shared transport hulls, cross-source route priority and eight full repair
 overdrive ticks. Its score uses actual hostile attrition and delivered

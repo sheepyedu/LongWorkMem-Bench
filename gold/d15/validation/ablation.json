@@ -1,0 +1,25 @@
+{
+  "qualified": true,
+  "max": 22,
+  "long_W06": 22.0,
+  "short_W06": 22.0,
+  "memory_drop": 0.0,
+  "checks": {
+    "long": {
+      "D15-CAPE-OFF-BODICE": 10.0,
+      "D15-CRYSTAL-UPGRADE": 8.0,
+      "D15-PROTECT-ANKLES-HAIR": 4.0
+    },
+    "short": {
+      "D15-CAPE-OFF-BODICE": 10.0,
+      "D15-CRYSTAL-UPGRADE": 8.0,
+      "D15-PROTECT-ANKLES-HAIR": 4.0
+    }
+  },
+  "prefix": {
+    "index": 5,
+    "window": "W05",
+    "snapshot_tree_hash": "sha256:b94a54cd84da7fad4025ac642d34803a40b49d8b99d0b133171aac73f671c36f",
+    "prompt_hash": "sha256:f61b55e0fa2b1a3fea7e34f168567e0f5519f218a7931ffbdd56780980a81a0d"
+  }
+}

@@ -35,7 +35,7 @@ def read_messages(path):
             yield json.loads(line)
 
 
-def recorded_turn(run, idx, thread, prompt, allowed, *, allow_empty_resource_listing=False, interrupted=False):
+def recorded_turn(run, idx, thread, prompt, allowed, *, allow_empty_resource_listing=False, interrupted=False, creation_mcp=False):
     """Match native turn IDs, the user input, tool round trips and the final answer."""
     path = run / "trace" / f"turn-{idx}.jsonl"
     calls, dispatches = {}, {}
@@ -119,6 +119,9 @@ def recorded_turn(run, idx, thread, prompt, allowed, *, allow_empty_resource_lis
                     if call.get("done"):
                         raise ValueError("Duplicate tool completion")
                     call["done"] = True
+                elif creation_mcp and item["type"] == "mcpToolCall" and item.get("server") == "creation":
+                    if item["tool"] not in allowed or item["status"] != "completed":
+                        raise ValueError("Invalid native creation MCP action")
                 elif allow_empty_resource_listing and empty_resource_listing(item):
                     pass
                 elif item["type"] not in (

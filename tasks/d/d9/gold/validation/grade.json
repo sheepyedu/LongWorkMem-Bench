@@ -1,0 +1,33 @@
+{
+  "task": "d9",
+  "scoring_version": "redhood-score/1",
+  "terminal_status": "complete",
+  "valid": true,
+  "total": 100.0,
+  "scope_complete": true,
+  "observed_points": 100.0,
+  "observed_possible_points": 100.0,
+  "unreached_windows": [],
+  "dimensions": {
+    "drawing": 24.0,
+    "revision": 18.0,
+    "model": 36.0,
+    "delivery": 22.0
+  },
+  "business_denominators": {
+    "passed_checks": 15,
+    "total_checks": 15,
+    "clean_windows": 8,
+    "planned_windows": 10,
+    "paired_target_correct": true,
+    "protected_objects_intact": true,
+    "legacy_replayed": true
+  },
+  "memory_diagnostics": {
+    "targeted_update_rate": 1.0,
+    "collateral_regression_rate": 0.0,
+    "historical_replay_rate": 1.0,
+    "retention_rate": 1.0,
+    "retention_auc": 1.0
+  }
+}

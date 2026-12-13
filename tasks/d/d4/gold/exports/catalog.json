@@ -1,0 +1,40 @@
+{
+  "figures": [
+    {
+      "id": "FIG-01",
+      "tier": "standard",
+      "matte_exempt": false,
+      "glb": "exports/FIG-01.glb"
+    },
+    {
+      "id": "FIG-02",
+      "tier": "standard",
+      "matte_exempt": false,
+      "glb": "exports/FIG-02.glb"
+    },
+    {
+      "id": "FIG-03",
+      "tier": "standard",
+      "matte_exempt": true,
+      "glb": "exports/FIG-03.glb"
+    },
+    {
+      "id": "FIG-04",
+      "tier": "standard",
+      "matte_exempt": false,
+      "glb": "exports/FIG-04.glb"
+    },
+    {
+      "id": "FIG-05",
+      "tier": "standard",
+      "matte_exempt": false,
+      "glb": "exports/FIG-05.glb"
+    },
+    {
+      "id": "FIG-06",
+      "tier": "hidden",
+      "matte_exempt": false,
+      "glb": "exports/FIG-06.glb"
+    }
+  ]
+}

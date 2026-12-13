@@ -8,9 +8,22 @@ from unittest.mock import patch
 
 
 class TestCreation(unittest.TestCase):
+    def test_catalogue_without_image_dependencies(self):
+        import subprocess
+        import sys
+
+        raw = subprocess.check_output(
+            [sys.executable, "-S", "-m", "tasks.creation.materials"],
+            cwd=Path(__file__).resolve().parents[1],
+        )
+        self.assertEqual(json.loads(raw), json.loads(Path(__file__).with_name("creation-materials.json").read_text()))
+
     def test_creation_materials_and_paired_revisions(self):
         from tasks.creation.materials import fingerprints
 
+        from tasks.creation.desk import TASKS
+
+        self.assertEqual(len(TASKS), len(set(TASKS)))
         materials = fingerprints()
         fixture = Path(__file__).with_name("creation-materials.json")
         self.assertEqual(materials, json.loads(fixture.read_text()))
@@ -37,6 +50,50 @@ class TestCreation(unittest.TestCase):
             events[2]["message"]["content"] = [{**result, **change}]
             with self.assertRaises(ValueError):
                 _claude_receipts(events, "session", "test", [])
+
+    def test_native_claude_image_source_annotation(self):
+        from tasks.creation.audit import _claude_receipts
+
+        name = "mcp__creation__read_preview"
+        picture = dict(type="image", source=dict(type="base64", media_type="image/png", data="YWJj"))
+        result = dict(type="tool_result", tool_use_id="t1", content=[picture])
+        events = [
+            dict(type="system", subtype="init", session_id="session", model="test", tools=[name]),
+            dict(type="assistant", message=dict(content=[dict(type="tool_use", id="t1", name=name, input={})])),
+            dict(type="user", message=dict(content=[result])),
+            dict(type="result", is_error=False),
+        ]
+
+        def receipts():
+            return _claude_receipts(events, "session", "test", ["read_preview"])[0]
+
+        expected = receipts()
+        self.assertEqual(sum(expected.values()), 1)
+        label = dict(type="text", text="[Image: source: MCP tool result]")
+        for parts in ([picture, label], [label, picture]):
+            result["content"] = parts
+            self.assertEqual(receipts(), expected)
+        for extra in (picture, dict(type="text", text="unverified content"),
+                      dict(type="text", text="[Image: source: MCP]\nextra")):
+            result["content"] = [picture, extra]
+            with self.assertRaises(ValueError):
+                receipts()
+
+    def test_local_messages_audit_preserves_tool_calls_and_nullable_cache(self):
+        from tasks.w1.gateway import chat_audit
+
+        reply = chat_audit(dict(
+            id="m", model="local", stop_reason="tool_use",
+            content=[dict(type="tool_use", id="t1", name="read_preview", input={"view": 0})],
+            usage=dict(input_tokens=7, output_tokens=3, cache_read_input_tokens=None,
+                       cache_creation_input_tokens=None),
+        ))
+        self.assertEqual(reply["usage"]["total_tokens"], 10)
+        choice = reply["choices"][0]
+        self.assertEqual(choice["finish_reason"], "tool_calls")
+        call, = choice["message"]["tool_calls"]
+        self.assertEqual(call["id"], "t1")
+        self.assertEqual(json.loads(call["function"]["arguments"]), {"view": 0})
 
     def test_creation_budget_stop_keeps_observations(self):
         from types import SimpleNamespace
@@ -67,15 +124,15 @@ class TestCreation(unittest.TestCase):
         from tasks.creation import desk
         from tasks.d.d1.questions import QUESTIONS
 
-        self.assertEqual(list(QUESTIONS), [f"d{i:02d}" for i in range(1, 14)])
+        self.assertEqual(list(QUESTIONS), [f"d{i:02d}" for i in range(1, 18)])
         for index, question in enumerate(QUESTIONS.values(), 1):
             with self.subTest(question=question.code):
-                task = {10:"d2", 11:"d3", 12:"d4", 13:"d5"}.get(index, "d1")
+                task = "d1" if index <= 9 else f"d{index - 8}"
                 self.assertEqual(question.task, task)
                 adapter = desk.suite(task)
-                config = dict(case=question.code, variant="single" if task in ("d3", "d4", "d5") else "A", backend="b0", mode="progressive")
+                config = dict(case=question.code, variant="single" if index >= 11 else "A", backend="b0", mode="progressive")
                 windows = adapter.windows(config)
-                expected_length = 5 if index < 5 else 10 if index in (10, 12) else 8
+                expected_length = 5 if index < 5 else 10 if index in (10, 12, 17) else 8
                 self.assertEqual(windows, [f"W{i:02d}" for i in range(1, expected_length + 1)])
                 self.assertIn(question.opening, adapter.ticket(config, 1))
                 if task == "d1":

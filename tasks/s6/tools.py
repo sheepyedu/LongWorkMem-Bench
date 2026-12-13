@@ -50,4 +50,4 @@ FESTIVAL_ALLOWED = {"mcp__table__" + tool["name"] for tool in FESTIVAL_TOOLS}
 
 if __name__ == "__main__":
     transport.TOOLS = FESTIVAL_TOOLS if "--festival" in sys.argv[3:] else TOOLS
-    transport.serve(*sys.argv[1:3])
+    transport.serve(*sys.argv[1:3], tools=transport.TOOLS)

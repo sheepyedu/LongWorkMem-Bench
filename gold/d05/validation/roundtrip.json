@@ -1,0 +1,28 @@
+{
+  "names": [
+    "cat__root__bell",
+    "cat__root__body",
+    "cat__root__clasp",
+    "cat__root__collar",
+    "cat__root__ear_l",
+    "cat__root__ear_r",
+    "cat__root__eye_l",
+    "cat__root__eye_r",
+    "cat__root__head",
+    "cat__root__muzzle",
+    "cat__root__nose",
+    "cat__root__paw_bl",
+    "cat__root__paw_br",
+    "cat__root__paw_fl",
+    "cat__root__paw_fr",
+    "cat__root__philtrum",
+    "cat__root__tail"
+  ],
+  "triangles": 2944,
+  "bones": 25,
+  "actions": [
+    "Yuzu | Afternoon doze_cat__root__rig"
+  ],
+  "all_skinned": true,
+  "all_uv": true
+}

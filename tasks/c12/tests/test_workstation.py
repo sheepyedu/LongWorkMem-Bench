@@ -1,3 +1,4 @@
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,8 +11,14 @@ class WorkstationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             first = Path(tmp) / "first"
             final = Path(tmp) / "final"
-            start = assemble(first, "R1")
-            reports = assemble(final, "R5")
+            previous = os.umask(0o077)
+            try:
+                start = assemble(first, "R1")
+                reports = assemble(final, "R5")
+            finally:
+                os.umask(previous)
+            self.assertEqual((first / "bench_harness/starter/src/core.c").stat().st_mode & 0o777, 0o644)
+            self.assertEqual((first / "bench_harness/starter/src").stat().st_mode & 0o777, 0o755)
             self.assertEqual(start["R1"], reports["R1"])
             self.assertEqual({k: v["files"] for k, v in reports.items()}, COUNTS)
             self.assertEqual(reports["R5"], inventory(final))

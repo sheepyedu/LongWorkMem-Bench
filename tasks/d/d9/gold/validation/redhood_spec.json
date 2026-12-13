@@ -1,0 +1,265 @@
+{
+  "title": "Rowan Courier",
+  "blender": "4.2.5",
+  "canvas": {
+    "strokes": 416,
+    "fills": 65,
+    "views": 12,
+    "protected": {
+      "4-skin_hair": 1.0,
+      "4-dress_apron": 1.0,
+      "5-skin_hair": 1.0,
+      "5-dress_apron": 1.0
+    }
+  },
+  "palette": {
+    "body": {
+      "srgb8": [
+        255,
+        209,
+        175
+      ],
+      "material": "peach",
+      "distance": 4e-07
+    },
+    "hair": {
+      "srgb8": [
+        171,
+        99,
+        42
+      ],
+      "material": "honey",
+      "distance": 1.5e-06
+    },
+    "dress": {
+      "srgb8": [
+        48,
+        39,
+        62
+      ],
+      "material": "wool",
+      "distance": 2e-06
+    },
+    "apron": {
+      "srgb8": [
+        255,
+        253,
+        246
+      ],
+      "material": "linen",
+      "distance": 2e-07
+    },
+    "cloak": {
+      "srgb8": [
+        147,
+        23,
+        57
+      ],
+      "material": "berry",
+      "distance": 1.1e-06
+    },
+    "basket": {
+      "srgb8": [
+        172,
+        106,
+        53
+      ],
+      "material": "reed",
+      "distance": 1.2e-06
+    },
+    "cloth": {
+      "srgb8": [
+        98,
+        189,
+        234
+      ],
+      "material": "sky",
+      "distance": 4e-07
+    }
+  },
+  "dimensions": {
+    "height_m": 1.52,
+    "width_m": 0.937201,
+    "sheet_ratio": 1.6442307692307692,
+    "relative_error": 0.013611333700620731
+  },
+  "faces": 15218,
+  "parts": {
+    "redhood__root__body": {
+      "faces": 1582,
+      "closed": true,
+      "uv": true,
+      "weights": [
+        "fore.l",
+        "fore.r",
+        "hand.l",
+        "hand.r",
+        "shin.l",
+        "shin.r",
+        "spine",
+        "upper.l",
+        "upper.r"
+      ]
+    },
+    "redhood__root__head": {
+      "faces": 618,
+      "closed": true,
+      "uv": true,
+      "weights": [
+        "head"
+      ]
+    },
+    "redhood__root__eye_l": {
+      "faces": 560,
+      "closed": true,
+      "uv": true,
+      "weights": [
+        "head"
+      ]
+    },
+    "redhood__root__eye_r": {
+      "faces": 560,
+      "closed": true,
+      "uv": true,
+      "weights": [
+        "head"
+      ]
+    },
+    "redhood__root__hair": {
+      "faces": 1242,
+      "closed": true,
+      "uv": true,
+      "weights": [
+        "head"
+      ]
+    },
+    "redhood__root__braid_l": {
+      "faces": 912,
+      "closed": true,
+      "uv": true,
+      "weights": [
+        "braid.l"
+      ]
+    },
+    "redhood__root__braid_r": {
+      "faces": 912,
+      "closed": true,
+      "uv": true,
+      "weights": [
+        "braid.r"
+      ]
+    },
+    "redhood__root__cloak": {
+      "faces": 2400,
+      "closed": true,
+      "uv": true,
+      "weights": [
+        "cloak",
+        "upper.l",
+        "upper.r"
+      ]
+    },
+    "redhood__root__hood_ears": {
+      "faces": 448,
+      "closed": true,
+      "uv": true,
+      "weights": [
+        "head"
+      ]
+    },
+    "redhood__root__brooch": {
+      "faces": 428,
+      "closed": true,
+      "uv": true,
+      "weights": [
+        "cloak"
+      ]
+    },
+    "redhood__root__dress": {
+      "faces": 1130,
+      "closed": true,
+      "uv": true,
+      "weights": [
+        "hips"
+      ]
+    },
+    "redhood__root__apron": {
+      "faces": 1378,
+      "closed": true,
+      "uv": true,
+      "weights": [
+        "hips"
+      ]
+    },
+    "redhood__root__boot_l": {
+      "faces": 594,
+      "closed": true,
+      "uv": true,
+      "weights": [
+        "foot.l"
+      ]
+    },
+    "redhood__root__boot_r": {
+      "faces": 594,
+      "closed": true,
+      "uv": true,
+      "weights": [
+        "foot.r"
+      ]
+    },
+    "redhood__root__basket": {
+      "faces": 1860,
+      "closed": true,
+      "uv": true,
+      "weights": [
+        "basket"
+      ]
+    }
+  },
+  "bones": [
+    "root",
+    "hips",
+    "spine",
+    "neck",
+    "head",
+    "braid.l",
+    "braid.r",
+    "cloak",
+    "shoulder.l",
+    "upper.l",
+    "fore.l",
+    "hand.l",
+    "basket",
+    "shoulder.r",
+    "upper.r",
+    "fore.r",
+    "hand.r",
+    "thigh.l",
+    "shin.l",
+    "foot.l",
+    "thigh.r",
+    "shin.r",
+    "foot.r"
+  ],
+  "keys": [
+    "Gather",
+    "blink",
+    "curious",
+    "smile"
+  ],
+  "action": "POSE_FOREST",
+  "glb_actions": [
+    "POSE_FOREST_cloak",
+    "POSE_FOREST_eye_l",
+    "POSE_FOREST_eye_r",
+    "POSE_FOREST_head",
+    "POSE_FOREST_Rowan"
+  ],
+  "glb_mesh_count": 15,
+  "glb_keys": [
+    "Gather",
+    "blink",
+    "curious",
+    "smile"
+  ]
+}

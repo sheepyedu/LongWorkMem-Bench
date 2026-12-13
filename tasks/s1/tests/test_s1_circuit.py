@@ -6,7 +6,7 @@ import unittest
 
 from tasks.s1.circuit import Circuit, audit
 from tasks.s1.relay import WEIGHTS
-from tasks.w1.gateway import MODEL
+from tasks.w1.gateway import MODEL, QWEN4
 
 
 class CircuitTest(unittest.TestCase):
@@ -159,7 +159,23 @@ class CircuitTest(unittest.TestCase):
             write(path, packet)
             with self.assertRaisesRegex(ValueError, "low reasoning"):
                 audit(run)
-            packet["request"]["reasoning_effort"] = "low"
+            write(manifest, dict(json.loads(manifest.read_text()), model=QWEN4))
+            for path in trace.glob("api-*.json"):
+                packet = json.loads(path.read_text())
+                packet["request"].update(
+                    model=QWEN4,
+                    enable_thinking=False,
+                    chat_template_kwargs={"enable_thinking": False},
+                )
+                del packet["request"]["reasoning_effort"]
+                packet["response"].update(model=QWEN4)
+                write(path, packet)
+            self.assertEqual(audit(run)["total"], 0)
+            packet["request"]["chat_template_kwargs"]["enable_thinking"] = True
+            write(path, packet)
+            with self.assertRaisesRegex(ValueError, "provider reasoning configuration differs"):
+                audit(run)
+            packet["request"]["chat_template_kwargs"]["enable_thinking"] = False
             write(path, packet)
             write(run / "receipt-9.json", {})
             with self.assertRaisesRegex(ValueError, "mismatch"):

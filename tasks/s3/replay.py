@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from .desk import Desk
-from .rules import digest, wire
+from .rules import LEGACY_VERSION, digest, wire
 from .scenario import Case
 from .scoring import score
 
@@ -20,9 +20,15 @@ def entries(path):
 
 
 def replay(journal,vault,case,complete=True,observe=None):
-    desk=Desk(case,vault)
+    desk = None
     for line,row in entries(journal):
+        if desk is None:
+            if row.get("type") != "handover":
+                raise ValueError("Missing opening handover")
+            desk = Desk(case, vault, edition=row.get("edition", LEGACY_VERSION))
         if row.get("type")=="handover":
+            if row.get("edition", LEGACY_VERSION) != desk.edition:
+                raise ValueError(f"Mixed editions at journal row {line}")
             result=desk.open()
         elif row.get("type")=="call":
             result=desk.call(row["tool"],row["args"])
@@ -32,6 +38,8 @@ def replay(journal,vault,case,complete=True,observe=None):
             raise ValueError(f"Replay fingerprint differs in row {line}, window {desk.window}")
         if observe:
             observe(line,row,result)
+    if desk is None:
+        raise ValueError("Empty journal")
     if complete and not desk.finished:
         raise ValueError("The journal has no terminal seal")
     return desk

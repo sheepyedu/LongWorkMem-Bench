@@ -42,6 +42,11 @@ def assess(trial):
             "observations":observations}
 
 
+def copy_verifier_file(source, destination):
+    shutil.copyfile(source, destination)
+    destination.chmod(0o644)
+
+
 def run(runtime,image,db,sid,out):
     out.mkdir(mode=0o700,parents=True,exist_ok=False)
     here=Path(__file__).parent
@@ -53,7 +58,7 @@ def run(runtime,image,db,sid,out):
         work=bundle/"tool-build"
         work.mkdir()
         os.chown(work,ROLE_UID["verifier"],ROLE_UID["verifier"])
-        shutil.copyfile(here/"fault_allocator.cpp",work/"fault_allocator.cpp")
+        copy_verifier_file(here/"fault_allocator.cpp",work/"fault_allocator.cpp")
         args=[runtime,"--cgroup-manager=disabled","--root",str(bundle/"state")]
         def execute(argv,mounts,timeout):
             cfg=config("verifier",root,argv,mounts,address_limit=4<<30)
@@ -79,13 +84,14 @@ def run(runtime,image,db,sid,out):
             raise RuntimeError(compiler)
         target=root/"opt/c12-fault"
         target.mkdir()
-        shutil.copy2(work/"libc12fault.so",target/"libc12fault.so")
+        target.chmod(0o755)
+        copy_verifier_file(work/"libc12fault.so",target/"libc12fault.so")
         built=rebuild(runtime,root,db,sid,out/"compiled",instrument="fault")
         if not built["build_ok"]:
             return {"status":"instrumented_build_failed","build":built}
         source=stage_rebuild(bundle,db,sid,out/"compiled",built["artifacts"])
         for f in ("fault_worker.py","import_trap.py"):
-            shutil.copy2(here/f,target/f)
+            copy_verifier_file(here/f,target/f)
         def trial(group,n):
             argv=["/usr/bin/python3","-I","-S","/opt/c12-fault/fault_worker.py",group,str(n)]
             result=execute(argv,{"/workspace/submission":source},45)

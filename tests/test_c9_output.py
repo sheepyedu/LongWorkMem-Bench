@@ -4,10 +4,16 @@ import subprocess
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from scripts.c9_claude import participant_output
+from scripts.c9_claude import check_provider_model, participant_output
 
 
 class ParticipantOutput(unittest.TestCase):
+    def test_provider_response_must_name_the_configured_model(self):
+        check_provider_model("qwen4-35b-a3b", {"model": "qwen4-35b-a3b"})
+        for reply in ({}, {"model": "qwen4-35b-a3b-backup"}):
+            with self.subTest(reply=reply), self.assertRaisesRegex(ValueError, "configured model"):
+                check_provider_model("qwen4-35b-a3b", reply)
+
     def test_small_output_keeps_the_native_result(self):
         with patch('tasks.c9.host.release.docker') as docker:
             self.assertEqual(participant_output('seat','failed',9), {'exit_code':9,'output':'failed'})

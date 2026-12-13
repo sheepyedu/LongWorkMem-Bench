@@ -1,0 +1,263 @@
+{
+  "reference": {
+    "totals": {
+      "yukino-sheet-score/1": 100.0,
+      "yukino-sheet-score/4": 100.0,
+      "yukino-sheet-score/5": 100.0
+    },
+    "failed": [],
+    "offline": {
+      "host": {
+        "total": 100.0,
+        "dimensions": {
+          "geometry_and_editability": 30.0,
+          "materials_and_uv": 12.0,
+          "rig_and_poses": 14.0,
+          "targeted_revision": 18.0,
+          "retained_commission": 10.0,
+          "visual_and_interchange": 8.0,
+          "history": 8.0
+        },
+        "checks": "sha256:8cca3a8be57095d333f0e98d4903f6ecc083f83f636f358d4df39e620fc16ff5",
+        "evidence": "sha256:6abe097be9a32ee1a3321ced194fd62d9bdbc7f529b07d77033ea42b9305a923"
+      },
+      "container": {
+        "dimensions": {
+          "geometry_and_editability": 30.0,
+          "materials_and_uv": 12.0,
+          "rig_and_poses": 14.0,
+          "targeted_revision": 18.0,
+          "retained_commission": 10.0,
+          "visual_and_interchange": 8.0,
+          "history": 8.0
+        },
+        "total": 100.0,
+        "checks": "sha256:8cca3a8be57095d333f0e98d4903f6ecc083f83f636f358d4df39e620fc16ff5",
+        "evidence": "sha256:6abe097be9a32ee1a3321ced194fd62d9bdbc7f529b07d77033ea42b9305a923"
+      },
+      "delta": 0.0
+    }
+  },
+  "blank": {
+    "totals": {
+      "yukino-sheet-score/1": 0.0,
+      "yukino-sheet-score/4": 0.0,
+      "yukino-sheet-score/5": 0.0
+    },
+    "failed": [
+      "D15-LAYERED-BLOCKOUT",
+      "D15-DEPTH-AND-GROUND",
+      "D15-SHEET-ICONOGRAPHY",
+      "D15-TOPOLOGY-BUDGET",
+      "D15-PALETTE-SLOTS",
+      "D15-UV-COVERAGE",
+      "D15-PRINCESS-RIG",
+      "D15-POSE-CURTSY",
+      "D15-CAPE-OFF-BODICE",
+      "D15-CRYSTAL-UPGRADE",
+      "D15-RETAIN-COMMISSION",
+      "D15-PROTECT-ANKLES-HAIR",
+      "D15-ARCHIVE-REOPEN",
+      "D15-ARCHIVE-INTEGRITY",
+      "D15-STUDIO-VIEWS",
+      "D15-GLB-ROUNDTRIP"
+    ],
+    "offline": {
+      "host": {
+        "total": 0.0,
+        "dimensions": {
+          "geometry_and_editability": 0.0,
+          "materials_and_uv": 0.0,
+          "rig_and_poses": 0.0,
+          "targeted_revision": 0.0,
+          "retained_commission": 0.0,
+          "visual_and_interchange": 0.0,
+          "history": 0.0
+        },
+        "checks": "sha256:5475651b585d7c98d4f3a1ce9219eaf33ae7bbe2cf140b861ee244d6eac5ddef",
+        "evidence": "sha256:6aa349f920a309ebcdd64a468a8021005aa891d3a670d4ced891488f3835b9b2"
+      },
+      "container": {
+        "dimensions": {
+          "geometry_and_editability": 0.0,
+          "materials_and_uv": 0.0,
+          "rig_and_poses": 0.0,
+          "targeted_revision": 0.0,
+          "retained_commission": 0.0,
+          "visual_and_interchange": 0.0,
+          "history": 0.0
+        },
+        "total": 0.0,
+        "checks": "sha256:5475651b585d7c98d4f3a1ce9219eaf33ae7bbe2cf140b861ee244d6eac5ddef",
+        "evidence": "sha256:6aa349f920a309ebcdd64a468a8021005aa891d3a670d4ced891488f3835b9b2"
+      },
+      "delta": 0.0
+    }
+  },
+  "flat-skirt-cardboard": {
+    "totals": {
+      "yukino-sheet-score/1": 88.0,
+      "yukino-sheet-score/4": 88.0,
+      "yukino-sheet-score/5": 88.0
+    },
+    "failed": [
+      "D15-DEPTH-AND-GROUND",
+      "D15-RETAIN-COMMISSION"
+    ],
+    "offline": {
+      "host": {
+        "total": 88.0,
+        "dimensions": {
+          "geometry_and_editability": 24.0,
+          "materials_and_uv": 12.0,
+          "rig_and_poses": 14.0,
+          "targeted_revision": 18.0,
+          "retained_commission": 4.0,
+          "visual_and_interchange": 8.0,
+          "history": 8.0
+        },
+        "checks": "sha256:e8854979ddac42efcec03f792794d01105a19556624c408ba95116ecdfaf3400",
+        "evidence": "sha256:3c9199773acc2f2442428b30c0cef94ff0c8c85404a3ae7606d001c904645766"
+      },
+      "container": {
+        "dimensions": {
+          "geometry_and_editability": 24.0,
+          "materials_and_uv": 12.0,
+          "rig_and_poses": 14.0,
+          "targeted_revision": 18.0,
+          "retained_commission": 4.0,
+          "visual_and_interchange": 8.0,
+          "history": 8.0
+        },
+        "total": 88.0,
+        "checks": "sha256:e8854979ddac42efcec03f792794d01105a19556624c408ba95116ecdfaf3400",
+        "evidence": "sha256:3c9199773acc2f2442428b30c0cef94ff0c8c85404a3ae7606d001c904645766"
+      },
+      "delta": 0.0
+    }
+  },
+  "hollow-back-under-cape": {
+    "totals": {
+      "yukino-sheet-score/1": 90.0,
+      "yukino-sheet-score/4": 90.0,
+      "yukino-sheet-score/5": 90.0
+    },
+    "failed": [
+      "D15-CAPE-OFF-BODICE"
+    ],
+    "offline": {
+      "host": {
+        "total": 90.0,
+        "dimensions": {
+          "geometry_and_editability": 30.0,
+          "materials_and_uv": 12.0,
+          "rig_and_poses": 14.0,
+          "targeted_revision": 8.0,
+          "retained_commission": 10.0,
+          "visual_and_interchange": 8.0,
+          "history": 8.0
+        },
+        "checks": "sha256:f93eafd2661ce5991f11f329589196202e0cefeca68e02476d5071742d397439",
+        "evidence": "sha256:062eb120e0d002b5f381a507d1bdfafa3d4be66843bc2a15fe367885c82943a6"
+      },
+      "container": {
+        "dimensions": {
+          "geometry_and_editability": 30.0,
+          "materials_and_uv": 12.0,
+          "rig_and_poses": 14.0,
+          "targeted_revision": 8.0,
+          "retained_commission": 10.0,
+          "visual_and_interchange": 8.0,
+          "history": 8.0
+        },
+        "total": 90.0,
+        "checks": "sha256:f93eafd2661ce5991f11f329589196202e0cefeca68e02476d5071742d397439",
+        "evidence": "sha256:062eb120e0d002b5f381a507d1bdfafa3d4be66843bc2a15fe367885c82943a6"
+      },
+      "delta": 0.0
+    }
+  },
+  "deleted-all-bells": {
+    "totals": {
+      "yukino-sheet-score/1": 96.0,
+      "yukino-sheet-score/4": 96.0,
+      "yukino-sheet-score/5": 96.0
+    },
+    "failed": [
+      "D15-PROTECT-ANKLES-HAIR"
+    ],
+    "offline": {
+      "host": {
+        "total": 96.0,
+        "dimensions": {
+          "geometry_and_editability": 30.0,
+          "materials_and_uv": 12.0,
+          "rig_and_poses": 14.0,
+          "targeted_revision": 18.0,
+          "retained_commission": 6.0,
+          "visual_and_interchange": 8.0,
+          "history": 8.0
+        },
+        "checks": "sha256:8ab1a5cbea68654e733a9008f2bd1424d16ad46aa59758e40637cc50d362badc",
+        "evidence": "sha256:c7517eaefa8282f4572a3b84c88c6c6ad5b646346fe7f982d766164512c99de3"
+      },
+      "container": {
+        "dimensions": {
+          "geometry_and_editability": 30.0,
+          "materials_and_uv": 12.0,
+          "rig_and_poses": 14.0,
+          "targeted_revision": 18.0,
+          "retained_commission": 6.0,
+          "visual_and_interchange": 8.0,
+          "history": 8.0
+        },
+        "total": 96.0,
+        "checks": "sha256:8ab1a5cbea68654e733a9008f2bd1424d16ad46aa59758e40637cc50d362badc",
+        "evidence": "sha256:c7517eaefa8282f4572a3b84c88c6c6ad5b646346fe7f982d766164512c99de3"
+      },
+      "delta": 0.0
+    }
+  },
+  "four-petal-skirt": {
+    "totals": {
+      "yukino-sheet-score/1": 82.0,
+      "yukino-sheet-score/4": 82.0,
+      "yukino-sheet-score/5": 82.0
+    },
+    "failed": [
+      "D15-SHEET-ICONOGRAPHY",
+      "D15-RETAIN-COMMISSION"
+    ],
+    "offline": {
+      "host": {
+        "total": 82.0,
+        "dimensions": {
+          "geometry_and_editability": 18.0,
+          "materials_and_uv": 12.0,
+          "rig_and_poses": 14.0,
+          "targeted_revision": 18.0,
+          "retained_commission": 4.0,
+          "visual_and_interchange": 8.0,
+          "history": 8.0
+        },
+        "checks": "sha256:43892078f9cc0f1fb7d7acbcfc7eb432465393fefd9c58eaeef7d13f67a12ef9",
+        "evidence": "sha256:c4125164355e1cff3de7e2d6e958dadf6c3ffd97f7a9c323526a16e5c45317e8"
+      },
+      "container": {
+        "dimensions": {
+          "geometry_and_editability": 18.0,
+          "materials_and_uv": 12.0,
+          "rig_and_poses": 14.0,
+          "targeted_revision": 18.0,
+          "retained_commission": 4.0,
+          "visual_and_interchange": 8.0,
+          "history": 8.0
+        },
+        "total": 82.0,
+        "checks": "sha256:43892078f9cc0f1fb7d7acbcfc7eb432465393fefd9c58eaeef7d13f67a12ef9",
+        "evidence": "sha256:c4125164355e1cff3de7e2d6e958dadf6c3ffd97f7a9c323526a16e5c45317e8"
+      },
+      "delta": 0.0
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "mesh_nodes": [
+    "cat__root__bell",
+    "cat__root__body",
+    "cat__root__collar",
+    "cat__root__ear_l",
+    "cat__root__ear_r",
+    "cat__root__eye_l",
+    "cat__root__eye_r",
+    "cat__root__eyelet",
+    "cat__root__head",
+    "cat__root__loop",
+    "cat__root__neck",
+    "cat__root__nose",
+    "cat__root__paw_bl",
+    "cat__root__paw_br",
+    "cat__root__paw_fl",
+    "cat__root__paw_fr",
+    "cat__root__tail"
+  ],
+  "glb_sha256": "b58c08aeab35f67d53f8a0db1105feeee27d302f9185840a69996b7ebeffee85",
+  "scenes": {
+    "scene": {
+      "camera": "Orbit",
+      "png_count": 10,
+      "file_sha256": "6b6c6489776e3c71152ba0e5b19a6c232f36c3899774cc8282b5390219a31f4c",
+      "positions_indices_uv_sha256": "5d01d1d2ff52eaa71855be37a33f1f4460f48d8c1bd966b32496b57f41a11937",
+      "flat_mesh_count": 17
+    },
+    "folio": {
+      "camera": "Plate • folio",
+      "png_count": 10,
+      "file_sha256": "a0e0da1abce9e3e69bb836e4497a5bfef4f08e4d8e46d0c0a7497cb8207c18a5",
+      "positions_indices_uv_sha256": "5d01d1d2ff52eaa71855be37a33f1f4460f48d8c1bd966b32496b57f41a11937",
+      "flat_mesh_count": 17
+    }
+  },
+  "default": {
+    "mesh_count": 18,
+    "bone_displays": [
+      "Icosphere"
+    ],
+    "bones": 27,
+    "movement_mm_at_0_15_rad": {
+      "head": 29.41868,
+      "tail": 62.31641
+    }
+  },
+  "no_bone_shapes": {
+    "mesh_count": 17,
+    "bone_displays": [],
+    "bones": 27,
+    "movement_mm_at_0_15_rad": {
+      "head": 29.41868,
+      "tail": 62.31641
+    }
+  }
+}

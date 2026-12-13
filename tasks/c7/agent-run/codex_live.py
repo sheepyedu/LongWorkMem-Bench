@@ -15,7 +15,7 @@ def run(target):
     name="rankterra-"+uuid.uuid4().hex[:12]
     m=dict(model=MODEL,effort=EFFORT,harness="Codex app-server",cli=subprocess.check_output(["codex","--version"],text=True).strip(),image=image,turns=[],started=now(),status="running")
     write(target/"manifest.json",m)
-    docker("run","-d","--name",name,"--network","none","--cap-drop=ALL","--security-opt","no-new-privileges","--cpus","1","--memory","1250m","--memory-swap","1250m","--pids-limit","128","-e","OPENBLAS_NUM_THREADS=1","-e","OMP_NUM_THREADS=1","--entrypoint","sh",image,"-c","sleep 172800",stdout=subprocess.DEVNULL)
+    docker("run","-d","--name",name,"--network","none","--cap-drop","ALL","--security-opt","no-new-privileges","--cpus","1","--memory","1250m","--memory-swap","1250m","--pids-limit","128","-e","OPENBLAS_NUM_THREADS=1","-e","OMP_NUM_THREADS=1","--entrypoint","sh",image,"-c","sleep 172800",stdout=subprocess.DEVNULL)
     try:
         with Client(target,MODEL,EFFORT) as client:
             m["session"]=client.start(SYSTEM,[SHELL],language="en")

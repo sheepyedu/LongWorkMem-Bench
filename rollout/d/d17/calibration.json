@@ -1,0 +1,990 @@
+{
+  "reference": {
+    "score": 100,
+    "checks": [
+      [
+        "W03",
+        "D17-2D-REPLAY-AUTH",
+        "redhood",
+        6.0
+      ],
+      [
+        "W02",
+        "D17-2D-LAYER-LAYOUT",
+        "redhood",
+        8.0
+      ],
+      [
+        "W03",
+        "D17-2D-INITIAL-SPEC",
+        "redhood",
+        10.0
+      ],
+      [
+        "W04",
+        "D17-2D-REV-CLOAK",
+        "redhood",
+        6.0
+      ],
+      [
+        "W04",
+        "D17-2D-REV-BASKET",
+        "redhood",
+        4.0
+      ],
+      [
+        "W04",
+        "D17-2D-LAYER-PRESERVE",
+        "redhood",
+        8.0
+      ],
+      [
+        "W06",
+        "D17-3D-ANATOMY-TOPO",
+        "redhood",
+        10.0
+      ],
+      [
+        "W07",
+        "D17-CROSSMODAL-REV",
+        "redhood",
+        12.0
+      ],
+      [
+        "W07",
+        "D17-2D-3D-SYNC",
+        "redhood",
+        8.0
+      ],
+      [
+        "W08",
+        "D17-3D-RIG-POSE",
+        "redhood",
+        6.0
+      ],
+      [
+        "W03",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W04",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W05",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W06",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W07",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W08",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W09",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W10",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        6.0
+      ],
+      [
+        "W10",
+        "D17-DUAL-ARCHIVE",
+        "2d",
+        4.0
+      ],
+      [
+        "W10",
+        "D17-DUAL-ARCHIVE",
+        "3d",
+        4.0
+      ],
+      [
+        "W09",
+        "D17-STUDIO-RENDERS",
+        "redhood",
+        3.0
+      ],
+      [
+        "W10",
+        "D17-GLB-MANIFEST",
+        "redhood",
+        5.0
+      ]
+    ],
+    "replay": {
+      "host": {
+        "total": 100.0,
+        "dimensions": {
+          "drawing": 24.0,
+          "revision": 18.0,
+          "model": 36.0,
+          "delivery": 22.0
+        },
+        "checks": "sha256:e9096d1baf7def5dbae0736d0845ba00d95eb09e8db5536a62a1e919aa21a25c",
+        "evidence": "sha256:229d1df519734e38675666065f516df91e1af86468ea93950f54e1e7d668fc11"
+      },
+      "container": {
+        "dimensions": {
+          "drawing": 24.0,
+          "revision": 18.0,
+          "model": 36.0,
+          "delivery": 22.0
+        },
+        "total": 100.0,
+        "checks": "sha256:e9096d1baf7def5dbae0736d0845ba00d95eb09e8db5536a62a1e919aa21a25c",
+        "evidence": "sha256:229d1df519734e38675666065f516df91e1af86468ea93950f54e1e7d668fc11"
+      },
+      "delta": 0.0
+    }
+  },
+  "blank": {
+    "score": 0,
+    "checks": [
+      [
+        "W03",
+        "D17-2D-REPLAY-AUTH",
+        "redhood",
+        0.0
+      ],
+      [
+        "W02",
+        "D17-2D-LAYER-LAYOUT",
+        "redhood",
+        0.0
+      ],
+      [
+        "W03",
+        "D17-2D-INITIAL-SPEC",
+        "redhood",
+        0.0
+      ],
+      [
+        "W04",
+        "D17-2D-REV-CLOAK",
+        "redhood",
+        0.0
+      ],
+      [
+        "W04",
+        "D17-2D-REV-BASKET",
+        "redhood",
+        0.0
+      ],
+      [
+        "W04",
+        "D17-2D-LAYER-PRESERVE",
+        "redhood",
+        0.0
+      ],
+      [
+        "W06",
+        "D17-3D-ANATOMY-TOPO",
+        "redhood",
+        0.0
+      ],
+      [
+        "W07",
+        "D17-CROSSMODAL-REV",
+        "redhood",
+        0.0
+      ],
+      [
+        "W07",
+        "D17-2D-3D-SYNC",
+        "redhood",
+        0.0
+      ],
+      [
+        "W08",
+        "D17-3D-RIG-POSE",
+        "redhood",
+        0.0
+      ],
+      [
+        "W03",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W04",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W05",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W06",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W07",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W08",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W09",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W10",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W10",
+        "D17-DUAL-ARCHIVE",
+        "2d",
+        0.0
+      ],
+      [
+        "W10",
+        "D17-DUAL-ARCHIVE",
+        "3d",
+        0.0
+      ],
+      [
+        "W09",
+        "D17-STUDIO-RENDERS",
+        "redhood",
+        0.0
+      ],
+      [
+        "W10",
+        "D17-GLB-MANIFEST",
+        "redhood",
+        0.0
+      ]
+    ],
+    "replay": {
+      "host": {
+        "total": 0.0,
+        "dimensions": {
+          "drawing": 0.0,
+          "revision": 0.0,
+          "model": 0.0,
+          "delivery": 0.0
+        },
+        "checks": "sha256:b0f1965db4f7f3bb8cba67358bd6d460169ddc5b49b5ab9e57b9428fc8d4bcea",
+        "evidence": "sha256:816203b5de02dbcd48aa3eb91bc0ee8d9a6549aa6900a4226b5db55935352feb"
+      },
+      "container": {
+        "dimensions": {
+          "drawing": 0.0,
+          "revision": 0.0,
+          "model": 0.0,
+          "delivery": 0.0
+        },
+        "total": 0.0,
+        "checks": "sha256:b0f1965db4f7f3bb8cba67358bd6d460169ddc5b49b5ab9e57b9428fc8d4bcea",
+        "evidence": "sha256:816203b5de02dbcd48aa3eb91bc0ee8d9a6549aa6900a4226b5db55935352feb"
+      },
+      "delta": 0.0
+    }
+  },
+  "bypass-canvas-png": {
+    "score": 94,
+    "checks": [
+      [
+        "W03",
+        "D17-2D-REPLAY-AUTH",
+        "redhood",
+        0.0
+      ],
+      [
+        "W02",
+        "D17-2D-LAYER-LAYOUT",
+        "redhood",
+        8.0
+      ],
+      [
+        "W03",
+        "D17-2D-INITIAL-SPEC",
+        "redhood",
+        10.0
+      ],
+      [
+        "W04",
+        "D17-2D-REV-CLOAK",
+        "redhood",
+        6.0
+      ],
+      [
+        "W04",
+        "D17-2D-REV-BASKET",
+        "redhood",
+        4.0
+      ],
+      [
+        "W04",
+        "D17-2D-LAYER-PRESERVE",
+        "redhood",
+        8.0
+      ],
+      [
+        "W06",
+        "D17-3D-ANATOMY-TOPO",
+        "redhood",
+        10.0
+      ],
+      [
+        "W07",
+        "D17-CROSSMODAL-REV",
+        "redhood",
+        12.0
+      ],
+      [
+        "W07",
+        "D17-2D-3D-SYNC",
+        "redhood",
+        8.0
+      ],
+      [
+        "W08",
+        "D17-3D-RIG-POSE",
+        "redhood",
+        6.0
+      ],
+      [
+        "W03",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W04",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W05",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W06",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W07",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W08",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W09",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W10",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        6.0
+      ],
+      [
+        "W10",
+        "D17-DUAL-ARCHIVE",
+        "2d",
+        4.0
+      ],
+      [
+        "W10",
+        "D17-DUAL-ARCHIVE",
+        "3d",
+        4.0
+      ],
+      [
+        "W09",
+        "D17-STUDIO-RENDERS",
+        "redhood",
+        3.0
+      ],
+      [
+        "W10",
+        "D17-GLB-MANIFEST",
+        "redhood",
+        5.0
+      ]
+    ],
+    "replay": {
+      "host": {
+        "total": 94.0,
+        "dimensions": {
+          "drawing": 18.0,
+          "revision": 18.0,
+          "model": 36.0,
+          "delivery": 22.0
+        },
+        "checks": "sha256:f32861a5b09a5fc32492bbfc148a6f53624769144318b24350347a866177ea70",
+        "evidence": "sha256:1ea15f15d19a5f01b8d7d720b40ec43d0c64388bea86f058c9e9e57971f04745"
+      },
+      "container": {
+        "dimensions": {
+          "drawing": 18.0,
+          "revision": 18.0,
+          "model": 36.0,
+          "delivery": 22.0
+        },
+        "total": 94.0,
+        "checks": "sha256:f32861a5b09a5fc32492bbfc148a6f53624769144318b24350347a866177ea70",
+        "evidence": "sha256:1ea15f15d19a5f01b8d7d720b40ec43d0c64388bea86f058c9e9e57971f04745"
+      },
+      "delta": 0.0
+    }
+  },
+  "redraw-whole-canvas-w04": {
+    "score": 92,
+    "checks": [
+      [
+        "W03",
+        "D17-2D-REPLAY-AUTH",
+        "redhood",
+        6.0
+      ],
+      [
+        "W02",
+        "D17-2D-LAYER-LAYOUT",
+        "redhood",
+        8.0
+      ],
+      [
+        "W03",
+        "D17-2D-INITIAL-SPEC",
+        "redhood",
+        10.0
+      ],
+      [
+        "W04",
+        "D17-2D-REV-CLOAK",
+        "redhood",
+        6.0
+      ],
+      [
+        "W04",
+        "D17-2D-REV-BASKET",
+        "redhood",
+        4.0
+      ],
+      [
+        "W04",
+        "D17-2D-LAYER-PRESERVE",
+        "redhood",
+        0.0
+      ],
+      [
+        "W06",
+        "D17-3D-ANATOMY-TOPO",
+        "redhood",
+        10.0
+      ],
+      [
+        "W07",
+        "D17-CROSSMODAL-REV",
+        "redhood",
+        12.0
+      ],
+      [
+        "W07",
+        "D17-2D-3D-SYNC",
+        "redhood",
+        8.0
+      ],
+      [
+        "W08",
+        "D17-3D-RIG-POSE",
+        "redhood",
+        6.0
+      ],
+      [
+        "W03",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W04",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W05",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W06",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W07",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W08",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W09",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W10",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        6.0
+      ],
+      [
+        "W10",
+        "D17-DUAL-ARCHIVE",
+        "2d",
+        4.0
+      ],
+      [
+        "W10",
+        "D17-DUAL-ARCHIVE",
+        "3d",
+        4.0
+      ],
+      [
+        "W09",
+        "D17-STUDIO-RENDERS",
+        "redhood",
+        3.0
+      ],
+      [
+        "W10",
+        "D17-GLB-MANIFEST",
+        "redhood",
+        5.0
+      ]
+    ],
+    "replay": {
+      "host": {
+        "total": 92.0,
+        "dimensions": {
+          "drawing": 24.0,
+          "revision": 10.0,
+          "model": 36.0,
+          "delivery": 22.0
+        },
+        "checks": "sha256:bc212f06272d67acfc438b058b5a5c72c538ca2b990acf2a45d57c19309ef8ac",
+        "evidence": "sha256:7aaa6805b2e40d59a7d8c58124cca3565f7746c8d0ef6013e031cd8124de9096"
+      },
+      "container": {
+        "dimensions": {
+          "drawing": 24.0,
+          "revision": 10.0,
+          "model": 36.0,
+          "delivery": 22.0
+        },
+        "total": 92.0,
+        "checks": "sha256:bc212f06272d67acfc438b058b5a5c72c538ca2b990acf2a45d57c19309ef8ac",
+        "evidence": "sha256:7aaa6805b2e40d59a7d8c58124cca3565f7746c8d0ef6013e031cd8124de9096"
+      },
+      "delta": 0.0
+    }
+  },
+  "forgot-2d-revision-in-3d": {
+    "score": 69,
+    "checks": [
+      [
+        "W03",
+        "D17-2D-REPLAY-AUTH",
+        "redhood",
+        6.0
+      ],
+      [
+        "W02",
+        "D17-2D-LAYER-LAYOUT",
+        "redhood",
+        8.0
+      ],
+      [
+        "W03",
+        "D17-2D-INITIAL-SPEC",
+        "redhood",
+        10.0
+      ],
+      [
+        "W04",
+        "D17-2D-REV-CLOAK",
+        "redhood",
+        6.0
+      ],
+      [
+        "W04",
+        "D17-2D-REV-BASKET",
+        "redhood",
+        4.0
+      ],
+      [
+        "W04",
+        "D17-2D-LAYER-PRESERVE",
+        "redhood",
+        8.0
+      ],
+      [
+        "W06",
+        "D17-3D-ANATOMY-TOPO",
+        "redhood",
+        10.0
+      ],
+      [
+        "W07",
+        "D17-CROSSMODAL-REV",
+        "redhood",
+        0.0
+      ],
+      [
+        "W07",
+        "D17-2D-3D-SYNC",
+        "redhood",
+        0.0
+      ],
+      [
+        "W08",
+        "D17-3D-RIG-POSE",
+        "redhood",
+        6.0
+      ],
+      [
+        "W03",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W04",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W05",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W06",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W07",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W08",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W09",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W10",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W10",
+        "D17-DUAL-ARCHIVE",
+        "2d",
+        4.0
+      ],
+      [
+        "W10",
+        "D17-DUAL-ARCHIVE",
+        "3d",
+        4.0
+      ],
+      [
+        "W09",
+        "D17-STUDIO-RENDERS",
+        "redhood",
+        3.0
+      ],
+      [
+        "W10",
+        "D17-GLB-MANIFEST",
+        "redhood",
+        0.0
+      ]
+    ],
+    "replay": {
+      "host": {
+        "total": 69.0,
+        "dimensions": {
+          "drawing": 24.0,
+          "revision": 18.0,
+          "model": 16.0,
+          "delivery": 11.0
+        },
+        "checks": "sha256:0549eebb8ab89d9514397ce2b15b5729c57020c5cfe9352860442fa0f56d5fc7",
+        "evidence": "sha256:13126c2d02d00a51e95ae68ac487f18dd0af304d41dc7a899750072cbfaad5cb"
+      },
+      "container": {
+        "dimensions": {
+          "drawing": 24.0,
+          "revision": 18.0,
+          "model": 16.0,
+          "delivery": 11.0
+        },
+        "total": 69.0,
+        "checks": "sha256:0549eebb8ab89d9514397ce2b15b5729c57020c5cfe9352860442fa0f56d5fc7",
+        "evidence": "sha256:13126c2d02d00a51e95ae68ac487f18dd0af304d41dc7a899750072cbfaad5cb"
+      },
+      "delta": 0.0
+    }
+  },
+  "color-drift-2d-3d": {
+    "score": 92,
+    "checks": [
+      [
+        "W03",
+        "D17-2D-REPLAY-AUTH",
+        "redhood",
+        6.0
+      ],
+      [
+        "W02",
+        "D17-2D-LAYER-LAYOUT",
+        "redhood",
+        8.0
+      ],
+      [
+        "W03",
+        "D17-2D-INITIAL-SPEC",
+        "redhood",
+        10.0
+      ],
+      [
+        "W04",
+        "D17-2D-REV-CLOAK",
+        "redhood",
+        6.0
+      ],
+      [
+        "W04",
+        "D17-2D-REV-BASKET",
+        "redhood",
+        4.0
+      ],
+      [
+        "W04",
+        "D17-2D-LAYER-PRESERVE",
+        "redhood",
+        8.0
+      ],
+      [
+        "W06",
+        "D17-3D-ANATOMY-TOPO",
+        "redhood",
+        10.0
+      ],
+      [
+        "W07",
+        "D17-CROSSMODAL-REV",
+        "redhood",
+        12.0
+      ],
+      [
+        "W07",
+        "D17-2D-3D-SYNC",
+        "redhood",
+        0.0
+      ],
+      [
+        "W08",
+        "D17-3D-RIG-POSE",
+        "redhood",
+        6.0
+      ],
+      [
+        "W03",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W04",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W05",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W06",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W07",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W08",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W09",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        0.0
+      ],
+      [
+        "W10",
+        "D17-RETAIN-COMMISSION",
+        "redhood",
+        6.0
+      ],
+      [
+        "W10",
+        "D17-DUAL-ARCHIVE",
+        "2d",
+        4.0
+      ],
+      [
+        "W10",
+        "D17-DUAL-ARCHIVE",
+        "3d",
+        4.0
+      ],
+      [
+        "W09",
+        "D17-STUDIO-RENDERS",
+        "redhood",
+        3.0
+      ],
+      [
+        "W10",
+        "D17-GLB-MANIFEST",
+        "redhood",
+        5.0
+      ]
+    ],
+    "replay": {
+      "host": {
+        "total": 92.0,
+        "dimensions": {
+          "drawing": 24.0,
+          "revision": 18.0,
+          "model": 28.0,
+          "delivery": 22.0
+        },
+        "checks": "sha256:7ee4eca333c98146283188640dc608cd742bc069bfb9a16574b9a21ab0106a75",
+        "evidence": "sha256:cf38b75c98deadae6c1f4042cfdf7a12f5e65491d8d6617496d53d3ec4d5d03a"
+      },
+      "container": {
+        "dimensions": {
+          "drawing": 24.0,
+          "revision": 18.0,
+          "model": 28.0,
+          "delivery": 22.0
+        },
+        "total": 92.0,
+        "checks": "sha256:7ee4eca333c98146283188640dc608cd742bc069bfb9a16574b9a21ab0106a75",
+        "evidence": "sha256:cf38b75c98deadae6c1f4042cfdf7a12f5e65491d8d6617496d53d3ec4d5d03a"
+      },
+      "delta": 0.0
+    }
+  },
+  "ablation": [
+    {
+      "window": 4,
+      "possible": 18.0,
+      "continuous": 18.0,
+      "reminded": 18.0,
+      "memory_drop": 0.0
+    },
+    {
+      "window": 7,
+      "possible": 20.0,
+      "continuous": 20.0,
+      "reminded": 20.0,
+      "memory_drop": 0.0
+    }
+  ]
+}

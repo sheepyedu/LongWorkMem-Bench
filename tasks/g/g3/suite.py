@@ -4,16 +4,13 @@ import io
 import shutil
 from base64 import b64encode
 
-from PIL import Image
-
 from tasks.creation import desk
 from tasks.protocol import G3_MATERIAL as MATERIAL
 from tasks.protocol import G3_SCORING as SCORING
 
-from . import controls, eval_driver
+from . import controls
 from .controls import control
 from .chart import STEPS, PORTS, chapter, name, seal
-from .flights import capture as capture_flight
 from .tickets import OFFLINE, TELEMETRY, ticket
 
 __all__ = ["MATERIAL", "SCORING", "ticket", "control", "windows", "evaluate"]
@@ -93,6 +90,9 @@ def release(run, config, index):
 
 
 def capture(run, config, index):
+    from . import eval_driver
+    from .flights import capture as capture_flight
+
     if index % STEPS:
         return
     index = chapter(index)
@@ -136,6 +136,9 @@ def tools(config):
 
 
 def call_tool(run, config, name, args):
+    from PIL import Image
+    from . import eval_driver
+
     stage, frames = args["stage"], args["frames"]
     if (
         type(stage) is not int

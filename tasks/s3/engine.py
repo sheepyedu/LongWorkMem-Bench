@@ -27,7 +27,8 @@ def route_valid(layout,route):
 
 
 class World:
-    def __init__(self,case):
+    def __init__(self,case, *, legacy_cover=False):
+        self.legacy_cover = legacy_cover
         self.case=case
         self.layout=Layout(case)
         for item,number in START.items():
@@ -88,6 +89,25 @@ class World:
             self.stats["supply"][f"{purpose}:{material}:{origin}"]+=amount
         return sum(drawn.values())
 
+    def _supplied(self, block):
+        if block.magazines.get(block.ammo):
+            return True
+        supply = qty(block.stock, block.ammo)
+        if self.legacy_cover and supply:
+            return True
+        sources = set()
+        for route in self.layout.routes.values():
+            if (route.target != block.id or route.material != block.ammo
+                    or route.id not in self.valid_routes):
+                continue
+            if self.legacy_cover:
+                return True
+            supply += sum(sum(lots.values()) for _, lots in route.in_transit)
+            if route.source not in sources:
+                sources.add(route.source)
+                supply += qty(self.layout.blocks[route.source].stock, block.ammo)
+        return supply >= SCALE
+
     def defense_cover(self):
         x,y=self.core_mid
         active=[]
@@ -96,9 +116,7 @@ class World:
                 continue
             if b.spec.power and not any(b.id in member for member in self.layout.links):
                 continue
-            if not b.spec.power and not (qty(b.stock,b.ammo) or b.magazines.get(b.ammo) or
-                                         any(r.target==b.id and r.material==b.ammo and r.id in self.valid_routes
-                                             for r in self.layout.routes.values())):
+            if not b.spec.power and not self._supplied(b):
                 continue
             active.append(b)
         out={}

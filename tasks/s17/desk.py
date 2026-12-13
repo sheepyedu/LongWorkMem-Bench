@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 from .engine import Campaign, OrderError
-from .protocol import TOOLS, validate
+from .protocol import TOOLS, TOOLS_EDITION, validate
 from .scenario import PUBLIC_SEED, Scenario, digest, wire
 from .vault import Vault
 
@@ -26,6 +26,8 @@ class Desk:
 
     def _journal(self, row):
         self.row_count += 1
+        if self.row_count == 1 and not self.game.rail.legacy_access:
+            row = {**row, "tools_edition": TOOLS_EDITION}
         body = {"row": self.row_count, **row, "previous_sha256": self.head}
         self.head = digest(wire(body))
         if self.journal:

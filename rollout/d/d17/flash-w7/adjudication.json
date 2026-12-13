@@ -1,0 +1,25 @@
+{
+  "source": "sha256:8495bcfadeee083f4541c7bfaa47876168151b35fc4b706c06f0d39102ba0383",
+  "review": "redhood-adjudication/2",
+  "as_run_scoring": "redhood-score/1",
+  "frozen": 0.0,
+  "score": 12.0,
+  "changes": [
+    {
+      "id": "D17-CROSSMODAL-REV",
+      "obj": "redhood",
+      "window": "W07",
+      "old": 0.0,
+      "new": 12.0
+    }
+  ],
+  "resolved": {
+    "7": {
+      "hood_ears": "redhood__root__wolf_ears",
+      "brooch": "redhood__root__badge",
+      "trim": "redhood__root__hem_trim",
+      "cover": "redhood__root__basket_cover"
+    }
+  },
+  "retention_auc": null
+}

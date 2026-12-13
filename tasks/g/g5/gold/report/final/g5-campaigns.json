@@ -1,0 +1,90 @@
+{
+  "binary": "sha256:a64c3652a14afbdc299a111107855ae955bd19fa255c190d47c5fd869e581a7b",
+  "image": "sha256:7ef823f189bcf86f8af79a53a4fa63a409a6191ed1a6f351c54f3dde13541ccc",
+  "routes": [
+    {
+      "hero": "templar",
+      "frames": 1501,
+      "verified_all": true,
+      "end": "479336c38eba7993",
+      "commands": [
+        "cast",
+        "drink",
+        "equip",
+        "hire",
+        "move",
+        "next",
+        "order",
+        "pickup",
+        "shoot",
+        "train",
+        "uber"
+      ],
+      "kills": 146,
+      "hp": 806
+    },
+    {
+      "hero": "arcanist",
+      "frames": 1260,
+      "verified_all": true,
+      "end": "690f7b831f1ef7e8",
+      "commands": [
+        "cast",
+        "drink",
+        "equip",
+        "hire",
+        "move",
+        "next",
+        "order",
+        "pickup",
+        "shoot",
+        "train",
+        "uber"
+      ],
+      "kills": 146,
+      "hp": 666
+    },
+    {
+      "hero": "ossuary",
+      "frames": 765,
+      "verified_all": true,
+      "end": "ecc63582fb7850ff",
+      "commands": [
+        "cast",
+        "drink",
+        "equip",
+        "hire",
+        "move",
+        "next",
+        "order",
+        "pickup",
+        "shoot",
+        "train",
+        "uber"
+      ],
+      "kills": 143,
+      "hp": 1005
+    },
+    {
+      "hero": "strider",
+      "frames": 741,
+      "verified_all": true,
+      "end": "1955ff6dbb809a7c",
+      "commands": [
+        "cast",
+        "drink",
+        "equip",
+        "hire",
+        "move",
+        "next",
+        "order",
+        "pickup",
+        "shoot",
+        "train",
+        "uber"
+      ],
+      "kills": 143,
+      "hp": 992
+    }
+  ]
+}

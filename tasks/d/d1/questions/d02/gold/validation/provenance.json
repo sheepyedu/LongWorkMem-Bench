@@ -1,0 +1,11 @@
+{
+  "renderer_sha256": "b8bd93cf6e392ff0e783ae9833d06b82826d770652a1a346a1b17bf3f779cb0f",
+  "view": 1,
+  "samples": 16,
+  "resolution": 1024,
+  "inputs": {
+    "1": "sha256:7ddd4a8e439cecdc7d6a33db9a15032e465d6e74e37f9f5ea83dea3212c0c739",
+    "3": "sha256:ab6df2f85e13a887f8348ad9acd459dac85fc5b341aee708a661c8ea3124e8a3",
+    "5": "sha256:486e02a78449b4ee15c7578e969491a9aaebee3d40bd66d7053fb919049b6f0c"
+  }
+}

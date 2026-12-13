@@ -1,0 +1,59 @@
+{
+  "counts": {
+    "event": 87,
+    "order": 1,
+    "gateway": 35,
+    "request": 35,
+    "requests_with_images": 34,
+    "tool": 41,
+    "result": 41,
+    "tool:read_own_concept": 1,
+    "tool:get_scene_hierarchy": 1,
+    "tool:execute_bpy": 21,
+    "tool:read_preview": 11,
+    "tool:render_multiview": 5,
+    "tool:inspect_mesh_stats": 1,
+    "tool:get_bounding_box": 1,
+    "effective_strokes": 204,
+    "effective_fills": 72
+  },
+  "usage": {
+    "completion_tokens": 28418,
+    "prompt_tokens": 1036035,
+    "total_tokens": 1064453,
+    "cached_tokens": 966656,
+    "reasoning_tokens": 18104
+  },
+  "requests": {
+    "7": 35
+  },
+  "batches": {},
+  "pixels": {
+    "3": {
+      "ok": true,
+      "sha256": "7d9824d09f56acb7a2bb166d80edc30c73542ba9d2247f726029e093899e4c38"
+    },
+    "5": {
+      "ok": true,
+      "sha256": "dfda754cccae30c654d989875fcedf9a2b6fdfea7d2396c717ab6039b226cad8"
+    }
+  },
+  "ledger_matches_journal": true,
+  "started_at": "2026-12-12T17:06:36+00:00",
+  "ended_at": "2026-12-12T17:10:13+00:00",
+  "material_version": "redhood-en/1",
+  "scoring_version": "redhood-score/1",
+  "seed": 17217,
+  "variant": "single",
+  "mode": "isolated-turn",
+  "image": "sha256:335639d10021a1788cd82a87bdb0a52653307036ba8b878e5ab815db8a54eb40",
+  "blocks": [
+    {
+      "window": "W07",
+      "prompt_hash": "sha256:06ff237b22a3ba5c75ebd092dbfeb7af55827862472374202024ad745ea33c1b",
+      "snapshot_tree_hash": "sha256:52ef8c0866144ed37584a0898744f3c077b5a068dbcc4fb4b4fbf90fca76b3a2",
+      "evidence_tree_hash": "sha256:6b6ff2138ab7c0b54538b5938ad5ec776edc8a354a0e939ac3fc51f9ed330a0a"
+    }
+  ],
+  "ledger_sha256": "312487cf0383430126c067d26117cc08d0c8bc8e5bc3356a9e69f3d298f08299"
+}

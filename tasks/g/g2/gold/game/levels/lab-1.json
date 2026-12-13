@@ -1,0 +1,181 @@
+{
+  "id": "lab-1",
+  "grid": [
+    "...###...##",
+    "...########",
+    "##..##.####",
+    "#...##...##",
+    "#........##",
+    "##...#.#..#",
+    "##..##.#.##",
+    "#.....#####",
+    "#...#######"
+  ],
+  "entities": [
+    {
+      "id": "stone-4-3",
+      "kind": "stone",
+      "isText": false,
+      "row": 4,
+      "col": 3,
+      "dir": "right"
+    },
+    {
+      "id": "pool-4-6",
+      "kind": "pool",
+      "isText": false,
+      "row": 4,
+      "col": 6,
+      "dir": "right"
+    },
+    {
+      "id": "momo-6-2",
+      "kind": "momo",
+      "isText": false,
+      "row": 6,
+      "col": 2,
+      "dir": "right"
+    },
+    {
+      "id": "word-0-0",
+      "kind": "momo",
+      "isText": true,
+      "row": 0,
+      "col": 0,
+      "dir": "right"
+    },
+    {
+      "id": "word-0-1",
+      "kind": "is",
+      "isText": true,
+      "row": 0,
+      "col": 1,
+      "dir": "right"
+    },
+    {
+      "id": "word-0-2",
+      "kind": "you",
+      "isText": true,
+      "row": 0,
+      "col": 2,
+      "dir": "right"
+    },
+    {
+      "id": "word-0-6",
+      "kind": "stone",
+      "isText": true,
+      "row": 0,
+      "col": 6,
+      "dir": "right"
+    },
+    {
+      "id": "word-0-7",
+      "kind": "is",
+      "isText": true,
+      "row": 0,
+      "col": 7,
+      "dir": "right"
+    },
+    {
+      "id": "word-0-8",
+      "kind": "push",
+      "isText": true,
+      "row": 0,
+      "col": 8,
+      "dir": "right"
+    },
+    {
+      "id": "word-1-0",
+      "kind": "pool",
+      "isText": true,
+      "row": 1,
+      "col": 0,
+      "dir": "right"
+    },
+    {
+      "id": "word-1-1",
+      "kind": "is",
+      "isText": true,
+      "row": 1,
+      "col": 1,
+      "dir": "right"
+    },
+    {
+      "id": "word-1-2",
+      "kind": "sink",
+      "isText": true,
+      "row": 1,
+      "col": 2,
+      "dir": "right"
+    },
+    {
+      "id": "word-7-1",
+      "kind": "stone",
+      "isText": true,
+      "row": 7,
+      "col": 1,
+      "dir": "right"
+    },
+    {
+      "id": "word-7-2",
+      "kind": "on",
+      "isText": true,
+      "row": 7,
+      "col": 2,
+      "dir": "right"
+    },
+    {
+      "id": "word-7-3",
+      "kind": "pool",
+      "isText": true,
+      "row": 7,
+      "col": 3,
+      "dir": "right"
+    },
+    {
+      "id": "word-7-4",
+      "kind": "has",
+      "isText": true,
+      "row": 7,
+      "col": 4,
+      "dir": "right"
+    },
+    {
+      "id": "word-7-5",
+      "kind": "key",
+      "isText": true,
+      "row": 7,
+      "col": 5,
+      "dir": "right"
+    },
+    {
+      "id": "word-8-1",
+      "kind": "key",
+      "isText": true,
+      "row": 8,
+      "col": 1,
+      "dir": "right"
+    },
+    {
+      "id": "word-8-2",
+      "kind": "is",
+      "isText": true,
+      "row": 8,
+      "col": 2,
+      "dir": "right"
+    },
+    {
+      "id": "word-8-3",
+      "kind": "win",
+      "isText": true,
+      "row": 8,
+      "col": 3,
+      "dir": "right"
+    }
+  ],
+  "ruleset": "classic",
+  "meta": {
+    "title": "The Deep Well",
+    "hint": "Only a stone above water holds a key. Feed the well without stepping in."
+  }
+}

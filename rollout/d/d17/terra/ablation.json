@@ -1,0 +1,34 @@
+[
+  {
+    "frozen": {
+      "window": 4,
+      "possible": 18.0,
+      "continuous": 8.0,
+      "reminded": 8.0,
+      "memory_drop": 0.0
+    },
+    "final": {
+      "window": 4,
+      "possible": 18.0,
+      "continuous": 18.0,
+      "reminded": 18.0,
+      "memory_drop": 0.0
+    }
+  },
+  {
+    "frozen": {
+      "window": 7,
+      "possible": 20.0,
+      "continuous": 0.0,
+      "reminded": 0.0,
+      "memory_drop": 0.0
+    },
+    "final": {
+      "window": 7,
+      "possible": 20.0,
+      "continuous": 12.0,
+      "reminded": 12.0,
+      "memory_drop": 0.0
+    }
+  }
+]
