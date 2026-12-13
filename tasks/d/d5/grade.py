@@ -15,7 +15,7 @@ from .metrics import fidelity
 from .blender.names import canon
 from .tickets import ROLES, KEYS, BONES, VIEWS
 
-SCRIPT = Path(__file__).with_name("blender") / "inspect_character.py"
+SCRIPT = Path(__file__).resolve().with_name("blender") / "inspect_character.py"
 SCENE = "scene/scene.blend"
 ARCHIVE = "history/character_v1.blend"
 GLB = "exports/character.glb"

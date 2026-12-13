@@ -1,6 +1,7 @@
 """D13 contract, metrics, visual transport and isolated replay regressions."""
 
 import base64
+import importlib.util
 import os
 from pathlib import Path
 import tempfile
@@ -21,6 +22,18 @@ CFG = dict(mode="progressive", case="d13", variant="single", backend="b0", image
 
 
 class Contract(unittest.TestCase):
+    def test_grader_mount_through_symlinked_checkout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            alias = Path(tmp) / "linked"
+            alias.symlink_to(Path(grade.__file__).parent, target_is_directory=True)
+            spec = importlib.util.spec_from_file_location(
+                "tasks.d.d5._linked_grade", alias / "grade.py"
+            )
+            linked = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(linked)
+            self.assertTrue(linked.SCRIPT.is_file())
+            self.assertEqual(linked.SCRIPT, grade.SCRIPT.resolve(strict=True))
+
     def test_single(self):
         self.assertEqual(suite.windows(CFG), [f"W{i:02d}" for i in range(1, 9)])
         for override in (
