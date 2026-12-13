@@ -13,6 +13,7 @@ import time
 # Value-bearing options used by the managed Docker benchmark runners.
 VALUES = {
     "--user", "--tmpfs", "-e", "--env", "-v", "--volume", "--mount", "-w", "--workdir",
+    "--cpus", "--cpuset-cpus", "--memory-swap",
     "--network", "--memory", "--pids-limit", "--cidfile", "--name", "--platform",
     "--entrypoint", "--cap-drop", "--security-opt", "--log-driver",
 }

@@ -15,7 +15,7 @@ class StopRun(Exception):
 
 
 class ProviderTest(unittest.TestCase):
-    def exercise(self, env, expected_model, expected_url, expected_window, expected_percent=None):
+    def exercise(self, env, expected_model, expected_url, expected_window, expected_percent=None, **provider):
         seen = {}
         class FakeGateway:
             def __init__(self, key, run, **kw):
@@ -29,7 +29,7 @@ class ProviderTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, env, clear=True), \
              patch("tasks.w1.gateway.Gateway", FakeGateway), patch("tasks.w1.claude.run_claude", fake_claude), \
              patch.object(live, "docker"), patch.object(live.subprocess, "check_output", return_value="test"):
-            with self.assertRaises(StopRun): live.main(Path(tmp)/"run")
+            with self.assertRaises(StopRun): live.main(Path(tmp)/"run", **provider)
         self.assertEqual(seen["model"], expected_model)
         self.assertEqual(seen["url"], expected_url)
         self.assertEqual(seen["key"], "secret")
@@ -47,3 +47,10 @@ class ProviderTest(unittest.TestCase):
                        "LWM_C7_MODEL":"qwen-test", "LWM_C7_CHAT_URL":"http://127.0.0.1/chat/completions",
                        "LWM_C7_COMPACT_WINDOW":"272000", "LWM_C7_COMPACT_PERCENT":"90"}, "qwen-test",
                       "http://127.0.0.1/chat/completions", 272000, 90)
+
+    def test_queue_precedes_standalone_defaults(self):
+        env = {"PATH": "/bin", "LWM_C7_MODEL": "other", "LWM_C7_CHAT_URL": "other",
+               "LWM_C7_COMPACT_WINDOW": "272000"}
+        self.exercise(env, "queue-model", "http://localhost/queue", 200000,
+                      model="queue-model", url="http://localhost/queue", key="secret",
+                      compact_window=200000)

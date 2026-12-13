@@ -15,8 +15,8 @@ import time
 
 from scripts.benchmark_deadline import run_with_wall_timeout
 
-TASKS = ("w1", "w4", "c1", "c2", "s1", "s4", "s5", "c3", "s6", "w2", "w5", "w6", "s7")
-TURNS = dict(zip(TASKS, (9, 12, 7, 10, 80, 40, 38, 10, 100, 10, 12, 12, 7)))
+TASKS = ("w1", "w4", "c1", "c2", "s1", "s4", "s5", "c3", "s6", "w2", "w5", "w6", "s7", "c7")
+TURNS = dict(zip(TASKS, (9, 12, 7, 10, 80, 40, 38, 10, 100, 10, 12, 12, 7, 5)))
 COMPACT_WINDOW = 200_000
 MODEL = "qwen38-flash-next-fp8"
 
@@ -96,6 +96,9 @@ def run_task(task, dest):
         from tasks.c2.transport import run
         run(dest, runner, model=MODEL)
         grade = score(dest)
+    elif task == "c7":
+        from tasks.c7.batch import run
+        grade = run(dest, Path(os.environ["LWM_C7_CONTROLS"]), MODEL, url, key)
     elif task == "c3":
         from tasks.c3.wind.run import run
         from tasks.c3.wind.grade import grade as score
@@ -259,7 +262,7 @@ def supervise(root, retry_setup=False, recover_window=False, handoff=False, appe
             # slots must already be terminal or explicitly deferred by its owner.
             active = []
             for task, repeat in work:
-                if task in ("s5", "c3", "s6", "w2", "w5", "w6", "s7"):
+                if task in ("s5", "c3", "s6", "w2", "w5", "w6", "s7", "c7"):
                     continue
                 state = read(root / task / f"{repeat:02}.json", {})
                 status = state.get("status")
@@ -272,6 +275,10 @@ def supervise(root, retry_setup=False, recover_window=False, handoff=False, appe
             work = active + [job for job in work if job not in active]
         def run(job):
             task, repeat = job
+            if task == "c7":
+                from tasks.c7.native_cpu import ready
+                if not ready(os.environ.get("LWM_C7_CONTROLS")):
+                    return  # Leave all uncalibrated slots queued.
             folder = root / task
             folder.mkdir(exist_ok=True)
             dest = folder / f"{repeat:02}"

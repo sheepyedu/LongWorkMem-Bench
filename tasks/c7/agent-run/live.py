@@ -25,7 +25,7 @@ def serve(run,stage,name):
             p=msg["params"];cmd=p["arguments"]["command"]
             if p["name"]!="shell": raise ValueError("unknown tool")
             t=now()
-            proc=subprocess.run(["docker","exec","-w","/work",name,"sh","-c",cmd],stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+            proc=subprocess.run(["docker","exec","--user","65534:65534","-w","/work",name,"setpriv","--no-new-privs","sh","-c",cmd],stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
             raw=proc.stdout.decode(errors="replace")
             shown=raw if len(raw)<=22000 else raw[:10000]+"\n[output clipped]\n"+raw[-10000:]
             res={"content":[{"type":"text","text":json.dumps({"exit_code":proc.returncode,"output":shown},ensure_ascii=False)}]}
@@ -35,20 +35,21 @@ def serve(run,stage,name):
         print(json.dumps({"jsonrpc":"2.0","id":msg["id"],"result":res}),flush=True)
 def docker(*args,**kwargs):
     return subprocess.run(["docker",*map(str,args)],check=True,**kwargs)
-def main(run):
+def main(run, *, model=None, url=None, key=None, compact_window=None):
     from tasks.w1.gateway import Gateway,URL
     from tasks.w1.claude import run_claude
-    model=os.environ.get("LWM_C7_MODEL",MODEL)
-    url=os.environ.get("LWM_C7_CHAT_URL",URL)
+    if model is None: model=os.environ.get("LWM_C7_MODEL",MODEL)
+    if url is None: url=os.environ.get("LWM_C7_CHAT_URL",URL)
     key_name=os.environ.get("LWM_C7_KEY_ENV","ARK_API_KEY")
     window=os.environ.get("LWM_C7_COMPACT_WINDOW")
     percent=os.environ.get("LWM_C7_COMPACT_PERCENT")
-    compact_window=int(window) if window is not None else None
+    if compact_window is None and window is not None: compact_window=int(window)
     compact_percent=int(percent) if percent is not None else None
-    if not model or not url or not key_name:raise ValueError("empty provider configuration")
+    if not model or not url or (key is None and not key_name):raise ValueError("empty provider configuration")
     if compact_window is not None and not 100000<=compact_window<=1000000:raise ValueError("invalid compact window")
     if compact_percent is not None and not 1<=compact_percent<=100:raise ValueError("invalid compact percentage")
-    key=os.environ[key_name]
+    if key is None: key=os.environ[key_name]
+    if not key:raise ValueError("empty provider key")
     def check_reply(reply):
         if reply.get("model")!=model:raise ValueError("unexpected provider model identity")
     run.mkdir(parents=True,exist_ok=False); (run/"trace").mkdir(); (run/"snapshots").mkdir()
@@ -72,10 +73,12 @@ def main(run):
                     prompt=(ticket.read_text()+"\nRead /work/ORDERS.md and /work/DELIVERY.md for the shared API and packaging contract. A preview for this order is now in /work/previews/. Deliver this order in the workspace; it will be frozen at the end of your reply.")
                     (run/"trace"/f"prompt-{stage}.txt").write_text(prompt)
                     config={"mcpServers":{"rank":{"command":sys.executable,"args":[str(HERE/"live.py"),"--serve",str(run),str(stage),name],"env":{"DOCKER_HOST":os.environ.get("DOCKER_HOST","unix:///var/run/docker.sock"),"PATH":os.environ["PATH"]}}}}
+                    if os.environ.get("LWM_DOCKER_CLI"):
+                        config["mcpServers"]["rank"]["env"]["LWM_DOCKER_CLI"] = os.environ["LWM_DOCKER_CLI"]
                     n=run_claude(run,stage,g,sid,prompt,client,config=config,context=SYSTEM,allowed=ALLOWED,
                                  first_session=stage==1,compact_window=compact_window,compact_percent=compact_percent)
                     snap=run/"snapshots"/f"r{stage}.tar.gz"
-                    with snap.open("wb") as f:docker("exec",name,"tar","czf","-","-C","/work",".",stdout=f)
+                    with snap.open("wb") as f:docker("exec","--user","65534:65534",name,"tar","czf","-","-C","/work",".",stdout=f)
                     m["turns"].append(dict(stage=stage,requests=n,freeze=now(),sha256=hashlib.file_digest(snap.open("rb"),"sha256").hexdigest()))
                     write(run/"manifest.json",m); print("frozen",stage,n,flush=True)
             m["status"]="complete"
