@@ -14,7 +14,7 @@ from tasks.protocol import PUBLIC_SEED
 from tasks.s4.tools import broker
 from tasks.s5.run import write
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import MODEL, Gateway
+from tasks.w1.gateway import MODEL, URL, Gateway
 
 from .desk import Desk
 from .input_contract import CURRENT_INPUT, guidance, rules
@@ -47,12 +47,13 @@ def window_prompt(desk):
     return prompt
 
 
-def run(path, resume=False):
-    key = os.environ["ARK_API_KEY"]
+def run(path, resume=False, *, model=MODEL, upstream=URL, key=None):
+    if key is None:
+        key = os.environ["ARK_API_KEY"]
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     if resume:
         meta = json.loads((path / "manifest.json").read_text())
-        if meta["revision"] != revision or meta["status"] == "complete":
+        if meta["revision"] != revision or meta["model"] != model or meta["status"] == "complete":
             raise ValueError("Requires an incomplete original revision")
         desk = restore(path)
         desk.root = path
@@ -71,7 +72,7 @@ def run(path, resume=False):
             revision=revision,
             session=str(uuid.uuid4()),
             status="running",
-            model=MODEL,
+            model=model,
             thinking="disabled",
             harness="Claude Code",
             claude=subprocess.check_output(["claude", "--version"], text=True).strip(),
@@ -85,6 +86,8 @@ def run(path, resume=False):
                 key,
                 path,
                 allowed=FESTIVAL_ALLOWED,
+                model=model,
+                url=upstream,
                 direct_response=True,
                 private_markers=(
                     CENTURY_VERSION,
@@ -133,7 +136,7 @@ def run(path, resume=False):
                     allowed=FESTIVAL_ALLOWED,
                     first_session=turn == 1,
                 )
-                write(path / "partial.json", grade(desk))
+                write(path / "partial.json", {**grade(desk), "completedWindows": desk.game.round - int(not desk.game.closed or desk.reflection_due)})
         result = grade(restore(path))
         if not result["complete"]:
             raise ValueError("Incomplete season")
