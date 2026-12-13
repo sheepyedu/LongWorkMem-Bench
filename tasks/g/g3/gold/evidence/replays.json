@@ -1,0 +1,96 @@
+{
+  "docker_seconds": 10.533178269979544,
+  "host_equals_docker": true,
+  "historical": {
+    "convoy-w03": {
+      "hashes": 524,
+      "witnesses": 524,
+      "resumed": 326,
+      "source": "sha256:a858d48d512918fe16199683444018898ff011f54e60ae4416d77e1857c3b10c",
+      "final": "1370eee0f7e741da"
+    },
+    "convoy-w05": {
+      "hashes": 549,
+      "witnesses": 549,
+      "resumed": 0,
+      "source": "sha256:03b728f2da2870a4b0305584677b13767f90823e2787a6fad1e28cf55b4697b6",
+      "final": "26f847bc89023d1b"
+    },
+    "solo-w03": {
+      "hashes": 592,
+      "witnesses": 592,
+      "resumed": 394,
+      "source": "sha256:c49456586625057dbdbef30b10b88aec6d04d1c1224786d19145ac8252cd1a31",
+      "final": "52da3bb131b969e1"
+    },
+    "solo-w05": {
+      "hashes": 654,
+      "witnesses": 654,
+      "resumed": 0,
+      "source": "sha256:8fca843ecf675c04b0714ebdc176a023af343f3d47d1d4ea39f9b06d0715f8c6",
+      "final": "0d4291e3b45579b4"
+    }
+  },
+  "films": {
+    "cinder": {
+      "frames": 796,
+      "phase": "won",
+      "score": 3540,
+      "hp": 5,
+      "wave": 1,
+      "grazes": 54,
+      "tags": 3,
+      "doctrine": "storm",
+      "peak_hostile": 149,
+      "hash_stream": "2b077fc399e3dc746baf7926cc6e90754bdd43812ae05559c2196ab228122f56"
+    },
+    "docks": {
+      "frames": 766,
+      "phase": "won",
+      "score": 3470,
+      "hp": 5,
+      "wave": 1,
+      "grazes": 57,
+      "tags": 3,
+      "doctrine": "none",
+      "peak_hostile": 127,
+      "hash_stream": "25ade27e397ebebf3bc604138300c20afb544bf9f1c78c4f1983bb1492700fd1"
+    },
+    "marathon": {
+      "frames": 1248,
+      "phase": "playing",
+      "score": 5650,
+      "hp": 5,
+      "wave": 6,
+      "grazes": 35,
+      "tags": 8,
+      "doctrine": "harbor",
+      "peak_hostile": 104,
+      "hash_stream": "b65498d7276b7b7e3b30796074e80bafb5520eddad8d39f41365f575399f47bc"
+    },
+    "orbit": {
+      "frames": 877,
+      "phase": "won",
+      "score": 3220,
+      "hp": 5,
+      "wave": 1,
+      "grazes": 22,
+      "tags": 2,
+      "doctrine": "none",
+      "peak_hostile": 87,
+      "hash_stream": "c0d099ffd61f22dc5e8e858c62e05ce1acea6f9cd830a42124d5781015dd179e"
+    }
+  },
+  "generations": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ]
+}

@@ -40,3 +40,7 @@ All 200 sealed control awards stayed unchanged. The [gold build](../../tasks/g/g
 | Claude Code · DeepSeek 4.1 Flash | 45.5185 | 45.5185 | 54.2971 | 51.2971 |
 
 The final replay check identified one loss of historical loot despite matching rank hashes. Both clients missed all 48 exact matrix cases. The [audit](g5/AUDIT.md) documents why the original resource wording limits interpretation. The [Gold solution](../../tasks/g/g5/gold/report/final/) earned 100.00 in both execution environments.
+
+## G3 native calibration
+
+[ThunderWing](../../tasks/g/g3/) has ten chapters and fifty deliveries in one native session. The [replay report](g3/) compares the original score with two reviews of exactly the same submissions. It includes per-request, per-event and per-tool receipt digests, the full score table, offline controls, [Gold](../../tasks/g/g3/gold/) and a private artifact inventory. Trial participants saw material version 2. Version 3 has been exercised with author builds and sealed replays.

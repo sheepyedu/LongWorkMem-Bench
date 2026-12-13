@@ -1,0 +1,98 @@
+{
+  "standard": {
+    "rows": 38400,
+    "species": {
+      "scout": 7985,
+      "elite": 4391,
+      "bulwark": 3786,
+      "shade": 3527,
+      "brood": 3458,
+      "mimic": 3256,
+      "nurse": 3136,
+      "siphon": 3055,
+      "hunter": 3003,
+      "hive": 2803
+    },
+    "seconds": 25.99273101601284
+  },
+  "siege": {
+    "rows": 38400,
+    "species": {
+      "scout": 7985,
+      "elite": 4391,
+      "bulwark": 3786,
+      "shade": 3527,
+      "brood": 3458,
+      "mimic": 3256,
+      "nurse": 3136,
+      "siphon": 3055,
+      "hunter": 3003,
+      "hive": 2803
+    },
+    "seconds": 25.083655556023587
+  },
+  "rush": {
+    "rows": 38400,
+    "species": {
+      "scout": 7985,
+      "elite": 4391,
+      "bulwark": 3786,
+      "shade": 3527,
+      "brood": 3458,
+      "mimic": 3256,
+      "nurse": 3136,
+      "siphon": 3055,
+      "hunter": 3003,
+      "hive": 2803
+    },
+    "seconds": 27.73591324299923
+  },
+  "swarm": {
+    "rows": 38400,
+    "species": {
+      "scout": 7985,
+      "elite": 4391,
+      "bulwark": 3786,
+      "shade": 3527,
+      "brood": 3458,
+      "mimic": 3256,
+      "nurse": 3136,
+      "siphon": 3055,
+      "hunter": 3003,
+      "hive": 2803
+    },
+    "seconds": 28.147603146993788
+  },
+  "mirror": {
+    "rows": 38400,
+    "species": {
+      "scout": 7985,
+      "elite": 4391,
+      "bulwark": 3786,
+      "shade": 3527,
+      "brood": 3458,
+      "mimic": 3256,
+      "nurse": 3136,
+      "siphon": 3055,
+      "hunter": 3003,
+      "hive": 2803
+    },
+    "seconds": 24.665528721990995
+  },
+  "bounty": {
+    "rows": 38400,
+    "species": {
+      "scout": 7985,
+      "elite": 4391,
+      "bulwark": 3786,
+      "shade": 3527,
+      "brood": 3458,
+      "mimic": 3256,
+      "nurse": 3136,
+      "siphon": 3055,
+      "hunter": 3003,
+      "hive": 2803
+    },
+    "seconds": 22.970931713993195
+  }
+}

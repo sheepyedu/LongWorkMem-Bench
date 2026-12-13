@@ -126,5 +126,8 @@ D8_SCORING = "rinne-sheet-score/6"
 D9_MATERIAL = "redhood-en/2"
 D9_SCORING = "redhood-score/2"
 
+G3_MATERIAL = "thunderwing-en/3"
+G3_SCORING = "thunderwing-score/3"
+
 G5_MATERIAL = "cindercrypt-en/2"
 G5_SCORING = "cindercrypt-score/8"

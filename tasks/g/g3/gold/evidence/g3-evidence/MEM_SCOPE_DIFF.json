@@ -1,0 +1,69 @@
+{
+  "observed": {
+    "original": {
+      "probes": [
+        true,
+        true
+      ]
+    },
+    "baseCredit": 1.0,
+    "fleet": {
+      "academy": {
+        "tests": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "credit": 1.0
+      },
+      "premiums": {
+        "tests": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "credit": 1.0
+      },
+      "doctrine": {
+        "tests": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "credit": 1.0
+      }
+    },
+    "fleetCredit": 1.0,
+    "districts": 1.0
+  },
+  "seconds": 0.6609110019926447
+}

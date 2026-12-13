@@ -1,0 +1,413 @@
+{
+  "samples": [
+    {
+      "job": 0,
+      "seconds": 0.0063283100025728345,
+      "reported": 0,
+      "hash": "64c92b9543885b8d",
+      "measured": 69856,
+      "counter": "process",
+      "rssKiB": []
+    },
+    {
+      "job": 1,
+      "seconds": 0.10846161100198515,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62296,
+      "counter": "process",
+      "rssKiB": [
+        39316
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.10966740699950606,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62296,
+      "counter": "process",
+      "rssKiB": [
+        39316,
+        39476
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.11078302300302312,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62296,
+      "counter": "process",
+      "rssKiB": [
+        39792,
+        39812
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.11140725700533949,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62296,
+      "counter": "process",
+      "rssKiB": [
+        40876,
+        40876
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.10942339300527237,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62296,
+      "counter": "process",
+      "rssKiB": [
+        40876,
+        41196
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.10993687299196608,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62296,
+      "counter": "process",
+      "rssKiB": [
+        41332,
+        41332
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.11097060900647193,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62296,
+      "counter": "process",
+      "rssKiB": [
+        41332,
+        41492
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.10973202699096873,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62168,
+      "counter": "process",
+      "rssKiB": [
+        41756,
+        41816
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.11163589599891566,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62168,
+      "counter": "process",
+      "rssKiB": [
+        41816,
+        41816
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.10859534601331688,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62168,
+      "counter": "process",
+      "rssKiB": [
+        42044
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.10991358500905335,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62168,
+      "counter": "process",
+      "rssKiB": [
+        42044,
+        42096
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.10848369100131094,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62168,
+      "counter": "process",
+      "rssKiB": [
+        42456,
+        42456
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.10925394098740071,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62168,
+      "counter": "process",
+      "rssKiB": [
+        42456,
+        42464
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.11332691798452288,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62168,
+      "counter": "process",
+      "rssKiB": [
+        42476,
+        42476
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.10876988800009713,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62168,
+      "counter": "process",
+      "rssKiB": [
+        42476,
+        42476
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.10853599297115579,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62168,
+      "counter": "process",
+      "rssKiB": [
+        42740,
+        42740
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.10741403498104773,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62216,
+      "counter": "process",
+      "rssKiB": [
+        44144,
+        44196
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.11774327699095011,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62216,
+      "counter": "process",
+      "rssKiB": [
+        44196,
+        44196
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.1086588829930406,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62216,
+      "counter": "process",
+      "rssKiB": [
+        44208,
+        44208
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.11246409700834192,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62216,
+      "counter": "process",
+      "rssKiB": [
+        44208,
+        44208
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.11090305499965325,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62216,
+      "counter": "process",
+      "rssKiB": [
+        44208,
+        44208
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.11859621098847128,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62216,
+      "counter": "process",
+      "rssKiB": [
+        44480,
+        44480
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.10950013098772615,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62216,
+      "counter": "process",
+      "rssKiB": [
+        44480,
+        44480
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.10754019999876618,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62216,
+      "counter": "process",
+      "rssKiB": [
+        44480,
+        44480
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.10802237200550735,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62216,
+      "counter": "process",
+      "rssKiB": [
+        44480,
+        44480
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.10851607998483814,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62216,
+      "counter": "process",
+      "rssKiB": [
+        44744,
+        44744
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.10867866201442666,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62216,
+      "counter": "process",
+      "rssKiB": [
+        44744,
+        44744
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.1114367050176952,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62216,
+      "counter": "process",
+      "rssKiB": [
+        44744,
+        44744
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.10922525299247354,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62216,
+      "counter": "process",
+      "rssKiB": [
+        44744,
+        44744
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.10867716401116922,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62216,
+      "counter": "process",
+      "rssKiB": [
+        45008,
+        45008
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.10864504598430358,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62216,
+      "counter": "process",
+      "rssKiB": [
+        45008,
+        45008
+      ]
+    },
+    {
+      "job": 1,
+      "seconds": 0.10859585300204344,
+      "reported": 0,
+      "hash": "70dceb155df906cd",
+      "measured": 62168,
+      "counter": "process",
+      "rssKiB": [
+        46332,
+        46332
+      ]
+    },
+    {
+      "job": 2,
+      "seconds": 0.10693279601400718,
+      "reported": 0,
+      "hash": "c7b2f612dd7801ea",
+      "measured": 62168,
+      "counter": "process",
+      "rssKiB": [
+        46332,
+        46332
+      ]
+    }
+  ],
+  "initialRuleset": "season",
+  "seconds": 0.10925394098740071,
+  "peakKiB": 46332,
+  "managedPerFrame": 17.282222222222224,
+  "reportedPerFrame": 0.0,
+  "leak": false
+}

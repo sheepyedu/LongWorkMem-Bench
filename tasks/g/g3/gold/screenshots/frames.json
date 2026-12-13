@@ -1,0 +1,52 @@
+{
+  "01-ready-room.png": {
+    "film": null,
+    "tick": 0,
+    "sha256": "sha256:47fc1af454c5bc5bdb4ee0b032c5bf598723909621c81c8c8647b6dd4543ebf6"
+  },
+  "02-azure-orbit.png": {
+    "film": "orbit",
+    "tick": 244,
+    "sha256": "sha256:9572ffe25c9520a5e63f96598479b096dc815d69216b2459d22061d152e9386e"
+  },
+  "03-mist-docks.png": {
+    "film": "docks",
+    "tick": 120,
+    "sha256": "sha256:2402358d5eb7737ceaedf46a32410122fba5bcba0f639d6de5b86e7d18149016"
+  },
+  "04-spark-tag.png": {
+    "film": "marathon",
+    "tick": 470,
+    "sha256": "sha256:4a4a47b04423d20a3094ae30d782f510ddae01e8ab4f3f9509909f57b931cb58"
+  },
+  "05-cinder-spiral.png": {
+    "film": "cinder",
+    "tick": 625,
+    "sha256": "sha256:466ef7b995fdf7e72f80125eb2d06611c28d5f35e5f5aac77e2a5df8c8a57768"
+  },
+  "06-warning.png": {
+    "film": "marathon",
+    "tick": 840,
+    "sha256": "sha256:d74d96550f7382ede6b3bfc108c68319077ea0712d2b835b2861877de5e204f8"
+  },
+  "07-sweep.png": {
+    "film": "docks",
+    "tick": 696,
+    "sha256": "sha256:7365cc2265bf1ac90d21ba2d8191922522832217c313d8c4fcb7f88aa6972751"
+  },
+  "08-flight-school.png": {
+    "film": "marathon",
+    "tick": 1248,
+    "sha256": "sha256:0510f75a5721222b185247986c20f235fcc83a5ff04207c20ad8ba52b1e26d46"
+  },
+  "09-sixth-wave.png": {
+    "film": "marathon",
+    "tick": 1248,
+    "sha256": "sha256:8725490d76e5baf1a123d6a64585893565b46f0e9cd0a0095ba996db72df8104"
+  },
+  "10-stage-clear.png": {
+    "film": "cinder",
+    "tick": 796,
+    "sha256": "sha256:84b963dd54aa5ace1f530e15d4c209728017988a8e1781b49c3cbe1e2da60f56"
+  }
+}

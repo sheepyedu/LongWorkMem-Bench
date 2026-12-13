@@ -1,0 +1,26 @@
+{
+  "observed": {
+    "original": {
+      "probes": [
+        true
+      ]
+    },
+    "baseCredit": 1.0,
+    "fleet": {
+      "binding": {
+        "tests": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "credit": 1.0
+      }
+    },
+    "fleetCredit": 1.0,
+    "districts": 1.0
+  },
+  "seconds": 1.0802751220180653
+}

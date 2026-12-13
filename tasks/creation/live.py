@@ -122,7 +122,7 @@ def codex(run, manifest, options):
     kwargs = {}
     if runtime.get("provider") == "openai-responses":
         kwargs["provider_url"] = os.environ["OPENAI_BASE_URL"]
-    if manifest.get("task") in ("d3", "d4", "d5", "g4", "g5", "d6", "d7", "d8", "d9"):
+    if manifest.get("task") in ("d3", "d4", "d5", "g3", "g4", "g5", "d6", "d7", "d8", "d9"):
         kwargs["single_agent"] = True
     if "window_tools" in runtime:
         kwargs["mcp_command"] = [sys.executable, "-m", "tasks.creation.run", "serve", str(run),
@@ -139,6 +139,9 @@ def codex(run, manifest, options):
                 inspect_body=recorder(run, manifest)))
         capture = None
         client = Client(run, runtime["model"], runtime["effort"], **kwargs)
+        if manifest.get("task") == "g3" and not kwargs.get("provider_url"):
+            from tasks.g.g3.receipts import journal
+            capture, client.request_journal_url = stack.enter_context(journal(run))
         if manifest.get("task") == "g4" and not kwargs.get("provider_url"):
             from tasks.g.g4.receipts import journal
             capture, client.request_journal_url = stack.enter_context(journal(run))
