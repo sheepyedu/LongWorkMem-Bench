@@ -166,6 +166,13 @@ def capture(source, target, stage):
             out.parent.mkdir(parents=True,exist_ok=True)
             out.write_bytes(data)
         write_json(dest/"manifest.json",manifest(stage))
+        # The clean build reads this mounted tree as an unprivileged user.
+        for directory, _, files in os.walk(dest):
+            folder = Path(directory)
+            folder.chmod(0o755)
+            for filename in files:
+                member = folder / filename
+                member.chmod(0o644 | (member.stat().st_mode & 0o111))
         digest=tree_digest(dest)
         dest.rename(target)
     return digest
@@ -191,10 +198,13 @@ class Runtime:
         self.docker=docker
 
     def validate(self,source):
+        source=Path(source).resolve()
         cp=subprocess.run([str(self.tools/"forge-ast"),str(source)],capture_output=True,text=True,timeout=20)
         if cp.returncode:
             exception=ComplianceError if "restricted" in cp.stderr or "mutable package-level" in cp.stderr else InvalidSubmission
-            raise exception(cp.stderr.strip()[-2500:])
+            # Report locations relative to the submitted tree. The capture lives on the host.
+            diagnostic=cp.stderr.replace(str(source)+os.sep,"")
+            raise exception(diagnostic.strip()[-2500:])
 
     def build(self,source,destination,*,legacy=False,race=False):
         self.validate(source)

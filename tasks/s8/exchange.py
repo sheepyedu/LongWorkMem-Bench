@@ -152,6 +152,8 @@ class Exchange:
         self.cleared = {}
 
     def register(self, t, desk, lot, slot):
+        if desk not in DESKS:
+            raise ValueError("Unknown tender desk. Choose one of: " + ", ".join(DESKS))
         d = DESKS.index(desk)
         if not OPEN[d] <= t <= CLOSE[d]:
             raise ValueError("Tender desk closed.")

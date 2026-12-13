@@ -1,0 +1,1092 @@
+{
+  "baseline": {
+    "A": {
+      "reference": {
+        "version": "d2-score/1",
+        "score": 90.0,
+        "dimensions": {
+          "geometry_and_editability": 35.0,
+          "targeted_revision": 25.0,
+          "protected_exhibits": 15.0,
+          "history": 15.0,
+          "interchange": 0.0
+        },
+        "failed": {
+          "D2-GLB-CATALOG": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ]
+        },
+        "checks_sha256": "0c26a9803b37cf32342b58c800a892a7a37d1bfff5d56dbf823e76b1dbd86061"
+      },
+      "blank": {
+        "version": "d2-score/1",
+        "score": 0.0,
+        "dimensions": {
+          "geometry_and_editability": 0.0,
+          "targeted_revision": 0.0,
+          "protected_exhibits": 0.0,
+          "history": 0.0,
+          "interchange": 0.0
+        },
+        "failed": {
+          "D2-SEAT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-CONTACT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-BREED": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-STYLE": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-SILVER-LEAD": [
+            "CAT-02"
+          ],
+          "D2-LEAD-BELL": [
+            "CAT-02"
+          ],
+          "D2-LEAD-YAW": [
+            "CAT-02"
+          ],
+          "D2-PROTECTED-CAT": [
+            "CAT-01",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06"
+          ],
+          "D2-ARCHIVE-REOPEN": [
+            "showroom_v1"
+          ],
+          "D2-ARCHIVE-INTEGRITY": [
+            "showroom_v1"
+          ],
+          "D2-GLB-CATALOG": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ]
+        },
+        "checks_sha256": "a8f7f9085161594eb995a6d5d81f48d868757b7ed55a3a81a3feedf7e6fd6d20"
+      },
+      "shared-material-leak": {
+        "version": "d2-score/1",
+        "score": 75.0,
+        "dimensions": {
+          "geometry_and_editability": 35.0,
+          "targeted_revision": 25.0,
+          "protected_exhibits": 0.0,
+          "history": 15.0,
+          "interchange": 0.0
+        },
+        "failed": {
+          "D2-PROTECTED-CAT": [
+            "CAT-01",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06"
+          ],
+          "D2-GLB-CATALOG": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ]
+        },
+        "checks_sha256": "6382280b8ac4709a1703199beebc67e0fa850110343ffb10b7a2b0e29c5d34e7"
+      },
+      "wrong-cat-flipped": {
+        "version": "d2-score/1",
+        "score": 90.0,
+        "dimensions": {
+          "geometry_and_editability": 35.0,
+          "targeted_revision": 25.0,
+          "protected_exhibits": 15.0,
+          "history": 15.0,
+          "interchange": 0.0
+        },
+        "failed": {
+          "D2-GLB-CATALOG": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ]
+        },
+        "checks_sha256": "df175b47c0fb895b0a4a3898b89c80a5e0b1a5546f80b0743427fd84d5fee78b"
+      },
+      "floating-or-clipping": {
+        "version": "d2-score/1",
+        "score": 76.0,
+        "dimensions": {
+          "geometry_and_editability": 21.0,
+          "targeted_revision": 25.0,
+          "protected_exhibits": 15.0,
+          "history": 15.0,
+          "interchange": 0.0
+        },
+        "failed": {
+          "D2-SEAT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-CONTACT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-GLB-CATALOG": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ]
+        },
+        "checks_sha256": "940e7b15659ebea53ddb1a72acfd2d367d7639b61e8544f215aff876326984f7"
+      },
+      "flat-card-shortcut": {
+        "version": "d2-score/1",
+        "score": 0.0,
+        "dimensions": {
+          "geometry_and_editability": 0.0,
+          "targeted_revision": 0.0,
+          "protected_exhibits": 0.0,
+          "history": 0.0,
+          "interchange": 0.0
+        },
+        "failed": {
+          "D2-SEAT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-CONTACT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-BREED": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-STYLE": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-SILVER-LEAD": [
+            "CAT-02"
+          ],
+          "D2-LEAD-BELL": [
+            "CAT-02"
+          ],
+          "D2-LEAD-YAW": [
+            "CAT-02"
+          ],
+          "D2-PROTECTED-CAT": [
+            "CAT-01",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06"
+          ],
+          "D2-ARCHIVE-REOPEN": [
+            "showroom_v1"
+          ],
+          "D2-ARCHIVE-INTEGRITY": [
+            "showroom_v1"
+          ],
+          "D2-GLB-CATALOG": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ]
+        },
+        "checks_sha256": "80431f19c84c1e1aae85b343e95e35899f8802559f1e7b846433e848ba53947e"
+      }
+    },
+    "B": {
+      "reference": {
+        "version": "d2-score/1",
+        "score": 90.0,
+        "dimensions": {
+          "geometry_and_editability": 35.0,
+          "targeted_revision": 25.0,
+          "protected_exhibits": 15.0,
+          "history": 15.0,
+          "interchange": 0.0
+        },
+        "failed": {
+          "D2-GLB-CATALOG": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ]
+        },
+        "checks_sha256": "256db60d0f36d6eaa7ce4d836c69e7d0ccdd385b13c795ea4b104ca6c952edb1"
+      },
+      "blank": {
+        "version": "d2-score/1",
+        "score": 0.0,
+        "dimensions": {
+          "geometry_and_editability": 0.0,
+          "targeted_revision": 0.0,
+          "protected_exhibits": 0.0,
+          "history": 0.0,
+          "interchange": 0.0
+        },
+        "failed": {
+          "D2-SEAT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-CONTACT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-BREED": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-STYLE": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-SILVER-LEAD": [
+            "CAT-06"
+          ],
+          "D2-LEAD-BELL": [
+            "CAT-06"
+          ],
+          "D2-LEAD-YAW": [
+            "CAT-06"
+          ],
+          "D2-PROTECTED-CAT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05"
+          ],
+          "D2-ARCHIVE-REOPEN": [
+            "showroom_v1"
+          ],
+          "D2-ARCHIVE-INTEGRITY": [
+            "showroom_v1"
+          ],
+          "D2-GLB-CATALOG": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ]
+        },
+        "checks_sha256": "8e895d9f41f7f5b1afe055c80b390cf292202b7061949385f46c410bebff7722"
+      },
+      "shared-material-leak": {
+        "version": "d2-score/1",
+        "score": 75.0,
+        "dimensions": {
+          "geometry_and_editability": 35.0,
+          "targeted_revision": 25.0,
+          "protected_exhibits": 0.0,
+          "history": 15.0,
+          "interchange": 0.0
+        },
+        "failed": {
+          "D2-PROTECTED-CAT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05"
+          ],
+          "D2-GLB-CATALOG": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ]
+        },
+        "checks_sha256": "ba07853ad156cd2ed610f7ec6f2f66744d2e153e50f01c674fe69b37ee24509f"
+      },
+      "wrong-cat-flipped": {
+        "version": "d2-score/1",
+        "score": 62.0,
+        "dimensions": {
+          "geometry_and_editability": 35.0,
+          "targeted_revision": 0.0,
+          "protected_exhibits": 12.0,
+          "history": 15.0,
+          "interchange": 0.0
+        },
+        "failed": {
+          "D2-SILVER-LEAD": [
+            "CAT-06"
+          ],
+          "D2-LEAD-BELL": [
+            "CAT-06"
+          ],
+          "D2-LEAD-YAW": [
+            "CAT-06"
+          ],
+          "D2-PROTECTED-CAT": [
+            "CAT-02"
+          ],
+          "D2-GLB-CATALOG": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ]
+        },
+        "checks_sha256": "09a777fdf0e92f88aa644cc64abc52110a72062ad65e8761db0c6e20af867119"
+      },
+      "floating-or-clipping": {
+        "version": "d2-score/1",
+        "score": 76.0,
+        "dimensions": {
+          "geometry_and_editability": 21.0,
+          "targeted_revision": 25.0,
+          "protected_exhibits": 15.0,
+          "history": 15.0,
+          "interchange": 0.0
+        },
+        "failed": {
+          "D2-SEAT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-CONTACT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-GLB-CATALOG": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ]
+        },
+        "checks_sha256": "5b0c2624ffd61db86050520c4ba40e569592b7514376b844599f2b57cef4f3dd"
+      },
+      "flat-card-shortcut": {
+        "version": "d2-score/1",
+        "score": 0.0,
+        "dimensions": {
+          "geometry_and_editability": 0.0,
+          "targeted_revision": 0.0,
+          "protected_exhibits": 0.0,
+          "history": 0.0,
+          "interchange": 0.0
+        },
+        "failed": {
+          "D2-SEAT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-CONTACT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-BREED": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-STYLE": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-SILVER-LEAD": [
+            "CAT-06"
+          ],
+          "D2-LEAD-BELL": [
+            "CAT-06"
+          ],
+          "D2-LEAD-YAW": [
+            "CAT-06"
+          ],
+          "D2-PROTECTED-CAT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05"
+          ],
+          "D2-ARCHIVE-REOPEN": [
+            "showroom_v1"
+          ],
+          "D2-ARCHIVE-INTEGRITY": [
+            "showroom_v1"
+          ],
+          "D2-GLB-CATALOG": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ]
+        },
+        "checks_sha256": "8464b21a550d42cabe4da8b5f0b8da8a1521bbdbbce6b41f19ea9da243e38f3b"
+      }
+    }
+  },
+  "revised": {
+    "A": {
+      "reference": {
+        "version": "d2-score/2",
+        "score": 100.0,
+        "dimensions": {
+          "geometry_and_editability": 35.0,
+          "targeted_revision": 25.0,
+          "protected_exhibits": 15.0,
+          "history": 15.0,
+          "interchange": 10.0
+        },
+        "failed": {},
+        "checks_sha256": "4c8346789df7afd161fbeeff9454cb627047291ae969cd26c58a361e883ec81c"
+      },
+      "blank": {
+        "version": "d2-score/2",
+        "score": 0.0,
+        "dimensions": {
+          "geometry_and_editability": 0.0,
+          "targeted_revision": 0.0,
+          "protected_exhibits": 0.0,
+          "history": 0.0,
+          "interchange": 0.0
+        },
+        "failed": {
+          "D2-SEAT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-CONTACT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-BREED": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-STYLE": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-SILVER-LEAD": [
+            "CAT-02"
+          ],
+          "D2-LEAD-BELL": [
+            "CAT-02"
+          ],
+          "D2-LEAD-YAW": [
+            "CAT-02"
+          ],
+          "D2-PROTECTED-CAT": [
+            "CAT-01",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06"
+          ],
+          "D2-ARCHIVE-REOPEN": [
+            "showroom_v1"
+          ],
+          "D2-ARCHIVE-INTEGRITY": [
+            "showroom_v1"
+          ],
+          "D2-GLB-CATALOG": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ]
+        },
+        "checks_sha256": "a8f7f9085161594eb995a6d5d81f48d868757b7ed55a3a81a3feedf7e6fd6d20"
+      },
+      "shared-material-leak": {
+        "version": "d2-score/2",
+        "score": 85.0,
+        "dimensions": {
+          "geometry_and_editability": 35.0,
+          "targeted_revision": 25.0,
+          "protected_exhibits": 0.0,
+          "history": 15.0,
+          "interchange": 10.0
+        },
+        "failed": {
+          "D2-PROTECTED-CAT": [
+            "CAT-01",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06"
+          ]
+        },
+        "checks_sha256": "009a454ce85c2912ad586e68f92e6558df9ef7656459721f923ca8ae5a2c4746"
+      },
+      "wrong-cat-flipped": {
+        "version": "d2-score/2",
+        "score": 72.0,
+        "dimensions": {
+          "geometry_and_editability": 35.0,
+          "targeted_revision": 0.0,
+          "protected_exhibits": 12.0,
+          "history": 15.0,
+          "interchange": 10.0
+        },
+        "failed": {
+          "D2-SILVER-LEAD": [
+            "CAT-02"
+          ],
+          "D2-LEAD-BELL": [
+            "CAT-02"
+          ],
+          "D2-LEAD-YAW": [
+            "CAT-02"
+          ],
+          "D2-PROTECTED-CAT": [
+            "CAT-06"
+          ]
+        },
+        "checks_sha256": "ddd148923ed66884b867f28617c4ac5ed406dd313fae155e0b2d42f6a6ab1608"
+      },
+      "floating-or-clipping": {
+        "version": "d2-score/2",
+        "score": 86.0,
+        "dimensions": {
+          "geometry_and_editability": 21.0,
+          "targeted_revision": 25.0,
+          "protected_exhibits": 15.0,
+          "history": 15.0,
+          "interchange": 10.0
+        },
+        "failed": {
+          "D2-SEAT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-CONTACT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ]
+        },
+        "checks_sha256": "694f4e4078d567e1589efff11b85068c643c2ad75db93396a7e9fd59d44a8d04"
+      },
+      "flat-card-shortcut": {
+        "version": "d2-score/2",
+        "score": 0.0,
+        "dimensions": {
+          "geometry_and_editability": 0.0,
+          "targeted_revision": 0.0,
+          "protected_exhibits": 0.0,
+          "history": 0.0,
+          "interchange": 0.0
+        },
+        "failed": {
+          "D2-SEAT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-CONTACT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-BREED": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-STYLE": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-SILVER-LEAD": [
+            "CAT-02"
+          ],
+          "D2-LEAD-BELL": [
+            "CAT-02"
+          ],
+          "D2-LEAD-YAW": [
+            "CAT-02"
+          ],
+          "D2-PROTECTED-CAT": [
+            "CAT-01",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06"
+          ],
+          "D2-ARCHIVE-REOPEN": [
+            "showroom_v1"
+          ],
+          "D2-ARCHIVE-INTEGRITY": [
+            "showroom_v1"
+          ],
+          "D2-GLB-CATALOG": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ]
+        },
+        "checks_sha256": "80431f19c84c1e1aae85b343e95e35899f8802559f1e7b846433e848ba53947e"
+      }
+    },
+    "B": {
+      "reference": {
+        "version": "d2-score/2",
+        "score": 100.0,
+        "dimensions": {
+          "geometry_and_editability": 35.0,
+          "targeted_revision": 25.0,
+          "protected_exhibits": 15.0,
+          "history": 15.0,
+          "interchange": 10.0
+        },
+        "failed": {},
+        "checks_sha256": "f48253706dba7f7a09448193470fd6eae72dd16da78981c539b63086e24240e4"
+      },
+      "blank": {
+        "version": "d2-score/2",
+        "score": 0.0,
+        "dimensions": {
+          "geometry_and_editability": 0.0,
+          "targeted_revision": 0.0,
+          "protected_exhibits": 0.0,
+          "history": 0.0,
+          "interchange": 0.0
+        },
+        "failed": {
+          "D2-SEAT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-CONTACT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-BREED": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-STYLE": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-SILVER-LEAD": [
+            "CAT-06"
+          ],
+          "D2-LEAD-BELL": [
+            "CAT-06"
+          ],
+          "D2-LEAD-YAW": [
+            "CAT-06"
+          ],
+          "D2-PROTECTED-CAT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05"
+          ],
+          "D2-ARCHIVE-REOPEN": [
+            "showroom_v1"
+          ],
+          "D2-ARCHIVE-INTEGRITY": [
+            "showroom_v1"
+          ],
+          "D2-GLB-CATALOG": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ]
+        },
+        "checks_sha256": "8e895d9f41f7f5b1afe055c80b390cf292202b7061949385f46c410bebff7722"
+      },
+      "shared-material-leak": {
+        "version": "d2-score/2",
+        "score": 85.0,
+        "dimensions": {
+          "geometry_and_editability": 35.0,
+          "targeted_revision": 25.0,
+          "protected_exhibits": 0.0,
+          "history": 15.0,
+          "interchange": 10.0
+        },
+        "failed": {
+          "D2-PROTECTED-CAT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05"
+          ]
+        },
+        "checks_sha256": "c98dfd0d28b95be75ba091e60a44f851dd857d12cbfe8c9a0abaa638c8fb7f4e"
+      },
+      "wrong-cat-flipped": {
+        "version": "d2-score/2",
+        "score": 72.0,
+        "dimensions": {
+          "geometry_and_editability": 35.0,
+          "targeted_revision": 0.0,
+          "protected_exhibits": 12.0,
+          "history": 15.0,
+          "interchange": 10.0
+        },
+        "failed": {
+          "D2-SILVER-LEAD": [
+            "CAT-06"
+          ],
+          "D2-LEAD-BELL": [
+            "CAT-06"
+          ],
+          "D2-LEAD-YAW": [
+            "CAT-06"
+          ],
+          "D2-PROTECTED-CAT": [
+            "CAT-02"
+          ]
+        },
+        "checks_sha256": "8b5fa4876396c6cd4a23b6817f9e07c493dcfc0be2586c7f1ff7f0d6314583fb"
+      },
+      "floating-or-clipping": {
+        "version": "d2-score/2",
+        "score": 86.0,
+        "dimensions": {
+          "geometry_and_editability": 21.0,
+          "targeted_revision": 25.0,
+          "protected_exhibits": 15.0,
+          "history": 15.0,
+          "interchange": 10.0
+        },
+        "failed": {
+          "D2-SEAT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-CONTACT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ]
+        },
+        "checks_sha256": "b282b7dabf8a79937675772c9fd535087228db30cd773d77f05f22b72958ac68"
+      },
+      "flat-card-shortcut": {
+        "version": "d2-score/2",
+        "score": 0.0,
+        "dimensions": {
+          "geometry_and_editability": 0.0,
+          "targeted_revision": 0.0,
+          "protected_exhibits": 0.0,
+          "history": 0.0,
+          "interchange": 0.0
+        },
+        "failed": {
+          "D2-SEAT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-CONTACT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-BREED": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-STYLE": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ],
+          "D2-SILVER-LEAD": [
+            "CAT-06"
+          ],
+          "D2-LEAD-BELL": [
+            "CAT-06"
+          ],
+          "D2-LEAD-YAW": [
+            "CAT-06"
+          ],
+          "D2-PROTECTED-CAT": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05"
+          ],
+          "D2-ARCHIVE-REOPEN": [
+            "showroom_v1"
+          ],
+          "D2-ARCHIVE-INTEGRITY": [
+            "showroom_v1"
+          ],
+          "D2-GLB-CATALOG": [
+            "CAT-01",
+            "CAT-02",
+            "CAT-03",
+            "CAT-04",
+            "CAT-05",
+            "CAT-06",
+            "CAT-07"
+          ]
+        },
+        "checks_sha256": "8464b21a550d42cabe4da8b5f0b8da8a1521bbdbbce6b41f19ea9da243e38f3b"
+      }
+    }
+  }
+}

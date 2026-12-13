@@ -57,13 +57,15 @@ class Evidence:
         return self.inspect(index, "scene", {"ids": list(ids), "deformation": deformation, "cloud": cloud},
                             scene=scene, tag=tag)
 
-    def glb(self, index, identifier, filename):
+    def glb(self, index, identifier, filename, *, disable_bone_shape=False):
         snapshot = self.snapshot(index)
         relative = Path("exports", filename)
         if not runtime.artifact(snapshot, relative):
             return {}, ""
-        return self.inspect(index, "roundtrip", {"id": identifier, "file": f"/workspace/{relative}"},
-                            tag=f"roundtrip-{identifier}")
+        payload = {"id": identifier, "file": f"/workspace/{relative}"}
+        if disable_bone_shape:
+            payload["disable_bone_shape"] = True
+        return self.inspect(index, "roundtrip", payload, tag=f"roundtrip-{identifier}")
 
     def turntable(self, index, identifier, *, tag="standard"):
         folder = self.root / f"{index:02d}-{tag}"

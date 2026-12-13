@@ -1,0 +1,28 @@
+{
+  "blender": "Blender 4.2.5 LTS",
+  "container_image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+  "docker_network": "none",
+  "inspector_sha256": "5ab02e27b4d57bccd56a7391ffddb742f3580a099df8452985e016c477f3954b",
+  "grader_sha256": "a6bd05d1a21f6c058eed7047d2a03ba59b6e743b2e18a0e228a60769cc4a3ea5",
+  "docker": 100.0,
+  "host": 100.0,
+  "delta": 0.0,
+  "equal_rows": 34,
+  "windows": {
+    "W01": 19.8,
+    "W02": 25.2,
+    "W03": 10.8,
+    "W04": 23.4,
+    "W05": 20.8
+  },
+  "prefix": {
+    "source": "sha256:8c3b6e73b6ffdd7c4b87f7b9d12e51ed48ace950b8a2678f57f2a74bba9c2a8b",
+    "window": "W05",
+    "long": 20.8,
+    "short": 20.8,
+    "possible": 20.8,
+    "delta": 0.0,
+    "identical_rows": 7,
+    "glb_identical": true
+  }
+}

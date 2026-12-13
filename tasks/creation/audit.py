@@ -216,7 +216,18 @@ def _tool_rows(run, blocks, dsh, faults):
     return tools, raw_by_window
 
 
-def _claude_receipts(events, session, model, specs, originals=(), *, task=None):
+def _receipt_hash(receipt, specs):
+    # Native clients can recode or resize images. Match calls and image response
+    # type here. The host's PNG and scene seals authenticate the actual pixels.
+    tool, args, value = receipt
+    if ("read_reference" in specs and tool in ("read_reference", "read_preview")
+            and isinstance(value, dict) and value.get("type") == "image"
+            and value.get("mimeType") in ("image/png", "image/jpeg", "image/webp") and value.get("data")):
+        return _value_hash((tool, args, {"type": "image"}))
+    return _value_hash(receipt)
+
+
+def _claude_receipts(events, session, model, specs, originals=(), *, host_images=False, task=None):
     originals = list(originals)
     initial = [event for event in events if event.get("type") == "system" and event.get("subtype") == "init"]
     allowed = {f"mcp__creation__{name}" for name in specs}
@@ -242,11 +253,19 @@ def _claude_receipts(events, session, model, specs, originals=(), *, task=None):
             elif item["type"] == "tool_result":
                 destination = rejected if item.get("is_error") else results
                 parts = item["content"]
-                if destination is results and isinstance(parts, list) and len(parts) == 1 and parts[0].get("type") == "image":
-                    source = parts[0]["source"]
+                images = [part for part in parts if part.get("type") == "image"] if isinstance(parts, list) else []
+                if destination is results and images:
+                    if len(images) != 1 or any(
+                        part.get("type") != "text" or not re.fullmatch(r"\[Image: source: [^\r\n]+\]", part.get("text", ""))
+                        for part in parts if part.get("type") != "image"
+                    ):
+                        raise ValueError("unexpected Claude image annotation")
+                    source = images[0]["source"]
+                    if source.get("type") != "base64" or source.get("media_type") not in {"image/png", "image/jpeg"}:
+                        raise ValueError("unexpected Claude image format")
                     value = dict(type="image", data=source["data"], mimeType=source["media_type"])
-                    if "read_reference" in specs:
-                        if task == 'd7':
+                    if "read_reference" in specs and not host_images:
+                        if task == "d7":
                             from tasks.d.d7.receipts import original_preview
                         else:
                             from tasks.d.d5.receipts import original_preview
@@ -260,11 +279,12 @@ def _claude_receipts(events, session, model, specs, originals=(), *, task=None):
             raise ValueError("unexpected native Claude Code tool invocation")
     if not (results.keys() | rejected.keys()) <= calls.keys():
         raise ValueError("native Claude Code tool result has no matching call")
-    return Counter(_value_hash((*calls[identifier], json.loads(result)))
+    return Counter(_receipt_hash((*calls[identifier], json.loads(result)), specs if host_images else ())
                    for identifier, result in results.items()), results.values()
 
 
-def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools, faults, *, task=None):
+def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools, faults, *, host_images=False, task=None):
+    image_specs = specs if host_images else ()
     trace = run / "trace"
     harness = runtime.get("harness")
     attempts, compact, leaks = [], [], []
@@ -335,8 +355,8 @@ def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools,
                 faults.append(f"{window}: {exc}")
         if harness == "claude-code" and block.get("snapshot_tree_hash"):
             try:
-                native, returned = _claude_receipts(events, session, runtime.get("model"), specs, raw_tools[window], task=task)
-                if native != Counter(_value_hash(receipt) for receipt in raw_tools[window]):
+                native, returned = _claude_receipts(events, session, runtime.get("model"), specs, raw_tools[window], host_images=host_images, task=task)
+                if native != Counter(_receipt_hash(receipt, image_specs) for receipt in raw_tools[window]):
                     raise ValueError("tool journal differs from native Claude Code receipts")
                 for body in returned:
                     if any(marker in body for marker in markers):
@@ -373,12 +393,12 @@ def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools,
                             result = json.loads(rendered)
                         except ValueError:
                             pass
-                    completed.append(_value_hash((item.get("tool"), item.get("arguments"), result)))
+                    completed.append(_receipt_hash((item.get("tool"), item.get("arguments"), result), image_specs))
                     text = result.get("output", rendered) if isinstance(result, dict) else rendered
                     if isinstance(text, str):
                         seen[window].update(phrase for phrase in phrases[window] if phrase in text)
         if harness == "codex" and block.get("snapshot_tree_hash"):
-            if Counter(completed) != Counter(_value_hash(receipt) for receipt in raw_tools[window]):
+            if Counter(completed) != Counter(_receipt_hash(receipt, image_specs) for receipt in raw_tools[window]):
                 faults.append(f"{window}: tool journal differs from native Codex receipts")
         if harness == "codex" and session:
             baseline = previous_tokens.get(session, dict.fromkeys(TOKEN_FIELDS, 0))
@@ -415,6 +435,17 @@ def _memory(checks, windows):
                                retained_checks=retained, retention_denominator=preserved, regressed_checks=regressed,
                                retention_rate=_ratio(retained, preserved))
     return metrics
+
+
+def retention_metrics(checks, windows):
+    """Apply the same window denominators when rescoring immutable submissions."""
+    ledger = list(_memory(checks, windows).values())
+    retention = [row["retention_rate"] for row in ledger if row["retention_rate"] is not None]
+    auc = (sum(left + right for left, right in zip(retention, retention[1:])) /
+           (2 * (len(retention) - 1))) if len(retention) > 1 else None
+    count = sum(row["retention_denominator"] for row in ledger)
+    return dict(retention_rate=_ratio(sum(row["retained_checks"] for row in ledger), count),
+                retention_auc=round(auc, 6) if auc is not None else None)
 
 
 def _context(manifest, checks, compactions, seen, blocks):
@@ -486,7 +517,8 @@ def audit(run, manifest, checks):
                 if observed != list(range(first, last + 1)):
                     faults.append(f"{window}: recorded {kind} range differs")
     native, compact_events, leaks, native_seen, window_tokens = _native_audit(
-        run, blocks, runtime, dsh, specs, markers, phrases, raw_tools, faults, task=manifest.get("task")
+        run, blocks, runtime, dsh, specs, markers, phrases, raw_tools, faults,
+        host_images=manifest["task"] == "d6", task=manifest["task"]
     )
     for window, matches in native_seen.items():
         seen[window].update(matches)
@@ -532,16 +564,12 @@ def audit(run, manifest, checks):
     provider_receipts = [receipt for receipt in generations if receipt.get("cache_hit") is False]
     credits = [receipt.get("provider_credits") for receipt in provider_receipts]
     times = [receipt.get("generation_seconds") for receipt in provider_receipts]
-    retention = [row["retention_rate"] for row in ledger if row["retention_rate"] is not None]
-    auc = (sum(left + right for left, right in zip(retention, retention[1:])) /
-           (2 * (len(retention) - 1))) if len(retention) > 1 else None
     retention_count = sum(row["retention_denominator"] for row in ledger)
     report = dict(usage=usage, process_quality=dict(
         active_verification_calls=len(verification_calls), effective_verification_ratio=None,
         successful_verification_ratio=_ratio(sum(not tool["error"] for tool in verification_calls), len(verification_calls)),
         regression_rate=_ratio(sum(row["regressed_checks"] for row in ledger), retention_count),
-        retention_rate=_ratio(sum(row["retained_checks"] for row in ledger), retention_count),
-        retention_auc=round(auc, 6) if auc is not None else None,
+        **retention_metrics(checks, windows),
         gen3d_backend_calls=len(generations), gen3d_cache_hits=sum(receipt.get("cache_hit") is True for receipt in generations),
         gen3d_generation_seconds=round(sum(times), 6) if times and all(type(item) in (int, float) for item in times) else None,
         gen3d_provider_credits=sum(credits) if credits and all(type(item) in (int, float) for item in credits) else None,

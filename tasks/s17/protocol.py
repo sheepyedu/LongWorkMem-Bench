@@ -3,7 +3,7 @@
 from .scenario import OPERATING, PORTALS, UPGRADES, WEEKS, WINDOWS, wire
 from .vault import CHANNELS
 
-TOOLS_EDITION = "metroflow-tools/1.2"
+TOOLS_EDITION = "metroflow-tools/1.3"
 
 
 def string(enum=None, limit=256):

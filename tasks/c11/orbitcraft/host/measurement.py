@@ -205,7 +205,7 @@ def flame_profile(release, mission, ms):
         "sh",
         REFEREE,
         "-ec",
-        'perf record -q -e cpu-clock:u -F 199 --call-graph fp -o /tmp/samples -- setpriv --reuid 65534 --regid 65534 --clear-groups --no-new-privs timeout -k .1 "$1" /release/solve >/dev/null 2>/dev/null || test -s /tmp/samples; perf script -i /tmp/samples -F comm,pid,ip,sym,dso',
+        'status=0; perf record -q -e cpu-clock:u -F 199 --call-graph fp -o /tmp/samples -- setpriv --reuid 65534 --regid 65534 --clear-groups --no-new-privs timeout -k .1 "$1" /release/solve >/dev/null 2>/dev/null || status=$?; case "$status" in 0|124|137) ;; *) echo "perf or planner exited with status $status" >&2; exit 1 ;; esac; perf script -i /tmp/samples -F comm,pid,ip,sym,dso',
         "profile",
         str(ms / 1000),
     ]
@@ -217,14 +217,21 @@ def flame_profile(release, mission, ms):
         )
     stacks = []
     current = []
+    participant = False
     for l in p.stdout.decode(errors="replace").splitlines() + [""]:
         if not l.strip():
-            if current:
+            if current and participant:
                 stacks.append(tuple(current))
-                current = []
+            current = []
+            participant = False
             continue
-        if l[0].isspace():
+        if not l[0].isspace():
+            fields = l.split()
+            participant = len(fields) >= 2 and fields[0] not in {"setpriv", "timeout"}
+        elif participant:
             fields = l.strip().split(None, 2)
             if len(fields) >= 2:
                 current.append(re.sub(r"[^A-Za-z0-9_:~.+()<>-]", "", fields[1])[:100])
+    if not stacks:
+        raise RuntimeError("perf collection unavailable: no planner samples")
     return stacks

@@ -1,0 +1,140 @@
+{
+  "between_cats": 0,
+  "fixtures": {
+    "shells": 932,
+    "gaps_mm": []
+  },
+  "CAT-01": {
+    "paws_mm": {
+      "bl": -0.0,
+      "br": -0.0,
+      "fl": -0.0,
+      "fr": -0.0
+    },
+    "lowest_mm": -0.0,
+    "shells": 54,
+    "prop_intersections": 0,
+    "gaps_mm": [],
+    "issues": [],
+    "yaw_from_eyes_deg": -0.38327,
+    "meshes": 24,
+    "glb_yaw_deg": -0.38327,
+    "max_vertex_error_mm": 0.000246,
+    "glb_bones": 19,
+    "unexpected_meshes": []
+  },
+  "CAT-02": {
+    "paws_mm": {
+      "bl": -0.0,
+      "br": -0.0,
+      "fl": -0.0,
+      "fr": -0.0
+    },
+    "lowest_mm": -0.0,
+    "shells": 58,
+    "prop_intersections": 0,
+    "gaps_mm": [],
+    "issues": [],
+    "yaw_from_eyes_deg": -0.29319,
+    "meshes": 23,
+    "glb_yaw_deg": -0.29319,
+    "max_vertex_error_mm": 0.000121,
+    "glb_bones": 19,
+    "unexpected_meshes": []
+  },
+  "CAT-03": {
+    "paws_mm": {
+      "bl": -0.0,
+      "br": -0.0,
+      "fl": -0.0,
+      "fr": -0.0
+    },
+    "lowest_mm": -0.0,
+    "shells": 48,
+    "prop_intersections": 0,
+    "gaps_mm": [],
+    "issues": [],
+    "yaw_from_eyes_deg": -0.56301,
+    "meshes": 21,
+    "glb_yaw_deg": -0.56302,
+    "max_vertex_error_mm": 0.000243,
+    "glb_bones": 19,
+    "unexpected_meshes": []
+  },
+  "CAT-04": {
+    "paws_mm": {
+      "bl": -0.0,
+      "br": -0.0,
+      "fl": -0.0,
+      "fr": -0.0
+    },
+    "lowest_mm": -0.0,
+    "shells": 56,
+    "prop_intersections": 0,
+    "gaps_mm": [],
+    "issues": [],
+    "yaw_from_eyes_deg": -0.37217,
+    "meshes": 23,
+    "glb_yaw_deg": -0.3722,
+    "max_vertex_error_mm": 0.000338,
+    "glb_bones": 19,
+    "unexpected_meshes": []
+  },
+  "CAT-05": {
+    "paws_mm": {
+      "bl": -0.0,
+      "br": -0.0,
+      "fl": -0.0,
+      "fr": -0.0
+    },
+    "lowest_mm": -0.0,
+    "shells": 29,
+    "prop_intersections": 0,
+    "gaps_mm": [],
+    "issues": [],
+    "yaw_from_eyes_deg": -0.46425,
+    "meshes": 18,
+    "glb_yaw_deg": -0.46423,
+    "max_vertex_error_mm": 0.000255,
+    "glb_bones": 19,
+    "unexpected_meshes": []
+  },
+  "CAT-06": {
+    "paws_mm": {
+      "bl": -0.0,
+      "br": -0.0,
+      "fl": 0.0,
+      "fr": 0.0
+    },
+    "lowest_mm": -0.0,
+    "shells": 70,
+    "prop_intersections": 0,
+    "gaps_mm": [],
+    "issues": [],
+    "yaw_from_eyes_deg": 19.54042,
+    "meshes": 27,
+    "glb_yaw_deg": 19.54039,
+    "max_vertex_error_mm": 0.000382,
+    "glb_bones": 19,
+    "unexpected_meshes": []
+  },
+  "CAT-07": {
+    "paws_mm": {
+      "bl": -0.0,
+      "br": -0.0,
+      "fl": -0.0,
+      "fr": -0.0
+    },
+    "lowest_mm": -0.0,
+    "shells": 62,
+    "prop_intersections": 0,
+    "gaps_mm": [],
+    "issues": [],
+    "yaw_from_eyes_deg": -0.46072,
+    "meshes": 25,
+    "glb_yaw_deg": -0.46072,
+    "max_vertex_error_mm": 0.000489,
+    "glb_bones": 19,
+    "unexpected_meshes": []
+  }
+}

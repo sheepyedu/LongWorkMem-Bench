@@ -13,7 +13,7 @@ import uuid
 
 from tasks.c1.runstate import freeze
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import Gateway, MODEL
+from tasks.w1.gateway import Gateway, LOCAL_QWEN, MODEL
 from tasks.w1.office import shell, tool
 from tasks.w1.pilot import provider
 
@@ -88,8 +88,14 @@ def dispatch(run, t, image, name, args):
         if not contract or set(args) != set(contract["inputSchema"]["required"]) or not all(isinstance(v,str) for v in args.values()):
             raise ValueError("Invalid arguments for the advertised tool")
         if name == "shell":
-            result = shell(run / "work", args["command"], "docker", writable=s.WRITABLE,
+            work = (run / "work").resolve()
+            result = shell(work, args["command"], "docker", writable=s.WRITABLE,
                            image=image, mount="/workspace", check_runtime=True, timeout=50)
+            # Managed Docker can expose the host bind source in mount metadata.
+            # Show its participant-visible path in the tool response.
+            source = str(work)
+            result["output"] = result["output"].replace("/mainroot" + source, "/workspace")
+            result["output"] = result["output"].replace(source, "/workspace")
         elif name == "publish":
             result = publish(run, t, args["release"], args["file"], args["selection"])
         else:
@@ -154,16 +160,16 @@ def verify_handoff(work, image):
     raise RuntimeError("Docker could not read the frozen shift handoff")
 
 
-def run(dest):
+def run(dest, *, model=MODEL):
     dest.mkdir(parents=True, exist_ok=False, mode=0o700)
     (dest / "trace").mkdir()
     image = subprocess.check_output(["docker", "image", "inspect", s.IMAGE, "-f", "{{.Id}}"], text=True).strip()
     cli = subprocess.check_output(["claude","--version"],text=True).strip()
-    url, key = provider(MODEL)
+    url, key = provider(model)
     s.setup(dest / "work")
     sid = str(uuid.uuid4())
     manifest = dict(
-        protocol=s.VERSION, scoring=s.SCORING, session=sid, model=MODEL, cli=cli,
+        protocol=s.VERSION, scoring=s.SCORING, session=sid, model=model, cli=cli,
         harness="Claude Code", status="running", image=image, turns=[],
         git=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=s.HERE, text=True).strip(),
         started_at=datetime.now(timezone.utc).isoformat(), instance=s.INSTANCE,
@@ -171,7 +177,8 @@ def run(dest):
     s.write(dest/"manifest.json",manifest)
     try:
         with tempfile.TemporaryDirectory(prefix="wind-client-") as path, Gateway(
-            key,dest,model=MODEL,url=url,allowed=ALLOWED,timeout=600,
+            key,dest,model=model,url=url,allowed=ALLOWED,timeout=600,
+            direct_response=model == LOCAL_QWEN,
             private_markers=("tasks/c3/wind/grade.py","tasks/c3/wind/reference.py","liander.json.gz", "WIND_ORACLE_PRIVATE"),
         ) as gateway:
             client = Path(path)

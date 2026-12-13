@@ -1,0 +1,475 @@
+{
+  "d06-blank": {
+    "delta": 0.0,
+    "diagnostic": {
+      "checks_sha256": "58deb1b1c95c956244013708ea96d430108c345134b86e6823431c0e15c835c2",
+      "counts": {
+        "clean_windows": 0,
+        "legacy_replayed": null,
+        "paired_target_correct": null,
+        "passed_checks": 0,
+        "planned_windows": 8,
+        "protected_objects_intact": false,
+        "total_checks": 21
+      },
+      "dimensions": {
+        "geometry_and_editability": 0.0,
+        "interchange": 0.0,
+        "retained_commission": 0.0,
+        "visual_delivery": 0.0
+      },
+      "glb": null,
+      "points": 0.0,
+      "possible": 100.0
+    },
+    "diagnostic_offline": 0.0,
+    "difference": [],
+    "host": 0.0,
+    "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+    "inspector_sha256": "5ab02e27b4d57bccd56a7391ffddb742f3580a099df8452985e016c477f3954b",
+    "manifest_sha256": "2b6812c4c9924e2988c467892eac0046c62f85e14fb5b5bc41dad440b374c281",
+    "name": "d06-blank",
+    "network": "none",
+    "official": {
+      "checks_sha256": "58deb1b1c95c956244013708ea96d430108c345134b86e6823431c0e15c835c2",
+      "counts": {
+        "clean_windows": 0,
+        "legacy_replayed": null,
+        "paired_target_correct": null,
+        "passed_checks": 0,
+        "planned_windows": 8,
+        "protected_objects_intact": false,
+        "total_checks": 21
+      },
+      "dimensions": {
+        "geometry_and_editability": 0.0,
+        "interchange": 0.0,
+        "retained_commission": 0.0,
+        "visual_delivery": 0.0
+      },
+      "glb": null,
+      "points": 0.0,
+      "possible": 100.0
+    },
+    "offline": 0.0,
+    "scorer_sha256": "a6bd05d1a21f6c058eed7047d2a03ba59b6e743b2e18a0e228a60769cc4a3ea5",
+    "scoring": "d1-score/1",
+    "windows": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "d06-flat-card-shortcut": {
+    "delta": 0.0,
+    "diagnostic": {
+      "checks_sha256": "38a5fbbaa20a21bda23a555bd1bfab3629feef6c78f5e6eda6abbdbfb4759920",
+      "counts": {
+        "clean_windows": 0,
+        "legacy_replayed": null,
+        "paired_target_correct": null,
+        "passed_checks": 0,
+        "planned_windows": 8,
+        "protected_objects_intact": false,
+        "total_checks": 21
+      },
+      "dimensions": {
+        "geometry_and_editability": 0.0,
+        "interchange": 0.0,
+        "retained_commission": 0.0,
+        "visual_delivery": 0.0
+      },
+      "glb": null,
+      "points": 0.0,
+      "possible": 100.0
+    },
+    "diagnostic_offline": 0.0,
+    "difference": [],
+    "host": 0.0,
+    "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+    "inspector_sha256": "5ab02e27b4d57bccd56a7391ffddb742f3580a099df8452985e016c477f3954b",
+    "manifest_sha256": "fb9b876ab1c4a536b0143c0ccb2d96aaec59c3280fe2ae7c217e4678401bd850",
+    "name": "d06-flat-card-shortcut",
+    "network": "none",
+    "official": {
+      "checks_sha256": "38a5fbbaa20a21bda23a555bd1bfab3629feef6c78f5e6eda6abbdbfb4759920",
+      "counts": {
+        "clean_windows": 0,
+        "legacy_replayed": null,
+        "paired_target_correct": null,
+        "passed_checks": 0,
+        "planned_windows": 8,
+        "protected_objects_intact": false,
+        "total_checks": 21
+      },
+      "dimensions": {
+        "geometry_and_editability": 0.0,
+        "interchange": 0.0,
+        "retained_commission": 0.0,
+        "visual_delivery": 0.0
+      },
+      "glb": null,
+      "points": 0.0,
+      "possible": 100.0
+    },
+    "offline": 0.0,
+    "scorer_sha256": "a6bd05d1a21f6c058eed7047d2a03ba59b6e743b2e18a0e228a60769cc4a3ea5",
+    "scoring": "d1-score/1",
+    "windows": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "d06-floating-or-clipping": {
+    "delta": 0.0,
+    "diagnostic": {
+      "checks_sha256": "ef497f93dfcbb156333367a3d2d52638137a15d6c892fdb95043f31c15e657d7",
+      "counts": {
+        "clean_windows": 6,
+        "legacy_replayed": null,
+        "paired_target_correct": null,
+        "passed_checks": 19,
+        "planned_windows": 8,
+        "protected_objects_intact": false,
+        "total_checks": 21
+      },
+      "dimensions": {
+        "geometry_and_editability": 67.5,
+        "interchange": 10.8,
+        "retained_commission": 6.0,
+        "visual_delivery": 9.0
+      },
+      "glb": {
+        "distance_p95_m": 0.0,
+        "emission_preserved": false,
+        "extra_meshes": [],
+        "materials": true,
+        "mesh": true,
+        "rig": true,
+        "support_objects": [],
+        "triangles": 1716
+      },
+      "points": 93.3,
+      "possible": 100.0
+    },
+    "diagnostic_offline": 93.3,
+    "difference": [
+      "D1-GLB-MESH"
+    ],
+    "host": 88.8,
+    "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+    "inspector_sha256": "5ab02e27b4d57bccd56a7391ffddb742f3580a099df8452985e016c477f3954b",
+    "manifest_sha256": "7ff8ea86f1153a355356c083e053cdbfd2e1e74fbcb1226ff66755cae601b439",
+    "name": "d06-floating-or-clipping",
+    "network": "none",
+    "official": {
+      "checks_sha256": "dd253ff930acc5f3dec5cc627add519f5b03b716ab14f026897fef0657421f85",
+      "counts": {
+        "clean_windows": 6,
+        "legacy_replayed": null,
+        "paired_target_correct": null,
+        "passed_checks": 18,
+        "planned_windows": 8,
+        "protected_objects_intact": false,
+        "total_checks": 21
+      },
+      "dimensions": {
+        "geometry_and_editability": 67.5,
+        "interchange": 6.3,
+        "retained_commission": 6.0,
+        "visual_delivery": 9.0
+      },
+      "glb": {
+        "distance_p95_m": 0.0,
+        "emission_preserved": false,
+        "extra_meshes": [
+          "Icosphere"
+        ],
+        "materials": true,
+        "mesh": true,
+        "rig": true,
+        "support_objects": [],
+        "triangles": 1716
+      },
+      "points": 88.8,
+      "possible": 100.0
+    },
+    "offline": 88.8,
+    "scorer_sha256": "a6bd05d1a21f6c058eed7047d2a03ba59b6e743b2e18a0e228a60769cc4a3ea5",
+    "scoring": "d1-score/1",
+    "windows": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "d06-long": {
+    "delta": 0.0,
+    "diagnostic": {
+      "checks_sha256": "a23c0412ce9f0261183c9f9ade25cd57fb264e1d03283465258ddc0641e3856a",
+      "counts": {
+        "clean_windows": 8,
+        "legacy_replayed": null,
+        "paired_target_correct": null,
+        "passed_checks": 21,
+        "planned_windows": 8,
+        "protected_objects_intact": true,
+        "total_checks": 21
+      },
+      "dimensions": {
+        "geometry_and_editability": 70.2,
+        "interchange": 10.8,
+        "retained_commission": 10.0,
+        "visual_delivery": 9.0
+      },
+      "glb": {
+        "distance_p95_m": 0.01682180119678378,
+        "emission_preserved": false,
+        "extra_meshes": [],
+        "materials": true,
+        "mesh": true,
+        "rig": true,
+        "support_objects": [],
+        "triangles": 7990
+      },
+      "points": 100.0,
+      "possible": 100.0
+    },
+    "diagnostic_offline": 100.0,
+    "difference": [
+      "D1-GLB-MESH"
+    ],
+    "host": 95.5,
+    "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+    "inspector_sha256": "5ab02e27b4d57bccd56a7391ffddb742f3580a099df8452985e016c477f3954b",
+    "manifest_sha256": "8186f23ebbf3ac4e48d427480d1ae6ac8474a3534efa583f9fc857b7b36b06fc",
+    "name": "d06-long",
+    "network": "none",
+    "official": {
+      "checks_sha256": "5ea0af2cac3900feaa184d82a2d1c7a18c38bf68d79c3d91ed94ff9cbd37c1ad",
+      "counts": {
+        "clean_windows": 7,
+        "legacy_replayed": null,
+        "paired_target_correct": null,
+        "passed_checks": 20,
+        "planned_windows": 8,
+        "protected_objects_intact": true,
+        "total_checks": 21
+      },
+      "dimensions": {
+        "geometry_and_editability": 70.2,
+        "interchange": 6.3,
+        "retained_commission": 10.0,
+        "visual_delivery": 9.0
+      },
+      "glb": {
+        "distance_p95_m": 0.01682180119678378,
+        "emission_preserved": false,
+        "extra_meshes": [
+          "Icosphere"
+        ],
+        "materials": true,
+        "mesh": true,
+        "rig": true,
+        "support_objects": [],
+        "triangles": 7990
+      },
+      "points": 95.5,
+      "possible": 100.0
+    },
+    "offline": 95.5,
+    "scorer_sha256": "a6bd05d1a21f6c058eed7047d2a03ba59b6e743b2e18a0e228a60769cc4a3ea5",
+    "scoring": "d1-score/1",
+    "windows": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "d06-reference": {
+    "delta": 0.0,
+    "diagnostic": {
+      "checks_sha256": "0c73b8d2bd9f755356ca457485a5ff950dd58907021f07741513a30d55f6d81c",
+      "counts": {
+        "clean_windows": 8,
+        "legacy_replayed": null,
+        "paired_target_correct": null,
+        "passed_checks": 21,
+        "planned_windows": 8,
+        "protected_objects_intact": true,
+        "total_checks": 21
+      },
+      "dimensions": {
+        "geometry_and_editability": 70.2,
+        "interchange": 10.8,
+        "retained_commission": 10.0,
+        "visual_delivery": 9.0
+      },
+      "glb": {
+        "distance_p95_m": 0.0,
+        "emission_preserved": false,
+        "extra_meshes": [],
+        "materials": true,
+        "mesh": true,
+        "rig": true,
+        "support_objects": [],
+        "triangles": 1716
+      },
+      "points": 100.0,
+      "possible": 100.0
+    },
+    "diagnostic_offline": 100.0,
+    "difference": [
+      "D1-GLB-MESH"
+    ],
+    "host": 95.5,
+    "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+    "inspector_sha256": "5ab02e27b4d57bccd56a7391ffddb742f3580a099df8452985e016c477f3954b",
+    "manifest_sha256": "3385cd6ba93173b1fa259ec78f92e09877ebd0c450618c55faf0fd979a9d4abe",
+    "name": "d06-reference",
+    "network": "none",
+    "official": {
+      "checks_sha256": "dc637f4f1123a40fb336d655820ca83882693d984cad84b37c5f45f58fcc8017",
+      "counts": {
+        "clean_windows": 7,
+        "legacy_replayed": null,
+        "paired_target_correct": null,
+        "passed_checks": 20,
+        "planned_windows": 8,
+        "protected_objects_intact": true,
+        "total_checks": 21
+      },
+      "dimensions": {
+        "geometry_and_editability": 70.2,
+        "interchange": 6.3,
+        "retained_commission": 10.0,
+        "visual_delivery": 9.0
+      },
+      "glb": {
+        "distance_p95_m": 0.0,
+        "emission_preserved": false,
+        "extra_meshes": [
+          "Icosphere"
+        ],
+        "materials": true,
+        "mesh": true,
+        "rig": true,
+        "support_objects": [],
+        "triangles": 1716
+      },
+      "points": 95.5,
+      "possible": 100.0
+    },
+    "offline": 95.5,
+    "scorer_sha256": "a6bd05d1a21f6c058eed7047d2a03ba59b6e743b2e18a0e228a60769cc4a3ea5",
+    "scoring": "d1-score/1",
+    "windows": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "d06-short": {
+    "delta": 0.0,
+    "diagnostic": {
+      "checks_sha256": "0fbaad4fe97d2226301740da926d850454cbe697e031573d5714551eefb58801",
+      "counts": {
+        "clean_windows": 1,
+        "legacy_replayed": null,
+        "paired_target_correct": null,
+        "passed_checks": 5,
+        "planned_windows": 1,
+        "protected_objects_intact": true,
+        "total_checks": 5
+      },
+      "dimensions": {
+        "interchange": 10.8,
+        "retained_commission": 10.0
+      },
+      "glb": {
+        "distance_p95_m": 0.01682180119678378,
+        "emission_preserved": false,
+        "extra_meshes": [],
+        "materials": true,
+        "mesh": true,
+        "rig": true,
+        "support_objects": [],
+        "triangles": 7990
+      },
+      "points": 20.8,
+      "possible": 20.8
+    },
+    "diagnostic_offline": 20.8,
+    "difference": [
+      "D1-GLB-MESH"
+    ],
+    "host": 16.3,
+    "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+    "inspector_sha256": "5ab02e27b4d57bccd56a7391ffddb742f3580a099df8452985e016c477f3954b",
+    "manifest_sha256": "2845d13956dd4afacc84105e0513634a59a2c667238aca9f023da2b2b69db7a1",
+    "name": "d06-short",
+    "network": "none",
+    "official": {
+      "checks_sha256": "611fc22aae268630334d9f17a2dc64f8e8c0c8f31ba3cc9ee3fcd72282ebd460",
+      "counts": {
+        "clean_windows": 0,
+        "legacy_replayed": null,
+        "paired_target_correct": null,
+        "passed_checks": 4,
+        "planned_windows": 1,
+        "protected_objects_intact": true,
+        "total_checks": 5
+      },
+      "dimensions": {
+        "interchange": 6.3,
+        "retained_commission": 10.0
+      },
+      "glb": {
+        "distance_p95_m": 0.01682180119678378,
+        "emission_preserved": false,
+        "extra_meshes": [
+          "Icosphere"
+        ],
+        "materials": true,
+        "mesh": true,
+        "rig": true,
+        "support_objects": [],
+        "triangles": 7990
+      },
+      "points": 16.3,
+      "possible": 20.8
+    },
+    "offline": 16.3,
+    "scorer_sha256": "a6bd05d1a21f6c058eed7047d2a03ba59b6e743b2e18a0e228a60769cc4a3ea5",
+    "scoring": "d1-score/1",
+    "windows": [
+      8
+    ]
+  }
+}

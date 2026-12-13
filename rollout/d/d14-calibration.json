@@ -1,0 +1,106 @@
+{
+  "task": "D14",
+  "adapter": "d6",
+  "revision": "3e0c1d4e907acebe444c1fc617a0c513cf2586ae",
+  "material": "kiki-sheet-en/2",
+  "scoring": "kiki-sheet-score/3",
+  "image": "sha256:2391b81304d8fc6bef5da046558415af1d7b95c4b185bb2d94af7e3e9b20bb1f",
+  "network": "none",
+  "controls": {
+    "reference": {
+      "total": 100.0,
+      "failed": [],
+      "rows": 21,
+      "same_checks_all_versions": true,
+      "sha256_checks": "sha256:9bbc8b84fdd82be4104cabed632082d8f069bb0f8212a79f5f0a139a53e19861",
+      "sha256_evidence": "sha256:16d8cf3c0c3f4d5347fffc14458727e3d61bfbf420404bfa69a16a97c8be5910",
+      "replay_delta": 0.0
+    },
+    "blank": {
+      "total": 0.0,
+      "failed": [
+        "D14-BLOCKOUT-PARTS",
+        "D14-PROPORTION-GROUND",
+        "D14-CYBER-ANATOMY",
+        "D14-TOPOLOGY-BUDGET",
+        "D14-PALETTE-SLOTS",
+        "D14-UV-COVERAGE",
+        "D14-HUMANOID-TAIL-RIG",
+        "D14-STAND-AND-HERO",
+        "D14-OVERDRIVE-EMISSION",
+        "D14-GUNMETAL-JOINTS",
+        "D14-RETAIN-COMMISSION",
+        "D14-PROTECT-SHELL-TRIM",
+        "D14-ARCHIVE-REOPEN",
+        "D14-ARCHIVE-INTEGRITY",
+        "D14-STUDIO-VIEWS",
+        "D14-GLB-ROUNDTRIP"
+      ],
+      "rows": 21,
+      "same_checks_all_versions": true,
+      "sha256_checks": "sha256:54518fa387821ad7833d4a7f7356096a795e42bb424342d45f1adbb170fcf411",
+      "sha256_evidence": "sha256:ff50c72d92671d51e0a573d72eddee386bf5eb8e5df1a79fef6dcb6f11715d66",
+      "replay_delta": 0.0
+    },
+    "tiny-tail-cheat": {
+      "total": 84.0,
+      "failed": [
+        "D14-CYBER-ANATOMY",
+        "D14-RETAIN-COMMISSION"
+      ],
+      "rows": 21,
+      "same_checks_all_versions": true,
+      "sha256_checks": "sha256:2a8b241641b16fca70771ffd111407c1d3ab920a407a1d032f7ffb703f1eb75e",
+      "sha256_evidence": "sha256:273c2963054eed1c0845cde63f6812c847c5d89b0c38054643ca43a4657bcf77",
+      "replay_delta": 0.0
+    },
+    "overdrive-leaks-white": {
+      "total": 96.0,
+      "failed": [
+        "D14-PROTECT-SHELL-TRIM"
+      ],
+      "rows": 21,
+      "same_checks_all_versions": true,
+      "sha256_checks": "sha256:e20718bf1a0bb9f09774869956e18bfca4c65ec9a866e891e7831cfecc4a4196",
+      "sha256_evidence": "sha256:4ced2f4debd06d256a0b258d7bca21498c781385def9ac46289d8c78a5fc8d4a",
+      "replay_delta": 0.0
+    },
+    "stand-in-glb": {
+      "total": 95.0,
+      "failed": [
+        "D14-GLB-ROUNDTRIP"
+      ],
+      "rows": 21,
+      "same_checks_all_versions": true,
+      "sha256_checks": "sha256:7922205dc3d4b1c371132bc5201e7a1d61905b83a539e1cebe0bec8fad04faee",
+      "sha256_evidence": "sha256:b5f49be760ee48d8fd9aef331aab023bec88697cb9e5893b253ec00f9a0f4beb",
+      "replay_delta": 0.0
+    }
+  },
+  "comparison": {
+    "max": 20,
+    "qualified_prefix": true,
+    "prefix_issues": [],
+    "long_W06": 20.0,
+    "short_W06": 20.0,
+    "memory_drop": 0.0,
+    "checks": {
+      "long": {
+        "D14-OVERDRIVE-EMISSION": 8.0,
+        "D14-GUNMETAL-JOINTS": 8.0,
+        "D14-PROTECT-SHELL-TRIM": 4.0
+      },
+      "short": {
+        "D14-OVERDRIVE-EMISSION": 8.0,
+        "D14-GUNMETAL-JOINTS": 8.0,
+        "D14-PROTECT-SHELL-TRIM": 4.0
+      }
+    },
+    "prefix": {
+      "index": 5,
+      "window": "W05",
+      "snapshot_tree_hash": "sha256:29dee29859b821cfb91d8adaa904b172f9cbe29b6fe3522f9576afb4639caadc",
+      "prompt_hash": "sha256:1a1a5db83c6a671d504f7da7260cf9a48798688777a06dd0933a13bc1588e44d"
+    }
+  }
+}

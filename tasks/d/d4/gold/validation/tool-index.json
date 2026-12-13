@@ -1,0 +1,604 @@
+{
+  "d12-long": {
+    "events": [
+      {
+        "args": {
+          "code_hash": "sha256:d8dad1af3d8638a760d2a522ce7b8c0d5ee421ec2154d4ef53a68389d705a65d",
+          "open_existing": false
+        },
+        "elapsed_ms": 766,
+        "index": 1,
+        "record_hash": "sha256:1da98f9e9b4a68d37e67bb9bd54f4f4cc8389b32fd495e5aec8d6b0a314c4b81",
+        "seq": 1,
+        "tool": "execute_bpy",
+        "window": "W01"
+      },
+      {
+        "args": {
+          "root": "FIG-01"
+        },
+        "elapsed_ms": 718,
+        "index": 1,
+        "record_hash": "sha256:599738d173c0e7a25f1ae06a048517506381058bebc635a79dcb5877aace3815",
+        "seq": 2,
+        "tool": "inspect_mesh_stats",
+        "window": "W01"
+      },
+      {
+        "args": {
+          "code_hash": "sha256:ae351b11c7fc5e8137c572aba6b789ac77e6f65662c1ac30493cd23033c026de",
+          "open_existing": true
+        },
+        "elapsed_ms": 767,
+        "index": 2,
+        "record_hash": "sha256:81442cb1d28b77df9e005fac3f461adec6d7516db46ba352df52537ec4ce6d85",
+        "seq": 3,
+        "tool": "execute_bpy",
+        "window": "W02"
+      },
+      {
+        "args": {
+          "root": "FIG-02"
+        },
+        "elapsed_ms": 717,
+        "index": 2,
+        "record_hash": "sha256:60f28d8edd08c6a4087fa76cc6c5e4210bd87818e3723a582e9cae0d06fb268d",
+        "seq": 4,
+        "tool": "inspect_mesh_stats",
+        "window": "W02"
+      },
+      {
+        "args": {
+          "root": "FIG-03"
+        },
+        "elapsed_ms": 767,
+        "index": 2,
+        "record_hash": "sha256:170d068020cca576a570a44c5c4beb8dc67ea865aa46a066c239de2084905c04",
+        "seq": 5,
+        "tool": "inspect_mesh_stats",
+        "window": "W02"
+      },
+      {
+        "args": {
+          "code_hash": "sha256:af15d89c7ac217a920f470cc663e6b43d7cdac7a36a10e265ba7fde305f03c09",
+          "open_existing": true
+        },
+        "elapsed_ms": 766,
+        "index": 3,
+        "record_hash": "sha256:41c053ff890629d52a1ec0fa581d53654205065606ee2dc5a88869e3377d22fe",
+        "seq": 6,
+        "tool": "execute_bpy",
+        "window": "W03"
+      },
+      {
+        "args": {
+          "root": "FIG-04"
+        },
+        "elapsed_ms": 768,
+        "index": 3,
+        "record_hash": "sha256:259dfc76e9c53c571abfaa7a859cce0db891fc703b8d467a0763e05507ea1553",
+        "seq": 7,
+        "tool": "inspect_mesh_stats",
+        "window": "W03"
+      },
+      {
+        "args": {
+          "root": "FIG-05"
+        },
+        "elapsed_ms": 767,
+        "index": 3,
+        "record_hash": "sha256:8c42231e5acb6271c758191c43dff233c3fdc97f646b410054b673d8ba057ce0",
+        "seq": 8,
+        "tool": "inspect_mesh_stats",
+        "window": "W03"
+      },
+      {
+        "args": {
+          "code_hash": "sha256:1841fb7fd6357ff87f34b8c6d0dc447b46d0eade56e2af71acf5c72a233db8f0",
+          "open_existing": true
+        },
+        "elapsed_ms": 666,
+        "index": 4,
+        "record_hash": "sha256:18bd046fe59f4c1c858546c6a8e860026531df274359437989dc743c7c3fdcc8",
+        "seq": 9,
+        "tool": "execute_bpy",
+        "window": "W04"
+      },
+      {
+        "args": {
+          "code_hash": "sha256:358a638e41b9d1fc9e3aff5099e1feb2152268433218a4a8b3e5dd360ae2f6ff",
+          "open_existing": true
+        },
+        "elapsed_ms": 666,
+        "index": 5,
+        "record_hash": "sha256:f86cb5e069fb1e353dfd2d0e09f476d9f93fa5e692711012fe05533f64214371",
+        "seq": 10,
+        "tool": "execute_bpy",
+        "window": "W05"
+      },
+      {
+        "args": {
+          "root": "FIG-06"
+        },
+        "elapsed_ms": 767,
+        "index": 5,
+        "record_hash": "sha256:530709f2f1213e46bd2e2b3cde8da25ad6e32cf01fb5d503c55f7e78a9992d83",
+        "seq": 11,
+        "tool": "inspect_mesh_stats",
+        "window": "W05"
+      },
+      {
+        "args": {
+          "code_hash": "sha256:d9c0a131fc3b8d1186c3a98ba43279861b05f8f72eb217b241ea752d32dcc35d",
+          "open_existing": true
+        },
+        "elapsed_ms": 666,
+        "index": 6,
+        "record_hash": "sha256:70a745eaf88e5fea271ba7fd2df0688d231f69660d3548df1c9b15917a497e5b",
+        "seq": 12,
+        "tool": "execute_bpy",
+        "window": "W06"
+      },
+      {
+        "args": {
+          "root": "FIG-01"
+        },
+        "elapsed_ms": 717,
+        "index": 6,
+        "record_hash": "sha256:f63988720f205f23fac9970bc1a458a0bda6d6c034dbc67ae112d18c6db13183",
+        "seq": 13,
+        "tool": "inspect_mesh_stats",
+        "window": "W06"
+      },
+      {
+        "args": {
+          "root": "FIG-03"
+        },
+        "elapsed_ms": 717,
+        "index": 6,
+        "record_hash": "sha256:35d8db83663cf8615540778a30eaac468d400fcd9a9e5552810f8ac9e62bd829",
+        "seq": 14,
+        "tool": "inspect_mesh_stats",
+        "window": "W06"
+      },
+      {
+        "args": {
+          "root": "FIG-06"
+        },
+        "elapsed_ms": 770,
+        "index": 6,
+        "record_hash": "sha256:96e1a3a79c0ff66b107a711b36f2f6a7ff324d8732e7e8811cda3e6a019a9e20",
+        "seq": 15,
+        "tool": "inspect_mesh_stats",
+        "window": "W06"
+      },
+      {
+        "args": {
+          "code_hash": "sha256:4fd2231b15545f924f237ec7df2c3b9960598ffa2d0c44288f83fffa625dad47",
+          "open_existing": true
+        },
+        "elapsed_ms": 967,
+        "index": 7,
+        "record_hash": "sha256:0ed3d6466a2aa8576a0d1751ca11371282ae10eafaeaddc2305d0a250f9a9ec3",
+        "seq": 16,
+        "tool": "execute_bpy",
+        "window": "W07"
+      },
+      {
+        "args": {},
+        "elapsed_ms": 718,
+        "index": 7,
+        "record_hash": "sha256:06b6689e76b74cbb02b6d5e1eb06a22fac2a4b4336d4956539a8f021e0b55901",
+        "seq": 17,
+        "tool": "get_scene_hierarchy",
+        "window": "W07"
+      },
+      {
+        "args": {
+          "code_hash": "sha256:0bf3a48359356aa853a17eb4366244970d36537f3b1d33b62dd6be09af9ea5e3",
+          "open_existing": true
+        },
+        "elapsed_ms": 716,
+        "index": 8,
+        "record_hash": "sha256:a015a536a9ad8d192c96eefdaa2af143d16bfa379af2a147ecaae956643d9743",
+        "seq": 18,
+        "tool": "execute_bpy",
+        "window": "W08"
+      },
+      {
+        "args": {
+          "root": "FIG-03"
+        },
+        "elapsed_ms": 773,
+        "index": 8,
+        "record_hash": "sha256:00997ee0872eb609a79403ede25c99a5621b0ce84e68ae9e5f851a7ce6bebf4c",
+        "seq": 19,
+        "tool": "inspect_mesh_stats",
+        "window": "W08"
+      },
+      {
+        "args": {
+          "code_hash": "sha256:cd26bb4711e17d521bad08d7a0ab6fb1bd686fa1c8d71d1d9876df31b824c6d1",
+          "open_existing": true
+        },
+        "elapsed_ms": 717,
+        "index": 9,
+        "record_hash": "sha256:b0d436873272e877100bd780b5e0d4b4653445e328f5166e5a479a5c36635c47",
+        "seq": 20,
+        "tool": "execute_bpy",
+        "window": "W09"
+      },
+      {
+        "args": {
+          "resolution": 256,
+          "subject": "family",
+          "view": 0
+        },
+        "elapsed_ms": 1369,
+        "index": 9,
+        "record_hash": "sha256:081f8d7e3607893eaf136dcfba7236fcecf9c8c2098d437967dca8f71e6b8f6c",
+        "seq": 21,
+        "tool": "render_multiview",
+        "window": "W09"
+      },
+      {
+        "args": {
+          "subject": "family",
+          "view": 0
+        },
+        "elapsed_ms": 0,
+        "index": 9,
+        "record_hash": "sha256:fc0099ca9bf2fefe29bec143863a99a58733f16515cf9af65327d464e063a964",
+        "seq": 22,
+        "tool": "read_preview",
+        "window": "W09"
+      },
+      {
+        "args": {
+          "resolution": 1024,
+          "subject": "family",
+          "view": 0
+        },
+        "elapsed_ms": 9036,
+        "index": 9,
+        "record_hash": "sha256:7321e61b119d5edb466ccec2105aad6b45aea9c03a36ea9cb2d1ffb8eaf836ce",
+        "seq": 23,
+        "tool": "render_multiview",
+        "window": "W09"
+      },
+      {
+        "args": {
+          "resolution": 256,
+          "subject": "family",
+          "view": 1
+        },
+        "elapsed_ms": 1319,
+        "index": 9,
+        "record_hash": "sha256:2b91ec931a3177998fa4ba407d260980141a53e52e4c18122815c9dca99f0765",
+        "seq": 24,
+        "tool": "render_multiview",
+        "window": "W09"
+      },
+      {
+        "args": {
+          "subject": "family",
+          "view": 1
+        },
+        "elapsed_ms": 1,
+        "index": 9,
+        "record_hash": "sha256:95f8931fd98e75b9728eda92fc43594568db0384da9f431c2ff40a493455d98f",
+        "seq": 25,
+        "tool": "read_preview",
+        "window": "W09"
+      },
+      {
+        "args": {
+          "resolution": 1024,
+          "subject": "family",
+          "view": 1
+        },
+        "elapsed_ms": 9040,
+        "index": 9,
+        "record_hash": "sha256:d60ae06b84b9ef9e0b243dc125eb4426da195c85689a4166ee608682f32226aa",
+        "seq": 26,
+        "tool": "render_multiview",
+        "window": "W09"
+      },
+      {
+        "args": {
+          "resolution": 256,
+          "subject": "family",
+          "view": 2
+        },
+        "elapsed_ms": 1519,
+        "index": 9,
+        "record_hash": "sha256:13b6fefdb43e36b13c4549c726594fdeb1236e92198aeb290ee4c7e318cb9d17",
+        "seq": 27,
+        "tool": "render_multiview",
+        "window": "W09"
+      },
+      {
+        "args": {
+          "subject": "family",
+          "view": 2
+        },
+        "elapsed_ms": 0,
+        "index": 9,
+        "record_hash": "sha256:75cfa07ca14e42c69479a79c09a5fa7dbbb265811ba7e86a1b5ae80fc9f136b4",
+        "seq": 28,
+        "tool": "read_preview",
+        "window": "W09"
+      },
+      {
+        "args": {
+          "resolution": 1024,
+          "subject": "family",
+          "view": 2
+        },
+        "elapsed_ms": 9188,
+        "index": 9,
+        "record_hash": "sha256:6c76ded8c27c79b4b44625839eb3dfe8ad9843c69def1219f993ccd12bc54f10",
+        "seq": 29,
+        "tool": "render_multiview",
+        "window": "W09"
+      },
+      {
+        "args": {
+          "resolution": 256,
+          "subject": "family",
+          "view": 3
+        },
+        "elapsed_ms": 1369,
+        "index": 9,
+        "record_hash": "sha256:f0c2dc7b0da206bb6903c71d895c462640d575d2c253e848752fbc0f13e69187",
+        "seq": 30,
+        "tool": "render_multiview",
+        "window": "W09"
+      },
+      {
+        "args": {
+          "subject": "family",
+          "view": 3
+        },
+        "elapsed_ms": 0,
+        "index": 9,
+        "record_hash": "sha256:fb7e50c3453ad4ccaec220f6e58ea2637870b3c078bfa7cce61b381e9aef0354",
+        "seq": 31,
+        "tool": "read_preview",
+        "window": "W09"
+      },
+      {
+        "args": {
+          "resolution": 1024,
+          "subject": "family",
+          "view": 3
+        },
+        "elapsed_ms": 8987,
+        "index": 9,
+        "record_hash": "sha256:b792e1ac25013cc32b0735683076db8701eb2d2b8e36989cde5c530194fb51f1",
+        "seq": 32,
+        "tool": "render_multiview",
+        "window": "W09"
+      },
+      {
+        "args": {
+          "resolution": 256,
+          "subject": "chase",
+          "view": 0
+        },
+        "elapsed_ms": 1619,
+        "index": 9,
+        "record_hash": "sha256:2e39635536f4334fd65dcf8451a50a619606cbf28954e3a7c6133a4439f6ffed",
+        "seq": 33,
+        "tool": "render_multiview",
+        "window": "W09"
+      },
+      {
+        "args": {
+          "subject": "chase",
+          "view": 0
+        },
+        "elapsed_ms": 0,
+        "index": 9,
+        "record_hash": "sha256:41d4c405f1cef9e28471a91ce07e0ff8089453c36793fa4f4561fd712cee2ed3",
+        "seq": 34,
+        "tool": "read_preview",
+        "window": "W09"
+      },
+      {
+        "args": {
+          "resolution": 1024,
+          "subject": "chase",
+          "view": 0
+        },
+        "elapsed_ms": 13496,
+        "index": 9,
+        "record_hash": "sha256:72a42c2e9b4ec9794eb1b87283147df157dc288e52aea68c5336ca67c869fed8",
+        "seq": 35,
+        "tool": "render_multiview",
+        "window": "W09"
+      },
+      {
+        "args": {
+          "resolution": 256,
+          "subject": "chase",
+          "view": 1
+        },
+        "elapsed_ms": 1719,
+        "index": 9,
+        "record_hash": "sha256:f1428e59f3f014cecc132e44ec9a14c543711463e290fc30fdd43de887780773",
+        "seq": 36,
+        "tool": "render_multiview",
+        "window": "W09"
+      },
+      {
+        "args": {
+          "subject": "chase",
+          "view": 1
+        },
+        "elapsed_ms": 1,
+        "index": 9,
+        "record_hash": "sha256:5640e94d8fd01a8721e24e636061cfb5c7ac8ec61838a6fd2c471a2387badb94",
+        "seq": 37,
+        "tool": "read_preview",
+        "window": "W09"
+      },
+      {
+        "args": {
+          "resolution": 1024,
+          "subject": "chase",
+          "view": 1
+        },
+        "elapsed_ms": 14398,
+        "index": 9,
+        "record_hash": "sha256:c4723943e20f95447a1e46705146540b6a4edb5343b1caf32aeacc82b0f45d23",
+        "seq": 38,
+        "tool": "render_multiview",
+        "window": "W09"
+      },
+      {
+        "args": {
+          "code_hash": "sha256:6554bd777657051d96a9f639220f09929f4ee1e2f8c36dedac4d7a53f2707864",
+          "open_existing": true
+        },
+        "elapsed_ms": 1267,
+        "index": 10,
+        "record_hash": "sha256:87b02972b20b1051d2624eda0c278f8e1e35ab3a53f485123af0592230955614",
+        "seq": 39,
+        "tool": "execute_bpy",
+        "window": "W10"
+      },
+      {
+        "args": {
+          "code_hash": "sha256:9e96ce9427786fac483d193c5a4a0ebbf87997d1c3a7bcb25f7bb37b7328b776",
+          "open_existing": true
+        },
+        "elapsed_ms": 1317,
+        "index": 10,
+        "record_hash": "sha256:3f231ada34d3bc85c5b491da669665b6537b0f6efaa6f1cf750c8018a5d656f4",
+        "seq": 40,
+        "tool": "execute_bpy",
+        "window": "W10"
+      }
+    ],
+    "windows": [
+      {
+        "evidence_tree_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "first_tool": 1,
+        "last_tool": 2,
+        "prompt_hash": "sha256:17d5cfaa0313ee4a05e33fb2310572f906eac61c64fd1634ed0a2e73a1334004",
+        "snapshot_tree_hash": "sha256:9da79b61a533a8a6f31d26e0dfa6ba10140aa8c316caf2b29cf27522a010ccf8",
+        "window": "W01"
+      },
+      {
+        "evidence_tree_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "first_tool": 3,
+        "last_tool": 5,
+        "prompt_hash": "sha256:23e47d8126ea0f507928d4041df30d257d01b5cbe167599f74d84a3b2d93f4bb",
+        "snapshot_tree_hash": "sha256:5395e92121c9144f2d42e39c5e54b3d95f526688624b25ee8e0bcb0bc354ec85",
+        "window": "W02"
+      },
+      {
+        "evidence_tree_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "first_tool": 6,
+        "last_tool": 8,
+        "prompt_hash": "sha256:b7aa6f446c71abcc8b69a9adc075b07aada5e2f436a01598266cba9553993c95",
+        "snapshot_tree_hash": "sha256:fb39bc68c4889fc2715995cc907aeb8631af4a7e1afd350b9eb0fa1478759a61",
+        "window": "W03"
+      },
+      {
+        "evidence_tree_hash": "sha256:5c9b62bf5e2846c3d2d7c063408b1bd65f319c6184740ceb13c965022aa39a0e",
+        "first_tool": 9,
+        "last_tool": 9,
+        "prompt_hash": "sha256:8e79676c1a47a19c03c2cdea4b327af5de2443f94d3c0513ac8e56d66aad6517",
+        "snapshot_tree_hash": "sha256:91bb429226b9fe83161eb5235e4f58437484ade208268d23bf386e01b9a61921",
+        "window": "W04"
+      },
+      {
+        "evidence_tree_hash": "sha256:5c9b62bf5e2846c3d2d7c063408b1bd65f319c6184740ceb13c965022aa39a0e",
+        "first_tool": 10,
+        "last_tool": 11,
+        "prompt_hash": "sha256:c303d754b2260b2e27571f9721d6b3ad0ee48ca195b5120ec64c70bcc4fd9e24",
+        "snapshot_tree_hash": "sha256:85db8901b2e7b730b74b14e086c114fe5283c029c373b56d733013f8f8e5bf4e",
+        "window": "W05"
+      },
+      {
+        "evidence_tree_hash": "sha256:5c9b62bf5e2846c3d2d7c063408b1bd65f319c6184740ceb13c965022aa39a0e",
+        "first_tool": 12,
+        "last_tool": 15,
+        "prompt_hash": "sha256:3497761b80a77ae81027648dee9a96b16887c4e06088a996e08e37ab00217dd6",
+        "snapshot_tree_hash": "sha256:15d6cc9635e134ff853d78f2db358cee420c0cb831788fc703bca9a852fc9569",
+        "window": "W06"
+      },
+      {
+        "evidence_tree_hash": "sha256:5c9b62bf5e2846c3d2d7c063408b1bd65f319c6184740ceb13c965022aa39a0e",
+        "first_tool": 16,
+        "last_tool": 17,
+        "prompt_hash": "sha256:ef5045576d74b857dbf8593b4560a7977036e993cdac4df9fc1ea800e49772cc",
+        "snapshot_tree_hash": "sha256:62f24a7876cbb52ac511f5b59a2eb4b6c6cca516a9c55a6b85eda0907721f0cb",
+        "window": "W07"
+      },
+      {
+        "evidence_tree_hash": "sha256:5c9b62bf5e2846c3d2d7c063408b1bd65f319c6184740ceb13c965022aa39a0e",
+        "first_tool": 18,
+        "last_tool": 19,
+        "prompt_hash": "sha256:433e14126453fb9b03b040a90ee5c80842a505809f7d34271faf6e723e6b3082",
+        "snapshot_tree_hash": "sha256:bf6fadf624a5e0617ce26203a6606f702825bbcaf3133bb4cece132610c9a7b8",
+        "window": "W08"
+      },
+      {
+        "evidence_tree_hash": "sha256:640356bc7296ae3d743a41b3eae7ea39a0b9b620962a42adca2bb7a38809055b",
+        "first_tool": 20,
+        "last_tool": 38,
+        "prompt_hash": "sha256:47bb911385e1dfa9d30e0c59cdfbf6ddadbe2f8c734879596a40312393c5067a",
+        "snapshot_tree_hash": "sha256:35a67f61710f8969b958289e5d8591a4dba87db2307f276040f030cf7a4ecb91",
+        "window": "W09"
+      },
+      {
+        "evidence_tree_hash": "sha256:640356bc7296ae3d743a41b3eae7ea39a0b9b620962a42adca2bb7a38809055b",
+        "first_tool": 39,
+        "last_tool": 40,
+        "prompt_hash": "sha256:e34c037f7a86a614bfff5f13f71797de09ae0369d1f989c39cee6b2dda24ed60",
+        "snapshot_tree_hash": "sha256:94b39b3698becd2944b394ed889201cb5b6c0d3edb4344c56c6db0ebb1514394",
+        "window": "W10"
+      }
+    ]
+  },
+  "d12-short": {
+    "events": [
+      {
+        "args": {
+          "code_hash": "sha256:0bf3a48359356aa853a17eb4366244970d36537f3b1d33b62dd6be09af9ea5e3",
+          "open_existing": true
+        },
+        "elapsed_ms": 917,
+        "index": 8,
+        "record_hash": "sha256:32adadc587b7dd705d143bd573a39e5221b4abac70caa70a2e51b20867e64d6f",
+        "seq": 1,
+        "tool": "execute_bpy",
+        "window": "W08"
+      },
+      {
+        "args": {
+          "root": "FIG-03"
+        },
+        "elapsed_ms": 1319,
+        "index": 8,
+        "record_hash": "sha256:cc40b22a49c43e07457c0e303c198754074720be3da72764360572afdb20d673",
+        "seq": 2,
+        "tool": "inspect_mesh_stats",
+        "window": "W08"
+      }
+    ],
+    "windows": [
+      {
+        "evidence_tree_hash": "sha256:5c9b62bf5e2846c3d2d7c063408b1bd65f319c6184740ceb13c965022aa39a0e",
+        "first_tool": 1,
+        "last_tool": 2,
+        "prompt_hash": "sha256:dad28191ac73e21d49dafb5b325449a97a2a7e36d25f53d58b48c4c4572a2999",
+        "snapshot_tree_hash": "sha256:d5f6e22ee53d43bb8cf88e64b5be086c3bf115028ffcb68a64304a4c02fe018f",
+        "window": "W08"
+      }
+    ]
+  }
+}

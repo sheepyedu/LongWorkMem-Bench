@@ -1,0 +1,5 @@
+first_request,window,path,seq,format,width,height,sha256,source,thumb_mae
+4,1,input/references/full.png,2,PNG,4244,2368,125e99ab868e2f7c0058ee1faef6fa7862fab8f98ea5fc7fc1911d637c54a026,db5454900c8f7949efae6eb71f3ec35cff155a87f02c49b15445a7c23bc6f0bb,0.0093
+4,1,input/references/front.png,3,PNG,1730,3050,4fe4494e8c1bdbb1ccb1e7ffe69234ced367a73453964a0e22e1236dccd92bdc,4fe4494e8c1bdbb1ccb1e7ffe69234ced367a73453964a0e22e1236dccd92bdc,0.0
+4,1,input/references/side.png,4,PNG,1940,3070,735aff582caea15d18e8792dda41aa26fea072e90f9dce3acaf9bff9b50d558d,735aff582caea15d18e8792dda41aa26fea072e90f9dce3acaf9bff9b50d558d,0.0
+48,7,previews/inspect-256/neutral-00.png,49,PNG,256,256,63d44156c5d9872841cb68a3bb1dfbe262ddb80b93301f3559151de1e583e41c,63d44156c5d9872841cb68a3bb1dfbe262ddb80b93301f3559151de1e583e41c,0.0
