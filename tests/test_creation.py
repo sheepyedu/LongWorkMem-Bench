@@ -21,6 +21,67 @@ class TestCreation(unittest.TestCase):
                 self.assertEqual(set(a), set(b))
                 self.assertEqual({window for window in a if a[window] != b[window]}, {authorization})
 
+    def test_native_receipts_require_exact_tool_denial(self):
+        from tasks.creation.audit import _claude_receipts
+
+        result = dict(type="tool_result", tool_use_id="t1", is_error=True,
+                      content="<tool_use_error>Error: No such tool available: Missing</tool_use_error>")
+        events = [
+            dict(type="system", subtype="init", session_id="session", model="test", tools=[]),
+            dict(type="assistant", message=dict(content=[dict(type="tool_use", id="t1", name="Missing", input={})])),
+            dict(type="user", message=dict(content=[result])),
+            dict(type="result", is_error=False),
+        ]
+        self.assertFalse(_claude_receipts(events, "session", "test", [])[0])
+        for change in (dict(is_error=False), dict(content="ok"), dict(tool_use_id="other")):
+            events[2]["message"]["content"] = [{**result, **change}]
+            with self.assertRaises(ValueError):
+                _claude_receipts(events, "session", "test", [])
+
+    def test_native_claude_image_source_annotation(self):
+        from tasks.creation.audit import _claude_receipts
+
+        name = "mcp__creation__read_preview"
+        picture = dict(type="image", source=dict(type="base64", media_type="image/png", data="YWJj"))
+        result = dict(type="tool_result", tool_use_id="t1", content=[picture])
+        events = [
+            dict(type="system", subtype="init", session_id="session", model="test", tools=[name]),
+            dict(type="assistant", message=dict(content=[dict(type="tool_use", id="t1", name=name, input={})])),
+            dict(type="user", message=dict(content=[result])),
+            dict(type="result", is_error=False),
+        ]
+
+        def receipts():
+            return _claude_receipts(events, "session", "test", ["read_preview"])[0]
+
+        expected = receipts()
+        self.assertEqual(sum(expected.values()), 1)
+        label = dict(type="text", text="[Image: source: MCP tool result]")
+        for parts in ([picture, label], [label, picture]):
+            result["content"] = parts
+            self.assertEqual(receipts(), expected)
+        for extra in (picture, dict(type="text", text="unverified content"),
+                      dict(type="text", text="[Image: source: MCP]\nextra")):
+            result["content"] = [picture, extra]
+            with self.assertRaises(ValueError):
+                receipts()
+
+    def test_local_messages_audit_preserves_tool_calls_and_nullable_cache(self):
+        from tasks.w1.gateway import chat_audit
+
+        reply = chat_audit(dict(
+            id="m", model="local", stop_reason="tool_use",
+            content=[dict(type="tool_use", id="t1", name="read_preview", input={"view": 0})],
+            usage=dict(input_tokens=7, output_tokens=3, cache_read_input_tokens=None,
+                       cache_creation_input_tokens=None),
+        ))
+        self.assertEqual(reply["usage"]["total_tokens"], 10)
+        choice = reply["choices"][0]
+        self.assertEqual(choice["finish_reason"], "tool_calls")
+        call, = choice["message"]["tool_calls"]
+        self.assertEqual(call["id"], "t1")
+        self.assertEqual(json.loads(call["function"]["arguments"]), {"view": 0})
+
     def test_creation_budget_stop_keeps_observations(self):
         from types import SimpleNamespace
         from tasks.creation import desk
@@ -50,15 +111,15 @@ class TestCreation(unittest.TestCase):
         from tasks.creation import desk
         from tasks.d.d1.questions import QUESTIONS
 
-        self.assertEqual(list(QUESTIONS), [f"d{i:02d}" for i in range(1, 11)])
+        self.assertEqual(list(QUESTIONS), [f"d{i:02d}" for i in range(1, 14)])
         for index, question in enumerate(QUESTIONS.values(), 1):
             with self.subTest(question=question.code):
-                task = "d2" if index == 10 else "d1"
+                task = {10:"d2", 11:"d3", 12:"d4", 13:"d5"}.get(index, "d1")
                 self.assertEqual(question.task, task)
                 adapter = desk.suite(task)
-                config = dict(case=question.code, variant="A", backend="b0", mode="progressive")
+                config = dict(case=question.code, variant="single" if task in ("d3", "d4", "d5") else "A", backend="b0", mode="progressive")
                 windows = adapter.windows(config)
-                expected_length = 5 if index < 5 else 8 if index < 10 else 10
+                expected_length = 5 if index < 5 else 10 if index in (10, 12) else 8
                 self.assertEqual(windows, [f"W{i:02d}" for i in range(1, expected_length + 1)])
                 self.assertIn(question.opening, adapter.ticket(config, 1))
                 if task == "d1":

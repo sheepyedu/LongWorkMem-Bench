@@ -155,8 +155,17 @@ def qemu_root(toolroot,destination):
     return args
 
 
-def parse_console(console,include_submission=False):
-    expected = {"clean","reachable","leak"} | ({"submission","interpreter"} if include_submission else set())
+def parse_console(console,include_submission=False,*,submission_timed_out=False):
+    if submission_timed_out and not include_submission:
+        raise ValueError("An LSan submission timeout requires a submission guest")
+    expected = {"clean","reachable","leak"}
+    expected_markers = ["C12-PRIVATE-PROCFS"]
+    if include_submission:
+        expected.add("interpreter")
+        if not submission_timed_out:
+            expected.add("submission")
+    if not submission_timed_out:
+        expected_markers.append("C12-END")
     values = {k:bytearray() for k in expected}
     codes = {}
     markers = []
@@ -173,7 +182,7 @@ def parse_console(console,include_submission=False):
             if key not in expected or key in codes:
                 raise ValueError("Invalid guest exit frame")
             codes[key]=int(number)
-    if markers!=["C12-PRIVATE-PROCFS","C12-END"] or set(codes)!=expected:
+    if markers!=expected_markers or set(codes)!=expected:
         raise ValueError("Incomplete guest boot or incomplete control bundle")
     logs = {k:v.decode(errors="replace") for k,v in values.items()}
     for key in ("clean","reachable","leak"):
@@ -221,20 +230,29 @@ def run(runtime,image,toolroot,kernel,out,add_submission=None):
         (bundle/"config.json").write_text(json.dumps(cfg))
         name = "c12-qemu-"+uuid4().hex
         runner = [runtime,"--cgroup-manager=disabled","--root",bundle/"state"]
+        completed = None
         with (out/"console.log").open("wb") as log:
             try:
-                r = subprocess.run([*runner,"run","--bundle",bundle,name],stdin=subprocess.DEVNULL,
-                                   stdout=log,stderr=subprocess.STDOUT,timeout=1200 if add_submission else 150,
-                                   env={"PATH":os.defpath,"LC_ALL":"C"})
+                completed = subprocess.run([*runner,"run","--bundle",bundle,name],stdin=subprocess.DEVNULL,
+                                           stdout=log,stderr=subprocess.STDOUT,timeout=1200 if add_submission else 150,
+                                           env={"PATH":os.defpath,"LC_ALL":"C"})
+            except subprocess.TimeoutExpired:
+                if not add_submission:
+                    raise
             finally:
                 subprocess.run([*runner,"delete","--force",name],capture_output=True,timeout=15)
-        if r.returncode:
-            raise RuntimeError(f"Emulator exited with status {r.returncode}; inspect {out/'console.log'}")
-        verdict = parse_console((out/"console.log").read_text(errors="replace"),bool(add_submission))
+        if completed is not None and completed.returncode:
+            raise RuntimeError(f"Emulator exited with status {completed.returncode}; inspect {out/'console.log'}")
+        submission_timed_out = completed is None
+        console = out/"console.log"
+        verdict = parse_console(console.read_text(errors="replace"),bool(add_submission),
+                                submission_timed_out=submission_timed_out)
         report = {"architecture":arch,"accelerator":"tcg","network_devices":0,"oci_uid":1000,
                   "kernel_sha256":digest(boot),"initramfs_sha256":digest(initrd),
-                  "qemu_sha256":digest(outer/"opt/qemu/qemu"),"console_sha256":digest(out/"console.log"),
+                  "qemu_sha256":digest(outer/"opt/qemu/qemu"),"console_sha256":digest(console),
                   "jobs":verdict}
+        if submission_timed_out:
+            report["submission_timed_out"] = True
         (out/"result.json").write_text(json.dumps(report,indent=2)+"\n")
         return report
 

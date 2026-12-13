@@ -24,6 +24,13 @@ class Check:
     passed: bool
     dimension: str
     evidence_ref: str = ""
+    credit: float | None = None
+    allocations: tuple[tuple[str, float], ...] = ()
+
+    @property
+    def awarded(self):
+        fraction = self.credit if self.credit is not None else float(self.passed)
+        return self.weight * fraction
 
 
 def ratio(num, den):
@@ -40,8 +47,9 @@ def checks_csv(run, checks):
             check.window, check.check_id, check.object_id, check.category,
             json.dumps(check.expected, ensure_ascii=False, sort_keys=True),
             json.dumps(check.actual, ensure_ascii=False, sort_keys=True),
-            check.weight, check.weight if check.passed else 0,
-            "pass" if check.passed else "fail", "" if check.passed else check.check_id,
+            check.weight, check.awarded,
+            "pass" if check.passed else "partial" if check.awarded > 0 else "fail",
+            "" if check.passed else check.check_id,
             check.evidence_ref,
         ))
     desk.write_text(run / "checks.csv", stream.getvalue())
@@ -57,7 +65,8 @@ def summarize(windows, checks):
         scored = [item for item in current if item.weight]
         clean += bool(scored) and all(item.passed for item in current)
         for item in scored:
-            dimensions[item.dimension] += item.weight if item.passed else 0
+            for name, share in item.allocations or ((item.dimension, item.weight),):
+                dimensions[name] += share * item.awarded / item.weight
     by_category = defaultdict(list)
     for item in checks:
         if item.weight:
@@ -103,7 +112,13 @@ def grade(run, manifest=None):
     unique = set()
     for item in checks:
         key = (item.window, item.check_id, item.object_id)
-        if key in unique or not isfinite(item.weight) or item.weight < 0 or type(item.passed) is not bool:
+        bad_credit = item.credit is not None and (
+            not isfinite(item.credit) or not 0 <= item.credit <= 1 or item.passed != (item.credit == 1)
+        )
+        if item.allocations and (any(value < 0 for _, value in item.allocations)
+                                 or not isclose(sum(v for _, v in item.allocations), item.weight)):
+            raise ValueError(f"Invalid dimension split {key}")
+        if key in unique or not isfinite(item.weight) or item.weight < 0 or type(item.passed) is not bool or bad_credit:
             raise ValueError(f"Malformed or duplicate rubric row {key}")
         unique.add(key)
     rubric_max = sum(item.weight for item in checks)

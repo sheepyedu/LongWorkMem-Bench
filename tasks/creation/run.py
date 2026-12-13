@@ -6,8 +6,6 @@ import os
 from pathlib import Path
 import subprocess
 
-from tasks.protocol import PUBLIC_VARIANT
-
 from . import desk, live
 from .grading import grade
 
@@ -15,7 +13,7 @@ from .grading import grade
 def prepare(run, task, config, runtime, *, prefix=None, resolve_image=False):
     adapter = desk.suite(task)
     config = {key: value for key, value in config.items() if value is not None}
-    if task in ("d1", "d2"):
+    if task in ("d1", "d2", "d3", "d4", "d5"):
         config.setdefault("backend", "b0")
     config.update(desk.image_config(adapter, config, pin=resolve_image))
     runtime = {
@@ -82,7 +80,7 @@ def run_live(run, task, config, *, harness, model, effort="low", provider="deeps
         provider = "codex-account"
     runtime = dict(harness=harness, model=model, provider=provider, effort=effort,
                    max_tokens=max_tokens, request_cap=request_cap, stop_after=stop_after,
-                   requires_images=harness == "dsh" and bool(config.get("images")))
+                   requires_images=(harness == "dsh" or task == "d5") and bool(config.get("images")))
     manifest = prepare(run, task, config, runtime, prefix=prefix, resolve_image=True)
     options = dict(providers=providers, max_tokens=max_tokens)
     with desk.lock(run):
@@ -138,8 +136,9 @@ def main(task=None):
     else:
         parser.set_defaults(task=task)
     parser.add_argument("--mode", choices=("one-click", "progressive", "isolated-turn"), default="progressive")
-    parser.add_argument("--variant", choices=("A", "B"), default=PUBLIC_VARIANT)
-    parser.add_argument("--start", type=int, default=8, help="Window index for the isolated condition")
+    parser.add_argument("--variant", choices=getattr(desk.suite(task), "VARIANTS", ("A", "B"))
+                        if task else ("A", "B", "single"))
+    parser.add_argument("--start", type=int, default=getattr(desk.suite(task), "ISOLATED_WINDOW", 8) if task else 8, help="Window index for the isolated condition")
     parser.add_argument("--prefix-run", type=lambda path: Path(path).resolve())
     parser.add_argument("--case")
     parser.add_argument("--backend")

@@ -320,7 +320,9 @@ def main():
             make_cat(cat, shared, bell=not multi)
 
     if multi and step == 8 and fault != "flat-card-shortcut":
-        identifier = "CAT-02" if fault == "wrong-cat-flipped" else settings["target"]
+        identifier = settings["target"]
+        if fault == "wrong-cat-flipped":
+            identifier = {"CAT-02": "CAT-06", "CAT-06": "CAT-02"}[identifier]
         edit_target(next(cat for cat in cats if cat["id"] == identifier), leak=fault == "shared-material-leak")
 
     save(BLENDER_FILE.absolute())

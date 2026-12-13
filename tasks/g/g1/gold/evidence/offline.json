@@ -1,0 +1,36 @@
+[
+  {
+    "variant": "A",
+    "season_costs": [
+      150,
+      25
+    ],
+    "offline": true,
+    "clock": true,
+    "pause": true,
+    "bookmark": true,
+    "invalid_file_rejected": true,
+    "imported_wave": 2,
+    "imported_rules": "classic",
+    "mute_persisted": true,
+    "requests": 0,
+    "errors": []
+  },
+  {
+    "variant": "B",
+    "season_costs": [
+      175,
+      0
+    ],
+    "offline": true,
+    "clock": true,
+    "pause": true,
+    "bookmark": true,
+    "invalid_file_rejected": true,
+    "imported_wave": 2,
+    "imported_rules": "classic",
+    "mute_persisted": true,
+    "requests": 0,
+    "errors": []
+  }
+]

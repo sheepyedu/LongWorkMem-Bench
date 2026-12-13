@@ -1,0 +1,7 @@
+case,mode,passed,checks,total
+core,one-click,5,5,100.0
+editor-bench,one-click,3,3,100.0
+fix-discovery,one-click,20,20,100.0
+fix-explicit,one-click,20,20,100.0
+syntax-pack,one-click,15,15,100.0
+syntax-pack,progressive,15,15,100.0

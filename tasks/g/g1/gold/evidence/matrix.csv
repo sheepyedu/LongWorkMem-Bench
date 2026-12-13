@@ -1,0 +1,11 @@
+case,mode,variant,docker_total,host_total,observed,possible,l1_engineering_boot,l2_rules_and_state_machine,l3_visual_ui_and_playability,scored,checks,identical_responses,docker_s,host_s
+campaign,progressive,A,100.0,100.0,100.0,100.0,15.0,55.0,30.0,30,178,True,200.22,108.91
+core,one-click,A,100.0,100.0,100.0,100.0,20.0,32.0,48.0,16,16,True,33.16,14.1
+endless,one-click,A,100.0,100.0,100.0,100.0,24.44448,57.77776,17.77776,17,17,True,38.43,15.14
+fix-discovery,one-click,A,100.0,100.0,100.0,100.0,8.62069,60.3448,31.03451,19,19,False,17.45,10.38
+fix-explicit,one-click,A,100.0,100.0,100.0,100.0,8.62069,60.3448,31.03451,19,19,False,21.62,10.56
+night-pool,one-click,A,100.0,100.0,100.0,100.0,9.83606,59.01639,31.14755,21,21,True,30.37,11.65
+night-pool,progressive,A,100.0,100.0,100.0,100.0,9.83606,59.01639,31.14755,21,73,True,101.46,40.85
+campaign,progressive,B,100.0,100.0,100.0,100.0,15.0,55.0,30.0,30,178,True,271.5,107.71
+campaign,isolated-turn,A,,,14.0,14.0,0,14.0,0,2,25,True,25.72,13.83
+campaign,isolated-turn,B,,,14.0,14.0,0,14.0,0,2,25,True,21.06,14.33

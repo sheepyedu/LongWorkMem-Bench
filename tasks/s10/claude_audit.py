@@ -210,7 +210,8 @@ def _audit(dest):
                     totals[k] += use[k]
                 elif n not in missing:
                     missing.append(n)
-            cached = use.get("prompt_tokens_details", {}).get("cached_tokens")
+            details = use.get("prompt_tokens_details")
+            cached = details.get("cached_tokens") if details is not None else None
             if cached is not None:
                 totals["cached_tokens"] += cached
             else:

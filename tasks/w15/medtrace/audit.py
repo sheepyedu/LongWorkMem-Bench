@@ -351,6 +351,8 @@ def replay_packet(run, gate):
 
 
 def audit(corpus, run, gate, include_container=True, output=None, review_semantics=False):
+    if isinstance(gate, Path):
+        gate = read_json(gate)
     metadata = read_json(run / "run.json")
     index = load(corpus)
     packet = replay_packet(run, gate)
@@ -386,7 +388,7 @@ def main():
     parser.add_argument("--output", type=Path)
     parser.add_argument("--review-semantics", action="store_true")
     args = parser.parse_args()
-    output = audit(args.corpus, args.run, read_json(args.gate), output=args.output,
+    output = audit(args.corpus, args.run, args.gate, output=args.output,
                    review_semantics=args.review_semantics)
     print(encode({
         "family": output["metadata"]["family"], "completed": bool(output["completed"]),
