@@ -23,6 +23,8 @@ python -m tasks.c5.run /absolute/path/to/run --model MODEL
 python -m tasks.c5.grade /absolute/path/to/run
 ```
 
+An optional [DeepSeek Harness adapter](../../plugins/dsh/) supports the same eight shifts and offline run comparisons.
+
 For a manual trial, use `python -m tasks.c5.desk init RUN`. Develop within the offline desk rooted at `RUN/work`. Each `python -m tasks.c5.desk seal RUN` freezes the active shift and opens the next. The eighth seal completes the run.
 
 ## Scoring and controls

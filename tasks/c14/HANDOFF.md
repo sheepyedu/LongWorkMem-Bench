@@ -6,6 +6,16 @@ The observations below describe the initial handoff. The final [case and rollout
 
 ## Original handoff bundle
 
+The historical snapshot is pinned at
+[`40c365d8a3d1854803bd02728de77f3325578369`](https://github.com/sheepyedu/LongWorkMem-Bench/tree/40c365d8a3d1854803bd02728de77f3325578369/rollout/c14).
+It records 10 passing unit tests, an unfinished R4 reference and two offline
+native fixtures with zero production requests. Its evidence index lists
+6,407 files and 179,629,773 uncompressed bytes. The original `SHA256SUMS`
+covers the index, test log and 13 bundle parts. The checksum file itself has
+SHA-256 `ef9dbf81d87a43800c738e9661bb5a21cc22ece4afc6f3be664043309ad0aed6`.
+Use those files together only for historical work. For the accepted 318-workload
+edition, follow the [sealed replay instructions](../../rollout/c14/README.md#reproduce-the-hardware-verifier-at-the-sealed-revision).
+
 The server's original `handoff.tar.xz` archive contained `case-release/` with all six staged releases, frozen artifacts, starter RTL, 297 compiled fixtures, their golden references and hashes. It also contains the distinct pre-diagnostics `case-calibration/` and its resumable reference control, both native offline fixture traces and the EDA evidence collected so far. Keep the restored files outside the participant seat. The public GitHub handoff is an author workspace, and a blind run mounts just the seat directories selected by `native.py`.
 
 ## Verified observations
