@@ -285,7 +285,22 @@ commands. Build the five dated submissions and generate their frozen cache
 with the reference writer before evaluating the final receipt.
 
     python -m tasks.c12.host.reference_stages CRUN VERIFIER_ROOT PRIVATE_CHECKPOINTS
-    python -m tasks.c12.host.grade_oci --help
+    python scripts/c12_host_grader.py FROZEN_SOURCE HOST_DEPS --help
+
+For a worker using a separate host dependency directory, install the pinned
+SymPy 1.13.1 and mpmath 1.3.0 there and run the launcher preflight before claiming
+a slot. Pass the frozen evaluator's positional arguments and options after
+those two directories. The launcher passes both import roots to the evaluator
+process and preserves its exit status. Use a host temporary directory
+traversable by the mapped OCI verifier UID (for example, `TMPDIR=/var/tmp` on the
+H20 workstation). The evaluator inputs, outputs and logs may stay in a private
+directory.
+
+If the native session has a valid final receipt and the grader fails to start,
+preserve the original attempt. Replay the original intake, egress and inventory
+with the same evaluator edition and seed. Keep the replay separate from the
+original attempt. A verifier startup failure before candidate code runs is an
+infrastructure failure and cannot be used as a score.
 
 The optional frontier memory control uses the same million-entry dense
 symbolic matrix for both libraries and checks 66 entries after construction.
