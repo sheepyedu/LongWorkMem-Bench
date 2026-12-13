@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from datetime import date, timedelta
 
+from scripts.s13_no_document_controls import hedged, submit
 from tasks.s13.vault import create, insert_doc, windows
 from tasks.s13.exchange import Book
 from tasks.s13.desk import Desk
@@ -66,6 +67,24 @@ class Protocol(unittest.TestCase):
 
     def setUp(self):
         self.desk = Desk(self.db, {2, 12, 19})
+
+    def test_hedge_is_one_opening_trade(self):
+        panel = dict(
+            window=1,
+            nav=1000,
+            tape=[dict(symbol=s, c=10) for s in ("EQ01", "EQ02", "ETF-MKT")],
+        )
+        orders = hedged(["EQ01", "EQ02"], panel)
+        self.assertEqual([o["qty"] for o in orders], [40, 40, 15])
+        self.assertEqual(orders[-1]["action"], "SHORT")
+        self.assertEqual(hedged(["EQ01", "EQ02"], dict(panel, window=2)), [])
+
+    def test_duplicate_receipt_and_mismatched_order(self):
+        desk = self.desk
+        submit(desk, 1, [], True)
+        self.assertEqual(desk.index, 1)
+        with self.assertRaisesRegex(ValueError, "Rejected filing"):
+            submit(desk, 1, [dict(action="SELL", symbol="EQ01", qty=1)], False)
 
     def test_information_cuts(self):
         d = self.desk
