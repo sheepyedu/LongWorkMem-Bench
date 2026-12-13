@@ -38,7 +38,9 @@ def recorded_inputs(root):
     rows = list(read_messages(root / "trace/actions.jsonl"))
     idx = 0
     manifest = json.loads((root / "manifest.json").read_text())
-    t = Town(interface=manifest.get("interface_revision", 1))
+    t = Town(
+        interface=manifest.get("interface_revision", 1), edition=manifest["edition"]
+    )
     for w in manifest["windows"]:
         t.start()
         week_rows = rows[idx : w["last_seq"]]

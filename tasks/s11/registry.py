@@ -3,7 +3,8 @@
 from collections import defaultdict
 from .world import PEOPLE, SITES, SEED, seeded
 
-EDITION = "grayhaven-vested-liens-5"
+LEGACY_EDITION = "grayhaven-vested-liens-5"
+EDITION = "grayhaven-vested-liens-6"
 INTERFACE = 2
 CASES = ("East-17", "West-17", "North-42", "Belfry-42")
 SEATS = ("Quay", "Reed", "Bell", "Lock", "Crown", "Lamp")
@@ -20,7 +21,14 @@ def clock(w):
     return d, (d - 1) // 7 + 1, (d - 1) % 7 + 1, "morning" if w % 2 else "evening"
 
 
-def make_sources(seed=SEED):
+def make_sources(seed=SEED, *, edition=EDITION):
+    if edition not in (LEGACY_EDITION, EDITION):
+        raise ValueError("Unknown Grayhaven edition")
+    # Numbering and page order have separate streams from legal content.
+    if edition == EDITION:
+        numbering = seeded(seed, "v6-numbering")
+        suffixes = iter(numbering.sample(range(100000, 1000000), 4096))
+        filings = seeded(seed, "v6-filings")
     rng = seeded(seed, "grayhaven-contested-authorities-4")
     docs = {}
     release = {}
@@ -29,6 +37,8 @@ def make_sources(seed=SEED):
 
     def ident(prefix):
         nonlocal serial
+        if edition == EDITION:
+            return f"{prefix}-{numbering.randrange(1000, 9999)}-{next(suffixes)}"
         serial += 1
         return f"{prefix}-{rng.randrange(1000, 9999)}-{serial:03}"
 
@@ -258,6 +268,82 @@ def make_sources(seed=SEED):
                 co_desk=sponsor,
             )
             issue(init, case, "patents", origin)
+            if edition == EDITION:
+                # Both branches have the same issue dates, patch shapes and depth.
+                # Authenticate the first deed before relying on any descendant.
+                stages = (d1, d2, d3)
+                ids = [
+                    sorted(
+                        (ident("deed") for _ in range(3)),
+                        key=lambda name: int(name.rsplit("-", 1)[1]),
+                    )
+                    for _ in range(2)
+                ]
+                defects = ["seal", "co_seal", "scope"]
+                if d1 < start:
+                    defects.append("term")
+                defect = filings.choice(defects)
+                for rival, branch in enumerate(ids):
+                    principal = (
+                        filings.choice([n for n in names if n != seq[0]])
+                        if rival
+                        else seq[0]
+                    )
+                    relief = (
+                        filings.sample(
+                            [n for n in names if n != principal], len(seq) - 1
+                        )
+                        if rival
+                        else seq[1:]
+                    )
+                    patches = (
+                        dict(principal=principal, interval=[early, length - 1]),
+                        dict(
+                            last=late, relief=relief, review_seat=filings.choice(SEATS)
+                        ),
+                        dict(
+                            remedy=filings.choice(CASES)
+                            + "/"
+                            + filings.choice(("common", "special")),
+                            predecessor=ancestor,
+                            surety=ident("escrow"),
+                        ),
+                    )
+                    for level, (day, rid, patch) in enumerate(
+                        zip(stages, branch, patches)
+                    ):
+                        attr = filings.choice(("form", "ward", "circuit"))
+                        row = dict(
+                            id=rid,
+                            ticket=key,
+                            parent=branch[level - 1] if level else root,
+                            scope={attr: header[attr]},
+                            term=[day, 42],
+                            patch=patch,
+                            co_desk=sponsor,
+                            co_seal=keys(day)[sponsor],
+                            **signed(day, case),
+                        )
+                        if rival and not level:
+                            if defect == "term":
+                                row["term"][1] = start - 1
+                            elif defect == "scope":
+                                choices = {
+                                    "ward": ("inner", "outer", "exchange"),
+                                    "form": ("original", "counterpart", "appeal"),
+                                    "circuit": CIRCUITS,
+                                }
+                                row["scope"][attr] = filings.choice(
+                                    [v for v in choices[attr] if v != header[attr]]
+                                )
+                            else:
+                                row[defect] = keys(day)[
+                                    filings.choice(
+                                        [c for c in CASES if c not in (case, sponsor)]
+                                    )
+                                ]
+                        issue(day, case, "deeds", row)
+                continue
             parent = root
 
             def instrument(
@@ -268,9 +354,11 @@ def make_sources(seed=SEED):
                     id=ident("deed"),
                     ticket=key,
                     parent=parent if parent_override is None else parent_override,
-                    scope=where
-                    if where is not None
-                    else {rng.choice(("form", "ward", "circuit")): None},
+                    scope=(
+                        where
+                        if where is not None
+                        else {rng.choice(("form", "ward", "circuit")): None}
+                    ),
                     term=[when, until],
                     patch=patch,
                     co_desk=sponsor,
@@ -381,9 +469,11 @@ def make_sources(seed=SEED):
                     statute=ref,
                     ticket=j["ticket"],
                     states=states,
-                    clock="title date"
-                    if (i + j["block"] + version) % 5 == 0
-                    else "hearing",
+                    clock=(
+                        "title date"
+                        if (i + j["block"] + version) % 5 == 0
+                        else "hearing"
+                    ),
                     term=[max(1, d - rng.randrange(3)), 42],
                     patch=patch,
                     **signed(d, case if version == 2 and i % 2 else co),
@@ -438,6 +528,62 @@ def make_sources(seed=SEED):
                 **signed(d, origin["case"]),
             ),
         )
+    if edition == EDITION:
+        # Competing orders carry a real die from the wrong desk. A clerk who
+        # accepts every seal will execute extra swaps or suppress live orders.
+        exchanges = [
+            (book["issued"], r)
+            for p, book in docs.items()
+            if "/exchanges/" in p
+            for r in book["entries"]
+        ]
+        for path, doc in docs.items():
+            kind = path.split("/")[1]
+            entries = doc.get("entries", [])
+            if kind in ("exchanges", "stays", "liens", "novations", "remedy-riders"):
+                original = filings.choice(entries)
+                desk = filings.choice([c for c in CASES if c != original["desk"]])
+                forged = dict(
+                    original,
+                    id=ident(original["id"].split("-")[0]),
+                    seal=keys(doc["issued"])[desk],
+                )
+                if kind == "stays":
+                    forged["suspend"] = filings.choice(
+                        [
+                            r["id"]
+                            for d, r in exchanges
+                            if d <= doc["issued"]
+                            and r["term"][1] >= original["term"][0]
+                            and r["id"] != original["suspend"]
+                        ]
+                    )
+                elif kind == "exchanges":
+                    labels = SEATS if original["register"] == "benches" else MOORINGS
+                    forged["exchange"] = [
+                        original["exchange"][0],
+                        filings.choice(
+                            [x for x in labels if x not in original["exchange"]]
+                        ),
+                    ]
+                elif kind == "liens":
+                    pairs = original["assignments"]
+                    forged["assignments"] = dict(
+                        open=pairs["passed"], held=pairs["open"], passed=pairs["held"]
+                    )
+                elif kind == "novations":
+                    forged["on_custody"] = (
+                        "held" if original["on_custody"] == "passed" else "passed"
+                    )
+                elif kind == "remedy-riders":
+                    forged["ruling"] = [filings.choice(ACTIONS), filings.choice(SITES)]
+                entries.append(forged)
+            elif kind == "beneficiary-riders":
+                row = filings.choice(entries)
+                row["seal"] = keys(doc["issued"])[
+                    filings.choice([c for c in CASES if c != row["desk"]])
+                ]
+            numbering.shuffle(entries)
     return docs, release, jobs
 
 

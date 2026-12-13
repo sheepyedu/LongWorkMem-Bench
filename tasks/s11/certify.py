@@ -5,6 +5,7 @@ from itertools import combinations
 from .controls import play, Reader
 from .game import Town
 from .world import SEED
+from .registry import EDITION
 from .run import digest
 from .law import Law
 
@@ -311,6 +312,7 @@ def certify():
     _, idle, _ = play(policy="idle")
     assert greedy["total"] < 100 and idle["total"] == 0
     return dict(
+        edition=EDITION,
         public_full_score_certificates=witnesses,
         greedy_with_exact_authorities=greedy["scores"],
         idle=0,
