@@ -166,6 +166,13 @@ def capture(source, target, stage):
             out.parent.mkdir(parents=True,exist_ok=True)
             out.write_bytes(data)
         write_json(dest/"manifest.json",manifest(stage))
+        # The clean build reads this mounted tree as an unprivileged user.
+        for directory, _, files in os.walk(dest):
+            folder = Path(directory)
+            folder.chmod(0o755)
+            for filename in files:
+                member = folder / filename
+                member.chmod(0o644 | (member.stat().st_mode & 0o111))
         digest=tree_digest(dest)
         dest.rename(target)
     return digest
