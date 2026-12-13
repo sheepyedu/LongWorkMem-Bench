@@ -6,7 +6,7 @@ from pathlib import Path
 from threading import RLock
 
 from .contract import CHANNELS, TOOLS_PUBLIC, Invalid, validate
-from .engine import Factory
+from .engine import Factory, SETTLEMENT_VERSION
 from .scenario import (
     DURATIONS, ECN, EDITION, MAX_WEAR, PCN, PM_HOURS, POOLS, PRODUCTS, QUEUE, STEPS,
     active_rules, coordinates, deadline, digest, notice_units, wire,
@@ -20,8 +20,8 @@ def unique(values, label):
 
 
 class Desk:
-    def __init__(self, instance, vault, journal=None):
-        self.factory = Factory(instance)
+    def __init__(self, instance, vault, journal=None, *, settlement_version=SETTLEMENT_VERSION):
+        self.factory = Factory(instance, settlement_version=settlement_version)
         self.vault = vault
         self.journal = Path(journal) if journal else None
         self.window = 0
@@ -51,7 +51,10 @@ class Desk:
             if self.phase == "W_DEBRIEF":
                 self.reviews[self.sprint] = self._debrief(self.sprint)
             panel = self.status()
-            self._record({"type": "handover", "window": self.window, "result_sha256": digest(panel)})
+            event = {"type": "handover", "window": self.window, "result_sha256": digest(panel)}
+            if self.factory.settlement_version >= 2:
+                event["settlement_version"] = self.factory.settlement_version
+            self._record(event)
             return panel
 
     @property
@@ -267,6 +270,8 @@ class Desk:
                    "demand_lots": self.factory.instance.demand(self.sprint),
                    "qualified_on_time_lots": {p: self.factory.shipped_ontime[(self.sprint, p)]
                                                for p in self.factory.instance.demand(self.sprint)}}
+        if self.factory.settlement_version >= 2:
+            payload["settlement_version"] = self.factory.settlement_version
         receipt = {**payload, "sha256": digest(payload), "sealed": True}
         self.sealed = True
         self.receipts[window_id] = receipt
