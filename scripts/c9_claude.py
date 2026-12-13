@@ -6,6 +6,7 @@ import json
 import os
 from contextlib import contextmanager
 from datetime import datetime, timezone
+from functools import partial
 from pathlib import Path
 import shutil
 import socket
@@ -126,7 +127,13 @@ def shell_bridge(path, session):
             thread.join()
 
 
-def run(edition, destination, *, compact_window=None, max_output_tokens=None):
+def check_provider_model(model, reply):
+    if reply.get("model") != model:
+        raise ValueError("The upstream response model differs from the configured model")
+
+
+def run(edition, destination, *, model=MODEL, upstream_url=None,
+        compact_window=None, compact_percent=None, max_output_tokens=None):
     from tasks.c9.host.qualification import verify_certificate
     from tasks.c9.host.session import Session
     from tasks.c9.host.native_run import SYSTEM
@@ -136,15 +143,24 @@ def run(edition, destination, *, compact_window=None, max_output_tokens=None):
     from tasks.c9.host.grade_release import grade
     from tasks.c9.host.improvement import publish_verified
 
+    if upstream_url is None and model != MODEL:
+        raise ValueError("An alternate model requires an upstream URL")
+    key = os.environ.get("C9_API_KEY" if upstream_url else "ARK_API_KEY")
+    if upstream_url and not key:
+        raise ValueError("Set C9_API_KEY for the configured upstream")
     material = edition / "desk/materials"
     acceptance = edition / "serial-windowed-plan/acceptance.json"
     cert = verify_certificate(acceptance, material)
     sid = str(uuid.uuid4())
     cli = subprocess.check_output(["claude", "--version"], text=True).strip()
-    meta = {"model": MODEL, "harness": cli, "session": sid, "mode": "A", "started": now(),
+    meta = {"model": model, "harness": cli, "session": sid, "mode": "A", "started": now(),
             "certificate_sha": file_sha(acceptance), "tool": TOOL, "turns": [], "status": "running"}
     if compact_window is not None or max_output_tokens is not None:
         meta["context_settings"] = {"compact_window": compact_window, "max_output_tokens": max_output_tokens}
+    if compact_window is not None:
+        meta["compact_window"] = compact_window
+    if compact_percent is not None:
+        meta["compact_percent"] = compact_percent
     with Session(destination, material, cert["desk_image"]) as session, tempfile.TemporaryDirectory(prefix="c9cc-", dir="/tmp") as home:
         client = Path(home)
         (client / "desk").mkdir()
@@ -153,9 +169,11 @@ def run(edition, destination, *, compact_window=None, max_output_tokens=None):
                     "args": [str(Path(__file__).resolve()), "--serve", str(sock)]}}}
         dump(destination / "manifest.json", meta)
         try:
-            key = os.environ.get("ARK_API_KEY")
-            with shell_bridge(sock, session), Gateway(key or "local-transport", destination, model=MODEL, url=URL,
-                          allowed={TOOL}, timeout=600, private_markers=(str(acceptance), str(edition / "frozen/tasks/c9/host"))) as gw:
+            with shell_bridge(sock, session), Gateway(
+                key or "local-transport", destination, model=model, url=upstream_url or URL,
+                allowed={TOOL}, timeout=600, inspect_reply=partial(check_provider_model, model),
+                private_markers=(str(acceptance), str(edition / "frozen/tasks/c9/host")),
+            ) as gw:
                 if not key:
                     gw.opener = ArkTransport()
                 for stage in range(1, 6):
@@ -168,7 +186,7 @@ def run(edition, destination, *, compact_window=None, max_output_tokens=None):
                     print(f"{now()} stage {stage} started", flush=True)
                     calls = run_claude(destination, stage, gw, sid, prompt, client, config=config,
                                        context=SYSTEM, allowed={TOOL}, first_session=stage == 1,
-                                       compact_window=compact_window, max_output_tokens=max_output_tokens)
+                                       compact_window=compact_window, compact_percent=compact_percent, max_output_tokens=max_output_tokens)
                     desk = Desk(session.state_db)
                     try:
                         sealed = desk.status()["sealed"]
@@ -209,8 +227,12 @@ if __name__ == "__main__":
         parser = argparse.ArgumentParser()
         parser.add_argument("edition", type=Path)
         parser.add_argument("destination", type=Path)
-        parser.add_argument("--compact-window", type=int, help="Native Claude Code compaction window in tokens")
+        parser.add_argument("--model", default=MODEL)
+        parser.add_argument("--upstream-url", help="Chat Completions URL using C9_API_KEY")
+        parser.add_argument("--compact-window", type=int)
+        parser.add_argument("--compact-percent", type=int)
         parser.add_argument("--max-output-tokens", type=int, help="Native Claude Code output allowance per request")
         options = parser.parse_args()
-        run(options.edition.resolve(), options.destination.resolve(), compact_window=options.compact_window,
-            max_output_tokens=options.max_output_tokens)
+        run(options.edition.resolve(), options.destination.resolve(), model=options.model,
+            upstream_url=options.upstream_url, compact_window=options.compact_window,
+            compact_percent=options.compact_percent, max_output_tokens=options.max_output_tokens)
