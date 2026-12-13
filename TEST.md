@@ -4,6 +4,27 @@
 
 Use a full checkout with directory links enabled. Run `python -m scripts.task_catalog --check` and `python -m unittest tests.test_task_catalog` from the repository root. These checks validate [category guides](benchmark/), task coverage and source paths offline. Use the selected release guide for its own controls and runtime requirements.
 
+## S1 version switch
+
+The default [S1v2 3.4](tasks/s1v2/) native task has 48 windows. Its formal
+multi-model calibration is pending. Run from a full checkout. The public
+protocol job includes the default runner, version rejection and historical
+native replay checks in `tests.test_codex_bench`. For the complete release
+regression, run these additional offline checks with Python 3.12.
+
+```sh
+python -m unittest tests.test_s1v2_release tests.test_codex_bench tests.test_task_catalog
+python -m unittest discover -s tasks/s1v2/tests -t . -v
+docker build -f tasks/s1v2/Dockerfile -t longworkmem-s1v2:en-v3 .
+S1V2_TEST_DOCKER=1 python -m unittest tasks.s1v2.tests.test_runner.DockerTests
+docker build -f tasks/s1/Circuit.Dockerfile -t longworkmem-circuit:en-v1 .
+S1_TEST_DOCKER=1 python -m unittest discover -s tasks/s1/tests -t . -v
+```
+
+Check the skip summary. The native wire tests require a Codex executable
+and use local fixtures. The Docker tests use a public reference strategy.
+None of these checks requires a paid model run.
+
 ## G1, G2, D1 and D2
 
 On PAI DockerBoard, check option parsing with `python -m unittest tests.test_variance_docker`.

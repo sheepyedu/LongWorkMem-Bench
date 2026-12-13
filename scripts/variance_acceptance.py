@@ -106,6 +106,8 @@ def verify(root, row):
           and state.get("revision") == row["revision"]
           and saved.get("total", saved.get("score")) == row["score"], "unmatched attempt")
     if task == "s1":
+        check(not (run / "manifest.json").exists() and "scoring" not in saved,
+              "expected a historical S1 Qwen slot")
         (path,) = run.glob("*/manifest.json")
     else:
         path = run / "manifest.json"

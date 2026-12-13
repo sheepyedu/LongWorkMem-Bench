@@ -28,7 +28,7 @@ python -m scripts.task_catalog --show S15
 python -m scripts.task_catalog --show C11
 ```
 
-1. Open the selected guide and check its dependencies, runtime, image tags and admission tests. For example, [S1](tasks/s1/) uses an isolated equipment desk, while [C7](tasks/c7/) requires native CPU calibration.
+1. Open the selected guide and check its dependencies, runtime, image tags and admission tests. For example, [S1](tasks/s1v2/) uses an isolated equipment desk, while [C7](tasks/c7/) requires native CPU calibration.
 2. Run the task's offline controls and [regression tests](TEST.md) before starting a model session. Use the working directory specified in the guide. Default to the repository root when none is given.
 3. Give each run a fresh output directory. Record the Git commit, image identity, task edition, scoring version and seed. Keep model credentials on the host and expose only the specified participant workspace.
 4. Use the [rollout index](rollout/) to find archived scores and replay procedures. Match the original manifest when reproducing a score. Record any new scoring pass separately.
@@ -44,6 +44,12 @@ python -m scripts.task_catalog --show C11
 | [rollout/](rollout/) · [docs/results/](docs/results/) | Published evidence, diagnostics and replay instructions |
 | [docs/](docs/) | [Variance batches](docs/operations/variance-batch.md), deadlines and recovery |
 | [docs/design/](docs/design/) · [docs/work-task-design.md](docs/work-task-design.md) | Design proposals and authoring guidance |
+
+## S1 release and replay
+
+**S1 now defaults to [S1v2 3.4](tasks/s1v2/), pending formal multi-model calibration.** The 48-window desk comes from [#41](https://github.com/sheepyedu/LongWorkMem-Bench/pull/41). It requires four native Codex tools. Run it separately from the [Qwen variance batch](docs/operations/variance-batch.md). The [earlier 80-window edition](tasks/s1/) remains available for historical replay. Keep results from the two protocols separate.
+
+Use `python -m scripts.task_catalog --show S1` to inspect the current release. Replay either native edition with `python -m tasks.codex_bench s1 RUN --replay`, replacing `RUN` with a recorded run directory.
 
 ## Authoring and scoring
 
