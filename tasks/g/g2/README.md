@@ -35,6 +35,16 @@ The first command uses the current desktop display. The preview creates its own 
 
 ## Acceptance and runtime
 
+Run the window lifetime regression inside the display image from the repository root.
+
+    docker run --rm --network none --read-only --tmpfs /tmp:rw,nosuid,size=120m \
+      -v "$PWD:/repo:ro" -w /repo --entrypoint /usr/bin/python3 \
+      lwm-g2-native-display:1 -B -m unittest tasks.g.g2.tests.test_display
+
+The test destroys one of two mapped windows after querying the X11 window tree.
+The remaining window must still accept input. When both have disappeared, the
+test requires failure. The native inspection deadlines and scoring rules stay fixed.
+
 The host uses Python 3.11 or newer and Pillow for framebuffer analysis. The shared creation registry also imports NumPy. These versions were tested with Python 3.11.11. Use fresh per-run POSIX directories.
 
     python -m pip install 'Pillow==11.1.0' 'numpy==1.26.4'

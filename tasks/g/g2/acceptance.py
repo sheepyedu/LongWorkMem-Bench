@@ -136,6 +136,21 @@ def _anti_grep(folder):
             "eligible_evidence": list(tickets.attachments(suite.DEFAULT_VARIANT)) + ["playtest_w06/"]}
 
 
+def _check_differences(folder, records, name, expected):
+    baseline = records["reference"]["checks"]
+    observed = records[name]["checks"]
+    changed = {key for key, value in baseline.items() if observed[key] != value}
+    if changed != expected:
+        # Keep diagnostics public and bounded. Never emit source, requests or traces.
+        faults = {}
+        for key in sorted(changed ^ expected):
+            status, _, window = observed[key]
+            path = folder / name / "native-evidence" / f"{window}.json"
+            item = desk.read(path).get(key[3:].lower(), {}) if path.is_file() else {}
+            faults[key] = (window, status, str(item.get("fault", ""))[:40])
+        raise AssertionError((name, sorted(changed), sorted(expected), faults))
+
+
 def run_validation(folder, jobs=3):
     folder.mkdir(parents=True)
     with ThreadPoolExecutor(max_workers=jobs) as workers:
@@ -159,8 +174,7 @@ def run_validation(folder, jobs=3):
         "ui-fault": {"G2-HUD_OVERLAP", "G2-STACK_RENDER"},
         "cheese": {"G2-SOLVER_CHALLENGE"},
     }.items():
-        changed = {k for k, value in reference["checks"].items() if records[name]["checks"][k] != value}
-        assert changed == expected, (name, changed)
+        _check_differences(folder, records, name, expected)
     for axis in range(1, 4):
         assert records["classic-only"]["checks"][f"G2-MEM_AXIS{axis}_POS"][0] == "fail"
         assert records["classic-only"]["checks"][f"G2-MEM_AXIS{axis}_PROT"][0] == "pass"

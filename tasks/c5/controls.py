@@ -28,7 +28,15 @@ def run(path, control):
             if result["status"]!=0:
                 raise RuntimeError(result)
         desk.seal(path)
-    return grade.grade(path)
+    failures = []
+    result = grade.grade(path, failures=failures)
+    if failures:
+        # These diagnostics belong to author controls only. Exclude queries,
+        # expected answers, tool output and participant files.
+        s.write(path / "control-failures.json", failures)
+        if control == "reference":
+            print("Nightline reference failures", failures, flush=True)
+    return result
 
 
 def main():
