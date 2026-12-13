@@ -191,10 +191,13 @@ class Runtime:
         self.docker=docker
 
     def validate(self,source):
+        source=Path(source).resolve()
         cp=subprocess.run([str(self.tools/"forge-ast"),str(source)],capture_output=True,text=True,timeout=20)
         if cp.returncode:
             exception=ComplianceError if "restricted" in cp.stderr or "mutable package-level" in cp.stderr else InvalidSubmission
-            raise exception(cp.stderr.strip()[-2500:])
+            # Report locations relative to the submitted tree. The capture lives on the host.
+            diagnostic=cp.stderr.replace(str(source)+os.sep,"")
+            raise exception(diagnostic.strip()[-2500:])
 
     def build(self,source,destination,*,legacy=False,race=False):
         self.validate(source)

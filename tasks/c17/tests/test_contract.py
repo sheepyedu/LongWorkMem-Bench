@@ -1,17 +1,33 @@
 import json
 from pathlib import Path
+from subprocess import CompletedProcess
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from tasks.c13.host.provider_relay import checked_chunks
 from tasks.c17.host.desk import Desk
 from tasks.c17.host.elle import Elle,ElleResult,encode,transaction_history
 from tasks.c17.host.native import check_reply,guard
-from tasks.c17.host.runtime import ComplianceError,InvalidSubmission,capture,populate
+from tasks.c17.host.runtime import ComplianceError,InvalidSubmission,Runtime,capture,populate
 
 
 class PublicContract(unittest.TestCase):
+    def test_validator_reports_candidate_relative_source_locations(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            source = root / "ledger" / "captures" / "candidate"
+            runtime = Runtime(root / "tools", cpus=(0,))
+            for detail, expected in (("expected declaration", InvalidSubmission),
+                                     ("restricted import", ComplianceError)):
+                with self.subTest(detail=detail):
+                    public = f"node/node.go:14:2: {detail}"
+                    result = CompletedProcess([], 2, "", f"{source}/{public}\n")
+                    with patch("tasks.c17.host.runtime.subprocess.run", return_value=result):
+                        with self.assertRaises(expected) as failed:
+                            runtime.validate(source)
+                    self.assertEqual(str(failed.exception), public)
+
     def test_equivalent_module_and_manifest_format_is_accepted(self):
         with TemporaryDirectory() as temporary:
             root=Path(temporary)
