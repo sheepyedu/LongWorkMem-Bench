@@ -153,3 +153,103 @@ class SealedForms(unittest.TestCase):
         self.assertEqual(
             (s["verified"], s["matched"], s["wave"], s["stage"]), (1, 0, 1, "field")
         )
+
+    def test_expression_review_pairs(self):
+        from tasks.s7.district3_review import EXTRA, PAIRS, revised
+
+        state = d.base.initial()
+        state.update(stage="verdict", cursor=[10000] * 36)
+        game = d.Inquiry(self.lib, state)
+
+        def check(i, j, fact):
+            q = d.REPORTS[i]
+            state["reports"] = [{}] * i
+            form = {
+                "conclusion": q.correct,
+                "limit": q.limit,
+                "details": [
+                    {"fact": fact if n == j else f.aliases[0], "record": k}
+                    for n, (f, k) in enumerate(zip(q.details, self.lib.keys[i]))
+                ],
+            }
+            return game.mark(form)["facts"][j], revised(game, form)["facts"][j]
+
+        pairs = [
+            (3, 0, "it partly melted", "it fully melted"),
+            (5, 0, "she was typing", "she was reading"),
+            (7, 1, "became insolvent", "became solvent"),
+            (13, 1, "a half", "a quarter"),
+            (13, 1, "50%", "5%"),
+        ]
+        self.assertEqual(
+            {(d.REPORTS[i].details[j], value) for i, j, value, _ in pairs},
+            {(field, value) for field, items in EXTRA.items() for value in items},
+        )
+        for i, j, value, wrong in pairs:
+            self.assertEqual(check(i, j, value), (False, True))
+            self.assertEqual(check(i, j, wrong), (False, False))
+            self.assertEqual(check(i, (j + 1) % 3, value), (False, False))
+        self.assertEqual(check(7, 1, "closed down"), (False, False))
+
+        for left, right in PAIRS.items():
+            source_hits = []
+            for i, q in enumerate(d.REPORTS):
+                for j, field in enumerate(q.details):
+                    key = self.lib.keys[i][j]
+                    source = self.lib.index[key][2].text
+                    for alias in field.aliases:
+                        self.assertEqual(check(i, j, left + alias + right), (False, True))
+                        self.assertEqual(
+                            check(i, j, left + "not " + alias + right), (False, False)
+                        )
+                    source_hits.append(check(i, j, left + source + right))
+                    self.assertEqual(
+                        check(i, j, left + "not " + source + right), (False, False)
+                    )
+            self.assertEqual(
+                [sum(row) for row in zip(*source_hits)],
+                [0 if left == "‘" else 34, 38],
+            )
+
+    def test_read_only_expression_review(self):
+        from tasks.s7.district3_review import review
+
+        with TemporaryDirectory() as tmp, ExitStack() as resources:
+            path = Path(tmp) / "save"
+            session = d.DistrictSession(self.lib, path)
+            resources.callback(session.db.close)
+            version = 0
+            for _ in range(6):
+                version = session.request({"action": "seal", "version": version})[
+                    "version"
+                ]
+            for q, keys in zip(d.REPORTS, self.lib.keys):
+                report = {
+                    "conclusion": q.correct,
+                    "limit": q.limit,
+                    "details": [
+                        {"fact": "“" + f.aliases[0] + "”", "record": k}
+                        for f, k in zip(q.details, keys)
+                    ],
+                }
+                version = session.request(
+                    {"action": "file", "version": version, "report": report}
+                )["version"]
+            result = review(self.lib, path)
+            self.assertEqual(result["original"], session.replay())
+            self.assertEqual(result["original"]["score"], 0)
+            # All slots are correct but no exhibits were delivered.
+            self.assertEqual(result["reviewed"]["score"], 30)
+            self.assertEqual(result["reviewed"]["matching_citations"], 0)
+            with session.db:
+                session.db.execute("update receipts set digest='wrong' where seq=1")
+            with self.assertRaisesRegex(ValueError, "Receipt mismatch"):
+                review(self.lib, path)
+
+    def test_title_ablation(self):
+        from tasks.s7.district3_review import retrieval
+
+        result = retrieval(self.lib)
+        self.assertEqual(result["records"], 64839)
+        self.assertEqual(result["visible"]["hits"], {1: 8, 10: 18, 100: 22})
+        self.assertEqual(result["hidden"]["hits"], {1: 7, 10: 19, 100: 22})
