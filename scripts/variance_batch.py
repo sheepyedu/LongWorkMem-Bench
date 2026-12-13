@@ -13,6 +13,8 @@ import subprocess
 import sys
 import time
 
+from scripts.benchmark_deadline import run_with_wall_timeout
+
 TASKS = ("w1", "w4", "c1", "c2", "s1", "s4", "s5", "c3", "s6", "w2", "w5", "w6", "s7")
 TURNS = dict(zip(TASKS, (9, 12, 7, 10, 80, 40, 38, 10, 100, 10, 12, 12, 7)))
 COMPACT_WINDOW = 200_000
@@ -182,7 +184,9 @@ def read_job(root, task, repeat):
                 score=score if status == "scored" else None,
                 turns=turns, plannedTurns=TURNS[task],
                 compactWindow=state.get("compactWindow"), revision=state.get("revision"),
-                start=state.get("start"), end=state.get("end"))
+                start=state.get("start"), end=state.get("end"),
+                **({"failureKind": state["failureKind"], "error": state["error"]}
+                   if "failureKind" in state else {}))
 
 
 def report(root):
@@ -214,7 +218,7 @@ def window_failure(dest):
             and "tokens for the completion" in tail)
 
 
-def supervise(root, retry_setup=False, recover_window=False, handoff=False, append_c3=False):
+def supervise(root, retry_setup=False, recover_window=False, handoff=False, append_c3=False, max_run_seconds=None):
     root.mkdir(parents=True, exist_ok=True, mode=0o700)
     if handoff and not recover_window:
         raise ValueError("Live handoff requires window recovery")
@@ -289,7 +293,8 @@ def supervise(root, retry_setup=False, recover_window=False, handoff=False, appe
                 state_path = dest.with_suffix(".json")
                 previous = read(state_path, {})
             if retry_setup:
-                if previous.get("status") != "failed" or next(dest.rglob("api-*.json"), None):
+                if (previous.get("status") != "failed" or previous.get("failureKind") == "timeout"
+                        or next(dest.rglob("api-*.json"), None)):
                     return
                 archive = root / "setup-failures" / task / f"{repeat:02}" / str(time.time_ns())
                 archive.mkdir(parents=True)
@@ -305,12 +310,20 @@ def supervise(root, retry_setup=False, recover_window=False, handoff=False, appe
             metadata = dict(start=started, revision=revision, compactWindow=COMPACT_WINDOW)
             save(state_path, dict(status="running", **metadata))
             with dest.with_suffix(".log").open("x") as log:
-                run_result = subprocess.run(
-                    [sys.executable, "-u", "-m", "scripts.variance_batch",
-                     "one", str(dest), "--task", task], stdout=log, stderr=subprocess.STDOUT
-                )
-            save(state_path, dict(status="scored" if run_result.returncode == 0 else "failed",
-                                  end=stamp(), exit=run_result.returncode, **metadata))
+                command = [sys.executable, "-u", "-m", "scripts.variance_batch",
+                           "one", str(dest), "--task", task]
+                if max_run_seconds is None:
+                    code = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT).returncode
+                    reason = None
+                else:
+                    code, reason = run_with_wall_timeout(command, maximum_seconds=max_run_seconds,
+                                                         stdout=log, stderr=subprocess.STDOUT)
+            state = dict(status="scored" if code == 0 and reason is None else "failed",
+                         end=stamp(), exit=code, **metadata)
+            if reason:
+                state.update(failureKind="timeout", error=f"BENCHMARK_TIMEOUT {reason}",
+                             maximumSeconds=max_run_seconds)
+            save(state_path, state)
 
         with ThreadPoolExecutor(max_workers=8) as pool:
             pending = [pool.submit(run, job) for job in work]
@@ -333,9 +346,12 @@ if __name__ == "__main__":
                       help="Wait for the current supervisor, retain completed slots and retry window failures in fresh directories")
     mode.add_argument("--append-c3", action="store_true", help="Append sixteen C3 slots after the existing batch releases its workers")
     parser.add_argument("--handoff", action="store_true", help="Reserve worker slots for active jobs from a drained six-task predecessor")
+    parser.add_argument("--max-run-seconds", type=int, help="Optional wall-clock limit per execution")
     args = parser.parse_args()
+    if args.max_run_seconds is not None and (args.command != "run" or args.max_run_seconds <= 0):
+        parser.error("--max-run-seconds requires the run command and a positive integer")
     if args.command == "run":
-        supervise(args.path.resolve(), args.retry_setup_failures, args.recover_window, args.handoff, args.append_c3)
+        supervise(args.path.resolve(), args.retry_setup_failures, args.recover_window, args.handoff, args.append_c3, max_run_seconds=args.max_run_seconds)
     elif args.command == "one":
         from scripts.queue_extension import before_session
         before_session(args.task, args.path.resolve())
