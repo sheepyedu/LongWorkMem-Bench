@@ -17,3 +17,7 @@ python -m unittest discover -s tasks/s1/tests -t . -v
 ```
 
 The native Codex entry point is `python -m tasks.codex_bench s1 RUN`. Use `--replay` on the same directory to verify its recorded run.
+
+## Offline handover controls
+
+Run `python -m tasks.s1.handoff_control --trials 30 > /tmp/s1-transfers.json` for the English 17217/A ledger, score version 3 and parser 5. The [transfer comparison](../../rollout/s1/transfers.md) reports the two halves separately and includes a frozen comparison with draft #41. The diagnostic resets a scripted reader between windows. The released circuit, player instructions and replay contracts stay unchanged.
