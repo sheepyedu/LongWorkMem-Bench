@@ -13,6 +13,7 @@ from .layout import RuleError, check, qty
 from .rules import (BATTERY_RATE, BLOCKS, BUILD_BP, EMERGENCY_BP, ENEMIES, FLUIDS, GENERATORS,
                     ITEMS, SCALE, TURRETS, LEGACY_VERSION, VERSION, WAVES, digest, quadrant, unit, wire)
 from .scenario import sector_layout
+from .rules import SURVEY_ARCHIVE, SURVEY_PANEL, SURVEY_MEMORY, SURVEY_EDITIONS
 
 PHASES=("W_BUILD","W_MID","W_DEBRIEF")
 TERRAIN={"cliff":"#","water":"~","spawn_N":"N","spawn_C":"C","spawn_E":"E"}
@@ -61,9 +62,11 @@ def ammunition_readback(world):
 
 class Desk:
     def __init__(self,case,codex_path,journal=None, *, edition=VERSION):
-        if edition not in (VERSION, LEGACY_VERSION):
+        if edition not in (VERSION, LEGACY_VERSION, *SURVEY_EDITIONS):
             raise ValueError("Unsupported Iron Bastion edition")
         self.edition = edition
+        self.current_map = edition in (SURVEY_PANEL, SURVEY_MEMORY)
+        self.current_records = edition in (SURVEY_ARCHIVE, SURVEY_MEMORY)
         self.world=World(case, legacy_cover=edition == LEGACY_VERSION)
         self.codex=codex.Codex(Path(codex_path),case)
         self.journal=Path(journal) if journal is not None else None
@@ -99,11 +102,20 @@ class Desk:
             self.append(row)
             return result
 
+    def show_coordinates(self, ore):
+        return ore.available_wave <= self.world.wave and (
+            not self.current_map or ore.available_wave == self.world.wave
+        )
+
     def status(self):
         w=self.world
         recent=w.waves[-1] if w.waves else None
         mine_rows=[deposit_row(o,recent["by_deposit"].get(o.id,0) if recent else 0)
                    for o in w.layout.deposits.values() if o.available_wave<=w.wave]
+        if self.current_map:
+            for row in mine_rows:
+                if row["surveyed_wave"] != w.wave:
+                    del row["cells"]
         stock={k:unit(qty(w.core.stock,k)) for k in ITEMS}
         result={"window":self.window,"wave":w.wave,"phase":self.phase,"edition":self.edition,
                 "goal":"Defend the core through the campaign and sustain mining, production, power and ammunition.",
@@ -114,10 +126,16 @@ class Desk:
                 "route_status":{"active":len(w.valid_routes),"installed":len(w.layout.routes)},
                 "open_breakers":sorted(w.layout.open_breakers),
                 "notes_pages":sorted(self.pagebook),"locked":w.dead}
+        if self.edition in SURVEY_EDITIONS:
+            result["survey_access"] = {
+                "map_coordinates": "release wave only" if self.current_map else "all released",
+                "survey_archive": "release wave only" if self.current_records else "all released",
+                "settled_reports": "current debrief only" if self.current_records else "all settled",
+            }
         if self.phase=="W_BUILD":
             result["remaining_bp"]=(BUILD_BP-w.costs.bp)/4
             result["operation"]="Inspect the relevant sectors and stage any necessary construction or rewiring before sealing."
-            if recent:
+            if recent and not self.current_records:
                 result["last_wave"]=self.overview(recent)
         elif self.phase=="W_MID":
             result["remaining_emergency_bp"]=(EMERGENCY_BP-w.emergency.bp)/4
@@ -183,7 +201,7 @@ class Desk:
             payload={"sector":sector}
             if "terrain" in layers:
                 terrain={p:TERRAIN[key] for p,key in w.layout.terrain.items()}
-                visible=[o for o in w.layout.deposits.values() if o.available_wave<=w.wave
+                visible=[o for o in w.layout.deposits.values() if self.show_coordinates(o)
                          and any(quadrant(*p)==sector for p in o.cells)]
                 terrain.update((p,MATERIAL[o.material]) for o in visible for p in o.cells)
                 payload["terrain"]=sector_layout(terrain,sector)
@@ -242,7 +260,7 @@ class Desk:
     def wave_telemetry(self,wave=None,sections=None,limit=25,offset=0):
         reports=self.world.waves
         wave=wave or (reports[-1]["wave"] if reports else 0)
-        if not wave or wave>len(reports):
+        if not wave or wave>len(reports) or (self.current_records and wave != self.world.wave):
             return {"wave":None,"sections":{}}
         r=reports[wave-1]
         result={"overview":self.overview(r),"sections":{}}
@@ -279,9 +297,11 @@ class Desk:
             found=[{"id":f"RAD-{w.wave:02}","release_wave":w.wave,"packet":w.current_radar}]
         elif channel=="LIVE_WAVE_TELEMETRY":
             found=[{"id":f"TEL-{wave['wave']:02}","release_wave":wave["wave"],"packet":self.overview(wave)}
-                   for wave in reversed(w.waves)]
+                   for wave in reversed(w.waves) if not self.current_records or wave["wave"] == w.wave]
         else:
-            return {"records":self.codex.read(channel,w.wave,w.autopsy,record_id,keywords,limit,offset)}
+            return {"records":self.codex.read(
+                channel,w.wave,w.autopsy,record_id,keywords,limit,offset,
+                current_only=self.current_records and channel == "GEO_HYDRO_SURVEY")}
         return {"records":[r for r in found if (record_id is None or record_id==r["id"])
                            and (not keywords or keywords.casefold() in wire(r).decode().casefold())][offset:offset+limit]}
 

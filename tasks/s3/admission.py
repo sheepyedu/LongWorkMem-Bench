@@ -72,7 +72,11 @@ def make_certificate(out,calibration,preflights,binaries,catalog):
         case=Case(row["seed"],row["variant"])
         folder=calibration/f"{case.seed}-{case.variant}"
         policy=row["policy"]
-        independent=independently_grade(folder/f"{policy}.jsonl",folder/"bastion_codex.sqlite",case)
+        journal=folder/f"{policy}.jsonl"
+        with journal.open("rb") as source:
+            if json.loads(source.readline()).get("edition") != VERSION:
+                raise ValueError(f"Expected a {VERSION} control for {case}, policy {policy}")
+        independent=independently_grade(journal,folder/"bastion_codex.sqlite",case)
         if any(independent[key]!=row[key] for key in ("score","physical","subscores","ledger_sha256","windows")) or independent["receipt_root"]!=row["journal_root"]:
             raise ValueError(f"Independent referee disagrees with {case}, policy {policy}")
         return f"{case.seed}-{case.variant}/{policy}",independent["receipt_root"]
