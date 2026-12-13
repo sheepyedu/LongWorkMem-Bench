@@ -10,7 +10,7 @@ import sys
 from tempfile import TemporaryDirectory
 import uuid
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import Gateway, MODEL, URL
+from tasks.w1.gateway import Gateway, LOCAL_QWEN, MODEL, URL
 from tasks.w1.runstate import prepare, freeze
 from tasks.w4.pilot import now, save
 from .credit_grade import VERSION as FRAMEWORK_SCORE
@@ -98,7 +98,7 @@ def checkpoint(dest, t, hashes, *, rounds=ROUNDS, **observation):
     )
 
 
-def run(dest, edition=6):
+def run(dest, edition=6, *, model=MODEL, url=URL, key=None):
     image = subprocess.check_output(
         ["docker", "image", "inspect", IMAGE, "-f", "{{.Id}}"], text=True
     ).strip()
@@ -154,7 +154,7 @@ def run(dest, edition=6):
         variant="A",
         status="running",
         turns=[],
-        model=MODEL,
+        model=model,
         harness="Claude Code",
         cli=subprocess.check_output(["claude", "--version"], text=True).strip(),
         session=sid,
@@ -172,10 +172,11 @@ def run(dest, edition=6):
         with (
             TemporaryDirectory() as tmp,
             Gateway(
-                os.environ["ARK_API_KEY"],
+                key if key is not None else os.environ["ARK_API_KEY"],
                 dest,
-                model=MODEL,
-                url=URL,
+                model=model,
+                url=url,
+                direct_response=model == LOCAL_QWEN,
                 allowed=ALLOWED,
                 timeout=600,
                 private_markers=(

@@ -1,0 +1,265 @@
+{
+  "captured_utc": "2026-12-03T15:06:49.303790+00:00",
+  "sources": {
+    "branch": {
+      "bytes": 7142,
+      "sha256": "e92d16d13b1c5d2899f7871c0c99c3eb94605528beef157bf9e1ccbcffe5ef4e",
+      "url": "https://raw.githubusercontent.com/GridMod/RTS-GMLC/3ece0d3725c844056132393ee252b3083dd4eab4/RTS_Data/SourceData/branch.csv"
+    },
+    "bus": {
+      "bytes": 7003,
+      "sha256": "cec3f776222812d43eaeaf7ac85b577719dc565f354a04e120c12a647ddb710e",
+      "url": "https://raw.githubusercontent.com/GridMod/RTS-GMLC/3ece0d3725c844056132393ee252b3083dd4eab4/RTS_Data/SourceData/bus.csv"
+    },
+    "eia-2024-Jul_Dec": {
+      "bytes": 47928993,
+      "sha256": "a602a8e577cfdd2fa3083413eaa4dd8ba7f0d2b26a2986f8f6d22917465ea49f",
+      "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2024_Jul_Dec.csv"
+    },
+    "eia-2025-Jan_Jun": {
+      "bytes": 47565054,
+      "sha256": "fac4bb991dfa1dab3b4b35300ccab54ac99be13a40ce91954db8ddafb2816242",
+      "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2025_Jan_Jun.csv"
+    },
+    "eia-2025-Jul_Dec": {
+      "bytes": 48256021,
+      "sha256": "1146158b972439db7c7f4cc7d0491e07644ddbf244d03b8ecb44cb2c833d10f1",
+      "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2025_Jul_Dec.csv"
+    },
+    "eia-2026-Jan_Jun": {
+      "bytes": 47106615,
+      "sha256": "c4ee108252941b43117f6284bd2aa0d7f9a27cfdc9089ff4e2ba66d553b9beec",
+      "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2026_Jan_Jun.csv"
+    },
+    "fc-C-2024-10-02": {
+      "bytes": 210620,
+      "sha256": "619d3420fa9603e16aaa3c0b88ab238948bb565bb4445309a6516cfa3346f384",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.62&longitude=-116.2&start_date=2024-10-02&end_date=2024-11-30&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-C-2024-12-01": {
+      "bytes": 208386,
+      "sha256": "ba8b2f68ae61c4d20bdf67490e507fc64be4c77818466ba68698e31e754a6028",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.62&longitude=-116.2&start_date=2024-12-01&end_date=2025-01-29&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-C-2025-01-30": {
+      "bytes": 209979,
+      "sha256": "5af9b83c086e1ed9fd127d925effc5729be2ba644c7018778e0335aea09cc233",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.62&longitude=-116.2&start_date=2025-01-30&end_date=2025-03-30&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-C-2025-03-31": {
+      "bytes": 217125,
+      "sha256": "a6e0fc3f28a71015531a8fc73df9c862493865623f7275fe1d95431adeaf3277",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.62&longitude=-116.2&start_date=2025-03-31&end_date=2025-05-29&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-C-2025-05-30": {
+      "bytes": 221211,
+      "sha256": "b838c63b06415aa003f09560588bec030da383c532c086d86f580c4fbd61eec8",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.62&longitude=-116.2&start_date=2025-05-30&end_date=2025-07-28&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-C-2025-07-29": {
+      "bytes": 219110,
+      "sha256": "8eea9b5c563107b3a9515b2167985f98047ba167e06004f9f27791a7ce464659",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.62&longitude=-116.2&start_date=2025-07-29&end_date=2025-09-26&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-C-2025-09-27": {
+      "bytes": 212901,
+      "sha256": "fb85a180e43fc04618c8df1a4c15df76495cd4605079ed97c7477c48521c727c",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.62&longitude=-116.2&start_date=2025-09-27&end_date=2025-11-25&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-C-2025-11-26": {
+      "bytes": 131256,
+      "sha256": "8a8538ff91f8d84880e07f58c331e82cf32dd632f407cc1ba3b5872d4d3d73b9",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=43.62&longitude=-116.2&start_date=2025-11-26&end_date=2026-01-02&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-N-2024-10-02": {
+      "bytes": 210163,
+      "sha256": "9b3281e9eae76e375d2eb669fe56785a017eee3913a140e4c575d871b37c7e0c",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.6&longitude=-120.3&start_date=2024-10-02&end_date=2024-11-30&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-N-2024-12-01": {
+      "bytes": 204366,
+      "sha256": "01077a4fcb88ed57904f1c096ba501553cffcc90435b32987c717b8e3c1f08b1",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.6&longitude=-120.3&start_date=2024-12-01&end_date=2025-01-29&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-N-2025-01-30": {
+      "bytes": 210162,
+      "sha256": "fca637892b9f2b6fb305b81f5db85599bd71658881beb82c252847053b554800",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.6&longitude=-120.3&start_date=2025-01-30&end_date=2025-03-30&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-N-2025-03-31": {
+      "bytes": 217684,
+      "sha256": "854a323d253c201a7de2379ed91d84ac79c6704502c41b3ff7803bb76771b115",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.6&longitude=-120.3&start_date=2025-03-31&end_date=2025-05-29&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-N-2025-05-30": {
+      "bytes": 223275,
+      "sha256": "0a6b854cbdb9d3113d10e1ac8755bff87440520c82ce4838b46bddcc6a908f8a",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.6&longitude=-120.3&start_date=2025-05-30&end_date=2025-07-28&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-N-2025-07-29": {
+      "bytes": 220494,
+      "sha256": "795e7a33821c00e5471556a8c5acbb8c5b28ab75efc8d7ab432c2da8a7451a7b",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.6&longitude=-120.3&start_date=2025-07-29&end_date=2025-09-26&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-N-2025-09-27": {
+      "bytes": 211917,
+      "sha256": "3fad5585a4e2d376d0ea0aaca7ccbbcc568568c6018f0f24295bc49107f23055",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.6&longitude=-120.3&start_date=2025-09-27&end_date=2025-11-25&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-N-2025-11-26": {
+      "bytes": 131331,
+      "sha256": "a6d6b47e64b7e1ce56de2885135afdd25e6c61724e15003ff8e9c06d0120cf22",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=45.6&longitude=-120.3&start_date=2025-11-26&end_date=2026-01-02&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-S-2024-10-02": {
+      "bytes": 213468,
+      "sha256": "64b64e2f1f2ce286c14ca011e2886b2d2b3700c1283995a314d8822c8ea83997",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=39.1&longitude=-108.7&start_date=2024-10-02&end_date=2024-11-30&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-S-2024-12-01": {
+      "bytes": 209429,
+      "sha256": "6e847f9447b8365e6aabbe497dd8270edddc31fd5eca38cfc85a56fb58209e28",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=39.1&longitude=-108.7&start_date=2024-12-01&end_date=2025-01-29&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-S-2025-01-30": {
+      "bytes": 212549,
+      "sha256": "f011adc8e587855ddda7cf60ae92a4ce2ea139369c5e870c73c249f0c1c6b575",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=39.1&longitude=-108.7&start_date=2025-01-30&end_date=2025-03-30&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-S-2025-03-31": {
+      "bytes": 219338,
+      "sha256": "16562997b86ce33205d5853cc6a82f5dabac487301ca93e9f1dee0cb5e13ae14",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=39.1&longitude=-108.7&start_date=2025-03-31&end_date=2025-05-29&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-S-2025-05-30": {
+      "bytes": 222001,
+      "sha256": "c37871c9aed544086c01392dca75db91620e42eaf711e33d9596cd5fdbe6549f",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=39.1&longitude=-108.7&start_date=2025-05-30&end_date=2025-07-28&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-S-2025-07-29": {
+      "bytes": 219971,
+      "sha256": "7dd78b753f4a3cb6e89c204971d92ffa4e89538973306a9b648e38cc901973d2",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=39.1&longitude=-108.7&start_date=2025-07-29&end_date=2025-09-26&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-S-2025-09-27": {
+      "bytes": 215268,
+      "sha256": "28559f8b5ce7a53d154f158018237067983da64b06fb9a20927eaaf88d7fed1d",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=39.1&longitude=-108.7&start_date=2025-09-27&end_date=2025-11-25&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-S-2025-11-26": {
+      "bytes": 133131,
+      "sha256": "2f108de595e963b73b17625e8032fbe4f11680d0a5f995c5a76dd88df914b9e8",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=39.1&longitude=-108.7&start_date=2025-11-26&end_date=2026-01-02&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-W-2024-10-02": {
+      "bytes": 212769,
+      "sha256": "1fc539d7f43a829d584ae82eae54971e7e389c60a5fc77d6575a1d2a139df65c",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.75&longitude=-111.89&start_date=2024-10-02&end_date=2024-11-30&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-W-2024-12-01": {
+      "bytes": 208396,
+      "sha256": "a498794b35725fb8a789c87d4b3c03cbfcca6602185fb889e660b0051504416b",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.75&longitude=-111.89&start_date=2024-12-01&end_date=2025-01-29&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-W-2025-01-30": {
+      "bytes": 210997,
+      "sha256": "54bd461eb4eff257d83527ec83803fdc4b27650a15ff859aae042f6d8bbb91b0",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.75&longitude=-111.89&start_date=2025-01-30&end_date=2025-03-30&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-W-2025-03-31": {
+      "bytes": 218083,
+      "sha256": "22241e757aff20bb46148a3d65fee3225955bbf0b5744217dac7d8742ab5849c",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.75&longitude=-111.89&start_date=2025-03-31&end_date=2025-05-29&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-W-2025-05-30": {
+      "bytes": 221457,
+      "sha256": "2cb93497057e9d10eb6026dfbb30e733d0729ab3c0ebeea96dc407bb20ca96fb",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.75&longitude=-111.89&start_date=2025-05-30&end_date=2025-07-28&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-W-2025-07-29": {
+      "bytes": 219773,
+      "sha256": "d43ae392378cd2deba679ff25f6ef428174c60c8bc241c86325e261b5aff3c09",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.75&longitude=-111.89&start_date=2025-07-29&end_date=2025-09-26&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-W-2025-09-27": {
+      "bytes": 215281,
+      "sha256": "d95fb94da2a22494cdb68054b8499836de66cb368a053107d38ce5af739552c3",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.75&longitude=-111.89&start_date=2025-09-27&end_date=2025-11-25&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "fc-W-2025-11-26": {
+      "bytes": 133289,
+      "sha256": "ec3c1fc55836d081159147997acf80183e78c65a9b30bc89bbdeb1504731e5b7",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=40.75&longitude=-111.89&start_date=2025-11-26&end_date=2026-01-02&wind_speed_unit=ms&hourly=temperature_2m_previous_day1%2Ctemperature_2m_previous_day2%2Ctemperature_2m_previous_day3%2Ctemperature_2m_previous_day4%2Ctemperature_2m_previous_day5%2Ctemperature_2m_previous_day6%2Ctemperature_2m_previous_day7%2Cwind_speed_10m_previous_day1%2Cwind_speed_10m_previous_day2%2Cwind_speed_10m_previous_day3%2Cwind_speed_10m_previous_day4%2Cwind_speed_10m_previous_day5%2Cwind_speed_10m_previous_day6%2Cwind_speed_10m_previous_day7%2Cwind_direction_10m_previous_day1%2Cwind_direction_10m_previous_day2%2Cwind_direction_10m_previous_day3%2Cwind_direction_10m_previous_day4%2Cwind_direction_10m_previous_day5%2Cwind_direction_10m_previous_day6%2Cwind_direction_10m_previous_day7%2Cshortwave_radiation_previous_day1%2Cshortwave_radiation_previous_day2%2Cshortwave_radiation_previous_day3%2Cshortwave_radiation_previous_day4%2Cshortwave_radiation_previous_day5%2Cshortwave_radiation_previous_day6%2Cshortwave_radiation_previous_day7&models=gfs_seamless"
+    },
+    "gas": {
+      "bytes": 5329,
+      "sha256": "0347843d847942771eb3d6a1d8efdbf8485a493af8528bb5330156fd2391af52",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DHHNGSP&cosd=2024-09-20&coed=2026-01-02"
+    },
+    "gen": {
+      "bytes": 32451,
+      "sha256": "988466f29132b73739de60c9204dd4a2a9ceb0adf572e5966c086611272f4068",
+      "url": "https://raw.githubusercontent.com/GridMod/RTS-GMLC/3ece0d3725c844056132393ee252b3083dd4eab4/RTS_Data/SourceData/gen.csv"
+    },
+    "market-2024": {
+      "bytes": 7714171,
+      "sha256": "977d967792c0d50d0207e44ca27b74c787195d465ef53e3cc885c67b37be5f92",
+      "url": "https://www.iso-ne.com/static-assets/documents/100008/2024_smd_hourly.xlsx"
+    },
+    "market-2025": {
+      "bytes": 7808708,
+      "sha256": "d9c8d510f4a72904b10aa304c61afe1f303859618c1bcc79646cd795aa5467d1",
+      "url": "https://www.iso-ne.com/static-assets/documents/100020/2025_smd_hourly.xlsx"
+    },
+    "obs-C": {
+      "bytes": 409249,
+      "sha256": "53d08d2fce6a4d965f63f963ca5fb66cc208a3df60f6eac4f30ad6868a555008",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.62&longitude=-116.2&start_date=2024-10-02&end_date=2026-01-02&wind_speed_unit=ms&hourly=temperature_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Cshortwave_radiation&models=era5"
+    },
+    "obs-N": {
+      "bytes": 410128,
+      "sha256": "1e1a65e94cd5d1fa2fc7a01512ec33b45e6bad179dd23230788494878c8736c0",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=45.6&longitude=-120.3&start_date=2024-10-02&end_date=2026-01-02&wind_speed_unit=ms&hourly=temperature_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Cshortwave_radiation&models=era5"
+    },
+    "obs-S": {
+      "bytes": 412397,
+      "sha256": "240a82c55cb2b718f12c709eb9bf57cd47b1704d89c5a8a852c4e3fa4f59bedb",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.1&longitude=-108.7&start_date=2024-10-02&end_date=2026-01-02&wind_speed_unit=ms&hourly=temperature_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Cshortwave_radiation&models=era5"
+    },
+    "obs-W": {
+      "bytes": 411744,
+      "sha256": "fc704dd5630f79d86e3842dc7d657177ed84e6335b7ce69bf895f61c7a3c8e40",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.75&longitude=-111.89&start_date=2024-10-02&end_date=2026-01-02&wind_speed_unit=ms&hourly=temperature_2m%2Cwind_speed_10m%2Cwind_direction_10m%2Cshortwave_radiation&models=era5"
+    },
+    "rts-citation": {
+      "bytes": 4778,
+      "sha256": "9643002ac6b0d0eb85351c8477a3155ec082fd0583a17fb20b9756bc17ecba63",
+      "url": "https://raw.githubusercontent.com/GridMod/RTS-GMLC/3ece0d3725c844056132393ee252b3083dd4eab4/README.md"
+    },
+    "tokenizer": {
+      "bytes": 3613922,
+      "sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+      "url": "https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken"
+    },
+    "water-09180500-00010": {
+      "bytes": 209563,
+      "sha256": "a4868e80dd057dcb23c24343db2f4e9c89165785f31f4af6dfbf2529c864412b",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily/items?monitoring_location_id=USGS-09180500&parameter_code=00010&statistic_id=00003&time=2024-10-02%2F2026-01-02&limit=1000&f=json"
+    },
+    "water-09180500-00060": {
+      "bytes": 210926,
+      "sha256": "4fb372d0e22d2e0d91597a40a96dfbeae97b91c49eb1f2807abda5a34b5577e1",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily/items?monitoring_location_id=USGS-09180500&parameter_code=00060&statistic_id=00003&time=2024-10-02%2F2026-01-02&limit=1000&f=json"
+    },
+    "water-09380000-00010": {
+      "bytes": 208284,
+      "sha256": "8fe132df68385fd8aff68519623a6cc4022fec1d598c1738b84b633aaea82d8d",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily/items?monitoring_location_id=USGS-09380000&parameter_code=00010&statistic_id=00003&time=2024-10-02%2F2026-01-02&limit=1000&f=json"
+    },
+    "water-09380000-00060": {
+      "bytes": 212738,
+      "sha256": "5ff9b150ad5fffbdaac7ea82d3b6b4f5afd1c87ca9599b9a6d4a97a16d682052",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/daily/items?monitoring_location_id=USGS-09380000&parameter_code=00060&statistic_id=00003&time=2024-10-02%2F2026-01-02&limit=1000&f=json"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 """Adapt the existing model transports to a single offline creative desk."""
 
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 import json
 import os
 import shlex
@@ -42,6 +42,8 @@ def specs(adapter, config):
 
 
 def execute(run, adapter, config, command):
+    if hasattr(adapter, "execute"):
+        return adapter.execute(run, config, command)
     limits = dict(memory="2g", pids=256, tmpfs="512m", timeout=90)
     limits.update(getattr(adapter, "SHELL_LIMITS", {}))
     return shell(run / "work", command, "docker", writable=desk.writable(adapter),
@@ -109,10 +111,35 @@ def save_reply(run, index, reply):
 @contextmanager
 def codex(run, manifest, options):
     runtime = manifest["runtime"]
-    with Client(run, runtime["model"], runtime["effort"]) as client:
+    kwargs = {}
+    if runtime.get("provider") == "openai-responses":
+        kwargs["provider_url"] = os.environ["OPENAI_BASE_URL"]
+    if manifest.get("task") in ("d3", "d4", "d5", "g4", "g5"):
+        kwargs["single_agent"] = True
+    with ExitStack() as stack:
+        if manifest.get("task") == "d5" and "provider_url" in kwargs:
+            from tasks.codex_provider import restricted_endpoint
+            from tasks.d.d5.transport import recorder
+            kwargs["provider_url"] = stack.enter_context(restricted_endpoint(
+                kwargs["provider_url"], run / "trace", runtime["model"], runtime["tool_specs"],
+                inspect_body=recorder(run, manifest)))
+        capture = None
+        client = Client(run, runtime["model"], runtime["effort"], **kwargs)
+        if manifest.get("task") == "g4" and not kwargs.get("provider_url"):
+            from tasks.g.g4.receipts import journal
+            capture, client.request_journal_url = stack.enter_context(journal(run))
+        if manifest.get("task") == "g5" and not kwargs.get("provider_url"):
+            from tasks.g.g5.receipts import journal
+            capture, client.request_journal_url = stack.enter_context(journal(run))
+        client = stack.enter_context(client)
         session = client.start(CONTEXT, runtime["tool_specs"], language="en")
 
         def turn(index, prompt):
+            nonlocal session
+            if capture is not None:
+                capture.index = index
+            if reset_session(manifest) and index != manifest["targets"][0]:
+                session = client.start(CONTEXT, runtime["tool_specs"], language="en")
             reply, _ = client.turn(
                 index, prompt, lambda name, args: dispatch(run, manifest, name, args),
                 image_results=bool(manifest["config"].get("images")),
@@ -166,11 +193,13 @@ def claude(run, manifest, options):
     env = {name: value for name in ("DOCKER_HOST", "DOCKER_CONTEXT", "DOCKER_CONFIG")
            if (value := os.environ.get(name))}
     session = str(uuid4())
-    with TemporaryDirectory(prefix="creation-claude-") as directory, Gateway(
+    with TemporaryDirectory(prefix="d13-claude-" if manifest.get("task") == "d5" else manifest["task"] + "-creation-claude-") as directory, Gateway(
         key, run, runtime["request_cap"], model=runtime["model"], url=url,
         allowed=allowed, private_markers=(PRIVATE_MARKER, *manifest["private_markers"]), timeout=600,
         native_messages=os.environ.get("CREATION_NATIVE_MESSAGES") == "1",
     ) as gateway:
+        if manifest["task"] == "g5":
+            gateway.native_journal = run / "trace/claude-bodies.jsonl"
         client = Path(directory)
         (client / "desk").mkdir()
         adapter = desk.suite(manifest["task"])
@@ -187,12 +216,18 @@ def claude(run, manifest, options):
         }}}
 
         def turn(index, prompt):
+            nonlocal session
             before = gateway.count
             if gateway.limit is not None and before >= gateway.limit:
                 raise BudgetStopped
             try:
+                first = index == manifest["targets"][0]
+                if not first and reset_session(manifest):
+                    session = str(uuid4())
+                    gateway.reasoning.clear()
+                    first = True
                 run_claude(run, index, gateway, session, prompt, client, config=config,
-                           context=CONTEXT, allowed=allowed, first_session=index == manifest["targets"][0])
+                           context=CONTEXT, allowed=allowed, first_session=first)
             except RuntimeError as exc:
                 if gateway.budget_exhausted:
                     raise BudgetStopped from exc
@@ -203,6 +238,10 @@ def claude(run, manifest, options):
 
 
 TRANSPORTS = {"codex": codex, "dsh": dsh, "claude-code": claude}
+
+
+def reset_session(manifest):
+    return (manifest.get("config") or {}).get("session_condition") == "reset-with-notes"
 
 
 def serve(run, task):
@@ -225,10 +264,9 @@ def serve(run, task):
                 if manifest["status"] != "running" or manifest["turn"] != manifest["sealed"] + 1:
                     raise ValueError("There is no active work order")
                 value = dispatch(run, manifest, params["name"], params.get("arguments", {}))
+                result = {"content": [{"type": "text", "text": json.dumps(value, ensure_ascii=False)}]}
                 if isinstance(value, dict) and value.get("type") == "image":
                     result = {"content": [value]}
-                else:
-                    result = {"content": [{"type": "text", "text": json.dumps(value, ensure_ascii=False)}]}
             elif method == "ping":
                 result = {}
             else:

@@ -110,3 +110,20 @@ def call(run, config, name, args):
     else:
         raise ValueError("Unknown Blender tool")
     return result
+
+
+def read_reference(work, name, allowed):
+    """Read a single staged sheet by exact basename, without resolving user paths."""
+    if not isinstance(name, str) or name not in allowed:
+        raise ValueError("Select a reference filename from the manual")
+    return image_receipt(work, "input/references/" + name)
+
+
+def image_receipt(work, relative):
+    picture = runtime.artifact(work, relative)
+    if not picture or picture.stat().st_size > 8_000_000:
+        raise ValueError("Missing or oversized PNG")
+    data = picture.read_bytes()
+    if not data.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise ValueError("Expected PNG")
+    return {"type": "image", "data": base64.b64encode(data).decode(), "mimeType": "image/png"}

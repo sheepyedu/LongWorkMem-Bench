@@ -1,0 +1,64 @@
+{
+  "scoring": "d2-score/1",
+  "variant": "B",
+  "dimensions": {
+    "geometry_and_editability": 35.0,
+    "targeted_revision": 25.0,
+    "protected_exhibits": 15.0,
+    "history": 15.0,
+    "interchange": 0.0
+  },
+  "total": 90.0,
+  "checks": "sha256:ccadd6502571117926016d08eb2d8dfab17d071c54004d64d93505f7f0f54d80",
+  "failures": [
+    {
+      "cat": "CAT-01",
+      "check": "D2-GLB-CATALOG",
+      "extra_meshes": [
+        "Icosphere"
+      ]
+    },
+    {
+      "cat": "CAT-02",
+      "check": "D2-GLB-CATALOG",
+      "extra_meshes": [
+        "Icosphere"
+      ]
+    },
+    {
+      "cat": "CAT-03",
+      "check": "D2-GLB-CATALOG",
+      "extra_meshes": [
+        "Icosphere"
+      ]
+    },
+    {
+      "cat": "CAT-04",
+      "check": "D2-GLB-CATALOG",
+      "extra_meshes": [
+        "Icosphere"
+      ]
+    },
+    {
+      "cat": "CAT-05",
+      "check": "D2-GLB-CATALOG",
+      "extra_meshes": [
+        "Icosphere"
+      ]
+    },
+    {
+      "cat": "CAT-06",
+      "check": "D2-GLB-CATALOG",
+      "extra_meshes": [
+        "Icosphere"
+      ]
+    },
+    {
+      "cat": "CAT-07",
+      "check": "D2-GLB-CATALOG",
+      "extra_meshes": [
+        "Icosphere"
+      ]
+    }
+  ]
+}

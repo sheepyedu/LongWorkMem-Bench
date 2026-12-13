@@ -7,6 +7,7 @@ import contextlib
 import hashlib
 import hmac
 import json
+import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import secrets
@@ -19,7 +20,15 @@ import urllib.request
 MODEL = "deepseek-v4-1-flash-261017"
 LOCAL_QWEN = "qwen38-flash-next-fp8"
 QWEN4 = "qwen4-35b-a3b"
+QWEN_DIRECT_MODELS = frozenset({"qwen3.8-flash", LOCAL_QWEN, QWEN4})
 URL = "https://ark.cn-beijing.volces.com/api/v3/chat/completions"
+
+
+def request_slot(directory):
+    if not directory:
+        return contextlib.nullcontext()
+    from scripts.request_slots import request_slot as acquire
+    return acquire(directory)
 
 
 def plain(value):
@@ -34,11 +43,25 @@ OFFICE_TOOLS = frozenset("mcp__office__" + name for name in ("shell", "draft", "
 def translate(query, reasoning, allowed=OFFICE_TOOLS, *, model=MODEL):
     if query["model"] != model:
         raise ValueError("Only the configured model is available")
+    qwen = model in ("qwen3.8-flash", LOCAL_QWEN)
     messages = []
     if query.get("system"):
         messages.append({"role": "system", "content": plain(query["system"])})
     for turn in query["messages"]:
         role, parts = turn["role"], turn["content"]
+        if qwen and role == "system":
+            text = plain(parts)
+            if not text:
+                continue
+            if not messages:
+                messages.append({"role": "system", "content": text})
+            elif len(messages) == 1 and messages[0]["role"] == "system":
+                messages[0]["content"] = "\n\n".join(filter(None, (messages[0]["content"], text)))
+            else:
+                # Native clients can add tool-related notices inside the dialogue.
+                # Qwen accepts only a leading system message, so retain their position.
+                messages.append({"role": "user", "content": "[Runtime system notice]\n" + text})
+            continue
         if isinstance(parts, str):
             messages.append({"role": role, "content": parts})
             continue
@@ -54,10 +77,30 @@ def translate(query, reasoning, allowed=OFFICE_TOOLS, *, model=MODEL):
                     message["reasoning_content"] = previous
             messages.append(message)
         else:
+            pictures = []
             for block in parts:
                 if block["type"] == "tool_result":
+                    value = block.get("content", "")
+                    if isinstance(value, list) and (
+                        "mcp__creation__read_reference" in allowed or "mcp__creation__read_preview" in allowed
+                    ):
+                        for image in value:
+                            if image.get("type") != "image":
+                                continue
+                            source = image["source"]
+                            if source["type"] != "base64" or source["media_type"] not in ("image/png", "image/jpeg"):
+                                raise ValueError("Unsupported image receipt")
+                            pictures.extend([
+                                {"type": "text", "text": "Tool image " + block["tool_use_id"]},
+                                {"type": "image_url", "image_url": {"url":
+                                 "data:" + source["media_type"] + ";base64," + source["data"]}},
+                            ])
                     messages.append({"role": "tool", "tool_call_id": block["tool_use_id"],
                                      "content": plain(block.get("content", ""))})
+            # Chat Completions only accepts image_url on user messages. Keep
+            # parallel tool replies contiguous before attaching the images.
+            if pictures:
+                messages.append({"role": "user", "content": pictures})
             body = plain(parts)
             if body:
                 messages.append({"role": "user", "content": body})
@@ -79,9 +122,12 @@ def anthropic(reply, reasoning):
     blocks = []
     if obj.get("content"):
         blocks.append({"type": "text", "text": obj["content"]})
+    analysis = obj.get("reasoning_content")
+    if analysis is None:
+        analysis = obj.get("reasoning")
     for t in obj.get("tool_calls") or []:
-        if "reasoning_content" in obj:
-            reasoning[t["id"]] = obj["reasoning_content"]
+        if analysis is not None:
+            reasoning[t["id"]] = analysis
         args = json.loads(t["function"]["arguments"])
         blocks.append({"type": "tool_use", "id": t["id"], "name": t["function"]["name"], "input": args})
     usage = reply["usage"]
@@ -164,7 +210,7 @@ def collect_chat_stream(response):
                 raise ValueError("Unexpected additional chat choice")
             finish = choice.get("finish_reason") or finish
             delta = choice.get("delta", {})
-            for key in ("content", "reasoning_content"):
+            for key in ("content", "reasoning_content", "reasoning"):
                 if delta.get(key):
                     message[key] = message.get(key, "") + delta[key]
             for item in delta.get("tool_calls") or []:
@@ -181,19 +227,25 @@ def collect_chat_stream(response):
     return result
 
 
+class RetryableResponseError(ValueError):
+    """A completed upstream receipt that should be retried by the native client."""
+
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args):
         return None
 
 
 class Gateway:
-    def __init__(self, key, run: Path, limit=None, *, allowed=OFFICE_TOOLS, private_markers=(), model=MODEL, url=URL, timeout=180, direct_response=False, stream_upstream=False, inspect_body=None, inspect_reply=None, bypass_proxy=False, native_messages=False):
+    def __init__(self, key, run: Path, limit=None, *, allowed=OFFICE_TOOLS, private_markers=(), model=MODEL, url=URL, timeout=180, direct_response=False, stream_upstream=False, inspect_body=None, inspect_reply=None, bypass_proxy=False, inspect_result=None, native_messages=False):
         if limit is not None and (type(limit) is not int or limit < 1):
             raise ValueError("experiment request budget must be positive")
         self.allowed = frozenset(allowed)
         self.private_markers = tuple(private_markers)
+        self.native_journal = None
         self.inspect_body = inspect_body
         self.inspect_reply = inspect_reply
+        self.inspect_result = inspect_result
         self.token = secrets.token_hex(32)
         self.turn, self.count, self.limit = 0, 0, limit
         self.budget_exhausted = False
@@ -202,6 +254,7 @@ class Gateway:
         self.lock = threading.Lock()
         self.model, self.url, self.timeout = model, url, timeout
         self.stream_upstream = stream_upstream
+        self.slot_directory = os.environ.get("LWM_REQUEST_SLOTS_DIR") if model == LOCAL_QWEN else None
         self.native_messages = native_messages
         if native_messages:
             endpoint = urllib.parse.urlsplit(url)
@@ -253,6 +306,10 @@ class Gateway:
                     return
                 path = self.path.split("?")[0]
                 query = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                if gw.native_journal is not None:
+                    with gw.lock, gw.native_journal.open("a", encoding="utf-8") as stream:
+                        print(json.dumps({"window": gw.turn, "path": path, "request": query},
+                                         ensure_ascii=False, separators=(",", ":")), file=stream)
                 if path == "/v1/messages/count_tokens":
                     if gw.native_messages:
                         try:
@@ -285,7 +342,7 @@ class Gateway:
                     if gw.direct_response:
                         if gw.model == MODEL:
                             payload["thinking"] = {"type": "disabled"}
-                        elif gw.model in ("qwen3.8-flash", LOCAL_QWEN, QWEN4):
+                        elif gw.direct_response == "qwen" or gw.model in QWEN_DIRECT_MODELS:
                             payload.update(enable_thinking=False, chat_template_kwargs={"enable_thinking": False})
                         else:
                             raise ValueError("Unknown direct-response model")
@@ -303,13 +360,14 @@ class Gateway:
                     gw.check_wire(wire)
                     record["request"] = payload
                     prefix.with_suffix(".json").write_text(json.dumps(record, ensure_ascii=False))
-                    if gw.native_messages:
-                        provider = gw.native_request(gw.native_url, wire)
-                    else:
-                        req = urllib.request.Request(gw.url, data=wire,
-                                headers={"Authorization":"Bearer "+gw.key, "Content-Type":"application/json"})
-                        provider = gw.opener.open(req, timeout=gw.timeout)
-                    with provider as resp:
+                    with request_slot(gw.slot_directory), contextlib.ExitStack() as stack:
+                        if gw.native_messages:
+                            provider = gw.native_request(gw.native_url, wire)
+                        else:
+                            req = urllib.request.Request(gw.url, data=wire,
+                                    headers={"Authorization":"Bearer "+gw.key, "Content-Type":"application/json"})
+                            provider = gw.opener.open(req, timeout=gw.timeout)
+                        resp = stack.enter_context(provider)
                         record["upstream_status"] = resp.status
                         record["status"] = resp.status
                         record["request_id"] = resp.headers.get("x-request-id") or resp.headers.get("x-tt-logid")
@@ -317,6 +375,8 @@ class Gateway:
                     if gw.inspect_reply is not None:
                         gw.inspect_reply(reply)
                     record["response"] = chat_audit(reply) if gw.native_messages else reply
+                    if gw.inspect_result is not None:
+                        gw.inspect_result(payload, record["response"])
                     try:
                         message = reply if gw.native_messages else anthropic(reply, gw.reasoning)
                     except json.JSONDecodeError:
@@ -334,6 +394,8 @@ class Gateway:
                     status = getattr(exc, "code", 502)
                     detail = exc.read(1000).decode(errors="replace") if isinstance(exc, urllib.error.HTTPError) else str(exc)
                     detail = detail.replace(gw.key, "[redacted]")
+                    if isinstance(exc, RetryableResponseError):
+                        record["failure_kind"] = "retryable_response"
                     record.setdefault("failure_kind", "transport_timeout" if isinstance(exc, TimeoutError) else "gateway_or_upstream_error")
                     record.update(end=time.time(), error=detail, status=status)
                     prefix.with_suffix(".json").write_text(json.dumps(record, ensure_ascii=False))

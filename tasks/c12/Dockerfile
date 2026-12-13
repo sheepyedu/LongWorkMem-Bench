@@ -2,7 +2,7 @@ FROM ubuntu:24.04 AS toolchain
 ENV DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8 OMP_NUM_THREADS=1
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential clang cmake ninja-build binutils python3 python3-dev python3-venv \
-    libgmp-dev libmpfr-dev ca-certificates curl && rm -rf /var/lib/apt/lists/*
+    libgmp-dev libmpfr-dev ca-certificates curl socat && rm -rf /var/lib/apt/lists/*
 # Ubuntu's base image already provides UID 1000.
 RUN test "$(id -u ubuntu)" = 1000 && mkdir -p /workspace /run/symcore
 WORKDIR /workspace

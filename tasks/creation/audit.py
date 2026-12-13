@@ -216,7 +216,8 @@ def _tool_rows(run, blocks, dsh, faults):
     return tools, raw_by_window
 
 
-def _claude_receipts(events, session, model, specs):
+def _claude_receipts(events, session, model, specs, originals=()):
+    originals = list(originals)
     initial = [event for event in events if event.get("type") == "system" and event.get("subtype") == "init"]
     allowed = {f"mcp__creation__{name}" for name in specs}
     if (len(initial) != 1 or initial[0].get("session_id") != session or
@@ -238,33 +239,34 @@ def _claude_receipts(events, session, model, specs):
                 calls[identifier] = call
                 if name not in allowed:
                     unavailable[identifier] = name
-            elif item["type"] == "tool_result" and item.get("is_error"):
-                rejected[item["tool_use_id"]] = content(item["content"])
             elif item["type"] == "tool_result":
+                destination = rejected if item.get("is_error") else results
                 parts = item["content"]
-                rendered = content(parts)
-                images = [block for block in parts if block.get("type") == "image"] if isinstance(parts, list) else []
-                if images:
-                    if len(images) != 1 or any(block.get("type") not in {"image", "text"} for block in parts):
-                        raise ValueError("unexpected native Claude Code image receipt")
-                    if any(not re.fullmatch(r"\[Image: source: [^\r\n]+\]", block.get("text", ""))
-                           for block in parts if block.get("type") == "text"):
-                        raise ValueError("unexpected native Claude Code image annotation")
+                images = [part for part in parts if part.get("type") == "image"] if isinstance(parts, list) else []
+                if destination is results and images:
+                    if len(images) != 1 or any(
+                        part.get("type") != "text" or not re.fullmatch(r"\[Image: source: [^\r\n]+\]", part.get("text", ""))
+                        for part in parts if part.get("type") != "image"
+                    ):
+                        raise ValueError("unexpected Claude image annotation")
                     source = images[0]["source"]
-                    if source.get("type") != "base64" or not source["media_type"].startswith("image/"):
-                        raise ValueError("native Claude Code image receipt is not inline")
-                    value = {"type": "image", "mimeType": source["media_type"], "data": source["data"]}
+                    if source.get("type") != "base64" or source.get("media_type") not in {"image/png", "image/jpeg"}:
+                        raise ValueError("unexpected Claude image format")
+                    value = dict(type="image", data=source["data"], mimeType=source["media_type"])
+                    if "read_reference" in specs:
+                        from tasks.d.d5.receipts import original_preview
+                        value = original_preview(calls[item["tool_use_id"]], value, originals)
+                    destination[item["tool_use_id"]] = json.dumps(value)
                 else:
-                    value = json.loads(rendered)
-                results[item["tool_use_id"]] = rendered, value
-    if not results.keys() <= calls.keys():
-        raise ValueError("native Claude Code tool result has no matching call")
+                    destination[item["tool_use_id"]] = content(parts)
     for identifier, name in unavailable.items():
-        expected = f"<tool_use_error>Error: No such tool available: {name}</tool_use_error>"
-        if identifier in results or rejected.get(identifier) != expected:
+        denial = f"<tool_use_error>Error: No such tool available: {name}</tool_use_error>"
+        if identifier in results or rejected.get(identifier) != denial:
             raise ValueError("unexpected native Claude Code tool invocation")
-    return (Counter(_value_hash((*calls[identifier], value)) for identifier, (_, value) in results.items()),
-            [rendered for rendered, _ in results.values()])
+    if not (results.keys() | rejected.keys()) <= calls.keys():
+        raise ValueError("native Claude Code tool result has no matching call")
+    return Counter(_value_hash((*calls[identifier], json.loads(result)))
+                   for identifier, result in results.items()), results.values()
 
 
 def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools, faults):
@@ -338,7 +340,7 @@ def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools,
                 faults.append(f"{window}: {exc}")
         if harness == "claude-code" and block.get("snapshot_tree_hash"):
             try:
-                native, returned = _claude_receipts(events, session, runtime.get("model"), specs)
+                native, returned = _claude_receipts(events, session, runtime.get("model"), specs, raw_tools[window])
                 if native != Counter(_value_hash(receipt) for receipt in raw_tools[window]):
                     raise ValueError("tool journal differs from native Claude Code receipts")
                 for body in returned:

@@ -13,6 +13,7 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Work | [W7 · Meridian Plant A](tasks/w7/) | English material dev10, scoring dev9. Operate a twelve-shift plant, carry withdrawn contract terms forward and reconcile actual commitments. [Three frozen trajectories](rollout/w7/). |
 | Work | [W10 · OmniTax Global Tax Desk](tasks/w10/) | Carry state, international and minimum-tax positions across five cutoffs. [Portfolio 2.2](tasks/w10/PORTFOLIO.md) adds 24 cross-border settlements and closes with 40 examination requests. |
 | Work | [W11 · Nexus–Meridian](tasks/w11/) | Seven merger cutoffs, recycled identities, escrow recovery, signed audit decisions and a recalculated handover. |
+| Work | [W13 · WallGuard](tasks/w13/) | Adjudicate disclosure and privilege across fourteen windows. Carry onward access and real send outcomes into inquiry responses. [Native trials](rollout/w13/) |
 | Work | [W8 · Meridian Global Trade & Customs](tasks/w8/) | Six estates, 60 shipments and 24 migrated liquidations. Carry rulings and bank sweeps across 14 attendances, then reconcile the signed receipts. [Release validation](rollout/w8/) |
 | Work | [W9 · Northstar Holdings](tasks/w9/) | Reconcile 72 customs entries and 72 forward contracts, fund restricted trusts and recover vested claims before restructuring. [Final acceptance and rollouts](rollout/w9/) |
 | Work | [W15 · MedTrace](tasks/w15/) | Reconstruct medical-device lot lineage, reconcile custody and supply across 11 decision windows, and review signed corrective actions. [Native trajectories](tasks/w15/trajectories/) |
@@ -51,8 +52,13 @@ LongWorkMem-Bench evaluates whether agents carry decisions, constraints and unfi
 | Simulation | [S14 · Pit Wall](tasks/s14/) | Manage two cars across twenty Grands Prix, infer shifting tyre wear from time-gated telemetry and develop a car under a season budget cap. [Calibration and native trials](rollout/s14/) |
 | Simulation | [S17 · MetroFlow](tasks/s17/) | Build a growing 42-stop rail system and carry real-profile peak and event demand across 16 weeks. [Calibration and native trials](rollout/s17/) |
 | [Game development](tasks/g/) | [G1 · Greenhouse Defense](tasks/g/g1/) | Develop a browser tower-defense game over ten windows, honor a scoped rules change and reopen a save created under earlier rules. |
+| [Game development](tasks/g/) | [G2 · RuleShift](tasks/g/g2/) | Develop a word-rule puzzle across ten releases. Carry scoped Season decisions, replay Classic inputs, and ship two independently verified challenge rooms. |
+| [Game development](tasks/g/) | [G4 · RedChrono](tasks/g/g4/) · [Scores and traces](rollout/g/g4/) | Ship a C# strategy simulation across eighteen releases, resolve two expiring incident queues, and keep three generations of recordings playable. |
+| [Game development](tasks/g/) | [G5 · CinderCrypt](tasks/g/g5/) · [Gold](tasks/g/g5/gold/) · [Scores and traces](rollout/g/g5/) | Evolve an original Rust action RPG over eighteen releases, retain season rules, replay three generations and sustain a timed encounter. |
 | [3D design](tasks/d/) | [D1 · Single-cat production](tasks/d/d1/) | Carry a signed brief through editable modeling, posing, materials and export. Nine questions run for five or eight windows. |
 | [3D design](tasks/d/) | [D2 · Cat café exhibition](tasks/d/d2/) | Maintain seven models over ten windows and apply a scoped revision while preserving the accepted showroom and unmodified models. |
+| [3D design](tasks/d/) | [D11 · Articulated exhibition lamp](tasks/d/d1/questions/d11/) | In eight stages, build a working incandescent lamp and preserve mechanical connections, button travel and four-pose balance through a shade upgrade and GLB handover. |
+| [3D design](tasks/d/) | [D12 · Blind-box family](tasks/d/d1/questions/d12/) | Maintain six collectibles through a shared glaze change and partial rollback, then deliver the signed edition, studio views and six individual GLBs. |
 
 All published tasks use English participant instructions, materials and tools.
 

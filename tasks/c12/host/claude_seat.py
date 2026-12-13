@@ -1,10 +1,12 @@
 """One native Claude Code session with the participant shell in its own crun role."""
 import argparse
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
+import errno
 import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import socketserver
 import sqlite3
 import subprocess
@@ -25,7 +27,60 @@ from .release_gate import check
 
 TOOL = {"name":"shell", "description":"Run bash in the participant workspace. Read, edit, compile and test files here. Multiline commands and heredocs are supported. Each invocation starts in /workspace.",
         "inputSchema":{"type":"object","properties":{"command":{"type":"string"}},"required":["command"]}}
-ALLOWED = {"mcp__workspace__shell"}
+MCP_SERVER = "c12desk"
+ALLOWED = {f"mcp__{MCP_SERVER}__shell"}
+SHELL_RESULT = b"\x00c12-shell-result\x00"
+
+# The shell and its synchronous descendants have their own group inside the
+# participant role. The host-side crun timeout is only a transport fallback.
+ROLE_SHELL = f"""
+import os,selectors,signal,subprocess,sys,time
+
+seconds = float(sys.argv[1])
+command = ["/bin/bash", "-lc", sys.argv[2]]
+child = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
+
+def relay_until(deadline):
+    with selectors.DefaultSelector() as ready:
+        ready.register(child.stdout, selectors.EVENT_READ)
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0 or not ready.select(remaining):
+                raise subprocess.TimeoutExpired(command, seconds)
+            block = os.read(child.stdout.fileno(), 65536)
+            if not block:
+                return child.wait(timeout=max(0, deadline - time.monotonic()))
+            sys.stdout.buffer.write(block)
+            sys.stdout.buffer.flush()
+
+def stop_group():
+    try:
+        os.killpg(child.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+
+expired = False
+try:
+    status = relay_until(time.monotonic() + seconds)
+except subprocess.TimeoutExpired:
+    expired = True
+    stop_group()
+    try:
+        relay_until(time.monotonic() + 2)
+    except subprocess.TimeoutExpired:
+        pass
+    status = 124
+except BaseException:
+    stop_group()
+    raise
+finally:
+    child.stdout.close()
+if status < 0:
+    status = 128 - status
+sys.stdout.buffer.write({SHELL_RESULT!r} + bytes((status, expired)))
+sys.stdout.buffer.flush()
+sys.exit(status)
+"""
 
 # Both ends use one newline-delimited request per connection. Native Claude
 # owns MCP discovery, the tool calls, its context and its continuation policy.
@@ -49,11 +104,12 @@ env=dict(os.environ,HOME=str(base),PWD=str(base),TMPDIR=str(base),CLAUDE_CONFIG_
          ANTHROPIC_API_KEY=sys.argv[3],ANTHROPIC_SMALL_FAST_MODEL=sys.argv[2])
 relay=subprocess.Popen(['socat','TCP4-LISTEN:9472,bind=127.0.0.1,reuseaddr,fork','UNIX-CONNECT:/run/desk/provider.sock'])
 try:
-    cfg={'mcpServers':{'workspace':{'command':'/usr/bin/python3','args':['-I','/run/desk/mcp.py']}}}
+    server_name=sys.argv[4]
+    cfg={'mcpServers':{server_name:{'command':'/usr/bin/python3','args':['-I','/run/desk/mcp.py']}}}
     artifact=base/'mcp.json'
     artifact.write_text(json.dumps(cfg))
     argv=['/usr/local/bin/node','/opt/claude/cli.js','-p','--verbose','--output-format','stream-json','--model',sys.argv[2],
-          '--strict-mcp-config','--mcp-config',str(artifact),'--tools','','--allowedTools','mcp__workspace__shell',
+          '--strict-mcp-config','--mcp-config',str(artifact),'--tools','','--allowedTools',f'mcp__{server_name}__shell',
           '--permission-mode','dontAsk','--disable-slash-commands',sys.argv[1]]
     sys.exit(subprocess.run(argv,env=env,cwd=base).returncode)
 finally:
@@ -61,7 +117,7 @@ finally:
 """
 
 
-def desk(command, journal):
+def desk(command, journal, *, timeout=600):
     class Handler(socketserver.StreamRequestHandler):
         def handle(self):
             req = json.loads(self.rfile.readline())
@@ -71,26 +127,70 @@ def desk(command, journal):
             method = req["method"]
             if method == "initialize":
                 result = {"protocolVersion":req["params"]["protocolVersion"],"capabilities":{"tools":{}},
-                          "serverInfo":{"name":"workspace","version":"1"}}
+                          "serverInfo":{"name":MCP_SERVER,"version":"1"}}
             elif method == "tools/list":
                 result = {"tools":[TOOL]}
             elif method == "tools/call" and req["params"]["name"] == "shell":
-                cmd = req["params"]["arguments"]["command"]
+                args = req["params"].get("arguments")
+                cmd = args.get("command") if isinstance(args, dict) else None
+                if not isinstance(cmd, str) or not cmd.strip():
+                    result = {"isError": True, "content": [{"type": "text",
+                              "text": "Supply a nonempty string in the command field."}]}
+                    self.wfile.write(json.dumps({"jsonrpc": "2.0", "id": req["id"], "result": result}).encode()+b"\n")
+                    return
+                timeout_kind = None
                 try:
-                    proc = subprocess.run([*command, "/bin/bash", "-lc", cmd], stdout=subprocess.PIPE,
-                                          stderr=subprocess.STDOUT, timeout=600)
-                    text=proc.stdout.decode(errors="replace")
+                    proc = subprocess.run([*command, "/usr/bin/python3", "-I", "-c", ROLE_SHELL, str(timeout), cmd],
+                                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout+10)
                     rc=proc.returncode
+                    output = proc.stdout
+                    # Only the supervisor writes the last record, after relaying child bytes.
+                    if 0 <= rc <= 255:
+                        completed = SHELL_RESULT + bytes((rc, 0))
+                        expired = SHELL_RESULT + bytes((124, 1))
+                        if output.endswith(completed):
+                            output = output[:-len(completed)]
+                        elif rc == 124 and output.endswith(expired):
+                            output = output[:-len(expired)]
+                            timeout_kind = "command"
+                    text=output.decode(errors="replace")
                 except subprocess.TimeoutExpired as exc:
                     text=(exc.stdout or b"").decode(errors="replace")
                     rc=124
+                    timeout_kind = "launcher"
+                except OSError as exc:
+                    if exc.errno != errno.E2BIG:
+                        raise
+                    rc=126
+                    text=(f"The {len(os.fsencode(cmd))}-byte shell command exceeds an OS exec argument limit. "
+                          "Write the script to a workspace file in smaller calls, then run that file.")
+                entry = {"time":time.time(),"command":cmd,"returncode":rc,"output":text}
+                content = [{"type":"text","text":f"Exit {rc}\n"+text[:45000]}]
+                if timeout_kind:
+                    entry["timeout"] = timeout_kind
+                    message = (f"The shell command reached its {timeout:g}-second deadline." if timeout_kind == "command"
+                               else "The sandbox launcher did not return before its host deadline.")
+                    content.append({"type":"text","text":message})
                 with journal.open("a") as f:
-                    f.write(json.dumps({"time":time.time(),"command":cmd,"returncode":rc,"output":text})+"\n")
-                result = {"isError":rc!=0,"content":[{"type":"text","text":f"Exit {rc}\n"+text[:45000]}]}
+                    f.write(json.dumps(entry)+"\n")
+                result = {"isError":rc!=0,"content":content}
             else:
                 result = {}
             self.wfile.write(json.dumps({"jsonrpc":"2.0","id":req["id"],"result":result}).encode()+b"\n")
     return Handler
+
+
+def _raise_sigterm(signum, _frame):
+    raise SystemExit(128 + signum)
+
+
+@contextmanager
+def _watchdog_interrupt():
+    previous = signal.signal(signal.SIGTERM, _raise_sigterm)
+    try:
+        yield
+    finally:
+        signal.signal(signal.SIGTERM, previous)
 
 
 def run(a, key):
@@ -99,7 +199,8 @@ def run(a, key):
     (out/"trace").mkdir()
     start=time.monotonic()
     db=out/"intake.db"
-    with TemporaryDirectory(prefix="c12-cc-") as tmp, ExitStack() as stack:
+    # Keep the handler installed until both OCI roles and host services unwind.
+    with _watchdog_interrupt(), TemporaryDirectory(prefix="c12-cc-") as tmp, ExitStack() as stack:
         bundle=Path(tmp)
         bundle.chmod(0o711)
         public=bundle/"public"
@@ -150,7 +251,7 @@ def run(a, key):
         (root/"proc/self/exe").symlink_to("/usr/local/bin/node")
         (root/"proc/self/cwd").symlink_to("/workspace/build")
         home=writable(bundle/"home",ROLE_UID["verifier"])
-        cfg=config("verifier",root,["/usr/bin/python3","-I","-c",CONTROLLER,PROMPT,MODEL,gw.token],
+        cfg=config("verifier",root,["/usr/bin/python3","-I","-c",CONTROLLER,PROMPT,MODEL,gw.token,MCP_SERVER],
                    {"/workspace/build":home},address_limit=16<<30)
         cfg["process"]["rlimits"]=[r for r in cfg["process"]["rlimits"] if r["type"]!="RLIMIT_AS"]
         mount(cfg,root,deskdir,"/run/desk")

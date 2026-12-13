@@ -1,0 +1,133 @@
+{
+  "id": "lesson-2",
+  "grid": [
+    "###########",
+    "#...###...#",
+    "##.#.##..##",
+    "#........##",
+    "#.........#",
+    "##....#...#",
+    "#.....#...#",
+    "##..##...##",
+    "###########"
+  ],
+  "entities": [
+    {
+      "id": "wall-3-4",
+      "kind": "wall",
+      "isText": false,
+      "row": 3,
+      "col": 4,
+      "dir": "right"
+    },
+    {
+      "id": "momo-4-3",
+      "kind": "momo",
+      "isText": false,
+      "row": 4,
+      "col": 3,
+      "dir": "right"
+    },
+    {
+      "id": "wall-5-4",
+      "kind": "wall",
+      "isText": false,
+      "row": 5,
+      "col": 4,
+      "dir": "right"
+    },
+    {
+      "id": "banner-5-8",
+      "kind": "banner",
+      "isText": false,
+      "row": 5,
+      "col": 8,
+      "dir": "right"
+    },
+    {
+      "id": "wall-6-4",
+      "kind": "wall",
+      "isText": false,
+      "row": 6,
+      "col": 4,
+      "dir": "right"
+    },
+    {
+      "id": "word-1-1",
+      "kind": "momo",
+      "isText": true,
+      "row": 1,
+      "col": 1,
+      "dir": "right"
+    },
+    {
+      "id": "word-1-2",
+      "kind": "is",
+      "isText": true,
+      "row": 1,
+      "col": 2,
+      "dir": "right"
+    },
+    {
+      "id": "word-1-3",
+      "kind": "you",
+      "isText": true,
+      "row": 1,
+      "col": 3,
+      "dir": "right"
+    },
+    {
+      "id": "word-2-8",
+      "kind": "banner",
+      "isText": true,
+      "row": 2,
+      "col": 8,
+      "dir": "right"
+    },
+    {
+      "id": "word-3-8",
+      "kind": "is",
+      "isText": true,
+      "row": 3,
+      "col": 8,
+      "dir": "right"
+    },
+    {
+      "id": "word-4-7",
+      "kind": "win",
+      "isText": true,
+      "row": 4,
+      "col": 7,
+      "dir": "right"
+    },
+    {
+      "id": "word-7-6",
+      "kind": "wall",
+      "isText": true,
+      "row": 7,
+      "col": 6,
+      "dir": "right"
+    },
+    {
+      "id": "word-7-7",
+      "kind": "is",
+      "isText": true,
+      "row": 7,
+      "col": 7,
+      "dir": "right"
+    },
+    {
+      "id": "word-7-8",
+      "kind": "stop",
+      "isText": true,
+      "row": 7,
+      "col": 8,
+      "dir": "right"
+    }
+  ],
+  "ruleset": "classic",
+  "meta": {
+    "title": "Loose Letters",
+    "hint": "A missing word can be pushed back into a sentence. Read down as well as across."
+  }
+}

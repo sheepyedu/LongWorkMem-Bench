@@ -51,10 +51,16 @@ class Lot:
     wreck: str | None = None
 
 
+SETTLEMENT_VERSION = 2
+
+
 class Factory:
     """A deterministic event schedule on an integer-hour clock."""
 
-    def __init__(self, instance, *, nominal=False):
+    def __init__(self, instance, *, nominal=False, settlement_version=SETTLEMENT_VERSION):
+        if type(settlement_version) is not int or settlement_version not in (1, SETTLEMENT_VERSION):
+            raise ValueError("Unknown settlement version")
+        self.settlement_version = settlement_version
         self.instance = instance
         self.bindings = instance.bindings
         self.nominal = nominal
@@ -354,7 +360,14 @@ class Factory:
     def _settle(self, lot, tick):
         lot.state, lot.finish = "done", tick
         settings = dict(lot.settings)
+        # LITHO1 and LITHO2 are separate exposures. Only repeated passes of
+        # LITHO1 supersede one another. Compliance still checks every visit.
+        seen_first = False
         for visit in reversed(lot.visits):
+            if visit["stage"] == "LITHO1" and self.settlement_version >= 2:
+                if seen_first:
+                    continue
+                seen_first = True
             settings.update(visit["settings"])
         lot.yield_fraction, lot.defects, lot.causes = outcome(
             lot.sprint, self.bindings, settings, lot.visits, PRODUCTS[lot.product][0], nominal=self.nominal,

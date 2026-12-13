@@ -1,0 +1,4 @@
+game/bin/
+game/obj/
+__pycache__/
+dist/

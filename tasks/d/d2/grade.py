@@ -139,7 +139,8 @@ def evaluate(run, config):
     export_weight = 10 / len(CAT_SLOTS)
     for position, (identifier, (case, _)) in enumerate(CAT_SLOTS.items()):
         final = cat_from(states, 10, identifier)
-        glb, ref = evidence.glb(10, identifier, identifier + ".glb") if physical(final) else ({}, "")
+        glb, ref = (evidence.glb(10, identifier, identifier + ".glb", disable_bone_shape=True)
+                    if physical(final) else ({}, ""))
         record_ok = catalog(evidence, identifier, BREEDS[case.breed].label)
         points = export_weight if position < len(CAT_SLOTS) - 1 else 10 - export_weight * position
         clean = not glb.get("extra_meshes") and not glb.get("support_objects")
