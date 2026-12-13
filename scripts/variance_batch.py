@@ -5,7 +5,6 @@ from contextlib import ExitStack
 from datetime import UTC, datetime
 import fcntl
 import json
-import math
 import os
 from pathlib import Path
 import statistics
@@ -36,6 +35,15 @@ def read(path, default=None):
         return json.loads(path.read_bytes())
     except (FileNotFoundError, json.JSONDecodeError):
         return default
+
+
+def valid_score(grade):
+    """Zero is a score. A partial, boolean, NaN or invalid receipt is not."""
+    if not isinstance(grade, dict):
+        return False
+    points = grade.get("total", grade.get("score"))
+    return (grade.get("valid", True) is True and grade.get("complete", True) is True
+            and type(points) in (int, float) and 0 <= points <= 100)
 
 
 def run_task(task, dest):
@@ -136,7 +144,7 @@ def run_task(task, dest):
             raise ValueError("S6 season incomplete")
     save(dest / "grade.json", grade)
     points = grade.get("total", grade.get("score"))
-    if grade.get("valid", True) is False or not isinstance(points, (int, float)) or not math.isfinite(points):
+    if not valid_score(grade):
         raise ValueError("No valid score")
     print(f"{task.upper()} score={points}", flush=True)
 
@@ -160,8 +168,10 @@ def read_job(root, task, repeat):
         path = next(dest.glob("*/manifest.json"), None)
         if path:
             manifest = read(path, {})
-    score = grade.get("total", grade.get("score"))
     status = state.get("status", "queued")
+    if status == "scored" and not valid_score(grade):
+        status = "invalid"
+    score = grade.get("total", grade.get("score")) if status == "scored" else None
     turns = len(manifest.get("turns", manifest.get("calls", [])))
     if task == "s4":
         turns = sum("last_request" in row for row in manifest.get("blocks", []))
@@ -184,11 +194,11 @@ def read_job(root, task, repeat):
     if status == "scored":
         turns = TURNS[task]
     return dict(task=task.upper(), repeat=repeat, status=status,
-                score=score if status == "scored" else None,
+                score=score,
                 turns=turns, plannedTurns=TURNS[task],
                 compactWindow=state.get("compactWindow"), revision=state.get("revision"),
                 start=state.get("start"), end=state.get("end"),
-                **({"failureKind": state["failureKind"], "error": state["error"]}
+                **({"failureKind": state["failureKind"], "error": state.get("error")}
                    if "failureKind" in state else {}))
 
 
