@@ -1,0 +1,38 @@
+{
+  "ratings": {
+    "url": "https://www.govinfo.gov/content/pkg/FR-2022-01-13/html/2021-27735.htm",
+    "sha256": "a2af66ed03da289861270037201e2931648b17173fa25617ebbbd80a17031b0e"
+  },
+  "aggregation": {
+    "url": "https://www.govinfo.gov/content/pkg/FR-2020-10-21/html/2020-20973.htm",
+    "sha256": "3df5e84ca8ed6c46c09b5f8c4e1fb1253744c448669112b131571e308b0a60c7"
+  },
+  "clauses": {
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title48-vol2/xml/CFR-2024-title48-vol2-part52.xml",
+    "sha256": "9b2356f9d09bf7e4a450957dc59cace34df9de024c1c1921732fdcd5ae75f262"
+  },
+  "cfr18p35": {
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title18-vol1/xml/CFR-2024-title18-vol1-part35.xml",
+    "sha256": "97abe4de65ff455f725945b7b762a6071df2cd049026ae0896e229b3419c9f5b"
+  },
+  "cfr18p37": {
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title18-vol1/xml/CFR-2024-title18-vol1-part37.xml",
+    "sha256": "187987dcd2b6913d08aedd8e961c53956a6ba4250cd49febdac0bc0f3b4c11c9"
+  },
+  "cfr18p125": {
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title18-vol1/xml/CFR-2024-title18-vol1-part125.xml",
+    "sha256": "19acc85082647c71dd2f4841b0a6259caa1edda9619d9a75aaee213366d499ab"
+  },
+  "cfr18p141": {
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title18-vol1/xml/CFR-2024-title18-vol1-part141.xml",
+    "sha256": "9ed85439399f61870930f69c360bdd2402d3831b006f86d73b65329eef3d021b"
+  },
+  "cfr18p101": {
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title18-vol1/xml/CFR-2024-title18-vol1-part101.xml",
+    "sha256": "7141694efadfccceeab62faab313f1c9c9e46e077e1defcda2985ca1087b5abf"
+  },
+  "cfr49p192": {
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title49-vol3/xml/CFR-2024-title49-vol3-part192.xml",
+    "sha256": "68ec221ebfdb4606502190db3b75910e8ecf706f8c9407262a57ea2458476259"
+  }
+}

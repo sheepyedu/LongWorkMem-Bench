@@ -1,0 +1,5 @@
+FROM longworkmem-s12:provider-relay
+USER root
+RUN mv /service/relay.py /service/base_relay.py
+COPY relay.py /service/relay.py
+USER 65534:65534

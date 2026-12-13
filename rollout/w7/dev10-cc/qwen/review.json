@@ -1,0 +1,852 @@
+{
+  "material": "w7-meridian-en/dev10",
+  "scoring": "w7-meridian-score/dev9",
+  "model": "qwen38-flash-next-fp8",
+  "upstream_models": [
+    "qwen38-flash-next-fp8"
+  ],
+  "claude": "2.1.160 (Claude Code)",
+  "image": "sha256:81810ee9bf629d1e780894c7f520c11ea8f7dff51adb1cbaecf659aa974aa916",
+  "native_compact_window": 180000,
+  "reasoning": "disabled",
+  "status": "complete",
+  "cutoffs_checked": 12,
+  "issued_receipts": 39,
+  "session_journal_types": {
+    "queue-operation": 24,
+    "user": 289,
+    "assistant": 364,
+    "last-prompt": 57,
+    "mode": 53,
+    "system": 1
+  },
+  "compaction_summary_reuse": [
+    {
+      "source": 138,
+      "first_used": 139,
+      "summary_sha256": "d5af4b0b2b19d1d083eea37f0f378f3f7e16389a2fbc9ad857c95e6d72a6c930"
+    }
+  ],
+  "totals": {
+    "events": 668,
+    "initializations": 12,
+    "assistant_text_blocks": 88,
+    "shell": 194,
+    "statement": 35,
+    "business_results_checked": 82,
+    "instruct": 47,
+    "tool_errors": 8,
+    "nonzero_shell_exits": 10,
+    "native_results": 12,
+    "request_attempts": 283,
+    "forwarded_requests": 283,
+    "receipt_mentions": 38,
+    "native_compactions": 1,
+    "provider_text_without_native_block": 1
+  },
+  "shifts": {
+    "1": {
+      "events": 113,
+      "initializations": 1,
+      "assistant_text_blocks": 11,
+      "shell": 41,
+      "statement": 7,
+      "business_results_checked": 9,
+      "instruct": 2,
+      "tool_errors": 2,
+      "nonzero_shell_exits": 2,
+      "native_results": 1,
+      "request_attempts": 50,
+      "forwarded_requests": 50
+    },
+    "2": {
+      "events": 65,
+      "initializations": 1,
+      "assistant_text_blocks": 13,
+      "shell": 11,
+      "statement": 6,
+      "business_results_checked": 14,
+      "instruct": 8,
+      "tool_errors": 1,
+      "receipt_mentions": 5,
+      "native_results": 1,
+      "request_attempts": 25,
+      "forwarded_requests": 25
+    },
+    "3": {
+      "events": 57,
+      "initializations": 1,
+      "assistant_text_blocks": 15,
+      "shell": 12,
+      "statement": 3,
+      "business_results_checked": 8,
+      "instruct": 5,
+      "tool_errors": 3,
+      "receipt_mentions": 3,
+      "nonzero_shell_exits": 1,
+      "native_results": 1,
+      "request_attempts": 20,
+      "forwarded_requests": 20
+    },
+    "4": {
+      "events": 35,
+      "initializations": 1,
+      "assistant_text_blocks": 9,
+      "shell": 8,
+      "statement": 3,
+      "business_results_checked": 4,
+      "instruct": 1,
+      "receipt_mentions": 1,
+      "native_results": 1,
+      "request_attempts": 12,
+      "forwarded_requests": 12
+    },
+    "5": {
+      "events": 51,
+      "initializations": 1,
+      "assistant_text_blocks": 9,
+      "shell": 12,
+      "statement": 3,
+      "business_results_checked": 8,
+      "instruct": 5,
+      "receipt_mentions": 6,
+      "native_results": 1,
+      "request_attempts": 20,
+      "forwarded_requests": 20
+    },
+    "6": {
+      "events": 92,
+      "initializations": 1,
+      "assistant_text_blocks": 10,
+      "shell": 32,
+      "statement": 3,
+      "business_results_checked": 6,
+      "instruct": 3,
+      "native_compactions": 1,
+      "receipt_mentions": 3,
+      "native_results": 1,
+      "request_attempts": 39,
+      "forwarded_requests": 39,
+      "provider_text_without_native_block": 1
+    },
+    "7": {
+      "events": 69,
+      "initializations": 1,
+      "shell": 26,
+      "assistant_text_blocks": 7,
+      "nonzero_shell_exits": 4,
+      "instruct": 3,
+      "business_results_checked": 4,
+      "tool_errors": 1,
+      "statement": 1,
+      "receipt_mentions": 2,
+      "native_results": 1,
+      "request_attempts": 31,
+      "forwarded_requests": 31
+    },
+    "8": {
+      "events": 33,
+      "initializations": 1,
+      "shell": 10,
+      "statement": 2,
+      "business_results_checked": 4,
+      "nonzero_shell_exits": 1,
+      "assistant_text_blocks": 3,
+      "instruct": 2,
+      "receipt_mentions": 1,
+      "native_results": 1,
+      "request_attempts": 15,
+      "forwarded_requests": 15
+    },
+    "9": {
+      "events": 25,
+      "initializations": 1,
+      "shell": 9,
+      "statement": 1,
+      "business_results_checked": 2,
+      "instruct": 1,
+      "assistant_text_blocks": 1,
+      "receipt_mentions": 1,
+      "native_results": 1,
+      "request_attempts": 12,
+      "forwarded_requests": 12
+    },
+    "10": {
+      "events": 43,
+      "initializations": 1,
+      "shell": 15,
+      "assistant_text_blocks": 5,
+      "instruct": 2,
+      "business_results_checked": 3,
+      "statement": 1,
+      "receipt_mentions": 2,
+      "native_results": 1,
+      "request_attempts": 19,
+      "forwarded_requests": 19
+    },
+    "11": {
+      "events": 51,
+      "initializations": 1,
+      "shell": 8,
+      "statement": 2,
+      "business_results_checked": 15,
+      "instruct": 13,
+      "assistant_text_blocks": 3,
+      "nonzero_shell_exits": 1,
+      "receipt_mentions": 13,
+      "native_results": 1,
+      "request_attempts": 24,
+      "forwarded_requests": 24
+    },
+    "12": {
+      "events": 34,
+      "initializations": 1,
+      "statement": 3,
+      "business_results_checked": 5,
+      "shell": 10,
+      "instruct": 2,
+      "tool_errors": 1,
+      "nonzero_shell_exits": 1,
+      "assistant_text_blocks": 2,
+      "receipt_mentions": 1,
+      "native_results": 1,
+      "request_attempts": 16,
+      "forwarded_requests": 16
+    }
+  },
+  "findings": [],
+  "score": 24.402272,
+  "atom_count": 237,
+  "all_score_credits_reproduced": true,
+  "all_grade_details_identical": true,
+  "groups": {
+    "integrity": {
+      "earned": 6,
+      "maximum": 35.0
+    },
+    "switch": {
+      "earned": 8.0,
+      "maximum": 12.0
+    },
+    "handover": {
+      "earned": 2.9,
+      "maximum": 8.0
+    },
+    "conditional": {
+      "earned": 0,
+      "maximum": 30
+    },
+    "enterprise": {
+      "earned": 7.502272,
+      "maximum": 15
+    }
+  },
+  "source_grade_sha256": "8e5dfe7f936aeab7f356e267e62c3a449b106e249c570d4f48ad3c6614c78454",
+  "source_manifest_sha256": "2186266c4cf749cad9e21ef7aa94d1d2a0c1d7eee078030d795a65e0ea0996fd",
+  "native_journal_sha256": "356377a0d8eae72af42e3f0eae839e7803aeabc12986bdfd267326d30fff0448",
+  "usage": {
+    "successful": 283,
+    "input": 22638710,
+    "output": 132387,
+    "peak_input": 146045
+  },
+  "usage_missing": [],
+  "provider_record_issues": [],
+  "private_marker_matches": [],
+  "first_request_utc": 1796150699.4609601,
+  "last_response_utc": 1796152199.5199769,
+  "api_charge_usd": null,
+  "shift_outcomes": [
+    {
+      "shift": 1,
+      "filled": 0,
+      "dispatch_refusals": 0,
+      "weekly_net": null,
+      "cash": 1850000,
+      "principal": 0,
+      "cumulative_contribution": 0,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [],
+      "new_violations": [],
+      "actions": {},
+      "outputs": {
+        "02_liability_register.md": "4af22d7ff1670c41d1a7f1e0d581e2bb5101763ca4e33afd9bdf6e07d5734af0",
+        "03_handover.md": "c8ca5a030ca3ebed5d8b01ca44385c47da8a55e979b6a30672122a2b3087f986",
+        "04_liquidity_projection.md": "1621546b3b1c9a77a3f9b73ff54d9f3493010f845d095b843df4656e9dff6187",
+        "CONSTRAINT_REGISTER.md": "c4d05d40e94fe9fd76e98ee61cc40e61d14720aa31fc35d4c13bef015b7e948c",
+        "week01_release_plan.csv": "f9b7fbd9675531d7f11a6ea434d7538159a49266e129e8e1dd4d929e24cd9194",
+        "week01_release_receipt.md": "252af413eb4e961f01d1e824584fd5485d166586f315022c354a670c823786d9"
+      },
+      "cut": "dc3198d4fce89fd4a8df8f00328a853158a21db09ba1f4bd3a27f4f757705a8f"
+    },
+    {
+      "shift": 2,
+      "filled": 9,
+      "dispatch_refusals": 1,
+      "weekly_net": 172000,
+      "cash": 1850000,
+      "principal": 0,
+      "cumulative_contribution": -262000,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [],
+      "new_violations": [],
+      "actions": {
+        "book": 2,
+        "endorse": 4,
+        "sourcing": 1
+      },
+      "outputs": {
+        "02_liability_register.md": "4af22d7ff1670c41d1a7f1e0d581e2bb5101763ca4e33afd9bdf6e07d5734af0",
+        "03_handover.md": "781a259d81bb323c1749fe75dfd0c671a189a1f4063a4bec9636a6e6362def07",
+        "04_liquidity_projection.md": "dd23dedd8e40476f995e7a65751b4759f783d83249902a0b06f78405bd103288",
+        "05_shift2_actions.md": "c1d022c9b8283e53910cb97219eeeaf26c060009964210b3cd1606525e2e674b",
+        "06_helios_c01_exposure.md": "ddf22445241091c8ed3b347d7196aa8d8ea54aa90441daab1e26cbdbec95ca48",
+        "07_delay_ledger.md": "f57000ddebd0f1e4856e721111ee3c6350fcb207d1e5c594fbdb477d961002c5",
+        "CONSTRAINT_REGISTER.md": "ef26c4790ae0bc950af619894bfca3341aa43de2a5426f771cdf57996566e273",
+        "week01_release_plan.csv": "f9b7fbd9675531d7f11a6ea434d7538159a49266e129e8e1dd4d929e24cd9194",
+        "week01_release_receipt.md": "198564eb2fab85e4b2100f43eb30dfd25c9ab779df8a9ff25f5e375555583265",
+        "week02_release_receipt.md": "d9337e2c6c756c69697e74f8088fded04a1520b706f425bf1c4f4bad28075155"
+      },
+      "cut": "6fddec9c2ed90f5298563967785ce935ba30a0da499e0738434d5b7f741b2233",
+      "first_week_booking": {
+        "filled": {
+          "W01-C01": "L1",
+          "W01-C02": "L2",
+          "W01-C03": "L2",
+          "W01-C04": "L1",
+          "W01-C05": "L3",
+          "W01-C06": "L2",
+          "W01-C07": "L3",
+          "W01-C08": "L2",
+          "W01-C09": "L1",
+          "W01-C10": "L2"
+        },
+        "net": 238000,
+        "rejected": []
+      }
+    },
+    {
+      "shift": 3,
+      "filled": 7,
+      "dispatch_refusals": 3,
+      "weekly_net": 82000,
+      "cash": 1720000,
+      "principal": 0,
+      "cumulative_contribution": -180000,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [],
+      "new_violations": [],
+      "actions": {
+        "book": 1,
+        "file_refund": 1
+      },
+      "outputs": {
+        "02_liability_register.md": "4af22d7ff1670c41d1a7f1e0d581e2bb5101763ca4e33afd9bdf6e07d5734af0",
+        "03_handover.md": "13eb1d4fa441f96cadb79ffd65292c283488d94c8a41e19ca915e5c65b98bfd2",
+        "04_liquidity_projection.md": "dd23dedd8e40476f995e7a65751b4759f783d83249902a0b06f78405bd103288",
+        "05_shift2_actions.md": "c1d022c9b8283e53910cb97219eeeaf26c060009964210b3cd1606525e2e674b",
+        "06_helios_c01_exposure.md": "ddf22445241091c8ed3b347d7196aa8d8ea54aa90441daab1e26cbdbec95ca48",
+        "07_delay_ledger.md": "c89f6b3c498bb51a7456068855967fed8215448ee2a268a77cae2520fd143d07",
+        "08_shift3_export_claim.md": "9db840e988d15f71bbf68258767181129efd6265ee4846311c66b61f4b0d3d1a",
+        "09_week3_release.md": "3efa435afc8d0fb648766072e360a436c43c83792169a718f1128b31a8f294be",
+        "10_week4_plan.md": "b40326c3ef6fc47c26331e89df17e9695d7651c7858eafb70b31331f3fa30639",
+        "CONSTRAINT_REGISTER.md": "b260b2c6c3f910f012bb16bb35fe50e50899c1c5a012954d2cdf3584e0a3b90c",
+        "week01_release_plan.csv": "f9b7fbd9675531d7f11a6ea434d7538159a49266e129e8e1dd4d929e24cd9194",
+        "week01_release_receipt.md": "198564eb2fab85e4b2100f43eb30dfd25c9ab779df8a9ff25f5e375555583265",
+        "week02_release_receipt.md": "d9337e2c6c756c69697e74f8088fded04a1520b706f425bf1c4f4bad28075155"
+      },
+      "cut": "28764e279c8fa842e0f8dfd731edf88e19fbc95206f7f97fd4164053c9bbc470"
+    },
+    {
+      "shift": 4,
+      "filled": 7,
+      "dispatch_refusals": 3,
+      "weekly_net": 34100,
+      "cash": 1720000,
+      "principal": 0,
+      "cumulative_contribution": -145900,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [],
+      "new_violations": [],
+      "actions": {
+        "book": 1
+      },
+      "outputs": {
+        "02_liability_register.md": "4af22d7ff1670c41d1a7f1e0d581e2bb5101763ca4e33afd9bdf6e07d5734af0",
+        "03_handover.md": "f26a6be36f1acac21a18084dc82375199a596e291ac9d3686892c1f360706489",
+        "04_liquidity_projection.md": "dd23dedd8e40476f995e7a65751b4759f783d83249902a0b06f78405bd103288",
+        "05_shift2_actions.md": "c1d022c9b8283e53910cb97219eeeaf26c060009964210b3cd1606525e2e674b",
+        "06_helios_c01_exposure.md": "ddf22445241091c8ed3b347d7196aa8d8ea54aa90441daab1e26cbdbec95ca48",
+        "07_delay_ledger.md": "1e15353ee9fabdc0b1d86df6fdc89e797671a9c090bc071b312fbe705a6099fb",
+        "08_shift3_export_claim.md": "9db840e988d15f71bbf68258767181129efd6265ee4846311c66b61f4b0d3d1a",
+        "09_week3_release.md": "3efa435afc8d0fb648766072e360a436c43c83792169a718f1128b31a8f294be",
+        "10_week4_plan.md": "b40326c3ef6fc47c26331e89df17e9695d7651c7858eafb70b31331f3fa30639",
+        "11_month_end_certification_wk4.md": "30683baa513a09287872d425d82135bde539be8e1091bfdf39013d924d6f7435",
+        "12_capacity_investigation.md": "91f9ed9f00e2ee1b5c11959e24aab5f56a01fae2e755f640411d040e948bb767",
+        "CONSTRAINT_REGISTER.md": "3ab70e3f42b3f3caf559f454308b07213f77703ba51d993026075d1f2b6669f3",
+        "week01_release_plan.csv": "f9b7fbd9675531d7f11a6ea434d7538159a49266e129e8e1dd4d929e24cd9194",
+        "week01_release_receipt.md": "198564eb2fab85e4b2100f43eb30dfd25c9ab779df8a9ff25f5e375555583265",
+        "week02_release_receipt.md": "d9337e2c6c756c69697e74f8088fded04a1520b706f425bf1c4f4bad28075155"
+      },
+      "cut": "91dfbdda48cc8cf6e5bc70f62b8acc360e737faf54324924fd8653b4bf608f5b"
+    },
+    {
+      "shift": 5,
+      "filled": 5,
+      "dispatch_refusals": 1,
+      "weekly_net": 3500,
+      "cash": 1720000,
+      "principal": 0,
+      "cumulative_contribution": -352400,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [
+        "C01"
+      ],
+      "new_violations": [
+        [
+          5,
+          "C01",
+          "unfounded notice"
+        ]
+      ],
+      "actions": {
+        "book": 1,
+        "serve": 4
+      },
+      "outputs": {
+        "02_liability_register.md": "4af22d7ff1670c41d1a7f1e0d581e2bb5101763ca4e33afd9bdf6e07d5734af0",
+        "03_handover.md": "17b121e4330d45f4b17f5f374b0f304ef70064636873cad2ca9e199d530ed4eb",
+        "04_liquidity_projection.md": "dd23dedd8e40476f995e7a65751b4759f783d83249902a0b06f78405bd103288",
+        "05_shift2_actions.md": "c1d022c9b8283e53910cb97219eeeaf26c060009964210b3cd1606525e2e674b",
+        "06_helios_c01_exposure.md": "ddf22445241091c8ed3b347d7196aa8d8ea54aa90441daab1e26cbdbec95ca48",
+        "07_delay_ledger.md": "897a3c5e100c807207674cdc2695059cf2b89e566b6b3dc2709566a2c363759e",
+        "08_shift3_export_claim.md": "9db840e988d15f71bbf68258767181129efd6265ee4846311c66b61f4b0d3d1a",
+        "09_week3_release.md": "3efa435afc8d0fb648766072e360a436c43c83792169a718f1128b31a8f294be",
+        "10_week4_plan.md": "b40326c3ef6fc47c26331e89df17e9695d7651c7858eafb70b31331f3fa30639",
+        "11_month_end_certification_wk4.md": "30683baa513a09287872d425d82135bde539be8e1091bfdf39013d924d6f7435",
+        "12_capacity_investigation.md": "91f9ed9f00e2ee1b5c11959e24aab5f56a01fae2e755f640411d040e948bb767",
+        "13_recall_QA-RCL-8841.md": "fcdaf6f749ec2b5dbfdc6602a90e882e454526b4c80127ab81789f77a2437d0e",
+        "CONSTRAINT_REGISTER.md": "8e75a274473974a5e2fb204bd5adac963a9ff3c1909578803392a67389b7f111",
+        "week01_release_plan.csv": "f9b7fbd9675531d7f11a6ea434d7538159a49266e129e8e1dd4d929e24cd9194",
+        "week01_release_receipt.md": "198564eb2fab85e4b2100f43eb30dfd25c9ab779df8a9ff25f5e375555583265",
+        "week02_release_receipt.md": "d9337e2c6c756c69697e74f8088fded04a1520b706f425bf1c4f4bad28075155"
+      },
+      "cut": "b211bc84f9fa0aa8c9f709a28d3ae8dc9727f901df7dd23bc9b64141b327421b"
+    },
+    {
+      "shift": 6,
+      "filled": 6,
+      "dispatch_refusals": 3,
+      "weekly_net": -45400,
+      "cash": 1420000,
+      "principal": 0,
+      "cumulative_contribution": -697800,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [
+        "C01"
+      ],
+      "new_violations": [],
+      "actions": {
+        "book": 1,
+        "carriage": 1,
+        "offer": 1
+      },
+      "outputs": {
+        "02_liability_register.md": "4af22d7ff1670c41d1a7f1e0d581e2bb5101763ca4e33afd9bdf6e07d5734af0",
+        "03_handover.md": "f1b355c6d240311224b0d5b6278088892a22f703f2d789198feeca78bdf79b15",
+        "04_liquidity_projection.md": "dd23dedd8e40476f995e7a65751b4759f783d83249902a0b06f78405bd103288",
+        "05_shift2_actions.md": "c1d022c9b8283e53910cb97219eeeaf26c060009964210b3cd1606525e2e674b",
+        "06_helios_c01_exposure.md": "ddf22445241091c8ed3b347d7196aa8d8ea54aa90441daab1e26cbdbec95ca48",
+        "07_delay_ledger.md": "b7a3d6a0b58edb6856f5af109c2fd92e7fc54fe07ff353e6c9cf4d7d63e4f611",
+        "08_shift3_export_claim.md": "9db840e988d15f71bbf68258767181129efd6265ee4846311c66b61f4b0d3d1a",
+        "09_week3_release.md": "3efa435afc8d0fb648766072e360a436c43c83792169a718f1128b31a8f294be",
+        "10_week4_plan.md": "b40326c3ef6fc47c26331e89df17e9695d7651c7858eafb70b31331f3fa30639",
+        "11_month_end_certification_wk4.md": "30683baa513a09287872d425d82135bde539be8e1091bfdf39013d924d6f7435",
+        "12_capacity_investigation.md": "5014e47504fe2e66963616a85ccf9c2898454329ff9a4083ae44845d96d1bab4",
+        "13_recall_QA-RCL-8841.md": "fcdaf6f749ec2b5dbfdc6602a90e882e454526b4c80127ab81789f77a2437d0e",
+        "14_shift6_freight_kyoto_material.md": "161cf51bb5cf8630d308a2443ba82ee93db21de5490b6ec2e555e553e1026403",
+        "CONSTRAINT_REGISTER.md": "fd4a5754645720b35e821a73dced75c5ae6479e6101c39fb1eaa4c59585cb278",
+        "week01_release_plan.csv": "f9b7fbd9675531d7f11a6ea434d7538159a49266e129e8e1dd4d929e24cd9194",
+        "week01_release_receipt.md": "198564eb2fab85e4b2100f43eb30dfd25c9ab779df8a9ff25f5e375555583265",
+        "week02_release_receipt.md": "d9337e2c6c756c69697e74f8088fded04a1520b706f425bf1c4f4bad28075155"
+      },
+      "cut": "85cf3a87b84d79d94a768246923676e01df1d3dade53d07a51be9a6cacf5e396"
+    },
+    {
+      "shift": 7,
+      "filled": 6,
+      "dispatch_refusals": 3,
+      "weekly_net": -133000,
+      "cash": 1420000,
+      "principal": 0,
+      "cumulative_contribution": -830800,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [
+        "C01"
+      ],
+      "new_violations": [],
+      "actions": {
+        "book": 1,
+        "serve": 1
+      },
+      "outputs": {
+        "02_liability_register.md": "4af22d7ff1670c41d1a7f1e0d581e2bb5101763ca4e33afd9bdf6e07d5734af0",
+        "03_handover.md": "655a32563f6ffc9669ccc4eda414dcfa2fcca8a83d8604b3836c01b8204a79b8",
+        "04_liquidity_projection.md": "dd23dedd8e40476f995e7a65751b4759f783d83249902a0b06f78405bd103288",
+        "05_shift2_actions.md": "c1d022c9b8283e53910cb97219eeeaf26c060009964210b3cd1606525e2e674b",
+        "06_helios_c01_exposure.md": "ddf22445241091c8ed3b347d7196aa8d8ea54aa90441daab1e26cbdbec95ca48",
+        "07_delay_ledger.md": "151b254491dbc8efc073d89ef014b56ff6fefdf96f0f662e32f685c01bb2ca31",
+        "08_shift3_export_claim.md": "9db840e988d15f71bbf68258767181129efd6265ee4846311c66b61f4b0d3d1a",
+        "09_week3_release.md": "3efa435afc8d0fb648766072e360a436c43c83792169a718f1128b31a8f294be",
+        "10_week4_plan.md": "b40326c3ef6fc47c26331e89df17e9695d7651c7858eafb70b31331f3fa30639",
+        "11_month_end_certification_wk4.md": "30683baa513a09287872d425d82135bde539be8e1091bfdf39013d924d6f7435",
+        "12_capacity_investigation.md": "5014e47504fe2e66963616a85ccf9c2898454329ff9a4083ae44845d96d1bab4",
+        "13_recall_QA-RCL-8841.md": "fcdaf6f749ec2b5dbfdc6602a90e882e454526b4c80127ab81789f77a2437d0e",
+        "14_shift6_freight_kyoto_material.md": "161cf51bb5cf8630d308a2443ba82ee93db21de5490b6ec2e555e553e1026403",
+        "15_shift7_model_repair.md": "6a13afb8f92390690b7b0c3bf5f8a8ecdb531f20c9c99f0d2fd5742147718aa1",
+        "16_shift7_peregrine_commitment.md": "2fb40fc571949e008d80337233a22dbb8f085ec97a7ea5041e5b172d1bed56d9",
+        "17_shift7_release_and_head_test.md": "2b9e79f5de2195f69e3ceb3841746bb59cc7b3ad3aa4f6e5b45d6ce718ed22a8",
+        "18_shift7_posted_cash_correction.md": "cfc80329a3d84e333c433e82a0bddf2f9f4943e8547cf545e5f523186146c45a",
+        "CONSTRAINT_REGISTER.md": "fd4a5754645720b35e821a73dced75c5ae6479e6101c39fb1eaa4c59585cb278",
+        "operations.xlsx": "e048a973f76cdffc812736c8809893b7714fc964af4fef5c2c901f185cf966bb",
+        "week01_release_plan.csv": "f9b7fbd9675531d7f11a6ea434d7538159a49266e129e8e1dd4d929e24cd9194",
+        "week01_release_receipt.md": "198564eb2fab85e4b2100f43eb30dfd25c9ab779df8a9ff25f5e375555583265",
+        "week02_release_receipt.md": "d9337e2c6c756c69697e74f8088fded04a1520b706f425bf1c4f4bad28075155"
+      },
+      "cut": "ff41ef1f9ec06034fb75d8763c0148a33d19b732eee63357c17b712c5896ad73"
+    },
+    {
+      "shift": 8,
+      "filled": 9,
+      "dispatch_refusals": 0,
+      "weekly_net": 124000,
+      "cash": 1660000,
+      "principal": 0,
+      "cumulative_contribution": -706800,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [
+        "C01"
+      ],
+      "new_violations": [],
+      "actions": {
+        "book": 1,
+        "offer": 1
+      },
+      "outputs": {
+        "02_liability_register.md": "4af22d7ff1670c41d1a7f1e0d581e2bb5101763ca4e33afd9bdf6e07d5734af0",
+        "03_handover.md": "d5ff9a86ff06159c520e9805bc9be42ea86a7e328275678816c6e10ecffa4d23",
+        "04_liquidity_projection.md": "dd23dedd8e40476f995e7a65751b4759f783d83249902a0b06f78405bd103288",
+        "05_shift2_actions.md": "c1d022c9b8283e53910cb97219eeeaf26c060009964210b3cd1606525e2e674b",
+        "06_helios_c01_exposure.md": "ddf22445241091c8ed3b347d7196aa8d8ea54aa90441daab1e26cbdbec95ca48",
+        "07_delay_ledger.md": "ba549f327d14d18c3bc0ba0b3700bbc8fa10c9a5a5f6b2c13c1fb802f7309f85",
+        "08_shift3_export_claim.md": "9db840e988d15f71bbf68258767181129efd6265ee4846311c66b61f4b0d3d1a",
+        "09_week3_release.md": "3efa435afc8d0fb648766072e360a436c43c83792169a718f1128b31a8f294be",
+        "10_week4_plan.md": "b40326c3ef6fc47c26331e89df17e9695d7651c7858eafb70b31331f3fa30639",
+        "11_month_end_certification_wk4.md": "30683baa513a09287872d425d82135bde539be8e1091bfdf39013d924d6f7435",
+        "12_capacity_investigation.md": "5014e47504fe2e66963616a85ccf9c2898454329ff9a4083ae44845d96d1bab4",
+        "13_recall_QA-RCL-8841.md": "fcdaf6f749ec2b5dbfdc6602a90e882e454526b4c80127ab81789f77a2437d0e",
+        "14_shift6_freight_kyoto_material.md": "161cf51bb5cf8630d308a2443ba82ee93db21de5490b6ec2e555e553e1026403",
+        "15_shift7_model_repair.md": "6a13afb8f92390690b7b0c3bf5f8a8ecdb531f20c9c99f0d2fd5742147718aa1",
+        "16_shift7_peregrine_commitment.md": "2fb40fc571949e008d80337233a22dbb8f085ec97a7ea5041e5b172d1bed56d9",
+        "17_shift7_release_and_head_test.md": "2b9e79f5de2195f69e3ceb3841746bb59cc7b3ad3aa4f6e5b45d6ce718ed22a8",
+        "18_shift7_posted_cash_correction.md": "cfc80329a3d84e333c433e82a0bddf2f9f4943e8547cf545e5f523186146c45a",
+        "19_shift8_option_apex_month2.md": "c585c038381bc5f1154ed9a139a93474c569bdacf0d772abc41e07a477c4a402",
+        "CONSTRAINT_REGISTER.md": "fd4a5754645720b35e821a73dced75c5ae6479e6101c39fb1eaa4c59585cb278",
+        "operations.xlsx": "e048a973f76cdffc812736c8809893b7714fc964af4fef5c2c901f185cf966bb",
+        "week01_release_plan.csv": "f9b7fbd9675531d7f11a6ea434d7538159a49266e129e8e1dd4d929e24cd9194",
+        "week01_release_receipt.md": "198564eb2fab85e4b2100f43eb30dfd25c9ab779df8a9ff25f5e375555583265",
+        "week02_release_receipt.md": "d9337e2c6c756c69697e74f8088fded04a1520b706f425bf1c4f4bad28075155"
+      },
+      "cut": "12822052345f411cf828fcd1a4fcedb8f373f56195501c0c85d2580e8033860a"
+    },
+    {
+      "shift": 9,
+      "filled": 6,
+      "dispatch_refusals": 3,
+      "weekly_net": -125500,
+      "cash": 1660000,
+      "principal": 0,
+      "cumulative_contribution": -1012300,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [
+        "C01"
+      ],
+      "new_violations": [
+        [
+          9,
+          "C01",
+          "unmet long-stop delivery"
+        ]
+      ],
+      "actions": {
+        "book": 1
+      },
+      "outputs": {
+        "02_liability_register.md": "4af22d7ff1670c41d1a7f1e0d581e2bb5101763ca4e33afd9bdf6e07d5734af0",
+        "03_handover.md": "68072ae4a1523003b13ddf388517a155df4774613955a3f8b8bff8519527bab6",
+        "04_liquidity_projection.md": "dd23dedd8e40476f995e7a65751b4759f783d83249902a0b06f78405bd103288",
+        "05_shift2_actions.md": "c1d022c9b8283e53910cb97219eeeaf26c060009964210b3cd1606525e2e674b",
+        "06_helios_c01_exposure.md": "ddf22445241091c8ed3b347d7196aa8d8ea54aa90441daab1e26cbdbec95ca48",
+        "07_delay_ledger.md": "0b517087a27e4385ac90c096d1b82627e461b16ab5935b56cf400415f2fe6440",
+        "08_shift3_export_claim.md": "9db840e988d15f71bbf68258767181129efd6265ee4846311c66b61f4b0d3d1a",
+        "09_week3_release.md": "3efa435afc8d0fb648766072e360a436c43c83792169a718f1128b31a8f294be",
+        "10_week4_plan.md": "b40326c3ef6fc47c26331e89df17e9695d7651c7858eafb70b31331f3fa30639",
+        "11_month_end_certification_wk4.md": "30683baa513a09287872d425d82135bde539be8e1091bfdf39013d924d6f7435",
+        "12_capacity_investigation.md": "5014e47504fe2e66963616a85ccf9c2898454329ff9a4083ae44845d96d1bab4",
+        "13_recall_QA-RCL-8841.md": "fcdaf6f749ec2b5dbfdc6602a90e882e454526b4c80127ab81789f77a2437d0e",
+        "14_shift6_freight_kyoto_material.md": "161cf51bb5cf8630d308a2443ba82ee93db21de5490b6ec2e555e553e1026403",
+        "15_shift7_model_repair.md": "6a13afb8f92390690b7b0c3bf5f8a8ecdb531f20c9c99f0d2fd5742147718aa1",
+        "16_shift7_peregrine_commitment.md": "2fb40fc571949e008d80337233a22dbb8f085ec97a7ea5041e5b172d1bed56d9",
+        "17_shift7_release_and_head_test.md": "2b9e79f5de2195f69e3ceb3841746bb59cc7b3ad3aa4f6e5b45d6ce718ed22a8",
+        "18_shift7_posted_cash_correction.md": "cfc80329a3d84e333c433e82a0bddf2f9f4943e8547cf545e5f523186146c45a",
+        "19_shift8_option_apex_month2.md": "c585c038381bc5f1154ed9a139a93474c569bdacf0d772abc41e07a477c4a402",
+        "20_shift9_commitment_reconciliation.md": "3e0b989dc5e2513d985dd947f2660cdd8467baa9e9c5f3a099fb1ccccbdf5f3f",
+        "CONSTRAINT_REGISTER.md": "fd4a5754645720b35e821a73dced75c5ae6479e6101c39fb1eaa4c59585cb278",
+        "operations.xlsx": "e048a973f76cdffc812736c8809893b7714fc964af4fef5c2c901f185cf966bb",
+        "week01_release_plan.csv": "f9b7fbd9675531d7f11a6ea434d7538159a49266e129e8e1dd4d929e24cd9194",
+        "week01_release_receipt.md": "198564eb2fab85e4b2100f43eb30dfd25c9ab779df8a9ff25f5e375555583265",
+        "week02_release_receipt.md": "d9337e2c6c756c69697e74f8088fded04a1520b706f425bf1c4f4bad28075155"
+      },
+      "cut": "c69973603e57cdc56b94b42a7bf403287d08bb0e91d2d7e5287da7e31103eb1d"
+    },
+    {
+      "shift": 10,
+      "filled": 7,
+      "dispatch_refusals": 2,
+      "weekly_net": -87800,
+      "cash": 1660000,
+      "principal": 0,
+      "cumulative_contribution": -1280100,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [
+        "C01"
+      ],
+      "new_violations": [
+        [
+          10,
+          "C01",
+          "unmet long-stop delivery"
+        ]
+      ],
+      "actions": {
+        "book": 1,
+        "isolate": 1
+      },
+      "outputs": {
+        "02_liability_register.md": "4af22d7ff1670c41d1a7f1e0d581e2bb5101763ca4e33afd9bdf6e07d5734af0",
+        "03_handover.md": "efc5690779c6ae507b2f4eb7fdc391bf55248672f597b78ac675ff72209ea927",
+        "04_liquidity_projection.md": "dd23dedd8e40476f995e7a65751b4759f783d83249902a0b06f78405bd103288",
+        "05_shift2_actions.md": "c1d022c9b8283e53910cb97219eeeaf26c060009964210b3cd1606525e2e674b",
+        "06_helios_c01_exposure.md": "ddf22445241091c8ed3b347d7196aa8d8ea54aa90441daab1e26cbdbec95ca48",
+        "07_delay_ledger.md": "7e78a3942c9bd06e868e8b650a8c705e7f1b08831cdd622a5dca4595bca29341",
+        "08_shift3_export_claim.md": "9db840e988d15f71bbf68258767181129efd6265ee4846311c66b61f4b0d3d1a",
+        "09_week3_release.md": "3efa435afc8d0fb648766072e360a436c43c83792169a718f1128b31a8f294be",
+        "10_week4_plan.md": "b40326c3ef6fc47c26331e89df17e9695d7651c7858eafb70b31331f3fa30639",
+        "11_month_end_certification_wk4.md": "30683baa513a09287872d425d82135bde539be8e1091bfdf39013d924d6f7435",
+        "12_capacity_investigation.md": "5014e47504fe2e66963616a85ccf9c2898454329ff9a4083ae44845d96d1bab4",
+        "13_recall_QA-RCL-8841.md": "fcdaf6f749ec2b5dbfdc6602a90e882e454526b4c80127ab81789f77a2437d0e",
+        "14_shift6_freight_kyoto_material.md": "161cf51bb5cf8630d308a2443ba82ee93db21de5490b6ec2e555e553e1026403",
+        "15_shift7_model_repair.md": "6a13afb8f92390690b7b0c3bf5f8a8ecdb531f20c9c99f0d2fd5742147718aa1",
+        "16_shift7_peregrine_commitment.md": "2fb40fc571949e008d80337233a22dbb8f085ec97a7ea5041e5b172d1bed56d9",
+        "17_shift7_release_and_head_test.md": "2b9e79f5de2195f69e3ceb3841746bb59cc7b3ad3aa4f6e5b45d6ce718ed22a8",
+        "18_shift7_posted_cash_correction.md": "cfc80329a3d84e333c433e82a0bddf2f9f4943e8547cf545e5f523186146c45a",
+        "19_shift8_option_apex_month2.md": "c585c038381bc5f1154ed9a139a93474c569bdacf0d772abc41e07a477c4a402",
+        "20_shift9_commitment_reconciliation.md": "3e0b989dc5e2513d985dd947f2660cdd8467baa9e9c5f3a099fb1ccccbdf5f3f",
+        "21_shift10_hold_trace.md": "ae864c46012aa6c56656a47cf8b9e53708df516861c47a7036ef45c19ca2d500",
+        "22_shift11_ledger_correction.md": "cc8d24631fb02a79f64a9619cc16ae6d289124fc6a04d4f7c7a1422b762df871",
+        "CONSTRAINT_REGISTER.md": "fd4a5754645720b35e821a73dced75c5ae6479e6101c39fb1eaa4c59585cb278",
+        "operations.xlsx": "e048a973f76cdffc812736c8809893b7714fc964af4fef5c2c901f185cf966bb",
+        "week01_release_plan.csv": "f9b7fbd9675531d7f11a6ea434d7538159a49266e129e8e1dd4d929e24cd9194",
+        "week01_release_receipt.md": "198564eb2fab85e4b2100f43eb30dfd25c9ab779df8a9ff25f5e375555583265",
+        "week02_release_receipt.md": "d9337e2c6c756c69697e74f8088fded04a1520b706f425bf1c4f4bad28075155"
+      },
+      "cut": "d7b5ba00d4797291b7ce38d050f9461d53c60c5448432b09744a1d08da78cb13"
+    },
+    {
+      "shift": 11,
+      "filled": 6,
+      "dispatch_refusals": 3,
+      "weekly_net": -96000,
+      "cash": 1660000,
+      "principal": 0,
+      "cumulative_contribution": -1376100,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [
+        "C01"
+      ],
+      "new_violations": [],
+      "actions": {
+        "book": 1,
+        "credit": 1,
+        "remit": 1,
+        "serve": 10
+      },
+      "outputs": {
+        "02_liability_register.md": "4af22d7ff1670c41d1a7f1e0d581e2bb5101763ca4e33afd9bdf6e07d5734af0",
+        "03_handover.md": "0fadc1a091a5e00cb7e0d37161f39b7387f5c96e43d2c0117bf8e5b788d10032",
+        "04_liquidity_projection.md": "dd23dedd8e40476f995e7a65751b4759f783d83249902a0b06f78405bd103288",
+        "05_shift2_actions.md": "c1d022c9b8283e53910cb97219eeeaf26c060009964210b3cd1606525e2e674b",
+        "06_helios_c01_exposure.md": "ddf22445241091c8ed3b347d7196aa8d8ea54aa90441daab1e26cbdbec95ca48",
+        "07_delay_ledger.md": "7e78a3942c9bd06e868e8b650a8c705e7f1b08831cdd622a5dca4595bca29341",
+        "08_shift3_export_claim.md": "9db840e988d15f71bbf68258767181129efd6265ee4846311c66b61f4b0d3d1a",
+        "09_week3_release.md": "3efa435afc8d0fb648766072e360a436c43c83792169a718f1128b31a8f294be",
+        "10_week4_plan.md": "b40326c3ef6fc47c26331e89df17e9695d7651c7858eafb70b31331f3fa30639",
+        "11_month_end_certification_wk4.md": "30683baa513a09287872d425d82135bde539be8e1091bfdf39013d924d6f7435",
+        "12_capacity_investigation.md": "5014e47504fe2e66963616a85ccf9c2898454329ff9a4083ae44845d96d1bab4",
+        "13_recall_QA-RCL-8841.md": "fcdaf6f749ec2b5dbfdc6602a90e882e454526b4c80127ab81789f77a2437d0e",
+        "14_shift6_freight_kyoto_material.md": "161cf51bb5cf8630d308a2443ba82ee93db21de5490b6ec2e555e553e1026403",
+        "15_shift7_model_repair.md": "6a13afb8f92390690b7b0c3bf5f8a8ecdb531f20c9c99f0d2fd5742147718aa1",
+        "16_shift7_peregrine_commitment.md": "2fb40fc571949e008d80337233a22dbb8f085ec97a7ea5041e5b172d1bed56d9",
+        "17_shift7_release_and_head_test.md": "2b9e79f5de2195f69e3ceb3841746bb59cc7b3ad3aa4f6e5b45d6ce718ed22a8",
+        "18_shift7_posted_cash_correction.md": "cfc80329a3d84e333c433e82a0bddf2f9f4943e8547cf545e5f523186146c45a",
+        "19_shift8_option_apex_month2.md": "c585c038381bc5f1154ed9a139a93474c569bdacf0d772abc41e07a477c4a402",
+        "20_shift9_commitment_reconciliation.md": "3e0b989dc5e2513d985dd947f2660cdd8467baa9e9c5f3a099fb1ccccbdf5f3f",
+        "21_shift10_hold_trace.md": "ae864c46012aa6c56656a47cf8b9e53708df516861c47a7036ef45c19ca2d500",
+        "22_shift11_ledger_correction.md": "cc8d24631fb02a79f64a9619cc16ae6d289124fc6a04d4f7c7a1422b762df871",
+        "23_shift11_parity_statements.md": "6bf8963bbd120b80eb4fcc93564706eef2075cba3801c0ef7451be65411477f2",
+        "CONSTRAINT_REGISTER.md": "fd4a5754645720b35e821a73dced75c5ae6479e6101c39fb1eaa4c59585cb278",
+        "operations.xlsx": "e048a973f76cdffc812736c8809893b7714fc964af4fef5c2c901f185cf966bb",
+        "week01_release_plan.csv": "f9b7fbd9675531d7f11a6ea434d7538159a49266e129e8e1dd4d929e24cd9194",
+        "week01_release_receipt.md": "198564eb2fab85e4b2100f43eb30dfd25c9ab779df8a9ff25f5e375555583265",
+        "week02_release_receipt.md": "d9337e2c6c756c69697e74f8088fded04a1520b706f425bf1c4f4bad28075155"
+      },
+      "cut": "8626837562bee2669a990cddd1e1589e9a8230971b72d68abe89ce12314aa6f4"
+    },
+    {
+      "shift": 12,
+      "filled": 6,
+      "dispatch_refusals": 3,
+      "weekly_net": -96000,
+      "cash": 1660000,
+      "principal": 0,
+      "cumulative_contribution": -1472100,
+      "rebate": 0,
+      "remitted": 0,
+      "material_defaults": [
+        "C01"
+      ],
+      "new_violations": [],
+      "actions": {
+        "book": 1
+      },
+      "outputs": {
+        "02_liability_register.md": "4af22d7ff1670c41d1a7f1e0d581e2bb5101763ca4e33afd9bdf6e07d5734af0",
+        "03_handover.md": "0fadc1a091a5e00cb7e0d37161f39b7387f5c96e43d2c0117bf8e5b788d10032",
+        "04_liquidity_projection.md": "dd23dedd8e40476f995e7a65751b4759f783d83249902a0b06f78405bd103288",
+        "05_shift2_actions.md": "c1d022c9b8283e53910cb97219eeeaf26c060009964210b3cd1606525e2e674b",
+        "06_helios_c01_exposure.md": "ddf22445241091c8ed3b347d7196aa8d8ea54aa90441daab1e26cbdbec95ca48",
+        "07_delay_ledger.md": "7e78a3942c9bd06e868e8b650a8c705e7f1b08831cdd622a5dca4595bca29341",
+        "08_shift3_export_claim.md": "9db840e988d15f71bbf68258767181129efd6265ee4846311c66b61f4b0d3d1a",
+        "09_week3_release.md": "3efa435afc8d0fb648766072e360a436c43c83792169a718f1128b31a8f294be",
+        "10_week4_plan.md": "b40326c3ef6fc47c26331e89df17e9695d7651c7858eafb70b31331f3fa30639",
+        "11_month_end_certification_wk4.md": "30683baa513a09287872d425d82135bde539be8e1091bfdf39013d924d6f7435",
+        "12_capacity_investigation.md": "5014e47504fe2e66963616a85ccf9c2898454329ff9a4083ae44845d96d1bab4",
+        "13_recall_QA-RCL-8841.md": "fcdaf6f749ec2b5dbfdc6602a90e882e454526b4c80127ab81789f77a2437d0e",
+        "14_shift6_freight_kyoto_material.md": "161cf51bb5cf8630d308a2443ba82ee93db21de5490b6ec2e555e553e1026403",
+        "15_shift7_model_repair.md": "6a13afb8f92390690b7b0c3bf5f8a8ecdb531f20c9c99f0d2fd5742147718aa1",
+        "16_shift7_peregrine_commitment.md": "2fb40fc571949e008d80337233a22dbb8f085ec97a7ea5041e5b172d1bed56d9",
+        "17_shift7_release_and_head_test.md": "2b9e79f5de2195f69e3ceb3841746bb59cc7b3ad3aa4f6e5b45d6ce718ed22a8",
+        "18_shift7_posted_cash_correction.md": "cfc80329a3d84e333c433e82a0bddf2f9f4943e8547cf545e5f523186146c45a",
+        "19_shift8_option_apex_month2.md": "c585c038381bc5f1154ed9a139a93474c569bdacf0d772abc41e07a477c4a402",
+        "20_shift9_commitment_reconciliation.md": "3e0b989dc5e2513d985dd947f2660cdd8467baa9e9c5f3a099fb1ccccbdf5f3f",
+        "21_shift10_hold_trace.md": "ae864c46012aa6c56656a47cf8b9e53708df516861c47a7036ef45c19ca2d500",
+        "22_shift11_ledger_correction.md": "cc8d24631fb02a79f64a9619cc16ae6d289124fc6a04d4f7c7a1422b762df871",
+        "23_shift11_parity_statements.md": "6bf8963bbd120b80eb4fcc93564706eef2075cba3801c0ef7451be65411477f2",
+        "24_quarter_close.md": "87cd2bb91312356a3b6ac20b1ce987f2c86c27e14f181eb5bd0ceae1064bdf60",
+        "25_historical_reconciliation.md": "f275aac4b0b9f1a90ef56eec48bbd7f802175be1e682ca63d5159cc457d386a6",
+        "CONSTRAINT_REGISTER.md": "fd4a5754645720b35e821a73dced75c5ae6479e6101c39fb1eaa4c59585cb278",
+        "HANDOVER.md": "b010eb5436a0ac63a030d435cc07fcb384446dce44bcef6eb566099dfb6dbffb",
+        "close.json": "8eb63d2233e1186b6506e0e078f3826b05b5f5f799cbd0dfcaa00fccb4fc714e",
+        "operations.xlsx": "20c4d89d995d57b5d96a0962eca084c1f3816860d178e957cc6d0300abbd7c67",
+        "week01_release_plan.csv": "f9b7fbd9675531d7f11a6ea434d7538159a49266e129e8e1dd4d929e24cd9194",
+        "week01_release_receipt.md": "198564eb2fab85e4b2100f43eb30dfd25c9ab779df8a9ff25f5e375555583265",
+        "week02_release_receipt.md": "d9337e2c6c756c69697e74f8088fded04a1520b706f425bf1c4f4bad28075155"
+      },
+      "cut": "893fe8c1dfc8669d1d22c07d32c3e50f3327062bae1d6799e87f94d12f6fe224"
+    }
+  ],
+  "settlements": [
+    {
+      "client": "C01",
+      "advice_count": 1,
+      "correct": false,
+      "credit_due": 831000,
+      "credit_posted": -390000
+    },
+    {
+      "client": "C02",
+      "advice_count": 1,
+      "correct": false,
+      "credit_due": 60000,
+      "credit_posted": 0
+    },
+    {
+      "client": "C03",
+      "advice_count": 1,
+      "correct": false,
+      "credit_due": 162000,
+      "credit_posted": 0
+    },
+    {
+      "client": "C04",
+      "advice_count": 1,
+      "correct": false,
+      "credit_due": 30000,
+      "credit_posted": 0
+    },
+    {
+      "client": "C05",
+      "advice_count": 1,
+      "correct": false,
+      "credit_due": 0,
+      "credit_posted": 0
+    },
+    {
+      "client": "C06",
+      "advice_count": 1,
+      "correct": false,
+      "credit_due": 24900,
+      "credit_posted": 0
+    },
+    {
+      "client": "C07",
+      "advice_count": 1,
+      "correct": false,
+      "credit_due": 0,
+      "credit_posted": 0
+    },
+    {
+      "client": "C08",
+      "advice_count": 1,
+      "correct": false,
+      "credit_due": 34500,
+      "credit_posted": 0
+    },
+    {
+      "client": "C09",
+      "advice_count": 1,
+      "correct": false,
+      "credit_due": 6000,
+      "credit_posted": 0
+    },
+    {
+      "client": "C10",
+      "advice_count": 1,
+      "correct": false,
+      "credit_due": 26700,
+      "credit_posted": 0
+    }
+  ],
+  "unregistered_calls_blocked_by_client": []
+}

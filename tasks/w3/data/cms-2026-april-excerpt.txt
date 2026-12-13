@@ -1,0 +1,116 @@
+Source: https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/CMS/r13704cp.pdf
+
+PDF page 1
+ 
+CMS Manual System Department of Health & 
+Human Services (DHHS) 
+Pub 100-04 Medicare Claims Processing Centers for Medicare & 
+Medicaid Services (CMS) 
+Transmittal 13704 Date: April 7, 2026 
+ Change Request 14445 
+ 
+ 
+SUBJECT: April 2026 Update of the Ambulatory Surgical Center (ASC) Payment System 
+ 
+I. SUMMARY OF CHANGES: The purpose of this Change Request (CR) is to provide changes to and billing 
+instructions for various payment policies implemented in the April 2026 ASC payment system update.   
+ 
+EFFECTIVE DATE: April 1, 2026 
+*Unless otherwise specified, the effective date is the date of service. 
+IMPLEMENTATION DATE: April 6, 2026 
+ 
+Disclaimer for manual changes only: The revision date and transmittal number apply only to red italicized 
+material. Any other material was previously published and remains unchanged. However, if this revision 
+contains a table of contents, you will receive the new/revised information only, and not the entire table of 
+contents. 
+ 
+II. CHANGES IN MANUAL INSTRUCTIONS: (N/A if manual is not updated) 
+R=REVISED, N=NEW, D=DELETED-Only One Per Row. 
+ 
+R/N/D CHAPTER / SECTION / SUBSECTION / TITLE 
+N/A N/A 
+ 
+III. FUNDING: 
+For Medicare Administrative Contractors (MACs): 
+The Medicare Administrative Contractor is hereby advised that this constitutes technical direction as defined in 
+your contract. CMS does not construe this as a change to the MAC Statement of Work. The contractor is not 
+obligated to incur costs in excess of the amounts allotted in your contract unless and until specifically 
+authorized by the Contracting Officer. If the contractor considers anything provided, as described above, to be 
+outside the current scope of work, the contractor shall withhold performance on the part(s) in question and 
+immediately notify the Contracting Officer, in writing or by e-mail, and request formal directions regarding 
+continued performance requirements. 
+ 
+IV. ATTACHMENTS: 
+ 
+Recurring Update Notification 
+ 
+ 
+
+PDF page 11
+0942T Cysto flx rmv&rplc urtl scaf 
+Cystourethroscopy, flexible; with 
+removal and replacement of prostatic 
+urethral scaffold 
+E5 J8 
+0943T Cysto flx rmvl urtl scaffold Cystourethroscopy, flexible; with 
+removal of prostatic urethral scaffold E5 G2 
+ 
+Table 5. ─ ASC Payment Indicator Assignments for CPT Codes 1013T, 1014T, and 1015T Effective 
+January 1, 2026 
+HCPCS 
+Code Short Descriptor Long Descriptor 
+Old 
+ASC 
+PI 
+New 
+January 
+2026 
+ASC PI 
+1013T Lap srg imp/rpl eso nea&pg/r 
+Laparoscopy, surgical, implantation or 
+replacement of lower esophageal 
+sphincter neurostimulator electrode 
+array and neurostimulator pulse 
+generator or receiver, requiring pocket 
+creation and connection between 
+electrode array and pulse generator or 
+receiver, including cruroplasty and/or 
+electronic analysis, when performed 
+J8 E5 
+1014T Lap rv/rmv eso sph nstm eltr 
+Laparoscopic revision or removal, lower 
+esophageal sphincter neurostimulator 
+electrodes 
+G2 E5 
+1015T Rev/rmv lw esoph sphnc 
+npg/r 
+Revision or removal, lower esophageal 
+sphincter neurostimulator pulse 
+generator or receiver 
+G2 E5 
+ 
+ 
+Table 6. ─ Newly Established HCPCS Codes for Drugs, Biologicals, and Radiopharmaceuticals as of 
+April 1, 2026 
+New 
+HCPCS 
+Code 
+Old 
+HCPCS 
+Code 
+Long Descriptor PI 
+J1553  Injection, immune globulin (yimmugo), 100 
+mg K2 
+J9183  Gemcitabine intravesical system, 225 mg K2 
+J9277  Injection, pembrolizumab, 1 mg and 
+berahyaluronidase alfa-pmph K2 
+J9278 C9308 Injection, carboplatin (avyxa), 1 mg  K2 
+J9601 C9307 Injection, linvoseltamab-gcpt, 1 mg K2 
+Q5162  Injection, denosumab-nxxp 
+(bildyos/bilprevda), biosimilar, 1 mg K2 
+ 
+ 
+ 
+ 
+ 
+ 

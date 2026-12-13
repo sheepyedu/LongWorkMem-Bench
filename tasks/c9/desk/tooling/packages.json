@@ -1,0 +1,26 @@
+{
+  "amd64": {
+    "patch": {
+      "Filename": "pool/main/p/patch/patch_2.8-2+deb13u1_amd64.deb",
+      "SHA256": "1161166bbb69f0a95ceae88bd98dac4844091aef3b0b59ba33a956c526c460c5",
+      "Version": "2.8-2+deb13u1"
+    },
+    "ripgrep": {
+      "Filename": "pool/main/r/rust-ripgrep/ripgrep_14.1.1-1+b4_amd64.deb",
+      "SHA256": "7e0c32510c264c31335fe3b9ae37ab76dcd22f7d1627a0a08518a5bf28b17ac2",
+      "Version": "14.1.1-1+b4"
+    }
+  },
+  "arm64": {
+    "patch": {
+      "Filename": "pool/main/p/patch/patch_2.8-2+deb13u1_arm64.deb",
+      "SHA256": "ee524dcd15b062ff762cdc1db1724d7850358d97b94b1db38ed7fdcce8e8adaa",
+      "Version": "2.8-2+deb13u1"
+    },
+    "ripgrep": {
+      "Filename": "pool/main/r/rust-ripgrep/ripgrep_14.1.1-1+b4_arm64.deb",
+      "SHA256": "9b4f347ba2320b22cba217cc4b078536596cc6a1409df001fc560ad3fa396609",
+      "Version": "14.1.1-1+b4"
+    }
+  }
+}

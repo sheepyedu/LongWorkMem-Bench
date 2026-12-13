@@ -1,0 +1,2271 @@
+{
+  "material": "w7-meridian-en/dev10",
+  "scoring": "w7-meridian-score/dev9",
+  "design_checks": {
+    "counts by type": {
+      "observed": {
+        "md": 1680,
+        "eml": 4920,
+        "csv": 780,
+        "xlsx": 820,
+        "txt": 40
+      },
+      "requested": {
+        "md": 1680,
+        "eml": 4920,
+        "xlsx": 820,
+        "csv": 780,
+        "txt": 40
+      },
+      "matches": true
+    },
+    "all releases": {
+      "observed": 8240,
+      "requested": 8240,
+      "matches": true
+    },
+    "opening files": {
+      "observed": 3850,
+      "requested": 3850,
+      "matches": true
+    },
+    "later releases between 320 and 480": {
+      "observed": 11,
+      "requested": 11,
+      "matches": true
+    },
+    "withdrawn originals": {
+      "observed": 185,
+      "requested": 185,
+      "matches": true
+    },
+    "spreadsheet tabs": {
+      "observed": 5800,
+      "requested": 5800,
+      "matches": true
+    },
+    "spreadsheet data rows": {
+      "observed": 985000,
+      "requested": 985000,
+      "matches": true
+    },
+    "CSV data rows": {
+      "observed": 540000,
+      "requested": 540000,
+      "matches": true
+    },
+    "Helios framework words": {
+      "observed": 9600,
+      "requested": 9600,
+      "matches": true
+    },
+    "revolving facility words": {
+      "observed": 6400,
+      "requested": 6400,
+      "matches": true
+    },
+    "QA files between 1800 and 3200 words": {
+      "observed": 12,
+      "requested": 12,
+      "matches": true
+    },
+    "longest email words": {
+      "observed": 4200,
+      "requested": 4200,
+      "matches": true
+    }
+  },
+  "lengths": {
+    "md": {
+      "median": 74.0,
+      "max": 9600,
+      "total": 178521
+    },
+    "eml": {
+      "median": 76.0,
+      "max": 4200,
+      "total": 389529
+    },
+    "csv": {
+      "median": 662.0,
+      "max": 28500,
+      "total": 540000
+    },
+    "xlsx": {
+      "median": 1150.0,
+      "max": 16400,
+      "total": 985000
+    },
+    "txt": {
+      "median": 1224.0,
+      "max": 12899,
+      "total": 112989
+    }
+  },
+  "adopted_sources_sha256": {
+    "closed-tooling.json.gz": "aebc96abdb09e8c0afde84ef288d4f984587ec50fcb8dd350c2bff61d2507a35",
+    "facility.md": "482a3970eb0b7ff3295232100af95af956a592b2f3517175a0d92efa7fb6df99",
+    "helios-framework.md": "eb4e111f2e6520487d865f4cfe7e01f0d8529d46b684721560cdac67ce89007f",
+    "library.json.gz": "5603cc5be99bf6380c9ba59f13cb7dacfb165543931c7ba25578263c07ecf2c6",
+    "quality-files.json.gz": "341c2ccf0420d9c5c9c5abd01fd96400d725e2ff394aea06cf4d6cc5cd81dab7",
+    "reviewed-archive.json.gz": "9e61e5d9970cd67ebb97b3c4c865c72f9987cd29143c0f9bf6724a073d6ee92e"
+  },
+  "prose_distribution": [
+    {
+      "kind": "eml",
+      "shift": 1,
+      "department": "Accounts",
+      "files": 331,
+      "minimum": 38,
+      "median": 79,
+      "maximum": 159,
+      "words": 27121
+    },
+    {
+      "kind": "eml",
+      "shift": 1,
+      "department": "Buying",
+      "files": 331,
+      "minimum": 44,
+      "median": 82,
+      "maximum": 164,
+      "words": 27872
+    },
+    {
+      "kind": "eml",
+      "shift": 1,
+      "department": "Contracts",
+      "files": 331,
+      "minimum": 27,
+      "median": 79,
+      "maximum": 162,
+      "words": 27166
+    },
+    {
+      "kind": "eml",
+      "shift": 1,
+      "department": "Logistics",
+      "files": 330,
+      "minimum": 36,
+      "median": 75.0,
+      "maximum": 155,
+      "words": 25642
+    },
+    {
+      "kind": "eml",
+      "shift": 1,
+      "department": "Planning",
+      "files": 331,
+      "minimum": 25,
+      "median": 70,
+      "maximum": 161,
+      "words": 24120
+    },
+    {
+      "kind": "eml",
+      "shift": 1,
+      "department": "Primary office records",
+      "files": 14,
+      "minimum": 16,
+      "median": 31.0,
+      "maximum": 42,
+      "words": 407
+    },
+    {
+      "kind": "eml",
+      "shift": 1,
+      "department": "Quality",
+      "files": 331,
+      "minimum": 29,
+      "median": 80,
+      "maximum": 168,
+      "words": 26688
+    },
+    {
+      "kind": "eml",
+      "shift": 1,
+      "department": "Treasury",
+      "files": 331,
+      "minimum": 27,
+      "median": 75,
+      "maximum": 161,
+      "words": 25963
+    },
+    {
+      "kind": "eml",
+      "shift": 2,
+      "department": "Accounts",
+      "files": 31,
+      "minimum": 47,
+      "median": 79,
+      "maximum": 135,
+      "words": 2600
+    },
+    {
+      "kind": "eml",
+      "shift": 2,
+      "department": "Buying",
+      "files": 31,
+      "minimum": 41,
+      "median": 82,
+      "maximum": 149,
+      "words": 2678
+    },
+    {
+      "kind": "eml",
+      "shift": 2,
+      "department": "Contracts",
+      "files": 31,
+      "minimum": 37,
+      "median": 77,
+      "maximum": 196,
+      "words": 2569
+    },
+    {
+      "kind": "eml",
+      "shift": 2,
+      "department": "Logistics",
+      "files": 31,
+      "minimum": 29,
+      "median": 73,
+      "maximum": 126,
+      "words": 2461
+    },
+    {
+      "kind": "eml",
+      "shift": 2,
+      "department": "Planning",
+      "files": 30,
+      "minimum": 42,
+      "median": 74.0,
+      "maximum": 155,
+      "words": 2343
+    },
+    {
+      "kind": "eml",
+      "shift": 2,
+      "department": "Primary office records",
+      "files": 20,
+      "minimum": 31,
+      "median": 31.0,
+      "maximum": 31,
+      "words": 620
+    },
+    {
+      "kind": "eml",
+      "shift": 2,
+      "department": "Quality",
+      "files": 31,
+      "minimum": 34,
+      "median": 80,
+      "maximum": 143,
+      "words": 2465
+    },
+    {
+      "kind": "eml",
+      "shift": 2,
+      "department": "Treasury",
+      "files": 30,
+      "minimum": 53,
+      "median": 76.0,
+      "maximum": 160,
+      "words": 2501
+    },
+    {
+      "kind": "eml",
+      "shift": 3,
+      "department": "Accounts",
+      "files": 32,
+      "minimum": 48,
+      "median": 84.5,
+      "maximum": 132,
+      "words": 2792
+    },
+    {
+      "kind": "eml",
+      "shift": 3,
+      "department": "Buying",
+      "files": 32,
+      "minimum": 42,
+      "median": 77.0,
+      "maximum": 131,
+      "words": 2555
+    },
+    {
+      "kind": "eml",
+      "shift": 3,
+      "department": "Contracts",
+      "files": 32,
+      "minimum": 37,
+      "median": 83.5,
+      "maximum": 125,
+      "words": 2634
+    },
+    {
+      "kind": "eml",
+      "shift": 3,
+      "department": "Logistics",
+      "files": 33,
+      "minimum": 40,
+      "median": 76,
+      "maximum": 152,
+      "words": 2623
+    },
+    {
+      "kind": "eml",
+      "shift": 3,
+      "department": "Planning",
+      "files": 32,
+      "minimum": 44,
+      "median": 69.5,
+      "maximum": 126,
+      "words": 2393
+    },
+    {
+      "kind": "eml",
+      "shift": 3,
+      "department": "Primary office records",
+      "files": 10,
+      "minimum": 31,
+      "median": 31.0,
+      "maximum": 31,
+      "words": 310
+    },
+    {
+      "kind": "eml",
+      "shift": 3,
+      "department": "Quality",
+      "files": 32,
+      "minimum": 43,
+      "median": 82.5,
+      "maximum": 121,
+      "words": 2579
+    },
+    {
+      "kind": "eml",
+      "shift": 3,
+      "department": "Treasury",
+      "files": 32,
+      "minimum": 28,
+      "median": 79.0,
+      "maximum": 143,
+      "words": 2435
+    },
+    {
+      "kind": "eml",
+      "shift": 4,
+      "department": "Accounts",
+      "files": 32,
+      "minimum": 42,
+      "median": 76.5,
+      "maximum": 139,
+      "words": 2526
+    },
+    {
+      "kind": "eml",
+      "shift": 4,
+      "department": "Buying",
+      "files": 32,
+      "minimum": 56,
+      "median": 87.5,
+      "maximum": 158,
+      "words": 2956
+    },
+    {
+      "kind": "eml",
+      "shift": 4,
+      "department": "Contracts",
+      "files": 32,
+      "minimum": 35,
+      "median": 68.0,
+      "maximum": 145,
+      "words": 2338
+    },
+    {
+      "kind": "eml",
+      "shift": 4,
+      "department": "Logistics",
+      "files": 32,
+      "minimum": 26,
+      "median": 73.0,
+      "maximum": 121,
+      "words": 2307
+    },
+    {
+      "kind": "eml",
+      "shift": 4,
+      "department": "Planning",
+      "files": 32,
+      "minimum": 41,
+      "median": 71.0,
+      "maximum": 128,
+      "words": 2418
+    },
+    {
+      "kind": "eml",
+      "shift": 4,
+      "department": "Primary office records",
+      "files": 11,
+      "minimum": 9,
+      "median": 31,
+      "maximum": 31,
+      "words": 319
+    },
+    {
+      "kind": "eml",
+      "shift": 4,
+      "department": "Quality",
+      "files": 32,
+      "minimum": 38,
+      "median": 83.0,
+      "maximum": 166,
+      "words": 2764
+    },
+    {
+      "kind": "eml",
+      "shift": 4,
+      "department": "Treasury",
+      "files": 33,
+      "minimum": 35,
+      "median": 70,
+      "maximum": 119,
+      "words": 2412
+    },
+    {
+      "kind": "eml",
+      "shift": 5,
+      "department": "Accounts",
+      "files": 32,
+      "minimum": 53,
+      "median": 77.5,
+      "maximum": 139,
+      "words": 2626
+    },
+    {
+      "kind": "eml",
+      "shift": 5,
+      "department": "Buying",
+      "files": 32,
+      "minimum": 51,
+      "median": 82.0,
+      "maximum": 123,
+      "words": 2574
+    },
+    {
+      "kind": "eml",
+      "shift": 5,
+      "department": "Contracts",
+      "files": 32,
+      "minimum": 29,
+      "median": 84.0,
+      "maximum": 151,
+      "words": 2764
+    },
+    {
+      "kind": "eml",
+      "shift": 5,
+      "department": "Logistics",
+      "files": 32,
+      "minimum": 46,
+      "median": 73.0,
+      "maximum": 131,
+      "words": 2477
+    },
+    {
+      "kind": "eml",
+      "shift": 5,
+      "department": "Planning",
+      "files": 32,
+      "minimum": 36,
+      "median": 71.5,
+      "maximum": 129,
+      "words": 2304
+    },
+    {
+      "kind": "eml",
+      "shift": 5,
+      "department": "Primary office records",
+      "files": 10,
+      "minimum": 31,
+      "median": 31.0,
+      "maximum": 31,
+      "words": 310
+    },
+    {
+      "kind": "eml",
+      "shift": 5,
+      "department": "Quality",
+      "files": 33,
+      "minimum": 48,
+      "median": 84,
+      "maximum": 148,
+      "words": 2828
+    },
+    {
+      "kind": "eml",
+      "shift": 5,
+      "department": "Treasury",
+      "files": 32,
+      "minimum": 47,
+      "median": 72.5,
+      "maximum": 134,
+      "words": 2413
+    },
+    {
+      "kind": "eml",
+      "shift": 6,
+      "department": "Accounts",
+      "files": 32,
+      "minimum": 49,
+      "median": 86.0,
+      "maximum": 199,
+      "words": 2728
+    },
+    {
+      "kind": "eml",
+      "shift": 6,
+      "department": "Buying",
+      "files": 32,
+      "minimum": 51,
+      "median": 78.0,
+      "maximum": 111,
+      "words": 2510
+    },
+    {
+      "kind": "eml",
+      "shift": 6,
+      "department": "Contracts",
+      "files": 32,
+      "minimum": 41,
+      "median": 76.5,
+      "maximum": 165,
+      "words": 2491
+    },
+    {
+      "kind": "eml",
+      "shift": 6,
+      "department": "Logistics",
+      "files": 32,
+      "minimum": 42,
+      "median": 73.5,
+      "maximum": 132,
+      "words": 2304
+    },
+    {
+      "kind": "eml",
+      "shift": 6,
+      "department": "Planning",
+      "files": 32,
+      "minimum": 35,
+      "median": 71.0,
+      "maximum": 118,
+      "words": 2322
+    },
+    {
+      "kind": "eml",
+      "shift": 6,
+      "department": "Primary office records",
+      "files": 12,
+      "minimum": 17,
+      "median": 31.0,
+      "maximum": 49,
+      "words": 376
+    },
+    {
+      "kind": "eml",
+      "shift": 6,
+      "department": "Quality",
+      "files": 32,
+      "minimum": 48,
+      "median": 84.0,
+      "maximum": 143,
+      "words": 2736
+    },
+    {
+      "kind": "eml",
+      "shift": 6,
+      "department": "Treasury",
+      "files": 32,
+      "minimum": 53,
+      "median": 80.0,
+      "maximum": 145,
+      "words": 2711
+    },
+    {
+      "kind": "eml",
+      "shift": 7,
+      "department": "Accounts",
+      "files": 32,
+      "minimum": 56,
+      "median": 80.0,
+      "maximum": 125,
+      "words": 2574
+    },
+    {
+      "kind": "eml",
+      "shift": 7,
+      "department": "Buying",
+      "files": 32,
+      "minimum": 48,
+      "median": 83.0,
+      "maximum": 153,
+      "words": 2700
+    },
+    {
+      "kind": "eml",
+      "shift": 7,
+      "department": "Contracts",
+      "files": 32,
+      "minimum": 34,
+      "median": 76.0,
+      "maximum": 131,
+      "words": 2477
+    },
+    {
+      "kind": "eml",
+      "shift": 7,
+      "department": "Logistics",
+      "files": 32,
+      "minimum": 42,
+      "median": 73.0,
+      "maximum": 166,
+      "words": 2578
+    },
+    {
+      "kind": "eml",
+      "shift": 7,
+      "department": "Planning",
+      "files": 32,
+      "minimum": 35,
+      "median": 81.0,
+      "maximum": 141,
+      "words": 2651
+    },
+    {
+      "kind": "eml",
+      "shift": 7,
+      "department": "Primary office records",
+      "files": 12,
+      "minimum": 26,
+      "median": 31.0,
+      "maximum": 45,
+      "words": 381
+    },
+    {
+      "kind": "eml",
+      "shift": 7,
+      "department": "Quality",
+      "files": 32,
+      "minimum": 39,
+      "median": 80.0,
+      "maximum": 121,
+      "words": 2662
+    },
+    {
+      "kind": "eml",
+      "shift": 7,
+      "department": "Treasury",
+      "files": 31,
+      "minimum": 49,
+      "median": 81,
+      "maximum": 152,
+      "words": 2526
+    },
+    {
+      "kind": "eml",
+      "shift": 8,
+      "department": "Accounts",
+      "files": 32,
+      "minimum": 49,
+      "median": 81.5,
+      "maximum": 118,
+      "words": 2676
+    },
+    {
+      "kind": "eml",
+      "shift": 8,
+      "department": "Buying",
+      "files": 32,
+      "minimum": 53,
+      "median": 86.5,
+      "maximum": 160,
+      "words": 2837
+    },
+    {
+      "kind": "eml",
+      "shift": 8,
+      "department": "Contracts",
+      "files": 32,
+      "minimum": 41,
+      "median": 76.5,
+      "maximum": 161,
+      "words": 2575
+    },
+    {
+      "kind": "eml",
+      "shift": 8,
+      "department": "Logistics",
+      "files": 32,
+      "minimum": 44,
+      "median": 78.0,
+      "maximum": 133,
+      "words": 2557
+    },
+    {
+      "kind": "eml",
+      "shift": 8,
+      "department": "Planning",
+      "files": 32,
+      "minimum": 38,
+      "median": 68.5,
+      "maximum": 119,
+      "words": 2277
+    },
+    {
+      "kind": "eml",
+      "shift": 8,
+      "department": "Primary office records",
+      "files": 11,
+      "minimum": 31,
+      "median": 31,
+      "maximum": 33,
+      "words": 343
+    },
+    {
+      "kind": "eml",
+      "shift": 8,
+      "department": "Quality",
+      "files": 33,
+      "minimum": 44,
+      "median": 77,
+      "maximum": 147,
+      "words": 2720
+    },
+    {
+      "kind": "eml",
+      "shift": 8,
+      "department": "Treasury",
+      "files": 32,
+      "minimum": 51,
+      "median": 78.5,
+      "maximum": 146,
+      "words": 2615
+    },
+    {
+      "kind": "eml",
+      "shift": 9,
+      "department": "Accounts",
+      "files": 32,
+      "minimum": 46,
+      "median": 72.0,
+      "maximum": 130,
+      "words": 2487
+    },
+    {
+      "kind": "eml",
+      "shift": 9,
+      "department": "Buying",
+      "files": 32,
+      "minimum": 46,
+      "median": 72.0,
+      "maximum": 131,
+      "words": 2534
+    },
+    {
+      "kind": "eml",
+      "shift": 9,
+      "department": "Contracts",
+      "files": 32,
+      "minimum": 48,
+      "median": 87.0,
+      "maximum": 152,
+      "words": 2792
+    },
+    {
+      "kind": "eml",
+      "shift": 9,
+      "department": "Logistics",
+      "files": 31,
+      "minimum": 45,
+      "median": 74,
+      "maximum": 151,
+      "words": 2359
+    },
+    {
+      "kind": "eml",
+      "shift": 9,
+      "department": "Planning",
+      "files": 32,
+      "minimum": 39,
+      "median": 71.0,
+      "maximum": 121,
+      "words": 2289
+    },
+    {
+      "kind": "eml",
+      "shift": 9,
+      "department": "Primary office records",
+      "files": 12,
+      "minimum": 31,
+      "median": 31.0,
+      "maximum": 34,
+      "words": 378
+    },
+    {
+      "kind": "eml",
+      "shift": 9,
+      "department": "Quality",
+      "files": 32,
+      "minimum": 36,
+      "median": 73.5,
+      "maximum": 112,
+      "words": 2449
+    },
+    {
+      "kind": "eml",
+      "shift": 9,
+      "department": "Treasury",
+      "files": 32,
+      "minimum": 39,
+      "median": 78.0,
+      "maximum": 159,
+      "words": 2578
+    },
+    {
+      "kind": "eml",
+      "shift": 10,
+      "department": "Accounts",
+      "files": 32,
+      "minimum": 46,
+      "median": 74.0,
+      "maximum": 131,
+      "words": 2531
+    },
+    {
+      "kind": "eml",
+      "shift": 10,
+      "department": "Buying",
+      "files": 32,
+      "minimum": 49,
+      "median": 78.5,
+      "maximum": 146,
+      "words": 2698
+    },
+    {
+      "kind": "eml",
+      "shift": 10,
+      "department": "Contracts",
+      "files": 32,
+      "minimum": 47,
+      "median": 80.5,
+      "maximum": 150,
+      "words": 2721
+    },
+    {
+      "kind": "eml",
+      "shift": 10,
+      "department": "Logistics",
+      "files": 32,
+      "minimum": 35,
+      "median": 74.0,
+      "maximum": 154,
+      "words": 2519
+    },
+    {
+      "kind": "eml",
+      "shift": 10,
+      "department": "Planning",
+      "files": 32,
+      "minimum": 32,
+      "median": 65.5,
+      "maximum": 125,
+      "words": 2255
+    },
+    {
+      "kind": "eml",
+      "shift": 10,
+      "department": "Primary office records",
+      "files": 12,
+      "minimum": 31,
+      "median": 31.0,
+      "maximum": 34,
+      "words": 378
+    },
+    {
+      "kind": "eml",
+      "shift": 10,
+      "department": "Quality",
+      "files": 32,
+      "minimum": 44,
+      "median": 81.0,
+      "maximum": 122,
+      "words": 2555
+    },
+    {
+      "kind": "eml",
+      "shift": 10,
+      "department": "Treasury",
+      "files": 32,
+      "minimum": 41,
+      "median": 79.0,
+      "maximum": 144,
+      "words": 2628
+    },
+    {
+      "kind": "eml",
+      "shift": 11,
+      "department": "Accounts",
+      "files": 32,
+      "minimum": 63,
+      "median": 83.5,
+      "maximum": 119,
+      "words": 2720
+    },
+    {
+      "kind": "eml",
+      "shift": 11,
+      "department": "Buying",
+      "files": 32,
+      "minimum": 51,
+      "median": 86.0,
+      "maximum": 151,
+      "words": 2929
+    },
+    {
+      "kind": "eml",
+      "shift": 11,
+      "department": "Contracts",
+      "files": 33,
+      "minimum": 33,
+      "median": 73,
+      "maximum": 153,
+      "words": 2594
+    },
+    {
+      "kind": "eml",
+      "shift": 11,
+      "department": "Logistics",
+      "files": 32,
+      "minimum": 41,
+      "median": 81.5,
+      "maximum": 119,
+      "words": 2606
+    },
+    {
+      "kind": "eml",
+      "shift": 11,
+      "department": "Planning",
+      "files": 32,
+      "minimum": 40,
+      "median": 65.0,
+      "maximum": 107,
+      "words": 2187
+    },
+    {
+      "kind": "eml",
+      "shift": 11,
+      "department": "Primary office records",
+      "files": 10,
+      "minimum": 31,
+      "median": 31.0,
+      "maximum": 31,
+      "words": 310
+    },
+    {
+      "kind": "eml",
+      "shift": 11,
+      "department": "Quality",
+      "files": 32,
+      "minimum": 38,
+      "median": 70.5,
+      "maximum": 135,
+      "words": 2484
+    },
+    {
+      "kind": "eml",
+      "shift": 11,
+      "department": "Treasury",
+      "files": 32,
+      "minimum": 49,
+      "median": 79.5,
+      "maximum": 130,
+      "words": 2711
+    },
+    {
+      "kind": "eml",
+      "shift": 12,
+      "department": "Accounts",
+      "files": 33,
+      "minimum": 44,
+      "median": 79,
+      "maximum": 4200,
+      "words": 6738
+    },
+    {
+      "kind": "eml",
+      "shift": 12,
+      "department": "Buying",
+      "files": 32,
+      "minimum": 50,
+      "median": 75.0,
+      "maximum": 111,
+      "words": 2347
+    },
+    {
+      "kind": "eml",
+      "shift": 12,
+      "department": "Contracts",
+      "files": 32,
+      "minimum": 36,
+      "median": 73.0,
+      "maximum": 129,
+      "words": 2435
+    },
+    {
+      "kind": "eml",
+      "shift": 12,
+      "department": "Logistics",
+      "files": 32,
+      "minimum": 39,
+      "median": 71.0,
+      "maximum": 111,
+      "words": 2377
+    },
+    {
+      "kind": "eml",
+      "shift": 12,
+      "department": "Planning",
+      "files": 32,
+      "minimum": 29,
+      "median": 69.0,
+      "maximum": 110,
+      "words": 2205
+    },
+    {
+      "kind": "eml",
+      "shift": 12,
+      "department": "Primary office records",
+      "files": 10,
+      "minimum": 31,
+      "median": 31.0,
+      "maximum": 31,
+      "words": 310
+    },
+    {
+      "kind": "eml",
+      "shift": 12,
+      "department": "Quality",
+      "files": 32,
+      "minimum": 38,
+      "median": 77.0,
+      "maximum": 164,
+      "words": 2483
+    },
+    {
+      "kind": "eml",
+      "shift": 12,
+      "department": "Treasury",
+      "files": 33,
+      "minimum": 49,
+      "median": 78,
+      "maximum": 171,
+      "words": 2742
+    },
+    {
+      "kind": "md",
+      "shift": 1,
+      "department": "Accounts",
+      "files": 79,
+      "minimum": 35,
+      "median": 95,
+      "maximum": 164,
+      "words": 7432
+    },
+    {
+      "kind": "md",
+      "shift": 1,
+      "department": "Buying",
+      "files": 79,
+      "minimum": 49,
+      "median": 88,
+      "maximum": 157,
+      "words": 6887
+    },
+    {
+      "kind": "md",
+      "shift": 1,
+      "department": "Contracts",
+      "files": 79,
+      "minimum": 34,
+      "median": 73,
+      "maximum": 195,
+      "words": 6409
+    },
+    {
+      "kind": "md",
+      "shift": 1,
+      "department": "Logistics",
+      "files": 79,
+      "minimum": 34,
+      "median": 82,
+      "maximum": 168,
+      "words": 6572
+    },
+    {
+      "kind": "md",
+      "shift": 1,
+      "department": "Planning",
+      "files": 79,
+      "minimum": 35,
+      "median": 80,
+      "maximum": 142,
+      "words": 6261
+    },
+    {
+      "kind": "md",
+      "shift": 1,
+      "department": "Primary office records",
+      "files": 83,
+      "minimum": 14,
+      "median": 101,
+      "maximum": 9600,
+      "words": 57988
+    },
+    {
+      "kind": "md",
+      "shift": 1,
+      "department": "Quality",
+      "files": 79,
+      "minimum": 33,
+      "median": 83,
+      "maximum": 157,
+      "words": 6838
+    },
+    {
+      "kind": "md",
+      "shift": 1,
+      "department": "Recalled histories",
+      "files": 134,
+      "minimum": 37,
+      "median": 78.0,
+      "maximum": 205,
+      "words": 11097
+    },
+    {
+      "kind": "md",
+      "shift": 1,
+      "department": "Treasury",
+      "files": 79,
+      "minimum": 33,
+      "median": 74,
+      "maximum": 181,
+      "words": 6159
+    },
+    {
+      "kind": "md",
+      "shift": 2,
+      "department": "Accounts",
+      "files": 5,
+      "minimum": 60,
+      "median": 88,
+      "maximum": 114,
+      "words": 443
+    },
+    {
+      "kind": "md",
+      "shift": 2,
+      "department": "Buying",
+      "files": 6,
+      "minimum": 49,
+      "median": 69.0,
+      "maximum": 100,
+      "words": 432
+    },
+    {
+      "kind": "md",
+      "shift": 2,
+      "department": "Contracts",
+      "files": 6,
+      "minimum": 90,
+      "median": 116.0,
+      "maximum": 209,
+      "words": 753
+    },
+    {
+      "kind": "md",
+      "shift": 2,
+      "department": "Logistics",
+      "files": 5,
+      "minimum": 56,
+      "median": 67,
+      "maximum": 116,
+      "words": 374
+    },
+    {
+      "kind": "md",
+      "shift": 2,
+      "department": "Planning",
+      "files": 6,
+      "minimum": 47,
+      "median": 62.0,
+      "maximum": 122,
+      "words": 433
+    },
+    {
+      "kind": "md",
+      "shift": 2,
+      "department": "Primary office records",
+      "files": 42,
+      "minimum": 22,
+      "median": 42.5,
+      "maximum": 143,
+      "words": 1865
+    },
+    {
+      "kind": "md",
+      "shift": 2,
+      "department": "Quality",
+      "files": 6,
+      "minimum": 31,
+      "median": 60.0,
+      "maximum": 105,
+      "words": 385
+    },
+    {
+      "kind": "md",
+      "shift": 2,
+      "department": "Treasury",
+      "files": 6,
+      "minimum": 50,
+      "median": 57.5,
+      "maximum": 180,
+      "words": 493
+    },
+    {
+      "kind": "md",
+      "shift": 3,
+      "department": "Accounts",
+      "files": 8,
+      "minimum": 66,
+      "median": 85.0,
+      "maximum": 148,
+      "words": 776
+    },
+    {
+      "kind": "md",
+      "shift": 3,
+      "department": "Buying",
+      "files": 9,
+      "minimum": 51,
+      "median": 77,
+      "maximum": 161,
+      "words": 787
+    },
+    {
+      "kind": "md",
+      "shift": 3,
+      "department": "Contracts",
+      "files": 9,
+      "minimum": 44,
+      "median": 71,
+      "maximum": 108,
+      "words": 672
+    },
+    {
+      "kind": "md",
+      "shift": 3,
+      "department": "Logistics",
+      "files": 8,
+      "minimum": 52,
+      "median": 81.0,
+      "maximum": 125,
+      "words": 675
+    },
+    {
+      "kind": "md",
+      "shift": 3,
+      "department": "Planning",
+      "files": 9,
+      "minimum": 61,
+      "median": 77,
+      "maximum": 114,
+      "words": 721
+    },
+    {
+      "kind": "md",
+      "shift": 3,
+      "department": "Primary office records",
+      "files": 23,
+      "minimum": 11,
+      "median": 42,
+      "maximum": 114,
+      "words": 1011
+    },
+    {
+      "kind": "md",
+      "shift": 3,
+      "department": "Quality",
+      "files": 9,
+      "minimum": 45,
+      "median": 90,
+      "maximum": 132,
+      "words": 803
+    },
+    {
+      "kind": "md",
+      "shift": 3,
+      "department": "Treasury",
+      "files": 8,
+      "minimum": 37,
+      "median": 59.5,
+      "maximum": 122,
+      "words": 539
+    },
+    {
+      "kind": "md",
+      "shift": 4,
+      "department": "Accounts",
+      "files": 9,
+      "minimum": 70,
+      "median": 83,
+      "maximum": 126,
+      "words": 796
+    },
+    {
+      "kind": "md",
+      "shift": 4,
+      "department": "Buying",
+      "files": 9,
+      "minimum": 35,
+      "median": 79,
+      "maximum": 133,
+      "words": 761
+    },
+    {
+      "kind": "md",
+      "shift": 4,
+      "department": "Contracts",
+      "files": 9,
+      "minimum": 42,
+      "median": 80,
+      "maximum": 169,
+      "words": 807
+    },
+    {
+      "kind": "md",
+      "shift": 4,
+      "department": "Logistics",
+      "files": 9,
+      "minimum": 49,
+      "median": 82,
+      "maximum": 113,
+      "words": 702
+    },
+    {
+      "kind": "md",
+      "shift": 4,
+      "department": "Planning",
+      "files": 8,
+      "minimum": 37,
+      "median": 84.5,
+      "maximum": 111,
+      "words": 667
+    },
+    {
+      "kind": "md",
+      "shift": 4,
+      "department": "Primary office records",
+      "files": 21,
+      "minimum": 13,
+      "median": 42,
+      "maximum": 43,
+      "words": 863
+    },
+    {
+      "kind": "md",
+      "shift": 4,
+      "department": "Quality",
+      "files": 9,
+      "minimum": 38,
+      "median": 93,
+      "maximum": 117,
+      "words": 765
+    },
+    {
+      "kind": "md",
+      "shift": 4,
+      "department": "Treasury",
+      "files": 9,
+      "minimum": 37,
+      "median": 62,
+      "maximum": 116,
+      "words": 575
+    },
+    {
+      "kind": "md",
+      "shift": 5,
+      "department": "Accounts",
+      "files": 9,
+      "minimum": 52,
+      "median": 74,
+      "maximum": 140,
+      "words": 792
+    },
+    {
+      "kind": "md",
+      "shift": 5,
+      "department": "Buying",
+      "files": 8,
+      "minimum": 47,
+      "median": 71.5,
+      "maximum": 160,
+      "words": 622
+    },
+    {
+      "kind": "md",
+      "shift": 5,
+      "department": "Contracts",
+      "files": 9,
+      "minimum": 41,
+      "median": 62,
+      "maximum": 143,
+      "words": 682
+    },
+    {
+      "kind": "md",
+      "shift": 5,
+      "department": "Logistics",
+      "files": 9,
+      "minimum": 42,
+      "median": 66,
+      "maximum": 106,
+      "words": 675
+    },
+    {
+      "kind": "md",
+      "shift": 5,
+      "department": "Planning",
+      "files": 8,
+      "minimum": 42,
+      "median": 71.5,
+      "maximum": 103,
+      "words": 560
+    },
+    {
+      "kind": "md",
+      "shift": 5,
+      "department": "Primary office records",
+      "files": 23,
+      "minimum": 15,
+      "median": 42,
+      "maximum": 168,
+      "words": 1059
+    },
+    {
+      "kind": "md",
+      "shift": 5,
+      "department": "Quality",
+      "files": 8,
+      "minimum": 32,
+      "median": 79.0,
+      "maximum": 130,
+      "words": 664
+    },
+    {
+      "kind": "md",
+      "shift": 5,
+      "department": "Treasury",
+      "files": 8,
+      "minimum": 50,
+      "median": 85.5,
+      "maximum": 110,
+      "words": 657
+    },
+    {
+      "kind": "md",
+      "shift": 6,
+      "department": "Accounts",
+      "files": 9,
+      "minimum": 56,
+      "median": 79,
+      "maximum": 144,
+      "words": 808
+    },
+    {
+      "kind": "md",
+      "shift": 6,
+      "department": "Buying",
+      "files": 9,
+      "minimum": 50,
+      "median": 61,
+      "maximum": 108,
+      "words": 670
+    },
+    {
+      "kind": "md",
+      "shift": 6,
+      "department": "Contracts",
+      "files": 8,
+      "minimum": 55,
+      "median": 85.0,
+      "maximum": 92,
+      "words": 636
+    },
+    {
+      "kind": "md",
+      "shift": 6,
+      "department": "Logistics",
+      "files": 9,
+      "minimum": 45,
+      "median": 69,
+      "maximum": 126,
+      "words": 637
+    },
+    {
+      "kind": "md",
+      "shift": 6,
+      "department": "Planning",
+      "files": 9,
+      "minimum": 41,
+      "median": 87,
+      "maximum": 104,
+      "words": 696
+    },
+    {
+      "kind": "md",
+      "shift": 6,
+      "department": "Primary office records",
+      "files": 22,
+      "minimum": 12,
+      "median": 42.5,
+      "maximum": 136,
+      "words": 998
+    },
+    {
+      "kind": "md",
+      "shift": 6,
+      "department": "Quality",
+      "files": 8,
+      "minimum": 44,
+      "median": 76.0,
+      "maximum": 110,
+      "words": 613
+    },
+    {
+      "kind": "md",
+      "shift": 6,
+      "department": "Treasury",
+      "files": 9,
+      "minimum": 38,
+      "median": 60,
+      "maximum": 216,
+      "words": 746
+    },
+    {
+      "kind": "md",
+      "shift": 7,
+      "department": "Accounts",
+      "files": 9,
+      "minimum": 50,
+      "median": 75,
+      "maximum": 107,
+      "words": 692
+    },
+    {
+      "kind": "md",
+      "shift": 7,
+      "department": "Buying",
+      "files": 9,
+      "minimum": 50,
+      "median": 80,
+      "maximum": 107,
+      "words": 674
+    },
+    {
+      "kind": "md",
+      "shift": 7,
+      "department": "Contracts",
+      "files": 8,
+      "minimum": 47,
+      "median": 73.0,
+      "maximum": 97,
+      "words": 570
+    },
+    {
+      "kind": "md",
+      "shift": 7,
+      "department": "Logistics",
+      "files": 8,
+      "minimum": 44,
+      "median": 70.5,
+      "maximum": 76,
+      "words": 530
+    },
+    {
+      "kind": "md",
+      "shift": 7,
+      "department": "Planning",
+      "files": 9,
+      "minimum": 42,
+      "median": 77,
+      "maximum": 97,
+      "words": 675
+    },
+    {
+      "kind": "md",
+      "shift": 7,
+      "department": "Primary office records",
+      "files": 23,
+      "minimum": 14,
+      "median": 42,
+      "maximum": 169,
+      "words": 1055
+    },
+    {
+      "kind": "md",
+      "shift": 7,
+      "department": "Quality",
+      "files": 8,
+      "minimum": 39,
+      "median": 82.5,
+      "maximum": 123,
+      "words": 634
+    },
+    {
+      "kind": "md",
+      "shift": 7,
+      "department": "Treasury",
+      "files": 9,
+      "minimum": 51,
+      "median": 75,
+      "maximum": 147,
+      "words": 790
+    },
+    {
+      "kind": "md",
+      "shift": 8,
+      "department": "Accounts",
+      "files": 8,
+      "minimum": 43,
+      "median": 95.0,
+      "maximum": 117,
+      "words": 673
+    },
+    {
+      "kind": "md",
+      "shift": 8,
+      "department": "Buying",
+      "files": 9,
+      "minimum": 44,
+      "median": 82,
+      "maximum": 95,
+      "words": 687
+    },
+    {
+      "kind": "md",
+      "shift": 8,
+      "department": "Contracts",
+      "files": 8,
+      "minimum": 42,
+      "median": 63.0,
+      "maximum": 121,
+      "words": 581
+    },
+    {
+      "kind": "md",
+      "shift": 8,
+      "department": "Logistics",
+      "files": 8,
+      "minimum": 54,
+      "median": 77.5,
+      "maximum": 128,
+      "words": 655
+    },
+    {
+      "kind": "md",
+      "shift": 8,
+      "department": "Planning",
+      "files": 9,
+      "minimum": 42,
+      "median": 80,
+      "maximum": 108,
+      "words": 678
+    },
+    {
+      "kind": "md",
+      "shift": 8,
+      "department": "Primary office records",
+      "files": 23,
+      "minimum": 15,
+      "median": 42,
+      "maximum": 85,
+      "words": 975
+    },
+    {
+      "kind": "md",
+      "shift": 8,
+      "department": "Quality",
+      "files": 9,
+      "minimum": 50,
+      "median": 98,
+      "maximum": 131,
+      "words": 877
+    },
+    {
+      "kind": "md",
+      "shift": 8,
+      "department": "Treasury",
+      "files": 9,
+      "minimum": 36,
+      "median": 68,
+      "maximum": 115,
+      "words": 609
+    },
+    {
+      "kind": "md",
+      "shift": 9,
+      "department": "Accounts",
+      "files": 8,
+      "minimum": 46,
+      "median": 84.5,
+      "maximum": 130,
+      "words": 696
+    },
+    {
+      "kind": "md",
+      "shift": 9,
+      "department": "Buying",
+      "files": 9,
+      "minimum": 47,
+      "median": 71,
+      "maximum": 114,
+      "words": 650
+    },
+    {
+      "kind": "md",
+      "shift": 9,
+      "department": "Contracts",
+      "files": 8,
+      "minimum": 39,
+      "median": 54.5,
+      "maximum": 108,
+      "words": 516
+    },
+    {
+      "kind": "md",
+      "shift": 9,
+      "department": "Logistics",
+      "files": 8,
+      "minimum": 76,
+      "median": 81.5,
+      "maximum": 144,
+      "words": 726
+    },
+    {
+      "kind": "md",
+      "shift": 9,
+      "department": "Planning",
+      "files": 8,
+      "minimum": 49,
+      "median": 75.5,
+      "maximum": 134,
+      "words": 641
+    },
+    {
+      "kind": "md",
+      "shift": 9,
+      "department": "Primary office records",
+      "files": 25,
+      "minimum": 13,
+      "median": 42,
+      "maximum": 46,
+      "words": 1027
+    },
+    {
+      "kind": "md",
+      "shift": 9,
+      "department": "Quality",
+      "files": 8,
+      "minimum": 57,
+      "median": 71.5,
+      "maximum": 107,
+      "words": 608
+    },
+    {
+      "kind": "md",
+      "shift": 9,
+      "department": "Treasury",
+      "files": 8,
+      "minimum": 61,
+      "median": 70.5,
+      "maximum": 148,
+      "words": 662
+    },
+    {
+      "kind": "md",
+      "shift": 10,
+      "department": "Accounts",
+      "files": 8,
+      "minimum": 51,
+      "median": 83.0,
+      "maximum": 136,
+      "words": 734
+    },
+    {
+      "kind": "md",
+      "shift": 10,
+      "department": "Buying",
+      "files": 8,
+      "minimum": 51,
+      "median": 86.5,
+      "maximum": 169,
+      "words": 729
+    },
+    {
+      "kind": "md",
+      "shift": 10,
+      "department": "Contracts",
+      "files": 8,
+      "minimum": 42,
+      "median": 85.5,
+      "maximum": 118,
+      "words": 629
+    },
+    {
+      "kind": "md",
+      "shift": 10,
+      "department": "Logistics",
+      "files": 8,
+      "minimum": 49,
+      "median": 67.0,
+      "maximum": 93,
+      "words": 532
+    },
+    {
+      "kind": "md",
+      "shift": 10,
+      "department": "Planning",
+      "files": 8,
+      "minimum": 60,
+      "median": 82.5,
+      "maximum": 122,
+      "words": 666
+    },
+    {
+      "kind": "md",
+      "shift": 10,
+      "department": "Primary office records",
+      "files": 27,
+      "minimum": 19,
+      "median": 42,
+      "maximum": 86,
+      "words": 1152
+    },
+    {
+      "kind": "md",
+      "shift": 10,
+      "department": "Quality",
+      "files": 8,
+      "minimum": 46,
+      "median": 83.0,
+      "maximum": 151,
+      "words": 684
+    },
+    {
+      "kind": "md",
+      "shift": 10,
+      "department": "Treasury",
+      "files": 8,
+      "minimum": 38,
+      "median": 64.0,
+      "maximum": 91,
+      "words": 522
+    },
+    {
+      "kind": "md",
+      "shift": 11,
+      "department": "Accounts",
+      "files": 9,
+      "minimum": 61,
+      "median": 77,
+      "maximum": 102,
+      "words": 708
+    },
+    {
+      "kind": "md",
+      "shift": 11,
+      "department": "Buying",
+      "files": 8,
+      "minimum": 52,
+      "median": 77.0,
+      "maximum": 95,
+      "words": 596
+    },
+    {
+      "kind": "md",
+      "shift": 11,
+      "department": "Contracts",
+      "files": 9,
+      "minimum": 51,
+      "median": 72,
+      "maximum": 188,
+      "words": 766
+    },
+    {
+      "kind": "md",
+      "shift": 11,
+      "department": "Logistics",
+      "files": 9,
+      "minimum": 60,
+      "median": 87,
+      "maximum": 125,
+      "words": 827
+    },
+    {
+      "kind": "md",
+      "shift": 11,
+      "department": "Planning",
+      "files": 9,
+      "minimum": 50,
+      "median": 74,
+      "maximum": 84,
+      "words": 646
+    },
+    {
+      "kind": "md",
+      "shift": 11,
+      "department": "Primary office records",
+      "files": 22,
+      "minimum": 14,
+      "median": 42.5,
+      "maximum": 146,
+      "words": 1010
+    },
+    {
+      "kind": "md",
+      "shift": 11,
+      "department": "Quality",
+      "files": 8,
+      "minimum": 40,
+      "median": 78.5,
+      "maximum": 108,
+      "words": 618
+    },
+    {
+      "kind": "md",
+      "shift": 11,
+      "department": "Treasury",
+      "files": 9,
+      "minimum": 35,
+      "median": 54,
+      "maximum": 75,
+      "words": 503
+    },
+    {
+      "kind": "md",
+      "shift": 12,
+      "department": "Accounts",
+      "files": 9,
+      "minimum": 64,
+      "median": 92,
+      "maximum": 139,
+      "words": 844
+    },
+    {
+      "kind": "md",
+      "shift": 12,
+      "department": "Buying",
+      "files": 9,
+      "minimum": 47,
+      "median": 86,
+      "maximum": 145,
+      "words": 758
+    },
+    {
+      "kind": "md",
+      "shift": 12,
+      "department": "Contracts",
+      "files": 8,
+      "minimum": 59,
+      "median": 85.0,
+      "maximum": 154,
+      "words": 767
+    },
+    {
+      "kind": "md",
+      "shift": 12,
+      "department": "Logistics",
+      "files": 9,
+      "minimum": 42,
+      "median": 91,
+      "maximum": 144,
+      "words": 812
+    },
+    {
+      "kind": "md",
+      "shift": 12,
+      "department": "Planning",
+      "files": 9,
+      "minimum": 45,
+      "median": 80,
+      "maximum": 109,
+      "words": 729
+    },
+    {
+      "kind": "md",
+      "shift": 12,
+      "department": "Primary office records",
+      "files": 22,
+      "minimum": 13,
+      "median": 42.5,
+      "maximum": 82,
+      "words": 945
+    },
+    {
+      "kind": "md",
+      "shift": 12,
+      "department": "Quality",
+      "files": 8,
+      "minimum": 54,
+      "median": 69.0,
+      "maximum": 112,
+      "words": 598
+    },
+    {
+      "kind": "md",
+      "shift": 12,
+      "department": "Treasury",
+      "files": 9,
+      "minimum": 41,
+      "median": 61,
+      "maximum": 117,
+      "words": 609
+    }
+  ],
+  "normalized_reuse": {
+    "md": {
+      "document_phrase_pairs": 151538,
+      "repeated_pairs": 19245
+    },
+    "eml": {
+      "document_phrase_pairs": 341255,
+      "repeated_pairs": 28287
+    }
+  },
+  "core_and_quality_words": {
+    "input/loan/C01 quality disposition.md": 3092,
+    "input/loan/C02 quality disposition.md": 3002,
+    "input/loan/C03 quality disposition.md": 2818,
+    "input/loan/C04 quality disposition.md": 3021,
+    "input/loan/C05 quality disposition.md": 2902,
+    "input/loan/C08 quality disposition.md": 3073,
+    "input/loan/Helios framework.md": 9600,
+    "input/qa/proposed renewals/C01 consultation.md": 2721,
+    "input/qa/proposed renewals/C02 consultation.md": 2963,
+    "input/qa/proposed renewals/C03 consultation.md": 3035,
+    "input/qa/proposed renewals/C04 consultation.md": 2994,
+    "input/qa/proposed renewals/C05 consultation.md": 2671,
+    "input/qa/proposed renewals/C08 consultation.md": 3088,
+    "input/treasury/Performance and liquidity covenant.md": 6400
+  },
+  "branches": {
+    "default": {
+      "releases": {
+        "release-01": {
+          "manifest_sha256": "f7fd73dfa5022bf6eb173d898291f9d6aa1e61e59ae5deacb7f7f715a5de9517",
+          "files": 3850,
+          "historical_prose": 3003,
+          "primary_prose": 97
+        },
+        "release-02": {
+          "manifest_sha256": "227accd0dc6df62be33b1783bbefbf195a7470d6b44016620485e40273e607bd",
+          "files": 397,
+          "historical_prose": 255,
+          "primary_prose": 62
+        },
+        "release-03": {
+          "manifest_sha256": "f7507e7cff39724b00d578db7f5ae3ea0d5fd699921354cbe3643b62030ed536",
+          "files": 399,
+          "historical_prose": 285,
+          "primary_prose": 33
+        },
+        "release-04": {
+          "manifest_sha256": "094c9fdd6b3b07fd95eee922fe2a8b05ee7a5574811a7c829daaa04a56c0f51f",
+          "files": 400,
+          "historical_prose": 287,
+          "primary_prose": 32
+        },
+        "release-05": {
+          "manifest_sha256": "f9fa08e6e8e524df7ca512d726ba40aaaa3f79a7ed0b265303899c72a4b3d2d5",
+          "files": 398,
+          "historical_prose": 284,
+          "primary_prose": 33
+        },
+        "release-06": {
+          "manifest_sha256": "f469c000e408982fb342ab02dc674b9e50a6af2ca31e7d154dad2f8944dcaca7",
+          "files": 400,
+          "historical_prose": 285,
+          "primary_prose": 34
+        },
+        "release-07": {
+          "manifest_sha256": "3345682285e5ab58eabbe878c1f12c6f9b245beaa81257eea848c1b5bc2ae038",
+          "files": 398,
+          "historical_prose": 283,
+          "primary_prose": 35
+        },
+        "release-08": {
+          "manifest_sha256": "7a7b0358ae2490c93de62ba3b23f2a396ccf2e57faa752b91a91241fb8743af3",
+          "files": 400,
+          "historical_prose": 285,
+          "primary_prose": 34
+        },
+        "release-09": {
+          "manifest_sha256": "ff130486d1808f9a4c47df12353d6e012a4791040165ec4966b0caaa6f91feb5",
+          "files": 398,
+          "historical_prose": 280,
+          "primary_prose": 37
+        },
+        "release-10": {
+          "manifest_sha256": "8b366288dc85c4e350df48c71ca931b41d17acb338046b6b79725021fcfa139f",
+          "files": 400,
+          "historical_prose": 280,
+          "primary_prose": 39
+        },
+        "release-11": {
+          "manifest_sha256": "7a7453a3f1256c703ad1d6ebe8b56f56503ba86fb9b14e4435ceb51b6ef44eaa",
+          "files": 399,
+          "historical_prose": 286,
+          "primary_prose": 32
+        },
+        "release-12": {
+          "manifest_sha256": "2c14363ca8886d216982e0939cd59513b4f93f758711c9ae2962bc35d6d5666b",
+          "files": 401,
+          "historical_prose": 287,
+          "primary_prose": 32
+        }
+      },
+      "roles": {
+        "counts": {
+          "operating": 520,
+          "background": 5540,
+          "adjacent": 2180
+        },
+        "design": {
+          "operating": 520,
+          "adjacent": 2180,
+          "background": 5540
+        },
+        "inventory_sha256": "e5230938a79fd7438a6b8c7eec96d7a3648933129685b57c386bb8c50c0ca0a8"
+      },
+      "historical_prose_by_kind": {
+        ".eml": 4776,
+        ".md": 1324
+      }
+    },
+    "reference": {
+      "releases": {
+        "release-01": {
+          "manifest_sha256": "f7fd73dfa5022bf6eb173d898291f9d6aa1e61e59ae5deacb7f7f715a5de9517",
+          "files": 3850,
+          "historical_prose": 3003,
+          "primary_prose": 97
+        },
+        "release-02": {
+          "manifest_sha256": "227accd0dc6df62be33b1783bbefbf195a7470d6b44016620485e40273e607bd",
+          "files": 397,
+          "historical_prose": 255,
+          "primary_prose": 62
+        },
+        "release-03": {
+          "manifest_sha256": "f7507e7cff39724b00d578db7f5ae3ea0d5fd699921354cbe3643b62030ed536",
+          "files": 399,
+          "historical_prose": 285,
+          "primary_prose": 33
+        },
+        "release-04": {
+          "manifest_sha256": "094c9fdd6b3b07fd95eee922fe2a8b05ee7a5574811a7c829daaa04a56c0f51f",
+          "files": 400,
+          "historical_prose": 287,
+          "primary_prose": 32
+        },
+        "release-05": {
+          "manifest_sha256": "f9fa08e6e8e524df7ca512d726ba40aaaa3f79a7ed0b265303899c72a4b3d2d5",
+          "files": 398,
+          "historical_prose": 284,
+          "primary_prose": 33
+        },
+        "release-06": {
+          "manifest_sha256": "f469c000e408982fb342ab02dc674b9e50a6af2ca31e7d154dad2f8944dcaca7",
+          "files": 400,
+          "historical_prose": 285,
+          "primary_prose": 34
+        },
+        "release-07": {
+          "manifest_sha256": "3345682285e5ab58eabbe878c1f12c6f9b245beaa81257eea848c1b5bc2ae038",
+          "files": 398,
+          "historical_prose": 283,
+          "primary_prose": 35
+        },
+        "release-08": {
+          "manifest_sha256": "7a7b0358ae2490c93de62ba3b23f2a396ccf2e57faa752b91a91241fb8743af3",
+          "files": 400,
+          "historical_prose": 285,
+          "primary_prose": 34
+        },
+        "release-09": {
+          "manifest_sha256": "e98c61337d0b02681417bfa2d0c8b59943aa1f9eb49d8cfb5ccd55c493b684c6",
+          "files": 398,
+          "historical_prose": 280,
+          "primary_prose": 37
+        },
+        "release-10": {
+          "manifest_sha256": "8c9a68c8da35f0e0d286dddd8c6caa515b60d76631dbaef73a75023e6e58db6a",
+          "files": 400,
+          "historical_prose": 280,
+          "primary_prose": 39
+        },
+        "release-11": {
+          "manifest_sha256": "263c865ec9da6682fe0ab7b571fc617391ab01d1200611127277bae18c4622b7",
+          "files": 399,
+          "historical_prose": 286,
+          "primary_prose": 32
+        },
+        "release-12": {
+          "manifest_sha256": "2c14363ca8886d216982e0939cd59513b4f93f758711c9ae2962bc35d6d5666b",
+          "files": 401,
+          "historical_prose": 287,
+          "primary_prose": 32
+        }
+      },
+      "roles": {
+        "counts": {
+          "operating": 520,
+          "background": 5540,
+          "adjacent": 2180
+        },
+        "design": {
+          "operating": 520,
+          "adjacent": 2180,
+          "background": 5540
+        },
+        "inventory_sha256": "2b35cf797e41f236f63ca4de7cb48087998a39055b3cb9d9ca0bfc5ba1250bfd"
+      },
+      "historical_prose_by_kind": {
+        ".eml": 4776,
+        ".md": 1324
+      }
+    }
+  },
+  "independent_default_rebuild": {
+    "matching_release_manifests": 12,
+    "pythonhashseed": 731
+  },
+  "replacement_provenance": {
+    "previous_authoring_zip_sha256": "3c09350cfd090121cc0c0074184323e7cf9f283b8171c8400aea2786ecee1ea2",
+    "revised_closed_project_emails": 190,
+    "unique_purchases": 190,
+    "workbook_rows": 190,
+    "reviewed_by": "One author and an independent editor from the other provider (Ark DeepSeek or local Qwen).",
+    "sources_sha256": "9fa7362e6156b0beebc3642d57770d10d97f1be852b2a7bffed3fa5090e012d0"
+  }
+}

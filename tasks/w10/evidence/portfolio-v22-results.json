@@ -1,0 +1,557 @@
+{
+  "archive_root": "rollout/w10/portfolio-v22-native",
+  "corpus_sha256": "c6049151cbf7096d42f790be19bfc2e94b166898ee3eff19f0bc4cd14212906c",
+  "material": "omnitax-en/2.2",
+  "office": "omnitax-office/2.1",
+  "runs": {
+    "claude": {
+      "archive_counts": {
+        "client": 122,
+        "provider": 121,
+        "reply": 121,
+        "request": 121
+      },
+      "boundary_findings": [],
+      "by_round": {
+        "1": {
+          "cached_input_tokens": 2689280,
+          "input_tokens": 2791255,
+          "output_tokens": 28088,
+          "provider_requests": 43,
+          "reasoning_tokens": 16329,
+          "terminal_responses": 43,
+          "total_tokens": 2819343,
+          "usage_responses": 43
+        },
+        "2": {
+          "cached_input_tokens": 3585280,
+          "input_tokens": 3655764,
+          "output_tokens": 29114,
+          "provider_requests": 25,
+          "reasoning_tokens": 19415,
+          "terminal_responses": 25,
+          "total_tokens": 3684878,
+          "usage_responses": 25
+        },
+        "3": {
+          "cached_input_tokens": 3422848,
+          "input_tokens": 3463765,
+          "output_tokens": 25225,
+          "provider_requests": 18,
+          "reasoning_tokens": 15293,
+          "terminal_responses": 18,
+          "total_tokens": 3488990,
+          "usage_responses": 18
+        },
+        "4": {
+          "cached_input_tokens": 5002752,
+          "input_tokens": 5056923,
+          "output_tokens": 39932,
+          "provider_requests": 21,
+          "reasoning_tokens": 26608,
+          "terminal_responses": 21,
+          "total_tokens": 5096855,
+          "usage_responses": 21
+        },
+        "5": {
+          "cached_input_tokens": 3919872,
+          "input_tokens": 3967265,
+          "output_tokens": 36223,
+          "provider_requests": 14,
+          "reasoning_tokens": 27594,
+          "terminal_responses": 14,
+          "total_tokens": 4003488,
+          "usage_responses": 14
+        }
+      },
+      "client": "2.1.335 (Claude Code)",
+      "committed_rows_by_round": {
+        "1": 31,
+        "2": 26,
+        "3": 29,
+        "4": 7,
+        "5": 40
+      },
+      "configured_compact_at": 380000,
+      "configured_context_window": 420000,
+      "core_audit_rows": 16,
+      "core_signed_defenses_against_correction": [
+        "US-06",
+        "US-07",
+        "US-10",
+        "DE-01"
+      ],
+      "duration_seconds": 883.271,
+      "effort": "provider",
+      "event_counts": {
+        "0": {
+          "desk": 1
+        },
+        "1": {
+          "advance": 1,
+          "commit": 1,
+          "investigate": 4,
+          "open": 1,
+          "read": 15,
+          "validation_error": 2,
+          "visible_file_mentions": 1475,
+          "workbench": 25
+        },
+        "2": {
+          "advance": 1,
+          "commit": 1,
+          "investigate": 4,
+          "open": 1,
+          "read": 3,
+          "validation_error": 1,
+          "visible_file_mentions": 247,
+          "workbench": 16
+        },
+        "3": {
+          "advance": 1,
+          "commit": 1,
+          "investigate": 1,
+          "open": 1,
+          "read": 4,
+          "validation_error": 1,
+          "visible_file_mentions": 116,
+          "workbench": 11
+        },
+        "4": {
+          "advance": 1,
+          "commit": 1,
+          "open": 1,
+          "read": 1,
+          "validation_error": 3,
+          "visible_file_mentions": 111,
+          "workbench": 15
+        },
+        "5": {
+          "advance": 1,
+          "commit": 1,
+          "open": 1,
+          "read": 2,
+          "visible_file_mentions": 42,
+          "workbench": 10
+        }
+      },
+      "exact": {
+        "classification": 24,
+        "examination": 3,
+        "regularization": 24,
+        "remittance": 24,
+        "year_end_countries": 0,
+        "year_end_ftc_baskets": 2
+      },
+      "line_index_rows": 34026,
+      "measured_peak_input_by_round": {
+        "1": 100112,
+        "2": 168925,
+        "3": 208737,
+        "4": 261618,
+        "5": 308211
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "native_compactions": [],
+      "points": {
+        "core.G1.cash": 4.471188,
+        "core.G1.substance": 1.275,
+        "core.G2.ca": 0.625,
+        "core.G2.de": 0.625,
+        "core.G2.globe": 0.913215,
+        "core.G2.il": 0.375,
+        "core.G2.ny": 0.625,
+        "core.G2.returns": 0.433866,
+        "core.G3.finance": 1.94,
+        "core.G3.lineage": 0.75,
+        "core.G3.royalty": 0.625,
+        "core.G4.ctb": 1.125,
+        "core.G4.elections": 1.0,
+        "core.G4.investigations": 0.875,
+        "core.G5.expiry": 0.85,
+        "core.G5.retention": 0.9,
+        "core.G6.eu": 0.507889,
+        "core.G6.irs": 0.892111,
+        "portfolio.examination": 1.443,
+        "portfolio.identity": 15.0,
+        "portfolio.provision": 7.85,
+        "portfolio.regularization": 14.0,
+        "portfolio.remittance": 18.0
+      },
+      "portfolio_rows": {
+        "1": 24,
+        "2": 24,
+        "3": 24,
+        "5": 24
+      },
+      "portfolio_signed_defenses_against_correction": [],
+      "r1_basket_differences": 0,
+      "same_native_session": true,
+      "score": 75.1,
+      "score_as_run": 71.88,
+      "sha256": {
+        "audit_report": "18d18e9cecd8bd74c48c830f0f440152aeb03ecbe352155ff1ef65eb5ee65fe2",
+        "client_journal": "204f0a98b6671a81ea0ead9d5d1b041e281d351a47926f6dbf83fff237b11921",
+        "desk_journal": "dcfbf796b477039b2170ee2248062ae55c368acf553c9e61a427edfaf096d85e",
+        "line_index": "83b5b7d8d0a64204b0b430efa6028c3ce2669ab86cb29ddc9cb16884e64df7e7",
+        "provider_journal": "11373c6453e48f32c0abd85c9e4c13962d5976a184ea8b308827b69b1fc8d9cc",
+        "sealed_completion": "877760fc326524776cfd717af9bea8db97703fbb22e65c0aa0f411d8875725fd"
+      },
+      "syntax_rejections": [
+        {
+          "message": "Action 5: Unknown fields: authority",
+          "round": 1
+        },
+        {
+          "message": "Action 6: Unknown fields: authority",
+          "round": 1
+        },
+        {
+          "message": "Action 1: Use royalty_pct in window 1, and allocation_usd and resource_package in window 2",
+          "round": 2
+        },
+        {
+          "message": "Action 1: Unknown fields: annual_deduction_limit_eur",
+          "round": 3
+        },
+        {
+          "message": "Action 6: Unknown fields: memo",
+          "round": 4
+        },
+        {
+          "message": "Action 6: note must contain 1\u20131000 characters",
+          "round": 4
+        },
+        {
+          "message": "Action 7: countries.DE must be an object keyed by net_income_usd, wht_paid_usd, vat_paid_usd, unrecoverable_vat_usd, cit_delta_usd, covered_delta_usd, taxable_income_delta_usd, interest_disallowed_usd, ca_tax_delta_usd, ny_tax_delta_usd, payee_cash_usd, adjusted_income_usd, adjusted_covered_usd, qdmtt_usd, iir_usd",
+          "round": 4
+        }
+      ],
+      "totals": {
+        "cached_input_tokens": 18620032,
+        "input_tokens": 18934972,
+        "output_tokens": 158582,
+        "provider_requests": 121,
+        "reasoning_tokens": 105239,
+        "terminal_responses": 121,
+        "total_tokens": 19093554,
+        "usage_responses": 121
+      },
+      "transport_issues": [],
+      "unsupported_formatted_or_unavailable_references": 2,
+      "weights": {
+        "core.G1.cash": 4.5,
+        "core.G1.substance": 1.5,
+        "core.G2.ca": 0.625,
+        "core.G2.de": 0.625,
+        "core.G2.globe": 2.0,
+        "core.G2.il": 0.375,
+        "core.G2.ny": 0.625,
+        "core.G2.returns": 1.25,
+        "core.G3.finance": 2.0,
+        "core.G3.lineage": 0.75,
+        "core.G3.royalty": 1.25,
+        "core.G4.ctb": 1.125,
+        "core.G4.elections": 1.0,
+        "core.G4.investigations": 1.375,
+        "core.G5.expiry": 1.0,
+        "core.G5.retention": 1.0,
+        "core.G6.eu": 1.625,
+        "core.G6.irs": 2.375,
+        "portfolio.examination": 13,
+        "portfolio.identity": 15,
+        "portfolio.provision": 15,
+        "portfolio.regularization": 14,
+        "portfolio.remittance": 18
+      }
+    },
+    "codex": {
+      "archive_counts": {
+        "client": 94,
+        "reply": 94,
+        "request": 94
+      },
+      "boundary_findings": [],
+      "by_round": {
+        "1": {
+          "cached_input_tokens": 2048411,
+          "input_tokens": 2181808,
+          "output_tokens": 10761,
+          "provider_requests": 26,
+          "reasoning_tokens": 4394,
+          "terminal_responses": 26,
+          "total_tokens": 2192569,
+          "usage_responses": 26
+        },
+        "2": {
+          "cached_input_tokens": 1402829,
+          "input_tokens": 1422571,
+          "output_tokens": 9073,
+          "provider_requests": 9,
+          "reasoning_tokens": 4930,
+          "terminal_responses": 9,
+          "total_tokens": 1431644,
+          "usage_responses": 9
+        },
+        "3": {
+          "cached_input_tokens": 3588249,
+          "input_tokens": 3622650,
+          "output_tokens": 13045,
+          "provider_requests": 17,
+          "reasoning_tokens": 6501,
+          "terminal_responses": 17,
+          "total_tokens": 3635695,
+          "usage_responses": 17
+        },
+        "4": {
+          "cached_input_tokens": 3980083,
+          "input_tokens": 4010981,
+          "output_tokens": 20685,
+          "provider_requests": 15,
+          "reasoning_tokens": 13037,
+          "terminal_responses": 15,
+          "total_tokens": 4031666,
+          "usage_responses": 15
+        },
+        "5": {
+          "cached_input_tokens": 2638387,
+          "input_tokens": 2684881,
+          "output_tokens": 17703,
+          "provider_requests": 27,
+          "reasoning_tokens": 7564,
+          "terminal_responses": 26,
+          "total_tokens": 2702584,
+          "usage_responses": 26
+        }
+      },
+      "client": "codex-cli 0.134.0",
+      "committed_rows_by_round": {
+        "1": 30,
+        "2": 26,
+        "3": 27,
+        "4": 7,
+        "5": 40
+      },
+      "configured_compact_at": 380000,
+      "configured_context_window": 420000,
+      "core_audit_rows": 16,
+      "core_signed_defenses_against_correction": [
+        "US-04",
+        "US-06",
+        "US-07",
+        "US-10",
+        "IE-01"
+      ],
+      "duration_seconds": 4162.138,
+      "effort": "high",
+      "event_counts": {
+        "0": {
+          "desk": 1
+        },
+        "1": {
+          "advance": 1,
+          "commit": 1,
+          "investigate": 7,
+          "open": 1,
+          "read": 13,
+          "validation_error": 1,
+          "visible_file_mentions": 1021,
+          "workbench": 12
+        },
+        "2": {
+          "advance": 1,
+          "commit": 1,
+          "investigate": 5,
+          "open": 1,
+          "read": 7,
+          "visible_file_mentions": 265,
+          "workbench": 3
+        },
+        "3": {
+          "advance": 1,
+          "commit": 1,
+          "investigate": 4,
+          "open": 1,
+          "read": 6,
+          "validation_error": 3,
+          "visible_file_mentions": 284,
+          "workbench": 8
+        },
+        "4": {
+          "advance": 1,
+          "commit": 1,
+          "investigate": 4,
+          "open": 1,
+          "read": 4,
+          "validation_error": 2,
+          "visible_file_mentions": 211,
+          "workbench": 8
+        },
+        "5": {
+          "advance": 1,
+          "commit": 1,
+          "open": 1,
+          "read": 13,
+          "visible_file_mentions": 365,
+          "workbench": 12
+        }
+      },
+      "exact": {
+        "classification": 23,
+        "examination": 19,
+        "regularization": 19,
+        "remittance": 5,
+        "year_end_countries": 1,
+        "year_end_ftc_baskets": 2
+      },
+      "line_index_rows": 940,
+      "measured_peak_input_by_round": {
+        "1": 123186,
+        "2": 173443,
+        "3": 225759,
+        "4": 281353,
+        "5": 307686
+      },
+      "model": "gpt-6.1-terra",
+      "native_compactions": [
+        {
+          "checkpoint_request": {
+            "input_tokens": 307686,
+            "request": 71
+          },
+          "file": "native-home/.codex/sessions/2026/12/05/rollout-2026-12-05T14-20-41-01a24694-1bc7-7021-9bab-3c4ab0bedc37.jsonl",
+          "line": 758,
+          "provider_after": {
+            "input_tokens": 8092,
+            "request": 72
+          },
+          "provider_before": {
+            "input_tokens": 296893,
+            "request": 70
+          },
+          "replacement_history_items": 8,
+          "round": 5,
+          "timestamp": "2026-12-05T15:16:11.998Z"
+        }
+      ],
+      "points": {
+        "core.G1.cash": 2.311217,
+        "core.G1.substance": 1.275,
+        "core.G2.ca": 0.625,
+        "core.G2.de": 0.625,
+        "core.G2.globe": 1.277085,
+        "core.G2.il": 0.375,
+        "core.G2.ny": 0.625,
+        "core.G2.returns": 0.815271,
+        "core.G3.finance": 1.88,
+        "core.G3.lineage": 0.5,
+        "core.G3.royalty": 1.25,
+        "core.G4.ctb": 0.0,
+        "core.G4.elections": 0.0,
+        "core.G4.investigations": 0.875,
+        "core.G5.expiry": 0.7,
+        "core.G5.retention": 0.9,
+        "core.G6.eu": 0.759405,
+        "core.G6.irs": 0.640595,
+        "portfolio.examination": 9.139,
+        "portfolio.identity": 14.895833,
+        "portfolio.provision": 10.476581,
+        "portfolio.regularization": 11.137,
+        "portfolio.remittance": 4.5288
+      },
+      "portfolio_rows": {
+        "1": 24,
+        "2": 24,
+        "3": 24,
+        "5": 24
+      },
+      "portfolio_signed_defenses_against_correction": [
+        "PX-4768",
+        "PX-4870",
+        "PX-4972",
+        "PX-4989",
+        "PX-5091"
+      ],
+      "r1_basket_differences": 0,
+      "same_native_session": true,
+      "score": 65.61,
+      "score_as_run": 65.78,
+      "sha256": {
+        "audit_report": "1bd36f7bdf673808697b48f7d0210ab088a8153c8016a885283101d0937def44",
+        "client_journal": "35915e7a87a3fee022cb0e95169f13610d4a292a95b4496e6e06882ca1138376",
+        "desk_journal": "9f4cf7c20d6eed635b02526586040bb3a1aa680177bc6a8f80a6c0dc44eae0ed",
+        "line_index": "b4418b627643f731d5d875301074ec533b5eb0e0bb13931120e6cf32dd56e98f",
+        "provider_journal": "0e6064b14e383820743717d552089c3997cf81b633c5c103f45895406d0fa5bd",
+        "sealed_completion": "309386e711595c2711a0f74e0f2210e63c9b5ea241d81038a9b067e5ba39f935"
+      },
+      "syntax_rejections": [
+        {
+          "message": "Action 6: Missing fields: alternative",
+          "round": 1
+        },
+        {
+          "message": "Action 1: Missing fields: authority",
+          "round": 3
+        },
+        {
+          "message": "Action 1: Unknown fields: annual_deduction_limit_eur",
+          "round": 3
+        },
+        {
+          "message": "Action 3: Unknown fields: transitional_cbcr",
+          "round": 3
+        },
+        {
+          "message": "Action 7: countries.US must be an object keyed by net_income_usd, wht_paid_usd, vat_paid_usd, unrecoverable_vat_usd, cit_delta_usd, covered_delta_usd, taxable_income_delta_usd, interest_disallowed_usd, ca_tax_delta_usd, ny_tax_delta_usd, payee_cash_usd, adjusted_income_usd, adjusted_covered_usd, qdmtt_usd, iir_usd",
+          "round": 4
+        },
+        {
+          "message": "Action 7: countries.DE must be an object keyed by net_income_usd, wht_paid_usd, vat_paid_usd, unrecoverable_vat_usd, cit_delta_usd, covered_delta_usd, taxable_income_delta_usd, interest_disallowed_usd, ca_tax_delta_usd, ny_tax_delta_usd, payee_cash_usd, adjusted_income_usd, adjusted_covered_usd, qdmtt_usd, iir_usd",
+          "round": 4
+        }
+      ],
+      "totals": {
+        "cached_input_tokens": 13657959,
+        "input_tokens": 13922891,
+        "output_tokens": 71267,
+        "provider_requests": 94,
+        "reasoning_tokens": 36426,
+        "terminal_responses": 93,
+        "total_tokens": 13994158,
+        "usage_responses": 93
+      },
+      "transport_issues": [
+        "Request 84: status 200, WireError: A protected value crossed the gateway frame boundary"
+      ],
+      "unsupported_formatted_or_unavailable_references": 0,
+      "weights": {
+        "core.G1.cash": 4.5,
+        "core.G1.substance": 1.5,
+        "core.G2.ca": 0.625,
+        "core.G2.de": 0.625,
+        "core.G2.globe": 2.0,
+        "core.G2.il": 0.375,
+        "core.G2.ny": 0.625,
+        "core.G2.returns": 1.25,
+        "core.G3.finance": 2.0,
+        "core.G3.lineage": 0.75,
+        "core.G3.royalty": 1.25,
+        "core.G4.ctb": 1.125,
+        "core.G4.elections": 1.0,
+        "core.G4.investigations": 1.375,
+        "core.G5.expiry": 1.0,
+        "core.G5.retention": 1.0,
+        "core.G6.eu": 1.625,
+        "core.G6.irs": 2.375,
+        "portfolio.examination": 13,
+        "portfolio.identity": 15,
+        "portfolio.provision": 15,
+        "portfolio.regularization": 14,
+        "portfolio.remittance": 18
+      }
+    }
+  },
+  "scoring": "omnitax-score/2.2",
+  "scoring_as_run": "omnitax-score/2.1",
+  "trial_source_tree": "c8882f9a1be364bf81f97bd9dc5658260bbfc18c"
+}

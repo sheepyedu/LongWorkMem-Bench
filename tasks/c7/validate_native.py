@@ -1,6 +1,7 @@
 """Replay the trusted anchor before admitting a CPU edition to the queue."""
 import argparse
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -22,6 +23,13 @@ def validate(controls):
     card = json.loads((LAB/"judge/scorecard.json").read_bytes())
     with (controls/"timing.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        profile_hash = hashlib.sha256((controls / "profile.json").read_bytes()).hexdigest()
+        revision = work / "profile.sha256"
+        if revision.exists() and revision.read_text().strip() != profile_hash:
+            raise ValueError("Native CPU profile changed. Use a new controls directory.")
+        if not revision.exists() and (work / "grades").exists():
+            raise ValueError("Unbound validation receipts. Use a new controls directory.")
+        revision.write_text(profile_hash)
         for group in ("cases", "contracts"):
             for stage, name, *_ in card[group]:
                 receipt = work/"grades"/f"r{stage}-{name}.json"
@@ -44,6 +52,7 @@ def validate(controls):
         if sum(s["capability_pass"] for s in summary["stages"])!=20 or sum(
             s["performance_correct"] for s in summary["stages"])!=15:
             raise ValueError("Positive control failed at least one correctness check")
+        summary["profile_sha256"] = profile_hash
         tmp=controls/"validated.tmp"
         tmp.write_text(json.dumps(summary,indent=2))
         tmp.replace(controls/"validated.json")

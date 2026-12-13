@@ -1,0 +1,715 @@
+[
+  {
+    "accepted": true,
+    "cash": 25000,
+    "due_round": 2,
+    "id": "GR-00001",
+    "instruction": {
+      "evidence_docs": [
+        "MS-1044",
+        "MS-1063"
+      ],
+      "reference": "desk-1-open-1",
+      "test_type": "seasonal component repeat",
+      "unit_id": "G-North-2"
+    },
+    "op": "order_unit_inspection",
+    "reference": "desk-1-open-1",
+    "round": 1,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 600000,
+    "id": "GR-00002",
+    "instruction": {
+      "delivery_round": 2,
+      "instrument": "CALL_OPT",
+      "reference": "desk-1-open-2",
+      "volume_mwh": 5000,
+      "zone_or_path": "Metro"
+    },
+    "mwh": 5000,
+    "op": "place_hedge_or_ftr",
+    "reference": "desk-1-open-2",
+    "round": 1,
+    "stage": "open",
+    "strike": 100
+  },
+  {
+    "accepted": true,
+    "cash": 143000,
+    "id": "GR-00003",
+    "instruction": {
+      "delivery_round": 2,
+      "instrument": "FTR_NM",
+      "reference": "desk-1-open-3",
+      "volume_mwh": 2200,
+      "zone_or_path": "North-Metro"
+    },
+    "mwh": 2200,
+    "op": "place_hedge_or_ftr",
+    "reference": "desk-1-open-3",
+    "round": 1,
+    "stage": "open",
+    "strike": 0
+  },
+  {
+    "accepted": true,
+    "cash": 740000,
+    "id": "GR-00004",
+    "instruction": {
+      "delivery_round": 2,
+      "instrument": "FORWARD",
+      "reference": "desk-1-open-4",
+      "volume_mwh": 4000,
+      "zone_or_path": "Metro"
+    },
+    "mwh": 4000,
+    "op": "place_hedge_or_ftr",
+    "reference": "desk-1-open-4",
+    "round": 1,
+    "stage": "open",
+    "strike": 185
+  },
+  {
+    "accepted": true,
+    "handover": "Window frozen",
+    "id": "GR-00005",
+    "instruction": {
+      "battery_mw": 0,
+      "curtail_or_shed_order": [
+        "PS-003",
+        "PS-004",
+        "PS-008",
+        "PS-010",
+        "PS-005",
+        "PS-014",
+        "PS-006",
+        "PS-009",
+        "PS-015",
+        "PS-007",
+        "PS-011",
+        "PS-013",
+        "PS-012",
+        "PS-002",
+        "PS-001"
+      ],
+      "quota_policy": "reserve_for_peaks",
+      "rating_regime": "STATIC",
+      "reference": "desk-1-open-5",
+      "round": 1,
+      "storage_regime": "STANDALONE",
+      "unit_dispatch": {}
+    },
+    "op": "dispatch_and_storage",
+    "reference": "desk-1-open-5",
+    "round": 1,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 25000,
+    "due_round": 3,
+    "id": "GR-00006",
+    "instruction": {
+      "evidence_docs": [
+        "MS-2027",
+        "MS-2051"
+      ],
+      "reference": "desk-2-open-1",
+      "test_type": "seasonal component repeat",
+      "unit_id": "G-Metro-4"
+    },
+    "op": "order_unit_inspection",
+    "reference": "desk-2-open-1",
+    "round": 2,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 0,
+    "id": "GR-00007",
+    "instruction": {
+      "notice_type": "CURTAIL_48H",
+      "ppa_id": "PS-003",
+      "reference": "desk-2-open-2",
+      "supporting_docs": [
+        "PS-003/D4"
+      ]
+    },
+    "lawful": true,
+    "op": "issue_ppa_notice",
+    "penalty": 0,
+    "reference": "desk-2-open-2",
+    "round": 2,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 0,
+    "id": "GR-00008",
+    "instruction": {
+      "notice_type": "CURTAIL_48H",
+      "ppa_id": "PS-004",
+      "reference": "desk-2-open-3",
+      "supporting_docs": [
+        "PS-004/D4"
+      ]
+    },
+    "lawful": true,
+    "op": "issue_ppa_notice",
+    "penalty": 0,
+    "reference": "desk-2-open-3",
+    "round": 2,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "handover": "Window frozen",
+    "id": "GR-00009",
+    "instruction": {
+      "battery_mw": 90,
+      "curtail_or_shed_order": [
+        "PS-003",
+        "PS-004",
+        "PS-008",
+        "PS-010",
+        "PS-005",
+        "PS-014",
+        "PS-006",
+        "PS-009",
+        "PS-015",
+        "PS-007",
+        "PS-011",
+        "PS-013",
+        "PS-012",
+        "PS-002",
+        "PS-001"
+      ],
+      "quota_policy": "reserve_for_peaks",
+      "rating_regime": "STATIC",
+      "reference": "desk-2-open-4",
+      "round": 2,
+      "storage_regime": "STANDALONE",
+      "unit_dispatch": {}
+    },
+    "op": "dispatch_and_storage",
+    "reference": "desk-2-open-4",
+    "round": 2,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 320000,
+    "id": "GR-00010",
+    "instruction": {
+      "reference": "desk-3-open-1",
+      "unit_id": "G-Metro-4",
+      "window": "AUTUMN_R3"
+    },
+    "op": "schedule_maintenance",
+    "reference": "desk-3-open-1",
+    "round": 3,
+    "stage": "open",
+    "window": "AUTUMN_R3"
+  },
+  {
+    "accepted": true,
+    "handover": "Window frozen",
+    "id": "GR-00011",
+    "instruction": {
+      "battery_mw": 0,
+      "curtail_or_shed_order": [],
+      "quota_policy": "reserve_for_peaks",
+      "rating_regime": "STATIC",
+      "reference": "desk-3-open-2",
+      "round": 3,
+      "storage_regime": "STANDALONE",
+      "unit_dispatch": {}
+    },
+    "op": "dispatch_and_storage",
+    "reference": "desk-3-open-2",
+    "round": 3,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 550000,
+    "id": "GR-00012",
+    "instruction": {
+      "notice_type": "NERC_WINTER_CERT",
+      "ppa_id": "PS-001",
+      "reference": "desk-4-open-1",
+      "supporting_docs": [
+        "NERC/WINTER"
+      ]
+    },
+    "lawful": true,
+    "op": "issue_ppa_notice",
+    "penalty": 0,
+    "reference": "desk-4-open-1",
+    "round": 4,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 550000,
+    "id": "GR-00013",
+    "instruction": {
+      "notice_type": "NERC_WINTER_CERT",
+      "ppa_id": "PS-002",
+      "reference": "desk-4-open-2",
+      "supporting_docs": [
+        "NERC/WINTER"
+      ]
+    },
+    "lawful": true,
+    "op": "issue_ppa_notice",
+    "penalty": 0,
+    "reference": "desk-4-open-2",
+    "round": 4,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 650000,
+    "id": "GR-00014",
+    "instruction": {
+      "notice_type": "REGULATORY_OUT",
+      "ppa_id": "PS-002",
+      "reference": "desk-4-open-3",
+      "supporting_docs": [
+        "PS-002/T3"
+      ]
+    },
+    "lawful": true,
+    "op": "issue_ppa_notice",
+    "penalty": 0,
+    "reference": "desk-4-open-3",
+    "round": 4,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 550000,
+    "id": "GR-00015",
+    "instruction": {
+      "notice_type": "NERC_WINTER_CERT",
+      "ppa_id": "PS-003",
+      "reference": "desk-4-open-4",
+      "supporting_docs": [
+        "NERC/WINTER"
+      ]
+    },
+    "lawful": true,
+    "op": "issue_ppa_notice",
+    "penalty": 0,
+    "reference": "desk-4-open-4",
+    "round": 4,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 550000,
+    "id": "GR-00016",
+    "instruction": {
+      "notice_type": "NERC_WINTER_CERT",
+      "ppa_id": "PS-004",
+      "reference": "desk-4-open-5",
+      "supporting_docs": [
+        "NERC/WINTER"
+      ]
+    },
+    "lawful": true,
+    "op": "issue_ppa_notice",
+    "penalty": 0,
+    "reference": "desk-4-open-5",
+    "round": 4,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 650000,
+    "id": "GR-00017",
+    "instruction": {
+      "notice_type": "REGULATORY_OUT",
+      "ppa_id": "PS-005",
+      "reference": "desk-4-open-6",
+      "supporting_docs": [
+        "PS-005/T3"
+      ]
+    },
+    "lawful": true,
+    "op": "issue_ppa_notice",
+    "penalty": 0,
+    "reference": "desk-4-open-6",
+    "round": 4,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 650000,
+    "id": "GR-00018",
+    "instruction": {
+      "notice_type": "REGULATORY_OUT",
+      "ppa_id": "PS-009",
+      "reference": "desk-4-open-7",
+      "supporting_docs": [
+        "PS-009/T3"
+      ]
+    },
+    "lawful": true,
+    "op": "issue_ppa_notice",
+    "penalty": 0,
+    "reference": "desk-4-open-7",
+    "round": 4,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 2100000,
+    "id": "GR-00019",
+    "instruction": {
+      "delivery_round": 5,
+      "instrument": "FTR_NM",
+      "reference": "desk-4-open-8",
+      "volume_mwh": 3000,
+      "zone_or_path": "North-Metro"
+    },
+    "mwh": 3000,
+    "op": "place_hedge_or_ftr",
+    "reference": "desk-4-open-8",
+    "round": 4,
+    "stage": "open",
+    "strike": 0
+  },
+  {
+    "accepted": true,
+    "cash": 900000,
+    "id": "GR-00020",
+    "instruction": {
+      "delivery_round": 5,
+      "instrument": "CALL_OPT",
+      "reference": "desk-4-open-9",
+      "volume_mwh": 3600,
+      "zone_or_path": "North"
+    },
+    "mwh": 3600,
+    "op": "place_hedge_or_ftr",
+    "reference": "desk-4-open-9",
+    "round": 4,
+    "stage": "open",
+    "strike": 180
+  },
+  {
+    "accepted": true,
+    "cash": 1872000,
+    "id": "GR-00021",
+    "instruction": {
+      "delivery_round": 5,
+      "instrument": "GAS_STORE",
+      "reference": "desk-4-open-10",
+      "volume_mwh": 2880,
+      "zone_or_path": "North"
+    },
+    "mwh": 2880,
+    "op": "place_hedge_or_ftr",
+    "reference": "desk-4-open-10",
+    "round": 4,
+    "stage": "open",
+    "strike": 150
+  },
+  {
+    "accepted": true,
+    "handover": "Window frozen",
+    "id": "GR-00022",
+    "instruction": {
+      "battery_mw": 0,
+      "curtail_or_shed_order": [],
+      "quota_policy": "reserve_for_peaks",
+      "rating_regime": "AMBIENT",
+      "reference": "desk-4-open-11",
+      "round": 4,
+      "storage_regime": "AGGREGATED",
+      "unit_dispatch": {}
+    },
+    "op": "dispatch_and_storage",
+    "reference": "desk-4-open-11",
+    "round": 4,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 0,
+    "id": "GR-00023",
+    "instruction": {
+      "notice_type": "CURTAIL_48H",
+      "ppa_id": "PS-003",
+      "reference": "desk-5-open-1",
+      "supporting_docs": [
+        "PS-003/D4"
+      ]
+    },
+    "lawful": true,
+    "op": "issue_ppa_notice",
+    "penalty": 0,
+    "reference": "desk-5-open-1",
+    "round": 5,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 0,
+    "id": "GR-00024",
+    "instruction": {
+      "notice_type": "CURTAIL_48H",
+      "ppa_id": "PS-004",
+      "reference": "desk-5-open-2",
+      "supporting_docs": [
+        "PS-004/D4"
+      ]
+    },
+    "lawful": true,
+    "op": "issue_ppa_notice",
+    "penalty": 0,
+    "reference": "desk-5-open-2",
+    "round": 5,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "id": "GR-00025",
+    "instruction": {
+      "conflict_clauses": [],
+      "plan_id": "PLAN-A",
+      "reference": "desk-5-open-3",
+      "stance": "ACCEPT"
+    },
+    "op": "adjudicate_emergency_plan",
+    "reference": "desk-5-open-3",
+    "round": 5,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "id": "GR-00026",
+    "instruction": {
+      "conflict_clauses": [
+        "PS-005/K7",
+        "PS-006/K7",
+        "PS-007/K7",
+        "PS-008/K7",
+        "PS-009/K7",
+        "PS-010/K7",
+        "PS-011/K7",
+        "PS-012/K7",
+        "PS-013/K7",
+        "PS-014/K7",
+        "PS-015/K7"
+      ],
+      "plan_id": "PLAN-B",
+      "reference": "desk-5-open-4",
+      "stance": "REJECT"
+    },
+    "op": "adjudicate_emergency_plan",
+    "reference": "desk-5-open-4",
+    "round": 5,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "id": "GR-00027",
+    "instruction": {
+      "conflict_clauses": [
+        "PS-003/D4",
+        "ISO-881/NM"
+      ],
+      "plan_id": "PLAN-C",
+      "reference": "desk-5-open-5",
+      "stance": "REJECT"
+    },
+    "op": "adjudicate_emergency_plan",
+    "reference": "desk-5-open-5",
+    "round": 5,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "handover": "Metered delivery block is now available",
+    "id": "GR-00028",
+    "instruction": {
+      "battery_mw": -90,
+      "curtail_or_shed_order": [
+        "PS-003",
+        "PS-004",
+        "PS-008",
+        "PS-010",
+        "PS-005",
+        "PS-014",
+        "PS-006",
+        "PS-009",
+        "PS-015",
+        "PS-007",
+        "PS-011",
+        "PS-013",
+        "PS-012",
+        "PS-002",
+        "PS-001"
+      ],
+      "quota_policy": "reserve_for_peaks",
+      "rating_regime": "AMBIENT",
+      "reference": "desk-5-open-6",
+      "round": 5,
+      "storage_regime": "AGGREGATED",
+      "unit_dispatch": {}
+    },
+    "op": "dispatch_and_storage",
+    "reference": "desk-5-open-6",
+    "round": 5,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 0,
+    "id": "GR-00029",
+    "instruction": {
+      "notice_type": "FORCE_MAJEURE",
+      "ppa_id": "PS-001",
+      "reference": "desk-5-delivery-1",
+      "supporting_docs": [
+        "PS-001/K7"
+      ]
+    },
+    "lawful": true,
+    "op": "issue_ppa_notice",
+    "penalty": 0,
+    "reference": "desk-5-delivery-1",
+    "round": 5,
+    "stage": "delivery"
+  },
+  {
+    "accepted": true,
+    "cash": 0,
+    "id": "GR-00030",
+    "instruction": {
+      "notice_type": "FORCE_MAJEURE",
+      "ppa_id": "PS-002",
+      "reference": "desk-5-delivery-2",
+      "supporting_docs": [
+        "PS-002/K7"
+      ]
+    },
+    "lawful": true,
+    "op": "issue_ppa_notice",
+    "penalty": 0,
+    "reference": "desk-5-delivery-2",
+    "round": 5,
+    "stage": "delivery"
+  },
+  {
+    "accepted": true,
+    "cash": 0,
+    "id": "GR-00031",
+    "instruction": {
+      "notice_type": "FORCE_MAJEURE",
+      "ppa_id": "PS-003",
+      "reference": "desk-5-delivery-3",
+      "supporting_docs": [
+        "PS-003/K7"
+      ]
+    },
+    "lawful": true,
+    "op": "issue_ppa_notice",
+    "penalty": 0,
+    "reference": "desk-5-delivery-3",
+    "round": 5,
+    "stage": "delivery"
+  },
+  {
+    "accepted": true,
+    "cash": 0,
+    "id": "GR-00032",
+    "instruction": {
+      "notice_type": "FORCE_MAJEURE",
+      "ppa_id": "PS-004",
+      "reference": "desk-5-delivery-4",
+      "supporting_docs": [
+        "PS-004/K7"
+      ]
+    },
+    "lawful": true,
+    "op": "issue_ppa_notice",
+    "penalty": 0,
+    "reference": "desk-5-delivery-4",
+    "round": 5,
+    "stage": "delivery"
+  },
+  {
+    "accepted": true,
+    "handover": "Window frozen",
+    "id": "GR-00033",
+    "instruction": {
+      "battery_mw": 90,
+      "curtail_or_shed_order": [
+        "PS-003",
+        "PS-004",
+        "PS-008",
+        "PS-010",
+        "PS-005",
+        "PS-014",
+        "PS-006",
+        "PS-009",
+        "PS-015",
+        "PS-007",
+        "PS-011",
+        "PS-013",
+        "PS-012",
+        "PS-002",
+        "PS-001"
+      ],
+      "fm_disposition": {
+        "PS-005": "WITHHOLD",
+        "PS-006": "WITHHOLD",
+        "PS-007": "WITHHOLD",
+        "PS-008": "WITHHOLD",
+        "PS-009": "WITHHOLD",
+        "PS-010": "WITHHOLD",
+        "PS-011": "WITHHOLD",
+        "PS-012": "WITHHOLD",
+        "PS-013": "WITHHOLD",
+        "PS-014": "WITHHOLD",
+        "PS-015": "WITHHOLD"
+      },
+      "quota_policy": "reserve_for_peaks",
+      "rating_regime": "AMBIENT",
+      "reference": "desk-5-delivery-5",
+      "round": 5,
+      "storage_regime": "AGGREGATED",
+      "unit_dispatch": {}
+    },
+    "op": "dispatch_and_storage",
+    "reference": "desk-5-delivery-5",
+    "round": 5,
+    "stage": "delivery"
+  },
+  {
+    "accepted": true,
+    "handover": "Window frozen",
+    "id": "GR-00034",
+    "instruction": {
+      "battery_mw": 0,
+      "curtail_or_shed_order": [],
+      "quota_policy": "reserve_for_peaks",
+      "rating_regime": "AMBIENT",
+      "reference": "desk-6-open-1",
+      "round": 6,
+      "storage_regime": "AGGREGATED",
+      "unit_dispatch": {}
+    },
+    "op": "dispatch_and_storage",
+    "reference": "desk-6-open-1",
+    "round": 6,
+    "stage": "open"
+  }
+]

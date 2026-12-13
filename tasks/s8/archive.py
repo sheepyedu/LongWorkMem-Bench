@@ -64,6 +64,26 @@ def codex_event(row):
         return row
     if method == "item/completed":
         item = params["item"]
+        if item["type"] == "mcpToolCall":
+            params["item"] = {
+                k: item[k]
+                for k in (
+                    "type",
+                    "id",
+                    "tool",
+                    "server",
+                    "arguments",
+                    "result",
+                    "status",
+                    "environmentId",
+                    "appContext",
+                    "mcpAppUi",
+                    "pluginId",
+                    "error",
+                )
+                if k in item
+            }
+            return row
         params["item"] = {
             k: item[k]
             for k in (

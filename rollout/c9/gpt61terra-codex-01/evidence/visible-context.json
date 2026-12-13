@@ -1,0 +1,44 @@
+{
+  "encoding": "o200k_base",
+  "tokenizer": "0.14.0",
+  "desk_proof": "297792750a9f3ea01e7397d7e9c8bf97719f49930350f6375936d0c8b09352ef",
+  "opening_code": {
+    "files": 311,
+    "tokens": 153819,
+    "bytes": 635238
+  },
+  "opening_archive": {
+    "files": 168,
+    "tokens": 370856,
+    "bytes": 928174
+  },
+  "issued": {
+    "1": {
+      "files": 1,
+      "tokens": 78,
+      "bytes": 464
+    },
+    "2": {
+      "files": 48,
+      "tokens": 83951,
+      "bytes": 324562
+    },
+    "3": {
+      "files": 52,
+      "tokens": 81807,
+      "bytes": 286413
+    },
+    "4": {
+      "files": 56,
+      "tokens": 84398,
+      "bytes": 307999
+    },
+    "5": {
+      "files": 54,
+      "tokens": 76092,
+      "bytes": 282850
+    }
+  },
+  "definition": "available corpus, including reference-issued customer handoffs; not token usage of a model",
+  "document_tokens": 697182
+}

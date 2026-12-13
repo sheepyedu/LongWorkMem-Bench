@@ -1,0 +1,15 @@
+{
+  "edition": "1",
+  "owner": "ledger",
+  "method": "POST",
+  "path": "/v1/trial",
+  "description": "Return signed control accounts in the half-open business interval.",
+  "request": {
+    "type": "object",
+    "required": {
+      "cohort": "id",
+      "from": "epoch",
+      "until": "epoch"
+    }
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "edition": "sectortwin-en/3.0",
+  "rounds": [
+    {
+      "shift": 1,
+      "all": {
+        "count": 164,
+        "bytes": 1870121,
+        "p25_kib": 3.165,
+        "median_kib": 6.282,
+        "p75_kib": 12.388
+      },
+      "code": {
+        "count": 22,
+        "bytes": 136005,
+        "p25_kib": 1.686,
+        "median_kib": 3.475,
+        "p75_kib": 4.395
+      },
+      "text": {
+        "count": 110,
+        "bytes": 730518,
+        "p25_kib": 2.792,
+        "median_kib": 4.832,
+        "p75_kib": 9.216
+      },
+      "telemetry": {
+        "count": 32,
+        "bytes": 1003598,
+        "p25_kib": 11.754,
+        "median_kib": 22.706,
+        "p75_kib": 44.597
+      }
+    },
+    {
+      "shift": 2,
+      "all": {
+        "count": 48,
+        "bytes": 1167441,
+        "p25_kib": 4.444,
+        "median_kib": 10.666,
+        "p75_kib": 23.484
+      },
+      "code": {
+        "count": 0,
+        "bytes": 0
+      },
+      "text": {
+        "count": 32,
+        "bytes": 236242,
+        "p25_kib": 3.209,
+        "median_kib": 5.798,
+        "p75_kib": 10.478
+      },
+      "telemetry": {
+        "count": 16,
+        "bytes": 931199,
+        "p25_kib": 25.368,
+        "median_kib": 40.13,
+        "p75_kib": 78.671
+      }
+    },
+    {
+      "shift": 3,
+      "all": {
+        "count": 46,
+        "bytes": 1201718,
+        "p25_kib": 4.616,
+        "median_kib": 11.413,
+        "p75_kib": 27.696
+      },
+      "code": {
+        "count": 0,
+        "bytes": 0
+      },
+      "text": {
+        "count": 29,
+        "bytes": 213853,
+        "p25_kib": 3.156,
+        "median_kib": 5.694,
+        "p75_kib": 10.268
+      },
+      "telemetry": {
+        "count": 17,
+        "bytes": 987865,
+        "p25_kib": 25.077,
+        "median_kib": 38.188,
+        "p75_kib": 77.459
+      }
+    },
+    {
+      "shift": 4,
+      "all": {
+        "count": 52,
+        "bytes": 1344895,
+        "p25_kib": 4.6,
+        "median_kib": 11.292,
+        "p75_kib": 27.381
+      },
+      "code": {
+        "count": 0,
+        "bytes": 0
+      },
+      "text": {
+        "count": 33,
+        "bytes": 245195,
+        "p25_kib": 3.42,
+        "median_kib": 5.465,
+        "p75_kib": 10.438
+      },
+      "telemetry": {
+        "count": 19,
+        "bytes": 1099700,
+        "p25_kib": 25.088,
+        "median_kib": 38.164,
+        "p75_kib": 79.139
+      }
+    },
+    {
+      "shift": 5,
+      "all": {
+        "count": 48,
+        "bytes": 1378336,
+        "p25_kib": 3.768,
+        "median_kib": 8.083,
+        "p75_kib": 15.031
+      },
+      "code": {
+        "count": 0,
+        "bytes": 0
+      },
+      "text": {
+        "count": 38,
+        "bytes": 278034,
+        "p25_kib": 3.165,
+        "median_kib": 5.606,
+        "p75_kib": 10.463
+      },
+      "telemetry": {
+        "count": 10,
+        "bytes": 1100302,
+        "p25_kib": 25.718,
+        "median_kib": 41.163,
+        "p75_kib": 175.502
+      }
+    },
+    {
+      "shift": 6,
+      "all": {
+        "count": 48,
+        "bytes": 1462367,
+        "p25_kib": 5.185,
+        "median_kib": 14.135,
+        "p75_kib": 35.058
+      },
+      "code": {
+        "count": 0,
+        "bytes": 0
+      },
+      "text": {
+        "count": 26,
+        "bytes": 191264,
+        "p25_kib": 3.219,
+        "median_kib": 5.673,
+        "p75_kib": 10.462
+      },
+      "telemetry": {
+        "count": 22,
+        "bytes": 1271103,
+        "p25_kib": 25.316,
+        "median_kib": 39.737,
+        "p75_kib": 78.571
+      }
+    }
+  ],
+  "final": {
+    "code": {
+      "count": 22,
+      "bytes": 136005,
+      "p25_kib": 1.686,
+      "median_kib": 3.475,
+      "p75_kib": 4.395
+    },
+    "text": {
+      "count": 268,
+      "bytes": 1895106,
+      "p25_kib": 3.076,
+      "median_kib": 5.419,
+      "p75_kib": 10.095
+    },
+    "telemetry": {
+      "count": 116,
+      "bytes": 6393767,
+      "p25_kib": 20.004,
+      "median_kib": 35.309,
+      "p75_kib": 70.218
+    }
+  },
+  "field_evidence": {
+    "engineering_sheets": 268,
+    "historian_backed_rows": 4293,
+    "survey_rows": 1076,
+    "dated_control_records": 127
+  },
+  "anti_grep": {
+    "four_namespaces": true,
+    "custody_path": [
+      "East Exchanger Loop-3",
+      "BUS_N14",
+      "JUNC_H09",
+      "EQ-4419",
+      "Rev-2B"
+    ],
+    "edge_documents": [
+      [
+        "1/archive/ops/001-area-book.json"
+      ],
+      [
+        "1/archive/gis/002-interchange-survey.json"
+      ],
+      [
+        "2/inbox/r2/001-transfer-book.json"
+      ],
+      [
+        "1/archive/oem/003-factory-register.json"
+      ]
+    ],
+    "direct_alias_revision_files": 0,
+    "aliases_scanned": 12,
+    "complete_asset_paths": 12,
+    "indispensable_books": [
+      "area-book",
+      "interchange-survey",
+      "transfer-book",
+      "factory-register"
+    ],
+    "transfer_swap_flips_revision": true
+  },
+  "digest": "1ae22c66fa9f004ba6f4aadcd5f976b33dbebe79b87470031ed858be246cf139"
+}

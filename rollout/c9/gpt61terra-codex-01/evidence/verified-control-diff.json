@@ -1,0 +1,29 @@
+[
+  {
+    "shift": 1,
+    "files": 418,
+    "changed": []
+  },
+  {
+    "shift": 2,
+    "files": 418,
+    "changed": []
+  },
+  {
+    "shift": 3,
+    "files": 418,
+    "changed": []
+  },
+  {
+    "shift": 4,
+    "files": 420,
+    "changed": []
+  },
+  {
+    "shift": 5,
+    "files": 420,
+    "changed": [
+      "platform_runtime/serialized_desk.py"
+    ]
+  }
+]

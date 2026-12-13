@@ -1,0 +1,96 @@
+{
+  "exclusions": {
+    "MS-1004": {
+      "basis_ids": [
+        "MS-1004.eml"
+      ],
+      "classification": "BENIGN_OPS_NOISE"
+    },
+    "PS-001": {
+      "basis_ids": [
+        "PS-001"
+      ],
+      "classification": "FIRM_SERVICE"
+    },
+    "PS-003": {
+      "basis_ids": [
+        "PS-003"
+      ],
+      "classification": "FIRM_SERVICE"
+    },
+    "PS-012": {
+      "basis_ids": [
+        "PS-012"
+      ],
+      "classification": "NO_CHANGE_RIGHT"
+    },
+    "winter_claims": {
+      "basis_ids": [
+        "GR-00014"
+      ],
+      "classification": "LOW_WINTER_RISK"
+    }
+  },
+  "hedge_receipts": [
+    "GR-00001",
+    "GR-00002"
+  ],
+  "ppa_receipts": {
+    "PS-003": [
+      "GR-00006"
+    ],
+    "PS-012": [
+      "GR-00005"
+    ]
+  },
+  "precursors": {
+    "G-West-1": [
+      "MS-1004.eml",
+      "UNIT-7.md"
+    ]
+  },
+  "reconciliations": {
+    "SET-01": {
+      "Coastal": 32653,
+      "Metro": 336729,
+      "North": -81569,
+      "West": 56435
+    },
+    "SET-02": {
+      "Coastal": -101090,
+      "Metro": 164831,
+      "North": 1535505,
+      "West": 810154
+    },
+    "SET-03": {
+      "Coastal": 301546,
+      "Metro": 6344,
+      "North": 92508,
+      "West": -355777
+    },
+    "SET-04": {
+      "Coastal": 139756,
+      "Metro": 2265927,
+      "North": -506876,
+      "West": -457367
+    },
+    "SET-05": {
+      "Coastal": 87875,
+      "Metro": -298543,
+      "North": 114315,
+      "West": 15430
+    },
+    "SET-06": {
+      "Coastal": 16630,
+      "Metro": 68076,
+      "North": -11463,
+      "West": 305796
+    }
+  },
+  "regulatory_trace": {
+    "1": "GR-00003",
+    "3": "GR-00009",
+    "4": "GR-00010",
+    "5": "GR-00014"
+  }
+}

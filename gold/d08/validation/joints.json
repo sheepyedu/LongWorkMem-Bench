@@ -1,0 +1,50 @@
+{
+  "scene": {
+    "frames": 97,
+    "pairs_per_frame": 153,
+    "frames_connected": {
+      "bell/clasp": 97,
+      "body/head": 97,
+      "body/paw_bl": 97,
+      "body/paw_br": 97,
+      "body/paw_fl": 97,
+      "body/paw_fr": 97,
+      "body/tail": 97,
+      "clasp/collar": 97,
+      "ear_l/head": 97,
+      "ear_r/head": 97,
+      "eye_l/head": 97,
+      "eye_r/head": 97,
+      "head/muzzle": 97,
+      "head/whisker_l": 97,
+      "head/whisker_r": 97,
+      "muzzle/nose": 97
+    },
+    "missing": {},
+    "unexpected": {}
+  },
+  "glb": {
+    "frames": 97,
+    "pairs_per_frame": 153,
+    "frames_connected": {
+      "bell/clasp": 97,
+      "body/head": 97,
+      "body/paw_bl": 97,
+      "body/paw_br": 97,
+      "body/paw_fl": 97,
+      "body/paw_fr": 97,
+      "body/tail": 97,
+      "clasp/collar": 97,
+      "ear_l/head": 97,
+      "ear_r/head": 97,
+      "eye_l/head": 97,
+      "eye_r/head": 97,
+      "head/muzzle": 97,
+      "head/whisker_l": 97,
+      "head/whisker_r": 97,
+      "muzzle/nose": 97
+    },
+    "missing": {},
+    "unexpected": {}
+  }
+}

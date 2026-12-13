@@ -1,0 +1,32 @@
+{
+  "fixture": true,
+  "codex": "codex-cli 0.173.0",
+  "binaries": {
+    "codex": "fd23df981d9e8453e0ce40dd40017ea0d171bc46d78e47dde3ce793ee31d9d63",
+    "codex-exec-server": "672c1b8605167aba35ef52cffd49dde6e7f44fdf9ff331a1df7461bc08cb32d5",
+    "codex-code-mode-host": "ce6427e9edfadc3bf1fbc0c60b4724eff534e4dabd1193185897c87ce5838da8"
+  },
+  "elapsed_seconds": 20.862077080993913,
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "high",
+  "mode": "A",
+  "feedback_mode": "blind",
+  "stages": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R5"
+  ],
+  "requests": 6,
+  "session_records": 44,
+  "wire_messages": {
+    "commands": 24,
+    "results": 38
+  },
+  "integrity_findings": [],
+  "review_flags": [],
+  "tool_calls": 5,
+  "private_report_sha256": "354c5cdf897a8e1fdc04da5eb1fafe6fa7e494c2e1afe9522885fa90e3ac7123"
+}

@@ -1,0 +1,75 @@
+{
+  "paced": {
+    "status": "accepted",
+    "intervalMs": 60,
+    "controls": 14,
+    "allSingleDefectsDetected": 16,
+    "isolatedW08": 15.0,
+    "screen": 100.0,
+    "sameOfflineReplay": true,
+    "malformedInputHandled": true,
+    "isolation": true,
+    "earlyLiteralMatches": 0
+  },
+  "originalCadence": {
+    "fullAcceptancePassed": [
+      false,
+      false,
+      false
+    ],
+    "workers": [
+      3,
+      2,
+      2
+    ],
+    "stoppedOn": [
+      "core",
+      "ceiling",
+      "classic-only"
+    ],
+    "thirdRunRegrades": [
+      {
+        "name": "classic-only",
+        "before": 67.18650794,
+        "after": 71.18650794,
+        "editor": [
+          "playing",
+          "won"
+        ],
+        "changed": [
+          "G2-EDITOR_UI"
+        ]
+      },
+      {
+        "name": "ui-fault",
+        "before": 83.36507937,
+        "after": 87.36507937,
+        "editor": [
+          "playing",
+          "won"
+        ],
+        "changed": [
+          "G2-EDITOR_UI"
+        ]
+      },
+      {
+        "name": "reference",
+        "before": 95.36507937,
+        "after": 95.36507937,
+        "editor": [
+          "won",
+          "won"
+        ],
+        "changed": []
+      }
+    ]
+  },
+  "followUp": {
+    "fourKeyTests": {
+      "cold": 9,
+      "ordinary": 32,
+      "slower": 32
+    },
+    "immediateAndLaterWins": 73
+  }
+}

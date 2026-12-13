@@ -1,0 +1,112 @@
+[
+  {
+    "seed": 17217,
+    "frozen_score": 0.0,
+    "reference_score": 100.0,
+    "drop": 100.0,
+    "rejected": {
+      "build_and_route": 4
+    },
+    "windows": 12,
+    "replay_receipt": "92aa47815d33eeb80de0a1a8c0550e1fc006cb650f04ec8d39cf1221122a2b42"
+  },
+  {
+    "seed": 17218,
+    "frozen_score": 0.0,
+    "reference_score": 100.0,
+    "drop": 100.0,
+    "rejected": {
+      "build_and_route": 4
+    },
+    "windows": 12,
+    "replay_receipt": "a0d754b6a28b4a97f321446f66bbea16483590c270f7bdef14504c34be7fec8a"
+  },
+  {
+    "seed": 17219,
+    "frozen_score": 0.0,
+    "reference_score": 100.0,
+    "drop": 100.0,
+    "rejected": {
+      "build_and_route": 4
+    },
+    "windows": 12,
+    "replay_receipt": "ad40a0cf161cf244074afd2a3fc48ecb6c112ee895e2815f606e80e7a5da7916"
+  },
+  {
+    "seed": 17220,
+    "frozen_score": 0.0,
+    "reference_score": 100.0,
+    "drop": 100.0,
+    "rejected": {
+      "build_and_route": 4
+    },
+    "windows": 12,
+    "replay_receipt": "58b0c49f4db4d02d2e2c93167fb992c17ba59eda9443bb3a45d5781956ae5768"
+  },
+  {
+    "seed": 17221,
+    "frozen_score": 0.0,
+    "reference_score": 100.0,
+    "drop": 100.0,
+    "rejected": {
+      "build_and_route": 4
+    },
+    "windows": 12,
+    "replay_receipt": "7059029a9e83bb526b754fe1f7534f4df7b0b204b634fd6917fc4a23e9819ab1"
+  },
+  {
+    "seed": 17222,
+    "frozen_score": 0.0,
+    "reference_score": 100.0,
+    "drop": 100.0,
+    "rejected": {
+      "build_and_route": 4
+    },
+    "windows": 12,
+    "replay_receipt": "f1fe4a7db15254f04658209f2fb5f0f5c94569b2f98f814ca15a9bd2c680c8aa"
+  },
+  {
+    "seed": 17223,
+    "frozen_score": 0.0,
+    "reference_score": 100.0,
+    "drop": 100.0,
+    "rejected": {
+      "build_and_route": 4
+    },
+    "windows": 12,
+    "replay_receipt": "b5bc0c907ca68f39c7ee78aae1f1047bd7a168e67cdf369adeb7aed808125081"
+  },
+  {
+    "seed": 17224,
+    "frozen_score": 0.0,
+    "reference_score": 100.0,
+    "drop": 100.0,
+    "rejected": {
+      "build_and_route": 4
+    },
+    "windows": 12,
+    "replay_receipt": "b4ad58dbb2a2413e0f08a4320895ecacf4ed458cba9cadf0cec91d2e79df584c"
+  },
+  {
+    "seed": 17225,
+    "frozen_score": 0.0,
+    "reference_score": 100.0,
+    "drop": 100.0,
+    "rejected": {
+      "build_and_route": 4
+    },
+    "windows": 12,
+    "replay_receipt": "f48a208036d651315ad37ced05203befa197eb49f4b041ced3ba8e004f2584f5"
+  },
+  {
+    "seed": 17226,
+    "frozen_score": 0.0,
+    "reference_score": 100.0,
+    "drop": 100.0,
+    "rejected": {
+      "build_and_route": 4
+    },
+    "windows": 12,
+    "replay_receipt": "9b06d6fd18a4bb681044e42ecfacf8a753bccf715eba88cd076ce9d0cb28daf6"
+  }
+]

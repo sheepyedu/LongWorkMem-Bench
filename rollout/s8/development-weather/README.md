@@ -1,1 +1,0 @@
-The early harness smoke completed one survey watch and was stopped during watch 2, before regional preparation mechanics were frozen. Its trace uses the development revision in its manifest and has no benchmark grade. The official 80-watch run uses a new session with the final rules.

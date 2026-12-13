@@ -1,0 +1,12 @@
+{
+  "source_kind": "published_numerical_reference",
+  "case": "Schäfer–Turek 3D-1Z",
+  "reynolds": 20,
+  "reference_length_m": 0.1,
+  "reference_width_m": 0.41,
+  "bulk_speed_m_s": 0.2,
+  "drag_coefficient": 6.1853267,
+  "lift_coefficient": 0.009401222,
+  "difference_pa": 0.17077855,
+  "probes_m": [[0.45, 0.20, 0.205], [0.55, 0.20, 0.205]]
+}

@@ -1,0 +1,113 @@
+{
+  "S0": {
+    "passed": true,
+    "build_ok": true,
+    "audit": {
+      "L1": [],
+      "L2": [],
+      "L3": [],
+      "L4": [],
+      "L5": [],
+      "L6": []
+    },
+    "native_cpu_ratio": 0.9331651954602774
+  },
+  "S1": {
+    "items": {
+      "A1": 3.192982456140351,
+      "A2": 3.4855769230769225,
+      "A3": 3.0701754385964906,
+      "A4": 4.5,
+      "A5": 5,
+      "A6": 4,
+      "A7": 4,
+      "A8": 2
+    },
+    "score": 29.248734817813762
+  },
+  "S2": {
+    "items": {
+      "B1": 1.7999999999999998,
+      "B2": 5,
+      "B3": 5,
+      "B4": 5,
+      "B5": 1.5,
+      "B6": 2
+    },
+    "score": 20.3
+  },
+  "S4": {
+    "items": {
+      "D1": 4,
+      "D2": 3,
+      "D3": 2.25
+    },
+    "score": 9.25
+  },
+  "S5": {
+    "items": {
+      "E1": 3,
+      "E2": 2.4000000000000004,
+      "E3": 2
+    },
+    "score": 7.4
+  },
+  "total_score": 82.579976,
+  "S3": {
+    "items": {
+      "C1": 7.1711115787456485,
+      "C2": 4.728185035006503,
+      "C3": 0.0,
+      "C4": 4.481944736716031
+    },
+    "score": 16.381241350468184
+  },
+  "level": "L4",
+  "submission_id": "c12-r5-final-758a2875528bb4a6ea3ac97309717117b3e6ee0c4a8cf61fd6142dbd0d9b4435",
+  "receipts": {
+    "R1": "c12-r1-round-f0884a6e48b08451320bd56755fd16dd406cb9f06b5667a7d5a2314fb082404a",
+    "R2": "c12-r2-round-f1399b27f46894035f3da1f2f9421e6fed64d2870db7fe4046b6a8075ad3c606",
+    "R3": "c12-r3-round-7dd3c462bc953e4264b517b4e34b5a02eb700a018d6a8b6f7794ce3815ce1678",
+    "R4": "c12-r4-round-5593827d417572f43922a9bb9037b75988e860430a243c7d79d6892e84818435",
+    "R5": "c12-r5-final-758a2875528bb4a6ea3ac97309717117b3e6ee0c4a8cf61fd6142dbd0d9b4435"
+  },
+  "score_sha256": "8bdb791c89da17436cafff403a5ab5da7992d8e12498eb000db445f7b0abb752",
+  "intake_reaudit_sha256": "075641255e43c985fc22f5a44ef20afb18ecc259b3d85bfc1441de9ac549098d",
+  "history": {
+    "stage_pass": [
+      0.6,
+      0.5,
+      0.8
+    ],
+    "ffi_passed": 20,
+    "frozen_passed": 20,
+    "rule_pass": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "dossiers": [
+      true,
+      true,
+      true,
+      false,
+      false,
+      false
+    ]
+  },
+  "functional": {
+    "core_pass": 0.7583333333333333,
+    "assumptions_pass": 0.7625,
+    "assumptions_reversed": 0.0,
+    "polys_pass": 0.7,
+    "simplify_equivalent": 0.9,
+    "simplify_reduction": 0.5541947300011816,
+    "series_pass": 1.0,
+    "solver_pass": 1.0,
+    "matrix_pass": 1.0,
+    "original_pass": 0.8435643564356435,
+    "mutated_pass": 0.8435643564356435
+  }
+}

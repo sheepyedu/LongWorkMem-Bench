@@ -1,0 +1,32 @@
+[
+  {
+    "position": 1,
+    "journal_ref": "n-1",
+    "region": "GB",
+    "cohort": "Cedar",
+    "gross_atoms": 100000,
+    "fee_atoms": 10000,
+    "effective_at": 500,
+    "source_position": 1
+  },
+  {
+    "position": 2,
+    "journal_ref": "n-2",
+    "region": "GB",
+    "cohort": "Lark",
+    "gross_atoms": 3000,
+    "fee_atoms": 100,
+    "effective_at": 500,
+    "source_position": 2
+  },
+  {
+    "position": 3,
+    "journal_ref": "n-3",
+    "region": "GB",
+    "cohort": "Cedar",
+    "gross_atoms": 7000,
+    "fee_atoms": 100,
+    "effective_at": 86900,
+    "source_position": 3
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "legacy": {
+    "distance_p95_m": 0.023879229556769133,
+    "emission_preserved": true,
+    "extra_meshes": [
+      "Icosphere"
+    ],
+    "materials": true,
+    "mesh": true,
+    "rig": true,
+    "support_objects": [],
+    "triangles": 7670
+  },
+  "clean": {
+    "distance_p95_m": 0.023879229556769133,
+    "emission_preserved": true,
+    "extra_meshes": [],
+    "materials": true,
+    "mesh": true,
+    "rig": true,
+    "support_objects": [],
+    "triangles": 7670
+  },
+  "authored_cube_named_Icosphere": {
+    "distance_p95_m": 0.023879229556769133,
+    "emission_preserved": true,
+    "extra_meshes": [
+      "Icosphere"
+    ],
+    "materials": true,
+    "mesh": true,
+    "rig": true,
+    "support_objects": [],
+    "triangles": 7670
+  }
+}

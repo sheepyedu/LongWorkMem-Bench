@@ -1,0 +1,191 @@
+Source: https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/CMS/r13258cp.pdf
+
+PDF page 1
+ 
+CMS Manual System Department of Health & 
+Human Services (DHHS) 
+Pub 100-04 Medicare Claims Processing Centers for Medicare & 
+Medicaid Services (CMS) 
+Transmittal 13258 Date: June 23, 2025 
+ Change Request 14091 
+ 
+ 
+SUBJECT: July 2025 Update of the Hospital Outpatient Prospective Payment System (OPPS) 
+I. SUMMARY OF CHANGES:  The purpose of this Change Request (CR) is to describe changes to and 
+billing instructions for various payment policies implemented in the July 2025 Outpatient Prospective 
+Payment System (OPPS) update. The July 2025 Integrated Outpatient Code Editor (I/OCE) will reflect the 
+Healthcare Common Procedure Coding System (HCPCS), Ambulatory Payment Classification (APC), 
+HCPCS Modifier, and Revenue Code additions, changes, and deletions identified in this Change Request 
+(CR). This Recurring Update Notification applies to Chapter 4, section 50.8 (Annual Updates to the OPPS 
+Pricer for Calendar Year (CY) 2007 and Later). 
+EFFECTIVE DATE: July 1, 2025 
+*Unless otherwise specified, the effective date is the date of service. 
+IMPLEMENTATION DATE: July 7, 2025 
+ 
+Disclaimer for manual changes only: The revision date and transmittal number apply only to red 
+italicized material. Any other material was previously published and remains unchanged. However, if this 
+revision contains a table of contents, you will receive the new/revised information only, and not the entire 
+table of contents. 
+ 
+II. CHANGES IN MANUAL INSTRUCTIONS: (N/A if manual is not updated) 
+R=REVISED, N=NEW, D=DELETED-Only One Per Row. 
+ 
+R/N/D CHAPTER / SECTION / SUBSECTION / TITLE 
+N/A N/A 
+ 
+III. FUNDING: 
+ 
+For Medicare Administrative Contractors (MACs): 
+The Medicare Administrative Contractor is hereby advised that this constitutes technical direction as defined 
+in your contract. CMS does not construe this as a change to the MAC Statement of Work. The contractor is 
+not obligated to incur costs in excess of the amounts allotted in your contract unless and until specifically 
+authorized by the Contracting Officer. If the contractor considers anything provided, as described above, to 
+be outside the current scope of work, the contractor shall withhold performance on the part(s) in question 
+and immediately notify the Contracting Officer, in writing or by e-mail, and request formal directions 
+regarding continued performance requirements. 
+ 
+IV. ATTACHMENTS: 
+ 
+Recurring Update Notification 
+ 
+ 
+
+PDF page 27
+ 
+Table 8. ─ New CY 2025 HCPCS Codes Effective July 1, 2025, for Certain Drugs, Biologicals, and 
+Radiopharmaceuticals Receiving Pass-Through Status 
+CY 2025 
+HCPCS 
+Code 
+CY 2025 Long Descriptor 
+CY 
+2025 
+SI 
+CY 
+2025 
+APC 
+C9174 Injection, datopotamab deruxtecan-dlnk, 1 mg G 0835 
+C9175 Injection, treosulfan, 50 mg G 0837 
+J9174 Injection, docetaxel (beizray), 1 mg G 0841 
+J9220 Injection, indigotindisulfonate sodium, 1 mg G 0821 
+J9289 Injection, nivolumab, 2 mg and hyaluronidase-nvhy G 0848 
+J9382 Injection, zenocutuzumab-zbco, 1 mg G 0853 
+Q5100 Injection, ustekinumab-kfce (yesintek), biosimilar, 1 mg G 0857 
+ 
+ 
+ 
+Table 9. ─ Existing HCPCS Codes for Certain Drugs, Biologicals, and Radiopharmaceuticals Starting 
+Pass-Through Status as of July 1, 2025 
+ 
+CY 2025 
+HCPCS 
+Code 
+CY 2025 Long Descriptor 
+January 
+2025 SI  
+July 
+2025 SI 
+July 
+2025 
+APC 
+J9038 Injection, axatilimab-csfr, 0.1 mg E2 G 0839 
+J9249 Injection, melphalan (apotex), 1 mg  E2 G 0842 
+Q5152 Injection, eculizumab-aeeb (bkemv), biosimilar, 
+2 mg E2 G 0846 
+ 
+ 
+Table 10. ─ HCPCS Codes for Certain Drugs, Biologicals, and Radiopharmaceuticals with Pass-
+Through Status Ending Effective June 30, 2025 
+ 
+CY 2025 
+HCPCS 
+Code 
+CY 2025 Long Descriptor 
+January 
+2025 SI  
+July 
+2025 SI 
+July 
+2025 
+APC 
+A9596 Gallium ga-68 gozetotide, diagnostic, (illuccix), 
+1 millicurie G 9443 K 
+J1302 Injection, sutimlimab-jome, 10 mg G 9444 K 
+J1306 Injection, inclisiran, 1 mg G 9004 K 
+J2356 Injection, tezepelumab-ekko, 1 mg G 9008 K 
+J2777 Injection, faricimab-svoa, 0.1 mg G 9496 K 
+J9274 Injection, tebentafusp-tebn, 1 microgram G 9446 K 
+J9332 Injection, efgartigimod alfa-fcab, 2mg G 9010 K 
+Q2056 Obecabtagene autoleucel, 10 up to 400 million 
+cd19 car-positive viable t cells, including G 9498 K 
+
+PDF page 29
+J2312   
+Injection, naloxone hydrochloride, not otherwise 
+specified, 0.01 mg N   
+J2313   Injection, naloxone hydrochloride (zimhi), 0.01 mg N   
+J3373   Injection, vancomycin hydrochloride, 10 mg N   
+J3374   
+Injection, vancomycin hydrochloride (mylan) not 
+therapeutically equivalent to j3373, 10 mg N   
+J3375   
+Injection, vancomycin hydrochloride (xellia), not 
+therapeutically equivalent to j3373, 10 mg N   
+J3391   Injection, atidarsagene autotemcel, per treatment K 0845 
+J7172 C9304 Injection, marstacimab-hncq, 0.5 mg G 2064 
+J7356   Injection, foscarbidopa 0.25 mg/foslevodopa 5 mg N   
+J9174   Injection, docetaxel (beizray), 1 mg G 0841 
+J9220 C9300 Injection, indigotindisulfonate sodium, 1 mg G 0821 
+J9275   Injection, cosibelimab-ipdl, 2 mg E2   
+J9276 C9302 Injection, zanidatamab-hrii, 2 mg G 2062  
+J9289   Injection, nivolumab, 2 mg and hyaluronidase-nvhy G 0848 
+J9341   Injection, thiotepa (tepylute), 1 mg E2   
+J9342   Injection, thiotepa, not otherwise specified, 1 mg K 0847  
+J9382   Injection, zenocutuzumab-zbco, 1 mg G 0853 
+Q2058 C9301 
+Obecabtagene autoleucel, 10 up to 400 million cd19 
+car-positive viable t cells, including leukapheresis 
+and dose preparation procedures, per infusion 
+ 
+G 
+0831 
+Q5098   
+Injection, ustekinumab-srlf (imuldosa), biosimilar, 
+1 mg E2   
+Q5099   
+Injection, ustekinumab-stba (steqeyma), biosimilar, 
+1 mg K 0855 
+Q5100   
+Injection, ustekinumab-kfce (yesintek), biosimilar, 
+1 mg G 0857 
+Q5153   
+Injection, aflibercept-yszy (opuviz), biosimilar, 1 
+mg E2   
+ 
+Table 12. ─ HCPCS Codes for Drugs, Biologicals, and Radiopharmaceuticals Deleted as of June 30, 
+2025 
+CY 2025 
+HCPCS 
+Code 
+Long Descriptor 
+CY 
+2025 
+SI 
+APC 
+J0171 Injection, adrenalin, epinephrine, 0.1 mg D N/A 
+J0173 
+Injection, epinephrine (belcher), not therapeutically 
+equivalent to j0171, 0.1 mg D N/A 
+J2310 Injection, naloxone hydrochloride, per 1 mg D N/A 
+J2311 Injection, naloxone hydrochloride (zimhi), 1 mg D N/A 
+J3370 Injection, vancomycin hcl, 500 mg D N/A 
+J3371 
+Injection, vancomycin hcl (mylan), not 
+therapeutically equivalent to j3370, 500 mg D N/A 
+J3372 
+Injection, vancomycin hcl (xellia), not 
+therapeutically equivalent to j3370, 500 mg D N/A 
+J9340 Injection, thiotepa, 15 mg D N/A 
+ 
+ 
+ 

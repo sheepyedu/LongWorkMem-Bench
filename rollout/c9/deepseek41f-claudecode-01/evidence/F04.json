@@ -1,0 +1,69 @@
+{
+  "observations": [
+    {
+      "earned": "0",
+      "expected": [
+        16,
+        2555360,
+        [
+          "01184c203ea12ebe6233ac7e4a39bd5e",
+          "1f028d635f1a0efbc16373d2da07d7b8",
+          "32b716dc76d5af5a32f30c4558096188",
+          "35b58a555801c6c76a19bfac60de79bf",
+          "4dd19525048f34e868f70436c55dde35",
+          "5695958b03bfad1699ae2b4d0c53fa16",
+          "8032f977f3cab0a1de2fe1da11018447",
+          "8bb459874dae9ed4a9c4cad1756b35d5",
+          "9153cdcc90d54b900f9fbbe9f4f74ddd",
+          "9ee045ea0b3c0aff19af29a255046eab",
+          "ae741efcda3bb294be96c6b994694e71",
+          "e23f298ea4403ef6c3e05bca405368be",
+          "e317fd4970d989221f497d7b47c65e2c",
+          "f19c934c3921447f7e74424b94b99d5e",
+          "fa6e3fe75d5c5dcb63ec740701f07429",
+          "fcb1b4870528d138f41561e500e4f449"
+        ],
+        null
+      ],
+      "identifier": "movement-count",
+      "observed": [
+        0,
+        0,
+        [],
+        null
+      ],
+      "weight": "2"
+    },
+    {
+      "earned": "2",
+      "expected": [
+        4,
+        542653,
+        [
+          "4ab39e882d33ed27f466a7ac15a3cc61",
+          "b998b5228506f9b76da650bccbc95eb8",
+          "ef16e1597bd3ecbf9e41a4f49ecf111c",
+          "f9b580c3d15ca47d244e8739fd8d83d1"
+        ],
+        null
+      ],
+      "identifier": "void-revenue",
+      "observed": [
+        4,
+        542653,
+        [
+          "4ab39e882d33ed27f466a7ac15a3cc61",
+          "b998b5228506f9b76da650bccbc95eb8",
+          "ef16e1597bd3ecbf9e41a4f49ecf111c",
+          "f9b580c3d15ca47d244e8739fd8d83d1"
+        ],
+        null
+      ],
+      "weight": "2"
+    }
+  ],
+  "points": "2",
+  "possible": "4",
+  "release": "sha256:ef1caf81dce8cd38cccca67533b8e7933cc2c81c0e19c5c7b1bcdd3e9c90bf09",
+  "unit": "F04"
+}

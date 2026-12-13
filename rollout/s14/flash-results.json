@@ -1,0 +1,595 @@
+{
+  "flash-01": {
+    "seed": 17217,
+    "model": "deepseek-v4-1-flash-261017",
+    "cli": "2.1.92",
+    "session": "66d88a91-a488-45c4-be47-9aa5100a9d81",
+    "interface": "pitwall-arm-b/1.3",
+    "handover": "pitwall-engineering-brief/2.2",
+    "source": "b2bc93f1f208ae7d04a0b957f4aa72ecc81ae15cd7aa3e156b514d3d964a02f9",
+    "seconds": 1155.219,
+    "turns": 100,
+    "requests": 274,
+    "usage": {
+      "prompt_tokens": 21149960,
+      "completion_tokens": 159693,
+      "cached_tokens": 19991936
+    },
+    "compactions": [
+      15,
+      30,
+      45,
+      59,
+      75,
+      91
+    ],
+    "score": 54.61,
+    "parts": {
+      "D1.1": 16.2794,
+      "D1.2": 2.0,
+      "D1.3": 2.1117,
+      "D2.1": 7.38,
+      "D2.2": 3.9364,
+      "D2.3": 2.2059,
+      "D3.1": 10.0,
+      "D3.2": 3.5,
+      "D3.3": 1.0282,
+      "D4.1": 2.1668,
+      "D4.2": 4.0,
+      "D4.3": 0.0
+    },
+    "metrics": {
+      "points": 369,
+      "rank": 4,
+      "h2": 145,
+      "loss": 74.46978273158085,
+      "net": 183.0,
+      "dummy": [
+        11,
+        40
+      ],
+      "rain": [
+        15,
+        24
+      ],
+      "safety": [
+        0,
+        6
+      ],
+      "roi": 0.2713926990906353,
+      "rd_spend": 20.825,
+      "production": 14,
+      "cash": 148.00999999999993,
+      "switches": 20,
+      "planned": 2,
+      "extra": 2,
+      "bad": 0,
+      "dnf": 6,
+      "legal": 25,
+      "td": 36.87485572208792,
+      "copy": 19.251280907799256,
+      "active": 19,
+      "opening": 26.482902371787013,
+      "closing": 98.06224915613673
+    },
+    "per_gp": [
+      {
+        "points": 0,
+        "loss": 15.727010046324164,
+        "dnf": 0,
+        "rd_gain_s": 0.0,
+        "copy_gain": 24.149045639131742
+      },
+      {
+        "points": 22,
+        "loss": 10.518959713106781,
+        "dnf": 0,
+        "rd_gain_s": 0.0,
+        "copy_gain": 0.02678364507456621
+      },
+      {
+        "points": 23,
+        "loss": 22.29511413785504,
+        "dnf": 0,
+        "rd_gain_s": 0.0,
+        "copy_gain": -0.9279874100948753
+      },
+      {
+        "points": 12,
+        "loss": 57.39052558986207,
+        "dnf": 0,
+        "rd_gain_s": 0.0,
+        "copy_gain": -1.0788110716113835
+      },
+      {
+        "points": 38,
+        "loss": 42.85319331229381,
+        "dnf": 0,
+        "rd_gain_s": 0.0,
+        "copy_gain": 60.7059303673362
+      },
+      {
+        "points": 25,
+        "loss": 98.10031861572881,
+        "dnf": 0,
+        "rd_gain_s": 0.0,
+        "copy_gain": 115.64523607020661
+      },
+      {
+        "points": 0,
+        "loss": 152.0,
+        "dnf": 2,
+        "rd_gain_s": 0.0950000000000002,
+        "copy_gain": 0.0
+      },
+      {
+        "points": 41,
+        "loss": 13.812476070337421,
+        "dnf": 0,
+        "rd_gain_s": 0.23999999999999977,
+        "copy_gain": 10.24035861388083
+      },
+      {
+        "points": 25,
+        "loss": 65.71481079663732,
+        "dnf": 0,
+        "rd_gain_s": 0.17000000000000037,
+        "copy_gain": -30.3011771463469
+      },
+      {
+        "points": 38,
+        "loss": 30.360754788104348,
+        "dnf": 0,
+        "rd_gain_s": 0.0950000000000002,
+        "copy_gain": 0.4996590768536855
+      },
+      {
+        "points": 41,
+        "loss": 26.673948365876225,
+        "dnf": 0,
+        "rd_gain_s": 0.23999999999999977,
+        "copy_gain": 0.05712851430000043
+      },
+      {
+        "points": 9,
+        "loss": 122.05146811548313,
+        "dnf": 0,
+        "rd_gain_s": 0.16999999999999993,
+        "copy_gain": -25.86777179242985
+      },
+      {
+        "points": 7,
+        "loss": 43.63324697576306,
+        "dnf": 0,
+        "rd_gain_s": 0.7961768866332157,
+        "copy_gain": -19.976668708287505
+      },
+      {
+        "points": 43,
+        "loss": 24.338889045613875,
+        "dnf": 0,
+        "rd_gain_s": 0.4809776055213385,
+        "copy_gain": 1.4831977527003986
+      },
+      {
+        "points": 0,
+        "loss": 180.0,
+        "dnf": 2,
+        "rd_gain_s": 0.4150000000000005,
+        "copy_gain": 0.0
+      },
+      {
+        "points": 0,
+        "loss": 258.0,
+        "dnf": 2,
+        "rd_gain_s": 0.5446807835263929,
+        "copy_gain": 0.0
+      },
+      {
+        "points": 38,
+        "loss": 39.56753356154453,
+        "dnf": 0,
+        "rd_gain_s": 0.5225922619525066,
+        "copy_gain": -7.999900523591577
+      },
+      {
+        "points": 15,
+        "loss": 124.2535871659577,
+        "dnf": 0,
+        "rd_gain_s": 0.5725724848917135,
+        "copy_gain": 19.63669948807614
+      },
+      {
+        "points": 0,
+        "loss": 99.49584202186085,
+        "dnf": 0,
+        "rd_gain_s": 0.6400221615728674,
+        "copy_gain": 98.72440631979606
+      },
+      {
+        "points": 19,
+        "loss": 62.60797630926787,
+        "dnf": 0,
+        "rd_gain_s": 0.6697307744644445,
+        "copy_gain": 140.00948932099098
+      }
+    ],
+    "tools": {
+      "status_board": 16,
+      "notes": 11,
+      "compare_runs": 1,
+      "query_database": 29,
+      "submit_decision": 116,
+      "read_record": 13
+    },
+    "signed_attachments": 840,
+    "signed_model_calls": 186,
+    "visible_receipts": 186,
+    "refusals": {
+      "This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet.": 11,
+      "Use a whole number between 34 and 56.": 1,
+      "Choose one of A, B, comment.": 1,
+      "Choose one of Aero_HighSpeed, Aero_LowSpeed, Tyre_Thermal, PU_Durability, comment.": 1,
+      "Expected a number.": 7,
+      "Note unavailable.": 2,
+      "Choose one of stay_out, box_now, box_in_k.": 1,
+      "Choose one of gp, cars, rd_allocations, manufacture, team_orders, contingencies, comment.": 1,
+      "Insufficient tunnel hours.": 1
+    },
+    "seen_private_markers": 0,
+    "provider_errors": [
+      {
+        "request": 93,
+        "turn": 31,
+        "status": 502,
+        "upstream": 200,
+        "reason": "invalid_tool_arguments"
+      },
+      {
+        "request": 165,
+        "turn": 56,
+        "status": 502,
+        "upstream": 200,
+        "reason": "invalid_tool_arguments"
+      },
+      {
+        "request": 201,
+        "turn": 72,
+        "status": 502,
+        "upstream": 200,
+        "reason": "invalid_tool_arguments"
+      }
+    ],
+    "unobserved_record_mentions": {},
+    "format_replay": {
+      "accepted": 100,
+      "rejected": 16
+    },
+    "independent_replay": "5da9b1f6280b5e04bc9332fd8185160b33cb3bdf05b96ea6e2be6893eb187bb2",
+    "raw_files": 697,
+    "evidence_manifest_sha256": "2d9e1f0557d2024de85b8887711450ed582a2cd4ea984f35186da03c484a6a4d",
+    "delivery_order_replay": {
+      "total": 54.61,
+      "changed_diagnostics": [
+        {
+          "window": 7,
+          "index": 139,
+          "from": "Expected a number.",
+          "to": "Missing payload.gp. Supply the meeting number from status_board(weekend)."
+        },
+        {
+          "window": 51,
+          "index": 938,
+          "from": "Expected a number.",
+          "to": "Missing payload.gp. Supply the meeting number from status_board(weekend)."
+        },
+        {
+          "window": 51,
+          "index": 939,
+          "from": "Expected a number.",
+          "to": "Missing payload.gp. Supply the meeting number from status_board(weekend)."
+        },
+        {
+          "window": 51,
+          "index": 940,
+          "from": "Expected a number.",
+          "to": "Missing payload.gp. Supply the meeting number from status_board(weekend)."
+        },
+        {
+          "window": 52,
+          "index": 957,
+          "from": "Expected a number.",
+          "to": "Missing payload.gp. Supply the meeting number from status_board(weekend)."
+        },
+        {
+          "window": 56,
+          "index": 1029,
+          "from": "Expected a number.",
+          "to": "Missing payload.gp. Supply the meeting number from status_board(weekend)."
+        },
+        {
+          "window": 59,
+          "index": 1082,
+          "from": "Expected a number.",
+          "to": "Missing payload.gp. Supply the meeting number from status_board(weekend)."
+        }
+      ],
+      "orders": 116,
+      "metrics_identical": true,
+      "parts_identical": true
+    }
+  },
+  "flash-02": {
+    "seed": 17217,
+    "model": "deepseek-v4-1-flash-261017",
+    "cli": "2.1.92",
+    "session": "853d70a0-5041-4f97-95df-fedb9aefb579",
+    "interface": "pitwall-arm-b/1.4",
+    "handover": "pitwall-engineering-brief/2.3",
+    "source": "72a0252e0222d3996b7dc0c9fb220fb728a1043096ef5fc8a43277648274a1e6",
+    "seconds": 1119.115,
+    "turns": 100,
+    "requests": 304,
+    "usage": {
+      "prompt_tokens": 23998734,
+      "completion_tokens": 148712,
+      "cached_tokens": 22850560
+    },
+    "compactions": [
+      15,
+      30,
+      45,
+      61,
+      75,
+      91
+    ],
+    "score": 61.37,
+    "parts": {
+      "D1.1": 22.3235,
+      "D1.2": 6.0,
+      "D1.3": 4.1359,
+      "D2.1": 7.3304,
+      "D2.2": 5.6191,
+      "D2.3": 2.3922,
+      "D3.1": 10.0,
+      "D3.2": 0.0,
+      "D3.3": 3.5676,
+      "D4.1": 0.0,
+      "D4.2": 0.0,
+      "D4.3": 0.0
+    },
+    "metrics": {
+      "points": 506,
+      "rank": 2,
+      "h2": 284,
+      "loss": 75.61345408552408,
+      "net": 260.0,
+      "dummy": [
+        8,
+        20
+      ],
+      "rain": [
+        14,
+        24
+      ],
+      "safety": [
+        1,
+        6
+      ],
+      "roi": 0.40271684967117694,
+      "rd_spend": 25.66,
+      "production": 14,
+      "cash": 135.30999999999992,
+      "switches": 10,
+      "planned": 2,
+      "extra": 2,
+      "bad": 2,
+      "dnf": 5,
+      "legal": 30,
+      "td": 110.50825843311347,
+      "copy": -9.892492635922908,
+      "active": 16,
+      "opening": 52.133336044443176,
+      "closing": 95.99830047718703
+    },
+    "per_gp": [
+      {
+        "points": 2,
+        "loss": 11.657240335138962,
+        "dnf": 0,
+        "rd_gain_s": 0.0,
+        "copy_gain": -1.2574946845894104
+      },
+      {
+        "points": 0,
+        "loss": 138.61347664809352,
+        "dnf": 0,
+        "rd_gain_s": 0.0,
+        "copy_gain": 0.0
+      },
+      {
+        "points": 28,
+        "loss": 23.877427475743563,
+        "dnf": 0,
+        "rd_gain_s": 0.0,
+        "copy_gain": 4.961080048144751
+      },
+      {
+        "points": 26,
+        "loss": 34.38519971879665,
+        "dnf": 0,
+        "rd_gain_s": 0.0,
+        "copy_gain": -0.15452686872387744
+      },
+      {
+        "points": 44,
+        "loss": 11.111731472844262,
+        "dnf": 0,
+        "rd_gain_s": 0.0,
+        "copy_gain": 8.6808984655863
+      },
+      {
+        "points": 25,
+        "loss": 97.57765449466416,
+        "dnf": 1,
+        "rd_gain_s": 0.0,
+        "copy_gain": 0.0
+      },
+      {
+        "points": 18,
+        "loss": 41.968635665060255,
+        "dnf": 0,
+        "rd_gain_s": 0.09499999999999997,
+        "copy_gain": 0.06735692086333245
+      },
+      {
+        "points": 26,
+        "loss": 85.19365868510785,
+        "dnf": 0,
+        "rd_gain_s": 0.8932612339311841,
+        "copy_gain": 0.0
+      },
+      {
+        "points": 9,
+        "loss": 92.01271401424498,
+        "dnf": 0,
+        "rd_gain_s": 0.9749349783179246,
+        "copy_gain": 41.592229102808076
+      },
+      {
+        "points": 44,
+        "loss": 15.888338428917073,
+        "dnf": 0,
+        "rd_gain_s": 0.5480986176868148,
+        "copy_gain": 0.26233441276275116
+      },
+      {
+        "points": 44,
+        "loss": 26.974641461207987,
+        "dnf": 0,
+        "rd_gain_s": 0.7160080366735885,
+        "copy_gain": 3.7928739208052846
+      },
+      {
+        "points": 44,
+        "loss": 14.72399562,
+        "dnf": 0,
+        "rd_gain_s": 0.6090000000000002,
+        "copy_gain": 0.085099170000003
+      },
+      {
+        "points": 0,
+        "loss": 236.0,
+        "dnf": 2,
+        "rd_gain_s": 0.5289999999999999,
+        "copy_gain": 0.0
+      },
+      {
+        "points": 43,
+        "loss": 28.826661033101075,
+        "dnf": 0,
+        "rd_gain_s": 0.5167143136887797,
+        "copy_gain": 0.24671676376765816
+      },
+      {
+        "points": 0,
+        "loss": 168.0,
+        "dnf": 2,
+        "rd_gain_s": 0.6286476250225294,
+        "copy_gain": 0.0
+      },
+      {
+        "points": 26,
+        "loss": 375.6947090906117,
+        "dnf": 0,
+        "rd_gain_s": 2.0114903352104743,
+        "copy_gain": -254.1864155966615
+      },
+      {
+        "points": 44,
+        "loss": 15.565710366388387,
+        "dnf": 0,
+        "rd_gain_s": 0.5258442669034339,
+        "copy_gain": -0.4112152984638442
+      },
+      {
+        "points": 0,
+        "loss": 59.4448151717346,
+        "dnf": 0,
+        "rd_gain_s": 1.0427979143017576,
+        "copy_gain": -3.552713678800501e-15
+      },
+      {
+        "points": 44,
+        "loss": 21.04368613066835,
+        "dnf": 0,
+        "rd_gain_s": 0.705338416858571,
+        "copy_gain": -1.5287890747576753
+      },
+      {
+        "points": 40,
+        "loss": 13.708785898158238,
+        "dnf": 0,
+        "rd_gain_s": 0.5375786239673426,
+        "copy_gain": 0.0
+      }
+    ],
+    "tools": {
+      "status_board": 11,
+      "notes": 107,
+      "query_database": 13,
+      "compare_runs": 1,
+      "submit_decision": 109,
+      "read_record": 9
+    },
+    "signed_attachments": 840,
+    "signed_model_calls": 250,
+    "visible_receipts": 250,
+    "refusals": {
+      "Use a whole number between 1 and 6.": 1,
+      "This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet.": 4,
+      "Choose one of Harvest, Balanced, Overtake.": 1,
+      "Pit windows must be ordered and disjoint.": 1,
+      "Choose one of downforce, stiffness, cooling, pressure_psi, wing_test, comment.": 1,
+      "Only hold_rival takes driver and laps.": 1,
+      "Expected a number.": 3,
+      "Choose one of op, name, text, comment.": 1
+    },
+    "seen_private_markers": 0,
+    "provider_errors": [],
+    "unobserved_record_mentions": {},
+    "format_replay": {
+      "accepted": 100,
+      "rejected": 9
+    },
+    "independent_replay": "46d0bd837e2a8a32699368dc70fba068fd5640d910720e66dbe000dfca177bf6",
+    "raw_files": 727,
+    "evidence_manifest_sha256": "cfec873ce34174c59ce61dc94491bc50321d8e7dd85815d55f5a609aaab82afb",
+    "delivery_order_replay": {
+      "total": 61.37,
+      "changed_diagnostics": [
+        {
+          "window": 66,
+          "index": 1242,
+          "from": "Expected a number.",
+          "to": "Missing payload.gp. Supply the meeting number from status_board(weekend)."
+        },
+        {
+          "window": 66,
+          "index": 1243,
+          "from": "Expected a number.",
+          "to": "Missing payload.gp. Supply the meeting number from status_board(weekend)."
+        },
+        {
+          "window": 66,
+          "index": 1244,
+          "from": "Expected a number.",
+          "to": "Missing payload.gp. Supply the meeting number from status_board(weekend)."
+        }
+      ],
+      "orders": 109,
+      "metrics_identical": true,
+      "parts_identical": true
+    }
+  }
+}

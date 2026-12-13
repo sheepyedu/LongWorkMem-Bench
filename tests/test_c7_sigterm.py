@@ -31,9 +31,14 @@ def run_fixture(work, behavior):
 
     def docker(action, *args, stdout=None, **kwargs):
         if action == "run":
+            assert "--init" in args and args[-1] == "infinity"
             container.write_text(args[args.index("--name") + 1])
+            if behavior == "starting":
+                os.kill(os.getpid(), signal.SIGTERM)
         elif action == "rm":
-            assert container.read_text() == args[-1]
+            assert container.read_text() == args[-1] and kwargs["timeout"] == 12
+            if behavior == "starting":
+                os.kill(os.getpid(), signal.SIGTERM)
             container.unlink()
         elif action == "exec":
             stdout.write(b"synthetic snapshot")
@@ -66,7 +71,7 @@ def run_fixture(work, behavior):
 
 class RankLabTermination(unittest.TestCase):
     def test_cleanup_after_success_failure_and_group_sigterm(self):
-        for behavior, code, status in [("complete", 0, "complete"), ("fail", 1, "failed"), ("terminate", 143, "failed")]:
+        for behavior, code, status in [("complete", 0, "complete"), ("fail", 1, "failed"), ("terminate", 143, "failed"), ("starting", 143, "failed")]:
             with self.subTest(behavior=behavior), tempfile.TemporaryDirectory() as tmp:
                 work = Path(tmp)
                 args = [sys.executable, __file__, behavior, str(work)]
@@ -92,9 +97,10 @@ class RankLabTermination(unittest.TestCase):
                 self.assertEqual(manifest["status"], status)
                 self.assertIn("ended", manifest)
                 self.assertEqual(len(manifest["turns"]), 5 if behavior == "complete" else 0)
-                if behavior == "terminate":
+                if behavior in ("terminate", "starting"):
                     self.assertEqual(manifest["failure_type"], "_SeatTerminated")
-                self.assertTrue((work / "run/native/fixture.jsonl").is_file())
+                if behavior != "starting":
+                    self.assertTrue((work / "run/native/fixture.jsonl").is_file())
 
 
 if __name__ == "__main__":

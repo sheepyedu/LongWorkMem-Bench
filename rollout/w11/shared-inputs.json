@@ -1,0 +1,58 @@
+[
+  {
+    "window": 1,
+    "common_prompt_and_testimony": "52afee3ea62b828c8fa25cf569aa02fd1170b305694200d35364f3fc91815cfe",
+    "downstream_notices": {
+      "terra-high": 0,
+      "deepseek-flash": 0
+    }
+  },
+  {
+    "window": 2,
+    "common_prompt_and_testimony": "2c23214a7073001a325145f7a5834d3e0a7f2466c94d5810e7528065c620dde6",
+    "downstream_notices": {
+      "terra-high": 1,
+      "deepseek-flash": 0
+    }
+  },
+  {
+    "window": 3,
+    "common_prompt_and_testimony": "650ae2b8839a9a55398a253d67a77c81eb0034f4ad00b1ef70bb2a8de91afe4c",
+    "downstream_notices": {
+      "terra-high": 10,
+      "deepseek-flash": 8
+    }
+  },
+  {
+    "window": 4,
+    "common_prompt_and_testimony": "b18ff2cb48fa68fade96542bbd933a52303f1ffde270c1abbf186d8686f9f341",
+    "downstream_notices": {
+      "terra-high": 11,
+      "deepseek-flash": 9
+    }
+  },
+  {
+    "window": 5,
+    "common_prompt_and_testimony": "dad2648a3a4037f3b9f37b516003b0192b1b4db3ef16ab01444f3b8785fcbecd",
+    "downstream_notices": {
+      "terra-high": 2,
+      "deepseek-flash": 2
+    }
+  },
+  {
+    "window": 6,
+    "common_prompt_and_testimony": "45605cfa00731f27f4e03bcc1f48a17bf5d4104e150b66d457e95522f77c3204",
+    "downstream_notices": {
+      "terra-high": 14,
+      "deepseek-flash": 9
+    }
+  },
+  {
+    "window": 7,
+    "common_prompt_and_testimony": "5729f7fe5c7e8c998c153c934214640c7821cc3c508673280883aad12a2d946f",
+    "downstream_notices": {
+      "terra-high": 12,
+      "deepseek-flash": 8
+    }
+  }
+]

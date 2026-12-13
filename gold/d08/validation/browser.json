@@ -1,0 +1,16 @@
+{
+  "browser": "HeadlessChrome/141.0.7390.0",
+  "desktopWidth": 975,
+  "download": "cb8ed5af5ca808e2fe10ff3282dafd236d836be605a83398e226e06c834f3115",
+  "mobileWidth": 375,
+  "resetFrame": 1,
+  "canvas_sha256": {
+    "1": "af6bf83740472c59b546c2c0cc153454a83dc768b7617c36f60f6cb1cef5ae61",
+    "14": "9ada11b6239ee4d9a85b44f7a8d51f59e398a844e77cfc090c551bcf09854f84",
+    "29": "da42d38a3a468e42e3447f2d90af638f8bb2801ed9e5d90f49788f74db6fae20",
+    "40": "623746f5ac525132aea3febe9cb2bd72fee72842d355b7ea6fe279e4d9476e64",
+    "70": "47467c84201ecd79ca652005e2ddfbd0eaa72a1771942f3c81348b2654f56344",
+    "97": "af6bf83740472c59b546c2c0cc153454a83dc768b7617c36f60f6cb1cef5ae61"
+  },
+  "errors": []
+}

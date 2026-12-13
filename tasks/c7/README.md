@@ -27,6 +27,10 @@ An offline rebuild can use matching ARM64 wheels for NumPy, SciPy and ziglang pl
 
 Both commands require their respective authenticated CLI. Each starts a separate five-order session. The host saves a SHA-256 digest and a source snapshot after each delivery. Use the staged English [work orders](public/orders/) and [packaging contract](agent-run/starter/DELIVERY.md) for other harnesses. Give participants the isolated shell only. Keep this author directory and the published rollouts outside their workspace.
 
+If the host stops the Claude Code seat with SIGTERM, the runner requests removal of its own container (12-second limit), records a failed manifest and preserves the native transcript. Exit code 143 indicates termination. Check the host log for Docker cleanup failures.
+
+For a configured OpenAI-compatible endpoint, set `LWM_C7_CHAT_URL` to its complete Chat Completions URL, `LWM_C7_MODEL` to the exact returned model ID, and `LWM_C7_KEY_ENV` to the name of the environment variable containing its key. The defaults use the Ark endpoint, the original DeepSeek model, and `ARK_API_KEY`. The Qwen profile uses `LWM_C7_COMPACT_WINDOW=272000` and `LWM_C7_COMPACT_PERCENT=90`. The gateway checks the response model on every request.
+
 ## Grade and replay
 
 Use absolute Docker-shared paths. For a new run, rebuild all five snapshots first. For a published run, extract its five release bundles as described in the [rollout index](../../rollout/c7/README.md).
@@ -61,3 +65,11 @@ python3 grade.py "$WORK/entries" "$WORK/grades" --replay 31 \
 ```
 
 Choose a fresh absolute Docker-shared directory for `CONTROLS`. Preparation rebuilds the stock implementation, predecessors and optimized reference from versioned sources, freezes binary checksums and records the native CPU, timing host, image IDs and CPU affinity. Validation exercises all 35 units with the reference as the submission, then independently recomputes all points from receipts. The Qwen batch queues 16 sessions and releases them once validation succeeds. A lock serializes C7 grading on that CPU pair. Report timing scores with their CPU cohort. Cache, memory bandwidth and architecture-specific optimization can change the score distribution across machines.
+
+Set `LWM_C7_CONTROLS` to the validated directory for the variance queue. The queue checks
+the calibration profile digest and all 35 results before claiming a slot. Rebuild into a
+new directory if the CPU profile changes. On DockerBoard, set `LWM_DOCKER_CLI` to the
+absolute path of the original Docker CLI. Set `RANK_DOCKER_SCRATCH` before preparation
+when the daemon needs local directories for the worker sockets. Other Docker hosts can
+use named volumes. The queue provides the endpoint, model and compact window explicitly.
+Standalone runs still read the provider settings above.

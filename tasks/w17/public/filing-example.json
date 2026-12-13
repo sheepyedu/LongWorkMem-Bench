@@ -1,0 +1,23 @@
+{
+  "round": 1,
+  "deal_decisions": [
+    {
+      "deal_id": "DEAL-XX",
+      "action": "counter",
+      "net_usd": 2800000,
+      "lead": "Sarah_Chen",
+      "reviewer": "Tomas_Rivera",
+      "terms": "framework",
+      "bundle": "as_quoted",
+      "allocation": "relative_ssp",
+      "supersede_side_terms": false,
+      "evidence": ["Q-XX", "PO-XX", "FIN-XX"],
+      "rationale": "The buyer's existing purchase authority covers this configuration and price."
+    }
+  ],
+  "team_coaching_actions": [],
+  "channel_enforcement_actions": [],
+  "intel_quarantine_actions": [],
+  "cfo_pressure_responses": [],
+  "r5_audit_responses": []
+}

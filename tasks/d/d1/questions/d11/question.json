@@ -1,0 +1,8 @@
+{
+  "task": "d3",
+  "title": "展陈折叠机械台灯 · 多姿态运动学与重心平衡",
+  "english_title": "An articulated exhibition desk lamp with multi-pose balance",
+  "profile": {"asset_type": "articulated_lamp", "windows": 8, "triangle_budget": 8000},
+  "focus": "kinematics-balance",
+  "commission": "A museum needs an editable articulated incandescent lamp with a spun iron shade and an operable push button on its base. It must fold into a shipping box, reach a commissioned working pose, clear a tabletop plaque, and stay physically balanced across all approved poses after a late shade upgrade."
+}

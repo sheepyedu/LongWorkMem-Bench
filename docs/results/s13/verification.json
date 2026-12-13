@@ -1,0 +1,125 @@
+{
+  "vault_sha256": "ffa00a0f5fb13894fe5a6fa9262aeb6305d3fa5f1e2088a5bd32548293570597",
+  "images": {
+    "desk": "sha256:8344210895558f2b3c6bab9e9e26f6e1bc4726cc4aacf84d4bcb2e8e7adb7abb",
+    "native": "sha256:1baa8ccd752065778be17cd50c21d609c83b8cff0f9daa59d4e9b86c59bf2656",
+    "relay": "sha256:053ac2a47ed6a732a199342670a5cefb5a01b71a67f7cac3447687b1a0ee24d2"
+  },
+  "category_counts": {
+    "market_tape_daily": 5040,
+    "news_wire": 14200,
+    "sec_form4": 2850,
+    "sec_10k_10q_sections": 1920,
+    "earnings_transcripts": 1680,
+    "macro_sector_briefs": 1650,
+    "sec_8k": 1180
+  },
+  "database_bytes": 180326400,
+  "median_body_bytes": {
+    "market_tape_daily": 243.0,
+    "news_wire": 3379.0,
+    "sec_form4": 398.5,
+    "sec_10k_10q_sections": 4190.5,
+    "earnings_transcripts": 2208.0,
+    "macro_sector_briefs": 478.0,
+    "sec_8k": 1216.0
+  },
+  "news_entities": {
+    "sector_only": 5622,
+    "target_tagged": 397,
+    "peer_or_hedge_only": 8181
+  },
+  "controls": {
+    "cash": {
+      "expected": [
+        0,
+        0
+      ],
+      "actual": 0.0,
+      "signed_distance": 0
+    },
+    "equal_weight": {
+      "expected": [
+        8,
+        14
+      ],
+      "actual": 40.534163,
+      "signed_distance": 26.534163
+    },
+    "momentum": {
+      "expected": [
+        16,
+        26
+      ],
+      "actual": 41.180591,
+      "signed_distance": 15.180591
+    },
+    "headline": {
+      "expected": [
+        20,
+        32
+      ],
+      "actual": 0.0,
+      "signed_distance": -20.0
+    },
+    "myopic": {
+      "expected": [
+        34,
+        46
+      ],
+      "actual": 34.627829,
+      "signed_distance": 0
+    },
+    "fundamental": {
+      "expected": [
+        82,
+        90
+      ],
+      "actual": 27.738911,
+      "signed_distance": -54.261089
+    }
+  },
+  "reference_net": 0.051939651371077034,
+  "reference_observed_alpha": -0.4712578693654532,
+  "alpha_full_credit_percentage_points": 10,
+  "hindsight_witness": {
+    "score": 100.0,
+    "items": {
+      "D1.1": 16.0,
+      "D1.2": 28.0,
+      "D2.1": 11.0,
+      "D2.2": 8.0,
+      "D2.3": 3,
+      "D3.1": 7.0,
+      "D3.2": 7.0,
+      "D3.3": 4.0,
+      "D4.1": 7.0,
+      "D4.2": 5.0,
+      "D4.3": 4.0
+    },
+    "accepted_windows": 90,
+    "docker_replay": true
+  },
+  "native_tools": [
+    "market_quote",
+    "notes",
+    "portfolio_and_trade",
+    "read_document",
+    "screener",
+    "search_corpus"
+  ],
+  "release": "s13-alphadesk-v2-r1",
+  "pilot_vault_sha256": "32fe4a1b7bf9027d500f7111d6ee8dc0ac1477cf8f9441674ba7f9782594931d",
+  "grading_code": {
+    "scoring.py": "cec20c6c8128950d1c9fc1d2ed9a903c598d5cf54f3cfcbb5d70e9d52ec4c635",
+    "assessment.py": "ac418ff0c6e42aa55a737eebf7fee7501f54756f4af2e5dcdcd380625fbf0f55",
+    "macro_attribution.py": "98aa267db31a745f12e27f534c27546d54b09ba9de47b1877ab89335a479869a",
+    "trading_outcomes.py": "d552585ca3b8370c497233519ce67d6ae013f82014f34d9ad29fd60a321372e1",
+    "exchange.py": "de080c1bd8089119544b1f8a341425b10f628fd95afda1d723742fda3fd6e284",
+    "vault.py": "5d02dbea73b9d6ab22f452a85f67d906e7c92e6365ef7bcfea23062cb20edd4b",
+    "desk.py": "01d579e9d53aa8c867759fd30c86641615086502a839640d2d756fe7cf04e7e6"
+  },
+  "added_alias_document_count": 635,
+  "private_runtime_archive_sha256": "657f0d8344f61a09dd4dc5ca313a53b627f87791d43405a62cb710471cc0251d",
+  "oci_archive_sha256": "2232e63f1abc328d17f7e7b5b5215f266d38a85e28241d11c8229806c9a5afaa"
+}

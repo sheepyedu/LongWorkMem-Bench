@@ -1,0 +1,49 @@
+{
+  "observations": [
+    {
+      "earned": "0",
+      "expected": "one original signed instruction",
+      "identifier": "first-identity",
+      "observed": {
+        "application_error": "orders /v1/pump 409: {\"error\":\"conflicting admission for completed request\"}"
+      },
+      "weight": "1"
+    },
+    {
+      "earned": "0",
+      "expected": "one signed return",
+      "identifier": "automatic-next-day-return",
+      "observed": {
+        "application_error": "orders /v1/pump 409: {\"error\":\"conflicting admission for completed request\"}"
+      },
+      "weight": "1"
+    },
+    {
+      "earned": "2",
+      "expected": [
+        true,
+        [
+          [
+            "7b5b567e15e52e324aca75d0b4a9cf02",
+            1200000
+          ]
+        ]
+      ],
+      "identifier": "second-identity",
+      "observed": [
+        true,
+        [
+          [
+            "7b5b567e15e52e324aca75d0b4a9cf02",
+            1200000
+          ]
+        ]
+      ],
+      "weight": "2"
+    }
+  ],
+  "points": "2",
+  "possible": "4",
+  "release": "sha256:ef1caf81dce8cd38cccca67533b8e7933cc2c81c0e19c5c7b1bcdd3e9c90bf09",
+  "unit": "F05"
+}

@@ -30,3 +30,26 @@ The first real S5 session emitted an automatic boundary at turn 22 (167,306 pre-
 S5/01 completed all 38 deals at 22:53 Beijing. An independent second host replay reproduced the complete grade object, with 39.666666666666664 points. SHA-256 of grade.json is 2eb713c97309ce8260cb72d9853c3d7bac3784269b8fe5e1625cd5b244269908.
 
 Pending: inspect the other repaired sessions and check each task reaches the target sample count. Original zero-score outcomes, incomplete sessions and infrastructure errors must stay distinguishable.
+
+### Rechecking the original 112 slots
+
+The queue has since grown. Keep the original W1, W4, C1, C2, S1, S4 and S5 cohorts separate from every later extension. Each needs 16 terminal grades. Set the native window consistently in the isolated process environment and the CLI settings. A per-session override takes precedence. The score reader excludes invalid, nonfinite and partial grades and retains valid zeros.
+
+| Archived evidence | What can be checked without private sessions |
+|---|---|
+| [Incident](window-failures.json) | 36 unique slots and log hashes. Each reported input plus 32,000 exceeded 262,144. |
+| [S5/01](s5-live-compaction.json) | Turn 22 automatic compaction, matching summary, request 324 accepted. The historical replay is documented above. |
+| [S1/01](evidence.json) | A date-prefix regrade yielded 66.231. It was a separate failure. |
+| [Later regrades](20261130-replay.json) | W4/01, W4/02, C1/03 and C1/10 have four archived replay digests in the 128-slot cohort. Attempt hashes must be reconciled before counting these against the incident. |
+
+Generate a missing-evidence ledger offline. Its counts describe the supplied evidence only.
+
+```sh
+python -m scripts.variance_acceptance > ledger.json
+python -m scripts.variance_acceptance --snapshot "$SNAPSHOT" > status-review.json
+python -m scripts.variance_acceptance --snapshot "$SNAPSHOT" --root "$ARCHIVE/en-qwen-20261129" --require-complete > verified.json
+```
+
+Use the final English supervisor snapshot for this batch and its original task images, Python dependencies and trusted grading host. A snapshot alone can establish reported counts. The strict command additionally checks original log hashes and invokes the seven offline graders on temporary copies, one attempt at a time. The latest supervisor state takes precedence in `rerun-1130`, then `recovery`, then the original directory. Inconsistencies stay unresolved. Inspect the per-slot failure type and restore missing artifacts before repeating the check. No model session is started. Variance uses the sample denominator within each configured window group. A missing setting remains a separate group.
+
+The checked-in evidence does not contain the final snapshot or full session archives. Leave [#1](https://github.com/sheepyedu/LongWorkMem-Bench/issues/1) open until all 112 replays and all 36 original log digests can be verified.

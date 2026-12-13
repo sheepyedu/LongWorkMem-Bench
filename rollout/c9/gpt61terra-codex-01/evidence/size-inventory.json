@@ -1,0 +1,28 @@
+{
+  "commit": "cde6f5c5",
+  "language_filters": [
+    ".go",
+    ".py",
+    ".sql",
+    ".sh"
+  ],
+  "source_file_count": {
+    "host": 173,
+    "desk": 2,
+    "tests": 1,
+    "participant": 347
+  },
+  "source_lines": {
+    "host": 14392,
+    "desk": 62,
+    "tests": 52,
+    "participant": 20185
+  },
+  "all_sections_source_lines": 34691,
+  "participant_service_only": {
+    "files": 311,
+    "lines": 17166,
+    "bytes": 635238,
+    "tokens": 153819
+  }
+}

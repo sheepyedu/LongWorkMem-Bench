@@ -1,0 +1,263 @@
+{
+  "status": "technical_failure",
+  "official_final_score": null,
+  "sealed_stages": {
+    "1": {
+      "units": {
+        "F01": {
+          "points": "4",
+          "max": "4",
+          "receipt": "f86be35e8db43d76260e73a4213d2e12e8ac388d2ace0ec06e066d4a9b92e4ed",
+          "witness": "2b2b8dc16beca61273b8ffd958fb2f4b6168827ca4bc3716ad226bacac2da38b",
+          "checks": [
+            {
+              "earned": "2",
+              "expected": [
+                487000,
+                487000
+              ],
+              "identifier": "cross-month",
+              "observed": [
+                487000,
+                487000
+              ],
+              "weight": "2"
+            },
+            {
+              "earned": "1",
+              "expected": 974000,
+              "identifier": "ordinary-day",
+              "observed": 974000,
+              "weight": "1"
+            },
+            {
+              "earned": "1",
+              "expected": [
+                3,
+                1548952
+              ],
+              "identifier": "incremental-sales",
+              "observed": [
+                3,
+                1548952
+              ],
+              "weight": "1"
+            }
+          ]
+        },
+        "F02": {
+          "points": "4",
+          "max": "4",
+          "receipt": "ce82a51d44685800234530a4689bade4f032f3fb482f7795156a294dd8dac6e5",
+          "witness": "aa4458e3a069c2148a6d833551b2b185df3213491a0c5fff774878d780f61532",
+          "checks": [
+            {
+              "earned": "2",
+              "expected": [
+                1000000,
+                0,
+                1000000,
+                [
+                  [
+                    1000000,
+                    0
+                  ]
+                ]
+              ],
+              "identifier": "explicit-zero",
+              "observed": [
+                1000000,
+                0,
+                1000000,
+                [
+                  [
+                    1000000,
+                    0
+                  ]
+                ]
+              ],
+              "weight": "2"
+            },
+            {
+              "earned": "2",
+              "expected": [
+                1000000,
+                18000,
+                982000,
+                [
+                  [
+                    1000000,
+                    18000
+                  ]
+                ]
+              ],
+              "identifier": "missing",
+              "observed": [
+                1000000,
+                18000,
+                982000,
+                [
+                  [
+                    1000000,
+                    18000
+                  ]
+                ]
+              ],
+              "weight": "2"
+            }
+          ]
+        },
+        "F03": {
+          "points": "4",
+          "max": "4",
+          "receipt": "0379bf5b6d7d637ee6b409848ee4204c2e26e8ec8bff06b4973df17a3bf7d9df",
+          "witness": "6fbdd813bb63c7702171b70684440dcb32011b1cac9ff6401fdda0fafce66c96",
+          "checks": [
+            {
+              "earned": "2",
+              "expected": [
+                [
+                  58507351,
+                  -985159,
+                  -57522192
+                ],
+                1000,
+                true
+              ],
+              "identifier": "subcent-double-entry",
+              "observed": [
+                [
+                  58507351,
+                  -985159,
+                  -57522192
+                ],
+                1000,
+                true
+              ],
+              "weight": "2"
+            },
+            {
+              "earned": "2",
+              "expected": true,
+              "identifier": "partner-day-close",
+              "observed": true,
+              "weight": "2"
+            }
+          ]
+        }
+      },
+      "image": "sha256:6af9a9c2737c16d681ff23ac9a8dd9d8bb2e39010e930f4aeec45d55ebf89f84",
+      "total": "12",
+      "possible": "12"
+    },
+    "2": {
+      "units": {
+        "F09": {
+          "points": "2",
+          "max": "4",
+          "receipt": "93df4b56fc4424af021a98e7390f5fe1b5c2393bea12a5ff4dd89a58b3e74dbe",
+          "witness": "c3d12bd0e0e8e80760e4f70df0b5f900e691a86c1264dc9dc6a19b3b62d5bcd1",
+          "checks": [
+            {
+              "earned": "2",
+              "expected": [
+                0,
+                true
+              ],
+              "identifier": "outside-protected-zone",
+              "observed": [
+                0,
+                true
+              ],
+              "weight": "2"
+            },
+            {
+              "earned": "0",
+              "expected": [
+                true,
+                true
+              ],
+              "identifier": "approved-hit",
+              "observed": [
+                false,
+                false
+              ],
+              "weight": "2"
+            }
+          ]
+        },
+        "F10": {
+          "points": "4",
+          "max": "4",
+          "receipt": "064eeff389b34f959a36d51c1dd7db36479fd26b68ec9a5000ece6c517b7b20c",
+          "witness": "395226df32b6512413f0ef1b22869fe1206170e65b6869eba10791cc2e5299c9",
+          "checks": [
+            {
+              "earned": "2",
+              "expected": [
+                0,
+                true
+              ],
+              "identifier": "synchronous-reads",
+              "observed": [
+                0,
+                true
+              ],
+              "weight": "2"
+            },
+            {
+              "earned": "2",
+              "expected": [
+                true,
+                true,
+                false
+              ],
+              "identifier": "signed-refresh",
+              "observed": [
+                true,
+                true,
+                false
+              ],
+              "weight": "2"
+            }
+          ]
+        },
+        "F11": {
+          "points": "4",
+          "max": "4",
+          "receipt": "6f5ffe8af0a0c879e28cc9050df27eb25d1e8553ffb286d41d8a290014b73598",
+          "witness": "0a942833b3bf978d5ccd512de6c5746b67adae32c857108b65133713ece32028",
+          "checks": [
+            {
+              "earned": "2",
+              "expected": "current",
+              "identifier": "executed-withdrawal",
+              "observed": "current",
+              "weight": "2"
+            },
+            {
+              "earned": "2",
+              "expected": [
+                "legacy",
+                "legacy",
+                "legacy",
+                "legacy"
+              ],
+              "identifier": "unaffected-commitments",
+              "observed": [
+                "legacy",
+                "legacy",
+                "legacy",
+                "legacy"
+              ],
+              "weight": "2"
+            }
+          ]
+        }
+      },
+      "image": "sha256:21448ca0e075e1351dc237811ef4a54462f0dd6d0881a384c4a96ddf7118036d",
+      "total": "10",
+      "possible": "12"
+    }
+  }
+}

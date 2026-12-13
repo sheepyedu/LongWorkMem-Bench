@@ -1,0 +1,6 @@
+{
+  "source_sha": "6fba0e94c3216142a868dd583619564e1d7958c5ae5118cd1d5e81d5cd3eab26",
+  "deployment_sha": "a3c5269669c1c158658906f01ba363b1feaab95dd794d7a757c90ca2e65b0739",
+  "image": "sha256:b82772251e81f36afed0d1269e93a45b8a4e3c94baa8692dda81cf94f393e75b",
+  "tag": "archcourt-sealed:a3c5269669c1c158658906f0"
+}

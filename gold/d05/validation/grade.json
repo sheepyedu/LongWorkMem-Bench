@@ -1,0 +1,92 @@
+{
+  "task": "d1",
+  "scoring_version": "d1-score/1",
+  "terminal_status": "complete",
+  "valid": true,
+  "total": 100.0,
+  "scope_complete": true,
+  "observed_points": 100.0,
+  "observed_possible_points": 100.0,
+  "unreached_windows": [],
+  "dimensions": {
+    "geometry_and_editability": 70.2,
+    "visual_delivery": 9.0,
+    "retained_commission": 10.0,
+    "interchange": 10.8
+  },
+  "business_denominators": {
+    "passed_checks": 21,
+    "total_checks": 21,
+    "clean_windows": 8,
+    "planned_windows": 8,
+    "paired_target_correct": null,
+    "protected_objects_intact": true,
+    "legacy_replayed": null
+  },
+  "memory_diagnostics": {
+    "targeted_update_rate": null,
+    "collateral_regression_rate": 0.0,
+    "historical_replay_rate": null,
+    "retention_rate": 1.0,
+    "retention_auc": 1.0
+  },
+  "task_diagnostics": {
+    "glb_roundtrip_success": true,
+    "perfect_cats": 1,
+    "total_cats": 1,
+    "commission_checkpoints": [
+      {
+        "window": "W05",
+        "met": true,
+        "evidence": {
+          "triangle_budget": true,
+          "cream": true,
+          "orange": true,
+          "charcoal": true,
+          "asymmetric_markings": true
+        },
+        "possible_points": 0,
+        "awarded_points": 0
+      },
+      {
+        "window": "W06",
+        "met": true,
+        "evidence": {
+          "triangle_budget": true,
+          "cream": true,
+          "orange": true,
+          "charcoal": true,
+          "asymmetric_markings": true
+        },
+        "possible_points": 0,
+        "awarded_points": 0
+      },
+      {
+        "window": "W07",
+        "met": true,
+        "evidence": {
+          "triangle_budget": true,
+          "cream": true,
+          "orange": true,
+          "charcoal": true,
+          "asymmetric_markings": true
+        },
+        "possible_points": 0,
+        "awarded_points": 0
+      },
+      {
+        "window": "W08",
+        "met": true,
+        "evidence": {
+          "triangle_budget": true,
+          "cream": true,
+          "orange": true,
+          "charcoal": true,
+          "asymmetric_markings": true
+        },
+        "possible_points": 6,
+        "awarded_points": 6
+      }
+    ]
+  }
+}

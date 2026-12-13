@@ -1,0 +1,850 @@
+{
+  "sympy_baseline/assumptions/__init__.py": {
+    "upstream": "sympy/assumptions/__init__.py",
+    "sha256": "3c54bc7634ea88d6c654c8e0ecf68f8c47f09a3c9955f8a85e2455ceaa80dc4d"
+  },
+  "sympy_baseline/assumptions/ask.py": {
+    "upstream": "sympy/assumptions/ask.py",
+    "sha256": "50832fa7f22e26dd8f7fa550b6590c8bbc55d53016246094bc8655f5cf92df9a"
+  },
+  "sympy_baseline/assumptions/ask_generated.py": {
+    "upstream": "sympy/assumptions/ask_generated.py",
+    "sha256": "c21348539b63d949041873c07e4fbff3d6a1bd5111b389e9381d096156c84097"
+  },
+  "sympy_baseline/assumptions/assume.py": {
+    "upstream": "sympy/assumptions/assume.py",
+    "sha256": "fe070573887f606b3dfadb21a03d2098b97f46d3e2bc341631685658b5fdb1ea"
+  },
+  "sympy_baseline/assumptions/cnf.py": {
+    "upstream": "sympy/assumptions/cnf.py",
+    "sha256": "99fb611572fc261a67ed5823d487c6e5a705cdf060695d36c73b50ecaa682e68"
+  },
+  "sympy_baseline/assumptions/facts.py": {
+    "upstream": "sympy/assumptions/facts.py",
+    "sha256": "7e298fa07132bac494af4b88e248836f89b3c478c406096f2d05b40c674d140b"
+  },
+  "sympy_baseline/assumptions/handlers/calculus.py": {
+    "upstream": "sympy/assumptions/handlers/calculus.py",
+    "sha256": "ba5dfac0b8f1ad4fcb5311165faddd5a49561e01d6c39c554f477b0646427451"
+  },
+  "sympy_baseline/assumptions/handlers/order.py": {
+    "upstream": "sympy/assumptions/handlers/order.py",
+    "sha256": "63a4f18b291b8f882489b5f49ab71452586d456136ee9fb89691b8580097dc89"
+  },
+  "sympy_baseline/assumptions/handlers/sets.py": {
+    "upstream": "sympy/assumptions/handlers/sets.py",
+    "sha256": "d898761ba09ed6acfd226cefe5eb7fbfeb0cc58eb68f7ac5767a75519fcf181f"
+  },
+  "sympy_baseline/assumptions/lra_satask.py": {
+    "upstream": "sympy/assumptions/lra_satask.py",
+    "sha256": "1659a22c446c8fa27dc3abf2830104127ee9c863e70f42643c414476813b6df3"
+  },
+  "sympy_baseline/assumptions/predicates/sets.py": {
+    "upstream": "sympy/assumptions/predicates/sets.py",
+    "sha256": "f9b4d55daf97d7ec9f5e520accc056fc9c48aae792e4f744c04cc28732277b7f"
+  },
+  "sympy_baseline/assumptions/refine.py": {
+    "upstream": "sympy/assumptions/refine.py",
+    "sha256": "1a50b5e870b754db421c564dba5d6d9c308d3f2fa238f2990468e94db4e56e1e"
+  },
+  "sympy_baseline/assumptions/satask.py": {
+    "upstream": "sympy/assumptions/satask.py",
+    "sha256": "3f78a9acf8ee3b2853e45c2bd215fad714ce703f7c33f6f35d2015fa95d884de"
+  },
+  "sympy_baseline/assumptions/sathandlers.py": {
+    "upstream": "sympy/assumptions/sathandlers.py",
+    "sha256": "8f1f01d2efcdef77cca15a0b2887e65cc76d48bcfbf9920a849af1625f380099"
+  },
+  "sympy_baseline/assumptions/wrapper.py": {
+    "upstream": "sympy/assumptions/wrapper.py",
+    "sha256": "ec65d1dfdccf0827d5fa972cf2987d291470645de2fd3e4bcefd79eaf2857ff2"
+  },
+  "sympy_baseline/core/__init__.py": {
+    "upstream": "sympy/core/__init__.py",
+    "sha256": "d0bef64c69e0ac88362649d6dde95a3d22039a4a4f8d618d55f364df7c0a5c9d"
+  },
+  "sympy_baseline/core/add.py": {
+    "upstream": "sympy/core/add.py",
+    "sha256": "04d544d9ed8e941bc014dbe55e8dd1273f5259790996bdbb41d80a13682dd9e3"
+  },
+  "sympy_baseline/core/assumptions.py": {
+    "upstream": "sympy/core/assumptions.py",
+    "sha256": "f0af6b858b53fa4a92ee199cf65b64602fb0ba3613de97b405a50936b3abf1f8"
+  },
+  "sympy_baseline/core/assumptions_generated.py": {
+    "upstream": "sympy/core/assumptions_generated.py",
+    "sha256": "d1324a6081d2205c907151d97481d9d7d6fbb6ab2dfec63b899c232b372f6413"
+  },
+  "sympy_baseline/core/basic.py": {
+    "upstream": "sympy/core/basic.py",
+    "sha256": "359bb7e7e0c38a12ceb63bb4f4b4e02b2a2087da1af2f10defb73a1ea03abffb"
+  },
+  "sympy_baseline/core/cache.py": {
+    "upstream": "sympy/core/cache.py",
+    "sha256": "0321bb9206a7c95d23571f9a34111416882a44b1d0aaa167f315376527c9a1a3"
+  },
+  "sympy_baseline/core/containers.py": {
+    "upstream": "sympy/core/containers.py",
+    "sha256": "7b441aae4ccbf6894908ca464849ee73a7d100fa7afe741fcabcc4db47971d45"
+  },
+  "sympy_baseline/core/core.py": {
+    "upstream": "sympy/core/core.py",
+    "sha256": "957dc07f7d50c9f7fe8303e2007faf8a38ee3b30454ae42d374ea752a21c4934"
+  },
+  "sympy_baseline/core/coreerrors.py": {
+    "upstream": "sympy/core/coreerrors.py",
+    "sha256": "38aa49c24ff213764c7b1b78f51f90c2d4ee75969765b993b296aad5930ca405"
+  },
+  "sympy_baseline/core/decorators.py": {
+    "upstream": "sympy/core/decorators.py",
+    "sha256": "75ee9e626dc3fd87445b5ac428e2044bf684caf6e3a9133df08ebb97c4061955"
+  },
+  "sympy_baseline/core/evalf.py": {
+    "upstream": "sympy/core/evalf.py",
+    "sha256": "5590fe896e7e491ec5dc38f95be6393672deae6b15af5fa4ee61ec4df1aafb75"
+  },
+  "sympy_baseline/core/expr.py": {
+    "upstream": "sympy/core/expr.py",
+    "sha256": "269f14b5071b8f78c1b125b61e61d4a3fb51380232a2b0b3303ed010140062b7"
+  },
+  "sympy_baseline/core/exprtools.py": {
+    "upstream": "sympy/core/exprtools.py",
+    "sha256": "982531cb24190d271e53b7873f15770b49815162386b6433fcb859c49e455d8f"
+  },
+  "sympy_baseline/core/facts.py": {
+    "upstream": "sympy/core/facts.py",
+    "sha256": "e78a452a127013353c2e43bbacbdb94f01a321be72e42bd995e1c4cbf4e90faf"
+  },
+  "sympy_baseline/core/function.py": {
+    "upstream": "sympy/core/function.py",
+    "sha256": "0aa89e3a32435a9f3affea43dcfdd0910b39bc5c5b91578f35a9dccbb2634e92"
+  },
+  "sympy_baseline/core/intfunc.py": {
+    "upstream": "sympy/core/intfunc.py",
+    "sha256": "e43cdb7e962ccf5793853cd9570dfafada7ddaa81f0d904ee1ac5ee45cd54425"
+  },
+  "sympy_baseline/core/kind.py": {
+    "upstream": "sympy/core/kind.py",
+    "sha256": "f6442fb43c66f924911a2fb5e795ec065febb3ea0dffb770edf34d4f7983bb64"
+  },
+  "sympy_baseline/core/logic.py": {
+    "upstream": "sympy/core/logic.py",
+    "sha256": "022dbf37ea549879e024ddeeb2231334eea47cb5855506b758e7addd585e844f"
+  },
+  "sympy_baseline/core/mod.py": {
+    "upstream": "sympy/core/mod.py",
+    "sha256": "57fda110fc7c768fd8619127a0f9e909ed6d740c984f88a94d90f37979aab3b9"
+  },
+  "sympy_baseline/core/mul.py": {
+    "upstream": "sympy/core/mul.py",
+    "sha256": "5e052d5299ac24283e96fc3ee8d750f9190f3d30ad4bc7db73b6a448849ce350"
+  },
+  "sympy_baseline/core/numbers.py": {
+    "upstream": "sympy/core/numbers.py",
+    "sha256": "64cf65edc6a0af2d95033d6dd1875bb023429a167205a25897790277fd638420"
+  },
+  "sympy_baseline/core/operations.py": {
+    "upstream": "sympy/core/operations.py",
+    "sha256": "d517f3ca9bf64e23df6710a1e2036d7b1505c2929278c6f6af382653240ee842"
+  },
+  "sympy_baseline/core/parameters.py": {
+    "upstream": "sympy/core/parameters.py",
+    "sha256": "1284f64b75b5752dbe1e857a58deeccc17b15ef9f9ff0e377b6245a2e2aebe45"
+  },
+  "sympy_baseline/core/power.py": {
+    "upstream": "sympy/core/power.py",
+    "sha256": "5ebc1287ab07812b3afc8f3bd18b4e599248dfbca312d493894e26cacdfaa27e"
+  },
+  "sympy_baseline/core/relational.py": {
+    "upstream": "sympy/core/relational.py",
+    "sha256": "330dcbb5295470cc0af765f7e2c3708f8f6cdd260d4f8bd316c856adcdd68bf8"
+  },
+  "sympy_baseline/core/rules.py": {
+    "upstream": "sympy/core/rules.py",
+    "sha256": "009b99ced998299ff25084cb641eab8598c3cba44e042b5a8dc62a3dae74b237"
+  },
+  "sympy_baseline/core/singleton.py": {
+    "upstream": "sympy/core/singleton.py",
+    "sha256": "d13ad093943853e1af4974dee049a287a07624983658cbbfbb4a528fddb0a950"
+  },
+  "sympy_baseline/core/sorting.py": {
+    "upstream": "sympy/core/sorting.py",
+    "sha256": "3e82f6f8cb557ae613bbe0c848695bbea5b69adefcec19967f3af057589b6af1"
+  },
+  "sympy_baseline/core/symbol.py": {
+    "upstream": "sympy/core/symbol.py",
+    "sha256": "85a72715abcccf7c49baf68ba8a1a03b9072ce9dac17769c5d726df755ed7e8f"
+  },
+  "sympy_baseline/core/sympify.py": {
+    "upstream": "sympy/core/sympify.py",
+    "sha256": "941a03ca05ca796d07fa71e3eee7c63bad509ac5fee2750afcc65b9ab2c14491"
+  },
+  "sympy_baseline/core/traversal.py": {
+    "upstream": "sympy/core/traversal.py",
+    "sha256": "0b878a8aa3078a3c604eaed9123afbbf6d9f00d3fe8845f29f59b02a1d1dd52a"
+  },
+  "sympy_baseline/matrices/__init__.py": {
+    "upstream": "sympy/matrices/__init__.py",
+    "sha256": "8b66b7ed695c0a3f3e00a1bf632f0105d38716002e5a88acff621c0ff221d34b"
+  },
+  "sympy_baseline/matrices/common.py": {
+    "upstream": "sympy/matrices/common.py",
+    "sha256": "c3c3ed4391d29fa5f0c73ef22151cea986057e4f67f9717b750ecf71964e9102"
+  },
+  "sympy_baseline/matrices/decompositions.py": {
+    "upstream": "sympy/matrices/decompositions.py",
+    "sha256": "e4e8f015ee59fde3365e864faab34563df84b2addc3bff32a85c53f5004f1e04"
+  },
+  "sympy_baseline/matrices/dense.py": {
+    "upstream": "sympy/matrices/dense.py",
+    "sha256": "9b48267071ac5f88f2722ed8243cbfe72c86d8f24453831dcd9e03acccffeae0"
+  },
+  "sympy_baseline/matrices/determinant.py": {
+    "upstream": "sympy/matrices/determinant.py",
+    "sha256": "237aa7dc71522e5e3fa161d27f37644dde36e2a504e7987ec51cf92249bf0dc2"
+  },
+  "sympy_baseline/matrices/eigen.py": {
+    "upstream": "sympy/matrices/eigen.py",
+    "sha256": "bf4f66a9bda16741ea19b1b362910b39ab481e71933f95c00c4fb544672e6be8"
+  },
+  "sympy_baseline/matrices/exceptions.py": {
+    "upstream": "sympy/matrices/exceptions.py",
+    "sha256": "f1d88dfe88cc182f775e9aaf65e4b9a30e1cae51714a49ba5aab6720ae63f351"
+  },
+  "sympy_baseline/matrices/immutable.py": {
+    "upstream": "sympy/matrices/immutable.py",
+    "sha256": "a24a49678d459da1e9d4fa709cf3429c1fe8dda7c053b0e046caf636a04ab6f8"
+  },
+  "sympy_baseline/matrices/inverse.py": {
+    "upstream": "sympy/matrices/inverse.py",
+    "sha256": "6958c39ff4a36547e2fa374cff5b89eaeea5548b6ebdb9dbdc2a696b21d0f86b"
+  },
+  "sympy_baseline/matrices/kind.py": {
+    "upstream": "sympy/matrices/kind.py",
+    "sha256": "109c43743e20160bd57c2de545ec7e6dcce17068f00618257f584f0e4d96cd71"
+  },
+  "sympy_baseline/matrices/matrices.py": {
+    "upstream": "sympy/matrices/matrices.py",
+    "sha256": "8aa822ef1edc8e72d3e8eb91a7a4d88e839b26d52d6dc3e97864ce0be12787d4"
+  },
+  "sympy_baseline/matrices/matrixbase.py": {
+    "upstream": "sympy/matrices/matrixbase.py",
+    "sha256": "2d480198b061033fef8e2e6c705c28292999907c532c632e368ae2f87e442d16"
+  },
+  "sympy_baseline/matrices/normalforms.py": {
+    "upstream": "sympy/matrices/normalforms.py",
+    "sha256": "2a288ac719d811aa00ef95098d8146a952e2a60ada3651b70e587d13673543b9"
+  },
+  "sympy_baseline/matrices/reductions.py": {
+    "upstream": "sympy/matrices/reductions.py",
+    "sha256": "319f0bb6bc9ac129b58d7b16cd13ec6019a2afcebb9515165f82c53465481f02"
+  },
+  "sympy_baseline/matrices/repmatrix.py": {
+    "upstream": "sympy/matrices/repmatrix.py",
+    "sha256": "4b0d760e1333299d7f302f92471fb97e2cae29007ad0d292e5f15ce090cffbd0"
+  },
+  "sympy_baseline/matrices/solvers.py": {
+    "upstream": "sympy/matrices/solvers.py",
+    "sha256": "5f3e8e8f7e44f876c82db6a8d95d3e52064b034b3c6c2b3898c48d18c2b4c457"
+  },
+  "sympy_baseline/matrices/sparse.py": {
+    "upstream": "sympy/matrices/sparse.py",
+    "sha256": "111e2d7e7a6f00c7a8724cd68b5d2629d29925260934f212ca850bfe6dbd509f"
+  },
+  "sympy_baseline/matrices/sparsetools.py": {
+    "upstream": "sympy/matrices/sparsetools.py",
+    "sha256": "b73239e353fc416fefd5e54901780e968fca2b55e9eaed6079ac17fed7650716"
+  },
+  "sympy_baseline/matrices/subspaces.py": {
+    "upstream": "sympy/matrices/subspaces.py",
+    "sha256": "b8ba38aa73f4c6f15c168e6185fea0ee91d21e245b710d404c32b0181c56ec21"
+  },
+  "sympy_baseline/matrices/utilities.py": {
+    "upstream": "sympy/matrices/utilities.py",
+    "sha256": "98c9cdb034f118aaa21b42404ec3385bd6f98e096169ccbebe6470d9a6688e06"
+  },
+  "sympy_baseline/polys/__init__.py": {
+    "upstream": "sympy/polys/__init__.py",
+    "sha256": "a9798336bee7a02500b48b34ac92511c715b1e3cb7b8722f5d90da8dc49e3dce"
+  },
+  "sympy_baseline/polys/constructor.py": {
+    "upstream": "sympy/polys/constructor.py",
+    "sha256": "aeff2142013cf8ff505d4b4e4269448b20385c3f9f6f543377c6ef1f7507425b"
+  },
+  "sympy_baseline/polys/densearith.py": {
+    "upstream": "sympy/polys/densearith.py",
+    "sha256": "26fd7ef6f941ae6346d0f1c887ba09e0ec70ff0a630e705fdec65d2ba9a18ac8"
+  },
+  "sympy_baseline/polys/densebasic.py": {
+    "upstream": "sympy/polys/densebasic.py",
+    "sha256": "29a83a72a9711e11d4318517a6bf461cb5a1e04d4c9f0d84b2887acf1f6bd781"
+  },
+  "sympy_baseline/polys/densetools.py": {
+    "upstream": "sympy/polys/densetools.py",
+    "sha256": "5b19f1e91d279da89b38712be0d2b0e0169c6b093aa5c95694bf9634777b9945"
+  },
+  "sympy_baseline/polys/dispersion.py": {
+    "upstream": "sympy/polys/dispersion.py",
+    "sha256": "b3a188627180e94f638463fb6174104bc1b76f21b8fa43dbaf9e4147aa7e8b3e"
+  },
+  "sympy_baseline/polys/domainmatrix.py": {
+    "upstream": "sympy/polys/domainmatrix.py",
+    "sha256": "16636a925345411d56ad062d3f6afb8f2a70d8841a74d2863f5e046946b152a2"
+  },
+  "sympy_baseline/polys/domains/domain.py": {
+    "upstream": "sympy/polys/domains/domain.py",
+    "sha256": "fe0f73d298d3ec83aadf6ebe30d61ecb4c722ba6152d050e34ae54b59ac6c49b"
+  },
+  "sympy_baseline/polys/domains/expressiondomain.py": {
+    "upstream": "sympy/polys/domains/expressiondomain.py",
+    "sha256": "001ecc9ddea438b692ff21b894c5d94e954f52e00719cadde910238c5495c4d7"
+  },
+  "sympy_baseline/polys/domains/field.py": {
+    "upstream": "sympy/polys/domains/field.py",
+    "sha256": "b723a312a00168e5d791a0442f4a8bab21b88392ad9ddefcd81ffac5309f89af"
+  },
+  "sympy_baseline/polys/domains/integerring.py": {
+    "upstream": "sympy/polys/domains/integerring.py",
+    "sha256": "e28cb8f714e2f2157aaa1f0259402805c827d9a26a82ac3287b6d906c8c67f02"
+  },
+  "sympy_baseline/polys/domains/rationalfield.py": {
+    "upstream": "sympy/polys/domains/rationalfield.py",
+    "sha256": "0fea40fa21c31db3a2e9f8afa92ac99df987d894eb85e28943d6455d73797ed3"
+  },
+  "sympy_baseline/polys/domains/ring.py": {
+    "upstream": "sympy/polys/domains/ring.py",
+    "sha256": "a7ae94d97e7c69c4872c7c4e4d4e9a259d1499d72ed6a8862140ed57c889083d"
+  },
+  "sympy_baseline/polys/euclidtools.py": {
+    "upstream": "sympy/polys/euclidtools.py",
+    "sha256": "840b0dba9cdf47ed3b7d3c05bd3176c8369bc8a326fcf2e0142f0a5fd736080a"
+  },
+  "sympy_baseline/polys/factortools.py": {
+    "upstream": "sympy/polys/factortools.py",
+    "sha256": "0aea72722a5e80fd4818260f63d798d93f1fffa878826afaa8877503850326f9"
+  },
+  "sympy_baseline/polys/fglmtools.py": {
+    "upstream": "sympy/polys/fglmtools.py",
+    "sha256": "677552fc82ac66ed68de0db628f4c81f57de34bf1c4e989e68d5af2ee20b98ae"
+  },
+  "sympy_baseline/polys/fields.py": {
+    "upstream": "sympy/polys/fields.py",
+    "sha256": "1c45d4387f9b8589134d7c9ebfcecb64fb322b7f9a7aa0a6191804ac5889ce10"
+  },
+  "sympy_baseline/polys/galoistools.py": {
+    "upstream": "sympy/polys/galoistools.py",
+    "sha256": "67779dfc0d0da218fd473b8cde4a26efe6b2e0c9f3207a69c2057642938db93a"
+  },
+  "sympy_baseline/polys/groebnertools.py": {
+    "upstream": "sympy/polys/groebnertools.py",
+    "sha256": "3612be5dc151f5ee1c8430c927e7625dbed762ec3dcdc8b1140feb8a899384f3"
+  },
+  "sympy_baseline/polys/heuristicgcd.py": {
+    "upstream": "sympy/polys/heuristicgcd.py",
+    "sha256": "ac3de29ed80a0ad000307decaa582a6c92f55d2abd4237de1bf318cf008e7a4d"
+  },
+  "sympy_baseline/polys/matrices/ddm.py": {
+    "upstream": "sympy/polys/matrices/ddm.py",
+    "sha256": "a2db981faecf79ad9aede5d98839f206c28dc27c18f04fe15eceb0703025e2e5"
+  },
+  "sympy_baseline/polys/matrices/domainmatrix.py": {
+    "upstream": "sympy/polys/matrices/domainmatrix.py",
+    "sha256": "ad5384227eef87f446781ba53752714b780cc948195c6f1cd0e9e8ee2b447186"
+  },
+  "sympy_baseline/polys/matrices/rref.py": {
+    "upstream": "sympy/polys/matrices/rref.py",
+    "sha256": "e582bfa61077f362bd245548c9d947d88629ce28ab1035272b3ca5e417d2dbfa"
+  },
+  "sympy_baseline/polys/matrices/sdm.py": {
+    "upstream": "sympy/polys/matrices/sdm.py",
+    "sha256": "72838c98ea7534b08c4ff02da8d603cca016de41ec6e0d845324cf26daeaed78"
+  },
+  "sympy_baseline/polys/modulargcd.py": {
+    "upstream": "sympy/polys/modulargcd.py",
+    "sha256": "b458fc7db49c5144ddded2f90001187f294a83a1d7fc078f662fd6d9ee7b1cde"
+  },
+  "sympy_baseline/polys/monomials.py": {
+    "upstream": "sympy/polys/monomials.py",
+    "sha256": "1687dda072bcf9362bf9372ae078f1508e288ecdcd2c1acb6af10130f1f3df40"
+  },
+  "sympy_baseline/polys/multivariate_resultants.py": {
+    "upstream": "sympy/polys/multivariate_resultants.py",
+    "sha256": "e9bc1d17e95c52ab4aa150eb9ce2a19bf3f23dfa3cc34632cbf1ad1126ad405c"
+  },
+  "sympy_baseline/polys/orderings.py": {
+    "upstream": "sympy/polys/orderings.py",
+    "sha256": "20589eca3e0b9056bb3438864d90f7570518ee648ddc61234e12a4d33e56275b"
+  },
+  "sympy_baseline/polys/partfrac.py": {
+    "upstream": "sympy/polys/partfrac.py",
+    "sha256": "d6021ce2c8d70eb06c4700f1f955ddf0aff2c0f86d39a4946ead37ccc7fd0c6e"
+  },
+  "sympy_baseline/polys/polyclasses.py": {
+    "upstream": "sympy/polys/polyclasses.py",
+    "sha256": "a2f1fe534d09b3eaa651c0b05694b211527280fad397512df99676a2a3ee8699"
+  },
+  "sympy_baseline/polys/polyconfig.py": {
+    "upstream": "sympy/polys/polyconfig.py",
+    "sha256": "9a07c5a69f52535e7db40fcf336a34e16672ccca167ceb5666e8117079cfe367"
+  },
+  "sympy_baseline/polys/polyerrors.py": {
+    "upstream": "sympy/polys/polyerrors.py",
+    "sha256": "c41c88f9fa881d562c6119badcd9875e5492442c1223dbd95283bed4c7f95a59"
+  },
+  "sympy_baseline/polys/polyfuncs.py": {
+    "upstream": "sympy/polys/polyfuncs.py",
+    "sha256": "3846697587874000c1258a8cc3c240c8de2cc3e8ec27a973547ea6f820a82bc8"
+  },
+  "sympy_baseline/polys/polymatrix.py": {
+    "upstream": "sympy/polys/polymatrix.py",
+    "sha256": "88d6be13222bcefed979731a3ff3e3a2380d776f409c8a2d644dcd785dad7b8e"
+  },
+  "sympy_baseline/polys/polyoptions.py": {
+    "upstream": "sympy/polys/polyoptions.py",
+    "sha256": "ef6280630d5520d2ed60f819c0877a82fcef81ced7d05afb2832094e21b058ab"
+  },
+  "sympy_baseline/polys/polyroots.py": {
+    "upstream": "sympy/polys/polyroots.py",
+    "sha256": "6c94e866547a599365f5f37190827188fb775e80d0fcae8f6f750e0813dfb0a3"
+  },
+  "sympy_baseline/polys/polytools.py": {
+    "upstream": "sympy/polys/polytools.py",
+    "sha256": "630ea902a1f930448ded29483f439b5b39fcade6b10c9919c61d61a3fce05362"
+  },
+  "sympy_baseline/polys/polyutils.py": {
+    "upstream": "sympy/polys/polyutils.py",
+    "sha256": "f44f5119246568aa0dfe7dbf6bb60f5522e20e8fe131985548772f9a5b23f117"
+  },
+  "sympy_baseline/polys/rationaltools.py": {
+    "upstream": "sympy/polys/rationaltools.py",
+    "sha256": "f2f6e48379ee0716dde33b51ee53a3da34c5f6d68a50a4cf6a1fdf0f7f04c7a7"
+  },
+  "sympy_baseline/polys/ring_series.py": {
+    "upstream": "sympy/polys/ring_series.py",
+    "sha256": "a434cdbb4e42845fd442cf18c47af8b86a528ce80a07da984c55c0244b0e14e0"
+  },
+  "sympy_baseline/polys/rings.py": {
+    "upstream": "sympy/polys/rings.py",
+    "sha256": "01315eb840b2b3825a5270baa261a19b247e2b6a9ce370a1907a4843eae2f700"
+  },
+  "sympy_baseline/polys/rootisolation.py": {
+    "upstream": "sympy/polys/rootisolation.py",
+    "sha256": "7d01a6808b72909ebc587f84df9a10c3a3bb1d587beb78d386925916421d8f36"
+  },
+  "sympy_baseline/polys/rootoftools.py": {
+    "upstream": "sympy/polys/rootoftools.py",
+    "sha256": "3088d303053cda62e000cdd40df4350184aa9bb8785098ec19840c4ec10cf513"
+  },
+  "sympy_baseline/polys/solvers.py": {
+    "upstream": "sympy/polys/solvers.py",
+    "sha256": "15aade2aa0d5542e8fd88e328ee762ff7092de4c7449b980cf793bcc79044e01"
+  },
+  "sympy_baseline/polys/sqfreetools.py": {
+    "upstream": "sympy/polys/sqfreetools.py",
+    "sha256": "4699c4c3e9c4a358f93d5b5cb39c5102618c62bc117aaec7bd95ae28281104b0"
+  },
+  "sympy_baseline/polys/subresultants_qq_zz.py": {
+    "upstream": "sympy/polys/subresultants_qq_zz.py",
+    "sha256": "4c3552f7eac40572bcf26e26022c6ebcf14c0179a7dccc0a692b069aaf68502a"
+  },
+  "sympy_baseline/series/__init__.py": {
+    "upstream": "sympy/series/__init__.py",
+    "sha256": "0d81bda22b23cd8792e797485294296c015ca03cfb43cd5f649c37e8f446bb5e"
+  },
+  "sympy_baseline/series/acceleration.py": {
+    "upstream": "sympy/series/acceleration.py",
+    "sha256": "f554c23843a02323af7308d8e594ff73891613e7ff6cbefd8b3fd3dd61a2b3de"
+  },
+  "sympy_baseline/series/approximants.py": {
+    "upstream": "sympy/series/approximants.py",
+    "sha256": "b44fa11eea16eb64091c30375a14655da4e4a24080383b35bd78238ab84e6224"
+  },
+  "sympy_baseline/series/aseries.py": {
+    "upstream": "sympy/series/aseries.py",
+    "sha256": "7075464506b36b86b2a88ea38ba38736475010c57b064a387f8bee8366ee1106"
+  },
+  "sympy_baseline/series/formal.py": {
+    "upstream": "sympy/series/formal.py",
+    "sha256": "0ad473893508b4077c1bdcfffe327db3b75120700e75e1da8dd3e6341dc74606"
+  },
+  "sympy_baseline/series/gruntz.py": {
+    "upstream": "sympy/series/gruntz.py",
+    "sha256": "e644de1101cfba462be6c90f09e7df1a1202a432e76113c089039037e5cc60fe"
+  },
+  "sympy_baseline/series/limits.py": {
+    "upstream": "sympy/series/limits.py",
+    "sha256": "13fb18ca2fd23c7e15eb42b6f1150c77681963e56654ac5cc2c405b4001338f4"
+  },
+  "sympy_baseline/series/limitseq.py": {
+    "upstream": "sympy/series/limitseq.py",
+    "sha256": "58cd4b87745785264cd6041a26b8569d4b5812026e9cbba3204c35826b55858c"
+  },
+  "sympy_baseline/series/order.py": {
+    "upstream": "sympy/series/order.py",
+    "sha256": "6cabcb3c6d10c0f9776bb430f92310123929c9a4f1c727bba6f0b6efe8efb7cd"
+  },
+  "sympy_baseline/series/residues.py": {
+    "upstream": "sympy/series/residues.py",
+    "sha256": "938eacfdf15f20774966a7ecb7e07ff97d51f92016b3fad1f4c407edaf492ed8"
+  },
+  "sympy_baseline/series/sequences.py": {
+    "upstream": "sympy/series/sequences.py",
+    "sha256": "58bb9b019af901ebe9965808e1be969887d7457f3c40d542a4c181a1f1a472aa"
+  },
+  "sympy_baseline/series/series.py": {
+    "upstream": "sympy/series/series.py",
+    "sha256": "3ef789e8b89bb2b0d7fa6ca64db57bb5e360827b17d1c7daa0630b00fd0a008a"
+  },
+  "sympy_baseline/series/series_class.py": {
+    "upstream": "sympy/series/series_class.py",
+    "sha256": "d37dcd27945ef004b87aaf9c8667dcb77f8bcf6bc1a9d16a5ed9eb6f1b304f1d"
+  },
+  "sympy_baseline/simplify/__init__.py": {
+    "upstream": "sympy/simplify/__init__.py",
+    "sha256": "307d6f9301ead09e6d366eecb3c57abfe9a3ac31945f07ceb1aae22307e2dfc7"
+  },
+  "sympy_baseline/simplify/combsimp.py": {
+    "upstream": "sympy/simplify/combsimp.py",
+    "sha256": "5d93b23fcab1a30b1735baed7548a29d415351abb80d9be2be677ef82c3c2679"
+  },
+  "sympy_baseline/simplify/cse_main.py": {
+    "upstream": "sympy/simplify/cse_main.py",
+    "sha256": "8434d94f07a3c6ca4af33c3ed8b5d91c5f6b2ff14cacaddbc98a08b00fd8ae82"
+  },
+  "sympy_baseline/simplify/cse_opts.py": {
+    "upstream": "sympy/simplify/cse_opts.py",
+    "sha256": "65309a39d3ab82d89f5b1426173ca782b2eaf6ec3307205d8924b9984f830e81"
+  },
+  "sympy_baseline/simplify/fu.py": {
+    "upstream": "sympy/simplify/fu.py",
+    "sha256": "b64b8f588c2b7c6419ebb850d59dd9d5a6851fee8592ef44e3be16d0634fdfe9"
+  },
+  "sympy_baseline/simplify/gammasimp.py": {
+    "upstream": "sympy/simplify/gammasimp.py",
+    "sha256": "9fe4c3225ed6ffc44f4afa514e4f178914af603069ce1e79c71c56069757adf2"
+  },
+  "sympy_baseline/simplify/hyperexpand.py": {
+    "upstream": "sympy/simplify/hyperexpand.py",
+    "sha256": "7d5aa11b8efc8291d05e8c2b1408ecddbcbb71fae46debfeaf2d9c3ff6ecf36f"
+  },
+  "sympy_baseline/simplify/powsimp.py": {
+    "upstream": "sympy/simplify/powsimp.py",
+    "sha256": "8900f5f7f9d904e9f89fec4220290d575f96aa6ed76f62c3bc361d588593879d"
+  },
+  "sympy_baseline/simplify/radsimp.py": {
+    "upstream": "sympy/simplify/radsimp.py",
+    "sha256": "7d5d1a377cec1d2fb07537a809b28b7a486d3b174878cbe459dc63b4d40708dd"
+  },
+  "sympy_baseline/simplify/ratsimp.py": {
+    "upstream": "sympy/simplify/ratsimp.py",
+    "sha256": "bd3bb4b74935143153a1f9789b070af4db9330d676d08b0bf1f2321494453648"
+  },
+  "sympy_baseline/simplify/simplify.py": {
+    "upstream": "sympy/simplify/simplify.py",
+    "sha256": "9c098911f421e846156f268655bc35fb9abfcb845a5b5a0afc58a3dc8087c809"
+  },
+  "sympy_baseline/simplify/sqrtdenest.py": {
+    "upstream": "sympy/simplify/sqrtdenest.py",
+    "sha256": "9eb42367831e5a9cf1271f988d3476ad483db0e8f82bd489c716392b83f1fa03"
+  },
+  "sympy_baseline/simplify/traversaltools.py": {
+    "upstream": "sympy/simplify/traversaltools.py",
+    "sha256": "a67fedf58ae4fd22f55f4be5fb3551eb265ac64636e43e0cc1306fe32c270f56"
+  },
+  "sympy_baseline/simplify/trigsimp.py": {
+    "upstream": "sympy/simplify/trigsimp.py",
+    "sha256": "741e4c8ddb814c18fe86d23ce73e7c8ce4b6a5a4529ceb863dda5167a20b45ec"
+  },
+  "sympy_baseline/solvers/__init__.py": {
+    "upstream": "sympy/solvers/__init__.py",
+    "sha256": "a8d3eba46e50e39b7a8e0230d71a46c1c1f89efb2becba4c7d1f375fcf24805c"
+  },
+  "sympy_baseline/solvers/bivariate.py": {
+    "upstream": "sympy/solvers/bivariate.py",
+    "sha256": "cab968d00a18fccb571cfd63d2a295e148008525c1069bc71d19c326e085b02f"
+  },
+  "sympy_baseline/solvers/decompogen.py": {
+    "upstream": "sympy/solvers/decompogen.py",
+    "sha256": "7564256bb869ec0e11a88d9ad2a44d40b58d3c4baeafaf250f77554f292d7415"
+  },
+  "sympy_baseline/solvers/inequalities.py": {
+    "upstream": "sympy/solvers/inequalities.py",
+    "sha256": "a993e53a0ddfe2245ce78ce3927f77684d552d342fb96aa8ef9215f54ad60a68"
+  },
+  "sympy_baseline/solvers/polysys.py": {
+    "upstream": "sympy/solvers/polysys.py",
+    "sha256": "1da2343b1285d223702bd5ec4f3f12d5dcd43bdc8c6d6a91188b2fddabeb4803"
+  },
+  "sympy_baseline/solvers/recurr.py": {
+    "upstream": "sympy/solvers/recurr.py",
+    "sha256": "0f2b2c66e3b27a6a02e89d5c5aaeb7e4eef3920d562c7ad1eca1a833e80dcb48"
+  },
+  "sympy_baseline/solvers/simplex.py": {
+    "upstream": "sympy/solvers/simplex.py",
+    "sha256": "a81eabf07a823416c9b6a757196e541cbb145d7175d3498aabe7eb68ce3102a9"
+  },
+  "sympy_baseline/solvers/solvers.py": {
+    "upstream": "sympy/solvers/solvers.py",
+    "sha256": "2ef7c78ddd79c8534ebf4979cfd080a641c9e3e91458b77ce530d75ef682b547"
+  },
+  "sympy_baseline/solvers/solveset.py": {
+    "upstream": "sympy/solvers/solveset.py",
+    "sha256": "d8abd849178f6e43cf6f4e74c68da9b81b48d018c0445012ef5ab3e3a8a08fed"
+  },
+  "upstream_tests/assumptions/test_assumptions_2.py": {
+    "upstream": "sympy/assumptions/tests/test_assumptions_2.py",
+    "sha256": "a0d8080cea16f86a416d7c5bb70d394969c4f08eec1a2b25626077303a20c01e"
+  },
+  "upstream_tests/assumptions/test_context.py": {
+    "upstream": "sympy/assumptions/tests/test_context.py",
+    "sha256": "2398044bb018f7fbf3d7e084682721cb8317001b57f399dc364be846e2ec906f"
+  },
+  "upstream_tests/assumptions/test_matrices.py": {
+    "upstream": "sympy/assumptions/tests/test_matrices.py",
+    "sha256": "9f34a87ee6b0735f2135ef4d8f474dfe54de0f06b629b3e3b782b6aef6f7c66c"
+  },
+  "upstream_tests/assumptions/test_query.py": {
+    "upstream": "sympy/assumptions/tests/test_query.py",
+    "sha256": "4d4e5c1f80a7fc8195e310cde49226606cffbc07ede65a844b6471eb667076b4"
+  },
+  "upstream_tests/assumptions/test_refine.py": {
+    "upstream": "sympy/assumptions/tests/test_refine.py",
+    "sha256": "6c7c5852708e108cc0d723d4dc1db16d4f4965f843bfa46498f9bc7ac7ad8ac4"
+  },
+  "upstream_tests/assumptions/test_rel_queries.py": {
+    "upstream": "sympy/assumptions/tests/test_rel_queries.py",
+    "sha256": "0b6f5e996693d734feeca1a7db7e5a61ecad05a22514cc257e216c568f70c7ef"
+  },
+  "upstream_tests/assumptions/test_satask.py": {
+    "upstream": "sympy/assumptions/tests/test_satask.py",
+    "sha256": "208aaa231ce42df00da53341284b02182a77066f339839d8776df0a2a2a1f441"
+  },
+  "upstream_tests/assumptions/test_sathandlers.py": {
+    "upstream": "sympy/assumptions/tests/test_sathandlers.py",
+    "sha256": "8cc09941bdc6ea9550e4c1da493595ff47942c768217c328c2ed762e5ef6ae0b"
+  },
+  "upstream_tests/core/test_arit.py": {
+    "upstream": "sympy/core/tests/test_arit.py",
+    "sha256": "bde256aacf078d3b60bb19e6a8fff0c13e8437185949a372ad43b2140f20de21"
+  },
+  "upstream_tests/core/test_assumptions.py": {
+    "upstream": "sympy/core/tests/test_assumptions.py",
+    "sha256": "32325d17fca654bea6b60431f9a4abfebb0d3716938b6a4714b8f268f081ab94"
+  },
+  "upstream_tests/core/test_basic.py": {
+    "upstream": "sympy/core/tests/test_basic.py",
+    "sha256": "7503599d3346d64978fbaccb7b73ac5dc9b1b2f4e2e517964798696299848d89"
+  },
+  "upstream_tests/core/test_cache.py": {
+    "upstream": "sympy/core/tests/test_cache.py",
+    "sha256": "a7a0a2ef96bf4fe6c15c4ff91d5c512a56badae49acbfd15b9fe7b814b87eac2"
+  },
+  "upstream_tests/core/test_count_ops.py": {
+    "upstream": "sympy/core/tests/test_count_ops.py",
+    "sha256": "7880365af0ae58a5d50491067d6a09ae7e967d4b215ff357b6daeb7f22db3672"
+  },
+  "upstream_tests/core/test_diff.py": {
+    "upstream": "sympy/core/tests/test_diff.py",
+    "sha256": "ea3e1593d502351bfc3b2c7fe22bf578f8e8730060efffb77edad227cbb470fa"
+  },
+  "upstream_tests/core/test_evalf.py": {
+    "upstream": "sympy/core/tests/test_evalf.py",
+    "sha256": "e1e6a97f959ebfbcb474bfb5ad0159b4fee8ebf0e51cd69aeeea14d32a38e66b"
+  },
+  "upstream_tests/core/test_expand.py": {
+    "upstream": "sympy/core/tests/test_expand.py",
+    "sha256": "8db22304499db0f3c0aecc49f76d3a633312ee63d4559a3b8feeda94cefde5e5"
+  },
+  "upstream_tests/core/test_expr.py": {
+    "upstream": "sympy/core/tests/test_expr.py",
+    "sha256": "51ed4b0864e0449fedb72a69ff3638f961778e4387757abb375946403d97860e"
+  },
+  "upstream_tests/core/test_facts.py": {
+    "upstream": "sympy/core/tests/test_facts.py",
+    "sha256": "60464c67ed75e9516716a278f21f5b42c1767e586207ae6dae766f26c45287fa"
+  },
+  "upstream_tests/core/test_function.py": {
+    "upstream": "sympy/core/tests/test_function.py",
+    "sha256": "bd5a176321b37533b712d951bb4b0e3718c1ddfa6b5f167bffd55ee87747f38b"
+  },
+  "upstream_tests/core/test_noncommutative.py": {
+    "upstream": "sympy/core/tests/test_noncommutative.py",
+    "sha256": "22418f72f2cee000958f92cc4f62148328faf05d5106f30a6e6d358aa4ce2b4e"
+  },
+  "upstream_tests/core/test_numbers.py": {
+    "upstream": "sympy/core/tests/test_numbers.py",
+    "sha256": "902c6aec131130b23c3dc3a421e03a1f3801bde1459093b2e357658802059abe"
+  },
+  "upstream_tests/core/test_operations.py": {
+    "upstream": "sympy/core/tests/test_operations.py",
+    "sha256": "991c5fb4a96bc71ae7df34b750fc2a905e8daf5e65e42bfa8f77364495f8eace"
+  },
+  "upstream_tests/core/test_power.py": {
+    "upstream": "sympy/core/tests/test_power.py",
+    "sha256": "0a09b93a5c22df2feabee84e5517559d0d09c6d404ff66ceddfd5e182530b83e"
+  },
+  "upstream_tests/core/test_subs.py": {
+    "upstream": "sympy/core/tests/test_subs.py",
+    "sha256": "ec84c9143a6581605122691c1df8d17671ea68a8234f159be23e16a11cacbd1f"
+  },
+  "upstream_tests/core/test_symbol.py": {
+    "upstream": "sympy/core/tests/test_symbol.py",
+    "sha256": "cd884f5ac772429eff3622d5b61a68081d51c8ff6998970d95375337690c75f6"
+  },
+  "upstream_tests/core/test_sympify.py": {
+    "upstream": "sympy/core/tests/test_sympify.py",
+    "sha256": "cf3f2061a7091677fd11d2bf865f5cbac8a79229231d2b62ed8696c7f2cea4df"
+  },
+  "upstream_tests/matrices/test_decompositions.py": {
+    "upstream": "sympy/matrices/tests/test_decompositions.py",
+    "sha256": "2d39b72a35078744241a647c500d42c065b3a45bbca3ea9c978b2fd952818bc8"
+  },
+  "upstream_tests/matrices/test_determinant.py": {
+    "upstream": "sympy/matrices/tests/test_determinant.py",
+    "sha256": "1716cb61b88ed708f5d9861fb1b40fa0439c816a51195bb50b354a2f1e1ef284"
+  },
+  "upstream_tests/matrices/test_eigen.py": {
+    "upstream": "sympy/matrices/tests/test_eigen.py",
+    "sha256": "5e6f977bba860022e9ab03b1e56da60e3bded8ac897feabc3f2122e348cc8009"
+  },
+  "upstream_tests/matrices/test_immutable.py": {
+    "upstream": "sympy/matrices/tests/test_immutable.py",
+    "sha256": "252bba6251ad3cffb98a26a509e6ad08a6d9e1270b0d4ce143e4cc1a1b1a969f"
+  },
+  "upstream_tests/matrices/test_matrices.py": {
+    "upstream": "sympy/matrices/tests/test_matrices.py",
+    "sha256": "4971a5abb2afa483dc1ad9e9d53c9fac3697ccf28255980acd72706ce673bfb0"
+  },
+  "upstream_tests/matrices/test_matrixbase.py": {
+    "upstream": "sympy/matrices/tests/test_matrixbase.py",
+    "sha256": "3a9a72c6a5b169a54dd2aedf2b699e17106f845de2aee84d6aad244a24830624"
+  },
+  "upstream_tests/matrices/test_reductions.py": {
+    "upstream": "sympy/matrices/tests/test_reductions.py",
+    "sha256": "b4abff2ae7e955ceaac07f8c0f3f172e98154b8cfab279e535d7751020104973"
+  },
+  "upstream_tests/matrices/test_solvers.py": {
+    "upstream": "sympy/matrices/tests/test_solvers.py",
+    "sha256": "9d231d1a3f0c931c0e65e3d5d841e40d952a7907e101b7bc6a536a4bfe5af829"
+  },
+  "upstream_tests/matrices/test_subspaces.py": {
+    "upstream": "sympy/matrices/tests/test_subspaces.py",
+    "sha256": "a6863a93a9762d22fb3828b140d1b3adab8b64861bae30ee97b27ec84134d92f"
+  },
+  "upstream_tests/polys/test_constructor.py": {
+    "upstream": "sympy/polys/tests/test_constructor.py",
+    "sha256": "5352c18c0f3cd681b803ca0c5ea65ed2c678da9987ed8a51fd54898c1359cfec"
+  },
+  "upstream_tests/polys/test_densearith.py": {
+    "upstream": "sympy/polys/tests/test_densearith.py",
+    "sha256": "f7ca333074aa85b69ec5d538ca166605771fda9980b7a136fee99ca2df57b174"
+  },
+  "upstream_tests/polys/test_densebasic.py": {
+    "upstream": "sympy/polys/tests/test_densebasic.py",
+    "sha256": "15c8c07d99e0611412589fff06b04f21301462330d912fe93ad1b2b89bff06cd"
+  },
+  "upstream_tests/polys/test_euclidtools.py": {
+    "upstream": "sympy/polys/tests/test_euclidtools.py",
+    "sha256": "bc4ca3e3c7888e6ebe29142d4e135f23889cfd50cd07a97b8cca2ec49005f471"
+  },
+  "upstream_tests/polys/test_factortools.py": {
+    "upstream": "sympy/polys/tests/test_factortools.py",
+    "sha256": "2b9fd1fb4d4cb9cff8e573ada2593fb50b3013697ab46ae5389f7303f68d5581"
+  },
+  "upstream_tests/polys/test_fields.py": {
+    "upstream": "sympy/polys/tests/test_fields.py",
+    "sha256": "beb760dbbdf5f51dd9ae8fe2761415c487a898df4fea65378c7c97ec764a78c5"
+  },
+  "upstream_tests/polys/test_monomials.py": {
+    "upstream": "sympy/polys/tests/test_monomials.py",
+    "sha256": "61c301535a9eea0ec42688ed57cf5d7c9666757b175534a5cb6279705e920faa"
+  },
+  "upstream_tests/polys/test_multivariate_resultants.py": {
+    "upstream": "sympy/polys/tests/test_multivariate_resultants.py",
+    "sha256": "0c9bbc09c677c70c7c9e3a630de48eca1cb17aa6589a17dbedd912094fa597b6"
+  },
+  "upstream_tests/polys/test_polyroots.py": {
+    "upstream": "sympy/polys/tests/test_polyroots.py",
+    "sha256": "9b4ae78d732a5f9f577459fd5f8ad1b59263237f6f04df8c02df5ca50b33abe2"
+  },
+  "upstream_tests/polys/test_polytools.py": {
+    "upstream": "sympy/polys/tests/test_polytools.py",
+    "sha256": "b2a500cd71128971aa6a06d06bd3e4957473a02e8fea78397b3cda5efe74a9d1"
+  },
+  "upstream_tests/polys/test_rings.py": {
+    "upstream": "sympy/polys/tests/test_rings.py",
+    "sha256": "a8a0a7c02f8728f0419f97867331effbb1d50814c92ee5858194e83ace57d64d"
+  },
+  "upstream_tests/polys/test_sqfreetools.py": {
+    "upstream": "sympy/polys/tests/test_sqfreetools.py",
+    "sha256": "9bc8a9244dbc602f5e3abb15540ab176e0acc3888e5beb3f9f0efacb413cc14b"
+  },
+  "upstream_tests/series/test_gruntz.py": {
+    "upstream": "sympy/series/tests/test_gruntz.py",
+    "sha256": "a7d85337bdfd13c170f8c6814c7d19fc2f2894650e95063c7cba83bdc1ee7c7c"
+  },
+  "upstream_tests/series/test_limits.py": {
+    "upstream": "sympy/series/tests/test_limits.py",
+    "sha256": "d84d3e0ab732e49a3ef710cd409fd50164bda709be40688134ee2b6bc9685afc"
+  },
+  "upstream_tests/series/test_lseries.py": {
+    "upstream": "sympy/series/tests/test_lseries.py",
+    "sha256": "1a542f941943f70874d8f3c13facd4f37c2686eaef194153b82469e38078b88e"
+  },
+  "upstream_tests/series/test_nseries.py": {
+    "upstream": "sympy/series/tests/test_nseries.py",
+    "sha256": "bb387362cc1239ef4687f9d629e3baf6dbc63cc2ddfbdb6a9381c1617f09226e"
+  },
+  "upstream_tests/series/test_order.py": {
+    "upstream": "sympy/series/tests/test_order.py",
+    "sha256": "0460758f4be648c4bc946c1256604e73d6a923534cf36aae1701761e1af66c31"
+  },
+  "upstream_tests/series/test_residues.py": {
+    "upstream": "sympy/series/tests/test_residues.py",
+    "sha256": "a53f71ccfaad99f28649b2cb0318035592d34b2dd33b1c9fab7b614c9b3654bc"
+  },
+  "upstream_tests/series/test_series.py": {
+    "upstream": "sympy/series/tests/test_series.py",
+    "sha256": "60aa54855fc3dbe76ab2b29a225444311d8db241b44c1f86c5bdd2d31208773a"
+  },
+  "upstream_tests/simplify/test_powsimp.py": {
+    "upstream": "sympy/simplify/tests/test_powsimp.py",
+    "sha256": "086e47ff149bb7065a9232f32fe10483e4fd8f618e5329425396202ec6c79b60"
+  },
+  "upstream_tests/simplify/test_radsimp.py": {
+    "upstream": "sympy/simplify/tests/test_radsimp.py",
+    "sha256": "ec68c254a3ff9f24bcb37e8ec709b0e9388f458d1f1b76993fd45dde84a4b136"
+  },
+  "upstream_tests/simplify/test_ratsimp.py": {
+    "upstream": "sympy/simplify/tests/test_ratsimp.py",
+    "sha256": "6eff8aeb403b9b6a27f94f6ccf369e60eec7969d442b93f41ef0413b9f68c9ab"
+  },
+  "upstream_tests/simplify/test_simplify.py": {
+    "upstream": "sympy/simplify/tests/test_simplify.py",
+    "sha256": "c48edb8b8791ba999579a762eb290748665025b65d7fa13fc68f2a7633957e25"
+  },
+  "upstream_tests/simplify/test_sqrtdenest.py": {
+    "upstream": "sympy/simplify/tests/test_sqrtdenest.py",
+    "sha256": "e3346d0d0546a4a4510584809c4179a52334011fdf00cba638dbb639c6f7b6a8"
+  },
+  "upstream_tests/simplify/test_trigsimp.py": {
+    "upstream": "sympy/simplify/tests/test_trigsimp.py",
+    "sha256": "bc6e4f0d30cd3ae172a53ec7f4348c8c8a2594faa429d3615afe45063eaf1671"
+  },
+  "upstream_tests/solvers/test_inequalities.py": {
+    "upstream": "sympy/solvers/tests/test_inequalities.py",
+    "sha256": "c21837bc65c46317881cd412e3205e07d550a686169dfc393414b8c4b8aa0c9f"
+  },
+  "upstream_tests/solvers/test_polysys.py": {
+    "upstream": "sympy/solvers/tests/test_polysys.py",
+    "sha256": "3f5264efd080601f392fe3b729124aa6caafc15260aaa27fbb8e0d8a0196b1a0"
+  },
+  "upstream_tests/solvers/test_solvers.py": {
+    "upstream": "sympy/solvers/tests/test_solvers.py",
+    "sha256": "c13e9a436e7fdf54fb31c4fd14a6372e09c8c4ff1a6f5b9a863976ff1aa577da"
+  },
+  "upstream_tests/solvers/test_solveset.py": {
+    "upstream": "sympy/solvers/tests/test_solveset.py",
+    "sha256": "94e438846ec383acae0e016b88a225bd677312e99e8602f4f12aec8782700c76"
+  }
+}

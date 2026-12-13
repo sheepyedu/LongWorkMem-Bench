@@ -27,15 +27,20 @@ def grade(run, controls, entries, *, run_judge=True):
 
 
 def run(dest, controls, model, url, key):
+    from tasks.c7.native_cpu import ready, verified
+    if not ready(controls):
+        raise ValueError("Validate the C7 reference on the selected CPU before starting a session")
     profile = json.loads((controls/"profile.json").read_bytes())
     if profile.get("dockerScratch"):
         os.environ["RANK_DOCKER_SCRATCH"]=profile["dockerScratch"]
     os.environ.update(RANK_IMAGE=profile["images"]["runtime"],
                       RANK_PARTICIPANT_IMAGE=profile["images"]["participant"])
+    verified(controls)
     spec = importlib.util.spec_from_file_location("ranklab_live", LAB/"agent-run/live.py")
     live = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(live)
-    live.main(dest, model=model, url=url, key=key)
+    live.main(dest, model=model, url=url, key=key,
+              compact_window=int(os.environ["LWM_AUTO_COMPACT_WINDOW"]))
     manifest=json.loads((dest/"manifest.json").read_bytes())
     if manifest["status"]!="complete" or [s["stage"] for s in manifest["turns"]]!=list(range(1,6)):
         raise ValueError("RankLab requires all five frozen releases")

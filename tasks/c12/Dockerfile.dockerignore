@@ -1,0 +1,6 @@
+**
+!Dockerfile
+!host/
+host/**
+!host/egress_policy.py
+!host/proxy_addon.py

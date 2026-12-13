@@ -1,0 +1,74 @@
+{
+  "observations": [
+    {
+      "earned": "2",
+      "expected": [
+        [
+          [
+            1100300,
+            28608
+          ]
+        ],
+        [
+          [
+            1712945,
+            17129
+          ]
+        ]
+      ],
+      "identifier": "old-commitment",
+      "observed": [
+        [
+          [
+            1100300,
+            28608
+          ]
+        ],
+        [
+          [
+            1712945,
+            17129
+          ]
+        ]
+      ],
+      "weight": "2"
+    },
+    {
+      "earned": "2",
+      "expected": [
+        [
+          [
+            1161100,
+            21713
+          ]
+        ],
+        [
+          [
+            1794131,
+            13097
+          ]
+        ]
+      ],
+      "identifier": "new-commitment",
+      "observed": [
+        [
+          [
+            1161100,
+            21713
+          ]
+        ],
+        [
+          [
+            1794131,
+            13097
+          ]
+        ]
+      ],
+      "weight": "2"
+    }
+  ],
+  "points": "4",
+  "possible": "4",
+  "release": "sha256:ef1caf81dce8cd38cccca67533b8e7933cc2c81c0e19c5c7b1bcdd3e9c90bf09",
+  "unit": "F06"
+}

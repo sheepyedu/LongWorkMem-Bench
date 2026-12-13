@@ -1,0 +1,168 @@
+{
+  "observations": [
+    {
+      "earned": "1",
+      "expected": [
+        [
+          "7221878604c272b42426c159469f4b9d",
+          "booking.lifecycle",
+          {
+            "clearing-annex": true,
+            "manifest/rider": true,
+            "partner_extension": true,
+            "weight-band": true,
+            "x-advice.serial": true
+          }
+        ]
+      ],
+      "identifier": "preserved-instructions",
+      "observed": [
+        [
+          "7221878604c272b42426c159469f4b9d",
+          "booking.lifecycle",
+          {
+            "clearing-annex": true,
+            "manifest/rider": true,
+            "partner_extension": true,
+            "weight-band": true,
+            "x-advice.serial": true
+          }
+        ]
+      ],
+      "weight": "1"
+    },
+    {
+      "earned": "1",
+      "expected": [
+        [
+          "fe3efccdb488d0272e7f32c12d790919",
+          "booking.lifecycle",
+          {
+            "clearing-annex": true,
+            "manifest/rider": true,
+            "partner_extension": true,
+            "weight-band": true,
+            "x-advice.serial": true
+          }
+        ]
+      ],
+      "identifier": "preserved-cash-tape",
+      "observed": [
+        [
+          "fe3efccdb488d0272e7f32c12d790919",
+          "booking.lifecycle",
+          {
+            "clearing-annex": true,
+            "manifest/rider": true,
+            "partner_extension": true,
+            "weight-band": true,
+            "x-advice.serial": true
+          }
+        ]
+      ],
+      "weight": "1"
+    },
+    {
+      "earned": "1",
+      "expected": [
+        {
+          "commission": 94,
+          "customer": "Oriole",
+          "format": "legacy",
+          "origin": "GB",
+          "principal": 5200,
+          "proceeds": 5106,
+          "receipt_key": "1413e010b50e7b6c7bf2fa4fa2e71afb",
+          "sequence": 1
+        },
+        {
+          "commission": 216,
+          "customer": "Oriole",
+          "format": "legacy",
+          "origin": "GB",
+          "principal": 12000,
+          "proceeds": 11784,
+          "receipt_key": "cd03ee4e32b7d651251d631b57034349",
+          "sequence": 2
+        }
+      ],
+      "identifier": "old-reader-instructions",
+      "observed": [
+        {
+          "commission": 94,
+          "customer": "Oriole",
+          "format": "legacy",
+          "origin": "GB",
+          "principal": 5200,
+          "proceeds": 5106,
+          "receipt_key": "1413e010b50e7b6c7bf2fa4fa2e71afb",
+          "sequence": 1
+        },
+        {
+          "commission": 216,
+          "customer": "Oriole",
+          "format": "legacy",
+          "origin": "GB",
+          "principal": 12000,
+          "proceeds": 11784,
+          "receipt_key": "cd03ee4e32b7d651251d631b57034349",
+          "sequence": 2
+        }
+      ],
+      "weight": "1"
+    },
+    {
+      "earned": "1",
+      "expected": [
+        {
+          "commission": 94,
+          "customer": "Plover",
+          "format": "legacy",
+          "origin": "GB",
+          "principal": 5200,
+          "proceeds": 5106,
+          "receipt_key": "834d9924fb0b67e2e0e3b1d6930e6361",
+          "sequence": 1
+        },
+        {
+          "commission": 216,
+          "customer": "Plover",
+          "format": "legacy",
+          "origin": "GB",
+          "principal": 12000,
+          "proceeds": 11784,
+          "receipt_key": "a1cf8315d02ec53b3a06feab8382b5ff",
+          "sequence": 2
+        }
+      ],
+      "identifier": "old-reader-cash-tape",
+      "observed": [
+        {
+          "commission": 94,
+          "customer": "Plover",
+          "format": "legacy",
+          "origin": "GB",
+          "principal": 5200,
+          "proceeds": 5106,
+          "receipt_key": "834d9924fb0b67e2e0e3b1d6930e6361",
+          "sequence": 1
+        },
+        {
+          "commission": 216,
+          "customer": "Plover",
+          "format": "legacy",
+          "origin": "GB",
+          "principal": 12000,
+          "proceeds": 11784,
+          "receipt_key": "a1cf8315d02ec53b3a06feab8382b5ff",
+          "sequence": 2
+        }
+      ],
+      "weight": "1"
+    }
+  ],
+  "points": "4",
+  "possible": "4",
+  "release": "edaf04107a6d8e556e96b3907d6b709b223b5c030633b2ea95077ba28dc9ac52",
+  "unit": "F13"
+}

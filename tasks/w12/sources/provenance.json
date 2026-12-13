@@ -1,0 +1,58 @@
+{
+  "sources": [
+    {
+      "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2023_Jan_Jun.csv",
+      "sha256": "a0e14e9c07ab4cc1de3e384c7be890b0c61d9de3fe04ad3ae5ec739f1f35ec1b"
+    },
+    {
+      "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2023_Jul_Dec.csv",
+      "sha256": "c719fc1b513eec8982ce209b6e3173fc64b2d0d243f83d3bf0d8d1adf6222de2"
+    },
+    {
+      "url": "https://zenodo.org/api/records/4624805/files/PJM.csv/content",
+      "sha256": "8596cff7a87cf47f9ee2215bd2af9fc8d6950d57339de9e06c87bad2efd407c6"
+    },
+    {
+      "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2023/72530094846.csv",
+      "sha256": "8e3c175a879f9355a663ae3f5496762b5c19edee2f71e7300b8b9a0024e8b0af"
+    }
+  ],
+  "pjm_internal_comparison_year": 2017,
+  "calendar_hours": 8760,
+  "interpolated_or_edge_filled": {
+    "North": {
+      "load": 5,
+      "generation": 5,
+      "interchange": 5,
+      "gas": 5,
+      "solar": 5,
+      "wind": 5
+    },
+    "Metro": {
+      "load": 6,
+      "generation": 6,
+      "interchange": 30,
+      "gas": 6,
+      "solar": 6,
+      "wind": 6
+    },
+    "Coastal": {
+      "load": 8,
+      "generation": 8,
+      "interchange": 104,
+      "gas": 31,
+      "solar": 8,
+      "wind": 8
+    },
+    "West": {
+      "load": 6,
+      "generation": 6,
+      "interchange": 12,
+      "gas": 6,
+      "solar": 6,
+      "wind": 6
+    },
+    "temperature_hours": 0
+  },
+  "csv_sha256": "923eee7be6d9ccc55588550e91282fe731894be319d909abbe53efb10c46cda0"
+}
