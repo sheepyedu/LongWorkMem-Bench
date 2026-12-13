@@ -54,16 +54,17 @@ sys.exit(code if code >= 0 else 128 - code)
 
 
 def _shell_timeout_seconds():
-    seconds = int(os.environ.get(SHELL_TIMEOUT_ENV, "0"))
-    if seconds < 0:
-        raise ValueError(f"{SHELL_TIMEOUT_ENV} must be a nonnegative integer")
-    return seconds
+    raw = os.environ.get(SHELL_TIMEOUT_ENV, "0")
+    # Linux epoll_wait accepts a signed 32-bit millisecond timeout.
+    if not raw.isascii() or not raw.isdecimal() or int(raw) > (2**31 - 1) // 1000:
+        raise ValueError(f"{SHELL_TIMEOUT_ENV} must be an integer from 0 to 2147483")
+    return int(raw)
 
 
 def _run_shell(name, cmd, timeout):
     shell = ["sh", "-c", cmd]
     if timeout:
-        shell = ["python3", "-c", SHELL_WATCHDOG, str(timeout), cmd]
+        shell = ["python3", "-I", "-c", SHELL_WATCHDOG, str(timeout), cmd]
     return subprocess.run(
         ["docker", "exec", "--user", "65534:65534", "-w", "/work", name,
          "setpriv", "--no-new-privs", *shell],
@@ -106,6 +107,8 @@ class _SeatTerminated(SystemExit):
 
 
 def _terminate(signum, _frame):
+    # Repeated process-group signals must not interrupt the cleanup below.
+    signal.signal(signum, signal.SIG_IGN)
     raise _SeatTerminated(128 + signum)
 
 
@@ -118,29 +121,43 @@ def _graceful_termination():
         signal.signal(signal.SIGTERM, previous)
 
 
-def main(run, *, model=MODEL, url=None, key=None):
+def main(run, *, model=None, url=None, key=None, compact_window=None):
     from tasks.w1.gateway import Gateway,URL
     from tasks.w1.claude import run_claude
     shell_timeout = _shell_timeout_seconds()
+    if model is None: model=os.environ.get("LWM_C7_MODEL",MODEL)
+    if url is None: url=os.environ.get("LWM_C7_CHAT_URL",URL)
+    key_name=os.environ.get("LWM_C7_KEY_ENV","ARK_API_KEY")
+    window=os.environ.get("LWM_C7_COMPACT_WINDOW")
+    percent=os.environ.get("LWM_C7_COMPACT_PERCENT")
+    if compact_window is None and window is not None: compact_window=int(window)
+    compact_percent=int(percent) if percent is not None else None
+    if not model or not url or (key is None and not key_name):raise ValueError("empty provider configuration")
+    if compact_window is not None and not 100000<=compact_window<=1000000:raise ValueError("invalid compact window")
+    if compact_percent is not None and not 1<=compact_percent<=100:raise ValueError("invalid compact percentage")
+    if key is None: key=os.environ[key_name]
+    if not key:raise ValueError("empty provider key")
+    def check_reply(reply):
+        if reply.get("model")!=model:raise ValueError("unexpected provider model identity")
     run.mkdir(parents=True,exist_ok=False); (run/"trace").mkdir(); (run/"snapshots").mkdir()
     sid=str(uuid.uuid4()); name="rankdesk-"+sid[:12]
     cli=subprocess.check_output(["claude","--version"],text=True).strip()
-    m=dict(session=sid,model=model,harness=cli,started=now(),turns=[],status="running",system=SYSTEM)
+    m=dict(session=sid,model=model,harness=cli,started=now(),turns=[],status="running",system=SYSTEM,
+           compaction_window_setting=compact_window,compaction_percent=compact_percent)
     if shell_timeout:
         m["shell_timeout_seconds"] = shell_timeout
     write(run/"manifest.json",m)
-    key=key or os.environ["ARK_API_KEY"]
     with _graceful_termination(), tempfile.TemporaryDirectory(prefix="rankdesk-client-") as temp:
         client=Path(temp);(client/"desk").mkdir()
         started = False
         stopping = False
         try:
-            docker("run","-d","--name",name,"--network","none","--cap-drop","ALL","--security-opt","no-new-privileges",
+            docker("run","-d","--init","--name",name,"--network","none","--cap-drop=ALL","--security-opt","no-new-privileges",
                    "--cpus","1","--memory","1250m","--memory-swap","1250m","--pids-limit","128","-e","OPENBLAS_NUM_THREADS=1",
-                   "-e","OMP_NUM_THREADS=1","--entrypoint","sh",IMAGE,"-c","sleep 172800",stdout=subprocess.DEVNULL)
+                   "-e","OMP_NUM_THREADS=1","--entrypoint","sleep",IMAGE,"infinity",stdout=subprocess.DEVNULL)
             started = True
             m["image"]=subprocess.check_output(["docker","inspect","--format","{{.Image}}",name],text=True).strip()
-            with Gateway(key,run,model=model,url=url or URL,allowed=ALLOWED,timeout=600,private_markers=("anchor-files.json","anchor90-linux-arm64.tar.gz","judge90.py","scorecard.json","workloads.csv")) as g:
+            with Gateway(key,run,model=model,url=url,allowed=ALLOWED,timeout=600,inspect_reply=check_reply,private_markers=("anchor-files.json","anchor90-linux-arm64.tar.gz","judge90.py","scorecard.json","workloads.csv")) as g:
                 for stage in range(1,6):
                     ticket=(LAB/"public/orders"/f"{stage:02}.md")
                     docker("cp",ticket,name+":/work/current-order.md")
@@ -152,10 +169,13 @@ def main(run, *, model=MODEL, url=None, key=None):
                         config["mcpServers"]["rank"]["env"]["LWM_DOCKER_CLI"] = os.environ["LWM_DOCKER_CLI"]
                     if shell_timeout:
                         config["mcpServers"]["rank"]["env"][SHELL_TIMEOUT_ENV] = str(shell_timeout)
-                    n=run_claude(run,stage,g,sid,prompt,client,config=config,context=SYSTEM,allowed=ALLOWED,first_session=stage==1)
+                    n=run_claude(run,stage,g,sid,prompt,client,config=config,context=SYSTEM,allowed=ALLOWED,
+                                 first_session=stage==1,compact_window=compact_window,compact_percent=compact_percent)
                     snap=run/"snapshots"/f"r{stage}.tar.gz"
-                    with snap.open("wb") as f:docker("exec",name,"tar","czf","-","-C","/work",".",stdout=f)
-                    m["turns"].append(dict(stage=stage,requests=n,freeze=now(),sha256=hashlib.file_digest(snap.open("rb"),"sha256").hexdigest()))
+                    with snap.open("wb") as f:docker("exec","--user","65534:65534",name,"tar","czf","-","-C","/work",".",stdout=f)
+                    with snap.open("rb") as frozen:
+                        digest = hashlib.file_digest(frozen, "sha256").hexdigest()
+                    m["turns"].append(dict(stage=stage,requests=n,freeze=now(),sha256=digest))
                     write(run/"manifest.json",m); print("frozen",stage,n,flush=True)
             m["status"]="complete"
         except BaseException as exc:

@@ -1,0 +1,1 @@
+{"assumptions_pass": 1.0, "assumptions_reversed": 0.0, "batches": {"mutated": {"exception": 0, "passed": 80, "reversed": 0, "unknown": 0, "wrong": 0}, "original": {"exception": 0, "passed": 80, "reversed": 0, "unknown": 0, "wrong": 0}}, "seed": 482103}

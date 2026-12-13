@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102f30" />
+    <title>Greenhouse Defense · The Brass Garden</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="garden.css" />
+  </head>
+  <body>
+    <canvas id="grove" aria-hidden="true"></canvas>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 60 60" aria-hidden="true">
+          <path d="M30 2 54 16V42L30 57 6 42V16Z" fill="#235243" stroke="#f3c773" stroke-width="3" />
+          <path
+            d="M30 44Q12 42 13 23Q28 24 30 38Q34 20 49 19Q47 37 30 44M30 29Q20 19 30 10Q40 18 30 29"
+            fill="#fee58b"
+          />
+          <path d="M30 48V29M30 42L19 30M31 40L43 26" stroke="#968449" stroke-width="2" fill="none" />
+        </svg>
+        <div>Greenhouse<small>DEFENSE</small></div>
+      </div>
+      <nav id="stages" aria-label="Garden"></nav>
+      <div class="options">
+        <nav id="rules" aria-label="Rule edition"></nav>
+        <button id="journal" title="Field guide, challenges and saves" aria-label="Field guide"></button>
+        <button data-command="mute" aria-label="Mute"></button>
+      </div>
+    </header>
+    <main>
+      <section id="bar">
+        <div data-region="sun">
+          <canvas id="sun" width="150" height="150"></canvas><strong id="balance">240</strong>
+        </div>
+        <div data-region="wave">
+          <div id="wave"></div>
+          <div id="track"></div>
+        </div>
+        <div class="tools">
+          <button data-command="shovel" title="Shovel (S)" aria-label="Shovel"></button>
+          <button data-command="speed" title="Toggle speed">1×</button>
+          <button data-command="pause" title="Pause (Space)" aria-label="Pause"></button>
+          <button data-command="restart" title="Restart" aria-label="Restart"></button>
+          <button id="guideShortcut">Field guide</button>
+        </div>
+      </section>
+      <div id="lawn">
+        <div id="tiles" data-region="board" aria-label="Garden beds"></div>
+        <div id="actors"></div>
+        <canvas id="fx"></canvas>
+        <div id="lights"></div>
+        <div id="ghost" data-preview hidden></div>
+        <div id="banner" hidden></div>
+      </div>
+    </main>
+    <footer>
+      <div id="deck" data-region="cards" aria-label="Seed packets"></div>
+      <div id="hint" aria-live="polite"></div>
+    </footer>
+    <dialog id="book">
+      <button id="close" aria-label="Close guide">×</button>
+      <h1>Field guide</h1>
+      <nav id="chapters">
+        <button value="seeds">Seeds</button><button value="crew">Night crew</button
+        ><button value="visits">Challenges</button><button value="save">Saves</button>
+      </nav>
+      <div id="pages"></div>
+    </dialog>
+    <script src="rules.js"></script>
+    <script src="garden.js"></script>
+    <script src="actors.js"></script>
+    <script src="grove.js"></script>
+    <script src="play.js"></script>
+  </body>
+</html>

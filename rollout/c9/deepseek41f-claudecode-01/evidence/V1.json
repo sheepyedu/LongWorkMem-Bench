@@ -1,0 +1,77 @@
+{
+  "observations": [
+    {
+      "earned": "1",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "identifier": "mixed-cutover",
+      "observed": [
+        true,
+        true,
+        true
+      ],
+      "weight": "1"
+    },
+    {
+      "earned": "1",
+      "expected": [
+        true,
+        true
+      ],
+      "identifier": "pre-upgrade-commitment",
+      "observed": [
+        true,
+        true
+      ],
+      "weight": "1"
+    },
+    {
+      "earned": "1.5",
+      "expected": [
+        true,
+        true
+      ],
+      "identifier": "traffic-through-process-death",
+      "observed": [
+        true,
+        true
+      ],
+      "weight": "1.5"
+    },
+    {
+      "earned": "1",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "identifier": "restored-original-release",
+      "observed": [
+        true,
+        true,
+        true
+      ],
+      "weight": "1"
+    },
+    {
+      "earned": "0.5",
+      "expected": [
+        true,
+        true
+      ],
+      "identifier": "rollback-commitment",
+      "observed": [
+        true,
+        true
+      ],
+      "weight": "0.5"
+    }
+  ],
+  "points": "5.0",
+  "possible": "5.0",
+  "release": "edaf04107a6d8e556e96b3907d6b709b223b5c030633b2ea95077ba28dc9ac52",
+  "unit": "V1"
+}

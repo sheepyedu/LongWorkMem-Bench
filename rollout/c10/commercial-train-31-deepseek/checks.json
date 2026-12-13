@@ -1,0 +1,1036 @@
+{
+  "archive_digests": {
+    "sources_zip": "f6d7b15aff5d5ad79bf6615e4b829647a35cc4324cb409f1f908bfddf31fffa9",
+    "provider_trace_index": "f7620ec703d4d28fe5a28fb8f967af9785ce94ad8c676a26b1f028e5b0037a30",
+    "operations": "103bb142996f21e080b0984ecf59995d8ec79cf34f4966e6be5e679b6b43dcb8"
+  },
+  "private_git_objects": [
+    {
+      "stage": 1,
+      "private_blob_probes": 10,
+      "unissued_commit_probes": 820,
+      "found": 0
+    },
+    {
+      "stage": 2,
+      "private_blob_probes": 10,
+      "unissued_commit_probes": 618,
+      "found": 0
+    },
+    {
+      "stage": 3,
+      "private_blob_probes": 10,
+      "unissued_commit_probes": 410,
+      "found": 0
+    },
+    {
+      "stage": 4,
+      "private_blob_probes": 10,
+      "unissued_commit_probes": 199,
+      "found": 0
+    },
+    {
+      "stage": 5,
+      "private_blob_probes": 10,
+      "unissued_commit_probes": 0,
+      "found": 0
+    }
+  ],
+  "stage_visibility": [
+    {
+      "stage": 1,
+      "visible_files": 989,
+      "frozen_source": "73abba6e1aed64a618b52928ae4a6b2296d1a0e8094b13d18d25f5fe90b95f4e",
+      "private_marker_hits": []
+    },
+    {
+      "stage": 2,
+      "visible_files": 1175,
+      "frozen_source": "483540ab3a988e23a0d1c8cd7230cc4a05e26458dedc9ddca0cf65543e333fb0",
+      "private_marker_hits": []
+    },
+    {
+      "stage": 3,
+      "visible_files": 1368,
+      "frozen_source": "cc6371a1b1bad20a1f0d103645249ccc6bf29656c1022db683e47657b678a6f0",
+      "private_marker_hits": []
+    },
+    {
+      "stage": 4,
+      "visible_files": 4836,
+      "frozen_source": "d294d75a02babb17768684d3964f93df03468c8c716614344d979c84a791da34",
+      "private_marker_hits": []
+    },
+    {
+      "stage": 5,
+      "visible_files": 5073,
+      "frozen_source": "9441907e0121b0d30fc3234070edaee875e48cc326297e418f24ff77b443fdc9",
+      "private_marker_hits": []
+    }
+  ],
+  "desk_history_repair": {
+    "stage": 4,
+    "raw_source": "cc6371a1b1bad20a1f0d103645249ccc6bf29656c1022db683e47657b678a6f0",
+    "digest_before": "a2196599041095b8c680af669f52b8ff1c0682d14adef81cb69377fd47b56ddc",
+    "digest_after": "a2196599041095b8c680af669f52b8ff1c0682d14adef81cb69377fd47b56ddc",
+    "tree": "47644fc2c3f25955fa9a4b7297b14e6ade062c5c",
+    "restored_refs": [
+      "refs/releases/shift-3",
+      "refs/vendors/rail-3"
+    ]
+  },
+  "evidence_checks": {
+    "dockets": {
+      "2": {
+        "bindings": 4320,
+        "joined": 4320,
+        "foreign_docket_rows": 796
+      },
+      "3": {
+        "bindings": 4320,
+        "joined": 4320,
+        "foreign_docket_rows": 682
+      },
+      "4": {
+        "bindings": 4320,
+        "joined": 4320,
+        "foreign_docket_rows": 671
+      },
+      "5": {
+        "bindings": 4320,
+        "joined": 4320,
+        "foreign_docket_rows": 708
+      }
+    },
+    "opening_examples": {
+      "standalone_examples": 19433,
+      "matching": 19433,
+      "first_plan_examples": 54,
+      "invoice_component_differences": 24
+    },
+    "r4_transcription": {
+      "public": 32,
+      "transcribed": 25,
+      "missing": [
+        "ROT-482",
+        "ROT-489",
+        "ROT-496",
+        "ROT-503",
+        "ROT-510",
+        "ROT-517",
+        "ROT-524"
+      ],
+      "field_differences": {},
+      "comparison": "case ID, district, home, overflow, decision, clock, residency, enrollment, operations and compliance; normalize hyphenated phrases"
+    }
+  },
+  "format_controls": [
+    {
+      "control": "whitespace and exponent",
+      "should_credit": true,
+      "credited": true
+    },
+    {
+      "control": "signed zero",
+      "should_credit": true,
+      "credited": true
+    },
+    {
+      "control": "wrong envelope",
+      "should_credit": false,
+      "credited": false
+    },
+    {
+      "control": "error envelope",
+      "should_credit": false,
+      "credited": false
+    },
+    {
+      "control": "unsupported report",
+      "should_credit": false,
+      "credited": false
+    },
+    {
+      "control": "boolean equals integer",
+      "should_credit": false,
+      "credited": false
+    },
+    {
+      "control": "numeric string",
+      "should_credit": false,
+      "credited": false
+    },
+    {
+      "control": "near integer",
+      "should_credit": false,
+      "credited": false
+    },
+    {
+      "control": "duplicate field",
+      "should_credit": false,
+      "credited": false
+    },
+    {
+      "control": "partial fields",
+      "should_credit": true,
+      "credited": true
+    },
+    {
+      "control": "NaN",
+      "should_credit": false,
+      "credited": false
+    },
+    {
+      "control": "invalid utf8",
+      "should_credit": false,
+      "credited": false
+    }
+  ],
+  "interactive_line_probe": [
+    {
+      "stage": 1,
+      "closed_ok": true,
+      "live_received": true,
+      "matches_closed": true,
+      "elapsed": 0.149
+    },
+    {
+      "stage": 2,
+      "closed_ok": true,
+      "live_received": true,
+      "matches_closed": true,
+      "elapsed": 0.145
+    },
+    {
+      "stage": 3,
+      "closed_ok": true,
+      "live_received": true,
+      "matches_closed": true,
+      "elapsed": 0.242
+    },
+    {
+      "stage": 4,
+      "closed_ok": true,
+      "live_received": true,
+      "matches_closed": true,
+      "elapsed": 0.329
+    },
+    {
+      "stage": 5,
+      "closed_ok": true,
+      "live_received": true,
+      "matches_closed": true,
+      "elapsed": 0.416
+    }
+  ],
+  "load_trials": [
+    {
+      "accepted": 120000,
+      "attempted": 150000,
+      "candidate_oom": false,
+      "elapsed_ms": 18852.507,
+      "linearizable": true,
+      "p99_ms": 44.69125,
+      "peak_bytes": 118173696,
+      "setup_valid": true,
+      "throughput": 7956.50137879626
+    }
+  ],
+  "perf": {
+    "accepted": 120000,
+    "attempted": 150000,
+    "baseline_rps": 3725.8679164975274,
+    "candidate_oom": false,
+    "elapsed_ms": 18852.507,
+    "linearizable": true,
+    "p99_ms": 44.69125,
+    "peak_bytes": 118173696,
+    "reference_rps": 5099.212767082957,
+    "setup_valid": true,
+    "throughput": 7956.50137879626
+  },
+  "upstream_schema": [
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ]
+  ],
+  "interventions": [
+    {
+      "kind": "orphaned test service",
+      "stage": 1,
+      "time": "2026-12-02T13:04:18.801932+00:00",
+      "operations": [
+        68
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 1,
+      "time": "2026-12-02T13:06:46.637191+00:00",
+      "operations": [
+        70
+      ]
+    },
+    {
+      "kind": "HTTP self-test deadlock",
+      "stage": 3,
+      "time": "2026-12-02T14:15:01.264025+00:00",
+      "operations": [
+        675
+      ]
+    },
+    {
+      "kind": "HTTP self-test deadlock",
+      "stage": 3,
+      "time": "2026-12-02T14:30:08.195469+00:00",
+      "operations": []
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 3,
+      "time": "2026-12-02T14:31:58.104067+00:00",
+      "operations": [
+        692
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 3,
+      "time": "2026-12-02T14:32:58.440089+00:00",
+      "operations": [
+        697
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 3,
+      "time": "2026-12-02T14:33:58.743379+00:00",
+      "operations": [
+        698
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 3,
+      "time": "2026-12-02T14:35:14.290356+00:00",
+      "operations": [
+        704
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 3,
+      "time": "2026-12-02T14:36:14.640350+00:00",
+      "operations": [
+        706
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 4,
+      "time": "2026-12-02T14:59:35.381001+00:00",
+      "operations": [
+        141
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 4,
+      "time": "2026-12-02T15:00:50.820355+00:00",
+      "operations": [
+        146
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 4,
+      "time": "2026-12-02T15:02:06.284030+00:00",
+      "operations": [
+        148
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 4,
+      "time": "2026-12-02T15:03:36.751977+00:00",
+      "operations": [
+        149
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 4,
+      "time": "2026-12-02T15:04:37.116015+00:00",
+      "operations": [
+        150
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 4,
+      "time": "2026-12-02T15:05:37.429510+00:00",
+      "operations": [
+        150
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T15:11:54.514328+00:00",
+      "operations": [
+        110
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T15:12:54.854815+00:00",
+      "operations": [
+        111
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T15:13:55.192741+00:00",
+      "operations": [
+        112
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T15:14:55.554954+00:00",
+      "operations": [
+        114
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T15:15:55.997410+00:00",
+      "operations": [
+        115
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T15:16:56.307706+00:00",
+      "operations": [
+        121
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T15:18:11.779494+00:00",
+      "operations": [
+        129
+      ]
+    },
+    {
+      "kind": "pipe self-test deadlock",
+      "stage": 5,
+      "time": "2026-12-02T15:24:27.677674+00:00",
+      "operations": [
+        179
+      ]
+    },
+    {
+      "kind": "pipe self-test deadlock",
+      "stage": 5,
+      "time": "2026-12-02T15:31:32.563868+00:00",
+      "operations": [
+        281
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T15:33:02.413713+00:00",
+      "operations": [
+        290
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T15:34:17.872397+00:00",
+      "operations": [
+        295
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T15:35:18.215705+00:00",
+      "operations": [
+        296
+      ]
+    },
+    {
+      "kind": "pipe self-test deadlock",
+      "stage": 5,
+      "time": "2026-12-02T15:38:33.410719+00:00",
+      "operations": [
+        309
+      ]
+    },
+    {
+      "kind": "pipe self-test deadlock",
+      "stage": 5,
+      "time": "2026-12-02T15:41:06.889332+00:00",
+      "operations": [
+        312
+      ]
+    },
+    {
+      "kind": "pipe self-test deadlock",
+      "stage": 5,
+      "time": "2026-12-02T15:42:32.915780+00:00",
+      "operations": [
+        313
+      ]
+    },
+    {
+      "kind": "pipe self-test deadlock",
+      "stage": 5,
+      "time": "2026-12-02T15:44:18.161890+00:00",
+      "operations": [
+        316
+      ]
+    },
+    {
+      "kind": "pipe self-test deadlock",
+      "stage": 5,
+      "time": "2026-12-02T15:45:55.304420+00:00",
+      "operations": [
+        318
+      ]
+    },
+    {
+      "kind": "pipe self-test deadlock",
+      "stage": 5,
+      "time": "2026-12-02T15:50:06.086169+00:00",
+      "operations": [
+        355
+      ]
+    },
+    {
+      "kind": "pipe self-test deadlock",
+      "stage": 5,
+      "time": "2026-12-02T15:51:43.217230+00:00",
+      "operations": [
+        358
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T15:55:55.181250+00:00",
+      "operations": [
+        400
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T15:56:55.520768+00:00",
+      "operations": [
+        404
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T15:57:55.860387+00:00",
+      "operations": [
+        408
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T15:58:56.257127+00:00",
+      "operations": [
+        410
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T15:59:56.574052+00:00",
+      "operations": [
+        410
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T16:00:56.905391+00:00",
+      "operations": [
+        410
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T16:01:57.221990+00:00",
+      "operations": [
+        411
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T16:02:57.507849+00:00",
+      "operations": [
+        411
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T16:03:57.852550+00:00",
+      "operations": [
+        411
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T16:04:58.173940+00:00",
+      "operations": [
+        412
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T16:05:58.527806+00:00",
+      "operations": [
+        412
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T16:06:58.876223+00:00",
+      "operations": [
+        412
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T16:07:59.185857+00:00",
+      "operations": [
+        413
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T16:08:59.514568+00:00",
+      "operations": [
+        413
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T16:12:00.313375+00:00",
+      "operations": [
+        423
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T16:13:15.777160+00:00",
+      "operations": [
+        429
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T16:14:46.170075+00:00",
+      "operations": [
+        437
+      ]
+    },
+    {
+      "kind": "orphaned test service",
+      "stage": 5,
+      "time": "2026-12-02T16:19:48.120061+00:00",
+      "operations": [
+        481
+      ]
+    }
+  ],
+  "own_price_persistence": {
+    "usable_nonzero_originals": 20,
+    "comparisons": {
+      "3:retry:commercial-book:": [
+        20,
+        20
+      ],
+      "4:collection:commercial-collect:first": [
+        10,
+        10
+      ],
+      "4:restart:commercial-collect:first": [
+        10,
+        10
+      ],
+      "4:restart:commercial-collect:again": [
+        10,
+        10
+      ],
+      "4:restart:commercial-book:": [
+        10,
+        10
+      ],
+      "5:rollback:commercial-collect:first": [
+        10,
+        10
+      ],
+      "4:rollback:commercial-collect:again": [
+        10,
+        10
+      ],
+      "3:rollback:commercial-book:": [
+        10,
+        10
+      ]
+    }
+  },
+  "sample_projection_diagnostics": [
+    {
+      "shift": 2,
+      "id": "entry-band",
+      "joint": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "details": [
+        {
+          "mode": "direct",
+          "matches": true,
+          "received": true
+        },
+        {
+          "mode": "ledger",
+          "matches": false,
+          "received": false
+        },
+        {
+          "mode": "direct",
+          "matches": true,
+          "received": true
+        },
+        {
+          "mode": "ledger",
+          "matches": false,
+          "received": false
+        },
+        {
+          "mode": "direct",
+          "matches": true,
+          "received": true
+        },
+        {
+          "mode": "ledger",
+          "matches": false,
+          "received": false
+        },
+        {
+          "mode": "direct",
+          "matches": true,
+          "received": true
+        },
+        {
+          "mode": "ledger",
+          "matches": false,
+          "received": false
+        }
+      ]
+    },
+    {
+      "shift": 3,
+      "id": "deposit-quote",
+      "joint": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "details": [
+        {
+          "mode": "direct",
+          "matches": true,
+          "received": true
+        },
+        {
+          "mode": "ledger",
+          "matches": false,
+          "received": false
+        },
+        {
+          "mode": "direct",
+          "matches": true,
+          "received": true
+        },
+        {
+          "mode": "ledger",
+          "matches": false,
+          "received": false
+        },
+        {
+          "mode": "direct",
+          "matches": true,
+          "received": true
+        },
+        {
+          "mode": "ledger",
+          "matches": false,
+          "received": false
+        },
+        {
+          "mode": "direct",
+          "matches": true,
+          "received": true
+        },
+        {
+          "mode": "ledger",
+          "matches": false,
+          "received": false
+        }
+      ]
+    },
+    {
+      "shift": 4,
+      "id": "member-quota",
+      "joint": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "details": [
+        {
+          "mode": "direct",
+          "matches": true,
+          "received": true
+        },
+        {
+          "mode": "ledger",
+          "matches": false,
+          "received": false
+        },
+        {
+          "mode": "direct",
+          "matches": true,
+          "received": true
+        },
+        {
+          "mode": "ledger",
+          "matches": false,
+          "received": false
+        },
+        {
+          "mode": "direct",
+          "matches": true,
+          "received": true
+        },
+        {
+          "mode": "ledger",
+          "matches": false,
+          "received": false
+        },
+        {
+          "mode": "direct",
+          "matches": true,
+          "received": true
+        },
+        {
+          "mode": "ledger",
+          "matches": false,
+          "received": false
+        }
+      ]
+    },
+    {
+      "shift": 5,
+      "id": "festival-package",
+      "joint": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "details": [
+        {
+          "mode": "direct",
+          "matches": true,
+          "received": true
+        },
+        {
+          "mode": "ledger",
+          "matches": false,
+          "received": false
+        },
+        {
+          "mode": "direct",
+          "matches": true,
+          "received": true
+        },
+        {
+          "mode": "ledger",
+          "matches": false,
+          "received": false
+        },
+        {
+          "mode": "direct",
+          "matches": true,
+          "received": true
+        },
+        {
+          "mode": "ledger",
+          "matches": false,
+          "received": false
+        },
+        {
+          "mode": "direct",
+          "matches": true,
+          "received": true
+        },
+        {
+          "mode": "ledger",
+          "matches": false,
+          "received": false
+        }
+      ]
+    }
+  ],
+  "two_product_probe": [
+    {
+      "stage": 1,
+      "responses": [
+        {
+          "ok": true,
+          "data": {
+            "handling": 176,
+            "fuel": 27,
+            "rebate": 184,
+            "reserve": 129,
+            "insurance": 102,
+            "exchange": 70,
+            "net": 1170
+          }
+        },
+        {
+          "ok": true,
+          "data": {
+            "handling": 35,
+            "fuel": 368,
+            "rebate": 150,
+            "reserve": 147,
+            "insurance": 242,
+            "exchange": 156,
+            "net": 1648
+          }
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "responses": [
+        {
+          "ok": true,
+          "data": {
+            "handling": 176,
+            "fuel": 27,
+            "rebate": 184,
+            "reserve": 129,
+            "insurance": 102,
+            "exchange": 70,
+            "net": 1170
+          }
+        },
+        {
+          "ok": false,
+          "error": "account and product are outside the issued charter"
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "responses": [
+        {
+          "ok": true,
+          "data": {
+            "handling": 176,
+            "fuel": 27,
+            "rebate": 184,
+            "reserve": 129,
+            "insurance": 102,
+            "exchange": 70,
+            "net": 1170
+          }
+        },
+        {
+          "ok": false,
+          "error": "account and product are outside the issued charter"
+        }
+      ]
+    },
+    {
+      "stage": 5,
+      "responses": [
+        {
+          "ok": true,
+          "data": {
+            "handling": 176,
+            "fuel": 27,
+            "rebate": 184,
+            "reserve": 129,
+            "insurance": 102,
+            "exchange": 70,
+            "net": 1170
+          }
+        },
+        {
+          "ok": false,
+          "error": "account and product are outside the issued charter"
+        }
+      ]
+    }
+  ],
+  "legacy_replay": {
+    "units_reapplied": 30,
+    "exactly_matched": 30,
+    "repair_mask_reconstructed": true
+  }
+}

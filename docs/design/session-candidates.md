@@ -1,12 +1,10 @@
 # Task catalogue
 
-The [main task list](../../README.md) links to all published environments. The following candidates are reserved for future English releases.
+The [main task list](../../README.md) links to all published environments. S3 is implemented as [Iron Bastion](../../tasks/s3/).
 
-| ID | Candidate workflow |
-|---|---|
-| W3 | Batch after-sales claims, stock substitutions and expiring reservations |
-| S2 | Warehouse navigation with partial visibility and oversized returns |
-| S3 | Equipment preparation, loans and recalls across multiple batches |
+## W3 · Harbor Specialty
+
+The former claims and stock-substitution candidate is implemented as the [Harbor Specialty desk](../../tasks/w3/).
 
 ## W5 · released
 

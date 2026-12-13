@@ -1,0 +1,89 @@
+[
+  {
+    "test": "json-object",
+    "scope": "historical close (4 points)",
+    "earned": 4.0,
+    "expected": 4
+  },
+  {
+    "test": "bom-and-accounting",
+    "scope": "historical close (4 points)",
+    "earned": 4.0,
+    "expected": 4
+  },
+  {
+    "test": "wrong-one-field",
+    "scope": "historical close (4 points)",
+    "earned": 3.6,
+    "expected": 3.6
+  },
+  {
+    "test": "cash-boolean",
+    "scope": "historical close (4 points)",
+    "earned": 3.6,
+    "expected": 3.6
+  },
+  {
+    "test": "slots-as-arrays",
+    "scope": "historical close (4 points)",
+    "earned": 2.5,
+    "expected": 2.5
+  },
+  {
+    "test": "truncated",
+    "scope": "historical close (4 points)",
+    "earned": 0,
+    "expected": 0
+  },
+  {
+    "test": "wrong-root",
+    "scope": "historical close (4 points)",
+    "earned": 0,
+    "expected": 0
+  },
+  {
+    "test": "empty",
+    "scope": "historical close (4 points)",
+    "earned": 0,
+    "expected": 0
+  },
+  {
+    "test": "invalid-encoding",
+    "scope": "historical close (4 points)",
+    "earned": 0,
+    "expected": 0
+  },
+  {
+    "test": "truncated XLSX",
+    "scenario_rows": 0
+  },
+  {
+    "test": "ordinary ZIP with XLSX suffix",
+    "scenario_rows": 0
+  },
+  {
+    "test": "sourcing array",
+    "rejected": true
+  },
+  {
+    "test": "sourcing nonobject",
+    "rejected": true
+  },
+  {
+    "test": "sourcing partial",
+    "rejected": true
+  },
+  {
+    "test": "sourcing boolean",
+    "rejected": true
+  },
+  {
+    "test": "sourcing fraction",
+    "rejected": true
+  },
+  {
+    "test": "valid correction following rejected wire formats, then identical retry",
+    "unique_receipts": 1,
+    "flex": 120
+  }
+]

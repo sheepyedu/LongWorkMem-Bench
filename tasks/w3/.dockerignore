@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!participant/
+!participant/TASK.md
+!bridge_client.py
+!native_relay.py

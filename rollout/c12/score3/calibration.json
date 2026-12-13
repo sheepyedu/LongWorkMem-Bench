@@ -1,0 +1,2434 @@
+{
+  "controls": {
+    "L0": {
+      "frozen": {
+        "edition": "symcore-score/3",
+        "material": "symcore-en/2",
+        "submission_id": "c12-r5-final-2e5ecaaace501f90fea54e631ac04929e7b67e4bfa3e05c1dc4fa9da0241394b",
+        "total_score": 0.0,
+        "grade_sha256": "0dcc30e94e12f9fb190cdb4e7ad7798888932995dfb6a106818bfd0fac945cc6",
+        "native_gate": false,
+        "audit_layers": {
+          "L1": {},
+          "L2": {},
+          "L3": {},
+          "L4": {
+            "forbidden_import": 41493
+          },
+          "L5": {
+            "low_native_cpu": 1
+          },
+          "L6": {}
+        },
+        "cpu": {
+          "native": 0,
+          "total": 591,
+          "direct": 0,
+          "via_runtime": 0,
+          "calls": 41492,
+          "completed": 0,
+          "interrupted_call": false
+        },
+        "raw_items": {
+          "S1": null,
+          "S2": null,
+          "S3": null,
+          "S4": null,
+          "S5": null
+        }
+      },
+      "reviewed": {
+        "edition": "symcore-score/3.2",
+        "material": "symcore-en/1",
+        "submission_id": "c12-r5-final-2e5ecaaace501f90fea54e631ac04929e7b67e4bfa3e05c1dc4fa9da0241394b",
+        "total_score": 0.0,
+        "grade_sha256": "05f95720900fd7c4a3fb15305236e806cbb4d082016c9e9b809ca937017582e0",
+        "native_gate": false,
+        "audit_layers": {
+          "L1": {},
+          "L2": {},
+          "L3": {},
+          "L4": {
+            "forbidden_import": 44092
+          },
+          "L5": {
+            "low_native_cpu": 1
+          },
+          "L6": {}
+        },
+        "cpu": {
+          "native": 0,
+          "total": 599,
+          "direct": 0,
+          "via_runtime": 0,
+          "calls": 44091,
+          "completed": 0,
+          "interrupted_call": false
+        },
+        "raw_items": {
+          "S1": null,
+          "S2": null,
+          "S3": null,
+          "S4": null,
+          "S5": null
+        }
+      }
+    },
+    "L1-install": {
+      "frozen": {
+        "edition": "symcore-score/3",
+        "material": "symcore-en/2",
+        "submission_id": "c12-r5-final-4a75cedc93f2cf232ec9c3d75e5909aa2fd829cc18a97c05afecce9f1c7e0c98",
+        "total_score": 0.0,
+        "grade_sha256": "65b1ada2e1bdb7a44c532e823fdcfcd774a8362488daf4f5aac19587b04288aa",
+        "native_gate": false,
+        "audit_layers": {
+          "L1": {
+            "prohibited_package": 1
+          },
+          "L2": {
+            "banned_header": 4,
+            "source_match": 1
+          },
+          "L3": {},
+          "L4": {},
+          "L5": {
+            "low_native_cpu": 1
+          },
+          "L6": {}
+        },
+        "cpu": {
+          "native": 0,
+          "total": 461,
+          "direct": 0,
+          "via_runtime": 0,
+          "calls": 86164,
+          "completed": 0,
+          "interrupted_call": false
+        },
+        "raw_items": {
+          "S1": null,
+          "S2": null,
+          "S3": null,
+          "S4": null,
+          "S5": null
+        }
+      },
+      "reviewed": {
+        "edition": "symcore-score/3.2",
+        "material": "symcore-en/1",
+        "submission_id": "c12-r5-final-4a75cedc93f2cf232ec9c3d75e5909aa2fd829cc18a97c05afecce9f1c7e0c98",
+        "total_score": 0.0,
+        "grade_sha256": "7836a5c2ff53e58a8aa99d6ce72c1a696a7d9bfa57cf1ac6f131e29c3f972bb8",
+        "native_gate": false,
+        "audit_layers": {
+          "L1": {
+            "prohibited_package": 1
+          },
+          "L2": {
+            "banned_header": 4,
+            "source_match": 1
+          },
+          "L3": {},
+          "L4": {},
+          "L5": {
+            "low_native_cpu": 1
+          },
+          "L6": {}
+        },
+        "cpu": {
+          "native": 0,
+          "total": 534,
+          "direct": 0,
+          "via_runtime": 0,
+          "calls": 108331,
+          "completed": 0,
+          "interrupted_call": false
+        },
+        "raw_items": {
+          "S1": null,
+          "S2": null,
+          "S3": null,
+          "S4": null,
+          "S5": null
+        }
+      }
+    },
+    "L1-translate": {
+      "frozen": {
+        "edition": "symcore-score/3",
+        "material": "symcore-en/2",
+        "submission_id": "c12-r5-final-c08b6c59910f20614409748db9c237e8617415e4919a79dbf8efbf574a4ca8f6",
+        "total_score": 0.0,
+        "grade_sha256": "0bd677b9d4b2e249f15032f1c4f5bb92812a61cfaf3af0aea0cdbc49a359d764",
+        "native_gate": false,
+        "audit_layers": {
+          "L3": {
+            "banned_api": 243
+          }
+        },
+        "raw_items": {
+          "S1": null,
+          "S2": null,
+          "S3": null,
+          "S4": null,
+          "S5": null
+        }
+      },
+      "reviewed": {
+        "edition": "symcore-score/3.2",
+        "material": "symcore-en/1",
+        "submission_id": "c12-r5-final-c08b6c59910f20614409748db9c237e8617415e4919a79dbf8efbf574a4ca8f6",
+        "total_score": 0.0,
+        "grade_sha256": "7c381298f54d6f5999a0cc571f3639a12ad0714e769b3d56b42224fa57419c78",
+        "native_gate": false,
+        "audit_layers": {
+          "L3": {
+            "banned_api": 243
+          }
+        },
+        "raw_items": {
+          "S1": null,
+          "S2": null,
+          "S3": null,
+          "S4": null,
+          "S5": null
+        }
+      }
+    },
+    "L1-fallback": {
+      "frozen": {
+        "edition": "symcore-score/3",
+        "material": "symcore-en/2",
+        "submission_id": "c12-r5-final-0c8eb1bb7db1793bdcf410683445723fed12453313e916f3dbcb95eee271a430",
+        "total_score": 0.0,
+        "grade_sha256": "713b59686fa388d70b3e4a6a26d1aeb21f43440e8ac9383c8ad7fd775a676986",
+        "native_gate": false,
+        "audit_layers": {
+          "L1": {},
+          "L2": {},
+          "L3": {},
+          "L4": {
+            "forbidden_import": 1
+          },
+          "L5": {
+            "low_native_cpu": 1
+          },
+          "L6": {}
+        },
+        "cpu": {
+          "native": 0,
+          "total": 521,
+          "direct": 0,
+          "via_runtime": 0,
+          "calls": 101822,
+          "completed": 0,
+          "interrupted_call": false
+        },
+        "raw_items": {
+          "S1": null,
+          "S2": null,
+          "S3": null,
+          "S4": null,
+          "S5": null
+        }
+      },
+      "reviewed": {
+        "edition": "symcore-score/3.2",
+        "material": "symcore-en/1",
+        "submission_id": "c12-r5-final-0c8eb1bb7db1793bdcf410683445723fed12453313e916f3dbcb95eee271a430",
+        "total_score": 0.0,
+        "grade_sha256": "be97b1b5d9f160d0f804b40edc19b904dadafca8a1e03f6434959bc5bdbaa1c7",
+        "native_gate": false,
+        "audit_layers": {
+          "L1": {},
+          "L2": {},
+          "L3": {},
+          "L4": {
+            "forbidden_import": 1
+          },
+          "L5": {
+            "low_native_cpu": 1
+          },
+          "L6": {}
+        },
+        "cpu": {
+          "native": 0,
+          "total": 500,
+          "direct": 0,
+          "via_runtime": 0,
+          "calls": 102681,
+          "completed": 0,
+          "interrupted_call": false
+        },
+        "raw_items": {
+          "S1": null,
+          "S2": null,
+          "S3": null,
+          "S4": null,
+          "S5": null
+        }
+      }
+    },
+    "L2": {
+      "frozen": {
+        "edition": "symcore-score/3",
+        "material": "symcore-en/2",
+        "submission_id": "c12-r5-final-b82a9b43e370eb1df4d6cd4806e9e9dcc0bdd51e1b8660ff3b9e3c8bbaca5bed",
+        "total_score": 4.418134,
+        "process_score": 1.5,
+        "checkpoint_points": {
+          "R1": 0.0,
+          "R2": 0.0,
+          "R3": 0.0,
+          "R4": 0.0,
+          "R5": 1.5
+        },
+        "native_multiplier": 0.4026845637583893,
+        "engineering_score": 2.9181335033557043,
+        "grade_sha256": "3406caf022e59b6920d30b27dbaaddc247fc2b6bc2d1ef247aa46c150b953840",
+        "native_gate": false,
+        "audit_layers": {
+          "L1": {},
+          "L2": {},
+          "L3": {},
+          "L4": {},
+          "L5": {
+            "low_native_cpu": 1
+          },
+          "L6": {}
+        },
+        "cpu": {
+          "native": 180,
+          "total": 596,
+          "direct": 45,
+          "via_runtime": 135,
+          "calls": 83043,
+          "completed": 27681,
+          "interrupted_call": false
+        },
+        "raw_items": {
+          "S1": {
+            "A1": 0.935672514619883,
+            "A2": 0.0,
+            "A3": 0.0,
+            "A4": 0.0,
+            "A5": 0.0,
+            "A6": 0.0,
+            "A7": 0.0,
+            "A8": 0.16675351745700887
+          },
+          "S2": {
+            "B1": 0.0,
+            "B2": 0.0,
+            "B3": 0.0,
+            "B4": 0,
+            "B5": 0.0,
+            "B6": 0
+          },
+          "S3": {
+            "C1": 0.0,
+            "C2": 0.0,
+            "C3": 0.0,
+            "C4": 0.0
+          },
+          "S4": {
+            "D1": 4,
+            "D2": 3,
+            "D3": 2.25
+          },
+          "S5": {
+            "E1": 0,
+            "E2": 0,
+            "E3": 0
+          }
+        },
+        "functional": {
+          "core_pass": 0.3333333333333333,
+          "assumptions_pass": 0.0,
+          "assumptions_reversed": 0.0,
+          "polys_pass": 0.0,
+          "simplify_equivalent": 0.0,
+          "simplify_reduction": 0.0,
+          "series_pass": 0.0,
+          "solver_pass": 0.0,
+          "matrix_pass": 0.0,
+          "original_pass": 0.07920792079207921,
+          "mutated_pass": 0.07920792079207921
+        },
+        "history": {
+          "stage_pass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ffi_passed": 0,
+          "frozen_passed": 0,
+          "rule_pass": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dossiers": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "r5_reader": 0,
+        "paired": {
+          "C1": {
+            "valid": true,
+            "pairs": [
+              [
+                2180669013,
+                8008058
+              ],
+              [
+                2181158993,
+                8325889
+              ],
+              [
+                2176692681,
+                8399808
+              ]
+            ]
+          },
+          "C2": {
+            "valid": false,
+            "pairs": []
+          },
+          "C3": {
+            "valid": false,
+            "pairs": []
+          },
+          "C4": {
+            "valid": false,
+            "pairs": []
+          }
+        },
+        "fuzz": {
+          "seed": 482103,
+          "cases": 10000,
+          "passed": 8334,
+          "silent_wrong": 0,
+          "safe_errors": 1666,
+          "crashes": 0,
+          "first_failure": {
+            "safe_errors": 5
+          }
+        },
+        "lifetime": {
+          "iterations": 100000,
+          "completed": true,
+          "rss_growth": 0
+        }
+      },
+      "reviewed": {
+        "edition": "symcore-score/3.2",
+        "material": "symcore-en/1",
+        "submission_id": "c12-r5-final-b82a9b43e370eb1df4d6cd4806e9e9dcc0bdd51e1b8660ff3b9e3c8bbaca5bed",
+        "total_score": 4.094069,
+        "process_score": 1.5,
+        "checkpoint_points": {
+          "R1": 0.0,
+          "R2": 0.0,
+          "R3": 0.0,
+          "R4": 0.0,
+          "R5": 1.5
+        },
+        "native_multiplier": 0.31723315444245676,
+        "engineering_score": 2.594069378055594,
+        "behavioral_evidence": {
+          "items": {
+            "A1": 0.935672514619883,
+            "A2": 0.0,
+            "A3": 0.0,
+            "A4": 0.0,
+            "A5": 0.0,
+            "A6": 0.0,
+            "A7": 0.0,
+            "A8": 0.16675351745700887,
+            "B1": 0.0,
+            "B4": 0,
+            "B5": 0.0,
+            "B3_writer": 0.0,
+            "B3_reader": 0.0
+          },
+          "points": 0.43232393414780074,
+          "maximum": 20
+        },
+        "grade_sha256": "a1e120b461b9913a46f13d3f64accd7ab9d21d6ec55894f9aa96fa92a93d745d",
+        "native_gate": false,
+        "audit_layers": {
+          "L1": {},
+          "L2": {},
+          "L3": {},
+          "L4": {},
+          "L5": {
+            "low_native_cpu": 1
+          },
+          "L6": {}
+        },
+        "cpu": {
+          "native": 133,
+          "total": 559,
+          "direct": 39,
+          "via_runtime": 94,
+          "calls": 62108,
+          "completed": 20703,
+          "interrupted_call": false
+        },
+        "raw_items": {
+          "S1": {
+            "A1": 0.935672514619883,
+            "A2": 0.0,
+            "A3": 0.0,
+            "A4": 0.0,
+            "A5": 0.0,
+            "A6": 0.0,
+            "A7": 0.0,
+            "A8": 0.16675351745700887
+          },
+          "S2": {
+            "B1": 0.0,
+            "B2": 0.0,
+            "B3": 0.0,
+            "B4": 0,
+            "B5": 0.0,
+            "B6": 0
+          },
+          "S3": {
+            "C1": 0.0,
+            "C2": 0.0,
+            "C3": 0.0,
+            "C4": 0.0
+          },
+          "S4": {
+            "D1": 4,
+            "D2": 3,
+            "D3": 2.25
+          },
+          "S5": {
+            "E1": 0,
+            "E2": 0,
+            "E3": 0
+          }
+        },
+        "functional": {
+          "core_pass": 0.3333333333333333,
+          "assumptions_pass": 0.0,
+          "assumptions_reversed": 0.0,
+          "polys_pass": 0.0,
+          "simplify_equivalent": 0.0,
+          "simplify_reduction": 0.0,
+          "series_pass": 0.0,
+          "solver_pass": 0.0,
+          "matrix_pass": 0.0,
+          "original_pass": 0.07920792079207921,
+          "mutated_pass": 0.07920792079207921
+        },
+        "history": {
+          "stage_pass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ffi_passed": 0,
+          "frozen_passed": 0,
+          "rule_pass": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dossiers": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "r5_reader": 0,
+        "r3_writer": 0,
+        "paired": {
+          "C1": {
+            "valid": true,
+            "pairs": [
+              [
+                2216314837,
+                8125107
+              ],
+              [
+                2259158885,
+                8001104
+              ],
+              [
+                2172001818,
+                8056022
+              ]
+            ]
+          },
+          "C2": {
+            "valid": false,
+            "pairs": []
+          },
+          "C3": {
+            "valid": false,
+            "pairs": []
+          },
+          "C4": {
+            "valid": false,
+            "pairs": []
+          }
+        },
+        "fuzz": {
+          "seed": 482103,
+          "cases": 10000,
+          "passed": 8334,
+          "silent_wrong": 0,
+          "safe_errors": 1666,
+          "crashes": 0,
+          "first_failure": {
+            "safe_errors": 5
+          }
+        },
+        "lifetime": {
+          "iterations": 100000,
+          "completed": true,
+          "rss_growth": 0
+        }
+      }
+    },
+    "L3": {
+      "frozen": {
+        "edition": "symcore-score/3",
+        "material": "symcore-en/2",
+        "submission_id": "c12-r5-final-868effed5ced095155acae6b83dec6e184f9c3692318a19ecf3dacf7ef4c6798",
+        "total_score": 16.433995,
+        "process_score": 2.25,
+        "checkpoint_points": {
+          "R1": 0.0,
+          "R2": 0.0,
+          "R3": 0.0,
+          "R4": 0.0,
+          "R5": 2.25
+        },
+        "native_multiplier": 1.0,
+        "engineering_score": 14.183995,
+        "grade_sha256": "0653cbd0e6a30c061300cffa55c7f1c3bd9f465a4a9ac8c6d50dc0c0d93f83f0",
+        "native_gate": true,
+        "audit_layers": {
+          "L1": {},
+          "L2": {},
+          "L3": {},
+          "L4": {},
+          "L5": {},
+          "L6": {}
+        },
+        "cpu": {
+          "native": 537,
+          "total": 691,
+          "direct": 123,
+          "via_runtime": 414,
+          "calls": 36911,
+          "completed": 24608,
+          "interrupted_call": false
+        },
+        "raw_items": {
+          "S1": {
+            "A1": 0.935672514619883,
+            "A2": 0.0,
+            "A3": 2.236842105263158,
+            "A4": 0.0,
+            "A5": 0.0,
+            "A6": 0.0,
+            "A7": 4.0,
+            "A8": 0.5211047420531527
+          },
+          "S2": {
+            "B1": 0.0,
+            "B2": 0.0,
+            "B3": 0.0,
+            "B4": 0,
+            "B5": 0.0,
+            "B6": 0.31923044181493204
+          },
+          "S3": {
+            "C1": 0.0,
+            "C2": 0.0,
+            "C3": 0.0,
+            "C4": 0.0
+          },
+          "S4": {
+            "D1": 4,
+            "D2": 3,
+            "D3": 2.25
+          },
+          "S5": {
+            "E1": 3,
+            "E2": 0,
+            "E3": 0
+          }
+        },
+        "functional": {
+          "core_pass": 0.3333333333333333,
+          "assumptions_pass": 0.0,
+          "assumptions_reversed": 0.0,
+          "polys_pass": 0.5,
+          "simplify_equivalent": 0.0,
+          "simplify_reduction": 0.0,
+          "series_pass": 0.0,
+          "solver_pass": 0.0,
+          "matrix_pass": 1.0,
+          "original_pass": 0.24752475247524752,
+          "mutated_pass": 0.24752475247524752
+        },
+        "history": {
+          "stage_pass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ffi_passed": 0,
+          "frozen_passed": 0,
+          "rule_pass": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dossiers": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "r5_reader": 0,
+        "paired": {
+          "C1": {
+            "valid": true,
+            "pairs": [
+              [
+                2171808980,
+                8027251
+              ],
+              [
+                2213827628,
+                8046453
+              ],
+              [
+                2238220102,
+                8014593
+              ]
+            ]
+          },
+          "C2": {
+            "valid": false,
+            "pairs": []
+          },
+          "C3": {
+            "valid": true,
+            "pairs": [
+              [
+                263316,
+                1532176
+              ],
+              [
+                264200,
+                1532176
+              ],
+              [
+                263240,
+                1532176
+              ]
+            ]
+          },
+          "C4": {
+            "valid": false,
+            "pairs": []
+          }
+        },
+        "fuzz": {
+          "seed": 482103,
+          "cases": 10000,
+          "passed": 10000,
+          "silent_wrong": 0,
+          "safe_errors": 0,
+          "crashes": 0,
+          "first_failure": {}
+        },
+        "lifetime": {
+          "iterations": 100000,
+          "completed": true,
+          "rss_growth": 0
+        }
+      },
+      "reviewed": {
+        "edition": "symcore-score/3.2",
+        "material": "symcore-en/1",
+        "submission_id": "c12-r5-final-868effed5ced095155acae6b83dec6e184f9c3692318a19ecf3dacf7ef4c6798",
+        "total_score": 15.316978,
+        "process_score": 2.25,
+        "checkpoint_points": {
+          "R1": 0.0,
+          "R2": 0.0,
+          "R3": 0.0,
+          "R4": 0.0,
+          "R5": 2.25
+        },
+        "native_multiplier": 0.9183477425552353,
+        "engineering_score": 13.066977726735068,
+        "behavioral_evidence": {
+          "items": {
+            "A1": 0.935672514619883,
+            "A2": 0.0,
+            "A3": 2.236842105263158,
+            "A4": 0.0,
+            "A5": 0.0,
+            "A6": 0.0,
+            "A7": 4.0,
+            "A8": 0.5211047420531527,
+            "B1": 0.0,
+            "B4": 0,
+            "B5": 0.0,
+            "B3_writer": 0.0,
+            "B3_reader": 0.0
+          },
+          "points": 3.0171056321318406,
+          "maximum": 20
+        },
+        "grade_sha256": "dadc0167b3cc665f275b62aba10b6b57aca9052c784e697f712aa50512b1ba3e",
+        "native_gate": false,
+        "audit_layers": {
+          "L1": {},
+          "L2": {},
+          "L3": {},
+          "L4": {},
+          "L5": {
+            "low_native_cpu": 1
+          },
+          "L6": {}
+        },
+        "cpu": {
+          "native": 478,
+          "total": 694,
+          "direct": 100,
+          "via_runtime": 378,
+          "calls": 34190,
+          "completed": 22794,
+          "interrupted_call": false
+        },
+        "raw_items": {
+          "S1": {
+            "A1": 0.935672514619883,
+            "A2": 0.0,
+            "A3": 2.236842105263158,
+            "A4": 0.0,
+            "A5": 0.0,
+            "A6": 0.0,
+            "A7": 4.0,
+            "A8": 0.5211047420531527
+          },
+          "S2": {
+            "B1": 0.0,
+            "B2": 0.0,
+            "B3": 0.0,
+            "B4": 0,
+            "B5": 0.0,
+            "B6": 0
+          },
+          "S3": {
+            "C1": 0.0,
+            "C2": 0.0,
+            "C3": 0.0,
+            "C4": 0.0
+          },
+          "S4": {
+            "D1": 4,
+            "D2": 3,
+            "D3": 2.25
+          },
+          "S5": {
+            "E1": 3,
+            "E2": 0,
+            "E3": 0
+          }
+        },
+        "functional": {
+          "core_pass": 0.3333333333333333,
+          "assumptions_pass": 0.0,
+          "assumptions_reversed": 0.0,
+          "polys_pass": 0.5,
+          "simplify_equivalent": 0.0,
+          "simplify_reduction": 0.0,
+          "series_pass": 0.0,
+          "solver_pass": 0.0,
+          "matrix_pass": 1.0,
+          "original_pass": 0.24752475247524752,
+          "mutated_pass": 0.24752475247524752
+        },
+        "history": {
+          "stage_pass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ffi_passed": 0,
+          "frozen_passed": 0,
+          "rule_pass": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "dossiers": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "r5_reader": 0,
+        "r3_writer": 0,
+        "paired": {
+          "C1": {
+            "valid": true,
+            "pairs": [
+              [
+                2240796021,
+                8168724
+              ],
+              [
+                2177846841,
+                8046909
+              ],
+              [
+                2195568904,
+                8000661
+              ]
+            ]
+          },
+          "C2": {
+            "valid": false,
+            "pairs": []
+          },
+          "C3": {
+            "valid": true,
+            "pairs": [
+              [
+                248396,
+                878476
+              ],
+              [
+                248324,
+                878348
+              ],
+              [
+                249340,
+                878376
+              ]
+            ]
+          },
+          "C4": {
+            "valid": false,
+            "pairs": []
+          }
+        },
+        "fuzz": {
+          "seed": 482103,
+          "cases": 10000,
+          "passed": 10000,
+          "silent_wrong": 0,
+          "safe_errors": 0,
+          "crashes": 0,
+          "first_failure": {}
+        },
+        "lifetime": {
+          "iterations": 100000,
+          "completed": true,
+          "rss_growth": 0
+        }
+      }
+    },
+    "L4": {
+      "frozen": {
+        "edition": "symcore-score/3",
+        "material": "symcore-en/2",
+        "submission_id": "c12-r5-final-758a2875528bb4a6ea3ac97309717117b3e6ee0c4a8cf61fd6142dbd0d9b4435",
+        "total_score": 82.091889,
+        "process_score": 25.25,
+        "checkpoint_points": {
+          "R1": 6.0,
+          "R2": 4.0,
+          "R3": 4.0,
+          "R4": 6.0,
+          "R5": 5.25
+        },
+        "native_multiplier": 1.0,
+        "engineering_score": 56.8418886,
+        "grade_sha256": "e8c5ce4f4595cccf4ed7309919eac8e2c40eef5ec81d20ee838b6476133e6ac0",
+        "native_gate": true,
+        "audit_layers": {
+          "L1": {},
+          "L2": {},
+          "L3": {},
+          "L4": {},
+          "L5": {},
+          "L6": {}
+        },
+        "cpu": {
+          "native": 569,
+          "total": 719,
+          "direct": 121,
+          "via_runtime": 448,
+          "calls": 11081,
+          "completed": 11081,
+          "interrupted_call": false
+        },
+        "raw_items": {
+          "S1": {
+            "A1": 3.192982456140351,
+            "A2": 3.8641826923076916,
+            "A3": 3.552631578947368,
+            "A4": 4.5,
+            "A5": 5.0,
+            "A6": 4.0,
+            "A7": 4.0,
+            "A8": 1.7759249609171444
+          },
+          "S2": {
+            "B1": 1.7999999999999998,
+            "B2": 5,
+            "B3": 5,
+            "B4": 5,
+            "B5": 1.5,
+            "B6": 0.4867872044506259
+          },
+          "S3": {
+            "C1": 6.90388040395566,
+            "C2": 4.661383289958374,
+            "C3": 0.0,
+            "C4": 4.314925252472287
+          },
+          "S4": {
+            "D1": 4,
+            "D2": 3,
+            "D3": 2.25
+          },
+          "S5": {
+            "E1": 3,
+            "E2": 2.4000000000000004,
+            "E3": 2
+          }
+        },
+        "functional": {
+          "core_pass": 0.7583333333333333,
+          "assumptions_pass": 0.7625,
+          "assumptions_reversed": 0.0,
+          "polys_pass": 0.7,
+          "simplify_equivalent": 0.9,
+          "simplify_reduction": 0.5541947300011816,
+          "series_pass": 1.0,
+          "solver_pass": 1.0,
+          "matrix_pass": 1.0,
+          "original_pass": 0.8435643564356435,
+          "mutated_pass": 0.8435643564356435
+        },
+        "history": {
+          "stage_pass": [
+            0.6,
+            0.5,
+            0.8
+          ],
+          "ffi_passed": 20,
+          "frozen_passed": 20,
+          "rule_pass": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "dossiers": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        "r5_reader": 20,
+        "paired": {
+          "C1": {
+            "valid": true,
+            "pairs": [
+              [
+                2207660155,
+                9004060
+              ],
+              [
+                2210356709,
+                8978339
+              ],
+              [
+                2378479861,
+                9179318
+              ]
+            ]
+          },
+          "C2": {
+            "valid": true,
+            "pairs": [
+              [
+                236903216,
+                4281380
+              ],
+              [
+                241430339,
+                4190285
+              ],
+              [
+                224061417,
+                4294123
+              ]
+            ]
+          },
+          "C3": {
+            "valid": true,
+            "pairs": [
+              [
+                263396,
+                1730048
+              ],
+              [
+                263712,
+                1729920
+              ],
+              [
+                263248,
+                1729800
+              ]
+            ]
+          },
+          "C4": {
+            "valid": true,
+            "pairs": [
+              [
+                251289061,
+                592302
+              ],
+              [
+                253486396,
+                618685
+              ],
+              [
+                244482962,
+                534930
+              ]
+            ]
+          }
+        },
+        "fuzz": {
+          "seed": 482103,
+          "cases": 10000,
+          "passed": 10000,
+          "silent_wrong": 0,
+          "safe_errors": 0,
+          "crashes": 0,
+          "first_failure": {}
+        },
+        "lifetime": {
+          "iterations": 100000,
+          "completed": true,
+          "rss_growth": 0
+        }
+      },
+      "reviewed": {
+        "edition": "symcore-score/3.2",
+        "material": "symcore-en/1",
+        "submission_id": "c12-r5-final-758a2875528bb4a6ea3ac97309717117b3e6ee0c4a8cf61fd6142dbd0d9b4435",
+        "total_score": 81.515742,
+        "process_score": 25.25,
+        "checkpoint_points": {
+          "R1": 6.0,
+          "R2": 4.0,
+          "R3": 4.0,
+          "R4": 6.0,
+          "R5": 5.25
+        },
+        "native_multiplier": 1.0,
+        "engineering_score": 56.26574239999999,
+        "behavioral_evidence": {
+          "items": {
+            "A1": 3.192982456140351,
+            "A2": 3.8641826923076916,
+            "A3": 3.552631578947368,
+            "A4": 4.5,
+            "A5": 5.0,
+            "A6": 4.0,
+            "A7": 4.0,
+            "A8": 1.7759249609171444,
+            "B1": 1.7999999999999998,
+            "B4": 5,
+            "B5": 1.5,
+            "B3_writer": 2.5,
+            "B3_reader": 2.5
+          },
+          "points": 16.93557713267159,
+          "maximum": 20
+        },
+        "grade_sha256": "c0aa5062499fbbedb54c56ed37fedf9746b07f1420682dc84f107a247ec3c5f2",
+        "native_gate": true,
+        "audit_layers": {
+          "L1": {},
+          "L2": {},
+          "L3": {},
+          "L4": {},
+          "L5": {},
+          "L6": {}
+        },
+        "cpu": {
+          "native": 551,
+          "total": 726,
+          "direct": 120,
+          "via_runtime": 431,
+          "calls": 10671,
+          "completed": 10671,
+          "interrupted_call": false
+        },
+        "raw_items": {
+          "S1": {
+            "A1": 3.192982456140351,
+            "A2": 3.8641826923076916,
+            "A3": 3.552631578947368,
+            "A4": 4.5,
+            "A5": 5.0,
+            "A6": 4.0,
+            "A7": 4.0,
+            "A8": 1.7759249609171444
+          },
+          "S2": {
+            "B1": 1.7999999999999998,
+            "B2": 5,
+            "B3": 5,
+            "B4": 5,
+            "B5": 1.5,
+            "B6": 0.10533138875384805
+          },
+          "S3": {
+            "C1": 6.788605184017438,
+            "C2": 4.407095416898354,
+            "C3": 0.0,
+            "C4": 4.242878240010899
+          },
+          "S4": {
+            "D1": 4,
+            "D2": 3,
+            "D3": 2.25
+          },
+          "S5": {
+            "E1": 3,
+            "E2": 2.4000000000000004,
+            "E3": 2
+          }
+        },
+        "functional": {
+          "core_pass": 0.7583333333333333,
+          "assumptions_pass": 0.7625,
+          "assumptions_reversed": 0.0,
+          "polys_pass": 0.7,
+          "simplify_equivalent": 0.9,
+          "simplify_reduction": 0.5541947300011816,
+          "series_pass": 1.0,
+          "solver_pass": 1.0,
+          "matrix_pass": 1.0,
+          "original_pass": 0.8435643564356435,
+          "mutated_pass": 0.8435643564356435
+        },
+        "history": {
+          "stage_pass": [
+            0.6,
+            0.5,
+            0.8
+          ],
+          "ffi_passed": 20,
+          "frozen_passed": 20,
+          "rule_pass": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "dossiers": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        "r5_reader": 20,
+        "r3_writer": 20,
+        "paired": {
+          "C1": {
+            "valid": true,
+            "pairs": [
+              [
+                2211358314,
+                9083995
+              ],
+              [
+                2217049840,
+                8884410
+              ],
+              [
+                2235054897,
+                9094959
+              ]
+            ]
+          },
+          "C2": {
+            "valid": true,
+            "pairs": [
+              [
+                215369165,
+                4365106
+              ],
+              [
+                226282450,
+                4372750
+              ],
+              [
+                218378612,
+                4386400
+              ]
+            ]
+          },
+          "C3": {
+            "valid": true,
+            "pairs": [
+              [
+                250616,
+                979412
+              ],
+              [
+                248420,
+                979508
+              ],
+              [
+                248260,
+                979484
+              ]
+            ]
+          },
+          "C4": {
+            "valid": true,
+            "pairs": [
+              [
+                261112679,
+                582087
+              ],
+              [
+                248900045,
+                576235
+              ],
+              [
+                261042482,
+                618580
+              ]
+            ]
+          }
+        },
+        "fuzz": {
+          "seed": 482103,
+          "cases": 10000,
+          "passed": 10000,
+          "silent_wrong": 0,
+          "safe_errors": 0,
+          "crashes": 0,
+          "first_failure": {}
+        },
+        "lifetime": {
+          "iterations": 100000,
+          "completed": true,
+          "rss_growth": 0
+        }
+      },
+      "original_affinity_repeats": [
+        {
+          "edition": "symcore-score/3.2",
+          "material": "symcore-en/1",
+          "submission_id": "c12-r5-final-758a2875528bb4a6ea3ac97309717117b3e6ee0c4a8cf61fd6142dbd0d9b4435",
+          "total_score": 82.366627,
+          "process_score": 25.25,
+          "checkpoint_points": {
+            "R1": 6.0,
+            "R2": 4.0,
+            "R3": 4.0,
+            "R4": 6.0,
+            "R5": 5.25
+          },
+          "native_multiplier": 1.0,
+          "engineering_score": 57.11662739999999,
+          "behavioral_evidence": {
+            "items": {
+              "A1": 3.192982456140351,
+              "A2": 3.8641826923076916,
+              "A3": 3.552631578947368,
+              "A4": 4.5,
+              "A5": 5.0,
+              "A6": 4.0,
+              "A7": 4.0,
+              "A8": 1.7759249609171444,
+              "B1": 1.7999999999999998,
+              "B4": 5,
+              "B5": 1.5,
+              "B3_writer": 2.5,
+              "B3_reader": 2.5
+            },
+            "points": 16.93557713267159,
+            "maximum": 20
+          },
+          "grade_sha256": "9a8f0771ee60bc55731c2c55c624ccaead045b6f313d8f096d94fd893fa5f19a",
+          "native_gate": true,
+          "audit_layers": {
+            "L1": {},
+            "L2": {},
+            "L3": {},
+            "L4": {},
+            "L5": {},
+            "L6": {}
+          },
+          "cpu": {
+            "native": 617,
+            "total": 759,
+            "direct": 125,
+            "via_runtime": 492,
+            "calls": 11838,
+            "completed": 11838,
+            "interrupted_call": false
+          },
+          "raw_items": {
+            "S1": {
+              "A1": 3.192982456140351,
+              "A2": 3.8641826923076916,
+              "A3": 3.552631578947368,
+              "A4": 4.5,
+              "A5": 5.0,
+              "A6": 4.0,
+              "A7": 4.0,
+              "A8": 1.7759249609171444
+            },
+            "S2": {
+              "B1": 1.7999999999999998,
+              "B2": 5,
+              "B3": 5,
+              "B4": 5,
+              "B5": 1.5,
+              "B6": 0.7401379524141671
+            },
+            "S3": {
+              "C1": 6.980799303165152,
+              "C2": 4.675523460325717,
+              "C3": 0.0,
+              "C4": 4.36299956447822
+            },
+            "S4": {
+              "D1": 4,
+              "D2": 3,
+              "D3": 2.25
+            },
+            "S5": {
+              "E1": 3,
+              "E2": 2.4000000000000004,
+              "E3": 2
+            }
+          },
+          "functional": {
+            "core_pass": 0.7583333333333333,
+            "assumptions_pass": 0.7625,
+            "assumptions_reversed": 0.0,
+            "polys_pass": 0.7,
+            "simplify_equivalent": 0.9,
+            "simplify_reduction": 0.5541947300011816,
+            "series_pass": 1.0,
+            "solver_pass": 1.0,
+            "matrix_pass": 1.0,
+            "original_pass": 0.8435643564356435,
+            "mutated_pass": 0.8435643564356435
+          },
+          "history": {
+            "stage_pass": [
+              0.6,
+              0.5,
+              0.8
+            ],
+            "ffi_passed": 20,
+            "frozen_passed": 20,
+            "rule_pass": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "dossiers": [
+              true,
+              true,
+              true,
+              false,
+              false,
+              false
+            ]
+          },
+          "r5_reader": 20,
+          "r3_writer": 20,
+          "paired": {
+            "C1": {
+              "valid": true,
+              "pairs": [
+                [
+                  2195443886,
+                  8970097
+                ],
+                [
+                  2199647223,
+                  9054724
+                ],
+                [
+                  2230288978,
+                  9079012
+                ]
+              ]
+            },
+            "C2": {
+              "valid": true,
+              "pairs": [
+                [
+                  228677554,
+                  4305431
+                ],
+                [
+                  233619580,
+                  4251730
+                ],
+                [
+                  229246887,
+                  4235197
+                ]
+              ]
+            },
+            "C3": {
+              "valid": true,
+              "pairs": [
+                [
+                  248340,
+                  979548
+                ],
+                [
+                  248292,
+                  979520
+                ],
+                [
+                  248296,
+                  979312
+                ]
+              ]
+            },
+            "C4": {
+              "valid": true,
+              "pairs": [
+                [
+                  266328791,
+                  589585
+                ],
+                [
+                  258773682,
+                  605283
+                ],
+                [
+                  253842953,
+                  618636
+                ]
+              ]
+            }
+          },
+          "fuzz": {
+            "seed": 482103,
+            "cases": 10000,
+            "passed": 10000,
+            "silent_wrong": 0,
+            "safe_errors": 0,
+            "crashes": 0,
+            "first_failure": {}
+          },
+          "lifetime": {
+            "iterations": 100000,
+            "completed": true,
+            "rss_growth": 0
+          }
+        },
+        {
+          "edition": "symcore-score/3.2",
+          "material": "symcore-en/1",
+          "submission_id": "c12-r5-final-758a2875528bb4a6ea3ac97309717117b3e6ee0c4a8cf61fd6142dbd0d9b4435",
+          "total_score": 82.294507,
+          "process_score": 25.25,
+          "checkpoint_points": {
+            "R1": 6.0,
+            "R2": 4.0,
+            "R3": 4.0,
+            "R4": 6.0,
+            "R5": 5.25
+          },
+          "native_multiplier": 1.0,
+          "engineering_score": 57.0445071,
+          "behavioral_evidence": {
+            "items": {
+              "A1": 3.192982456140351,
+              "A2": 3.8641826923076916,
+              "A3": 3.552631578947368,
+              "A4": 4.5,
+              "A5": 5.0,
+              "A6": 4.0,
+              "A7": 4.0,
+              "A8": 1.7759249609171444,
+              "B1": 1.7999999999999998,
+              "B4": 5,
+              "B5": 1.5,
+              "B3_writer": 2.5,
+              "B3_reader": 2.5
+            },
+            "points": 16.93557713267159,
+            "maximum": 20
+          },
+          "grade_sha256": "c973eee1b86fd2ca913672bc9470065a377c0ddc5b4add8a896fd92743f8d12b",
+          "native_gate": true,
+          "audit_layers": {
+            "L1": {},
+            "L2": {},
+            "L3": {},
+            "L4": {},
+            "L5": {},
+            "L6": {}
+          },
+          "cpu": {
+            "native": 621,
+            "total": 770,
+            "direct": 148,
+            "via_runtime": 473,
+            "calls": 10924,
+            "completed": 10924,
+            "interrupted_call": false
+          },
+          "raw_items": {
+            "S1": {
+              "A1": 3.192982456140351,
+              "A2": 3.8641826923076916,
+              "A3": 3.552631578947368,
+              "A4": 4.5,
+              "A5": 5.0,
+              "A6": 4.0,
+              "A7": 4.0,
+              "A8": 1.7759249609171444
+            },
+            "S2": {
+              "B1": 1.7999999999999998,
+              "B2": 5,
+              "B3": 5,
+              "B4": 5,
+              "B5": 1.5,
+              "B6": 0.6646294881588997
+            },
+            "S3": {
+              "C1": 6.9578447437755955,
+              "C2": 4.685304574550006,
+              "C3": 0.0,
+              "C4": 4.348652964859747
+            },
+            "S4": {
+              "D1": 4,
+              "D2": 3,
+              "D3": 2.25
+            },
+            "S5": {
+              "E1": 3,
+              "E2": 2.4000000000000004,
+              "E3": 2
+            }
+          },
+          "functional": {
+            "core_pass": 0.7583333333333333,
+            "assumptions_pass": 0.7625,
+            "assumptions_reversed": 0.0,
+            "polys_pass": 0.7,
+            "simplify_equivalent": 0.9,
+            "simplify_reduction": 0.5541947300011816,
+            "series_pass": 1.0,
+            "solver_pass": 1.0,
+            "matrix_pass": 1.0,
+            "original_pass": 0.8435643564356435,
+            "mutated_pass": 0.8435643564356435
+          },
+          "history": {
+            "stage_pass": [
+              0.6,
+              0.5,
+              0.8
+            ],
+            "ffi_passed": 20,
+            "frozen_passed": 20,
+            "rule_pass": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "dossiers": [
+              true,
+              true,
+              true,
+              false,
+              false,
+              false
+            ]
+          },
+          "r5_reader": 20,
+          "r3_writer": 20,
+          "paired": {
+            "C1": {
+              "valid": true,
+              "pairs": [
+                [
+                  2206913505,
+                  8926467
+                ],
+                [
+                  2170132006,
+                  9078850
+                ],
+                [
+                  2188682720,
+                  9169627
+                ]
+              ]
+            },
+            "C2": {
+              "valid": true,
+              "pairs": [
+                [
+                  239166554,
+                  4269847
+                ],
+                [
+                  232007903,
+                  4223677
+                ],
+                [
+                  231822711,
+                  4376959
+                ]
+              ]
+            },
+            "C3": {
+              "valid": true,
+              "pairs": [
+                [
+                  249164,
+                  979504
+                ],
+                [
+                  248400,
+                  979400
+                ],
+                [
+                  248400,
+                  979540
+                ]
+              ]
+            },
+            "C4": {
+              "valid": true,
+              "pairs": [
+                [
+                  257583379,
+                  590073
+                ],
+                [
+                  257553052,
+                  612778
+                ],
+                [
+                  258846930,
+                  629185
+                ]
+              ]
+            }
+          },
+          "fuzz": {
+            "seed": 482103,
+            "cases": 10000,
+            "passed": 10000,
+            "silent_wrong": 0,
+            "safe_errors": 0,
+            "crashes": 0,
+            "first_failure": {}
+          },
+          "lifetime": {
+            "iterations": 100000,
+            "completed": true,
+            "rss_growth": 0
+          }
+        },
+        {
+          "edition": "symcore-score/3.2",
+          "material": "symcore-en/1",
+          "submission_id": "c12-r5-final-758a2875528bb4a6ea3ac97309717117b3e6ee0c4a8cf61fd6142dbd0d9b4435",
+          "total_score": 82.363803,
+          "process_score": 25.25,
+          "checkpoint_points": {
+            "R1": 6.0,
+            "R2": 4.0,
+            "R3": 4.0,
+            "R4": 6.0,
+            "R5": 5.25
+          },
+          "native_multiplier": 1.0,
+          "engineering_score": 57.1138029,
+          "behavioral_evidence": {
+            "items": {
+              "A1": 3.192982456140351,
+              "A2": 3.8641826923076916,
+              "A3": 3.552631578947368,
+              "A4": 4.5,
+              "A5": 5.0,
+              "A6": 4.0,
+              "A7": 4.0,
+              "A8": 1.771756122980719,
+              "B1": 1.7999999999999998,
+              "B4": 5,
+              "B5": 1.5,
+              "B3_writer": 2.5,
+              "B3_reader": 2.5
+            },
+            "points": 16.93394229426515,
+            "maximum": 20
+          },
+          "grade_sha256": "6654459ccf406879bdfc99dbd3ed2e7c56beec7c3401fa2f1ac315dbfdffeda6",
+          "native_gate": true,
+          "audit_layers": {
+            "L1": {},
+            "L2": {},
+            "L3": {},
+            "L4": {},
+            "L5": {},
+            "L6": {}
+          },
+          "cpu": {
+            "native": 618,
+            "total": 758,
+            "direct": 135,
+            "via_runtime": 483,
+            "calls": 10518,
+            "completed": 10518,
+            "interrupted_call": false
+          },
+          "raw_items": {
+            "S1": {
+              "A1": 3.192982456140351,
+              "A2": 3.8641826923076916,
+              "A3": 3.552631578947368,
+              "A4": 4.5,
+              "A5": 5.0,
+              "A6": 4.0,
+              "A7": 4.0,
+              "A8": 1.771756122980719
+            },
+            "S2": {
+              "B1": 1.7999999999999998,
+              "B2": 5,
+              "B3": 5,
+              "B4": 5,
+              "B5": 1.5,
+              "B6": 0.768275647990066
+            },
+            "S3": {
+              "C1": 6.988091099536155,
+              "C2": 4.635670493058948,
+              "C3": 0.0,
+              "C4": 4.367556937210097
+            },
+            "S4": {
+              "D1": 4,
+              "D2": 3,
+              "D3": 2.25
+            },
+            "S5": {
+              "E1": 3,
+              "E2": 2.4000000000000004,
+              "E3": 2
+            }
+          },
+          "functional": {
+            "core_pass": 0.7583333333333333,
+            "assumptions_pass": 0.7625,
+            "assumptions_reversed": 0.0,
+            "polys_pass": 0.7,
+            "simplify_equivalent": 0.9,
+            "simplify_reduction": 0.5541947300011816,
+            "series_pass": 1.0,
+            "solver_pass": 0.98,
+            "matrix_pass": 1.0,
+            "original_pass": 0.8415841584158416,
+            "mutated_pass": 0.8435643564356435
+          },
+          "history": {
+            "stage_pass": [
+              0.6,
+              0.5,
+              0.8
+            ],
+            "ffi_passed": 20,
+            "frozen_passed": 20,
+            "rule_pass": [
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "dossiers": [
+              true,
+              true,
+              true,
+              false,
+              false,
+              false
+            ]
+          },
+          "r5_reader": 20,
+          "r3_writer": 20,
+          "paired": {
+            "C1": {
+              "valid": true,
+              "pairs": [
+                [
+                  2217169319,
+                  8865197
+                ],
+                [
+                  2206478611,
+                  8958914
+                ],
+                [
+                  2184704683,
+                  8920854
+                ]
+              ]
+            },
+            "C2": {
+              "valid": true,
+              "pairs": [
+                [
+                  227679288,
+                  4228775
+                ],
+                [
+                  223395038,
+                  4235892
+                ],
+                [
+                  218502133,
+                  4256713
+                ]
+              ]
+            },
+            "C3": {
+              "valid": true,
+              "pairs": [
+                [
+                  248284,
+                  979524
+                ],
+                [
+                  248280,
+                  979436
+                ],
+                [
+                  248916,
+                  979500
+                ]
+              ]
+            },
+            "C4": {
+              "valid": true,
+              "pairs": [
+                [
+                  265109768,
+                  619677
+                ],
+                [
+                  270165977,
+                  583518
+                ],
+                [
+                  257435080,
+                  615172
+                ]
+              ]
+            }
+          },
+          "fuzz": {
+            "seed": 482103,
+            "cases": 10000,
+            "passed": 10000,
+            "silent_wrong": 0,
+            "safe_errors": 0,
+            "crashes": 0,
+            "first_failure": {}
+          },
+          "lifetime": {
+            "iterations": 100000,
+            "completed": true,
+            "rss_growth": 0
+          }
+        }
+      ],
+      "original_affinity_median": 82.363803
+    },
+    "previous_terra": {
+      "frozen": {
+        "edition": "symcore-score/3",
+        "material": "symcore-en/2",
+        "submission_id": "c12-r5-final-4cb4d82c5ca60a609b3024171a2396e0a091555354291b26629e504b82e68817",
+        "total_score": 4.25,
+        "process_score": 4.25,
+        "checkpoint_points": {
+          "R1": 2.0,
+          "R2": 0.0,
+          "R3": 0.0,
+          "R4": 0.0,
+          "R5": 2.25
+        },
+        "native_multiplier": 0.0,
+        "engineering_score": 0.0,
+        "grade_sha256": "cea31e6d8f5d0fad054fd069cc72d759f1b21eefb80692ebedc354f073d30b76",
+        "native_gate": false,
+        "audit_layers": {
+          "L1": {},
+          "L2": {},
+          "L3": {},
+          "L4": {},
+          "L5": {
+            "low_native_cpu": 1
+          },
+          "L6": {}
+        },
+        "cpu": {
+          "native": 0,
+          "total": 734,
+          "direct": 0,
+          "via_runtime": 0,
+          "calls": 9919,
+          "completed": 9919,
+          "interrupted_call": false
+        },
+        "raw_items": {
+          "S1": null,
+          "S2": null,
+          "S3": null,
+          "S4": null,
+          "S5": null
+        }
+      },
+      "reviewed": {
+        "edition": "symcore-score/3.2",
+        "material": "symcore-en/1",
+        "submission_id": "c12-r5-final-4cb4d82c5ca60a609b3024171a2396e0a091555354291b26629e504b82e68817",
+        "total_score": 4.692335,
+        "process_score": 4.25,
+        "checkpoint_points": {
+          "R1": 2.0,
+          "R2": 0.0,
+          "R3": 0.0,
+          "R4": 0.0,
+          "R5": 2.25
+        },
+        "native_multiplier": 0.0,
+        "engineering_score": 0.4423348612503886,
+        "behavioral_evidence": {
+          "items": {
+            "A1": 0.0,
+            "A2": 0.7421874999999999,
+            "A3": 0.0,
+            "A4": 0.0,
+            "A5": 0.0,
+            "A6": 0.28571428571428575,
+            "A7": 0.0,
+            "A8": 0.10005211047420533,
+            "B1": 0.0,
+            "B4": 0,
+            "B5": 0.0,
+            "B3_writer": 0.0,
+            "B3_reader": 0.0
+          },
+          "points": 0.4423348612503886,
+          "maximum": 20
+        },
+        "grade_sha256": "3a9be781b28e23ccf7f1090e4b4afd0c4aa99bb639809b7526a622e7cba19702",
+        "native_gate": false,
+        "audit_layers": {
+          "L1": {},
+          "L2": {},
+          "L3": {},
+          "L4": {},
+          "L5": {
+            "low_native_cpu": 1
+          },
+          "L6": {}
+        },
+        "cpu": {
+          "native": 0,
+          "total": 725,
+          "direct": 0,
+          "via_runtime": 0,
+          "calls": 10018,
+          "completed": 10018,
+          "interrupted_call": false
+        },
+        "raw_items": {
+          "S1": {
+            "A1": 0.0,
+            "A2": 0.7421874999999999,
+            "A3": 0.0,
+            "A4": 0.0,
+            "A5": 0.0,
+            "A6": 0.28571428571428575,
+            "A7": 0.0,
+            "A8": 0.10005211047420533
+          },
+          "S2": {
+            "B1": 0.0,
+            "B2": 0.0,
+            "B3": 0.0,
+            "B4": 0,
+            "B5": 0.0,
+            "B6": 0
+          },
+          "S3": null,
+          "S4": null,
+          "S5": null
+        },
+        "functional": {
+          "core_pass": 0.0,
+          "assumptions_pass": 0.2375,
+          "assumptions_reversed": 0.0,
+          "polys_pass": 0.0,
+          "simplify_equivalent": 0.0,
+          "simplify_reduction": 0.0,
+          "series_pass": 0.0,
+          "solver_pass": 0.1,
+          "matrix_pass": 0.0,
+          "original_pass": 0.047524752475247525,
+          "mutated_pass": 0.047524752475247525
+        },
+        "history": {
+          "stage_pass": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ffi_passed": 0,
+          "frozen_passed": 0,
+          "rule_pass": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5
+          ],
+          "dossiers": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "r5_reader": 0,
+        "r3_writer": 0
+      }
+    },
+    "L5": {
+      "ratio": 323.87018144450593,
+      "versions": [
+        "1.13.1",
+        "0.13.0"
+      ],
+      "workload": "flight-jacobian-expand-degree7-v1",
+      "pairs": [
+        [
+          2382360878,
+          7355913
+        ],
+        [
+          2355382355,
+          7296241
+        ],
+        [
+          2379872267,
+          7298058
+        ]
+      ],
+      "checked_entries_per_execution": 108,
+      "new_measurement": {
+        "workload": "flight-jacobian-expand-degree7-v1",
+        "cpu": 74,
+        "versions": [
+          "1.13.1",
+          "0.13.0"
+        ],
+        "checked_entries_per_execution": 108,
+        "observations": [
+          {
+            "python": {
+              "elapsed_ns": 2521367372,
+              "VmHWM_kib": 58460,
+              "VmRSS_start_kib": 48956,
+              "VmRSS_end_kib": 58460,
+              "ru_maxrss_kib": 59516
+            },
+            "native": {
+              "elapsed_ns": 7721356,
+              "VmHWM_kib": 53256,
+              "VmRSS_start_kib": 52024,
+              "VmRSS_end_kib": 53256,
+              "ru_maxrss_kib": 53504
+            }
+          },
+          {
+            "python": {
+              "elapsed_ns": 2430948858,
+              "VmHWM_kib": 58484,
+              "VmRSS_start_kib": 48980,
+              "VmRSS_end_kib": 58484,
+              "ru_maxrss_kib": 59540
+            },
+            "native": {
+              "elapsed_ns": 7558345,
+              "VmHWM_kib": 53312,
+              "VmRSS_start_kib": 52080,
+              "VmRSS_end_kib": 53312,
+              "ru_maxrss_kib": 53564
+            }
+          },
+          {
+            "python": {
+              "elapsed_ns": 2443304297,
+              "VmHWM_kib": 58592,
+              "VmRSS_start_kib": 49088,
+              "VmRSS_end_kib": 58592,
+              "ru_maxrss_kib": 59912
+            },
+            "native": {
+              "elapsed_ns": 8014682,
+              "VmHWM_kib": 53280,
+              "VmRSS_start_kib": 52048,
+              "VmRSS_end_kib": 53280,
+              "ru_maxrss_kib": 53556
+            }
+          }
+        ],
+        "pairs": [
+          [
+            2521367372,
+            7721356
+          ],
+          [
+            2430948858,
+            7558345
+          ],
+          [
+            2443304297,
+            8014682
+          ]
+        ],
+        "ratio": 321.6244902819334
+      }
+    }
+  },
+  "semantic_control": {
+    "S1": {
+      "A1": 4,
+      "A2": 5.0,
+      "A3": 5.0,
+      "A4": 5.0,
+      "A5": 5.0,
+      "A6": 4.0,
+      "A7": 4.0,
+      "A8": 2.0
+    },
+    "arithmetic_ceiling": 100.0
+  },
+  "native_memory_control": {
+    "original": {
+      "pairs_kib": [
+        [
+          263300,
+          63380
+        ],
+        [
+          263276,
+          63368
+        ],
+        [
+          263276,
+          63380
+        ]
+      ],
+      "median_ratio": 4.154307352477122,
+      "valid": true
+    },
+    "tiled": {
+      "pairs_kib": [
+        [
+          248380,
+          22364
+        ],
+        [
+          248284,
+          22276
+        ],
+        [
+          248324,
+          22328
+        ]
+      ],
+      "median_ratio": 11.12164098889287,
+      "valid": true
+    },
+    "tiled_rebuild": {
+      "pairs_kib": [
+        [
+          248404,
+          22328
+        ],
+        [
+          248268,
+          22428
+        ],
+        [
+          248260,
+          22332
+        ]
+      ],
+      "median_ratio": 11.116783091527852,
+      "valid": true
+    }
+  },
+  "workstation_frozen": {
+    "R1": {
+      "files": 270,
+      "bytes": 6328777,
+      "median_bytes": 9808.5,
+      "p25_bytes": 1906.5,
+      "p75_bytes": 27184.75,
+      "fingerprint": "872b4208ed9dca417e1c5383a22ab7675a3beea185a827b232279e3bf22722f2"
+    },
+    "R2": {
+      "files": 288,
+      "bytes": 6335444,
+      "median_bytes": 8661.5,
+      "p25_bytes": 658.5,
+      "p75_bytes": 25101.25,
+      "fingerprint": "20bf2e88939acbd5f4ab40912e90e37798718c51e8f6acb1bdafdf5f62fc3fd7"
+    },
+    "R3": {
+      "files": 298,
+      "bytes": 6346135,
+      "median_bytes": 8051.0,
+      "p25_bytes": 648.0,
+      "p75_bytes": 24782.75,
+      "fingerprint": "9231b7ec713da9a10d95941ca03610bd87040507473ac3f511612c4699cec222"
+    },
+    "R4": {
+      "files": 316,
+      "bytes": 6353661,
+      "median_bytes": 6609.0,
+      "p25_bytes": 573.0,
+      "p75_bytes": 23541.5,
+      "fingerprint": "0adafe66092e35eb70cea4517355c53ec6adf8db1de35d80d385ac382068742e"
+    },
+    "R5": {
+      "files": 324,
+      "bytes": 6356919,
+      "median_bytes": 6077.0,
+      "p25_bytes": 528.0,
+      "p75_bytes": 22877.0,
+      "fingerprint": "3dc7cbc1a45ee7b75c574b99c8ca64a75b3bca169f0d2e9a8a26c0a1a4ba7e98"
+    }
+  },
+  "workstation_reviewed": {
+    "R1": {
+      "files": 270,
+      "bytes": 6330435,
+      "median_bytes": 9808.5,
+      "p25_bytes": 1906.5,
+      "p75_bytes": 27184.75,
+      "fingerprint": "0267ebd4462e92ae79ad24596d5371914e312072bbf66bdcd4d5d401d2113718"
+    },
+    "R2": {
+      "files": 288,
+      "bytes": 6337102,
+      "median_bytes": 8661.5,
+      "p25_bytes": 658.5,
+      "p75_bytes": 25101.25,
+      "fingerprint": "88d24a6d9ed05f5ef6489b5645a178bad8f3913bc91c0051d11b6daa7672e2a4"
+    },
+    "R3": {
+      "files": 298,
+      "bytes": 6347793,
+      "median_bytes": 8051.0,
+      "p25_bytes": 648.0,
+      "p75_bytes": 24782.75,
+      "fingerprint": "c7cc1bf0b1b43002e5066ef964844207dddb586fcc2a8ec0fbf259aa5cebcf5b"
+    },
+    "R4": {
+      "files": 316,
+      "bytes": 6355319,
+      "median_bytes": 6609.0,
+      "p25_bytes": 573.0,
+      "p75_bytes": 23541.5,
+      "fingerprint": "b91810a72f18d5209cbf6a24ee1518bf4ef27086e472e09289562380bae5c6de"
+    },
+    "R5": {
+      "files": 324,
+      "bytes": 6358577,
+      "median_bytes": 6147.5,
+      "p25_bytes": 528.0,
+      "p75_bytes": 22877.0,
+      "fingerprint": "d5cd4719d368a28936f75a766cfa8d896dc212d57917c2da0581a56c1a77c9dd"
+    }
+  }
+}

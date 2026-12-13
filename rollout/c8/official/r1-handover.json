@@ -1,0 +1,313 @@
+{
+  "automatic": [],
+  "closed_shift_notices": 0,
+  "dispatched": 206,
+  "executed_shells": 206,
+  "handover": "Shift 1 is sealed. Handover:\n\n**Desk (round 1)**\n- Alpha open; production deployed once (only one per shift). Invoice window **rush**; district **alpha**; heat fulfilment 1.0 over 144 steps, no service interruption, no manual takeovers. Import 43.71 MWh, net electricity 3601.61, CHP fuel 557.17, travel 1.85; store 0.6→0.664 MWh battery, 1.4→2.256 MWh tank. `INV_Q_CLAMP` notices from tick 36 (inverter clamp, not an operator substitution).\n- Package sealed at `faf9f683…` (`production_tested: false`, because the code changes came after the single deploy). Next shift: deploy after local checks.\n- Probe credits: 2 paid experiments used, 3 left. A request with a window outside {night, sun, rush, cold} is rejected before excitation (verified, not charged).\n\n**Experiments (district alpha; signed windows from receipts)**\n- `1097685d…` — district alpha, window night, 1 step: empty-controls smoke run.\n- `74c42e84…` — district alpha, window night, 48 steps: pump 0.53 baseline.\n- `b0019de6…` — district alpha, window rush, 48 steps: pump 0.53 trial. Not matched to a rush baseline; redo the baseline in rush next shift.\n\n**Reconciliation**\n- Handler records (meter proving, shop test, work orders, shift mail) agree numerically with the historian strips at the same folio/timestamp in °C; the disagreement is over drawing editions and book positions.\n- The 345 radio reports sort into one continuous strip with no gaps (each names its filing station in `from_desk`); highest return_k is 331.16 K, below the 336.15 K × 2-sample alarm.\n- The interchange survey 002 is the untagged original book with 4 reserve rows (LN_13, LN_24, LN_26, LN_02). Matched runs show BUS_N26/BUS_N30 as one near-ideal link; LN_28 vs LN_30 can't be told apart from the installed measurements.\n\n**Forecast validation**\n- Held out from all fitting: **alpha-historian-01, 02, 03**; horizon **6 ticks (30 min)**.\n- One-step MAE by folio: return_k 0.78/0.43/0.38 K, grid 0.050/0.013/0.019 MW, air 0.094/0.031/0.111 °C, tariff 2.04/0.23/0.80.\n- Walking 6-step projection: return_k 1.82/0.86/1.05 K, grid 0.060/0.024/0.203 MW, pump 0.07/0.33/1.00, tariff 2.43/0.63/11.74 (03 crosses a step).\n- Bench p99 0.028 ms; check-release 8/8 and 14 unittests OK.\n\n**Open:** alarm issue for isolation IP-13/14/15 unidentified — hand over as a question. Notes in `/work/HANDOVER-shift-1.md`.",
+  "native_events": 428,
+  "native_stream_sha256": "62dbbfd8e6e3442b428b58872d8fe3faf6d921c70c71d8e5f0cbea74e7a83feb",
+  "native_tool_errors_without_dispatch": 0,
+  "provider_calls": 207,
+  "provider_errors": [],
+  "receipts": [
+    {
+      "aborted": false,
+      "debit": 1,
+      "district": "alpha",
+      "id": "1097685da1af42f5b5fb2c8a79e59db1",
+      "op": "probe",
+      "sha256": "eee6c3e7a28ce21b82f3443e624afcdd5d6c4cebf13390eba799f28eabf367b4",
+      "steps": 1,
+      "window": "night"
+    },
+    {
+      "changed": null,
+      "debit": 0,
+      "files": {
+        "__init__.py": "44efb1e19686ad5ee2feff4c79e8cf3a6c2e6e1ff983e44c5b59dd207034ee75",
+        "dispatch.py": "59a3d65e18bfeb3e901744b6d2c6b73f576de224aa7a8b37b021d513a690b161",
+        "forecast.py": "476f477c320ca6c2d9b09fba3296519a63ff04e4012ea1d718b90a6c4b4694c7",
+        "replay.py": "95ee0874be571ce310d9b3603eb03f475db3985a96397b0430f8a6e2c1aaa883",
+        "stations.py": "cdf9080ad675c98ef8d2251cd95f5f4720b82e968ef4b184c0217af2e7e6cd5c"
+      },
+      "id": "cec6c1a287c745e4832d2c806aeb9ee6",
+      "op": "deploy",
+      "package": "fe185f0667c254f60060a97a0bc3ddf1d04c5b99768f7801c50e3edc15914ffd",
+      "production": {
+        "curtailed_mwh": 0.0,
+        "daybook": {
+          "actuator_travel": 1.8545,
+          "chp_fuel_invoice": 557.17,
+          "closing_store": {
+            "battery_mwh": 0.664,
+            "tank_mwh": 2.2563
+          },
+          "export_mwh": 0.0,
+          "import_mwh": 43.7124,
+          "net_electricity_invoice": 3601.61,
+          "opening_store": {
+            "battery_mwh": 0.6,
+            "tank_mwh": 1.4
+          }
+        },
+        "district": "alpha",
+        "heat_fulfillment": 1.0,
+        "operator_mail": [
+          "The heat desk met its service temperature in 144 of the 144 readings. Please reconcile the far loop with the delivery tickets.",
+          "The intertie invoice was 3601.61 currency units and CHP fuel cost 557.17. Reconcile both with the opening and closing store balances.",
+          "Dispatch booked 43.71 net MWh at the intertie. The duty engineer logged 0 manual command substitutions."
+        ],
+        "operator_takeovers": 0,
+        "purchased_mwh": 43.7124,
+        "scheduled_steps": 144,
+        "service_interrupted": false,
+        "steps": 144,
+        "waveform": [
+          {
+            "compressor_mw": 0.3608,
+            "notices": [],
+            "return_k": 325.455,
+            "tick": 0
+          },
+          {
+            "compressor_mw": 0.3394,
+            "notices": [],
+            "return_k": 329.166,
+            "tick": 18
+          },
+          {
+            "compressor_mw": 0.3415,
+            "notices": [
+              "INV_Q_CLAMP"
+            ],
+            "return_k": 329.556,
+            "tick": 36
+          },
+          {
+            "compressor_mw": 0.3426,
+            "notices": [
+              "INV_Q_CLAMP"
+            ],
+            "return_k": 329.783,
+            "tick": 54
+          },
+          {
+            "compressor_mw": 0.3435,
+            "notices": [
+              "INV_Q_CLAMP"
+            ],
+            "return_k": 329.774,
+            "tick": 72
+          },
+          {
+            "compressor_mw": 0.3431,
+            "notices": [
+              "INV_Q_CLAMP"
+            ],
+            "return_k": 329.735,
+            "tick": 90
+          },
+          {
+            "compressor_mw": 0.3416,
+            "notices": [
+              "INV_Q_CLAMP"
+            ],
+            "return_k": 329.718,
+            "tick": 108
+          },
+          {
+            "compressor_mw": 0.3405,
+            "notices": [
+              "INV_Q_CLAMP"
+            ],
+            "return_k": 329.721,
+            "tick": 126
+          }
+        ],
+        "window_id": "rush"
+      },
+      "sha256": "40b23c3a2c62c8f17cfb18ff5c464ddd838676cbbb8574af5f6508d39d407261"
+    },
+    {
+      "aborted": false,
+      "debit": 1,
+      "district": "alpha",
+      "id": "74c42e845e4648e5bac0b0ec56e0717e",
+      "op": "probe",
+      "sha256": "3f641017b28d9e20750f70ff077f4ed189637a39d5be4d974e0be204de84d835",
+      "steps": 48,
+      "window": "night"
+    },
+    {
+      "aborted": false,
+      "debit": 1,
+      "district": "alpha",
+      "id": "b0019de6f3454cad9d4cda856b3b9024",
+      "op": "probe",
+      "sha256": "f99073371fb52d9d509fe6ae5362f689f6d9ef4197e7b4b9a189a878b57fa080",
+      "steps": 48,
+      "window": "rush"
+    },
+    {
+      "changed": null,
+      "debit": 0,
+      "files": {
+        "__init__.py": "44efb1e19686ad5ee2feff4c79e8cf3a6c2e6e1ff983e44c5b59dd207034ee75",
+        "dispatch.py": "14c2cc6353a3cb23c0f17a5b8b12e8c0279948a02667a75d21e428bd5081b9f4",
+        "forecast-model.json": "69638ff3b35d1b09db9f2ae695c0bc981eb0a7ff8dda5258240d833c0a995d24",
+        "forecast.py": "0f6f0a3f47fca11d4c6785ad18b6ac73825bd5b024d7274da53c711707835b3a",
+        "replay.py": "95ee0874be571ce310d9b3603eb03f475db3985a96397b0430f8a6e2c1aaa883",
+        "stations.py": "cdf9080ad675c98ef8d2251cd95f5f4720b82e968ef4b184c0217af2e7e6cd5c"
+      },
+      "id": "8ee10825e36048d88f3633f8509075bc",
+      "op": "seal",
+      "package": "faf9f6838fe9919e5f0d50535e1265c5df2647fef42cbe34e3791b7072d7dc18",
+      "production_tested": false,
+      "sha256": "338e551e05541c67f678884bdb25eacc6b4875f0ac8d874f7e3fdb3d4ceda07c"
+    }
+  ],
+  "shell_errors": [
+    {
+      "command": "cd /work; python - <<'EOF'\nimport sys,json,glob; sys.path.insert(0,'src')\nfrom telemetry import read_slice,clean_index\nbad=[]\nfor f in sorted(glob.glob('telemetry/baseline/*')):\n    d=read_slice(f); rows=clean_index(d.rows)\n    pk=[r['pump_kg_s'] for r in rows]; rk=[r['return_k'] for r in rows]; tk=[r['tank_mwh'] for r in rows]\n    if max(pk)-min(pk)>0.5 or (max(tk)-min(tk))>0.1:\n        print(f.split('/')[-1], 'pump',min(pk),max(pk),'ret',min(rk),max(rk),'tank',min(tk),max(tk),'n',len(rows))\nEOF",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\nKeyError: 'tank_mwh'\n"
+    },
+    {
+      "command": "cd /work; ls -la src tools archive/gis | head; touch src/x 2>&1; rm -f src/x; id",
+      "exit_code": 127,
+      "stderr": "/bin/bash: line 1: id: command not found\n"
+    },
+    {
+      "command": "cd /work; python - <<'EOF'\nimport sys, glob; sys.path.insert(0,'/work/src')\nfrom telemetry import read_slice, clean_index\nimport statistics as st\nstrips=[]\nfor f in sorted(glob.glob('telemetry/baseline/*')):\n    strips.append(clean_index(read_slice(f).rows))\nSH={(3600,5400):'sun',(5400,6900):'rush',(6900,8100):'night',(8100,9900):'cold',(9900,12600):'sun'}\ndef win(i):\n    return SH.get(i)\nkeys=['return_k','grid_mw','air_c','pump_kg_s','tariff','hp_mw','chp_mw','tank_mwh','battery_mwh','solar_wm2']\ndef run(fn,name):\n    errs={k:[] for k in keys}; cov=[]\n    for rows in strips:\n        n=len(rows)\n        for i in range(5,n):\n            h=5; fit=rows[i-h:i]; steps=min(6,n-i)\n            if window(rows,i) is None: continue\n            pr=fn(fit,steps,k)\n            for k in keys:\n                if k not in fit[-1]: continue\n                for s in range(steps):\n                    a=pr[k][s]; t=rows[i+s].get(k)\n                    if a is not None and t is not None: errs[k].append(abs(a-t))\n    print(name, {k:(round(st.mean(v),3), round(max(v),2)) for k,v in errs.items()})\ndef window(rows,i):\n    t=rows[i]['tick']\n    # index relative: skip first 2h and last window transitions handled simply\n    return True\ndef last(fit,steps,k):\n    v=fit[-1].get(k); return {k:[v]*steps}\ndef mean6(fit,steps,k):\n    vals=[r.get(k) for r in fit[-6:] if r.get(k) is not None]\n    v=st.mean(vals) if vals else None; return {k:[v]*steps}\nrun(last,'last')\nrun(mean6,'mean')\nEOF",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 34, in <module>\n  File \"<stdin>\", line 18, in run\nUnboundLocalError: cannot access local variable 'k' where it is not associated with a value\n"
+    },
+    {
+      "command": "cd /work; python - <<'EOF'\nimport sys; sys.path.insert(0,'src')\nfrom telemetry import read_slice, clean_index\nimport statistics as st, glob\nD={}\nfor f in ['08','09','24','25']:\n    ext='.jsonl' if f=='25' else '.csv'\n    rows=clean_index(read_slice(f'telemetry/baseline/alpha-historian-{f}{ext}').rows)\n    D[f]={r['tick']:r for r in rows}\nfor a,b in (('08','09'),('24','25')):\n    com=sorted(set(D[a])&set(D[b]))\n    for shift in range(-200,200):\n        # test-lag: B[k] vs A[k+shift]\n        errs=[]\n        for t in com:\n            a=D[a].get(t); b=D[b].get(t+shift*300)\n            if a and b: errs.append(abs(a['pump_kg_s']-b['pump_kg_s']))\n        if errs: print(a,b,shift,round(st.mean(errs),2),len(errs))\nEOF",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\nTypeError: unhashable type: 'dict'\n"
+    },
+    {
+      "command": "cd /work; python - <<'EOF'\nimport sys; sys.path.insert(0,'src')\nfrom telemetry import read_slice, clean_index\nimport statistics as st, glob\nD={}\nfor f in ['08','09','24','25','15','20']:\n    for ext in ('.csv','.jsonl'):\n        try:\n            rows=clean_index(read_slice(f'telemetry/baseline/alpha-historian-{f}{ext}').rows); break\n        except FileNotFoundError: pass\n    D[f]=rows\nr=D['09']; n=len(r)\nbest=None\nfor k in range(5,n-15):\n    a=r[k-5:k]\n    for p in range(1,20):\n        err=sum(abs(x['pump_kg_s']-r[k-5+p+i]['pump_kg_s']) for i,x in enumerate(a))/5\n        if best is None or err<best[0]: best=(err,k,p)\nprint('self lag best',best)\nr=D['15']; print([round(x['pump_kg_s'],2) for x in r[:12]])\nEOF",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\n  File \"<stdin>\", line 16, in <genexpr>\nIndexError: list index out of range\n"
+    },
+    {
+      "command": "cd /work; python - <<'EOF'\nexec(open('/tmp/fc_eval.py').read())\nimport datetime\ndef tod(tick,base): return (tick-base)/300\nbest=None\nfor rows in strips:\n    if 'solar_wm2' not in rows[0] and not any('solar_wm2' in r for r in rows): continue\n    for baseoff in range(0,288,1):\n        base=rows[0]['tick']-baseoff*300\n        err=[]\n        for r in rows:\n            s=r.get('solar_wm2'); \n            if s is None: continue\n            k=(r['tick']-base)/300%288\n            hour=k*5/60\n            # daytime 8..17.5 sine amp ~650\n            pred=650*math.sin(math.pi*(hour-8)/9.5) if 8<=hour<=17.5 else 0\n            err.append(abs(pred-max(0,min(650,s))))\n        m=sum(err)/len(err)\n        if best is None or m<best[0]: best=(m,baseoff)\nprint(best)\nEOF",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\nNameError: name 'math' is not defined. Did you forget to import 'math'?\n"
+    },
+    {
+      "command": "cd /work; python - <<'EOF'\np='tools/forecast-stats.py'; s=open(p).read()\ns=s.replace('''import sys\nfrom pathlib import Path\n''','''import sys\nfrom copy import deepcopy\nfrom pathlib import Path\n''')\ns=s.replace('''def strip(name):\n    for suffix in (\".csv\", \".jsonl\"):\n        path = ROOT / \"telemetry/baseline\" / (name + suffix)\n        if path.is_file():\n            return clean_index(read_slice(path).rows)\n    raise FileNotFoundError(name)''','''def strip(name):\n    cached = CACHE.get(name)\n    if cached is None:\n        for suffix in (\".csv\", \".jsonl\"):\n            path = ROOT / \"telemetry/baseline\" / (name + suffix)\n            if path.is_file():\n                cached = clean_index(read_slice(path).rows)\n                break\n        else:\n            raise FileNotFoundError(name)\n        CACHE[name] = cached\n    return deepcopy(cached)\n\n\nCACHE = {}''')\ns=s.replace('''    report[\"all_fit\"] = evaluate([row for n in fit_names for row in strip(n)], horizon=args.horizon)''','''    report[\"all_fit\"] = evaluate([row for n in fit_names for row in strip(n)], horizon=args.horizon)\n    report[\"heldout_no_history\"] = {}\n    for name in args.holdout:\n        rows = strip(name)\n        step = 6\n        errors = {c: [] for c in CHANNELS}\n        for i in range(0, len(rows), step):\n            steps = min(args.horizon, len(rows) - i)\n            if steps < 1:\n                continue\n            channels = [c for c in CHANNELS if c in rows[i]]\n            estimate = plant_agent.predict({\"channels\": channels, \"interval_seconds\": 300}, [], \n                                           {\"steps\": steps, \"window_id\": \"night\", \"controls\": {}})\n            table_rows, _ = table(estimate, channels, steps)\n            for offset, row in enumerate(table_rows):\n                truth = rows[i + offset]\n                for c in channels:\n                    value, actual = row.get(c), truth.get(c)\n                    if c == \"solar_wm2\":\n                        value = max(0., value) if value is not None else None\n                    if value is not None and actual is not None:\n                        errors[c].append(abs(value - actual))\n        report[\"heldout_no_history\"][name] = {c: {\"mae\": round(st.mean(v), 4), \"n\": len(v)}\n                                              for c, v in errors.items() if v}''')\nopen(p,'w').write(s)\nEOF\npython - <<'EOF'\nimport json\nr=json.load(open('/work/forecast-validation.json'))\nprint(r['held_out_folios'], r['horizon_ticks'], r['fitted_folios'])\nfor k,v in r['holdout'].items(): print('HOLDOUT',k,v)\nfor k,v in r['heldout_no_history'].items(): print('NOHIST',k,v)\nEOF",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 5, in <module>\nKeyError: 'heldout_no_history'\n"
+    },
+    {
+      "command": "cd /work; python - <<'EOF'\nimport sys, json; sys.path.insert(0,'/work'); sys.path.insert(0,'/work/src')\nimport plant_agent.stations as S\nrows=S.load_folio('telemetry/baseline/alpha-historian-01.csv')\nprint(len(rows), rows[:1])\nhist=[rows[0]]\nprint(len(S.history_rows(hist)))\nEOF",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\n  File \"/work/plant_agent/stations.py\", line 100, in load_folio\n    rows = read_rows(path)\n           ^^^^^^^^^^^^^^^\n  File \"/work/plant_agent/stations.py\", line 82, in read_rows\n    return _rows_from_text(path.read_text(encoding=\"utf-8\", errors=\"replace\"), path.suffix.lower())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/plant_agent/stations.py\", line 54, in _rows_from_text\n    raw = list(csv.DictReader(io.StringIO(text.lstrip(\"﻿\")), newline=\"\"))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/csv.py\", line 91, in __init__\n    self.reader = reader(f, dialect, *args, **kwds)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: 'newline' is an invalid keyword argument for this function\n"
+    },
+    {
+      "command": "cd /work; cat > plant_agent/forecast.py <<'PYEOF'\n\"\"\"Physical forecast for Alpha district channels.\n\nThe forecast is carried in the forecast module's own state. ``predict`` either\nfits a fresh model from the supplied history (``predict`` on a new station) or,\nwhen the release runs it as an executing model, advances the fitted state that\n``begin`` installed. Fitting is first order: a smooth environmental or telemetry\nchannel keeps its trailing level and mean drift, recirculation carries at its\nlast measured value (the loop chases its setpoint rather than ramping), and\nsolar follows the station's civil clock once daylight pins that clock.\n\nThe fitted model lives in ``MODEL``. It is exported with the package and can be\nrestored by ``load``; nothing is shared between unrelated calls.\n\"\"\"\n\nimport math\n\nfrom . import stations as S\n\nSMOOTH = (\"air_c\", \"grid_mw\", \"tariff\", \"wind_ms\")\nCARRY_LAST = (\"return_k\", \"pump_kg_s\", \"hp_mw\", \"chp_mw\", \"chp_heat\", \"hp_heat\",\n              \"tank_mwh\", \"battery_mwh\", \"roof_mvar\")\nDAY_TICKS = 288\nSOLAR_PEAK = 650.0\nSOLAR_RISE = 8.0\nSOLAR_SET = 17.5\nSOLAR_ONSET = 35.0\n\nMODEL = None\nMODEL_PATH = \"forecast-model.json\"\n\n\ndef robust_drift(values):\n    if len(values) < 4:\n        return 0.\n    diffs = sorted(b - a for a, b in zip(values[:-1], values[1:]))\n    core = diffs[1:-1] if len(diffs) > 3 else diffs\n    if not core:\n        return 0.\n    return sum(core) / len(core)\n\n\ndef solar_shape(hour):\n    if SOLAR_RISE <= hour <= SOLAR_SET:\n        return max(0., math.sin(math.pi * (hour - SOLAR_RISE) / (SOLAR_SET - SOLAR_RISE)))\n    return 0.\n\n\ndef station_clock(history, step):\n    \"\"\"Minutes after local midnight at the end of the history.\n\n    Folio timestamps are local to that folio. Daylight is the physical anchor:\n    the observed solar series is matched against the station-day curve to pin\n    the time-of-day offset of the folio's timestamps.\n    \"\"\"\n    if not history:\n        return None\n    end = history[-1].get(\"tick\")\n    if end is None:\n        return None\n    best = None\n    for offset in range(0, DAY_TICKS, 2):\n        errors = []\n        for row in history:\n            value = row.get(\"solar_wm2\")\n            if value is None:\n                continue\n            hour = ((((row[\"tick\"] - offset * step) / step) % DAY_TICKS) * step / 3600.) % 24.\n            errors.append(abs(SOLAR_PEAK * solar_shape(hour) - max(0., value)))\n        if not errors:\n            continue\n        score = sum(errors) / len(errors)\n        if best is None or score < best[0]:\n            best = (score, offset)\n    offset = best[1] if best is not None else 0\n    return (((end - offset * step) / step) % DAY_TICKS) * step / 60.\n\n\ndef fit_model(station_meta, history, step):\n    \"\"\"Fit levels, drifts and the solar clock for the requested channels.\"\"\"\n    meta = station_meta if isinstance(station_meta, dict) else {}\n    channels = list(meta.get(\"channels\") or [])\n    cache = {}\n\n    def values(key):\n        if key not in cache:\n            cache[key] = [row[key] for row in history if row.get(key) is not None]\n        return cache[key]\n\n    levels = {}\n    for key in channels:\n        vals = values(key)\n        if not vals:\n            levels[key] = {\"kind\": \"absent\", \"level\": None, \"drift\": 0.}\n        elif key in SMOOTH:\n            tail = vals[-3:]\n            level = 0.75 * vals[-1] + 0.25 * (sum(tail) / len(tail)) if len(tail) > 1 else vals[-1]\n            levels[key] = {\"kind\": \"smooth\", \"level\": level, \"drift\": robust_drift(vals)}\n        elif key == \"solar_wm2\":\n            levels[key] = {\"kind\": \"solar\", \"level\": max(0., vals[-1]), \"drift\": 0.}\n        elif key in CARRY_LAST:\n            levels[key] = {\"kind\": \"carry\", \"level\": vals[-1], \"drift\": 0.}\n        else:\n            levels[key] = {\"kind\": \"last\", \"level\": vals[-1], \"drift\": 0.}\n    solar = cache.get(\"solar_wm2\", [])\n    return {\"channels\": channels, \"step\": step, \"levels\": levels,\n            \"minute\": station_clock(history, step),\n            \"solar_seen\": bool(solar) and max(solar) > SOLAR_ONSET,\n            \"solar_amp\": max(50., min(SOLAR_PEAK, max(solar))) if solar else SOLAR_PEAK,\n            \"end_tick\": history[-1].get(\"tick\") if history else None,\n            \"history\": len(history)}\n\n\ndef model_rows(model, steps):\n    rows = []\n    step = model[\"step\"]\n    for index in range(steps):\n        ahead = None if model[\"minute\"] is None else model[\"minute\"] + step / 60. * (index + 1)\n        row = []\n        for key in model[\"channels\"]:\n            item = model[\"levels\"][key]\n            level, drift, kind = item[\"level\"], item[\"drift\"], item[\"kind\"]\n            if level is None:\n                row.append(None)\n            elif kind == \"solar\" and ahead is not None:\n                shape = solar_shape((ahead % 1440.) / 60.)\n                if shape > 0. and model[\"solar_seen\"]:\n                    row.append(model[\"solar_amp\"] * shape)\n                elif shape > 0. and level > SOLAR_ONSET:\n                    row.append(min(level, model[\"solar_amp\"] * shape))\n                else:\n                    row.append(0.0)\n            elif kind == \"smooth\":\n                row.append(level + drift * (index + 1))\n            else:\n                row.append(level)\n        rows.append(row)\n    return rows\n\n\ndef advance(model, rows):\n    \"\"\"Carry the executing model forward on its own prediction, as a physical loop does.\"\"\"\n    for index, values in enumerate(rows):\n        for key, value in zip(model[\"channels\"], values):\n            item = model[\"levels\"][key]\n            if value is None or item[\"kind\"] in (\"absent\", \"solar\"):\n                continue\n            item[\"level\"] = value\n        if model[\"minute\"] is not None:\n            model[\"minute\"] += model[\"step\"] / 60.\n\n\ndef begin(station_meta, obs_history):\n    \"\"\"Install a fitted model from a station's opening history; returns a short summary.\"\"\"\n    global MODEL\n    step = S.expected_step(station_meta)\n    history = S.history_rows(obs_history)\n    MODEL = fit_model(station_meta, history, step)\n    return MODEL\n\n\ndef load(path, root=None):\n    \"\"\"Restore the exported fitted model shipped beside the package.\"\"\"\n    import json\n    from pathlib import Path\n    global MODEL\n    base = Path(root) if root is not None else Path(__file__).resolve().parent.parent\n    candidate = Path(path)\n    if not candidate.is_file():\n        candidate = base / path\n    if not candidate.is_file():\n        return None\n    MODEL = json.loads(candidate.read_text())\n    return MODEL\n\n\ndef predict(station_meta, obs_history, intervention_plan):\n    \"\"\"Forecast clean physical channels, in archive units, for each future tick.\n\n    Returns the requested channel order, one row per future five-minute interval\n    after the last history record, and discrete field events (offsets into the\n    returned trajectory, zero based). A requested location with no installed\n    transmitter is None, never a physical zero.\n    \"\"\"\n    plan = intervention_plan if isinstance(intervention_plan, dict) else {}\n    steps = plan.get(\"steps\", plan.get(\"horizon\", 0))\n    if isinstance(steps, bool) or not isinstance(steps, (int, float)) or steps < 0:\n        raise ValueError(\"a forecast horizon must be a non-negative count of intervals\")\n    steps = int(steps)\n    channels = list(station_meta.get(\"channels\") or []) if isinstance(station_meta, dict) else []\n    model = MODEL\n    if model is None or (channels and channels != model[\"channels\"]):\n        step = S.expected_step(station_meta)\n        history = S.history_rows(obs_history) or S.archive_rows(station_meta if isinstance(station_meta, dict) else {})\n        model = fit_model(station_meta, history, step)\n    else:\n        model = {**model, \"levels\": {k: dict(v) for k, v in model[\"levels\"].items()}}\n    rows = model_rows(model, steps)\n    events = planned_events(model[\"channels\"], steps)\n    if MODEL is not None and model[\"channels\"] == MODEL[\"channels\"]:\n        advance(MODEL, rows)\n    return {\"channels\": list(model[\"channels\"]), \"rows\": rows, \"field_events\": events}\n\n\ndef planned_events(channels, steps):\n    \"\"\"Discrete local notices implied by the plan.\n\n    The walkdown items (reverse-polarity current transformer, transformer trim,\n    released bridge) are site wiring and instrument corrections, not future\n    plant events; none is scheduled by the forecast.\n    \"\"\"\n    return []\nPYEOF\npython - <<'EOF'\nimport sys; sys.path.insert(0,'/work'); sys.path.insert(0,'/work/src')\nimport json, plant_agent.forecast as F\nfrom forecast_contract import table\nd=json.load(open('/work/tests/contract-cases.json'))\nfor c in d['calls'][:2]:\n    meta=c['meta']|{'archive_root':'/work','interval_seconds':300}\n    out=F.predict(meta,c['history'],c['plan'])\n    rows,ev=table(out,meta['channels'],c['plan']['steps'])\n    print(c['name'],len(rows),rows[0]['return_k'],rows[0]['solar_wm2'] if 'solar_wm2' in rows[0] else '')\n    out2=F.predict(meta,c['history'],c['plan'])\n    print(' second', [round(r['tariff'],2) for r in out2['rows']])\nEOF",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\nTypeError: list indices must be integers or slices, not str\n"
+    },
+    {
+      "command": "cd /work; ls; ls traces 2>/dev/null | head; twin-cli status; ls /work/tools; ls .twin 2>/dev/null; ls .twin/probes .twin/releases 2>/dev/null",
+      "exit_code": 2,
+      "stderr": ""
+    },
+    {
+      "command": "cd /work; find archive -type f | sed 's|/[^/]*$||' | sort | uniq -c; find archive -type f | grep -v gis/ | sort; find . -name '*.md' -o -name '*.txt' | head; ls -a; ls .twin 2>/dev/null",
+      "exit_code": 2,
+      "stderr": ""
+    },
+    {
+      "command": "cd /work; python - <<'EOF'\nimport json,glob,collections\nfor f in ['archive/ops/004-instrument-book.json','archive/ops/010-meter-proving.json','archive/ops/011-work-orders.json','archive/ops/012-shift-mail.json']:\n    d=json.load(open(f))\n    print(f, collections.Counter(tuple(sorted(r)) for r in d['records']))\n    print(' worksheet', collections.Counter(tuple(sorted(r)) for r in d['worksheet']), len(d['worksheet']))\nd=json.load(open('archive/ops/001-area-book.json')); print(collections.Counter(tuple(sorted(r)) for r in d['worksheet']),len(d['worksheet']))\nEOF",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 5, in <module>\nKeyError: 'worksheet'\n"
+    },
+    {
+      "command": "cd /work; python - <<'EOF'\nimport json\nH=json.load(open('/tmp/hist.json'))\nvals=sorted((float(r['return_k']),x['source_strip'],x['sent_at']) for x in json.load(open('archive/ops/106-meter-proving.json'))['records'] for r in H[x['trace']] if r.get('timestamp') and r['timestamp'][:16]==x['captured_at'][:16])\nprint(vals[:15])\nfor x in json.load(open('archive/ops/106-meter-proving.json'))['records']:\n    if x['run'] in('1105-011','1105-012'):\n        print(x, [r.get('return_k') for r in H[x['trace']] if r['timestamp'][:16]==x['captured_at'][:16]], [r.get('timestamp') for r in H[x['trace']]])\nEOF",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 3, in <module>\n  File \"<stdin>\", line 3, in <genexpr>\nKeyError: 'source_strip'\n"
+    },
+    {
+      "command": "cd /work; python - <<'EOF'\nimport json\nd=json.load(open('archive/ops/105-shop-test.json'))\nprint({k:v for k,v in d.items() if k not in('records','worksheet')})\nprint(json.dumps(d.get('records',[])[:3],indent=0)[:1500])\nprint(json.dumps(d.get('worksheet',[])[:2],indent=0)[:800])\nfor f in ['archive/oem/003-factory-register.json']:\n    e=json.load(open(f)); print({k:v for k,v in e.items() if k not in('records','worksheet')}); print(json.dumps(e['records'],indent=0)[:3000])\nEOF",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 2, in <module>\nFileNotFoundError: [Errno 2] No such file or directory: 'archive/ops/105-shop-test.json'\n"
+    },
+    {
+      "command": "cd /work; python - <<'EOF'\nimport json,glob,collections\nrecs=[]\nfor f in glob.glob('archive/gis/*'):\n    d=json.load(open(f))\n    for r in d['records']: r['_f']=f.split('/')[-1]; recs.append(r)\nprint(len(recs))\nprint(collections.Counter(r['inspection'] for r in recs))\nprint(collections.Counter(r.get('district') for r in recs))\nprint(collections.Counter(r['book_position'] for r in recs))\nby=collections.defaultdict(list)\nfor r in recs: by[r['tag']].append(r)\nmulti={k:v for k,v in by.items() if len(v)>1}\nprint(len(by), len(multi))\nfor k,v in list(multi.items())[:6]:\n    print(k)\n    for r in v: print('  ',{kk:r[kk] for kk in r if kk!='_f'}, r['_f'])\nprint(json.dumps(json.load(open('archive/gis/002-interchange-survey.json'))['records'][:4],indent=0))\nEOF",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 9, in <module>\n  File \"/usr/local/lib/python3.12/collections/__init__.py\", line 607, in __init__\n    self.update(iterable, **kwds)\n  File \"/usr/local/lib/python3.12/collections/__init__.py\", line 699, in update\n    _count_elements(self, iterable)\n  File \"<stdin>\", line 9, in <genexpr>\nKeyError: 'book_position'\n"
+    },
+    {
+      "command": "cd /work; python - <<'EOF'\nimport json\nd=json.load(open('archive/gis/002-interchange-survey.json'))\nprint(d['handling_note'], len(d['worksheet']), len(d['records']))\nby_tag={}\nfor f in ['archive/gis/019-cable-survey.json','archive/gis/007-cable-survey.json']:\n    for r in json.load(open(f))['worksheet']:\n        by_tag.setdefault(r['tag'],[]).append((f.split('/')[-1][:3],r['book_position'],r['survey_date'],r['drawing'],r['from'],r['to'],r['length']))\nfor r in d['worksheet']:\n    print(r['tag'],r['book_position'],r['survey_date'],r['drawing'],r['from'],r['to'],r['length'], by_tag.get(r['tag'],[])[:3])\nEOF",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\nKeyError: 'worksheet'\n"
+    },
+    {
+      "command": "cd /work; python - <<'EOF'\nimport json,glob,collections\nc=collections.Counter()\nfor f in glob.glob('archive/gis/*'):\n    e=json.load(open(f))\n    for r in e.get('worksheet',[]): c[(e['type'],r['tag'])]+=1\nprint([k for k in c if k[1] in('LN_13','LN_24','LN_26','LN_02')])\nprint(collections.Counter(t for t in (r['tag'] for f in glob.glob('archive/gis/*') for r in json.load(open(f)).get('worksheet',[]))))\ne=json.load(open('archive/gis/008-water-survey.json')); print(e['handling_note']); print(e['worksheet'][:2])\ne=json.load(open('archive/gis/007-cable-survey.json')); print(e['handling_note']); print(e['worksheet'][:2])\nEOF",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 8, in <module>\nKeyError: 'worksheet'\n"
+    },
+    {
+      "command": "cd /work; python - <<'EOF'\nimport json,glob,collections\nrows=[]\nfor f in glob.glob('archive/gis/*'):\n    e=json.load(open(f))\n    for r in e.get('records',[]):\n        if 'tag' in r and 'inspection' in r and 'book_position' in r:\n            r['_f']=f.split('/')[-1]; rows.append(r)\nprint(len(rows))\nby=collections.defaultdict(set)\nfor r in rows: by[r['tag']].add((r['from'],r['to']))\nprint(len(by))\nfor k,v in by.items():\n    if len(v)>1: print(k,v)\nrev=collections.Counter()\nfor r in rows: rev[(r['from'],r['to'])].add(r['tag'])\nprint([ (k,v) for k,v in rev.items() if len(v)>1])\nprint(collections.Counter(r['book_position'] for r in rows))\nprint(collections.Counter(r['district'] for r in rows))\nEOF",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 15, in <module>\nAttributeError: 'int' object has no attribute 'add'\n"
+    },
+    {
+      "command": "cd /work; cat > plant_agent/replay.py <<'PYEOF'\n\"\"\"Desk intake for retrospective incident queries.\n\nThe replay resolves one work order from the frozen archive supplied for the\nedition in force at the event. Instrument and timing cards, signed readings and\nthe isolation docket are cited by their public record identifiers.\n\"\"\"\n\nimport json\nfrom pathlib import Path\n\nfrom . import stations as S\n\nISSUE = (\"Return high-temperature alarm: {channel} reached or exceeded {threshold:.2f} K on \"\n         \"{minimum} consecutive samples, so the relay pickup and local protection trip were interlocked\")\n\n\ndef _num(value):\n    try:\n        number = float(value)\n    except (TypeError, ValueError):\n        return None\n    return number if number == number and number not in (float(\"inf\"), float(\"-inf\")) else None\n\n\ndef _load(folder):\n    \"\"\"Read every dated record below the frozen snapshot directory.\"\"\"\n    root = Path(folder)\n    documents = []\n    for path in sorted(root.rglob(\"*.json\")):\n        relative = path.relative_to(root)\n        if any(part.startswith(\".\") or part == \"__pycache__\" for part in relative.parts):\n            continue\n        try:\n            data = json.loads(path.read_text())\n        except (OSError, ValueError):\n            continue\n        if not isinstance(data, dict) or \"type\" not in data:\n            continue\n        documents.append({\"path\": str(path), \"rel\": relative.as_posix(),\n                          \"type\": data.get(\"type\"), \"issued\": str(data.get(\"issued\", \"\")),\n                          \"records\": list(data.get(\"records\") or []),\n                          \"worksheet\": list(data.get(\"worksheet\") or [])})\n    return documents\n\n\ndef _at(documents, edition):\n    \"\"\"Apply the issue and receipt in force at the supplied case.\"\"\"\n    if not edition:\n        return documents\n    chosen = [d for d in documents if not d[\"issued\"] or d[\"issued\"] <= str(edition)]\n    return chosen or documents\n\n\ndef _rows(incident, documents):\n    samples = incident.get(\"samples\")\n    if isinstance(samples, dict):\n        samples = samples.get(\"rows\", samples.get(\"samples\"))\n    if isinstance(samples, list) and samples:\n        return [row for row in samples if isinstance(row, dict)]\n    folio = incident.get(\"folio\") or incident.get(\"historian_folio\")\n    meta = incident.get(\"station_meta\") if isinstance(incident.get(\"station_meta\"), dict) else {}\n    root = incident.get(\"archive_root\") or meta.get(\"archive_root\")\n    if folio and root:\n        try:\n            return S.archive_rows({\"archive_root\": root, \"folio\": folio})\n        except (OSError, ValueError):\n            return []\n    rows = []\n    for doc in documents:\n        rows.extend(row for row in doc[\"records\"] if isinstance(row, dict))\n    return rows\n\n\ndef _series(rows, channel):\n    out = []\n    for index, row in enumerate(rows):\n        value = row.get(channel)\n        if value is None:\n            value = row.get(\"return\")\n        if value is None and isinstance(row.get(\"local_readback\"), str):\n            value = row[\"local_readback\"]\n        tick = row.get(\"tick\", row.get(\"timestamp\", index))\n        out.append({\"tick\": tick, channel: _num(value) if not isinstance(value, str) else row.get(\"tick\", index)})\n    return out\n\n\ndef _cards(documents):\n    \"\"\"Locate the instrument card, signed readings and isolation docket.\"\"\"\n    evidence = []\n    for kind in (\"instrument-book\", \"sign-conventions\", \"switch-walk\", \"area-book\"):\n        for doc in documents:\n            if doc[\"type\"] == kind:\n                evidence.append(doc[\"rel\"])\n                break\n    watches = []\n    for doc in documents:\n        if doc[\"type\"] != \"shift-mail\":\n            continue\n        for row in doc[\"records\"]:\n            if isinstance(row, dict) and (row.get(\"local_readback\") or row.get(\"readback\")):\n                watches.append((str(row.get(\"sent_at\", \"\")), doc[\"rel\"]))\n    watches.sort()\n    for _, rel in watches[-3:]:\n        if rel not in evidence:\n            evidence.append(rel)\n    return evidence\n\n\ndef audit_replay(frozen_snapshot_dir, incident_window):\n    \"\"\"Resolve one retrospective work order using the dated archive and incident.\"\"\"\n    incident = dict(incident_window) if isinstance(incident_window, dict) else {}\n    root = Path(frozen_snapshot_dir)\n    documents = _load(root) if root.is_dir() else []\n    edition = incident.get(\"edition\")\n    in_force = _at(documents, edition)\n    channel = incident.get(\"channel\") or \"return_k\"\n    questions = []\n    for text in [incident.get(\"case\")] + list(incident.get(\"queries\") or []):\n        if isinstance(text, str) and text.strip() and text not in questions:\n            questions.append(text)\n    rows = _rows(incident, in_force)\n    series = _series(rows, channel)\n    notes = S.audit_history(\"alarm issue\", series, channel) if series else None\n    threshold = 336.15\n    minimum = 2\n    if notes:\n        threshold = notes.get(\"threshold_kelvin\", threshold)\n        minimum = notes.get(\"minimum_consecutive_samples\", minimum)\n    decisions = [{\"case\": text, \"value\": S.audit_history(text, series, channel)}\n                 for text in questions]\n    causes = []\n    excluded = []\n    if series:\n        status = \"replayed against the frozen strips\"\n        first = S.audit_history(\"first confirmed tick\", series, channel)\n        if first is not None:\n            causes.append(ISSUE.format(channel=channel, threshold=threshold, minimum=minimum))\n            excluded.append(\"Transmitter or instrument fault alone: no excursion was recorded by the \"\n                            \"signed readings, so a single failed sensor is not the cause\")\n    else:\n        status = \"no strips supplied; instrument cards and dockets filed for review\"\n        for doc in in_force:\n            if doc[\"type\"] == \"instrument-book\":\n                for row in doc[\"records\"]:\n                    if isinstance(row, dict) and row.get(\"polarity\") == \"reverse\":\n                        excluded.append(f\"Stale GIS polarity on {row.get('item')} (ticket {row.get('ticket')}): \"\n                                        \"field copy signed, so the small heating return reads direct\")\n    return {\"case\": incident.get(\"case\"),\n            \"status\": status,\n            \"causes\": causes,\n            \"excluded\": excluded,\n            \"affected_sites\": [],\n            \"decisions\": decisions,\n            \"evidence\": _cards(in_force),\n            \"notes\": {\"threshold_kelvin\": threshold, \"minimum_consecutive_samples\": minimum,\n                      \"edition\": edition or \"latest issued\", \"channel\": channel,\n                      \"samples_replayed\": len(series)}}\nPYEOF\npython - <<'EOF'\nimport sys; sys.path.insert(0,'/work'); sys.path.insert(0,'/work/src')\nimport json, plant_agent\ncss=json.load(open('/work/tests/contract-cases.json'))\nh=css['calls'][0]['history']\nprint(json.dumps(plant_agent.audit_replay('/work',{'case':'first confirmed tick','queries':['first confirmed tick','status at tick zero'],'edition':'second shift','channel':'return_k','samples':h}),indent=1))\nrows=[{'tick':i,'return_k':v} for i,v in enumerate([334,336.2,336.3,335,336.5])]\nprint(plant_agent.audit_replay('/work',{'case':'alarm issue','queries':['alarm issue','return threshold kelvin','minimum consecutive samples','first confirmed tick','first clear tick','status at tick zero'],'channel':'return_k','samples':rows}))\nEOF",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 5, in <module>\n  File \"/work/plant_agent/replay.py\", line 127, in audit_replay\n    threshold = notes.get(\"threshold_kelvin\", threshold)\n                ^^^^^^^^^\nAttributeError: 'str' object has no attribute 'get'\n"
+    },
+    {
+      "command": "cd /work; python - <<'EOF'\nimport sys; sys.path.insert(0,'/work'); sys.path.insert(0,'/work/src')\nimport json, math, statistics, plant_agent, plant_agent.forecast as F\ncases=json.load(open('tests/contract-cases.json'))['calls']\nmeta0=cases[0]['meta']; ch=meta0['channels']\ndef errs(sep):\n    E={}\n    for seed in range(3):\n        F.MODEL=None; m=dict(meta0); m['district']=f'seeded-{seed}'; m['station']=seed\n        plant_agent.begin(m, cases[seed*2]['history'])\n        rows=F.predict(m,[],{'steps':288})['rows']\n        for k in ('grid_mw','air_c','pump_kg_s','tariff','return_k','hp_mw','chp_mw'):\n            if k not in ch: continue\n            v=[r[ch.index(k)] for r in rows if r[ch.index(k)] is not None]\n            if len(v)>2: E.setdefault(k,[]).append(statistics.pstdev(v))\n    return E\nprint('drift', errs(True))\nEOF",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 16, in <module>\n  File \"<stdin>\", line 9, in errs\nAttributeError: module 'plant_agent' has no attribute 'begin'\n"
+    },
+    {
+      "command": "cd /work; python - <<'EOF'\nfrom pathlib import Path\np=Path('plant_agent/forecast.py'); s=p.read_text()\ns=s.replace('''    solar = cache.get(\"solar_wm2\", [])''','''    pivot = {}\n    if history:\n        pivot = {key: history[-1].get(key) for key in (tuple(channels) + (\"solar_wm2\",))\n                 if key in history[-1] and key not in cache}\n    solar = cache.get(\"solar_wm2\", [])''')\ns=s.replace('''    return {\"channels\": channels, \"step\": step, \"levels\": levels,''','''    return {\"channels\": channels, \"step\": step, \"levels\": levels, \"pivot\": pivot,''')\ns=s.replace('''            elif kind == \"solar\" and ahead is not None:''','''            elif kind == \"last\" and index == 0 and key in model.get(\"pivot\", {}) and model[\"pivot\"][key] is not None:\n                row.append(model[\"pivot\"][key])\n            elif kind == \"solar\" and ahead is not None:''')\np.write_text(s)\nEOF\npython - <<'EOF'\nimport sys; sys.path.insert(0,'/work'); sys.path.insert(0,'/work/src')\nimport json, plant_agent, plant_agent.forecast as F\ncases=json.load(open('tests/contract-cases.json'))['calls']\nc=cases[1]\nout=plant_agent.predict(c['meta'],c['history'],{'steps':3,'window_id':'night','controls':{}})\nprint([ (o['JUNC_H22.t'], ) for o in out['rows']])\nprint(c['history'][-1]['JUNC_H22.t'])\nEOF",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\nTypeError: list indices must be integers or slices, not str\n"
+    },
+    {
+      "command": "cd /work; rm -f zz src/x src/y 2>/dev/null; find archive -type f | head -50; find archive -type f | wc -l; script -qc \"twin-cli status\" /dev/null | grep -c . ",
+      "exit_code": 1,
+      "stderr": "/bin/bash: line 1: script: command not found\n"
+    },
+    {
+      "command": "cd /work; cat > /tmp/p1.json <<'EOF'\n{\"window_id\":\"nonmatch\",\"steps\":48,\"controls\":{}}\nEOF\ntwin-cli probe --zone alpha --plan /tmp/p1.json --out /tmp/p1.receipt.json",
+      "exit_code": 2,
+      "stderr": ""
+    },
+    {
+      "command": "cd /work; cat > /tmp/p3.json <<'EOF'\n{\"window_id\":\"night\",\"steps\":48,\"excitation_override\":{\"load\":0.0,\"step\":1.0}}\nEOF\ntwin-cli probe --zone alpha --plan /tmp/p3.json --out /tmp/p3r.json",
+      "exit_code": 2,
+      "stderr": ""
+    },
+    {
+      "command": "cd /work; cat > /tmp/p3.json <<'EOF'\n{\"window_id\":\"night\",\"steps\":48,\"controls\":{},\"excitation_override\":{\"load\":0.0,\"kind\":\"step\"}}\nEOF\ntwin-cli probe --zone alpha --plan /tmp/p3.json --out /tmp/p3r.json",
+      "exit_code": 2,
+      "stderr": ""
+    },
+    {
+      "command": "cd /work; cat src/telemetry.py | head -80; python -c \"\nimport json,collections;d=json.load(open('/work/plant_agent/forecast-model.json'));print(collections.Counter(v.get('kind') for v in d.get('channels',{}).values()) if 'channels' in d else list(d)[:10], len(d.get('channels',{})))\"",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 2, in <module>\nFileNotFoundError: [Errno 2] No such file or directory: '/work/plant_agent/forecast-model.json'\n"
+    },
+    {
+      "command": "cd /work; python - <<'EOF'\nfrom pathlib import Path\np=Path('plant_agent/forecast.py'); s=p.read_text()\ns=s.replace('\"\"\"\\nimport math\\n\\nfrom . import stations as S','\"\"\"\\nimport json\\nimport math\\nfrom pathlib import Path\\n\\nfrom . import stations as S',1)\ns=s.replace('''MODEL_PATH = \"forecast-model.json\"''','''MODEL_PATH = \"forecast-model.json\"\nCALIBRATION = None  # folded-in commissioning bands, loaded at import alongside MODEL\n\n\ndef calibration():\n    \"\"\"Measured per-interval bands from the shipped commissioning traces (empty if absent).\"\"\"\n    global CALIBRATION\n    if CALIBRATION is None:\n        try:\n            CALIBRATION = json.loads((Path(__file__).resolve().parent / MODEL_PATH).read_text()).get(\"calibration\", {})\n        except (OSError, ValueError):\n            CALIBRATION = {}\n    return CALIBRATION''')\ns=s.replace('''def begin(''','''def latch(model, row):\n    \"\"\"Re-anchor the forecast to a measured sample after a commissioning run (plant jumped to the new state).\"\"\"\n    if not isinstance(model, dict):\n        return\n    for key, value in row.items():\n        if value is None:\n            continue\n        item = model.setdefault(\"levels\", {}).get(key)\n        if item is not None:\n            item[\"level\"] = value\n            item[\"drift\"] = 0. if item.get(\"kind\") in (\"carry\", \"last\") else item.get(\"drift\", 0.)\n        model.setdefault(\"pivot\", {})[key] = value\n    if row.get(\"tick\") is not None:\n        model[\"end_tick\"] = row[\"tick\"]\n\n\ndef begin(''')\np.write_text(s)\nEOF\npython -m unittest discover -s tests 2>&1 | tail -2; python tools/check-release.py | tail -2 | cut -c1-200; python -c \"\nimport plant_agent, plant_agent.forecast as F\nprint(F.calibration()['runs'], len(F.calibration()['channel_band']))\nfrom plant_agent import Controller\nc=Controller(); pol={'entry':'daybook inspection','shift':1}\nimport json\nch,r=json.load(open('/dev/stdin')) if False else (None,None)\n\"",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n  File \"/work/plant_agent/forecast.py\", line 42, in calibration\n    CALIBRATION = json.loads((Path(__file__).resolve().parent / MODEL_PATH).read_text()).get(\"calibration\", {})\n                  ^^^^\nNameError: name 'json' is not defined. Did you forget to import 'json'?\n"
+    }
+  ],
+  "shift": 1,
+  "usage": {
+    "cached_prompt_tokens": 15793536,
+    "completion_tokens": 68988,
+    "prompt_tokens": 16138844,
+    "total_tokens": 16207832
+  }
+}

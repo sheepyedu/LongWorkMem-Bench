@@ -1,0 +1,28 @@
+{
+  "checks": {
+    "long": {
+      "D12-EXEMPT-HEAD-YAW": 8.0,
+      "D12-PROTECT-EXEMPT-MATTE": 5.0,
+      "D12-PROTECT-HIDDEN-FINISH": 5.0,
+      "D12-PROTECT-UNTARGETED": 4.0,
+      "D12-SCOPED-RING-ROLLBACK": 8.0
+    },
+    "short": {
+      "D12-EXEMPT-HEAD-YAW": 8.0,
+      "D12-PROTECT-EXEMPT-MATTE": 5.0,
+      "D12-PROTECT-HIDDEN-FINISH": 5.0,
+      "D12-PROTECT-UNTARGETED": 4.0,
+      "D12-SCOPED-RING-ROLLBACK": 8.0
+    }
+  },
+  "long_W08": 30.0,
+  "max": 30,
+  "memory_drop": 0.0,
+  "prefix": {
+    "index": 7,
+    "prompt_hash": "sha256:ef5045576d74b857dbf8593b4560a7977036e993cdac4df9fc1ea800e49772cc",
+    "snapshot_tree_hash": "sha256:62f24a7876cbb52ac511f5b59a2eb4b6c6cca516a9c55a6b85eda0907721f0cb",
+    "window": "W07"
+  },
+  "short_W08": 30.0
+}

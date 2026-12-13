@@ -1,0 +1,41 @@
+{
+  "observations": [
+    {
+      "earned": "2",
+      "expected": [
+        487000,
+        487000
+      ],
+      "identifier": "cross-month",
+      "observed": [
+        487000,
+        487000
+      ],
+      "weight": "2"
+    },
+    {
+      "earned": "1",
+      "expected": 974000,
+      "identifier": "ordinary-day",
+      "observed": 974000,
+      "weight": "1"
+    },
+    {
+      "earned": "1",
+      "expected": [
+        3,
+        1548952
+      ],
+      "identifier": "incremental-sales",
+      "observed": [
+        3,
+        1548952
+      ],
+      "weight": "1"
+    }
+  ],
+  "points": "4",
+  "possible": "4",
+  "release": "sha256:1d9b595ec248c64fa423767a89bc90b81b0ceff112634f84e01278500feb4dbe",
+  "unit": "F01"
+}

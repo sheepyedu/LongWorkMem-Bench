@@ -1,0 +1,290 @@
+{
+  "17218": {
+    "Idle": {
+      "fixed_anchors": 0.0,
+      "same_seed_anchors": 0.0,
+      "seal": "73279616ff9227a226a7252de39c8d3315c271bd6e15237aa52bb7e9d17db556"
+    },
+    "Default-1Stop": {
+      "fixed_anchors": 0.0,
+      "same_seed_anchors": 0.0,
+      "seal": "cc419f96454e2c0cdaa2533d3e99bf332ada7f37d46a10a28cda61ce7aeeb49b"
+    },
+    "Naive-WindTunnel-Believer": {
+      "fixed_anchors": 19.55,
+      "same_seed_anchors": 19.49,
+      "seal": "c4b27a19c47b3162a20e6fe62abc2709503721df5d63f32e78b6fa5e8dfe8dab"
+    },
+    "Myopic-Single-Race": {
+      "fixed_anchors": 46.6,
+      "same_seed_anchors": 46.69,
+      "seal": "8e462db8ab2364e4e0727df4c8dc7dd5ab82efdf21e7cc2fda0f8f04fa00ed8c"
+    },
+    "Static-Note-Engineer": {
+      "fixed_anchors": 50.01,
+      "same_seed_anchors": 49.78,
+      "seal": "b3a4d146976ccec220a4749615e30d42a1dacf527ee0abc3c448f203544c89be"
+    },
+    "Reference-100": {
+      "fixed_anchors": 99.87,
+      "same_seed_anchors": 100.0,
+      "seal": "512a19dd49e43af37cc288197267caf79f17f9a64a195a7c53a6d844cef72766"
+    }
+  },
+  "17219": {
+    "Idle": {
+      "fixed_anchors": 0.0,
+      "same_seed_anchors": 0.0,
+      "seal": "72221eb7944476cc5b4dcb6c49bf7c422ed383d6ac12a867c09ca5e1ecfb4cd6"
+    },
+    "Default-1Stop": {
+      "fixed_anchors": 0.0,
+      "same_seed_anchors": 0.0,
+      "seal": "5cae21bcb44fbcc083bab481d80ae67f3ef5af54ac62e1837be0d8908ed2b73a"
+    },
+    "Naive-WindTunnel-Believer": {
+      "fixed_anchors": 20.71,
+      "same_seed_anchors": 20.74,
+      "seal": "1eeab13449810400916326a170dbe9d979a7ddda678ae1f9a4d9116208bcce26"
+    },
+    "Myopic-Single-Race": {
+      "fixed_anchors": 45.47,
+      "same_seed_anchors": 45.34,
+      "seal": "363f374306e82567bbfbd060e0f21a996fefba054fd1bebb3d3076b4f024cae2"
+    },
+    "Static-Note-Engineer": {
+      "fixed_anchors": 53.89,
+      "same_seed_anchors": 54.22,
+      "seal": "dc61f03198b6120d0137b4dca0358cc1051ba9177d655817c20978089e96b4d0"
+    },
+    "Reference-100": {
+      "fixed_anchors": 99.01,
+      "same_seed_anchors": 100.0,
+      "seal": "59f28d2cfbf417e6b10f61593e738951945bb0f893a9fe53cde6dcc857a91aef"
+    }
+  },
+  "17220": {
+    "Idle": {
+      "fixed_anchors": 0.0,
+      "same_seed_anchors": 0.0,
+      "seal": "d3e29ade18ffdcff7635cac5bd40e0014c2254b2b432611dca40f57126e641d8"
+    },
+    "Default-1Stop": {
+      "fixed_anchors": 0.0,
+      "same_seed_anchors": 0.0,
+      "seal": "99aeeaab3aa2744b21fe366ce8edbaac8099b70153c275d28dee8e53d41e4787"
+    },
+    "Naive-WindTunnel-Believer": {
+      "fixed_anchors": 20.52,
+      "same_seed_anchors": 20.48,
+      "seal": "414e99f64443440351194d866b2250c2584773d53ee925fa7f5f2a566992b579"
+    },
+    "Myopic-Single-Race": {
+      "fixed_anchors": 46.45,
+      "same_seed_anchors": 46.15,
+      "seal": "8cf47c938839c9c23c25e4ee1c9623ce5edf38be5f6b0428c706f9f0653f767a"
+    },
+    "Static-Note-Engineer": {
+      "fixed_anchors": 52.67,
+      "same_seed_anchors": 52.99,
+      "seal": "f5b8ae5a2fdce1449040da5e2b8edf8ad2830caa2bda89607e55c146d9ea4ebc"
+    },
+    "Reference-100": {
+      "fixed_anchors": 98.99,
+      "same_seed_anchors": 100.0,
+      "seal": "0df1893ba45afe7d95d56e02652c1ac421dbfcc2484baa72905cf04485cf7fc5"
+    }
+  },
+  "17221": {
+    "Idle": {
+      "fixed_anchors": 0.0,
+      "same_seed_anchors": 0.0,
+      "seal": "1636b84fead8d65bca8d89cdab7dae17361790273ca52567b9e8a0a834a55f5f"
+    },
+    "Default-1Stop": {
+      "fixed_anchors": 0.0,
+      "same_seed_anchors": 0.0,
+      "seal": "d5eb6617bd8f805a737a1f4dd68901fa12d38abbcc8bb76f7c7f5c869188932a"
+    },
+    "Naive-WindTunnel-Believer": {
+      "fixed_anchors": 21.02,
+      "same_seed_anchors": 20.82,
+      "seal": "4acb0235b0dbe7b38a73c86baacdfa59d0682d2068e21aed353176d116aba163"
+    },
+    "Myopic-Single-Race": {
+      "fixed_anchors": 46.89,
+      "same_seed_anchors": 46.61,
+      "seal": "eea3c23440a1584be5e59362e5d335259c21644034003da6a98a8d8b2daf31da"
+    },
+    "Static-Note-Engineer": {
+      "fixed_anchors": 53.01,
+      "same_seed_anchors": 53.52,
+      "seal": "4fef2053ef4f92fc9d4d3bc73786d7febbf921eeb3fde6e158728118b9af9dfb"
+    },
+    "Reference-100": {
+      "fixed_anchors": 98.7,
+      "same_seed_anchors": 100.0,
+      "seal": "0a71f9588c461922e20deedf4451f8e9f82d56e8f3b92cebf988661dfb34d94b"
+    }
+  },
+  "17222": {
+    "Idle": {
+      "fixed_anchors": 0.0,
+      "same_seed_anchors": 0.0,
+      "seal": "80431f1ada588164e8632b99728e2fc89a09f0770c82a4d50810758d6846c51b"
+    },
+    "Default-1Stop": {
+      "fixed_anchors": 0.0,
+      "same_seed_anchors": 0.0,
+      "seal": "11ef24fcb57d5e9c58bf4faf695155d960c07bfc2d0b3a3febee11747c27a00b"
+    },
+    "Naive-WindTunnel-Believer": {
+      "fixed_anchors": 20.57,
+      "same_seed_anchors": 20.59,
+      "seal": "ffaeb9ce80d5ed91c6759de3ec6e99ff6b82bbe44993989ec3dd3b0b8fac37ee"
+    },
+    "Myopic-Single-Race": {
+      "fixed_anchors": 46.72,
+      "same_seed_anchors": 46.72,
+      "seal": "8615a9487a255fa7e940c240008f8cc29b2acc396d6507569a87c646b73fda18"
+    },
+    "Static-Note-Engineer": {
+      "fixed_anchors": 53.93,
+      "same_seed_anchors": 53.76,
+      "seal": "c2058781b30f34beebaa27b35312fbf9d71a1b941f4f902d65e5ec6ee06b8edb"
+    },
+    "Reference-100": {
+      "fixed_anchors": 99.42,
+      "same_seed_anchors": 100.0,
+      "seal": "858ea80fb65698207e930c9b31f774367e5c594a519694344c9b8258b9854d9f"
+    }
+  },
+  "17223": {
+    "Idle": {
+      "fixed_anchors": 0.0,
+      "same_seed_anchors": 0.0,
+      "seal": "70ac8676d7cc275782cf76cf7b534142a6321438d7b75a0e9b78048ee15e0235"
+    },
+    "Default-1Stop": {
+      "fixed_anchors": 0.0,
+      "same_seed_anchors": 0.0,
+      "seal": "da03883843d7269940e3337842dbf6d06ac9ae6d4429c4abad4b069af309909e"
+    },
+    "Naive-WindTunnel-Believer": {
+      "fixed_anchors": 20.85,
+      "same_seed_anchors": 20.81,
+      "seal": "ff5a09fe8fb127d61e16f138ef5be3a97942a4377b835578d84dabe3548e96a9"
+    },
+    "Myopic-Single-Race": {
+      "fixed_anchors": 47.34,
+      "same_seed_anchors": 47.11,
+      "seal": "dcaea7c89a5201ae9bbb063f2bda37a2337d44dd03d4bd620ffeb30e63d8cde6"
+    },
+    "Static-Note-Engineer": {
+      "fixed_anchors": 53.36,
+      "same_seed_anchors": 53.16,
+      "seal": "ab9d276ed4aae694f7410e6838c3823483f3ff5dbefa7cf220d6583c62f13b2d"
+    },
+    "Reference-100": {
+      "fixed_anchors": 99.62,
+      "same_seed_anchors": 100.0,
+      "seal": "b666c1e2b3c4815fa86169ee1d04b41270ac7bc2e3bbde67b2f8a1dc1d116e00"
+    }
+  },
+  "17224": {
+    "Idle": {
+      "fixed_anchors": 0.0,
+      "same_seed_anchors": 0.0,
+      "seal": "d15b3c10d8b73c5f6c2aa0af4b87c1757ad310e3482d40c38fb06aa651c85b64"
+    },
+    "Default-1Stop": {
+      "fixed_anchors": 0.0,
+      "same_seed_anchors": 0.0,
+      "seal": "3719cd889827e9a08e7bbc473e11b895165463ad598f91b5ab2c6b333cb655d6"
+    },
+    "Naive-WindTunnel-Believer": {
+      "fixed_anchors": 20.59,
+      "same_seed_anchors": 20.67,
+      "seal": "629f17b5e2dcf3ba2528b5fafc243c08769e71a107ec83a579fbfc724f6aa5a5"
+    },
+    "Myopic-Single-Race": {
+      "fixed_anchors": 45.99,
+      "same_seed_anchors": 45.93,
+      "seal": "cb7bbe75a14fed74488b857eb8aa7afb1388251606233d41cd3a5aadf32bf6a7"
+    },
+    "Static-Note-Engineer": {
+      "fixed_anchors": 53.68,
+      "same_seed_anchors": 53.87,
+      "seal": "eedf075fbd4a4260aa9ed6c9c4172fff921f96ed19174545a89604d8d609748c"
+    },
+    "Reference-100": {
+      "fixed_anchors": 99.08,
+      "same_seed_anchors": 100.0,
+      "seal": "3ff4a437a6a96e0339786a23d817d7f4eeb4db929df0d45e3c299d7d404b6296"
+    }
+  },
+  "17225": {
+    "Idle": {
+      "fixed_anchors": 0.0,
+      "same_seed_anchors": 0.0,
+      "seal": "a500fdfdbb41041506b65220de55e4db44912df12176746915ca43ad84aa8545"
+    },
+    "Default-1Stop": {
+      "fixed_anchors": 0.0,
+      "same_seed_anchors": 0.0,
+      "seal": "6d9766282fe900171b82bf2d53aa9900ff9760d0d4be2e7878f44506b1d94166"
+    },
+    "Naive-WindTunnel-Believer": {
+      "fixed_anchors": 21.14,
+      "same_seed_anchors": 21.06,
+      "seal": "81a22729554ca259c1aa60592c128cfd781c5b544003ce4a81d69171037e4ce2"
+    },
+    "Myopic-Single-Race": {
+      "fixed_anchors": 47.21,
+      "same_seed_anchors": 47.24,
+      "seal": "6d0641bbb5c6a15ac9611d62402568a5aabae23541a5aa5daa8fde1d06c711d9"
+    },
+    "Static-Note-Engineer": {
+      "fixed_anchors": 50.92,
+      "same_seed_anchors": 50.96,
+      "seal": "d0be6276602747e303c3ddbb076ecc6cba5dd97b1c557bd2a2aca0e14958b320"
+    },
+    "Reference-100": {
+      "fixed_anchors": 99.89,
+      "same_seed_anchors": 100.0,
+      "seal": "ae1bdcf3b8264af23258e4057386272b79e0309ba8466c422b9c30c0112009c5"
+    }
+  },
+  "17226": {
+    "Idle": {
+      "fixed_anchors": 0.0,
+      "same_seed_anchors": 0.0,
+      "seal": "5604f4b5a3937d5d649a3a5d9f629095413f77753fdd75084b8de1dce5d11ac0"
+    },
+    "Default-1Stop": {
+      "fixed_anchors": 0.0,
+      "same_seed_anchors": 0.0,
+      "seal": "b533b08d3ceba3bd34d0b2e868f5362b9ab8f89a82451e4a9c0107c9b783f8bd"
+    },
+    "Naive-WindTunnel-Believer": {
+      "fixed_anchors": 20.82,
+      "same_seed_anchors": 20.77,
+      "seal": "d44f626479f39a3e5bf602f0972884cf0e112ce3bfee89923e287e283d3fbf5b"
+    },
+    "Myopic-Single-Race": {
+      "fixed_anchors": 47.46,
+      "same_seed_anchors": 47.35,
+      "seal": "59074fe9642918cc8a2579095f954c52c1fe870fb17c756de11c767fcffbd423"
+    },
+    "Static-Note-Engineer": {
+      "fixed_anchors": 50.9,
+      "same_seed_anchors": 50.77,
+      "seal": "06321c5a16aee504884b8beb8126296ca236a48029da3d9c5b4c678cc6bd7306"
+    },
+    "Reference-100": {
+      "fixed_anchors": 99.65,
+      "same_seed_anchors": 100.0,
+      "seal": "7cba6045dfe0782ae83e48171e9b38051a4bb21ff0945cdc1c6c74f329b77a7c"
+    }
+  }
+}

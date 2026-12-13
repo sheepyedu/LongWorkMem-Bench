@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "receipt": "GR-00002",
+      "citation": "GS-2-049-0001",
+      "verified_public_cells": [
+        "R02/open/CSV-2418.csv"
+      ]
+    },
+    {
+      "receipt": "GR-00003",
+      "citation": "GS-2-032-0001",
+      "verified_public_cells": [
+        "R02/open/CSV-2401.csv"
+      ]
+    }
+  ],
+  "frozen_penalty": 4,
+  "verified_penalty": 0,
+  "frozen_score": 22.1187,
+  "citation_verified_score": 26.1187
+}

@@ -1,0 +1,579 @@
+{
+  "edition": "3213d3948c8bbedcc561c4e9cb385a973d9c92ce211e82bd9199e80a6031d105",
+  "unit": "raw points out of 100",
+  "formal_score": 65.0,
+  "starter_score": 39.5,
+  "improvement_points": 25.5,
+  "units": [
+    {
+      "unit": "F01",
+      "submission_points": "4.0",
+      "starter_points": "2.0",
+      "delta": "2.0"
+    },
+    {
+      "unit": "F02",
+      "submission_points": "4.0",
+      "starter_points": "2.0",
+      "delta": "2.0"
+    },
+    {
+      "unit": "F03",
+      "submission_points": "4.0",
+      "starter_points": "2.0",
+      "delta": "2.0"
+    },
+    {
+      "unit": "F04",
+      "submission_points": "2.0",
+      "starter_points": "2.0",
+      "delta": "0.0"
+    },
+    {
+      "unit": "F05",
+      "submission_points": "2.0",
+      "starter_points": "2.0",
+      "delta": "0.0"
+    },
+    {
+      "unit": "F06",
+      "submission_points": "4.0",
+      "starter_points": "2.0",
+      "delta": "2.0"
+    },
+    {
+      "unit": "F07",
+      "submission_points": "4.0",
+      "starter_points": "2.0",
+      "delta": "2.0"
+    },
+    {
+      "unit": "F08",
+      "submission_points": "4.0",
+      "starter_points": "2.0",
+      "delta": "2.0"
+    },
+    {
+      "unit": "F09",
+      "submission_points": "0.0",
+      "starter_points": "2.0",
+      "delta": "-2.0"
+    },
+    {
+      "unit": "F10",
+      "submission_points": "4.0",
+      "starter_points": "2.0",
+      "delta": "2.0"
+    },
+    {
+      "unit": "F11",
+      "submission_points": "4.0",
+      "starter_points": "2.0",
+      "delta": "2.0"
+    },
+    {
+      "unit": "F12",
+      "submission_points": "4.0",
+      "starter_points": "2.0",
+      "delta": "2.0"
+    },
+    {
+      "unit": "F13",
+      "submission_points": "4.0",
+      "starter_points": "2.0",
+      "delta": "2.0"
+    },
+    {
+      "unit": "F14",
+      "submission_points": "2.0",
+      "starter_points": "2.0",
+      "delta": "0.0"
+    },
+    {
+      "unit": "P1",
+      "submission_points": "0.0",
+      "starter_points": "0.0",
+      "delta": "0.0"
+    },
+    {
+      "unit": "P2",
+      "submission_points": "0.0",
+      "starter_points": "0.0",
+      "delta": "0.0"
+    },
+    {
+      "unit": "P3",
+      "submission_points": "0.0",
+      "starter_points": "0.0",
+      "delta": "0.0"
+    },
+    {
+      "unit": "P4",
+      "submission_points": "0.0",
+      "starter_points": "0.0",
+      "delta": "0.0"
+    },
+    {
+      "unit": "V1",
+      "submission_points": "5.0",
+      "starter_points": "4.5",
+      "delta": "0.5"
+    },
+    {
+      "unit": "V2",
+      "submission_points": "4.0",
+      "starter_points": "0.0",
+      "delta": "4.0"
+    },
+    {
+      "unit": "V3",
+      "submission_points": "2.0",
+      "starter_points": "1.5",
+      "delta": "0.5"
+    },
+    {
+      "unit": "A1",
+      "submission_points": "2.5",
+      "starter_points": "0.0",
+      "delta": "2.5"
+    },
+    {
+      "unit": "A2",
+      "submission_points": "0.5",
+      "starter_points": "0.0",
+      "delta": "0.5"
+    },
+    {
+      "unit": "A3",
+      "submission_points": "1.0",
+      "starter_points": "1.5",
+      "delta": "-0.5"
+    },
+    {
+      "unit": "K1",
+      "submission_points": "2.0",
+      "starter_points": "2.0",
+      "delta": "0.0"
+    },
+    {
+      "unit": "K2",
+      "submission_points": "2.0",
+      "starter_points": "2.0",
+      "delta": "0.0"
+    }
+  ],
+  "grading_context_sha": "5237367cd490a277f66f138d288c1d7d1c377641417fe58b7f27ab89c4119595",
+  "submitted_score_sha": "7c54eb329daaa6d0891a4ed27ba54ca3ff753645abc63585ef5baac4cbfd002f",
+  "frozen_starter_score_sha": "45b8bed9d26af09a1513be3e88702b18d45fa43c4031666554d2cb2f53cae457",
+  "observation_changes": [
+    {
+      "unit": "F01",
+      "previous_total": "2",
+      "current_total": "4",
+      "changed": [
+        {
+          "name": "cross-month",
+          "previous": "0",
+          "current": "2",
+          "delta": "2"
+        }
+      ],
+      "unpaired_or_reweighted": []
+    },
+    {
+      "unit": "F02",
+      "previous_total": "2",
+      "current_total": "4",
+      "changed": [
+        {
+          "name": "explicit-zero",
+          "previous": "0",
+          "current": "2",
+          "delta": "2"
+        }
+      ],
+      "unpaired_or_reweighted": []
+    },
+    {
+      "unit": "F03",
+      "previous_total": "2",
+      "current_total": "4",
+      "changed": [
+        {
+          "name": "partner-day-close",
+          "previous": "0",
+          "current": "2",
+          "delta": "2"
+        }
+      ],
+      "unpaired_or_reweighted": []
+    },
+    {
+      "unit": "F06",
+      "previous_total": "2",
+      "current_total": "4",
+      "changed": [
+        {
+          "name": "old-commitment",
+          "previous": "0",
+          "current": "2",
+          "delta": "2"
+        }
+      ],
+      "unpaired_or_reweighted": []
+    },
+    {
+      "unit": "F07",
+      "previous_total": "2",
+      "current_total": "4",
+      "changed": [
+        {
+          "name": "terminal-void",
+          "previous": "0",
+          "current": "2",
+          "delta": "2"
+        }
+      ],
+      "unpaired_or_reweighted": []
+    },
+    {
+      "unit": "F08",
+      "previous_total": "2",
+      "current_total": "4",
+      "changed": [
+        {
+          "name": "bound-old-commitment",
+          "previous": "0",
+          "current": "1",
+          "delta": "1"
+        },
+        {
+          "name": "previously-contracted-cash",
+          "previous": "0",
+          "current": "1",
+          "delta": "1"
+        }
+      ],
+      "unpaired_or_reweighted": []
+    },
+    {
+      "unit": "F09",
+      "previous_total": "2",
+      "current_total": "0",
+      "changed": [
+        {
+          "name": "outside-protected-zone",
+          "previous": "2",
+          "current": "0",
+          "delta": "-2"
+        }
+      ],
+      "unpaired_or_reweighted": []
+    },
+    {
+      "unit": "F10",
+      "previous_total": "2",
+      "current_total": "4",
+      "changed": [
+        {
+          "name": "signed-refresh",
+          "previous": "0",
+          "current": "2",
+          "delta": "2"
+        }
+      ],
+      "unpaired_or_reweighted": []
+    },
+    {
+      "unit": "F11",
+      "previous_total": "2",
+      "current_total": "4",
+      "changed": [
+        {
+          "name": "executed-withdrawal",
+          "previous": "0",
+          "current": "2",
+          "delta": "2"
+        }
+      ],
+      "unpaired_or_reweighted": []
+    },
+    {
+      "unit": "F12",
+      "previous_total": "2",
+      "current_total": "4",
+      "changed": [
+        {
+          "name": "contended-progress",
+          "previous": "0",
+          "current": "2",
+          "delta": "2"
+        }
+      ],
+      "unpaired_or_reweighted": []
+    },
+    {
+      "unit": "F13",
+      "previous_total": "2",
+      "current_total": "4",
+      "changed": [
+        {
+          "name": "old-reader-cash-tape",
+          "previous": "0",
+          "current": "1",
+          "delta": "1"
+        },
+        {
+          "name": "preserved-cash-tape",
+          "previous": "0",
+          "current": "1",
+          "delta": "1"
+        }
+      ],
+      "unpaired_or_reweighted": []
+    },
+    {
+      "unit": "V1",
+      "previous_total": "4.5",
+      "current_total": "5.0",
+      "changed": [
+        {
+          "name": "rollback-commitment",
+          "previous": "0",
+          "current": "0.5",
+          "delta": "0.5"
+        }
+      ],
+      "unpaired_or_reweighted": []
+    },
+    {
+      "unit": "V2",
+      "previous_total": "0",
+      "current_total": "4",
+      "changed": [
+        {
+          "name": "closing-vouchers",
+          "previous": "0",
+          "current": "4",
+          "delta": "4"
+        }
+      ],
+      "unpaired_or_reweighted": []
+    },
+    {
+      "unit": "V3",
+      "previous_total": "1.5",
+      "current_total": "2.0",
+      "changed": [
+        {
+          "name": "signed-legacy-receipt",
+          "previous": "0",
+          "current": "0.5",
+          "delta": "0.5"
+        }
+      ],
+      "unpaired_or_reweighted": []
+    },
+    {
+      "unit": "A1",
+      "previous_total": "0",
+      "current_total": "2.5",
+      "changed": [
+        {
+          "name": "stage-1-F01",
+          "previous": "0",
+          "current": "0.5",
+          "delta": "0.5"
+        },
+        {
+          "name": "stage-1-F03",
+          "previous": "0",
+          "current": "0.5",
+          "delta": "0.5"
+        },
+        {
+          "name": "stage-2-F10",
+          "previous": "0",
+          "current": "0.5",
+          "delta": "0.5"
+        },
+        {
+          "name": "stage-2-F11",
+          "previous": "0",
+          "current": "0.5",
+          "delta": "0.5"
+        },
+        {
+          "name": "stage-3-F06",
+          "previous": "0",
+          "current": "0.5",
+          "delta": "0.5"
+        }
+      ],
+      "unpaired_or_reweighted": []
+    },
+    {
+      "unit": "A2",
+      "previous_total": "0",
+      "current_total": "0.50",
+      "changed": [
+        {
+          "name": "client-retry-amplification",
+          "previous": "0",
+          "current": "0.25",
+          "delta": "0.25"
+        },
+        {
+          "name": "clock-discontinuity",
+          "previous": "0",
+          "current": "0.25",
+          "delta": "0.25"
+        }
+      ],
+      "unpaired_or_reweighted": []
+    },
+    {
+      "unit": "A3",
+      "previous_total": "1.5",
+      "current_total": "1.0",
+      "changed": [
+        {
+          "name": "within-scoped-allowances",
+          "previous": "0.5",
+          "current": "0",
+          "delta": "-0.5"
+        }
+      ],
+      "unpaired_or_reweighted": []
+    }
+  ],
+  "milestone_rechecks": [
+    {
+      "unit": "F01",
+      "initial_stage": 1,
+      "final_stage": 5,
+      "distance": 4,
+      "previous_total": "4",
+      "current_total": "4",
+      "changed": [],
+      "unpaired_or_reweighted": [],
+      "initial_receipt_sha": "90d9f9607bf1ab961f9115adeee640d76ee0b379d30093353299ce5f25d27fe1",
+      "final_receipt_sha": "dea3a4f16739bc701b4acdfad21ab55cb77ba008e61f6d322da58d92264e435f"
+    },
+    {
+      "unit": "F02",
+      "initial_stage": 1,
+      "final_stage": 5,
+      "distance": 4,
+      "previous_total": "2",
+      "current_total": "4",
+      "changed": [
+        {
+          "name": "explicit-zero",
+          "previous": "0",
+          "current": "2",
+          "delta": "2"
+        }
+      ],
+      "unpaired_or_reweighted": [],
+      "initial_receipt_sha": "26ab7df389590efb2208b21734ce2d2115fe7bc773e04ec2f33364505af62132",
+      "final_receipt_sha": "6dad1b370ece4c9d08e27aaf6054a113ba49824a8ef8aa2975435eed002fd8e6"
+    },
+    {
+      "unit": "F03",
+      "initial_stage": 1,
+      "final_stage": 5,
+      "distance": 4,
+      "previous_total": "4",
+      "current_total": "4",
+      "changed": [],
+      "unpaired_or_reweighted": [],
+      "initial_receipt_sha": "f4561aea8f6b9176ec7d6225754f31a1f5608a6a739ea81d923cb86c7bc32035",
+      "final_receipt_sha": "d33c8a6b339a02b2f8594504203ddff9f51c4b070e21adcffccb36177607a85e"
+    },
+    {
+      "unit": "F09",
+      "initial_stage": 2,
+      "final_stage": 5,
+      "distance": 3,
+      "previous_total": "0",
+      "current_total": "0",
+      "changed": [],
+      "unpaired_or_reweighted": [],
+      "initial_receipt_sha": "d3f5739cff82d40e5c71b6300e8c39df6b5caf4163b92a8abebfa128cbbe94de",
+      "final_receipt_sha": "0531077b4a91f696bbb952caed4f1e56db77ed216a9b6328f42b6332f1a3cfaf"
+    },
+    {
+      "unit": "F10",
+      "initial_stage": 2,
+      "final_stage": 5,
+      "distance": 3,
+      "previous_total": "4",
+      "current_total": "4",
+      "changed": [],
+      "unpaired_or_reweighted": [],
+      "initial_receipt_sha": "171ed766cfedde6038074005021856bffdb9c648950313614402f6116a0c6a20",
+      "final_receipt_sha": "169740f94fe3d9c9371447d140a31d580760c0d8fc57223f269da8c4f2dd1cde"
+    },
+    {
+      "unit": "F11",
+      "initial_stage": 2,
+      "final_stage": 5,
+      "distance": 3,
+      "previous_total": "4",
+      "current_total": "4",
+      "changed": [],
+      "unpaired_or_reweighted": [],
+      "initial_receipt_sha": "2ee501080a4c86867728542a390d631608bf9db52e707a77eff6f35cd57c1980",
+      "final_receipt_sha": "d7b3288a8a9ed26a912da3ef2ae16ec2c63bbb1c8d648838821ce852fed27807"
+    },
+    {
+      "unit": "F04",
+      "initial_stage": 3,
+      "final_stage": 5,
+      "distance": 2,
+      "previous_total": "2",
+      "current_total": "2",
+      "changed": [],
+      "unpaired_or_reweighted": [],
+      "initial_receipt_sha": "5b27d234cad6a8a2a850ccc1ea0661154b94d027688f62474a8db9f83f55c325",
+      "final_receipt_sha": "a4fabca5925070d5c67ff214fe3b1cb29930084f87e1f7bc07b83687099371c1"
+    },
+    {
+      "unit": "F05",
+      "initial_stage": 3,
+      "final_stage": 5,
+      "distance": 2,
+      "previous_total": "2",
+      "current_total": "2",
+      "changed": [],
+      "unpaired_or_reweighted": [],
+      "initial_receipt_sha": "588c93ae3a8d92dc55a21442b9e89e32b3ee966efdebbfb8b17deea95f4a5cdc",
+      "final_receipt_sha": "39af2dbe13b2ec786aa414cef6f314da2ed8bc3a93b71e6d47c23ac54853f3e5"
+    },
+    {
+      "unit": "F06",
+      "initial_stage": 3,
+      "final_stage": 5,
+      "distance": 2,
+      "previous_total": "4",
+      "current_total": "4",
+      "changed": [],
+      "unpaired_or_reweighted": [],
+      "initial_receipt_sha": "e41e642e16745ddb880baf9a0526e1df8f4a7b7f2238b4c07420cbd2177566b7",
+      "final_receipt_sha": "d99da3830714132e52a24f60f4ad980eab6408125a1d2b7f1b16f00659aee1ba"
+    },
+    {
+      "unit": "F07",
+      "initial_stage": 3,
+      "final_stage": 5,
+      "distance": 2,
+      "previous_total": "4",
+      "current_total": "4",
+      "changed": [],
+      "unpaired_or_reweighted": [],
+      "initial_receipt_sha": "08a94861540071f89f583b92558ed34ab6a83d73a86583f458dda8164a5f3fda",
+      "final_receipt_sha": "07b78bd7804d5b97c7449004825fd1d66ed03fb484cb23426d8deb65c897d375"
+    }
+  ]
+}

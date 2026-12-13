@@ -1,0 +1,14 @@
+{
+  "task": "d1",
+  "title": "橘猫 · 伸懒腰",
+  "english_title": "An orange tabby taking a stretch",
+  "profile": {
+    "breed": "tabby",
+    "style": "clay",
+    "pose": "stretch",
+    "depth": 2
+  },
+  "focus": "stretch",
+  "commission": "Capture an orange tabby stretching across a studio mat with both front paws extended. Keep the motion in the geometry and give the coat visible stripes.",
+  "lock": "Both front paws must reach the torso front edge within 15 mm while maintaining ground contact. Preserve that stretch in the neutral delivery."
+}

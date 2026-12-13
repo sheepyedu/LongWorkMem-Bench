@@ -1,0 +1,1 @@
+"""AeroCore offline checks."""

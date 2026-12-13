@@ -5,5 +5,33 @@ __pycache__/
 
 /rollout/*/*/
 
+!/rollout/c4/trajectories/
+!/rollout/c8/official/
+!/rollout/s9/trajectories/
 !/rollout/c7/deepseek41f-claudecode-01/
 !/rollout/c7/gpt61terra-codex-01/
+!/rollout/c11/orbitcraft/
+
+!/rollout/c9/deepseek41f-claudecode-01/
+!/rollout/c9/gpt61terra-codex-01/
+!/rollout/c9/reviewed-1.1/
+
+!/rollout/c12/trajectories/
+!/rollout/c12/score3/
+!/rollout/c12/final/
+
+!/rollout/c13/trajectories/
+!/rollout/c13/evaluators/
+!/rollout/c13/release-1.3/
+!/rollout/w10/trajectories/
+!/rollout/s17/trajectories/
+!/rollout/s3/archives/
+
+/.w3-build/
+
+/.c16-build/
+
+/.c17-build/
+/d13-local/
+/d08-local/
+/d05-local/

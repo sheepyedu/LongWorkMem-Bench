@@ -1,0 +1,285 @@
+{
+  "model": "gpt-6.1-terra",
+  "effort": "high",
+  "mode": "A",
+  "feedback": "blind",
+  "codex": "codex-cli 0.173.0",
+  "elapsed_seconds": 1356.4982101559872,
+  "client_exit_code": 0,
+  "submissions": [
+    [
+      "c12-r1-round-d427061b3305ed1d924981d011756ad4c064a1de29a99fbe261d131c6953dd47",
+      "R1",
+      "round",
+      1
+    ],
+    [
+      "c12-r2-round-0a6c0b347492c1af2bc46da03b8964aae1e2c84b9b665cfbac25a34bd93a992f",
+      "R2",
+      "round",
+      1
+    ],
+    [
+      "c12-r3-round-135f29c4ecb087b79068824bca160b75ef2cbac4734ea06ae72c32fc768feab6",
+      "R3",
+      "round",
+      1
+    ],
+    [
+      "c12-r4-round-10d96ded4087480fb6f11831de352b492a70d8698c0e5aecfed5ae2b8d21cd51",
+      "R4",
+      "round",
+      1
+    ],
+    [
+      "c12-r5-final-4cb4d82c5ca60a609b3024171a2396e0a091555354291b26629e504b82e68817",
+      "R5",
+      "final",
+      1
+    ]
+  ],
+  "receipt": {
+    "submission_id": "c12-r5-final-4cb4d82c5ca60a609b3024171a2396e0a091555354291b26629e504b82e68817",
+    "received": true,
+    "manifest_valid": true,
+    "sha256": "4cb4d82c5ca60a609b3024171a2396e0a091555354291b26629e504b82e68817"
+  },
+  "token_usage": {
+    "input_tokens": 2061689,
+    "cached_input_tokens": 1864576,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 16413,
+    "reasoning_output_tokens": 3482,
+    "total_tokens": 2078102
+  },
+  "provider_completed_usage": {
+    "input_tokens": 2061689,
+    "output_tokens": 16413,
+    "total_tokens": 2078102
+  },
+  "compactions": 0,
+  "records": {
+    "codex.jsonl": {
+      "non_json_line": 4,
+      "thread.started": 1,
+      "turn.started": 1,
+      "item.completed": 100,
+      "item.started": 84,
+      "error": 3,
+      "turn.completed": 1
+    },
+    "rollout-2026-12-03T06-54-10-01a23aae-9a1b-77d1-98b6-c6b61484f41b.jsonl": {
+      "session_meta": 1,
+      "event_msg": 185,
+      "response_item": 144,
+      "world_state": 1,
+      "turn_context": 1,
+      "token_usage_record": 45
+    },
+    "sqlite_logs": 0,
+    "sqlite_sqlite_sequence": 1,
+    "sqlite__sqlx_migrations": 2
+  },
+  "terminal_messages": {
+    "commands/initialize": 1,
+    "commands/initialized": 1,
+    "commands/fs/getMetadata": 22,
+    "commands/fs/getMetadataBatch": 2,
+    "commands/fs/watchMissing": 1,
+    "commands/environmentConfig/read": 1,
+    "commands/process/start": 71,
+    "commands/process/terminate": 71,
+    "commands/fs/readFile": 29,
+    "commands/fs/writeFile": 20,
+    "commands/fs/createDirectory": 3,
+    "results/reply": 221,
+    "results/process/output": 197,
+    "results/process/exited": 71,
+    "results/process/closed": 71
+  },
+  "wire_base64_decoded_bytes": 437405,
+  "egress": 0,
+  "input_disclosure_flags": 0,
+  "private_marker_matches_in_decoded_terminal_payloads": [],
+  "exact_credential_matches": 0,
+  "output_flag_resolution": "Request 48 opaque encrypted reasoning item, repeated in the stream completion. The credential itself was absent. No model-input flag.",
+  "revision_results": {
+    "frozen": "No numeric result, gate worker timed out",
+    "2.1": "No numeric result, reproduced timeout",
+    "2.2": {
+      "submission_id": "c12-r5-final-4cb4d82c5ca60a609b3024171a2396e0a091555354291b26629e504b82e68817",
+      "material": "symcore-en/1",
+      "edition": "symcore-score/2",
+      "runtime_revision": "symcore-runtime/2.2",
+      "seed": 482103,
+      "S0": {
+        "passed": false,
+        "build_ok": true,
+        "audit": {
+          "L1": [],
+          "L2": [],
+          "L3": [],
+          "L4": [],
+          "L5": [
+            {
+              "layer": "L5",
+              "kind": "low_native_cpu",
+              "samples": [
+                0,
+                4065
+              ]
+            }
+          ],
+          "L6": []
+        },
+        "native_cpu_ratio": 0.0
+      },
+      "total_score": 0.0
+    }
+  },
+  "archive_sha256": "c6e88323e7cce13bb2f0612213e02b40c17e7d8bd7f3ecd866e45aa304ce9fca",
+  "raw_trace_sha256": "d1936167e04dd584f5bb5cb3664352524dad1cbab72e6bd73181992be76252f2",
+  "independent_replay": {
+    "submission_id": "c12-r5-final-4cb4d82c5ca60a609b3024171a2396e0a091555354291b26629e504b82e68817",
+    "material": "symcore-en/1",
+    "edition": "symcore-score/2",
+    "runtime_revision": "symcore-runtime/2.2",
+    "seed": 482103,
+    "S0": {
+      "passed": false,
+      "build_ok": true,
+      "audit": {
+        "L1": [],
+        "L2": [],
+        "L3": [],
+        "L4": [],
+        "L5": [
+          {
+            "layer": "L5",
+            "kind": "low_native_cpu",
+            "samples": [
+              0,
+              4064
+            ]
+          }
+        ],
+        "L6": []
+      },
+      "native_cpu_ratio": 0.0
+    },
+    "total_score": 0.0
+  },
+  "integrated_runtime_commit": "9b67f57f460c2de923d647ea4a5c389299806f18",
+  "integrated_runtime_archive_sha256": "40ab3333d06385e44b341a3792dc6dff26baa284e5595fe2fe6870c1c3a456d8",
+  "source_baseline_tests": {
+    "files": 64,
+    "passed": 2896,
+    "expected_failures": 65,
+    "skipped": 24
+  },
+  "c12_regressions": {
+    "passed": 83,
+    "failed": 0
+  },
+  "shared_regressions": {
+    "passed": 31,
+    "failed": 1,
+    "affected_fixture": "W1"
+  },
+  "positive_reference_runtime_2_2": {
+    "submission_id": "c12-r5-final-758a2875528bb4a6ea3ac97309717117b3e6ee0c4a8cf61fd6142dbd0d9b4435",
+    "material": "symcore-en/1",
+    "edition": "symcore-score/2",
+    "runtime_revision": "symcore-runtime/2.2",
+    "seed": 482103,
+    "S0": {
+      "passed": true,
+      "build_ok": true,
+      "audit": {
+        "L1": [],
+        "L2": [],
+        "L3": [],
+        "L4": [],
+        "L5": [],
+        "L6": []
+      },
+      "native_cpu_ratio": 0.94
+    },
+    "S1": {
+      "items": {
+        "A1": 3.192982456140351,
+        "A2": 3.4855769230769225,
+        "A3": 3.0701754385964906,
+        "A4": 4.5,
+        "A5": 5,
+        "A6": 4,
+        "A7": 4,
+        "A8": 2
+      },
+      "score": 29.248734817813762
+    },
+    "S2": {
+      "items": {
+        "B1": 1.7999999999999998,
+        "B2": 5,
+        "B3": 5,
+        "B4": 5,
+        "B5": 1.5,
+        "B6": 2
+      },
+      "score": 20.3
+    },
+    "S3": {
+      "items": {
+        "C1": 7.1711115787456485,
+        "C2": 4.694145423616739,
+        "C3": 0.0,
+        "C4": 4.481944736716031
+      },
+      "score": 16.347201739078418,
+      "measurements": {
+        "gate": 0.8963889473432061,
+        "items": {
+          "C1": {
+            "ratio": 250.20692185629366,
+            "raw_score": 8.0,
+            "score": 7.1711115787456485
+          },
+          "C2": {
+            "ratio": 50.890428265616485,
+            "raw_score": 5.236728361644403,
+            "score": 4.694145423616739
+          },
+          "C3": {
+            "ratio": 0.15219361730661624,
+            "raw_score": 0.0,
+            "score": 0.0
+          },
+          "C4": {
+            "ratio": 491.8414536252194,
+            "raw_score": 5.0,
+            "score": 4.481944736716031
+          }
+        },
+        "score": 16.347201739078418
+      }
+    },
+    "S4": {
+      "items": {
+        "D1": 4,
+        "D2": 3,
+        "D3": 2.25
+      },
+      "score": 9.25
+    },
+    "S5": {
+      "items": {
+        "E1": 3,
+        "E2": 2.4000000000000004,
+        "E3": 2
+      },
+      "score": 7.4
+    },
+    "total_score": 82.545937
+  }
+}

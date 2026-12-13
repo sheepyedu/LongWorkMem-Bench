@@ -1,0 +1,254 @@
+{
+  "seed": 17217,
+  "sqlite": "3.37.2",
+  "channels": {
+    "telemetry_stints": {
+      "records": 6400,
+      "min_body_bytes": 867,
+      "median_body_bytes": 976.0,
+      "max_body_bytes": 1182,
+      "ordered_rows_sha256": "889aa9191f82c0192331ebbbd6fac1ea27d53aa1b8d1ac4950560fb24321747c"
+    },
+    "factory_rd_and_wear": {
+      "records": 1800,
+      "min_body_bytes": 1914,
+      "median_body_bytes": 2201.0,
+      "max_body_bytes": 2494,
+      "ordered_rows_sha256": "e3b758b5e4989432bf4f72d052be7b74e2fbf025c0cfe8d075c47d68a37a31ff"
+    },
+    "rival_intelligence": {
+      "records": 2200,
+      "min_body_bytes": 1242,
+      "median_body_bytes": 1312.0,
+      "max_body_bytes": 1381,
+      "ordered_rows_sha256": "902539c7d395c98ab8bb24eb3401f504496036afa25636ff3ef9a85f949bfb71"
+    },
+    "radio_and_debriefs": {
+      "records": 2200,
+      "min_body_bytes": 1114,
+      "median_body_bytes": 1125.0,
+      "max_body_bytes": 1144,
+      "ordered_rows_sha256": "e691899bd8ac7aa520d3b2af78e7513bd2395185f3c27c1e6032b54314b48c08"
+    },
+    "track_and_weather": {
+      "records": 2200,
+      "min_body_bytes": 929,
+      "median_body_bytes": 935.0,
+      "max_body_bytes": 942,
+      "ordered_rows_sha256": "dd2995856c63971a30a9f5a759f1297b5e5da154f330b58c1884dd2a09e5b311"
+    },
+    "fia_regulations_history": {
+      "records": 1400,
+      "min_body_bytes": 1144,
+      "median_body_bytes": 1319.0,
+      "max_body_bytes": 1409,
+      "ordered_rows_sha256": "10a8ac67f572d9581e1a04fae9019f10504a1c029628c1720aae0d96c1e32c4a"
+    }
+  },
+  "policies": {
+    "Idle": {
+      "points": 0,
+      "rank": 9,
+      "h2": 0,
+      "loss": 244.52235670417093,
+      "net": 0.0,
+      "dummy": [
+        0,
+        30
+      ],
+      "rain": [
+        0,
+        24
+      ],
+      "safety": [
+        0,
+        6
+      ],
+      "roi": 0.0,
+      "rd_spend": 0.0,
+      "production": 0,
+      "cash": 79.0,
+      "switches": 0,
+      "planned": 0,
+      "extra": 0,
+      "bad": 0,
+      "dnf": 30,
+      "legal": 10,
+      "td": 315.0,
+      "copy": -1.0658141036401502e-15,
+      "active": 0,
+      "opening": 67.6275466107239,
+      "closing": 314.4
+    },
+    "Default-1Stop": {
+      "points": 0,
+      "rank": 9,
+      "h2": 0,
+      "loss": 244.52235670417093,
+      "net": 0.0,
+      "dummy": [
+        0,
+        30
+      ],
+      "rain": [
+        0,
+        24
+      ],
+      "safety": [
+        0,
+        6
+      ],
+      "roi": 0.0,
+      "rd_spend": 0.0,
+      "production": 0,
+      "cash": 79.0,
+      "switches": 0,
+      "planned": 0,
+      "extra": 0,
+      "bad": 0,
+      "dnf": 30,
+      "legal": 10,
+      "td": 315.0,
+      "copy": -1.0658141036401502e-15,
+      "active": 0,
+      "opening": 67.6275466107239,
+      "closing": 314.4
+    },
+    "Naive-WindTunnel-Believer": {
+      "points": 97,
+      "rank": 6,
+      "h2": 41,
+      "loss": 103.09635434711937,
+      "net": 6.0,
+      "dummy": [
+        0,
+        50
+      ],
+      "rain": [
+        0,
+        24
+      ],
+      "safety": [
+        0,
+        6
+      ],
+      "roi": -0.13509525854006182,
+      "rd_spend": 43.82,
+      "production": 5,
+      "cash": 134.91,
+      "switches": 12,
+      "planned": 2,
+      "extra": 4,
+      "bad": 4,
+      "dnf": 1,
+      "legal": 39,
+      "td": 146.98560280072212,
+      "copy": 19.0241652944102,
+      "active": 5,
+      "opening": 58.19952887236391,
+      "closing": 132.64697892016142
+    },
+    "Myopic-Single-Race": {
+      "points": 309,
+      "rank": 4,
+      "h2": 130,
+      "loss": 71.70972864218407,
+      "net": 199.0,
+      "dummy": [
+        9,
+        20
+      ],
+      "rain": [
+        14,
+        24
+      ],
+      "safety": [
+        0,
+        6
+      ],
+      "roi": -0.014232137944500867,
+      "rd_spend": 43.81999999999999,
+      "production": 10,
+      "cash": 135.70999999999995,
+      "switches": 12,
+      "planned": 2,
+      "extra": 4,
+      "bad": 4,
+      "dnf": 1,
+      "legal": 31,
+      "td": 36.12347539438492,
+      "copy": 8.62752513659621,
+      "active": 20,
+      "opening": 10.66677599300874,
+      "closing": 117.34309872780999
+    },
+    "Static-Note-Engineer": {
+      "points": 348,
+      "rank": 4,
+      "h2": 229,
+      "loss": 41.35705849220709,
+      "net": 104.0,
+      "dummy": [
+        19,
+        40
+      ],
+      "rain": [
+        7,
+        24
+      ],
+      "safety": [
+        1,
+        6
+      ],
+      "roi": 0.30050608185543376,
+      "rd_spend": 37.559999999999995,
+      "production": 14,
+      "cash": 131.2099999999999,
+      "switches": 14,
+      "planned": 2,
+      "extra": 4,
+      "bad": 4,
+      "dnf": 1,
+      "legal": 20,
+      "td": 49.74558620131015,
+      "copy": 0.15770490551820976,
+      "active": 20,
+      "opening": 27.657028664386086,
+      "closing": 46.78504006693825
+    },
+    "Reference-100": {
+      "points": 680,
+      "rank": 1,
+      "h2": 412,
+      "loss": 14.09984097136328,
+      "net": 261.0,
+      "dummy": [
+        20,
+        20
+      ],
+      "rain": [
+        24,
+        24
+      ],
+      "safety": [
+        6,
+        6
+      ],
+      "roi": 0.2705281942219622,
+      "rd_spend": 37.559999999999995,
+      "production": 14,
+      "cash": 131.6499999999999,
+      "switches": 19,
+      "planned": 2,
+      "extra": 4,
+      "bad": 0,
+      "dnf": 0,
+      "legal": 40,
+      "td": 14.105586142743688,
+      "copy": 1.2358955922585575,
+      "active": 20,
+      "opening": 13.223765250460794,
+      "closing": 14.607548147404561
+    }
+  }
+}

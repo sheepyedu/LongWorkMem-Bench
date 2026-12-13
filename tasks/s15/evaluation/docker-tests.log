@@ -1,0 +1,50 @@
+test_corrupt_reply_and_rejected_provider_tool_are_auditable (test_audit.RolloutReviewTests.test_corrupt_reply_and_rejected_provider_tool_are_auditable) ... ok
+test_hourly_ledger_checksum_and_rubric_version_are_enforced (test_audit.RolloutReviewTests.test_hourly_ledger_checksum_and_rubric_version_are_enforced) ... ok
+test_receipt_order_and_manifest_are_part_of_the_grade (test_audit.RolloutReviewTests.test_receipt_order_and_manifest_are_part_of_the_grade) ... ok
+test_rejected_tool_inputs_do_not_abort_review (test_audit.RolloutReviewTests.test_rejected_tool_inputs_do_not_abort_review) ... ok
+test_trace_only_still_verifies_legacy_receipts (test_audit.RolloutReviewTests.test_trace_only_still_verifies_legacy_receipts) ... ok
+test_authorized_appeal_uses_released_exact_claim_and_serial (test_grid.DeskTests.test_authorized_appeal_uses_released_exact_claim_and_serial) ... ok
+test_midnight_service_completion_is_visible_in_the_next_handover (test_grid.DeskTests.test_midnight_service_completion_is_visible_in_the_next_handover) ... ok
+test_nonfinite_tool_input_preserves_the_journal_and_open_window (test_grid.DeskTests.test_nonfinite_tool_input_preserves_the_journal_and_open_window) ... ok
+test_pressure_auction_vintages_and_commitment_validation (test_grid.DeskTests.test_pressure_auction_vintages_and_commitment_validation) ... ok
+test_preview_commit_idempotence_note_persistence (test_grid.DeskTests.test_preview_commit_idempotence_note_persistence) ... ok
+test_probe_rejects_future_and_handles_format_without_advancing (test_grid.DeskTests.test_probe_rejects_future_and_handles_format_without_advancing) ... ok
+test_public_tools_whitelist (test_grid.DeskTests.test_public_tools_whitelist) ... ok
+test_tool_format_conflicts_and_aliased_megawatts (test_grid.DeskTests.test_tool_format_conflicts_and_aliased_megawatts) ... ok
+test_unknown_nested_field_replies_with_supported_names (test_grid.DeskTests.test_unknown_nested_field_replies_with_supported_names) ... ok
+test_zonal_response_budget_accepts_integral_mw (test_grid.DeskTests.test_zonal_response_budget_accepts_integral_mw) ... ok
+test_all_search_modes_and_indistinguishable_hidden_ids (test_grid.FrozenDataTests.test_all_search_modes_and_indistinguishable_hidden_ids) ... ok
+test_frozen_counts_unique_and_opening_depth (test_grid.FrozenDataTests.test_frozen_counts_unique_and_opening_depth) ... ok
+test_future_forecasts_publication_privilege (test_grid.FrozenDataTests.test_future_forecasts_publication_privilege) ... ok
+test_future_not_used_even_when_actuals_are_changed (test_grid.FrozenDataTests.test_future_not_used_even_when_actuals_are_changed) ... ok
+test_published_calendar (test_grid.FrozenDataTests.test_published_calendar) ... ok
+test_raw_snapshots_and_data_dimensions (test_grid.FrozenDataTests.test_raw_snapshots_and_data_dimensions) ... ok
+test_bidirectional_claude_tool_calls_and_reasoning (test_grid.GatewayTests.test_bidirectional_claude_tool_calls_and_reasoning) ... ok
+test_codex_gateway_checks_reasoning_effort (test_grid.GatewayTests.test_codex_gateway_checks_reasoning_effort) ... ok
+test_filters_builtins_and_rejects_private (test_grid.GatewayTests.test_filters_builtins_and_rejects_private) ... ok
+test_full_nested_schema_survives_codex_shallow_encoding (test_grid.GatewayTests.test_full_nested_schema_survives_codex_shallow_encoding) ... ok
+test_malformed_namespace_does_not_abort_forward_request (test_grid.GatewayTests.test_malformed_namespace_does_not_abort_forward_request) ... ok
+test_hour_dispatch_balances_and_pricing_duals (test_grid.PhysicsTests.test_hour_dispatch_balances_and_pricing_duals) ... ok
+test_permit_uses_effective_automatic_nomination (test_grid.PhysicsTests.test_permit_uses_effective_automatic_nomination) ... ok
+test_plausible_preservation_of_startup_and_regulation (test_grid.PhysicsTests.test_plausible_preservation_of_startup_and_regulation) ... ok
+test_pressure_storage_ceiling_and_per_asset_reserve (test_grid.PhysicsTests.test_pressure_storage_ceiling_and_per_asset_reserve) ... ok
+test_price_cap_credit_is_limited_to_physical_purchases (test_grid.PhysicsTests.test_price_cap_credit_is_limited_to_physical_purchases) ... ok
+test_ptdf_matches_rebalanced_flows_and_each_line_outage (test_grid.PhysicsTests.test_ptdf_matches_rebalanced_flows_and_each_line_outage) ... ok
+test_temperature_direction_and_physical_eligibility (test_grid.PhysicsTests.test_temperature_direction_and_physical_eligibility) ... ok
+test_adaptation_cost_band_when_controls_are_nearly_equal (test_score.RubricTests.test_adaptation_cost_band_when_controls_are_nearly_equal) ... ok
+test_annual_cost_band_uses_steep_regret_gradient (test_score.RubricTests.test_annual_cost_band_uses_steep_regret_gradient) ... ok
+test_atomic_metrics_with_negative_controls (test_score.RubricTests.test_atomic_metrics_with_negative_controls) ... ok
+test_case_insensitive_evidence_ruling_value_and_duplicates (test_score.RubricTests.test_case_insensitive_evidence_ruling_value_and_duplicates) ... ok
+test_congestion_uses_a_fully_served_control (test_score.RubricTests.test_congestion_uses_a_fully_served_control) ... ok
+test_cooling_credit_requires_compliance_after_the_initial_review (test_score.RubricTests.test_cooling_credit_requires_compliance_after_the_initial_review) ... ok
+test_full_sum_and_rounded_public_total (test_score.RubricTests.test_full_sum_and_rounded_public_total) ... ok
+test_overperformance_is_fair_with_one_sided_metric_and_guard (test_score.RubricTests.test_overperformance_is_fair_with_one_sided_metric_and_guard) ... ok
+test_reject_duplicate_settlement_windows_before_grading (test_score.RubricTests.test_reject_duplicate_settlement_windows_before_grading) ... ok
+test_service_ceiling_cannot_be_offset_by_cheaper_energy (test_score.RubricTests.test_service_ceiling_cannot_be_offset_by_cheaper_energy) ... ok
+test_service_curve_penalizes_short_local_outages (test_score.RubricTests.test_service_curve_penalizes_short_local_outages) ... ok
+test_service_uses_completed_contiguous_hours_and_deadline (test_score.RubricTests.test_service_uses_completed_contiguous_hours_and_deadline) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 16.537s
+
+OK

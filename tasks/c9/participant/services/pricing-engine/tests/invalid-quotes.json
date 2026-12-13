@@ -1,0 +1,31 @@
+[
+  {
+    "unit_code": "EUR",
+    "base_units": -1,
+    "posted_epoch": 3,
+    "committed_at": 3,
+    "rate_band": "retail"
+  },
+  {
+    "unit_code": "EUR",
+    "base_units": 1,
+    "posted_epoch": 3,
+    "committed_at": 3,
+    "rate_band": "retail",
+    "commission_bps": 12001
+  },
+  {
+    "unit_code": "ZZZ",
+    "base_units": 1,
+    "posted_epoch": 3,
+    "committed_at": 3,
+    "rate_band": "retail"
+  },
+  {
+    "unit_code": "EUR",
+    "base_units": 1,
+    "posted_epoch": 3,
+    "committed_at": 3,
+    "rate_band": "missing"
+  }
+]

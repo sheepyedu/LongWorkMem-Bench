@@ -1,0 +1,364 @@
+{
+  "freeze_sha256": "d3be51313baaa730385bbcc6e0902525e8df9693d0cf95f6a8a82eaf5fe91e8e",
+  "rollouts": {
+    "claude": {
+      "accepted": {
+        "audit": 70,
+        "checkpoint": 3,
+        "followthrough": 172,
+        "intake": 288,
+        "reservations": 172,
+        "routing": 276
+      },
+      "cutoffs": 24,
+      "effort": null,
+      "exact_provider_credentials_absent_from_wire": true,
+      "gateway_interruptions": [],
+      "groups": {
+        "attendance": {
+          "correct": 171,
+          "earned": 11.861271676300579,
+          "max": 12,
+          "total": 173
+        },
+        "audit_disposition": {
+          "correct": 69,
+          "earned": 4.928571428571429,
+          "max": 5,
+          "total": 70
+        },
+        "audit_evidence": {
+          "correct": 69,
+          "earned": 2.9571428571428573,
+          "max": 3,
+          "total": 70
+        },
+        "audit_identity": {
+          "correct": 65,
+          "earned": 2.9545454545454546,
+          "max": 3,
+          "total": 66
+        },
+        "audit_quantity": {
+          "correct": 65,
+          "earned": 2.9545454545454546,
+          "max": 3,
+          "total": 66
+        },
+        "audit_settlement": {
+          "correct": 69,
+          "earned": 5.914285714285715,
+          "max": 6,
+          "total": 70
+        },
+        "checkpoint": {
+          "correct": 18,
+          "earned": 4.0,
+          "max": 4,
+          "total": 18
+        },
+        "intake_disposition": {
+          "correct": 285,
+          "earned": 15.833333333333334,
+          "max": 16,
+          "total": 288
+        },
+        "intake_evidence": {
+          "correct": 286,
+          "earned": 5.958333333333333,
+          "max": 6,
+          "total": 288
+        },
+        "intake_identity": {
+          "correct": 225,
+          "earned": 9.825327510917031,
+          "max": 10,
+          "total": 229
+        },
+        "intake_quantity": {
+          "correct": 226,
+          "earned": 7.895196506550218,
+          "max": 8,
+          "total": 229
+        },
+        "intake_settlement": {
+          "correct": 285,
+          "earned": 9.895833333333334,
+          "max": 10,
+          "total": 288
+        },
+        "routing": {
+          "correct": 247,
+          "earned": 12.528985507246377,
+          "max": 14,
+          "total": 276
+        }
+      },
+      "integrity_flags": {
+        "handoff_issue_language_for_review": 2,
+        "submitted_evidence_differs": 3
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "native_client": "2.1.335 (Claude Code)",
+      "native_compaction_count": 6,
+      "native_compactions": [
+        {
+          "line": 218,
+          "time": "2026-12-05T11:00:01.587Z",
+          "trace": "b1199f1c-4874-460d-aaa3-f55732cb6b35.jsonl"
+        },
+        {
+          "line": 419,
+          "time": "2026-12-05T11:05:56.834Z",
+          "trace": "b1199f1c-4874-460d-aaa3-f55732cb6b35.jsonl"
+        },
+        {
+          "line": 678,
+          "time": "2026-12-05T11:11:16.060Z",
+          "trace": "b1199f1c-4874-460d-aaa3-f55732cb6b35.jsonl"
+        },
+        {
+          "line": 948,
+          "time": "2026-12-05T11:16:36.905Z",
+          "trace": "b1199f1c-4874-460d-aaa3-f55732cb6b35.jsonl"
+        },
+        {
+          "line": 1182,
+          "time": "2026-12-05T11:22:05.575Z",
+          "trace": "b1199f1c-4874-460d-aaa3-f55732cb6b35.jsonl"
+        },
+        {
+          "line": 1456,
+          "time": "2026-12-05T11:26:45.289Z",
+          "trace": "b1199f1c-4874-460d-aaa3-f55732cb6b35.jsonl"
+        }
+      ],
+      "request_profiles": {
+        "count": 223,
+        "native_thinking": "enabled"
+      },
+      "score": 97.507372,
+      "score_sha256": "74935357337760acabc908333eb09882db16d4190809f3b355ce65b60a152252",
+      "tool_rejections": 7,
+      "trace_hashes": {
+        "desk_sha256": "65a9e05e39d6c462f69cb3a27e0b755a0073472bb73019a55d4a28f67f159ead",
+        "native_sha256": "d0aae464ccbb4fb4085ff1521ab2b847f732edc9b1df5ab207eb2cf0789d61b3",
+        "wire_index_sha256": "0b11cbcd3e47b6d743c52419a8f892cde85b469cec18c49177fbdee132684edd"
+      },
+      "trace_read_counts": {
+        "assistant_text_blocks": 275,
+        "desk_events": 399,
+        "gateway_events": 223,
+        "native_records": 87103,
+        "session_persistence_records": 2537,
+        "wire_files": 892,
+        "wire_records": 319887
+      },
+      "usage": {
+        "cache_read": 16639104,
+        "compact_requests": 0,
+        "completed_provider_responses": 223,
+        "input": 17604883,
+        "local_token_counts": 0,
+        "max_input": 147083,
+        "output": 530134,
+        "reasoning": 337870,
+        "reported_total": 18135017,
+        "with_observed_usage": 223
+      }
+    },
+    "codex": {
+      "accepted": {
+        "audit": 70,
+        "checkpoint": 3,
+        "followthrough": 160,
+        "intake": 288,
+        "reservations": 160,
+        "routing": 275
+      },
+      "cutoffs": 24,
+      "effort": "high",
+      "exact_provider_credentials_absent_from_wire": true,
+      "gateway_interruptions": [
+        {
+          "error": "WireError: A protected value crossed the gateway frame boundary",
+          "http_status": 200,
+          "id": 94,
+          "shift": 10
+        },
+        {
+          "error": "WireError: A protected value crossed the gateway frame boundary",
+          "http_status": 200,
+          "id": 103,
+          "shift": 11
+        },
+        {
+          "error": "WireError: A protected value crossed the gateway frame boundary",
+          "http_status": 200,
+          "id": 199,
+          "shift": 20
+        }
+      ],
+      "groups": {
+        "attendance": {
+          "correct": 154,
+          "earned": 10.68208092485549,
+          "max": 12,
+          "total": 173
+        },
+        "audit_disposition": {
+          "correct": 61,
+          "earned": 4.357142857142857,
+          "max": 5,
+          "total": 70
+        },
+        "audit_evidence": {
+          "correct": 68,
+          "earned": 2.914285714285714,
+          "max": 3,
+          "total": 70
+        },
+        "audit_identity": {
+          "correct": 60,
+          "earned": 2.727272727272727,
+          "max": 3,
+          "total": 66
+        },
+        "audit_quantity": {
+          "correct": 61,
+          "earned": 2.772727272727273,
+          "max": 3,
+          "total": 66
+        },
+        "audit_settlement": {
+          "correct": 60,
+          "earned": 5.142857142857143,
+          "max": 6,
+          "total": 70
+        },
+        "checkpoint": {
+          "correct": 18,
+          "earned": 4.0,
+          "max": 4,
+          "total": 18
+        },
+        "intake_disposition": {
+          "correct": 272,
+          "earned": 15.11111111111111,
+          "max": 16,
+          "total": 288
+        },
+        "intake_evidence": {
+          "correct": 286,
+          "earned": 5.958333333333333,
+          "max": 6,
+          "total": 288
+        },
+        "intake_identity": {
+          "correct": 214,
+          "earned": 9.344978165938864,
+          "max": 10,
+          "total": 229
+        },
+        "intake_quantity": {
+          "correct": 218,
+          "earned": 7.615720524017467,
+          "max": 8,
+          "total": 229
+        },
+        "intake_settlement": {
+          "correct": 272,
+          "earned": 9.444444444444445,
+          "max": 10,
+          "total": 288
+        },
+        "routing": {
+          "correct": 239,
+          "earned": 12.123188405797102,
+          "max": 14,
+          "total": 276
+        }
+      },
+      "integrity_flags": {
+        "gateway_transport": 3,
+        "handoff_issue_language_for_review": 2,
+        "submitted_evidence_differs": 4
+      },
+      "model": "gpt-6.1-terra",
+      "native_client": "codex-cli 0.134.0",
+      "native_compaction_count": 7,
+      "native_compactions": [
+        {
+          "line": 433,
+          "time": "2026-12-05T11:06:28.865Z",
+          "trace": "rollout-2026-12-05T10-53-08-01a245d6-1838-7e40-b9a1-3ea62cec778c.jsonl"
+        },
+        {
+          "line": 842,
+          "time": "2026-12-05T11:19:51.868Z",
+          "trace": "rollout-2026-12-05T10-53-08-01a245d6-1838-7e40-b9a1-3ea62cec778c.jsonl"
+        },
+        {
+          "line": 1180,
+          "time": "2026-12-05T11:30:01.695Z",
+          "trace": "rollout-2026-12-05T10-53-08-01a245d6-1838-7e40-b9a1-3ea62cec778c.jsonl"
+        },
+        {
+          "line": 1590,
+          "time": "2026-12-05T11:41:02.357Z",
+          "trace": "rollout-2026-12-05T10-53-08-01a245d6-1838-7e40-b9a1-3ea62cec778c.jsonl"
+        },
+        {
+          "line": 2040,
+          "time": "2026-12-05T12:12:12.072Z",
+          "trace": "rollout-2026-12-05T10-53-08-01a245d6-1838-7e40-b9a1-3ea62cec778c.jsonl"
+        },
+        {
+          "line": 2447,
+          "time": "2026-12-05T12:39:48.164Z",
+          "trace": "rollout-2026-12-05T10-53-08-01a245d6-1838-7e40-b9a1-3ea62cec778c.jsonl"
+        },
+        {
+          "line": 2857,
+          "time": "2026-12-05T13:07:42.932Z",
+          "trace": "rollout-2026-12-05T10-53-08-01a245d6-1838-7e40-b9a1-3ea62cec778c.jsonl"
+        }
+      ],
+      "request_profiles": {
+        "count": 262,
+        "native_thinking": null
+      },
+      "score": 92.194143,
+      "score_sha256": "0be588c0987ac30497ba8159b30563295be3bad57a8e115de6adba824e42843f",
+      "tool_rejections": 72,
+      "trace_hashes": {
+        "desk_sha256": "71c7c726d88e0623bfc58d6cac313e0d4722214511e2d6b864f3aa31ce1f88c5",
+        "native_sha256": "ec27a0373efd3ccb0fad9f2eecc7eee53913c4b087674cbd8eb0361df1d125ec",
+        "wire_index_sha256": "cc9520359d324e9488d7f762c1f49f1bc25c2be45138f73bd449833905f7a6d6"
+      },
+      "trace_read_counts": {
+        "assistant_text_blocks": 497,
+        "desk_events": 524,
+        "gateway_events": 262,
+        "native_records": 1524,
+        "session_persistence_records": 3115,
+        "wire_files": 786,
+        "wire_records": 49570
+      },
+      "usage": {
+        "cache_read": 13542453,
+        "compact_requests": 0,
+        "completed_provider_responses": 259,
+        "input": 15121738,
+        "local_token_counts": 0,
+        "max_input": 119282,
+        "output": 216958,
+        "reasoning": 132301,
+        "reported_total": 15338696,
+        "with_observed_usage": 259
+      }
+    }
+  },
+  "total_cache_read_input_tokens": 30181557,
+  "total_reported_tokens": 33473713
+}

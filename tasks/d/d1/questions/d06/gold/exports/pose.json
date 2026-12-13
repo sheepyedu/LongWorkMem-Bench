@@ -1,0 +1,119 @@
+{
+  "action": "Listening",
+  "displacement_mm": {
+    "bell": 0.0,
+    "body": 25.7648,
+    "collar": 0.0,
+    "ear_l": 60.2705,
+    "ear_r": 52.251,
+    "eye_l": 51.1086,
+    "eye_r": 50.6518,
+    "haunch_l": 0.0,
+    "haunch_r": 0.0,
+    "head": 48.849,
+    "muzzle": 60.2064,
+    "nose": 63.6429,
+    "paw_bl": 0.0,
+    "paw_br": 0.0,
+    "paw_fl": 0.0,
+    "paw_fr": 0.0,
+    "ruff": 0.0,
+    "sideburns": 54.8442,
+    "tail": 111.3995,
+    "tuft_l": 66.7128,
+    "tuft_r": 51.8034,
+    "whiskers": 85.8962
+  },
+  "clearance": [
+    {
+      "t": 0.0,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    },
+    {
+      "t": 0.1,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    },
+    {
+      "t": 0.2,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    },
+    {
+      "t": 0.3,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    },
+    {
+      "t": 0.4,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    },
+    {
+      "t": 0.5,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    },
+    {
+      "t": 0.6,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    },
+    {
+      "t": 0.7,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    },
+    {
+      "t": 0.8,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    },
+    {
+      "t": 0.9,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    },
+    {
+      "t": 1.0,
+      "bail_contacts": 10,
+      "unwanted_hits": 0
+    }
+  ],
+  "neutral_error_m": 0.0,
+  "bones": [
+    "pelvis",
+    "spine",
+    "chest",
+    "neck",
+    "head",
+    "ear_l",
+    "ear_r",
+    "upper_l",
+    "forearm_l",
+    "front_l",
+    "upper_r",
+    "forearm_r",
+    "front_r",
+    "femur_l",
+    "tibia_l",
+    "hock_l",
+    "hind_l",
+    "femur_r",
+    "tibia_r",
+    "hock_r",
+    "hind_r",
+    "tail",
+    "tail.01",
+    "tail.02",
+    "tail.03",
+    "tail.04",
+    "tail.05",
+    "tail.06",
+    "tail.07",
+    "tail.08",
+    "tail.09",
+    "tail.10"
+  ]
+}

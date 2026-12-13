@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Greenhouse Defense</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Greenhouse Defense</h1>
+    <nav id="stages" aria-label="Lawns"></nav>
+  </header>
+  <nav id="controls" aria-label="Match controls">
+    <button data-command="start">Start</button>
+    <button data-command="pause">Pause</button>
+    <button data-command="restart">Restart</button>
+    <button data-command="shovel" aria-label="Shovel plant">Shovel</button>
+    <button data-command="mute" aria-pressed="false">Mute</button>
+    <span id="options"></span>
+  </nav>
+  <section id="hud" aria-label="Match status">
+    <div data-region="sun"></div>
+    <div data-region="cards"></div>
+    <div data-region="wave"></div>
+  </section>
+  <section data-region="board" aria-label="Lawn lanes"></section>
+  <p data-result hidden></p>
+</main>
+<script src="config.js"></script>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

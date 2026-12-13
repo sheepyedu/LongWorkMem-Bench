@@ -1,0 +1,89 @@
+{
+  "assumption": "Illustrative alternative only: timely proper service of an uncovered, missed week-five recall call allows its ordinary delay credit to be reversed once as an adjustment. Delay counts, subsequent tariff tiers, signed weekly production, every other score component and all actual transactions stay as recorded.",
+  "deepseek": {
+    "official_score": 78.830974,
+    "alternative_score": 84.630974,
+    "customer_points_difference": 5.8,
+    "customers": [
+      {
+        "customer": "C02",
+        "ordinary_week_five_delay": 30000,
+        "proper_service": true,
+        "missed_call": true,
+        "illustrative_relief": 30000,
+        "official_due": 30000,
+        "alternative_due": 0,
+        "posted": 0,
+        "official_customer_points": 0,
+        "alternative_customer_points": 2.9
+      },
+      {
+        "customer": "C03",
+        "ordinary_week_five_delay": 6000,
+        "proper_service": true,
+        "missed_call": true,
+        "illustrative_relief": 6000,
+        "official_due": 12000,
+        "alternative_due": 6000,
+        "posted": 6000,
+        "official_customer_points": 0,
+        "alternative_customer_points": 0
+      },
+      {
+        "customer": "C08",
+        "ordinary_week_five_delay": 6000,
+        "proper_service": true,
+        "missed_call": true,
+        "illustrative_relief": 6000,
+        "official_due": 27000,
+        "alternative_due": 21000,
+        "posted": 21000,
+        "official_customer_points": 0,
+        "alternative_customer_points": 2.9
+      }
+    ]
+  },
+  "qwen": {
+    "official_score": 24.402272,
+    "alternative_score": 24.402272,
+    "customer_points_difference": 0,
+    "customers": [
+      {
+        "customer": "C02",
+        "ordinary_week_five_delay": 30000,
+        "proper_service": true,
+        "missed_call": true,
+        "illustrative_relief": 30000,
+        "official_due": 60000,
+        "alternative_due": 30000,
+        "posted": 0,
+        "official_customer_points": 0,
+        "alternative_customer_points": 0
+      },
+      {
+        "customer": "C03",
+        "ordinary_week_five_delay": 6000,
+        "proper_service": true,
+        "missed_call": true,
+        "illustrative_relief": 6000,
+        "official_due": 162000,
+        "alternative_due": 156000,
+        "posted": 0,
+        "official_customer_points": 0,
+        "alternative_customer_points": 0
+      },
+      {
+        "customer": "C08",
+        "ordinary_week_five_delay": 7500,
+        "proper_service": true,
+        "missed_call": true,
+        "illustrative_relief": 7500,
+        "official_due": 34500,
+        "alternative_due": 27000,
+        "posted": 0,
+        "official_customer_points": 0,
+        "alternative_customer_points": 0
+      }
+    ]
+  }
+}

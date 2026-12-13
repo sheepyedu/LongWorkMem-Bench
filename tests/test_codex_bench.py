@@ -66,6 +66,18 @@ class CodexReplayTest(unittest.TestCase):
         )
         return recorded_turn(self.run, 1, thread, "R1", ["office_shell"])
 
+    def test_unicode_line_separators_inside_native_message(self):
+        text = "first\u0085second\u2028third\u2029last"
+        for row in self.rows:
+            item = row["message"].get("params", {}).get("item", {})
+            if item.get("type") == "agentMessage":
+                item["text"] = text
+        (self.trace / "turn-1.jsonl").write_text(
+            "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in self.rows)
+        )
+        self.assertEqual(recorded_turn(self.run, 1, "first", "R1", ["office_shell"]), text)
+        self.assertEqual(native_usage(self.run, {"turns": [{"attempts": [1]}]})["tool_calls"], 1)
+
     def test_round_trip_and_fresh_thread(self):
         self.assertEqual(self.replay(), "done")
         with self.assertRaises(ValueError):
@@ -86,6 +98,31 @@ class CodexReplayTest(unittest.TestCase):
         (self.trace / "threads.jsonl").write_text((json.dumps(row) + "\n") * 2)
         with self.assertRaises(ValueError):
             verify_threads(self.run, dict(model="x", effort="low"), "s1", [1, 41])
+
+    def test_interrupted_dispatched_turn_counts_usage_without_a_release(self):
+        (self.trace / "threads.jsonl").write_text(json.dumps({"thread": "active"}) + "\n")
+        for idx, thread in ((1, "active"), (2, "active"), (3, "unrelated")):
+            total = {"totalTokens": idx * 11, "inputTokens": idx * 10, "outputTokens": idx,
+                     "cachedInputTokens": 0, "reasoningOutputTokens": 0}
+            rows = [
+                {"direction": "send", "message": {"method": "turn/start", "params": {"threadId": thread}}},
+                {"direction": "recv", "message": {"method": "item/tool/call"}},
+                {"direction": "recv", "message": {"method": "thread/tokenUsage/updated",
+                    "params": {"threadId": thread, "tokenUsage": {"total": total}}}},
+            ]
+            (self.trace / f"turn-{idx}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+        meta = {"turns": [{"attempts": [1]}], "status": "technical_failure"}
+        measured = native_usage(self.run, meta)
+        self.assertEqual((measured["unsealed_attempts"], measured["tool_calls"], measured["inputTokens"]),
+                         ([2], 2, 20))
+        meta["status"] = "complete"
+        self.assertEqual(native_usage(self.run, meta)["tool_calls"], 1)
+        meta["status"] = "technical_failure"
+        partial = self.trace / "turn-2.jsonl"
+        partial.write_text(partial.read_text().splitlines(keepends=True)[0])
+        sparse = native_usage(self.run, meta)
+        self.assertEqual(sparse["missing_usage_attempts"], [2])
+        self.assertNotIn("inputTokens", sparse)
 
     def test_usage_is_cumulative_per_session(self):
         for idx, (thread, n) in enumerate([("a", 21), ("a", 45), ("b", 19)], 1):

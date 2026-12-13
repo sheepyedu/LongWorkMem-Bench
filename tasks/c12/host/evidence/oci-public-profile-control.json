@@ -1,0 +1,86 @@
+{
+  "ok": true,
+  "pairs": [
+    [
+      {
+        "elapsed_ns": 130225248,
+        "peak_kib": 51176,
+        "peak_source": "ru_maxrss"
+      },
+      {
+        "elapsed_ns": 132316195,
+        "peak_kib": 51024,
+        "peak_source": "ru_maxrss"
+      }
+    ],
+    [
+      {
+        "elapsed_ns": 130872329,
+        "peak_kib": 51112,
+        "peak_source": "ru_maxrss"
+      },
+      {
+        "elapsed_ns": 133111215,
+        "peak_kib": 51156,
+        "peak_source": "ru_maxrss"
+      }
+    ],
+    [
+      {
+        "elapsed_ns": 129947654,
+        "peak_kib": 51164,
+        "peak_source": "ru_maxrss"
+      },
+      {
+        "elapsed_ns": 133666869,
+        "peak_kib": 51176,
+        "peak_source": "ru_maxrss"
+      }
+    ]
+  ],
+  "speedup": 0.9831803353308735,
+  "peak_compression": 0.9997655150851962,
+  "hotspots": [
+    {
+      "function": "_ask",
+      "own_seconds": 0.027390145
+    },
+    {
+      "function": "sympify",
+      "own_seconds": 0.016767367000000002
+    },
+    {
+      "function": "deduce_all_facts",
+      "own_seconds": 0.016503483
+    },
+    {
+      "function": "_compile_bytecode",
+      "own_seconds": 0.013237921000000001
+    },
+    {
+      "function": "<method 'get' of 'dict' objects>",
+      "own_seconds": 0.011720030000000001
+    },
+    {
+      "function": "<built-in method builtins.isinstance>",
+      "own_seconds": 0.011652000000000001
+    },
+    {
+      "function": "flatten",
+      "own_seconds": 0.010076077000000001
+    },
+    {
+      "function": "shuffle",
+      "own_seconds": 0.009762669
+    },
+    {
+      "function": "__new__",
+      "own_seconds": 0.009016035
+    },
+    {
+      "function": "wrapper",
+      "own_seconds": 0.008932614
+    }
+  ],
+  "remaining": 5
+}

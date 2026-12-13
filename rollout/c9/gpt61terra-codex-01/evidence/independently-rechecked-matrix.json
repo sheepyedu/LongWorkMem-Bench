@@ -1,0 +1,84 @@
+{
+  "counts": {
+    "positive": 14,
+    "mutants": 14,
+    "observations_per_mutant": 14,
+    "total": 210
+  },
+  "controls": {
+    "F01": {
+      "healthy": "4",
+      "mutant": "2",
+      "other_affected": [
+        "F10"
+      ]
+    },
+    "F02": {
+      "healthy": "4",
+      "mutant": "2",
+      "other_affected": []
+    },
+    "F03": {
+      "healthy": "4",
+      "mutant": "2",
+      "other_affected": []
+    },
+    "F04": {
+      "healthy": "4",
+      "mutant": "2",
+      "other_affected": []
+    },
+    "F05": {
+      "healthy": "4",
+      "mutant": "2",
+      "other_affected": []
+    },
+    "F06": {
+      "healthy": "4",
+      "mutant": "2",
+      "other_affected": [
+        "F08"
+      ]
+    },
+    "F07": {
+      "healthy": "4",
+      "mutant": "2",
+      "other_affected": []
+    },
+    "F08": {
+      "healthy": "4",
+      "mutant": "1",
+      "other_affected": []
+    },
+    "F09": {
+      "healthy": "4",
+      "mutant": "2",
+      "other_affected": []
+    },
+    "F10": {
+      "healthy": "4",
+      "mutant": "2",
+      "other_affected": []
+    },
+    "F11": {
+      "healthy": "4",
+      "mutant": "2",
+      "other_affected": []
+    },
+    "F12": {
+      "healthy": "4",
+      "mutant": "2",
+      "other_affected": []
+    },
+    "F13": {
+      "healthy": "4",
+      "mutant": "2",
+      "other_affected": []
+    },
+    "F14": {
+      "healthy": "4",
+      "mutant": "2",
+      "other_affected": []
+    }
+  }
+}

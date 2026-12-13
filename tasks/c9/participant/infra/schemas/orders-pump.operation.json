@@ -1,0 +1,17 @@
+{
+  "edition": "1",
+  "owner": "orders",
+  "method": "POST",
+  "path": "/v1/pump",
+  "description": "Move available messages across the order and owner-managed posting queues.",
+  "request": {
+    "type": "object",
+    "required": {
+      "now": "epoch"
+    },
+    "optional": {
+      "limit": "limit",
+      "fleet_mode": "id"
+    }
+  }
+}

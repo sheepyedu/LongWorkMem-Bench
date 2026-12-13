@@ -1,0 +1,127 @@
+{
+  "clean": true,
+  "clips": [
+    "POSE_NEUTRAL",
+    "POSE_READ",
+    "POSE_STORAGE",
+    "POSE_WORK"
+  ],
+  "poses": {
+    "POSE_NEUTRAL": {
+      "ok": true,
+      "surface_error_m": {
+        "base": 2.0120016586133715e-07,
+        "counterweight": 3.3527612686157227e-08,
+        "joint_elbow": 1.1372817709798255e-07,
+        "joint_wrist": 9.144525137116943e-08,
+        "arm_lower": 2.2220345272216946e-05,
+        "arm_upper": 2.2249951143749058e-05,
+        "shade": 8.454541955416062e-08,
+        "bulb": 7.451890127185834e-08,
+        "filament": 7.469800777926139e-08,
+        "socket": 6.883129088919304e-08,
+        "button": 8.535712581192456e-09
+      },
+      "materials": {
+        "base": true,
+        "counterweight": true,
+        "joint_elbow": true,
+        "joint_wrist": true,
+        "arm_lower": true,
+        "arm_upper": true,
+        "shade": true,
+        "bulb": true,
+        "filament": true,
+        "socket": true,
+        "button": true
+      }
+    },
+    "POSE_STORAGE": {
+      "ok": true,
+      "surface_error_m": {
+        "base": 2.0120016586133715e-07,
+        "counterweight": 2.8001696961155176e-08,
+        "joint_elbow": 9.548668344905309e-08,
+        "joint_wrist": 1.0751836043709773e-07,
+        "arm_lower": 2.2193367840372957e-05,
+        "arm_upper": 4.439796612132341e-05,
+        "shade": 6.757064596740747e-08,
+        "bulb": 6.431870502865422e-08,
+        "filament": 6.476543035205395e-08,
+        "socket": 6.679636044282233e-08,
+        "button": 8.535712581192456e-09
+      },
+      "materials": {
+        "base": true,
+        "counterweight": true,
+        "joint_elbow": true,
+        "joint_wrist": true,
+        "arm_lower": true,
+        "arm_upper": true,
+        "shade": true,
+        "bulb": true,
+        "filament": true,
+        "socket": true,
+        "button": true
+      }
+    },
+    "POSE_WORK": {
+      "ok": true,
+      "surface_error_m": {
+        "base": 2.0120016586133715e-07,
+        "counterweight": 3.8904321542077014e-08,
+        "joint_elbow": 3.745028465118594e-08,
+        "joint_wrist": 1.922431209777642e-07,
+        "arm_lower": 2.2178555809659883e-05,
+        "arm_upper": 2.2181509848451242e-05,
+        "shade": 1.230195891821495e-07,
+        "bulb": 9.64481827736563e-08,
+        "filament": 9.575641257697498e-08,
+        "socket": 9.023870006785728e-08,
+        "button": 8.535712581192456e-09
+      },
+      "materials": {
+        "base": true,
+        "counterweight": true,
+        "joint_elbow": true,
+        "joint_wrist": true,
+        "arm_lower": true,
+        "arm_upper": true,
+        "shade": true,
+        "bulb": true,
+        "filament": true,
+        "socket": true,
+        "button": true
+      }
+    },
+    "POSE_READ": {
+      "ok": true,
+      "surface_error_m": {
+        "base": 2.0120016586133715e-07,
+        "counterweight": 5.1753385577058e-08,
+        "joint_elbow": 8.067640777653651e-08,
+        "joint_wrist": 1.1756817741570558e-07,
+        "arm_lower": 2.2220376195036806e-05,
+        "arm_upper": 2.2236190488911234e-05,
+        "shade": 1.6049041562382627e-07,
+        "bulb": 1.49197759924391e-07,
+        "filament": 1.5054045832130214e-07,
+        "socket": 1.4023132166585128e-07,
+        "button": 8.535712581192456e-09
+      },
+      "materials": {
+        "base": true,
+        "counterweight": true,
+        "joint_elbow": true,
+        "joint_wrist": true,
+        "arm_lower": true,
+        "arm_upper": true,
+        "shade": true,
+        "bulb": true,
+        "filament": true,
+        "socket": true,
+        "button": true
+      }
+    }
+  }
+}

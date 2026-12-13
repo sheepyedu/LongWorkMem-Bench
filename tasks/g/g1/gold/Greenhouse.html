@@ -1,0 +1,3057 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102f30" />
+    <title>Greenhouse Defense · The Brass Garden</title>
+    <link rel="icon" href="data:," />
+    <style>
+:root {
+  --ink: #112f30;
+  --cream: #fff3c6;
+  --gold: #ecbd6b;
+  --h: clamp(48px, 8.2vh, 80px);
+  --foot: clamp(108px, 18vh, 166px);
+  --board: min(79vw, 132vh);
+  --grain: repeating-linear-gradient(4deg, #0000 0 4px, #803c2012 5px 6px);
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #16433b;
+  color: var(--cream);
+  font-family: 'Trebuchet MS', 'Liberation Sans', sans-serif;
+  overflow: hidden;
+  user-select: none;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: var(--h) 1fr var(--foot);
+}
+button {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 0;
+  touch-action: manipulation;
+}
+button:focus-visible {
+  outline: 3px solid #fff6a1;
+  outline-offset: 2px;
+  z-index: 40;
+}
+button:hover {
+  filter: brightness(1.12);
+}
+button:active {
+  filter: brightness(0.94);
+}
+[hidden] {
+  display: none !important;
+}
+svg {
+  display: block;
+}
+button svg {
+  width: 1.5em;
+  height: 1.5em;
+  flex-shrink: 0;
+}
+#grove {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1vw;
+  padding: 0 2.25vw;
+  background: linear-gradient(#214843, #103331 84%, #14302b);
+  border-bottom: 3px solid #d0a561;
+  box-shadow:
+    0 3px 0 #48341d,
+    0 6px 14px #08282677;
+  z-index: 3;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font:
+    700 clamp(16px, 2.15vw, 31px) / 1 Georgia,
+    'Liberation Serif',
+    serif;
+  color: #fff0b9;
+  letter-spacing: -0.035em;
+  text-shadow: 0 2px #091b24;
+}
+.brand svg {
+  width: min(4vw, 6.35vh);
+}
+.brand small {
+  display: block;
+  font: 800 0.39em/1.25 sans-serif;
+  text-align: center;
+  letter-spacing: 0.55em;
+  padding: 0.25em 0 0 0.55em;
+  color: #efba69;
+}
+nav,
+.options,
+.tools,
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+nav {
+  padding: 3px;
+  background: #0d2c2c;
+  border-radius: 12px;
+  border: 1px solid #658264;
+  box-shadow: inset 0 2px 3px #09191082;
+}
+header button,
+#chapters button {
+  height: clamp(30px, 4.75vh, 44px);
+  font-size: clamp(12px, 1.16vw, 17px);
+  gap: 0.4em;
+  padding: 0 min(1.2vw, 19px);
+  border-radius: 8px;
+  color: #c1d7bb;
+}
+#chapters button[aria-pressed='true'],
+nav button[aria-pressed='true'] {
+  color: #133531;
+  background: linear-gradient(#ffea9e, #eab553);
+  box-shadow:
+    inset 0 1px white,
+    0 2px #825222;
+  text-shadow: 0 1px #fff8;
+}
+.options {
+  gap: 0.62vw;
+}
+#rules button {
+  font-size: clamp(11px, 1vw, 16px);
+  padding: 0 0.8em;
+}
+#rules button[aria-pressed='true'] {
+  background: linear-gradient(#77b590, #478f76);
+  color: white;
+  text-shadow: 0 1px #173d35;
+  box-shadow:
+    inset 0 1px #bbd986,
+    0 2px #20624a;
+}
+.options > button {
+  padding: 0;
+  width: clamp(31px, 3.25vw, 47px);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  height: auto;
+  background: #274f48;
+  border: 1.5px solid #b49452;
+  color: #ffde92;
+}
+main {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 2.6vh;
+  min-height: 0;
+}
+#bar {
+  width: var(--board);
+  height: min(10.1vh, 8.8vw);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+}
+#bar > div {
+  height: clamp(36px, 6vh, 62px);
+  color: var(--cream);
+  background: linear-gradient(#2a564d, #163c38);
+  border: 2px solid #edca81;
+  box-shadow:
+    0 0 0 2px #443520,
+    0 4px 0 #57402c,
+    0 6px 8px #16321f67;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+}
+#bar [data-region='sun'] {
+  padding-right: 1.5vw;
+  min-width: min(11.5vw, 164px);
+  border-radius: 50px;
+  font:
+    bold min(2.6vw, 4vh) Georgia,
+    'Liberation Serif',
+    serif;
+  text-shadow: 0 2px #082826;
+}
+#sun {
+  height: 144%;
+  margin-left: -10px;
+  filter: drop-shadow(0 2px 1px #6e4b1c);
+  margin-right: 0.5vw;
+}
+[data-region='wave'] {
+  padding: 0 1.3vw;
+  gap: 1vw;
+  font-size: clamp(12px, 1.23vw, 20px);
+  flex-shrink: 0;
+}
+#wave {
+  white-space: nowrap;
+}
+#track {
+  display: flex;
+  gap: 4px;
+  width: clamp(55px, 10vw, 158px);
+}
+#track i {
+  height: 10px;
+  flex: 1;
+  border-radius: 5px;
+  background: #092c2b;
+  box-shadow:
+    0 1px #48776b,
+    inset 0 2px #0003;
+}
+#track i.on {
+  background: linear-gradient(#ffe984, #f69737);
+  box-shadow:
+    0 1px #153725,
+    inset 0 1px #ffe;
+}
+#track i.now {
+  background: linear-gradient(90deg, #ffc34d var(--progress), #45685c var(--progress));
+}
+.tools {
+  padding: 3px;
+  gap: 3px;
+}
+.tools button {
+  border-radius: 8px;
+  height: 100%;
+  aspect-ratio: 1;
+  min-width: 2em;
+  color: #ffeba7;
+  font-size: clamp(12px, 1.25vw, 20px);
+  border: 1px solid #92af8870;
+  background: linear-gradient(#457769, #28584e);
+}
+.tools button[aria-pressed='true'] {
+  color: #2c4137;
+  background: #ffcc70;
+}
+.tools #guideShortcut {
+  aspect-ratio: auto;
+  background: linear-gradient(#f7c65e, #e18d32);
+  color: #452b18;
+  padding: 0 1vw;
+}
+#lawn {
+  position: relative;
+  width: var(--board);
+  height: min(60.8vh, 51vw);
+  flex-shrink: 0;
+  isolation: isolate;
+}
+#tiles,
+#actors,
+#lights,
+#fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#tiles {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+}
+#tiles button {
+  border-radius: 7px;
+}
+#tiles button:hover {
+  background: #fff7b130;
+  box-shadow: inset 0 0 0 2px #ffffbaab;
+}
+#tiles button.mark {
+  box-shadow: inset 0 0 0 3px #ffe969;
+  background: #ffe99845;
+}
+#actors,
+#lights,
+#fx,
+#ghost,
+#banner {
+  pointer-events: none;
+}
+.actor {
+  position: absolute;
+  width: calc(100% / 9);
+  height: calc(100% / var(--rows));
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+}
+.actor::before {
+  content: '';
+  position: absolute;
+  width: 65%;
+  height: 18%;
+  background: radial-gradient(ellipse, #1634268c 10%, #10322654 46%, #20321d00 72%);
+  bottom: 0;
+}
+.actor canvas,
+#ghost canvas {
+  position: relative;
+  height: 98%;
+  max-width: 99%;
+  object-fit: contain;
+  filter: drop-shadow(1px 2px 0 #10261952);
+  transform-origin: 50% 85%;
+}
+.actor.foe canvas {
+  height: 107%;
+  max-width: 108%;
+}
+.actor.machine canvas {
+  height: 76%;
+  max-width: 73%;
+}
+.actor.machine:before {
+  width: 54%;
+  height: 15%;
+}
+.actor.pad canvas {
+  height: 80%;
+  width: 94%;
+}
+.actor.paired canvas {
+  transform: translateY(-10%);
+}
+.actor.cold canvas {
+  filter: drop-shadow(0 0 5px #8cfcff) grayscale(1) sepia(1) hue-rotate(140deg) saturate(2.1)
+    brightness(1.08);
+}
+
+.actor.dive:after {
+  content: '';
+  position: absolute;
+  bottom: 15%;
+  width: 70%;
+  height: 13%;
+  border: 3px solid #d7fff6;
+  border-top-color: #ffffff55;
+  border-radius: 100%;
+  background: #4de1de8a;
+}
+.actor b {
+  position: absolute;
+  font-size: clamp(11px, 1vw, 16px);
+  top: 4%;
+  right: 5%;
+  color: white;
+  text-shadow:
+    0 2px #245860,
+    1px 0 #235258;
+}
+.hp {
+  position: absolute;
+  bottom: 0;
+  height: 6px;
+  width: 56%;
+  background: #183237;
+  border: 1px solid #122c27;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.hp i {
+  display: block;
+  background: #b4f458;
+  height: 100%;
+}
+.foe i {
+  background: #ff7758;
+}
+.hp.armor i {
+  background: #b4eeff;
+}
+#fx {
+  width: 112%;
+  height: 112%;
+  left: -6%;
+  top: -6%;
+}
+#lights button {
+  pointer-events: auto;
+  position: absolute;
+  width: min(3.75vw, 5.35vh);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(#fff69b, #ffcf3680 58%, transparent 72%);
+  filter: drop-shadow(0 0 6px #ffdf48);
+}
+#lights canvas {
+  width: 100%;
+}
+#lights button:hover {
+  transform: translate(-50%, -50%) scale(1.12);
+}
+#ghost {
+  position: absolute;
+  width: calc(100% / 9);
+  height: calc(100% / var(--rows));
+  border-radius: 7px;
+  background: #e7ff9866;
+  text-align: center;
+  box-shadow: inset 0 0 0 3px #fff;
+}
+#ghost.bad {
+  box-shadow: inset 0 0 0 3px #ff7e5c;
+  background: #ff634450;
+}
+#ghost canvas {
+  opacity: 0.65;
+}
+#banner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  padding: 2.7vh 3.2vw;
+  background: linear-gradient(150deg, #22594e, #0f3333);
+  box-shadow:
+    0 0 0 4px #473923,
+    0 12px 30px #082d348c,
+    inset 0 0 0 4px #1a403a,
+    inset 0 0 0 5px #b89c61;
+  border: 3px solid #f2c66d;
+  border-radius: 25px;
+  min-width: 26vw;
+}
+#banner h1,
+dialog h1 {
+  font:
+    bold clamp(28px, 3.2vw, 52px) Georgia,
+    'Liberation Serif',
+    serif;
+  margin: 5px 0 9px;
+  letter-spacing: -1px;
+  color: #fff1bd;
+  text-shadow: 0 3px #0d2929;
+}
+#banner small {
+  color: #f8cb74;
+  font-weight: bold;
+  letter-spacing: 0.18em;
+}
+#banner p {
+  font-size: clamp(13px, 1.2vw, 19px);
+  line-height: 1.4;
+  margin: 0.3em auto 1em;
+  max-width: 33em;
+}
+#banner button,
+dialog .act {
+  pointer-events: auto;
+  background: linear-gradient(#ffe693, #ffb449);
+  border-radius: 12px;
+  box-shadow:
+    0 4px #985322,
+    inset 0 1px white;
+  color: #422e19;
+  font-size: clamp(14px, 1.3vw, 21px);
+  margin: auto;
+  padding: 0.65em 1.6em;
+  gap: 0.5em;
+}
+footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 1.2vh 0 0;
+  background: linear-gradient(#315449, #183d36 14%, #102e2e);
+  border-top: 3px solid #c39955;
+  box-shadow:
+    0 -3px #453521,
+    0 -8px 16px #21341842;
+}
+#deck {
+  display: flex;
+  gap: clamp(4px, 0.6vw, 12px);
+  height: calc(100% - 3.5vh);
+  align-items: stretch;
+  justify-content: center;
+}
+.card {
+  position: relative;
+  flex-direction: column;
+  border-radius: 10px;
+  width: clamp(54px, 6.85vw, 111px);
+  height: 100%;
+  border: 2px solid #d7ad69;
+  box-shadow:
+    0 3px 0 #865332,
+    0 0 0 2px #122624,
+    inset 0 1px #fffcdd;
+  background: var(--grain), linear-gradient(#ffefbd, #f1ce85);
+  color: #392f23;
+  overflow: hidden;
+  justify-content: flex-start;
+  font-weight: bold;
+  font-size: clamp(9px, 0.92vw, 15px);
+}
+.card:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--wait, 0);
+  background: #183c4b73;
+  pointer-events: none;
+}
+.card.selected {
+  box-shadow:
+    0 0 0 3px #fff9a7,
+    0 0 16px #ffde73;
+  transform: translateY(-5px);
+}
+.card.poor {
+  background: var(--grain), linear-gradient(#d4cda9, #aeac85);
+  border-color: #948960;
+}
+.card.poor .cost {
+  color: #ffc2a5;
+}
+.card .pic {
+  display: block;
+  height: 60%;
+  width: 90%;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px #54320b44);
+}
+.card b {
+  font-weight: 700;
+  margin: 0 auto;
+  white-space: nowrap;
+}
+.card sup {
+  position: absolute;
+  left: 1px;
+  top: 0;
+  background: #5c4425;
+  border-radius: 4px 0 5px 0;
+  color: #fff3c1;
+  font: 700 0.87em sans-serif;
+  width: 1.3em;
+  line-height: 1.4em;
+}
+.cost {
+  height: 22%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ffeca9;
+  font-weight: 800;
+  gap: 0.18em;
+  margin-top: auto;
+  background: #3c5133;
+  font-size: 1.11em;
+}
+.cost canvas {
+  height: 95%;
+}
+.card em {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  z-index: 2;
+  color: white;
+  background: #143f37cf;
+  border-radius: 7px;
+  padding: 0.16em 0.35em;
+  font-style: normal;
+}
+#hint {
+  height: 3.4vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(10px, 1vw, 15px);
+  color: #d2dfc4;
+  letter-spacing: 0.02em;
+  padding-top: 3px;
+}
+#hint strong {
+  color: #ffdc86;
+  margin-right: 0.45em;
+}
+dialog {
+  border: 3px solid #edc378;
+  border-radius: 22px;
+  background: linear-gradient(130deg, #26554b, #123433);
+  color: var(--cream);
+  padding: 24px;
+  box-shadow: 0 15px 70px #0b2327;
+  width: min(840px, 89vw);
+  max-height: 84vh;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #031f29a3;
+  backdrop-filter: blur(4px);
+}
+dialog h1 {
+  text-align: center;
+  margin-top: 0;
+}
+#close {
+  position: absolute;
+  right: 22px;
+  top: 17px;
+  font-size: 32px;
+}
+#pages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+#pages article {
+  background: #fff0bc;
+  color: #203839;
+  display: flex;
+  border-radius: 12px;
+  align-items: center;
+  padding: 8px;
+  gap: 10px;
+  min-height: 86px;
+}
+#pages canvas {
+  width: 68px;
+}
+#pages b {
+  font:
+    700 18px Georgia,
+    serif;
+}
+#pages p {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0.25em auto;
+}
+#pages section {
+  grid-column: 1/-1;
+  padding: 0.5em 1em;
+}
+#pages section p {
+  margin: 0.75em 0;
+}
+#pages input {
+  max-width: 100%;
+}
+#pages .act {
+  margin: 8px 12px 10px 0;
+  display: inline-flex;
+  font-size: 14px;
+}
+@media (max-width: 990px) {
+  .brand {
+    gap: 3px;
+  }
+  .options {
+    gap: 4px;
+  }
+  header {
+    padding: 0 1.35vw;
+  }
+  header button {
+    padding: 0 0.68em;
+  }
+  #rules button {
+    padding: 0 0.55em;
+  }
+  .tools {
+    gap: 2px;
+  }
+  #track i {
+    height: 7px;
+  }
+  #track {
+    gap: 2px;
+  }
+  #bar > div {
+    border-radius: 9px;
+  }
+  .card {
+    border-radius: 8px;
+  }
+  .card sup {
+    font-size: 9px;
+  }
+}
+@media (max-width: 760px) {
+  .brand div,
+  header nav svg,
+  #track {
+    display: none;
+  }
+  body {
+    --h: 44px;
+    --foot: 94px;
+    --board: 82vw;
+  }
+  #bar {
+    height: 55px;
+    gap: 4px;
+    width: 95vw;
+  }
+  .tools button {
+    font-size: 10px;
+  }
+  .brand svg {
+    width: 28px;
+  }
+  #deck {
+    max-width: 99vw;
+    gap: 2px;
+    justify-content: flex-start;
+    overflow: auto;
+  }
+  .card {
+    flex: 0 0 53px;
+  }
+  #pages {
+    grid-template-columns: 1fr;
+  }
+}
+/* Contain the per-lane stacking order within its own layer. */
+#actors {
+  z-index: 1;
+}
+#fx {
+  z-index: 2;
+}
+#lights {
+  z-index: 3;
+}
+#ghost {
+  z-index: 4;
+}
+#banner {
+  z-index: 5;
+}
+#deck {
+  max-width: 98vw;
+}
+
+.card {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.actor.dive canvas {
+  clip-path: inset(0 0 51%);
+  transform: translateY(28%);
+}
+@media (max-width: 990px) {
+  .card b {
+    font-size: clamp(8px, 1.07vw, 11px);
+  }
+}
+</style>
+  </head>
+  <body>
+    <canvas id="grove" aria-hidden="true"></canvas>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 60 60" aria-hidden="true">
+          <path d="M30 2 54 16V42L30 57 6 42V16Z" fill="#235243" stroke="#f3c773" stroke-width="3" />
+          <path
+            d="M30 44Q12 42 13 23Q28 24 30 38Q34 20 49 19Q47 37 30 44M30 29Q20 19 30 10Q40 18 30 29"
+            fill="#fee58b"
+          />
+          <path d="M30 48V29M30 42L19 30M31 40L43 26" stroke="#968449" stroke-width="2" fill="none" />
+        </svg>
+        <div>Greenhouse<small>DEFENSE</small></div>
+      </div>
+      <nav id="stages" aria-label="Garden"></nav>
+      <div class="options">
+        <nav id="rules" aria-label="Rule edition"></nav>
+        <button id="journal" title="Field guide, challenges and saves" aria-label="Field guide"></button>
+        <button data-command="mute" aria-label="Mute"></button>
+      </div>
+    </header>
+    <main>
+      <section id="bar">
+        <div data-region="sun">
+          <canvas id="sun" width="150" height="150"></canvas><strong id="balance">240</strong>
+        </div>
+        <div data-region="wave">
+          <div id="wave"></div>
+          <div id="track"></div>
+        </div>
+        <div class="tools">
+          <button data-command="shovel" title="Shovel (S)" aria-label="Shovel"></button>
+          <button data-command="speed" title="Toggle speed">1×</button>
+          <button data-command="pause" title="Pause (Space)" aria-label="Pause"></button>
+          <button data-command="restart" title="Restart" aria-label="Restart"></button>
+          <button id="guideShortcut">Field guide</button>
+        </div>
+      </section>
+      <div id="lawn">
+        <div id="tiles" data-region="board" aria-label="Garden beds"></div>
+        <div id="actors"></div>
+        <canvas id="fx"></canvas>
+        <div id="lights"></div>
+        <div id="ghost" data-preview hidden></div>
+        <div id="banner" hidden></div>
+      </div>
+    </main>
+    <footer>
+      <div id="deck" data-region="cards" aria-label="Seed packets"></div>
+      <div id="hint" aria-live="polite"></div>
+    </footer>
+    <dialog id="book">
+      <button id="close" aria-label="Close guide">×</button>
+      <h1>Field guide</h1>
+      <nav id="chapters">
+        <button value="seeds">Seeds</button><button value="crew">Night crew</button
+        ><button value="visits">Challenges</button><button value="save">Saves</button>
+      </nav>
+      <div id="pages"></div>
+    </dialog>
+    <script>
+window.GARDEN = {
+  "stages": [
+    "day",
+    "night",
+    "pool",
+    "endless"
+  ],
+  "plants": {
+    "sunbloom": {
+      "cost": 40,
+      "cooldown": 4000,
+      "health": 90,
+      "sun": 20,
+      "interval": 8000
+    },
+    "seedcaster": {
+      "cost": 90,
+      "cooldown": 3000,
+      "health": 110,
+      "damage": 20,
+      "interval": 1000
+    },
+    "barkshield": {
+      "cost": 60,
+      "cooldown": 6000,
+      "health": 480
+    },
+    "frostvine": {
+      "cost": 175,
+      "cooldown": 5000,
+      "health": 105,
+      "damage": 12,
+      "interval": 1000,
+      "slow": 0.5,
+      "duration": 4000
+    },
+    "rootmine": {
+      "cost": 25,
+      "cooldown": 7000,
+      "health": 70,
+      "damage": 180,
+      "arm": 14000,
+      "radius": 1
+    },
+    "emberbud": {
+      "cost": 135,
+      "cooldown": 12000,
+      "health": 65,
+      "damage": 260,
+      "delay": 1100,
+      "radius": 1
+    },
+    "sporecap": {
+      "cost": 0,
+      "cooldown": 2500,
+      "health": 80,
+      "damage": 15,
+      "interval": 1250,
+      "range": 3
+    },
+    "mooncap": {
+      "cost": 35,
+      "cooldown": 4000,
+      "health": 90,
+      "sun": 10,
+      "mature_sun": 25,
+      "interval": 8000,
+      "mature": 120000
+    },
+    "gravevine": {
+      "cost": 50,
+      "cooldown": 4000,
+      "health": 80
+    },
+    "wakebud": {
+      "cost": 60,
+      "cooldown": 5000,
+      "health": 1
+    },
+    "floatleaf": {
+      "cost": 20,
+      "cooldown": 3000,
+      "health": 80
+    },
+    "ironbark": {
+      "cost": 110,
+      "cooldown": 8500,
+      "health": 620
+    },
+    "twinpod": {
+      "cost": 100,
+      "cooldown": 4000,
+      "health": 140,
+      "damage": 40,
+      "interval": 1000
+    },
+    "burstpod": {
+      "cost": 150,
+      "cooldown": 5000,
+      "health": 140,
+      "damage": 55,
+      "interval": 750
+    }
+  },
+  "zombies": {
+    "shambler": {
+      "health": 100,
+      "armor": 0,
+      "speed": 0.37,
+      "damage": 25,
+      "interval": 1000
+    },
+    "scrapguard": {
+      "health": 100,
+      "armor": 90,
+      "speed": 0.29,
+      "damage": 30,
+      "interval": 1000
+    },
+    "ironback": {
+      "health": 130,
+      "armor": 180,
+      "speed": 0.21,
+      "damage": 36,
+      "interval": 1000
+    },
+    "vaulter": {
+      "health": 120,
+      "armor": 0,
+      "speed": 0.48,
+      "damage": 28,
+      "interval": 1000,
+      "vault": true
+    },
+    "diver": {
+      "health": 95,
+      "armor": 0,
+      "speed": 0.36,
+      "damage": 25,
+      "interval": 1000,
+      "dives": true
+    },
+    "reedjumper": {
+      "health": 140,
+      "armor": 0,
+      "speed": 0.53,
+      "damage": 32,
+      "interval": 1000,
+      "vault": true
+    }
+  },
+  "times": {
+    "day": [
+      0,
+      18000,
+      36000
+    ],
+    "night": [
+      0,
+      62000,
+      124000
+    ],
+    "pool": [
+      0,
+      20000,
+      40000
+    ],
+    "endless": [
+      0,
+      18000,
+      36000,
+      54000,
+      72000,
+      90000,
+      108000,
+      126000,
+      144000,
+      162000
+    ]
+  },
+  "target": "frostvine",
+  "amendment": {
+    "cost": 150,
+    "slow": 0.6
+  },
+  "showModes": true,
+  "initial": "classic"
+};
+</script>
+    <script>
+// One simulation for the desk, local play and the field guide's challenge layouts.
+(function (root) {
+  'use strict';
+  const clone = structuredClone;
+  const isCap = (t) => t === 'mooncap' || t === 'sporecap';
+  const finite = (n, min = 0, max = Number.MAX_SAFE_INTEGER) =>
+    Number.isFinite(n) && n >= min && n <= max;
+  const int = (n, min, max) => Number.isSafeInteger(n) && finite(n, min, max);
+  const water = (stage, row) => stage === 'pool' && (row === 2 || row === 3);
+  const object = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const same = (a, b) =>
+    a === b ||
+    (object(a) &&
+      object(b) &&
+      Object.keys(a).length === Object.keys(b).length &&
+      Object.keys(a).every((k) => Object.hasOwn(b, k) && same(a[k], b[k])));
+  const requireThat = (ok) => {
+    if (!ok) throw new Error('Invalid garden record');
+  };
+
+  function create(config, sound = () => {}, muted = false) {
+    const classic = { plants: config.plants, zombies: config.zombies };
+    const season = clone(classic);
+    if (config.target) Object.assign(season.plants[config.target], config.amendment);
+    const book = (rules) => (rules === 'classic' ? classic : season);
+    let s,
+      seed = 17217,
+      serial = 0,
+      residue = 0,
+      events = [],
+      focus = null;
+    function rng() {
+      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+    function emit(kind, row, col, extra = {}) {
+      events.push({ kind, row, col, time: s.elapsed, ...extra });
+      if (!s.muted) sound(kind);
+    }
+    function plant(p) {
+      const spec = s.rules.plants[p.type];
+      return {
+        id: 'p' + ++serial,
+        health: spec.health,
+        age: 0,
+        asleep: isCap(p.type) && s.stage !== 'night',
+        ...p,
+      };
+    }
+    function enemy(z) {
+      const spec = s.rules.zombies[z.type];
+      return {
+        id: 'z' + ++serial,
+        health: spec.health,
+        armor: spec.armor,
+        attack: 0,
+        diving: !!spec.dives,
+        slowed: 0,
+        vaulted: false,
+        ...z,
+      };
+    }
+    function reset(stage, ruleset) {
+      requireThat(config.stages.includes(stage) && ['classic', 'season'].includes(ruleset));
+      const rows = stage === 'pool' ? 6 : 5;
+      serial = 0;
+      residue = 0;
+      focus = null;
+      events = [];
+      s = {
+        stage,
+        ruleset,
+        phase: 'playing',
+        rows,
+        cols: 9,
+        elapsed: 0,
+        wave: 1,
+        waveCount: config.times[stage].length,
+        speed: 1,
+        sun: 240,
+        selected: null,
+        muted: s?.muted ?? muted,
+        plants: [],
+        zombies: [],
+        sunDrops: [],
+        cooldowns: {},
+        mowers: Array(rows).fill(true),
+        rules: book(ruleset),
+        unlocked: [],
+        defeated: 0,
+        gravestones:
+          stage === 'night'
+            ? [
+                { row: 0, col: 5 },
+                { row: 2, col: 6 },
+                { row: 4, col: 4 },
+              ]
+            : [],
+      };
+    }
+    function unlock() {
+      if (s.stage === 'endless')
+        s.unlocked = ['twinpod', 'burstpod'].slice(0, s.wave >= 6 ? 2 : s.wave >= 3 ? 1 : 0);
+    }
+    function wave() {
+      const { stage, wave: w } = s;
+      unlock();
+      const send = (type, row, x = 8.72) => {
+        if (!Object.hasOwn(s.rules.zombies, type)) type = 'shambler';
+        s.zombies.push(enemy({ type, row, x }));
+      };
+      if (w === 1) {
+        send('shambler', 0);
+        if (stage !== 'night') send('shambler', 1, 9.6);
+      } else if (w === 2) {
+        send('scrapguard', 1);
+        send('shambler', 0, 9.1);
+        if (stage !== 'night') send('shambler', stage === 'pool' ? 4 : 2, 9.8);
+      } else if (w === 3) {
+        send('ironback', stage === 'pool' ? 4 : 2);
+        send('vaulter', stage === 'pool' ? 5 : 3);
+        send('scrapguard', 0, 9.4);
+        send('shambler', 1, 9.8);
+        if (stage === 'pool') {
+          send('diver', 2);
+          send('reedjumper', 3, 9.4);
+        } else send('shambler', 4);
+      } else {
+        for (let i = 0; i < Math.min(5, w - 1); i++) {
+          const row = (i + w) % 5;
+          send(['shambler', 'scrapguard', 'vaulter', 'ironback'][(i + w) % 4], row, 8.65 + rng() * 0.7);
+          if (w > 7 && i < w - 7) send('scrapguard', row, 10.4 + rng());
+        }
+      }
+      if (w > 1) emit('wave', 0, 0);
+    }
+    function start(stage = s.stage, ruleset = s.ruleset) {
+      reset(stage, ruleset);
+      wave();
+    }
+    function scenario(data) {
+      const d = clone(data);
+      reset(d.stage ?? 'day', d.ruleset ?? s.ruleset);
+      for (const key of [
+        'sun',
+        'elapsed',
+        'wave',
+        'speed',
+        'mowers',
+        'cooldowns',
+        'sunDrops',
+        'gravestones',
+      ])
+        if (Object.hasOwn(d, key)) s[key] = d[key];
+      for (const units of [d.plants || [], d.zombies || [], s.sunDrops]) {
+        for (const item of units) {
+          const id = /^[pzs]([0-9]+)$/.exec(item.id);
+          if (id && int(Number(id[1]), 0, Number.MAX_SAFE_INTEGER - 1000000))
+            serial = Math.max(serial, Number(id[1]));
+        }
+      }
+      s.plants = (d.plants || []).map(plant);
+      s.zombies = (d.zombies || []).map(enemy);
+      unlock();
+    }
+    function eligible(type, r, c) {
+      if (s.phase !== 'playing' || !int(r, 0, s.rows - 1) || !int(c, 0, 8)) return false;
+      const stack = s.plants.filter((p) => p.row === r && p.col === c);
+      const top = stack.find((p) => p.type !== 'floatleaf');
+      if (type === 'shovel') return !!stack.length;
+      const spec = s.rules.plants[type];
+      if (!spec || s.sun < spec.cost || s.cooldowns[type] || ['twinpod', 'burstpod'].includes(type))
+        return false;
+      if (type === 'wakebud') return !!top?.asleep;
+      if (top) return false;
+      if (type === 'floatleaf') return water(s.stage, r) && !stack.length;
+      if (water(s.stage, r) && !stack.length) return false;
+      const grave = s.gravestones.some((g) => g.row === r && g.col === c);
+      return (type === 'gravevine') === grave;
+    }
+    function pay(t, r, c) {
+      const card = s.rules.plants[t];
+      s.sun -= card.cost;
+      s.cooldowns[t] = card.cooldown;
+      emit('plant', r, c);
+      s.selected = null;
+    }
+    function place(row, col) {
+      if (s.phase !== 'playing') return false;
+      const type = s.selected;
+      const stack = s.plants.filter((p) => p.row === row && p.col === col);
+      const top = stack.find((p) => p.type !== 'floatleaf') || stack[0];
+      focus = top?.id ?? null;
+      if (!eligible(type, row, col)) return false;
+      if (type === 'shovel') {
+        s.plants = s.plants.filter((p) => p !== top);
+        s.selected = null;
+        focus = null;
+        emit('dig', row, col);
+        return true;
+      }
+      if (type === 'wakebud') top.asleep = false;
+      else {
+        const p = plant({ type, row, col });
+        s.plants.push(p);
+        focus = p.id;
+      }
+      pay(type, row, col);
+      return true;
+    }
+    function upgrade(type) {
+      const i = s.plants.findIndex((p) => p.id === focus && p.type === 'seedcaster');
+      if (
+        i < 0 ||
+        s.phase !== 'playing' ||
+        !s.unlocked.includes(type) ||
+        s.cooldowns[type] ||
+        s.sun < s.rules.plants[type].cost
+      )
+        return false;
+      const { row, col } = s.plants[i];
+      s.plants[i] = plant({ type, row, col });
+      focus = s.plants[i].id;
+      pay(type, row, col);
+      return true;
+    }
+    function drop(row, col, value, source) {
+      let id;
+      do {
+        id = 's' + ++serial;
+      } while (s.sunDrops.some((d) => d.id === id));
+      s.sunDrops.push({ id, row, col, value, source });
+    }
+    function collect(id) {
+      const i = s.sunDrops.findIndex((d) => d.id === id);
+      if (s.phase !== 'playing' || i < 0) return false;
+      const [d] = s.sunDrops.splice(i, 1);
+      s.sun += d.value;
+      emit('collect', d.row, d.col, { value: d.value });
+      return true;
+    }
+    function damage(z, amount) {
+      const absorbed = Math.min(z.armor, amount);
+      z.armor -= absorbed;
+      z.health -= amount - absorbed;
+      if (z.health <= 0) {
+        s.defeated = (s.defeated || 0) + 1;
+        emit('poof', z.row, z.x);
+      }
+    }
+    function grow(p) {
+      p.age += 10;
+      if (p.asleep) return;
+      const { type, row, col } = p,
+        spec = s.rules.plants[type];
+      if (type === 'gravevine' && p.age >= 2000) {
+        s.gravestones = s.gravestones.filter((g) => g.row !== row || g.col !== col);
+        p.health = 0;
+        emit('dig', row, col);
+      } else if (
+        (type === 'rootmine' &&
+          p.age >= spec.arm &&
+          s.zombies.some((z) => z.health > 0 && z.row === row && Math.abs(z.x - col) <= 0.5)) ||
+        (type === 'emberbud' && p.age >= spec.delay)
+      ) {
+        const reach = type === 'rootmine' ? 0 : 1;
+        for (const z of s.zombies)
+          if (z.health > 0 && Math.abs(z.row - row) <= reach && Math.abs(z.x - col) <= spec.radius)
+            damage(z, spec.damage);
+        p.health = 0;
+        emit('burst', row, col);
+      } else if (spec.interval && p.age % spec.interval < 10) {
+        if (spec.sun) {
+          drop(row, col, p.age >= spec.mature ? spec.mature_sun : spec.sun, 'plant');
+          return;
+        }
+        let nearest;
+        for (const z of s.zombies)
+          if (
+            z.row === row &&
+            z.health > 0 &&
+            !z.diving &&
+            z.x >= col &&
+            z.x - col <= (spec.range ?? Infinity) &&
+            (!nearest || z.x < nearest.x)
+          )
+            nearest = z;
+        if (nearest) {
+          damage(nearest, spec.damage);
+          if (spec.slow) nearest.slowed = spec.duration;
+          emit('shot', row, col, { end: nearest.x, type });
+        }
+      }
+    }
+    function march(z) {
+      const spec = s.rules.zombies[z.type];
+      const step = spec.speed * 0.01 * (z.slowed > 0 ? 1 - s.rules.plants.frostvine.slow : 1);
+      z.slowed = Math.max(0, z.slowed - 10);
+      let blocker;
+      for (const p of s.plants)
+        if (
+          p.row === z.row &&
+          p.health > 0 &&
+          p.col <= z.x + 0.001 &&
+          z.x - step <= p.col + 0.2 &&
+          (!blocker || p.col > blocker.col || blocker.type === 'floatleaf')
+        )
+          blocker = p;
+      z.diving = !!spec.dives && !blocker;
+      if (!blocker) {
+        z.attack = 0;
+        z.x -= step;
+      } else if (spec.vault && !z.vaulted && blocker.type !== 'ironbark') {
+        z.x = blocker.col - 1;
+        z.vaulted = true;
+        z.attack = 0;
+        emit('vault', z.row, z.x, { id: z.id });
+      } else {
+        z.x = Math.max(blocker.col, z.x - step);
+        z.attack += 10;
+        if (z.attack >= spec.interval) {
+          z.attack -= spec.interval;
+          blocker.health -= spec.damage;
+          emit('bite', z.row, z.x);
+        }
+      }
+      if (z.x < 0) {
+        if (!s.mowers[z.row]) {
+          s.phase = 'lost';
+          return;
+        }
+        s.mowers[z.row] = false;
+        for (const other of s.zombies)
+          if (other.row === z.row && other.health > 0) {
+            other.health = 0;
+            s.defeated = (s.defeated || 0) + 1;
+          }
+        emit('sweep', z.row, 0);
+      }
+    }
+    function tick() {
+      s.elapsed += 10;
+      if (s.stage !== 'night' && s.elapsed % 7000 < 10)
+        drop(Math.floor(rng() * s.rows), Math.floor(rng() * 9), 20, 'sky');
+      if (s.wave > 0 && s.elapsed >= config.times[s.stage][s.wave]) {
+        s.wave++;
+        wave();
+      }
+      for (const t in s.cooldowns) s.cooldowns[t] = Math.max(0, s.cooldowns[t] - 10);
+      for (const p of s.plants) grow(p);
+      for (const z of s.zombies)
+        if (z.health > 0) {
+          march(z);
+          if (s.phase === 'lost') break;
+        }
+      if (s.zombies.some((z) => z.health <= 0)) s.zombies = s.zombies.filter((z) => z.health > 0);
+      if (s.plants.some((p) => p.health <= 0)) s.plants = s.plants.filter((p) => p.health > 0);
+      if (s.phase === 'playing' && s.wave === s.waveCount && !s.zombies.length) s.phase = 'won';
+      if (s.phase !== 'playing') emit(s.phase, 0, 0);
+      while (events.length && s.elapsed - events[0].time > 900) events.shift();
+    }
+    function advance(ms) {
+      requireThat(finite(ms, 0, 3600000));
+      if (s.phase !== 'playing') return;
+      const budget = residue + ms * s.speed;
+      residue = budget % 10;
+      for (let i = 10; i <= budget && s.phase === 'playing'; i += 10) tick();
+      if (s.phase !== 'playing') residue = 0;
+    }
+    function valid(t) {
+      requireThat(
+        object(t) && config.stages.includes(t.stage) && ['classic', 'season'].includes(t.ruleset)
+      );
+      const expected = book(t.ruleset);
+      requireThat(
+        object(t.rules?.plants) &&
+          object(t.rules.zombies) &&
+          ['seedcaster', 'sunbloom'].every((k) => Object.hasOwn(t.rules.plants, k)) &&
+          Object.hasOwn(t.rules.zombies, 'shambler')
+      );
+      requireThat(t.defeated === undefined || int(t.defeated, 0));
+      requireThat(
+        object(t.rules) &&
+          ['plants', 'zombies'].every((group) => {
+            const list = t.rules[group];
+            return (
+              object(list) &&
+              Object.keys(list).length > 0 &&
+              Object.entries(list).every(
+                ([key, value]) =>
+                  Object.hasOwn(expected[group], key) && same(value, expected[group][key])
+              )
+            );
+          })
+      );
+      requireThat(
+        ['playing', 'won', 'lost', 'paused', 'menu'].includes(t.phase) &&
+          t.cols === 9 &&
+          t.rows === (t.stage === 'pool' ? 6 : 5) &&
+          t.waveCount === config.times[t.stage].length &&
+          int(t.wave, 0, t.waveCount) &&
+          int(t.sun, 0) &&
+          finite(t.elapsed) &&
+          [1, 3].includes(t.speed) &&
+          typeof t.muted === 'boolean'
+      );
+      const lane = (p) => object(p) && int(p.row, 0, t.rows - 1),
+        tile = (p) => lane(p) && int(p.col, 0, 8);
+      const all = (k, test) => Array.isArray(t[k]) && t[k].every(test);
+      const unit = (u, tab) =>
+        typeof u.id === 'string' &&
+        u.id.length > 0 &&
+        typeof u.type === 'string' &&
+        Object.hasOwn(t.rules[tab], u.type) &&
+        finite(u.health);
+      requireThat(
+        all(
+          'plants',
+          (p) => tile(p) && unit(p, 'plants') && finite(p.age) && typeof p.asleep === 'boolean'
+        ) &&
+          all(
+            'zombies',
+            (z) =>
+              lane(z) &&
+              unit(z, 'zombies') &&
+              Number.isFinite(z.x) &&
+              [z.armor, z.attack, z.slowed].every((n) => finite(n)) &&
+              typeof z.diving === 'boolean' &&
+              typeof z.vaulted === 'boolean'
+          ) &&
+          all(
+            'sunDrops',
+            (d) =>
+              tile(d) &&
+              int(d.value, 1) &&
+              typeof d.id === 'string' &&
+              d.id.length > 0 &&
+              ['sky', 'plant'].includes(d.source)
+          ) &&
+          all('gravestones', tile) &&
+          all('mowers', (b) => typeof b === 'boolean') &&
+          t.mowers.length === t.rows &&
+          all(
+            'unlocked',
+            (n) => ['twinpod', 'burstpod'].includes(n) && Object.hasOwn(t.rules.plants, n)
+          ) &&
+          object(t.cooldowns) &&
+          Object.entries(t.cooldowns).every(([n, v]) => Object.hasOwn(t.rules.plants, n) && finite(v)) &&
+          (t.selected === null ||
+            t.selected === 'shovel' ||
+            (typeof t.selected === 'string' && Object.hasOwn(t.rules.plants, t.selected)))
+      );
+      const coords = (p) => p.row * 9 + p.col;
+      const graves = new Set(t.gravestones.map(coords));
+      const pads = new Set(t.plants.filter((p) => p.type === 'floatleaf').map(coords));
+      const crops = new Set();
+      requireThat(graves.size === t.gravestones.length);
+      requireThat(pads.size === t.plants.filter((p) => p.type === 'floatleaf').length);
+      for (const p of t.plants) {
+        const key = coords(p);
+        if (p.type === 'floatleaf') requireThat(water(t.stage, p.row));
+        else {
+          requireThat(!crops.has(key) && (p.type === 'gravevine') === graves.has(key));
+          requireThat(!water(t.stage, p.row) || pads.has(key));
+          crops.add(key);
+        }
+      }
+      const unlocked =
+        t.stage !== 'endless'
+          ? []
+          : ['twinpod', 'burstpod'].slice(0, t.wave >= 6 ? 2 : t.wave >= 3 ? 1 : 0);
+      requireThat(
+        unlocked.length === t.unlocked.length && unlocked.every((name, i) => t.unlocked[i] === name)
+      );
+      for (const group of [t.plants, t.zombies, t.sunDrops])
+        requireThat(new Set(group.map((a) => a.id)).size === group.length);
+    }
+    function save() {
+      return clone({ version: 1, seed, serial, residue, focus, state: s });
+    }
+    function restore(data) {
+      const d = typeof data === 'string' ? JSON.parse(data) : clone(data);
+      requireThat(
+        d?.version === 1 &&
+          int(d.seed, 0, 0xffffffff) &&
+          int(d.serial, 0, Number.MAX_SAFE_INTEGER - 1000000) &&
+          finite(d.residue ?? 0, 0, 10) &&
+          (d.residue ?? 0) < 10
+      );
+      requireThat(d.focus == null || typeof d.focus === 'string');
+      valid(d.state);
+      // A stale serial must never alias a live generated ID on the next tick.
+      for (const group of [d.state.plants, d.state.zombies, d.state.sunDrops])
+        for (const item of group) {
+          const match = /^[pzs]([0-9]+)$/.exec(item.id);
+          if (match) requireThat(Number(match[1]) <= d.serial);
+        }
+      s = d.state;
+      serial = d.serial;
+      seed = d.seed;
+      residue = d.residue ?? 0;
+      focus = d.focus ?? null;
+      events = [];
+    }
+    reset('day', config.initial);
+    s.phase = 'menu';
+    return {
+      start,
+      scenario,
+      place,
+      eligible,
+      upgrade,
+      collect,
+      advance,
+      save,
+      restore,
+      get state() {
+        return s;
+      },
+      get events() {
+        return events;
+      },
+      get focus() {
+        return focus;
+      },
+      seed(n) {
+        seed = n >>> 0;
+      },
+      select(t) {
+        if (s.phase === 'playing') {
+          s.selected = t;
+          focus = null;
+        }
+      },
+      pause() {
+        if (s.phase === 'paused') s.phase = 'playing';
+        else if (s.phase === 'playing') s.phase = 'paused';
+      },
+      toggleSpeed() {
+        s.speed = s.speed === 1 ? 3 : 1;
+      },
+      mute() {
+        s.muted = !s.muted;
+      },
+    };
+  }
+  root.createGarden = create;
+})(globalThis);
+</script>
+    <script>
+// All sprites are drawn at 3x resolution in a 100-unit design space.
+(function (root) {
+  'use strict';
+  const ink = '#173833',
+    deep = '#152f3b',
+    white = '#fffce0';
+  const stock = new Map();
+  function draw(name) {
+    const sheet = document.createElement('canvas');
+    sheet.width = sheet.height = 300;
+    const g = sheet.getContext('2d');
+    g.scale(3, 3);
+    g.lineCap = g.lineJoin = 'round';
+    const shade = (a, b, y = 18, h = 70) => {
+      const grad = g.createLinearGradient(0, y, 0, y + h);
+      grad.addColorStop(0, a);
+      grad.addColorStop(1, b);
+      return grad;
+    };
+    function paint(shape, color, stroke = ink, w = 3) {
+      if (color) {
+        g.fillStyle = color;
+        g.fill(shape);
+      }
+      if (stroke) {
+        g.strokeStyle = stroke;
+        g.lineWidth = w;
+        g.stroke(shape);
+      }
+    }
+    const path = (d, ...args) => paint(new Path2D(d), ...args);
+    const line = (d, c = ink, w = 3) => path(d, null, c, w);
+    function oval(x, y, a, b, c, stroke = ink, w = 3, angle = 0) {
+      const shape = new Path2D();
+      shape.ellipse(x, y, a, b, angle, 0, Math.PI * 2);
+      paint(shape, c, stroke, w);
+    }
+    const dot = (x, y, r, c) => oval(x, y, r, r, c, null);
+    function around(x, y, angle, fn) {
+      g.save();
+      g.translate(x, y);
+      g.rotate(angle);
+      fn();
+      g.restore();
+    }
+    function shine(x, y, w = 5) {
+      oval(x, y, w, 2.3, '#ffffefc9', null, 0, -0.42);
+    }
+    function face(x, y, spread = 10, style = 'smile') {
+      for (const k of [-1, 1]) {
+        const a = x + spread * k;
+        if (style === 'sleep') line('M' + (a - 4) + ' ' + y + 'q4 5 8 0', deep, 2.7);
+        else {
+          oval(a, y, 3.8, 5.7, deep, null);
+          dot(a + 1, y - 2, 1.45, 'white');
+          if (style === 'fierce') line('M' + (a - k * 4) + ' ' + (y - 5) + 'l' + k * 8 + ' -3', ink, 2.3);
+        }
+        if (style !== 'fierce') oval(a + k * 4, y + 6, 4.2, 2.1, '#ff8763cb', null);
+      }
+      line('M' + (x - 3.3) + ' ' + (y + 5) + 'q3 4.2 6.6 0', deep, 2.1);
+    }
+    function leaves(cold = false) {
+      path(
+        'M45 81Q19 84 7 63Q27 56 45 72Q34 56 42 45Q59 56 57 72Q71 58 89 65Q79 85 55 84Z',
+        cold ? '#36aeb4' : '#46a954'
+      );
+      path(
+        'M49 84Q27 69 14 81Q29 98 50 88Q68 100 85 81Q67 72 54 82L56 54L44 54Z',
+        shade(cold ? '#92f1ff' : '#d1fc61', cold ? '#2197b4' : '#3eae51', 63, 28)
+      );
+      line('M21 83L44 87M57 86L76 83', '#286b49', 1.7);
+      line('M13 65Q24 65 34 73M72 69L81 67', '#d5ff8d', 2.3);
+    }
+    function crown() {
+      path('M47 28Q27 31 24 9Q42 7 49 21Q54 4 75 6Q68 26 54 26L51 35Z', shade('#d7ff65', '#5aba35', 7, 17));
+      line('M33 15L47 26M65 11L52 23', '#53972d', 2);
+    }
+    if (name === 'sun') {
+      for (let k = 0; k < 12; k++)
+        around(50, 50, (k * Math.PI) / 6, () => path('M-7-31L0-48L7-31Z', '#ffdd47', '#9b4f1c', 2));
+      oval(50, 50, 33, 33, shade('#fff68c', '#ff8b11'), '#8a4b21', 3);
+      oval(50, 50, 25, 25, shade('#fffbd0', '#ffcd16'), '#fff7a0', 3);
+      shine(40, 34, 8);
+    } else if (name === 'sunbloom') {
+      leaves();
+      for (let k = 0; k < 10; k++)
+        around(49, 42, (k * Math.PI) / 5, () => {
+          path('M-9-15Q-19-34 0-40Q20-31 9-15Z', '#ffab19', '#793b23', 2.7);
+          path('M-7-21Q-10-32 0-37Q10-31 6-24L0-19Z', '#ffe650', null);
+          line('M0-35L0-29', '#fffabc', 2.5);
+        });
+      oval(51, 43, 25, 24, shade('#fff39d', '#ffab35', 19, 47), '#874323', 3.5);
+      path('M30 40Q34 23 52 24Q60 24 67 31Q44 27 30 40', '#fffdd8', null);
+      face(54, 44, 11);
+      for (let i = 0; i < 3; i++) dot(43 + 6 * i, 33 - (i % 2) * 3, 1.7, '#ed8d28');
+      path('M37 68L29 74Q48 82 62 69L49 68Z', '#e86046', ink, 2.5);
+    } else if (['seedcaster', 'twinpod', 'burstpod'].includes(name)) {
+      const twin = name === 'twinpod',
+        burst = name === 'burstpod';
+      leaves();
+      crown();
+      const color = burst ? '#ff9544' : twin ? '#34efc7' : '#9cdf3d';
+      path(
+        'M22 46Q23 23 46 22Q67 21 72 43Q78 58 61 72Q34 84 19 62Q14 57 22 46Z',
+        shade('#eeff91', color, 26, 32)
+      );
+      path('M20 53Q27 70 60 66L58 73Q27 82 20 57', '#448e456f', null);
+      path('M20 51Q1 46 7 31Q25 32 30 40Z', '#58b635');
+      line('M10 35L22 44', '#d2ed5b', 2);
+      shine(36, 32, 8);
+      face(48, 46, 10, burst ? 'fierce' : 'smile');
+      path(
+        'M25 64Q49 74 63 62L65 70Q50 79 41 76L31 85L33 75L19 75Z',
+        burst ? '#a04acb' : twin ? '#008c91' : '#fa8430'
+      );
+      function horn(y) {
+        around(77, y, -0.15, () => {
+          path('M-16-5Q-9-5 3-12L5 12Q-9 9-17 7Z', '#4f9e48');
+          oval(6, 0, 10, 14, color, ink, 3);
+          oval(8, 0, 5, 8, '#245449', null);
+          dot(8, 2, 3, '#92d630');
+          shine(4, -9, 3);
+        });
+      }
+      horn(twin ? 39 : 55);
+      if (twin) horn(65);
+      if (burst) path('M23 25L20 6L34 14L46 4L50 21Z', '#ffe268');
+    } else if (name === 'barkshield' || name === 'ironbark') {
+      const steel = name === 'ironbark',
+        hi = steel ? '#c5e0d9' : '#f9c273',
+        lo = steel ? '#395672' : '#a05639';
+      leaves();
+      path('M20 72L16 20L29 24L32 12L48 20L65 11L68 26L82 20L79 73Q51 96 20 72Z', shade(hi, lo));
+      path('M25 26L32 34L38 26L49 34L62 26L65 36L76 31L72 67L50 81L28 69Z', shade(lo, hi), ink, 2);
+      line('M32 39L33 62L39 67M65 40L63 64M46 34L47 48M53 72L53 61', lo, 3);
+      path('M22 11Q37 8 46 21Q47 4 62 4L59 19L43 26Z', '#9cce40');
+      path('M15 31L50 40L84 31L81 48L51 53L18 47Z', steel ? '#77969a' : '#7e4431');
+      for (const i of [37, 65]) {
+        oval(i, 48, 6, 9, deep, null);
+        dot(i + 1, 47, 3.2, '#fff58e');
+      }
+      line('M26 39L44 44M56 44L75 39', hi, 4);
+      path('M35 57L52 51L68 57L51 67Z', steel ? '#f2bb5c' : '#ef992e');
+      if (steel) {
+        path('M16 58L28 71L50 79L74 68L83 54L80 77L50 91L17 77Z', '#7894a4');
+        for (const i of [22, 76]) dot(i, 72, 3, '#ffdf76');
+        path('M12 24L46 32L84 20L82 30L48 40L14 33Z', '#ffe387');
+      }
+    } else if (name === 'frostvine') {
+      leaves(true);
+      const blue = shade('#ecffff', '#409bdd', 7, 65);
+      path('M46 58L14 51L4 20L29 27L24 9L43 21L54 2L64 26L88 16L77 56Z', blue);
+      path('M31 37L11 27L29 49M43 32L52 11L57 29M69 44L81 25L65 34', '#fff', null);
+      path('M32 34Q57 21 71 39L92 45L75 54Q73 78 47 73Q24 72 20 51Z', shade('#b2ffff', '#5586ed', 24, 55));
+      path('M17 44L42 23L50 33L29 53Z', '#39bedc');
+      face(54, 49, 10, 'fierce');
+      shine(49, 36, 5);
+      path('M33 66L53 72L72 63L67 78L53 75L35 83Z', '#ac73e5');
+      line('M83 5V25M74 10L92 20M74 20L92 10', '#eaffff', 3);
+    } else if (name === 'rootmine' || name === 'emberbud') {
+      leaves();
+      const fire = name === 'emberbud';
+      if (fire)
+        path(
+          'M18 59Q4 45 23 20Q19 39 32 33Q28 20 50 2Q53 23 68 25L75 13Q96 40 76 64Z',
+          shade('#fff226', '#f74320', 0, 53),
+          '#7d3435'
+        );
+      else {
+        path('M45 47L46 24L55 24L55 47Z', '#957460');
+        oval(50, 21, 13, 10, '#ff4440');
+        dot(47, 18, 4, '#ffe79a');
+      }
+      path(
+        'M15 62Q13 33 47 33Q78 30 85 62Q83 81 53 81Q18 82 15 62Z',
+        shade(fire ? '#ffb619' : '#e99abe', fire ? '#db2625' : '#863059', 32, 48)
+      );
+      path('M23 49L8 45L14 60L22 58M76 50L91 44L89 60L79 58', '#ffc948');
+      face(52, 58, 12, 'fierce');
+      shine(34, 44, 6);
+      if (fire) path('M40 42L54 19L64 41L51 48Z', '#fffab3', '#ef7629', 2);
+    } else if (['mooncap', 'sporecap', 'wakebud'].includes(name)) {
+      const moon = name === 'mooncap',
+        bud = name === 'wakebud';
+      leaves(moon);
+      path('M31 41Q37 63 29 73Q45 87 70 73Q63 63 65 41Z', shade('#e798cb', '#fff6cc', 43, 33));
+      face(51, 62, 10);
+      path(
+        'M10 45Q13 32 20 26Q22 6 51 7Q77 6 82 29Q92 36 91 46Q81 59 49 55Q16 59 10 45Z',
+        shade(
+          bud ? '#ffef6b' : moon ? '#83efff' : '#ec9dff',
+          bud ? '#e5462b' : moon ? '#3c63b2' : '#7535a5',
+          5,
+          45
+        )
+      );
+      path('M12 46Q52 38 90 46Q79 56 52 55Q19 57 12 46Z', moon ? '#79f3ff' : '#ffd4fe', ink, 2.3);
+      if (moon) path('M56 11A14 14 0 1 0 68 31Q45 36 56 11Z', '#fff38a', '#493977', 1.8);
+      else
+        for (const [x, y, r] of [
+          [50, 24, 9],
+          [27, 35, 5],
+          [71, 34, 6],
+        ])
+          dot(x, y, r, '#fff5c7');
+      shine(32, 18, 6);
+      if (bud) line('M46 13L50 1M56 15L68 5M37 12L29 4', '#ffe670', 4);
+    } else if (name === 'gravevine') {
+      leaves();
+      path(
+        'M21 75Q76 79 37 55Q11 37 35 17Q57 1 79 28Q51 20 52 36Q100 66 65 79Z',
+        shade('#c8ff91', '#459964')
+      );
+      path('M22 34L6 29L22 47M62 39L80 34L75 49M38 61L28 55L34 70', '#ffe986');
+      face(45, 31, 8, 'fierce');
+    } else if (name === 'floatleaf') {
+      oval(50, 72, 46, 19, '#168c7d');
+      path(
+        'M48 66L77 49Q49 41 22 51Q-7 62 12 76Q36 92 79 79Q102 69 87 55Z',
+        shade('#bbf465', '#24965d', 45, 40)
+      );
+      line('M16 62L49 66L72 78M38 52L49 66L37 79', '#d0eb72', 2.2);
+      dot(22, 69, 5, '#a6fff0');
+      dot(20, 67, 2, 'white');
+    } else if (name === 'stone') {
+      path('M16 86L21 41Q25 8 50 10Q80 11 81 43L84 86Z', shade('#aebac5', '#52617d'), deep, 4);
+      path('M29 70L30 40Q32 20 50 20Q69 19 70 42L73 70Z', '#65778d', '#d4daca', 2);
+      path('M45 31H56V39H63V48H55V59H45V48H36V39H45Z', '#b9bdc6', deep, 2);
+      path('M13 89L15 76L35 74L49 79L64 72L83 74L89 89Z', '#677784');
+      line('M20 32L32 39L26 51M66 61L75 56L81 60', deep, 2);
+      line('M23 32Q27 15 41 15M57 77L75 76', '#84b994', 5);
+    } else if (name === 'mower') {
+      line('M31 64L19 25L5 23', deep, 7);
+      line('M29 53L19 25L8 24', '#ecd795', 3);
+      path('M17 70L12 52L37 43L71 43L85 68Z', shade('#ffcd4a', '#c73723', 40, 30));
+      path('M24 43L27 28L52 28L59 46Z', '#365262');
+      line('M31 34H46M32 39H48', '#82b8bd', 2);
+      path('M70 55L90 49L86 61L98 62L86 76L70 76Z', '#eae7c0');
+      for (const x of [26, 65]) {
+        oval(x, 72, 14, 14, '#1d3140');
+        dot(x, 72, 8, '#789292');
+        dot(x, 72, 4, '#ffdb70');
+      }
+      path('M39 49H52L47 54H54L42 64L44 57H37Z', '#fff09c', null);
+      line('M23 50L32 48', '#fffd9f', 3);
+    } else {
+      // The night crew wear patched work suits, masks and garden salvage.
+      const heavy = name === 'ironback',
+        jumper = name === 'reedjumper' || name === 'vaulter',
+        diver = name === 'diver';
+      const coat = heavy ? '#8263aa' : jumper ? '#c75244' : diver ? '#348eae' : '#bd683e';
+      const skin = shade('#bbdeb4', '#548f80', 16, 41);
+      const iron = shade('#bbd2d6', '#45526e', 8, 35);
+      if (jumper) {
+        line('M16 88L84 5', deep, 8);
+        line('M16 88L84 5', '#ecb869', 4);
+        line('M30 70L32 72M34 65L36 67', '#633539', 3);
+        path('M77 19L85 5L98 11L89 12L93 19Z', name === 'reedjumper' ? '#66e3b1' : '#f2574e', deep, 2);
+      }
+      path('M41 63L36 81L24 81Q14 93 41 91L53 73L61 83Q54 94 79 91L71 65Z', '#372f44', deep);
+      path('M36 50L63 41L78 69L63 76L54 72L46 78L32 72Z', coat, deep);
+      path('M33 62L72 58L76 65L33 69Z', '#513649', deep, 2);
+      path('M43 62L53 60L55 67L44 69Z', '#ffca59', deep, 1.8);
+      path('M44 47Q40 64 24 67L14 64L8 70L5 61L13 55L27 55L34 44Z', skin, deep);
+      path('M65 46Q87 47 86 69L75 73L69 66L73 61L63 57Z', skin, deep);
+      path(
+        'M27 26L7 20L16 41L22 41Q19 55 40 58Q61 60 70 44L86 26L69 26Q65 8 40 10Q26 11 27 26Z',
+        skin,
+        deep,
+        3.5
+      );
+      path('M27 41Q38 53 59 41Q57 55 40 55Q28 55 27 41Z', '#422f43', deep, 2);
+      path('M33 45L39 47L36 52ZM48 47L55 44L52 51Z', '#ffffcc', null);
+      for (const x of [29, 50]) {
+        oval(x, 34, 9, 9, deep, deep, 2);
+        oval(x - 2, 34, 5, 6, '#ffbe49', null);
+        dot(x - 3, 33, 2.9, '#fffda3');
+      }
+      line('M18 24L37 29M44 29L61 23', deep, 4);
+      if (heavy || name === 'scrapguard') {
+        path('M14 28L19 10L58 4L73 25L59 29L54 23L13 33Z', heavy ? iron : '#d78745', deep);
+        path('M12 22L66 15L72 22L12 30Z', heavy ? '#8295af' : '#f6b657', deep, 2);
+        for (const x of [24, 49, 59]) dot(x, 28 - x * 0.13 - 2, 2, '#f9f7bf');
+        if (heavy) {
+          path('M56 31L72 23L77 46L61 50Z', iron, deep);
+          path('M66 51L81 46L94 58L92 72L74 66Z', iron, deep);
+          path('M4 55L25 47L33 74L20 85L7 78Z', iron, deep);
+          line('M11 60L26 55M13 69L27 65', '#e6d6a9', 3);
+        }
+      } else if (diver) {
+        line('M62 49Q78 53 78 40V9H70', deep, 9);
+        line('M62 49Q78 53 78 40V9H70', '#ff9e32', 5);
+        path('M16 24Q35 19 61 24L64 42L19 44Z', '#76eff29c', deep);
+        line('M22 39L32 25M34 39L44 26', '#e3fffa', 2.5);
+        oval(41, 52, 10, 7, '#d9a341');
+      } else {
+        path(
+          'M23 21L22 11L36 13L40 3L48 11L63 6L59 15L70 16L67 25L53 18L42 23L36 17Z',
+          jumper ? '#f6b547' : '#6a4d86',
+          deep,
+          2.7
+        );
+        line('M31 16L34 19M59 14L61 18', '#fff7c8', 1.8);
+      }
+    }
+    return sheet;
+  }
+  root.sprite = (name) => {
+    if (!stock.has(name)) stock.set(name, draw(name));
+    return stock.get(name);
+  };
+})(globalThis);
+</script>
+    <script>
+// A glass conservatory, parallax hills, foreground planting and a nine-column bed.
+// Static scenery is rasterized only on viewport, stage or lane-count changes.
+(function (root) {
+  'use strict';
+  function paintScene(canvas, stage, box, rows) {
+    const W = innerWidth,
+      H = innerHeight,
+      ratio = Math.min(2, devicePixelRatio || 1);
+    canvas.width = W * ratio;
+    canvas.height = H * ratio;
+    const c = canvas.getContext('2d');
+    c.scale(ratio, ratio);
+    const night = stage === 'night',
+      autumn = stage === 'endless';
+    let seed = 37207;
+    const rnd = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+    const { x: X, y: Y, width: w, height: h } = box,
+      dx = w / 9,
+      dy = h / rows,
+      u = Math.min(dx, dy) / 100;
+    function grad(y, h, colors) {
+      const f = c.createLinearGradient(0, y, 0, y + h);
+      colors.forEach((a, i) => f.addColorStop(i / (colors.length - 1), a));
+      return f;
+    }
+    function disk(x, y, rx, ry, color, a = 0) {
+      c.beginPath();
+      c.ellipse(x, y, rx, ry, a, 0, Math.PI * 2);
+      c.fillStyle = color;
+      c.fill();
+    }
+    function rect(x, y, w, h, color, r = 0) {
+      c.fillStyle = color;
+      c.beginPath();
+      c.roundRect(x, y, w, h, r);
+      c.fill();
+    }
+    function stroke(d, color, width) {
+      c.strokeStyle = color;
+      c.lineWidth = width;
+      c.stroke(new Path2D(d));
+    }
+    function glow(x, y, r, color) {
+      const g = c.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, color);
+      g.addColorStop(1, 'transparent');
+      disk(x, y, r, r, g);
+    }
+    function leaf(x, y, angle, r, tint) {
+      c.save();
+      c.translate(x, y);
+      c.rotate(angle);
+      c.scale(r, r);
+      const p = new Path2D('M0 0Q-1 -0.15 -1.1 -1.7Q0 -1.4 0 0');
+      c.fillStyle = tint;
+      c.fill(p);
+      c.strokeStyle = '#cfeb8d42';
+      c.lineWidth = 0.053;
+      c.stroke(new Path2D('M0 0L-.81 -1.27'));
+      c.restore();
+    }
+    const sky = night
+      ? ['#151e41', '#37518b', '#5a81af']
+      : autumn
+        ? ['#f79367', '#ffd578', '#ffefae']
+        : ['#3cbbce', '#9ce6db', '#fff8af'];
+    rect(0, 0, W, H, grad(0, Y + 55, sky));
+    const sx = W * 0.234,
+      sy = Y * 0.69;
+    glow(sx, sy, 125 * u, night ? '#84dfff96' : '#fffa9c');
+    disk(sx, sy, 28 * u, 28 * u, night ? '#fbf7d1' : '#fffcd9');
+    if (night) {
+      disk(sx + 9 * u, sy - 6 * u, 24 * u, 24 * u, '#405b91');
+      for (let i = 0; i < 110; i++) disk(rnd() * W, rnd() * Y, 1.2, 1.2, '#fffbca');
+    } else {
+      for (let i = 0; i < 16; i++) {
+        const x = rnd() * W,
+          y = Y * (0.25 + rnd() * 0.7);
+        for (let k = 0; k < 5; k++)
+          disk(x + k * 15 * u, y + 6 * rnd(), (15 + rnd() * 13) * u, 6 + 8 * rnd(), '#fffde67a');
+      }
+    }
+    for (let layer = 0; layer < 3; layer++) {
+      const color = (
+        night
+          ? ['#384774', '#263c66', '#162c4f']
+          : autumn
+            ? ['#e0a765', '#b68047', '#805d3b']
+            : ['#7cbda2', '#459b87', '#267a65']
+      )[layer];
+      for (let i = -2; i < 42; i++) {
+        let x = (i * W) / 38,
+          y = Y + H * (layer * 0.028 + 0.003) + Math.sin(i * 0.48 + layer) * 16;
+        disk(x, y, W * 0.08, (36 + rnd() * 12) * u, color);
+        for (let n = 0; n < 9; n++)
+          disk(x + rnd() * 45 * u, y - 33 * u, rnd() * 12 * u, rnd() * 24 * u, color);
+      }
+    }
+    // Copper trusses, glass reflections and hanging foliage.
+    const iron = night ? '#162b46' : '#25514a';
+    for (let i = -6; i <= 6; i++) {
+      const x = W / 2 + (i * W) / 11;
+      const d = 'M' + x + ' ' + (Y + 50) + 'Q' + x + ' 28 ' + (x - i * 34) + ' 0';
+      stroke(d, iron, i % 3 === 0 ? 10 : 5);
+      stroke(d, '#cae5ad69', 1.5);
+      if (i % 2 === 0) {
+        c.fillStyle = '#e6fffa22';
+        c.beginPath();
+        c.moveTo(x - 70, 0);
+        c.lineTo(x - 43, 0);
+        c.lineTo(x + 35, Y);
+        c.lineTo(x + 13, Y);
+        c.fill();
+      }
+    }
+    for (const y of [Y * 0.5, Y * 0.94]) {
+      stroke('M0 ' + y + 'Q' + W / 2 + ' ' + (y + 21) + ' ' + W + ' ' + y, iron, 6 * u);
+      stroke('M0 ' + (y - 2) + 'Q' + W / 2 + ' ' + (y + 18) + ' ' + W + ' ' + (y - 2), '#dbb760', 1.2 * u);
+    }
+    rect(0, Y - 5, W, H, grad(Y, h, night ? ['#2e4360', '#172e41'] : ['#627c46', '#305838']));
+    const greens = night
+      ? ['#14293f', '#174558', '#206164', '#298179', '#5caaa0']
+      : autumn
+        ? ['#3b3f35', '#794533', '#bf5e2c', '#dd9135', '#ffd161']
+        : ['#103b37', '#155548', '#27774a', '#6baa45', '#c2dc67'];
+    function tuft(x, y, size, count = 10) {
+      for (let i = 0; i < count; i++) {
+        const angle = -0.8 + rnd() * 2.9;
+        leaf(
+          x,
+          y,
+          angle,
+          size * (0.3 + rnd() * 0.8),
+          greens[Math.floor(rnd() * 3) + Math.min(2, Math.floor((3 * i) / count))]
+        );
+      }
+    }
+    function flower(x, y, r, tone) {
+      for (let i = 0; i < 5; i++) {
+        const a = i * 1.257;
+        disk(x + Math.cos(a) * r, y + Math.sin(a) * r, r * 0.95, r * 0.68, tone, a);
+      }
+      disk(x, y, r * 0.7, r * 0.7, '#ffe861');
+    }
+    for (let side = 0; side < 2; side++) {
+      c.save();
+      if (side) {
+        c.translate(W, 0);
+        c.scale(-1, 1);
+      }
+      const edge = side ? W - X - w : X;
+      for (let r = 0; r < rows; r++) {
+        const yy = Y + dy * r;
+        const left = edge - dx * 0.87;
+        rect(left, yy, dx, dy - 3, night ? '#475166' : '#b99f68', 9 * u);
+        rect(left + 2, yy + 2, dx, dy - 10, night ? '#5b6480' : '#d4ba83', 10 * u);
+        for (let i = 0; i < 14; i++)
+          disk(left + dx * rnd(), yy + dy * rnd(), 1 + 4 * rnd(), 1 + 2 * rnd(), '#5e523c38');
+        if (side) {
+          for (let n = 0; n < 3; n++) {
+            const x = edge - (0.14 + n * 0.17) * dx;
+            stroke('M' + x + ' ' + (yy + 0.43 * dy) + 'l-7 6 7 6', night ? '#c1ceef87' : '#76471d73', 3);
+          }
+        }
+      }
+      for (let k = 0; k < 85; k++) {
+        let x = rnd() * Math.max(12, edge - dx * 0.71),
+          y = Y - 5 + rnd() * h * 1.16;
+        tuft(x, y, (12 + rnd() * 26) * u);
+        if (k % 3 === 0)
+          flower(x, y - 14 * u, (2 + rnd() * 4) * u, night ? '#c384ff' : k % 2 ? '#ff9664' : '#fff0cd');
+      }
+      for (let i = 0; i < 14; i++) tuft(rnd() * edge, Y - 6, 42 * u);
+      for (let i = 0; i < 8; i++) {
+        const x = rnd() * edge * 1.25,
+          len = (34 + rnd() * 111) * u;
+        stroke('M' + x + ' 0q-10 ' + len / 2 + ' 5 ' + len, greens[1], 4);
+        for (let k = 0; k < 8; k++)
+          leaf(x + 1, (len * k) / 8, Math.PI + (k % 2 ? 1.35 : -0.2), 10 * u, greens[k % 4]);
+      }
+      const lx = edge * 0.57,
+        ly = Y * 0.69;
+      rect(lx - 2, 0, 4, ly, iron);
+      glow(lx, ly, 50 * u, '#faff8dc4');
+      rect(lx - 12 * u, ly - 18 * u, 24 * u, 36 * u, '#5c492c', 7 * u);
+      rect(lx - 9 * u, ly - 14 * u, 18 * u, 28 * u, grad(ly - 15 * u, 28 * u, ['#fffbe6', '#ffbb36']), 5 * u);
+      rect(lx - 14 * u, ly - 17 * u, 28 * u, 4 * u, '#dda251', 2 * u);
+      rect(lx - 14 * u, ly + 13 * u, 28 * u, 4 * u, '#cc843c', 2 * u);
+      c.restore();
+    }
+    for (let i = 0; i < 120; i++) tuft(W * rnd(), Y + h + u * (32 + rnd() * 35), 22 * u);
+    const gutter = Math.max(8, 12 * u);
+    for (const [b, top, bottom, col] of [
+      [5, 0, 14, '#142f32'],
+      [2, 0, 9, '#70402a'],
+      [0, 0, 4, '#cb8647'],
+      [-3, 0, 0, '#efc270'],
+      [-6, -2, 0, '#73482c'],
+      [-9, -1, 0, '#203f36'],
+    ]) {
+      const r = gutter + b * u;
+      rect(X - r, Y - r + top, w + 2 * r, h + 2 * r + bottom, col, r + 5 * u);
+    }
+    for (let i = 0; i <= 9; i++)
+      for (const y of [Y - 7 * u, Y + h + 7 * u]) {
+        const x = X + dx * i;
+        disk(x, y, 4 * u, 4 * u, '#633e2b');
+        disk(x, y - u, 2.6 * u, 2.6 * u, '#ffdc81');
+      }
+    c.save();
+    c.beginPath();
+    c.roundRect(X, Y, w, h, 6 * u);
+    c.clip();
+    for (let r = 0; r < rows; r++)
+      for (let k = 0; k < 9; k++) {
+        const x = X + k * dx,
+          y = Y + r * dy,
+          water = stage === 'pool' && (r === 2 || r === 3),
+          even = (r + k) % 2;
+        const colors = water
+          ? even
+            ? ['#4fdbd2', '#1a9ec1']
+            : ['#3bc9d9', '#2386bb']
+          : night
+            ? even
+              ? ['#47747d', '#346071']
+              : ['#39636d', '#2c505e']
+            : autumn
+              ? even
+                ? ['#ccd757', '#95aa39']
+                : ['#b6c343', '#82a237']
+              : even
+                ? ['#a8dc58', '#83bf46']
+                : ['#8acb4c', '#69ac3d'];
+        rect(x, y, dx + 1, dy + 1, grad(y, dy, colors));
+        rect(x, y, dx, dy, '#19393a11');
+        rect(x + 0.7, y + 1.5, dx - 1.5, dy - 3, grad(y, dy, colors), 6 * u);
+        stroke('M' + (x + 7 * u) + ' ' + (y + 3 * u) + 'h' + (dx - 14 * u), '#ffffff35', 2 * u);
+        if (water) {
+          for (let n = 0; n < 17; n++) {
+            const px = x + rnd() * dx,
+              py = y + rnd() * dy;
+            stroke(
+              'M' + px + ' ' + py + 'q7 4 12 0t16 0',
+              n % 4 ? '#d6fff933' : '#c7fff695',
+              1 + rnd() * 1.6
+            );
+          }
+          if (k % 4 === 1) {
+            disk(x + dx * 0.24, y + dy * 0.85, 10 * u, 5 * u, '#107579');
+            disk(x + dx * 0.24, y + dy * 0.825, 10 * u, 5 * u, '#79ca73');
+            flower(x + dx * 0.26, y + dy * 0.8, 3 * u, '#ffe4eb');
+          }
+        } else {
+          for (let n = 0; n < 25; n++) {
+            const px = x + rnd() * dx,
+              py = y + rnd() * dy;
+            disk(px, py, (1 + rnd() * 3) * u, (0.4 + rnd() * 1.4) * u, n % 2 ? '#29644c2c' : '#eeffac30');
+          }
+          for (let n = 0; n < 4; n++) {
+            const px = x + dx * (0.09 + 0.82 * rnd()),
+              py = y + dy * (0.15 + 0.8 * rnd());
+            stroke(
+              'M' + px + ' ' + py + 'l-3 -4m5 4l2 -6m1 6l4 -3',
+              n % 3 ? '#19533343' : '#eaff9280',
+              2 * u
+            );
+          }
+          if (rnd() > 0.57)
+            flower(x + dx * (0.13 + rnd() * 0.6), y + dy * 0.82, 2.1 * u, night ? '#87efff' : '#ffffd5');
+        }
+      }
+    if (stage === 'pool')
+      for (const j of [2, 4]) {
+        const y = Y + j * dy;
+        rect(X, y - 3, w, 6, '#22554187');
+        for (let i = 0; i < 95; i++) disk(X + rnd() * w, y + 2 * rnd(), rnd() * 9, 1.8, '#ecfffacd');
+      }
+    for (let i = 0; i < 3; i++) {
+      c.fillStyle = night ? '#97c6f409' : '#fffad512';
+      const x = X + w * 0.28 * i;
+      c.beginPath();
+      c.moveTo(x + 120, Y);
+      c.lineTo(x + 240, Y);
+      c.lineTo(x + 6, Y + h);
+      c.lineTo(x - 100, Y + h);
+      c.fill();
+    }
+    rect(X, Y, w, dy * 0.13, grad(Y, dy * 0.13, ['#0e362f47', '#00402000']));
+    c.restore();
+    for (const x of [X - 6 * u, X + w + 6 * u])
+      for (const y of [Y - 6 * u, Y + h + 6 * u]) {
+        disk(x, y, 11 * u, 11 * u, '#563d2a');
+        disk(x, y, 8 * u, 8 * u, '#ffda7b');
+        disk(x, y, 5 * u, 5 * u, '#6d5841');
+        stroke('M' + (x - 3 * u) + ' ' + (y + 3 * u) + 'l' + 6 * u + ' ' + -6 * u, '#cdb17c', 2 * u);
+      }
+  }
+  root.paintScene = paintScene;
+})(globalThis);
+</script>
+    <script>
+(function () {
+  'use strict';
+  const $ = (q) => document.querySelector(q),
+    cmd = (name) => $('[data-command="' + name + '"]');
+  const cfg = window.GARDEN;
+  const title = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  const stages = { day: 'Day Lawn', night: 'Night Lawn', pool: 'Lily Pool', endless: 'Endless' };
+  const notes = {
+    sunbloom: 'Harvest 20 sun every 8s. Plant early and collect the golden orbs.',
+    seedcaster: 'Fires a seed every second at the closest exposed foe ahead.',
+    barkshield: 'A sturdy barrier. Give your shooters time to work.',
+    frostvine: 'Chills a target for 4s. A fresh hit renews the slow.',
+    rootmine: 'Arms underground and bursts when a foe comes close.',
+    emberbud: 'Flares after 1.1s, striking the surrounding nine tiles.',
+    sporecap: 'Free short-range spores. Sleeps in daylight.',
+    mooncap: 'Grows from 10 to 25 sun per harvest after two minutes.',
+    gravevine: 'Plant on a gravestone to reclaim its tile in two seconds.',
+    wakebud: 'Wake a sleeping mushroom by planting on it.',
+    floatleaf: 'Place in a water lane to support a land plant.',
+    ironbark: 'A towering barrier that even jumpers cannot clear.',
+    twinpod: 'Upgrade a Seedcaster for a double-strength volley.',
+    burstpod: 'Upgrade a Seedcaster for a rapid, powerful volley.',
+    shambler: 'A hungry garden hand. Stop it before it reaches the west gate.',
+    scrapguard: 'A salvaged helmet takes the first 90 points of damage.',
+    ironback: 'Heavy plating absorbs 180 damage before the pilot is exposed.',
+    vaulter: 'Hops one ordinary plant. Put a second blocker behind it.',
+    diver: 'Dodges straight shots while submerged. A blocker forces it up.',
+    reedjumper: 'Vaults one blocker in the water. Ironbark stops it cold.',
+  };
+  const icons = {
+    day: '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2"/>',
+    night: '<path d="M18 16a10 10 0 0 1-11-13A10 10 0 1 0 21 15Z"/><path d="M16 3v6M13 6h6"/>',
+    pool: '<path d="M2 7q3 3 6 0t6 0 7 0M2 12q3 3 6 0t6 0 7 0M2 17q3 3 6 0t6 0 7 0"/>',
+    endless: '<path d="M12 12C-2-7-2 31 12 12S26 31 12 12"/>',
+    shovel: '<path d="M15 6L19 2L23 6L19 10L15 6ZM17 8L10 15M7 11L14 18Q9 23 2 22Q2 15 7 11Z"/>',
+    pause: '<path stroke-width="4" d="M8 5V19M16 5V19"/>',
+    start: '<path fill="currentColor" d="M6 3L20 12L6 21Z"/>',
+    mute: '<path d="M3 9H7L13 4V20L7 15H3ZM17 8q4 4 0 8M20 5q6 7 0 14"/>',
+    quiet: '<path d="M3 9H7L13 4V20L7 15H3ZM17 9l5 6M22 9l-5 6"/>',
+    restart: '<path d="M4 10A8.5 8.5 0 1 1 5 17M4 4V10H10"/>',
+    journal: '<path d="M12 6Q7 2 2 4V19Q7 17 12 21Q17 17 22 19V4Q17 2 12 6V21"/>',
+  };
+  const icon = (n) =>
+    '<svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+    icons[n] +
+    '</svg>';
+  const tones = {
+    plant: [380, 560],
+    bite: [110, 68],
+    shot: [410, 178],
+    collect: [710, 1090],
+    burst: [150, 38],
+    dig: [280, 110],
+    wave: [300, 490],
+    sweep: [120, 530],
+    won: [525, 1050],
+    lost: [280, 80],
+    vault: [250, 610],
+  };
+  let audio,
+    lastTone = 0,
+    manual = false,
+    lastFrame = performance.now(),
+    modal = false,
+    challenge = '',
+    notice = '',
+    until = 0;
+  function sound(kind) {
+    if (!audio || !tones[kind] || audio.state !== 'running') return;
+    const t = audio.currentTime;
+    if (t - lastTone < 0.035) return;
+    lastTone = t;
+    const [a, b] = tones[kind],
+      length = kind === 'shot' ? 0.1 : kind === 'burst' ? 0.4 : 0.21;
+    const osc = audio.createOscillator(),
+      vol = audio.createGain();
+    osc.type = ['bite', 'dig', 'burst'].includes(kind) ? 'sawtooth' : 'sine';
+    osc.frequency.setValueAtTime(a, t);
+    osc.frequency.exponentialRampToValueAtTime(b, t + length);
+    vol.gain.setValueAtTime(0.001, t);
+    vol.gain.exponentialRampToValueAtTime(0.044, t + 0.01);
+    vol.gain.exponentialRampToValueAtTime(0.001, t + length);
+    osc.connect(vol).connect(audio.destination);
+    osc.start(t);
+    osc.stop(t + length + 0.02);
+  }
+  function remember(key, value) {
+    try {
+      if (value === undefined) return localStorage.getItem(key);
+      localStorage.setItem(key, value);
+      return true;
+    } catch {
+      return null;
+    }
+  }
+  const game = createGarden(cfg, sound, remember('brass-muted') === '1');
+  function node(tag, parent, cls = '') {
+    const n = document.createElement(tag);
+    n.className = cls;
+    parent.append(n);
+    return n;
+  }
+  function picture(type, parent, canvas) {
+    const sheet = sprite(type),
+      to = canvas || node('canvas', parent);
+    if (!canvas) to.width = to.height = sheet.width;
+    to.getContext('2d').drawImage(sheet, 0, 0, to.width, to.height);
+    return to;
+  }
+  function label(button, text) {
+    button.setAttribute('aria-label', text);
+    button.title = text;
+  }
+  function pressed(b, on) {
+    if (b.getAttribute('aria-pressed') !== String(on)) b.setAttribute('aria-pressed', String(on));
+  }
+  function say(text) {
+    notice = text;
+    until = performance.now() + 2100;
+  }
+  const tiles = $('#tiles'),
+    actors = $('#actors'),
+    lights = $('#lights'),
+    lawn = $('#lawn'),
+    deck = $('#deck');
+  const fx = $('#fx'),
+    book = $('#book'),
+    banner = $('#banner'),
+    ghost = $('#ghost');
+  const figures = new Map(),
+    orbs = new Map(),
+    cards = new Map();
+  const keys = ['sunbloom', 'seedcaster', 'barkshield', 'frostvine', 'rootmine', 'emberbud'];
+  let hover = null,
+    ground = '',
+    deckKey = '',
+    previousWave = '',
+    message = '';
+  function buildCards(s) {
+    const available = Object.keys(s.rules.plants).filter((t) =>
+      s.stage === 'endless'
+        ? keys.includes(t) || ['twinpod', 'burstpod'].includes(t)
+        : !['twinpod', 'burstpod'].includes(t)
+    );
+    const signature = JSON.stringify([available, s.ruleset]);
+    if (deckKey === signature) return;
+    deckKey = signature;
+    deck.replaceChildren();
+    cards.clear();
+    available.forEach((t, i) => {
+      const card = node('button', deck, 'card'),
+        upgrade = ['twinpod', 'burstpod'].includes(t);
+      label(card, title(t) + ' · ' + notes[t]);
+      card.dataset[upgrade ? 'upgrade' : 'plant'] = t;
+      picture(t, card).className = 'pic';
+      node('b', card).textContent = title(t);
+      const cost = node('span', card, 'cost');
+      picture('sun', cost);
+      cost.append(s.rules.plants[t].cost);
+      if (i < 6) node('sup', card).textContent = i + 1;
+      const timer = node('em', card);
+      cards.set(t, { card, timer, upgrade });
+    });
+  }
+  function terrain(s) {
+    const key = [innerWidth, innerHeight, s.stage, s.rows].join();
+    if (key === ground) return;
+    ground = key;
+    tiles.replaceChildren();
+    hover = null;
+    lawn.style.setProperty('--rows', s.rows);
+    for (let row = 0; row < s.rows; row++)
+      for (let col = 0; col < 9; col++) {
+        const b = node('button', tiles);
+        b.dataset.row = row;
+        b.dataset.col = col;
+        b.setAttribute('aria-label', 'Lane ' + (row + 1) + ', plot ' + (col + 1));
+        if (s.stage === 'pool' && [2, 3].includes(row)) b.dataset.water = '';
+      }
+    const box = lawn.getBoundingClientRect();
+    paintScene($('#grove'), s.stage, box, s.rows);
+    fx.width = box.width * 1.12;
+    fx.height = box.height * 1.12;
+  }
+  function preview() {
+    const s = game.state,
+      t = s.selected;
+    ghost.hidden = true;
+    if (!hover || !t || t === 'shovel' || s.phase !== 'playing') return;
+    const { row, col } = hover;
+    if (ghost.dataset.kind !== t) {
+      ghost.replaceChildren();
+      picture(t, ghost);
+      ghost.dataset.kind = t;
+    }
+    ghost.hidden = false;
+    ghost.classList.toggle('bad', !game.eligible(t, row, col));
+    ghost.style.left = (col * 100) / 9 + '%';
+    ghost.style.top = (row * 100) / s.rows + '%';
+  }
+  function locate(n, x, y, rows) {
+    n.style.left = ((x + 0.5) * 100) / 9 + '%';
+    n.style.top = ((y + 0.5) * 100) / rows + '%';
+  }
+  function renderUnits(s) {
+    const keep = new Set(),
+      motion = game.events;
+    function put(id, type, row, x, kind, data, extra = '') {
+      keep.add(id);
+      let a = figures.get(id);
+      if (!a || a.type !== type) {
+        a?.el.remove();
+        const el = node('div', actors),
+          img = picture(type, el);
+        const hp = node('div', el, 'hp'),
+          bar = node('i', hp),
+          tag = node('b', el);
+        if (data) {
+          el.dataset[kind === 'foe' ? 'liveZombie' : 'livePlant'] = data.id;
+          el.setAttribute('aria-label', title(type));
+          el.setAttribute('role', 'img');
+        }
+        a = { el, img, hp, bar, tag, type };
+        figures.set(id, a);
+      }
+      const { el, img, hp, bar, tag } = a;
+      const z = kind === 'foe',
+        frost = data?.slowed > 0;
+      el.className =
+        'actor ' + kind + ' ' + extra + (frost ? ' cold' : '') + (data?.diving ? ' dive' : '');
+      el.style.zIndex = 5 * row + (z ? 4 : kind === 'pad' ? 1 : 2);
+      locate(el, x, row, s.rows);
+      const bob = Math.sin(0.005 * s.elapsed + x * 5 + row * 8);
+      let transform = '';
+      if (z) {
+        const jump = motion.find((m) => m.kind === 'vault' && m.id === data.id),
+          t = jump ? (s.elapsed - jump.time) / 440 : 1;
+        transform =
+          'translate(' +
+          Math.max(0, 1 - t) * 90 +
+          '%,' +
+          (-Math.max(0, Math.sin(Math.min(t, 1) * Math.PI)) * 39 - Math.abs(bob) * 3) +
+          '%) rotate(' +
+          bob * 3 +
+          'deg)';
+      } else if (data && kind !== 'pad')
+        transform = (extra ? 'translateY(-10%) ' : '') + 'rotate(' + bob * 2.4 + 'deg)';
+      img.style.transform = data?.diving ? '' : transform;
+      tag.textContent = data?.asleep
+        ? 'z Z'
+        : frost
+          ? '❄'
+          : type === 'rootmine'
+            ? data.age >= s.rules.plants.rootmine.arm
+              ? '!'
+              : Math.ceil((s.rules.plants.rootmine.arm - data.age) / 1000) + 's'
+            : '';
+      hp.hidden = true;
+      if (data) {
+        const rule = s.rules[z ? 'zombies' : 'plants'][type],
+          armor = data.armor > 0;
+        const fraction = armor ? data.armor / rule.armor : data.health / rule.health;
+        hp.hidden = !armor && fraction >= 1;
+        hp.classList.toggle('armor', armor);
+        bar.style.width = Math.min(100, fraction * 100) + '%';
+      }
+    }
+    for (let i = 0; i < s.rows; i++) if (s.mowers[i]) put('machine' + i, 'mower', i, -1.04, 'machine');
+    for (const p of s.gravestones) put('g' + p.row + '-' + p.col, 'stone', p.row, p.col, 'grave');
+    for (const p of s.plants) {
+      const pad = p.type === 'floatleaf',
+        floating = !pad && s.stage === 'pool' && [2, 3].includes(p.row);
+      put('p' + p.id, p.type, p.row, p.col, pad ? 'pad' : 'crop', p, floating ? 'paired' : '');
+    }
+    for (const z of s.zombies) if (z.x <= 9.5) put('z' + z.id, z.type, z.row, z.x, 'foe', z);
+    for (const [id, a] of figures)
+      if (!keep.has(id)) {
+        a.el.remove();
+        figures.delete(id);
+      }
+    const active = new Set(),
+      size = 9 * s.rows;
+    // Reserve distinct corners, including the wrap from the last cell.
+    // Keep a spill queue for dense harvests and reveal the next drop on pickup.
+    const occupied = new Set();
+    for (const d of s.sunDrops) {
+      active.add(d.id);
+      let b = orbs.get(d.id);
+      if (!b) {
+        b = node('button', lights);
+        b.dataset.sunId = d.id;
+        label(b, 'Collect ' + d.value + ' sun');
+        picture('sun', b);
+        orbs.set(d.id, b);
+      }
+      let slot = d.row * 9 + d.col;
+      // Reserve corners so drops remain reachable without covering plant targets.
+      b.hidden = occupied.size === size;
+      if (b.hidden) continue;
+      while (occupied.has(slot)) slot = (slot + 1) % size;
+      occupied.add(slot);
+      locate(b, (slot % 9) + 0.285, Math.floor(slot / 9) - 0.265, s.rows);
+    }
+    for (const [id, b] of orbs)
+      if (!active.has(id)) {
+        b.remove();
+        orbs.delete(id);
+      }
+  }
+  function effects(s) {
+    const c = fx.getContext('2d'),
+      w = fx.width / 1.12,
+      h = fx.height / 1.12,
+      dx = w / 9,
+      dy = h / s.rows;
+    c.clearRect(0, 0, fx.width, fx.height);
+    c.save();
+    c.translate(0.06 * w, 0.06 * h);
+    function light(x, y, size, color) {
+      c.fillStyle = color;
+      c.beginPath();
+      c.arc(x, y, size, 0, Math.PI * 2);
+      c.fill();
+    }
+    for (const e of game.events) {
+      const age = s.elapsed - e.time;
+      const x = (e.col + 0.5) * dx,
+        y = (e.row + 0.5) * dy;
+      if (e.kind === 'shot' && age < 410) {
+        const ice = e.type === 'frostvine',
+          end = (e.end + 0.4) * dx,
+          start = x + 0.24 * dx;
+        const t = Math.min(1, age / 300);
+        for (let k = 5; k >= 0; k--) {
+          const q = Math.max(0, t - k * 0.022),
+            px = start + (end - start) * q;
+          c.globalAlpha = (6 - k) / 6;
+          light(px, y - 8, 7 - k * 0.85, ice ? '#38cdff' : '#3d9131');
+          light(px, y - 8, 5 - k * 0.8, ice ? '#acfaff' : '#deff34');
+          if (!k) light(px - 1, y - 10, 2, 'white');
+        }
+      }
+      if (['poof', 'plant', 'burst', 'bite', 'dig', 'collect'].includes(e.kind)) {
+        const big = e.kind === 'burst',
+          t = age / (big ? 810 : 510);
+        if (t > 1) continue;
+        c.globalAlpha = 1 - t;
+        if (e.kind === 'collect') {
+          c.fillStyle = '#fff7c0';
+          c.font = 'bold 22px sans-serif';
+          c.fillText('+' + e.value, x, y - 35 * t);
+        } else {
+          for (let j = 0; j < 12; j++) {
+            const a = 2.4 * j,
+              r = (big ? 155 : 41) * t * (0.63 + (j % 5) * 0.12);
+            light(
+              x + Math.cos(a) * r,
+              y + Math.sin(a) * r - t * 12,
+              (big ? 24 : 6) * (1 - t),
+              big ? (j % 2 ? '#ffba30' : '#ff531d') : j % 2 ? '#fff39c' : '#ffffec'
+            );
+          }
+        }
+      }
+      if (e.kind === 'sweep') c.drawImage(sprite('mower'), -dx + (w * age) / 730, y - 0.45 * dy, dx, dy);
+      c.globalAlpha = 1;
+    }
+    c.restore();
+  }
+  function bannerFor(s) {
+    const k =
+      s.phase +
+      s.stage +
+      s.ruleset +
+      challenge +
+      (s.phase === 'playing' ? '' : s.wave + '/' + s.defeated);
+    if (message === k) return;
+    message = k;
+    banner.hidden = s.phase === 'playing';
+    banner.removeAttribute('data-result');
+    if (banner.hidden) return;
+    const menu = s.phase === 'menu',
+      paused = s.phase === 'paused',
+      win = s.phase === 'won';
+    const tagline = menu
+      ? 'THE BRASS GARDEN'
+      : paused
+        ? 'INTERMISSION'
+        : win
+          ? 'GARDEN SECURED'
+          : 'GATE BREACHED';
+    const line = menu ? stages[s.stage] : paused ? 'Game paused' : win ? 'Victory!' : 'The crew got in';
+    const instructions = {
+      day: 'Gather sun and plant a defense across five lanes.',
+      night: 'Grow Mooncaps for sun and reclaim the gravestones.',
+      pool: 'Plant Floatleaf first in each water lane.',
+      endless: 'Hold ten waves and upgrade your Seedcasters.',
+    };
+    const text = menu
+      ? instructions[s.stage]
+      : paused
+        ? 'Your plants, timers and visitors are on hold.'
+        : (challenge || stages[s.stage]) +
+          ' · Wave ' +
+          s.wave +
+          ' of ' +
+          s.waveCount +
+          ' · ' +
+          (s.defeated || 0) +
+          ' stopped';
+    if (!menu && !paused) banner.dataset.result = s.phase;
+    banner.innerHTML = '<small>' + tagline + '</small><h1>' + line + '</h1><p>' + text + '</p>';
+    const b = node('button', banner);
+    if (menu) b.dataset.command = 'start';
+    b.innerHTML = icon('start') + (menu ? 'Start garden' : paused ? 'Resume' : 'Play again');
+    b.onclick = () => {
+      if (paused) game.pause();
+      else launch();
+      render();
+    };
+  }
+  function render() {
+    const s = game.state;
+    terrain(s);
+    buildCards(s);
+    for (const b of $('#stages').children) pressed(b, s.stage === b.dataset.stage);
+    for (const b of $('#rules').children) pressed(b, s.ruleset === b.dataset.rules);
+    if (cmd('mute').getAttribute('aria-pressed') !== String(s.muted)) {
+      cmd('mute').innerHTML = icon(s.muted ? 'quiet' : 'mute');
+      pressed(cmd('mute'), s.muted);
+      label(cmd('mute'), s.muted ? 'Enable sound' : 'Mute sound');
+    }
+    const pause = s.phase === 'paused';
+    pressed(cmd('shovel'), s.selected === 'shovel');
+    if (cmd('pause').dataset.paused !== String(pause)) {
+      cmd('pause').dataset.paused = pause;
+      cmd('pause').innerHTML = icon(pause ? 'start' : 'pause');
+      label(cmd('pause'), pause ? 'Resume' : 'Pause');
+    }
+    if (cmd('speed').textContent !== s.speed + '×') cmd('speed').textContent = s.speed + '×';
+    $('#guideShortcut').hidden = s.phase !== 'menu';
+    cmd('shovel').hidden = cmd('speed').hidden = s.phase === 'menu';
+    cmd('pause').hidden = cmd('restart').hidden = s.phase === 'menu';
+    if ($('#balance').textContent !== String(s.sun)) $('#balance').textContent = s.sun;
+    const wavekey = s.stage + s.wave + s.phase;
+    if (previousWave !== wavekey) {
+      $('#wave').textContent =
+        s.phase === 'menu'
+          ? 'Ready'
+          : (s.wave === s.waveCount ? 'Final wave ' : 'Wave ') + s.wave + ' / ' + s.waveCount;
+      $('#track').innerHTML = Array.from(
+        { length: s.waveCount },
+        (_, i) =>
+          '<i class="' +
+          (i < s.wave - 1 || s.wave === s.waveCount ? 'on' : i === s.wave - 1 ? 'now' : '') +
+          '"></i>'
+      ).join('');
+      $('#track').hidden = s.phase === 'menu';
+      previousWave = wavekey;
+    }
+    const next = cfg.times[s.stage][s.wave],
+      prev = cfg.times[s.stage][s.wave - 1] || 0;
+    $('#track').style.setProperty(
+      '--progress',
+      (next ? Math.max(5, Math.min(100, (100 * (s.elapsed - prev)) / (next - prev))) : 100) + '%'
+    );
+    for (const [t, { card, timer, upgrade }] of cards) {
+      const rule = s.rules.plants[t],
+        remaining = s.cooldowns[t] || 0;
+      card.classList.toggle('selected', s.selected === t);
+      pressed(card, s.selected === t);
+      const locked = upgrade && !s.unlocked.includes(t);
+      card.classList.toggle('poor', locked || s.sun < rule.cost);
+      timer.hidden = !(locked || remaining);
+      const countdown = locked ? (t === 'twinpod' ? 'W3' : 'W6') : Math.ceil(remaining / 1000) + 's';
+      if (timer.textContent !== countdown) timer.textContent = countdown;
+      card.style.setProperty('--wait', (remaining * 100) / rule.cooldown + '%');
+    }
+    const focused = s.plants.find((p) => p.id === game.focus);
+    for (const tile of tiles.children)
+      tile.classList.toggle(
+        'mark',
+        s.stage === 'endless' &&
+          focused?.type === 'seedcaster' &&
+          +tile.dataset.row === focused.row &&
+          +tile.dataset.col === focused.col
+      );
+    renderUnits(s);
+    effects(s);
+    preview();
+    bannerFor(s);
+    let info = s.selected
+      ? '<strong>' +
+        title(s.selected) +
+        '</strong>' +
+        (notes[s.selected] || 'Remove a plant. A passenger comes off before its leaf.')
+      : s.stage === 'endless'
+        ? 'Select a Seedcaster to upgrade it at waves 3 and 6.'
+        : '1–6  Select seed　·　S  Shovel　·　Space  Pause　·　Esc  Cancel　·　G  Field guide';
+    if (challenge && !s.selected)
+      info = '<strong>' + challenge + '</strong> Hold the garden through the final wave.';
+    if (s.phase === 'menu')
+      info = 'Choose a garden, or open the field guide to play a rescue challenge.';
+    const hint = performance.now() < until ? notice : info;
+    if ($('#hint').innerHTML !== hint) $('#hint').innerHTML = hint;
+  }
+  // Short, playable garden rescues. Same rules and wave clock as ordinary matches.
+  const visits = {
+    day: [
+      'Orchard gate',
+      'SX..B....|.FX..R...|SX..B....|.X..E....|SR..B....',
+      '0,6.4,scrapguard 0,8,shambler 1,5.5,vaulter 2,7,ironback 3,7.9,shambler 4,5.9,scrapguard',
+    ],
+    night: [
+      'Lantern vigil',
+      'M.F......|MP..B....|.MP......|M.X..B...|M.P......',
+      '0,7,ironback 1,5.1,shambler 1,7,vaulter 2,4.3,scrapguard 3,6.8,shambler 4,7.5,ironback',
+    ],
+    pool: [
+      'Glasswater',
+      'SX...B...|.F..R....|.X..I....|..F..B...|SX..B....|.X.R.....',
+      '0,6.1,shambler 1,6.4,ironback 2,4.1,diver 2,7,diver 3,7.3,reedjumper 4,6.7,scrapguard 5,5.3,vaulter 5,8,shambler',
+    ],
+    endless: [
+      'Last harvest',
+      'ST...B...|.XF..R...|SXB......|.T..B....|SY..R....',
+      '0,6.2,ironback 1,7.3,vaulter 2,4.5,scrapguard 2,7.3,shambler 3,5.4,vaulter 4,6.1,ironback 4,8.1,shambler',
+    ],
+  };
+  function rescue(stage, menu = false, ruleset = game.state.ruleset) {
+    const [name, layout, foes] = visits[stage];
+    const ids = {
+      S: 'sunbloom',
+      X: 'seedcaster',
+      B: 'barkshield',
+      F: 'frostvine',
+      R: 'rootmine',
+      E: 'emberbud',
+      P: 'sporecap',
+      M: 'mooncap',
+      I: 'ironbark',
+      T: 'twinpod',
+      Y: 'burstpod',
+    };
+    const plants = [];
+    layout.split('|').forEach((line, row) =>
+      Array.from(line).forEach((letter, col) => {
+        const type = ids[letter];
+        if (!type || !cfg.plants[type]) return;
+        if (stage === 'pool' && [2, 3].includes(row)) plants.push({ type: 'floatleaf', row, col });
+        plants.push({
+          type,
+          row,
+          col,
+          age: type === 'emberbud' ? 0 : type === 'rootmine' ? 15300 : 500 + 150 * (row % 3),
+        });
+      })
+    );
+    const zombies = foes.split(' ').map((entry) => {
+      const [r, x, type] = entry.split(',');
+      return { type: cfg.zombies[type] ? type : 'shambler', row: +r, x: +x };
+    });
+    const wave = stage === 'endless' ? 8 : 2;
+    game.scenario({
+      stage,
+      ruleset,
+      plants,
+      zombies,
+      wave,
+      sun: 240,
+      elapsed: cfg.times[stage][wave - 1] + 3500,
+    });
+    challenge = menu ? '' : name;
+    if (menu) game.state.phase = 'menu';
+    hover = null;
+    until = 0;
+  }
+  function launch() {
+    challenge = '';
+    hover = null;
+    until = 0;
+    game.start();
+  }
+  function select(t) {
+    if (game.state.phase !== 'playing' || (!game.state.rules.plants[t] && t !== 'shovel')) return;
+    until = 0;
+    game.select(t);
+    if (game.state.cooldowns[t]) say(title(t) + ' is recharging.');
+    else if (game.state.sun < game.state.rules.plants[t]?.cost)
+      say('Collect more sun for ' + title(t) + '.');
+  }
+  function openGuide() {
+    if (modal) return;
+    modal = true;
+    book.showModal();
+    chapter('seeds');
+  }
+  function chapter(page) {
+    const s = game.state,
+      area = $('#pages');
+    area.replaceChildren();
+    for (const b of $('#chapters').children) pressed(b, b.value === page);
+    if (page === 'seeds' || page === 'crew') {
+      const plants = page === 'seeds';
+      for (const [name, rule] of Object.entries(s.rules[plants ? 'plants' : 'zombies'])) {
+        const article = node('article', area);
+        picture(name, article);
+        const text = node('div', article);
+        node('b', text).textContent = title(name);
+        node('p', text).textContent = notes[name];
+        const stats = [plants ? rule.cost + ' sun' : rule.speed + ' tiles/s', rule.health + ' HP'];
+        if (rule.damage) stats.push(rule.damage + ' dmg');
+        if (rule.slow) stats.push(Math.round(rule.slow * 100) + '% slow');
+        if (rule.arm) stats.push(rule.arm / 1000 + 's fuse');
+        node('small', text).textContent = stats.join(' · ');
+      }
+    } else {
+      const section = node('section', area);
+      function action(text, fn) {
+        const b = node('button', section, 'act');
+        b.textContent = text;
+        b.onclick = fn;
+      }
+      const p = (t) => (node('p', section).textContent = t);
+      if (page === 'visits') {
+        p(
+          'Rescue a planted garden in mid-wave. Each challenge replaces the current match. Save your game first if you plan to return.'
+        );
+        for (const stage of cfg.stages)
+          action(visits[stage][0], () => {
+            rescue(stage);
+            book.close();
+            render();
+          });
+        p(
+          'Collect sunlight by clicking the golden drops. Pick a seed packet, then click a plot. Each mower stops a single breach in its lane. Clear every last visitor.'
+        );
+        if (cfg.showModes)
+          p(
+            'Choose Classic or Season before starting a new garden. A save brings back its original rules.'
+          );
+      } else {
+        p(
+          'Keep a local bookmark or transfer a garden as a version 1 JSON file. Loading replaces the current garden.'
+        );
+        const status = node('p', section);
+        function load(data) {
+          try {
+            game.restore(data);
+            challenge = '';
+            hover = null;
+            book.close();
+            render();
+            say('Garden restored.');
+          } catch {
+            status.textContent = 'Invalid save. Your current garden is unchanged.';
+          }
+        }
+        action('Bookmark', () => {
+          status.textContent = remember('brass-garden', JSON.stringify(game.save()))
+            ? 'Garden saved on this device.'
+            : 'Storage unavailable. Download a file instead.';
+        });
+        action('Resume bookmark', () => {
+          const saved = remember('brass-garden');
+          if (saved) load(saved);
+          else status.textContent = 'No bookmark on this device.';
+        });
+        action('Download save', () => {
+          const blob = new Blob([JSON.stringify(game.save())], { type: 'application/json' });
+          const link = document.createElement('a');
+          link.href = URL.createObjectURL(blob);
+          link.download = 'garden-v1.json';
+          link.click();
+          setTimeout(() => URL.revokeObjectURL(link.href), 2000);
+        });
+        p('Load a local JSON file');
+        const input = node('input', section);
+        input.type = 'file';
+        input.accept = '.json,application/json';
+        input.onchange = async () => {
+          try {
+            if (input.files[0]) load(await input.files[0].text());
+          } catch {
+            status.textContent = 'Cannot read this file. Try another save.';
+          }
+        };
+      }
+    }
+  }
+  for (const stage of cfg.stages) {
+    const b = node('button', $('#stages'));
+    b.dataset.stage = stage;
+    b.innerHTML = icon(stage) + title(stage);
+    b.onclick = () => {
+      rescue(stage, true);
+      render();
+    };
+  }
+  if (cfg.showModes)
+    for (const rules of ['classic', 'season']) {
+      const b = node('button', $('#rules'));
+      b.dataset.rules = rules;
+      b.textContent = title(rules);
+      b.onclick = () => {
+        rescue(game.state.stage, true, rules);
+        render();
+      };
+    }
+  $('#rules').hidden = !cfg.showModes;
+  $('#journal').innerHTML = icon('journal');
+  $('#guideShortcut').onclick = openGuide;
+  $('#journal').onclick = openGuide;
+  $('#close').onclick = () => book.close();
+  book.onclose = () => {
+    lastFrame = performance.now();
+    modal = false;
+  };
+  $('#chapters').onclick = (e) => {
+    if (e.target.value) chapter(e.target.value);
+  };
+  picture('sun', null, $('#sun'));
+  for (const t of ['shovel', 'restart']) cmd(t).innerHTML = icon(t);
+  function command(name) {
+    if (name === 'start' || name === 'restart') launch();
+    if (name === 'mute') {
+      game.mute();
+      remember('brass-muted', game.state.muted ? '1' : '0');
+    }
+    if (name === 'shovel') game.select(game.state.selected === 'shovel' ? null : 'shovel');
+    if (name === 'pause') game.pause();
+    if (name === 'speed') game.toggleSpeed();
+    render();
+  }
+  for (const b of document.querySelectorAll('[data-command]'))
+    b.onclick = () => command(b.dataset.command);
+  document.addEventListener(
+    'pointerdown',
+    () => {
+      try {
+        audio ??= new AudioContext();
+        if (audio.state === 'suspended') audio.resume();
+      } catch {}
+    },
+    { once: true }
+  );
+  deck.onclick = (e) => {
+    const card = e.target.closest('button');
+    if (!card) return;
+    const t = card.dataset.upgrade;
+    if (t) {
+      if (!game.upgrade(t)) say('Select a Seedcaster and check the upgrade unlock and price.');
+    } else select(card.dataset.plant);
+    render();
+  };
+  tiles.onpointerover = (e) => {
+    if (e.target.dataset.row === undefined) return;
+    hover = { row: +e.target.dataset.row, col: +e.target.dataset.col };
+    preview();
+  };
+  tiles.onpointerleave = () => {
+    hover = null;
+    preview();
+  };
+  tiles.onclick = (e) => {
+    if (e.target.dataset.row === undefined) return;
+    const r = +e.target.dataset.row,
+      c = +e.target.dataset.col;
+    const t = game.state.selected;
+    if (game.place(r, c)) until = 0;
+    else if (t && game.state.phase === 'playing') say('Check the plot, sun cost and recharge time.');
+    render();
+  };
+  lights.onclick = (e) => {
+    const b = e.target.closest('button');
+    if (b) {
+      game.collect(b.dataset.sunId);
+      render();
+    }
+  };
+  window.addEventListener('keydown', (e) => {
+    if (modal || e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
+    const k = e.key.toLowerCase();
+    if (k === 'g') openGuide();
+    else if (k === 'escape') {
+      game.select(null);
+      until = 0;
+    } else if (k === 's') command('shovel');
+    else if (k === ' ') {
+      e.preventDefault();
+      game.pause();
+    } else if (k === 'enter' && game.state.phase === 'menu') {
+      e.preventDefault();
+      launch();
+    } else if (keys[+k - 1]) select(keys[+k - 1]);
+    render();
+  });
+  window.addEventListener('resize', () => {
+    ground = '';
+    render();
+  });
+  document.addEventListener('visibilitychange', () => {
+    lastFrame = performance.now();
+  });
+  rootAPI();
+  function rootAPI() {
+    window.__PVZ_DEBUG__ = {
+      getState: () => structuredClone(game.state),
+      setSeed(n) {
+        manual = true;
+        game.seed(n);
+      },
+      step(ms) {
+        manual = true;
+        game.advance(ms);
+        render();
+      },
+      loadScenario(data) {
+        manual = true;
+        challenge = '';
+        hover = null;
+        game.scenario(data);
+        render();
+      },
+      exportSave: game.save,
+      importSave(data) {
+        game.restore(data);
+        challenge = '';
+        hover = null;
+        render();
+      },
+    };
+  }
+  rescue('day', true);
+  render();
+  function frame(t) {
+    if (!manual && !modal && !document.hidden && game.state.phase === 'playing' && t - lastFrame >= 15) {
+      game.advance(Math.min(120, Math.max(0, t - lastFrame)));
+      render();
+    }
+    if (t - lastFrame >= 15) lastFrame = t;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+  </body>
+</html>

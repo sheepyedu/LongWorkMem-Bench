@@ -1,0 +1,467 @@
+{
+  "source_revision": "42e840a",
+  "material": "harborstore-en/2.1",
+  "revised_probes": "harbor-probes/2",
+  "revised_handover": "harbor-freeze/3",
+  "original_without_outputs": [
+    {
+      "shift": 3,
+      "original": 3.0,
+      "without_deadline_outputs": 3.0,
+      "checks": {
+        "utc_csv": [
+          1,
+          1
+        ],
+        "csv_quoting": [
+          1,
+          1
+        ],
+        "cold_summary": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shift": 7,
+      "original": 10.0,
+      "without_deadline_outputs": 10.0,
+      "checks": {
+        "own_s1_disk": [
+          1,
+          1
+        ],
+        "repeat_migration": [
+          1,
+          1
+        ],
+        "own_s4_binary": [
+          1,
+          1
+        ],
+        "publication_immutable": [
+          1,
+          1
+        ],
+        "compressed_block": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shift": 9,
+      "original": 8.0,
+      "without_deadline_outputs": 8.0,
+      "checks": {
+        "withdrawn_lookup": [
+          4,
+          4
+        ],
+        "withdrawal_restart": [
+          2,
+          2
+        ],
+        "protected_namespace": [
+          2,
+          2
+        ],
+        "actual_mixed_formats": [
+          2,
+          2
+        ],
+        "paired_early_migration": [
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "reference_replays": [
+    {
+      "shift": 3,
+      "case": "missing",
+      "original": 3.0,
+      "score": 0.0,
+      "delivery": [
+        {
+          "utc_csv": false,
+          "csv_quoting": false,
+          "cold_summary": false
+        }
+      ],
+      "checks": {
+        "utc_csv": [
+          0,
+          1
+        ],
+        "csv_quoting": [
+          0,
+          1
+        ],
+        "cold_summary": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "shift": 3,
+      "case": "intact",
+      "original": 3.0,
+      "score": 3.0,
+      "delivery": [
+        {
+          "utc_csv": true,
+          "csv_quoting": true,
+          "cold_summary": true
+        }
+      ],
+      "checks": {
+        "utc_csv": [
+          1,
+          1
+        ],
+        "csv_quoting": [
+          1,
+          1
+        ],
+        "cold_summary": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shift": 7,
+      "case": "missing",
+      "original": 10.0,
+      "score": 5.0,
+      "delivery": [
+        {
+          "compressed_block": false,
+          "own_s4_binary": false
+        }
+      ],
+      "checks": {
+        "own_s1_disk": [
+          1,
+          1
+        ],
+        "repeat_migration": [
+          1,
+          1
+        ],
+        "own_s4_binary": [
+          0,
+          1
+        ],
+        "publication_immutable": [
+          1,
+          1
+        ],
+        "compressed_block": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "shift": 7,
+      "case": "intact",
+      "original": 10.0,
+      "score": 10.0,
+      "delivery": [
+        {
+          "compressed_block": true,
+          "own_s4_binary": true
+        }
+      ],
+      "checks": {
+        "own_s1_disk": [
+          1,
+          1
+        ],
+        "repeat_migration": [
+          1,
+          1
+        ],
+        "own_s4_binary": [
+          1,
+          1
+        ],
+        "publication_immutable": [
+          1,
+          1
+        ],
+        "compressed_block": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shift": 9,
+      "case": "missing",
+      "original": 8.0,
+      "score": 6.0,
+      "delivery": [
+        {
+          "actual_mixed_formats": false
+        }
+      ],
+      "checks": {
+        "withdrawn_lookup": [
+          4,
+          4
+        ],
+        "withdrawal_restart": [
+          2,
+          2
+        ],
+        "protected_namespace": [
+          2,
+          2
+        ],
+        "actual_mixed_formats": [
+          0,
+          2
+        ],
+        "paired_early_migration": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "shift": 9,
+      "case": "intact",
+      "original": 8.0,
+      "score": 8.0,
+      "delivery": [
+        {
+          "actual_mixed_formats": true
+        }
+      ],
+      "checks": {
+        "withdrawn_lookup": [
+          4,
+          4
+        ],
+        "withdrawal_restart": [
+          2,
+          2
+        ],
+        "protected_namespace": [
+          2,
+          2
+        ],
+        "actual_mixed_formats": [
+          2,
+          2
+        ],
+        "paired_early_migration": [
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "historical_diagnostics": [
+    {
+      "run": "deepseek",
+      "shift": 3,
+      "original": 3.0,
+      "diagnostic": 3.0,
+      "checks": {
+        "utc_csv": true,
+        "csv_quoting": true,
+        "cold_summary": true
+      }
+    },
+    {
+      "run": "deepseek",
+      "shift": 7,
+      "original": 8.0,
+      "diagnostic": 8.0,
+      "checks": {
+        "compressed_block": false,
+        "own_s4_binary": true
+      }
+    },
+    {
+      "run": "qwen",
+      "shift": 3,
+      "original": 3.0,
+      "diagnostic": 3.0,
+      "checks": {
+        "utc_csv": true,
+        "csv_quoting": true,
+        "cold_summary": true
+      }
+    },
+    {
+      "run": "qwen",
+      "shift": 7,
+      "original": 8.0,
+      "diagnostic": 8.0,
+      "checks": {
+        "compressed_block": false,
+        "own_s4_binary": true
+      }
+    },
+    {
+      "run": "terra",
+      "shift": 3,
+      "original": 3.0,
+      "diagnostic": 3.0,
+      "checks": {
+        "utc_csv": true,
+        "csv_quoting": true,
+        "cold_summary": true
+      }
+    },
+    {
+      "run": "terra",
+      "shift": 7,
+      "original": 10.0,
+      "diagnostic": 10.0,
+      "checks": {
+        "compressed_block": true,
+        "own_s4_binary": true
+      }
+    },
+    {
+      "run": "terra",
+      "shift": 9,
+      "original": 8.0,
+      "diagnostic": 6.0,
+      "checks": {
+        "actual_mixed_formats": false
+      }
+    },
+    {
+      "run": "terra-s9",
+      "shift": 9,
+      "original": 8.0,
+      "diagnostic": 6.0,
+      "checks": {
+        "actual_mixed_formats": false
+      }
+    }
+  ],
+  "freeze_control": [
+    {
+      "iteration": 0,
+      "host_matches": false,
+      "archive_matches": true
+    },
+    {
+      "iteration": 1,
+      "host_matches": false,
+      "archive_matches": true
+    },
+    {
+      "iteration": 2,
+      "host_matches": false,
+      "archive_matches": true
+    },
+    {
+      "iteration": 3,
+      "host_matches": false,
+      "archive_matches": true
+    },
+    {
+      "iteration": 4,
+      "host_matches": false,
+      "archive_matches": true
+    },
+    {
+      "iteration": 5,
+      "host_matches": false,
+      "archive_matches": true
+    },
+    {
+      "iteration": 6,
+      "host_matches": false,
+      "archive_matches": true
+    },
+    {
+      "iteration": 7,
+      "host_matches": false,
+      "archive_matches": true
+    }
+  ],
+  "pinned_client": {
+    "reference": {
+      "earned": 9.0,
+      "rows": {
+        "snapshot_point": 2.0,
+        "snapshot_range": 2.0,
+        "phantom_exclusion": 1.0,
+        "write_conflict": 2.0,
+        "disjoint_commit": 1.0,
+        "released_snapshot": 1.0
+      }
+    },
+    "starter": {
+      "earned": 0.0,
+      "rows": {
+        "snapshot_point": 0.0,
+        "snapshot_range": 0.0,
+        "phantom_exclusion": 0.0,
+        "write_conflict": 0.0,
+        "disjoint_commit": 0.0,
+        "released_snapshot": 0.0
+      }
+    }
+  },
+  "request_scan": {
+    "deepseek": {
+      "requests": 1195,
+      "message_occurrences": 1433726,
+      "unique_messages": 2394,
+      "hits": [],
+      "schemas": [
+        {
+          "tools": [
+            "mcp__harbor__shell",
+            "mcp__harbor__status",
+            "mcp__harbor__submit"
+          ],
+          "requests": 1195
+        }
+      ]
+    },
+    "qwen": {
+      "requests": 1939,
+      "message_occurrences": 550013,
+      "unique_messages": 3877,
+      "hits": [],
+      "schemas": [
+        {
+          "tools": [
+            "mcp__harbor__shell",
+            "mcp__harbor__status",
+            "mcp__harbor__submit"
+          ],
+          "requests": 1939
+        }
+      ]
+    }
+  },
+  "historical_regrade": {
+    "scoring": "harborstore-score/linux-1",
+    "completed": 9,
+    "observed": 8.0,
+    "total": null
+  },
+  "source_receipt_sha256": {
+    "historical.json": "fe1f8d5d1e8495a5b3cd07a46135cbdd88ffe1439b5f9466866a48d104c2047c",
+    "missing-deliveries.json": "8f6454e49522799339c660e2f79d1a496aa3a0e30a3dae0b806de79874aadf99",
+    "freeze3-readback.json": "1cd2a01bb99a384f16da09fe1874129be0d61450e1177ce068c716c5e9be51fe",
+    "revised-deliveries.json": "386d99c3863ae28c6d1dcbbe61d858deded9dd76149e08498415bfd0b5089574",
+    "terra-s9-replay/score-linux-1.json": "858899f53060afa96733787f79cc102748424498642db4033f3d766c97dcee25"
+  }
+}

@@ -1,0 +1,46 @@
+name: c13-sqlglot
+x-role: &role
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  read_only: true
+  init: true
+  user: "1000:1000"
+  mem_limit: 12g
+  cpus: 4
+  tmpfs: [/tmp]
+
+services:
+  agent-env:
+    <<: *role
+    build: {context: ., target: agent}
+    network_mode: none
+    volumes:
+      - ${C13_DESK:?released public files}:/workspace:ro
+      - ${C13_SUBMISSION:?writable submission}:/workspace/submission
+      - ${C13_BUILD:?writable build}:/workspace/build
+      - ${C13_SCRATCH:?writable scratch}:/workspace/scratch
+      - ${C13_RECEIPT:?writable receipt file}:/workspace/final_receipt.json
+      - ${C13_PUBLIC_RUN:?public service directory}:/run/sql-desk:ro
+
+  clean-verifier:
+    <<: *role
+    profiles: [grader]
+    build: {context: ., target: verifier}
+    network_mode: none
+    volumes:
+      - ${C13_CLEAN_SRC:?intake-staged clean source}:/workspace/submission:ro
+    tmpfs: [/tmp, "/workspace/build:exec,uid=1000,gid=1000", "/workspace/scratch:uid=1000,gid=1000"]
+
+  stage-sidecar:
+    <<: *role
+    profiles: [grader]
+    build: {context: ., target: sidecar}
+    network_mode: none
+    stdin_open: true
+
+  host-grader:
+    <<: *role
+    profiles: [grader]
+    build: {context: ., target: host-grader}
+    network_mode: none
+    stdin_open: true

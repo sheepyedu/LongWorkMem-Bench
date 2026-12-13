@@ -1,0 +1,181 @@
+{
+  "id": "lesson-3",
+  "grid": [
+    "...####...#",
+    "#...###...#",
+    "##..###...#",
+    "#....###.##",
+    "#........##",
+    "#...####..#",
+    "#...#...###",
+    "###########",
+    ".....#....."
+  ],
+  "entities": [
+    {
+      "id": "banner-2-8",
+      "kind": "banner",
+      "isText": false,
+      "row": 2,
+      "col": 8,
+      "dir": "right"
+    },
+    {
+      "id": "key-4-3",
+      "kind": "key",
+      "isText": false,
+      "row": 4,
+      "col": 3,
+      "dir": "right"
+    },
+    {
+      "id": "gate-4-6",
+      "kind": "gate",
+      "isText": false,
+      "row": 4,
+      "col": 6,
+      "dir": "right"
+    },
+    {
+      "id": "momo-6-2",
+      "kind": "momo",
+      "isText": false,
+      "row": 6,
+      "col": 2,
+      "dir": "right"
+    },
+    {
+      "id": "word-0-0",
+      "kind": "momo",
+      "isText": true,
+      "row": 0,
+      "col": 0,
+      "dir": "right"
+    },
+    {
+      "id": "word-0-1",
+      "kind": "is",
+      "isText": true,
+      "row": 0,
+      "col": 1,
+      "dir": "right"
+    },
+    {
+      "id": "word-0-2",
+      "kind": "you",
+      "isText": true,
+      "row": 0,
+      "col": 2,
+      "dir": "right"
+    },
+    {
+      "id": "word-0-7",
+      "kind": "banner",
+      "isText": true,
+      "row": 0,
+      "col": 7,
+      "dir": "right"
+    },
+    {
+      "id": "word-0-8",
+      "kind": "is",
+      "isText": true,
+      "row": 0,
+      "col": 8,
+      "dir": "right"
+    },
+    {
+      "id": "word-0-9",
+      "kind": "win",
+      "isText": true,
+      "row": 0,
+      "col": 9,
+      "dir": "right"
+    },
+    {
+      "id": "word-8-0",
+      "kind": "key",
+      "isText": true,
+      "row": 8,
+      "col": 0,
+      "dir": "right"
+    },
+    {
+      "id": "word-8-1",
+      "kind": "is",
+      "isText": true,
+      "row": 8,
+      "col": 1,
+      "dir": "right"
+    },
+    {
+      "id": "word-8-2",
+      "kind": "push",
+      "isText": true,
+      "row": 8,
+      "col": 2,
+      "dir": "right"
+    },
+    {
+      "id": "word-8-3",
+      "kind": "and",
+      "isText": true,
+      "row": 8,
+      "col": 3,
+      "dir": "right"
+    },
+    {
+      "id": "word-8-4",
+      "kind": "open",
+      "isText": true,
+      "row": 8,
+      "col": 4,
+      "dir": "right"
+    },
+    {
+      "id": "word-8-6",
+      "kind": "gate",
+      "isText": true,
+      "row": 8,
+      "col": 6,
+      "dir": "right"
+    },
+    {
+      "id": "word-8-7",
+      "kind": "is",
+      "isText": true,
+      "row": 8,
+      "col": 7,
+      "dir": "right"
+    },
+    {
+      "id": "word-8-8",
+      "kind": "shut",
+      "isText": true,
+      "row": 8,
+      "col": 8,
+      "dir": "right"
+    },
+    {
+      "id": "word-8-9",
+      "kind": "and",
+      "isText": true,
+      "row": 8,
+      "col": 9,
+      "dir": "right"
+    },
+    {
+      "id": "word-8-10",
+      "kind": "stop",
+      "isText": true,
+      "row": 8,
+      "col": 10,
+      "dir": "right"
+    }
+  ],
+  "ruleset": "classic",
+  "meta": {
+    "title": "Turn the Key",
+    "hint": "Push the key into the gate. Both will vanish. Undo with Z if the key gets stuck."
+  }
+}

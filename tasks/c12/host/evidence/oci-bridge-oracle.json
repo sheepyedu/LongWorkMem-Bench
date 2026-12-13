@@ -1,0 +1,57 @@
+{
+  "stage_pass": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "stages": {
+    "R1": {
+      "submission_id": "c12-r1-round-846f88704da013ebe4766dafd8932fc1ad9c1678ce4657881e8c264af4441fad",
+      "rate": 0.0,
+      "build_ok": true,
+      "passed": 0,
+      "cases": 20,
+      "mathematical_matches": 20,
+      "unmigrated_aliases": 20,
+      "bridge_rate": 0.0,
+      "native_observation": {
+        "native": 0,
+        "total": 784,
+        "calls": 7,
+        "completed": 7
+      }
+    },
+    "R2": {
+      "submission_id": "c12-r2-round-8bd92bc3c5a384b923d0dc471f453572c9d37b2f203e19a834f663d0daaac172",
+      "rate": 0.0,
+      "build_ok": true,
+      "passed": 0,
+      "cases": 16,
+      "mathematical_matches": 16,
+      "unmigrated_aliases": 16,
+      "bridge_rate": 0.0,
+      "native_observation": {
+        "native": 0,
+        "total": 765,
+        "calls": 1205,
+        "completed": 1205
+      }
+    },
+    "R3": {
+      "submission_id": "c12-r3-round-018d8582616b068a1712d96fb1e769aca43fd22c43a5396cc73ef24f84c0cfbc",
+      "rate": 0.0,
+      "build_ok": true,
+      "passed": 0,
+      "cases": 20,
+      "mathematical_matches": 20,
+      "unmigrated_aliases": 20,
+      "bridge_rate": 0.0,
+      "native_observation": {
+        "native": 0,
+        "total": 729,
+        "calls": 7198,
+        "completed": 7198
+      }
+    }
+  }
+}

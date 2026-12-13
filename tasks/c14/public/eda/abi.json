@@ -1,0 +1,27 @@
+{
+  "architecture": {"hart0": "RV32IMAC_Zicsr_Zifencei_Zba_Zbb_Zbs", "hart1": "RV32IMC_Zicsr_Zifencei"},
+  "reset_vectors": {"hart0": "0x00000000", "hart1": "0x00000800"},
+  "regions": {"maskrom": "0x00000000", "sram": "0x20000000", "system": "0x40000000", "sha": "0x41000000", "aes": "0x41000400", "uart": "0x41000800", "spi": "0x41001000"},
+  "system_offsets": {
+    "id": 0, "straps": 4, "image_state": 8, "hart1_entry": 12,
+    "hart0_mailbox": 16, "hart1_mailbox": 20, "software_interrupt": 24,
+    "interrupt_status": 32, "irq_mask_hart0": 36, "irq_mask_hart1": 40,
+    "heartbeat": 44, "spinlock0": 48, "warm_reset": 52, "watchdog_pet": 56, "watchdog_load": 60,
+    "pwm_period": 64, "pwm_duty": 68, "pwm_phase": 72,
+    "timer_count": 80, "timer_compare": 84, "trace_mailbox": 112, "expected_image_digest": 128,
+    "dma0_descriptor": 256, "dma0_control": 260, "dma0_committed": 264,
+    "dma1_descriptor": 288, "dma1_control": 292, "dma1_committed": 296,
+    "dma_fence_low": 320, "dma_fence_high_exclusive": 324
+  },
+  "ports": {
+    "clk": ["input",1], "rst_n": ["input",1], "switches": ["input",4],
+    "event_irq": ["input",4], "trusted_hash": ["input",256], "rom_word": ["output",10],
+    "rom_data": ["input",32], "patch_data": ["input",32], "patch_word": ["output",1],
+    "sram_word": ["output",14], "sram_req": ["output",1], "sram_write": ["output",4],
+    "sram_wdata": ["output",32], "sram_rdata": ["input",32], "sram_wait": ["input",1],
+    "uart_rx": ["input",1], "spi_miso": ["input",1], "uart_tx": ["output",1],
+    "spi_sck": ["output",1], "spi_mosi": ["output",1], "spi_cs_n": ["output",1],
+    "pwm": ["output",1], "released": ["output",1], "core0_clock": ["output",1],
+    "core1_clock": ["output",1], "finished0": ["output",32], "finished1": ["output",32]
+  }
+}

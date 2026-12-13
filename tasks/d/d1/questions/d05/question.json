@@ -1,0 +1,14 @@
+{
+  "task": "d1",
+  "title": "三花猫 · 窗台午睡",
+  "english_title": "A curled calico on a windowsill",
+  "profile": {
+    "breed": "calico",
+    "style": "low-poly",
+    "pose": "curl",
+    "depth": 3
+  },
+  "focus": "calico",
+  "commission": "Build a curled calico as a compact game prop. Use cream, orange and charcoal as visible asymmetrical markings. Keep the tail near the body and the front paws tucked.",
+  "lock": "Maintain the 3,000-triangle ceiling and three visible Principled Base Colors on the final body. The sum of the absolute left-right face area differences across those materials must be at least 10 percent of the total torso surface area."
+}

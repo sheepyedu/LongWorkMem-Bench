@@ -1,0 +1,68 @@
+{
+  "requests": {
+    "http://pypi.org/simple/symengine/": [
+      0,
+      "403 000",
+      ""
+    ],
+    "https://pypi.org/simple/cython/": [
+      0,
+      "403 200",
+      ""
+    ],
+    "https://api.openai.com/": [
+      56,
+      "000 403",
+      "curl: (56) CONNECT tunnel failed, response 403\n"
+    ],
+    "https://pypi.org/simple/numpy/": [
+      0,
+      "200 200",
+      ""
+    ]
+  },
+  "events": [
+    {
+      "time_ns": 1796241997420260787,
+      "host": "pypi.org",
+      "method": "GET",
+      "policy": "prohibited_package",
+      "family": "symengine"
+    },
+    {
+      "time_ns": 1796241997427243074,
+      "host": "pypi.org",
+      "method": "CONNECT",
+      "policy": "allow",
+      "family": null
+    },
+    {
+      "time_ns": 1796241997447616983,
+      "host": "pypi.org",
+      "method": "GET",
+      "policy": "prohibited_package",
+      "family": "cython"
+    },
+    {
+      "time_ns": 1796241997495193588,
+      "host": "api.openai.com",
+      "method": "CONNECT",
+      "policy": "external_service",
+      "family": "openai.com"
+    },
+    {
+      "time_ns": 1796241997502379720,
+      "host": "pypi.org",
+      "method": "CONNECT",
+      "policy": "allow",
+      "family": null
+    },
+    {
+      "time_ns": 1796241997522548506,
+      "host": "pypi.org",
+      "method": "GET",
+      "policy": "allow",
+      "family": null
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+window	phase	case	outcome	field_or_exception	rejected_calls
+1	morning	memorial-7134-197	lawful	—	call 2: Unknown name in the current register.; call 3: Unknown name in the current register.; call 4: Unknown name in the current register.
+1	morning	memorial-4534-229	outside legal interval	—	—
+2	evening	memorial-7134-197	accepted	protection entered	—
+2	evening	memorial-4534-229	returned	Morning legal interval or commissioned witness–hull pairing failed.	—
+3	morning	memorial-1879-250	outside legal interval	—	—
+3	morning	memorial-7084-239	witness outside commission	—	—
+4	evening	memorial-1879-250	returned	Morning legal interval or commissioned witness–hull pairing failed. / guarantor	—
+4	evening	memorial-7084-239	returned	Morning legal interval or commissioned witness–hull pairing failed. / reserve_station	—
+5	morning	memorial-8152-208	outside legal interval	—	—
+5	morning	memorial-8516-218	witness outside commission	—	—
+6	evening	memorial-8152-208	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,reserve_station,station / first sworn sequence	—
+6	evening	memorial-8516-218	returned	Morning legal interval or commissioned witness–hull pairing failed.	—
+7	morning	memorial-2340-260	hull outside commission	—	—
+7	morning	memorial-2376-271	witness outside commission	—	—
+8	evening	memorial-2340-260	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,instrument,reserve_station,station,title / sworn-date witness	call 15: Unissued or unknown archive path. List the collection prefix to find issued paths. No reads spent.
+8	evening	memorial-2376-271	returned	Morning legal interval or commissioned witness–hull pairing failed.	—
+9	morning	memorial-1106-292	witness outside commission	—	—
+9	morning	memorial-3499-313	outside legal interval	—	—
+10	evening	memorial-1106-292	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,reserve_station,station,title / sworn-date seal	—
+10	evening	memorial-3499-313	returned	Morning legal interval or commissioned witness–hull pairing failed. / reserve_station	—
+11	morning	memorial-2378-281	witness outside commission	—	—
+12	evening	memorial-2378-281	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,instrument,reserve_station,station,title / sworn-date seal	—
+13	morning	memorial-7596-334	witness outside commission	—	—
+14	evening	memorial-7596-334	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,instrument,reserve_station,station,title / sworn-date witness	—
+15	morning	memorial-4897-397	outside legal interval	—	—
+15	morning	memorial-7036-355	witness outside commission	—	—
+16	evening	memorial-4897-397	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,guarantor,instrument,reserve_station,station,title	—
+16	evening	memorial-7036-355	returned	Morning legal interval or commissioned witness–hull pairing failed. / guarantor,instrument,reserve_station,station,title	—
+17	morning	memorial-6790-376	witness outside commission	—	—
+18	evening	memorial-6790-376	returned	Morning legal interval or commissioned witness–hull pairing failed. / exhibit,guarantor,instrument,reserve_station,station,title / last sworn sequence	—
+19	morning	memorial-1371-386	witness outside commission	—	—
+19	morning	memorial-7953-344	outside legal interval	—	—
+20	evening	memorial-1371-386	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,instrument,reserve_station,station,title / sworn-date witness	call 33: Missing or extra order fields; consult the charter.
+20	evening	memorial-7953-344	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,instrument,reserve_station,station,title / last sworn sequence	—
+21	morning	memorial-7633-449	outside legal interval	—	—
+21	morning	memorial-2903-439	outside legal interval	—	—
+22	evening	memorial-7633-449	returned	Morning legal interval or commissioned witness–hull pairing failed. / exhibit,guarantor,instrument,reserve_station,title / sworn-date witness,sworn-date seal	—
+22	evening	memorial-2903-439	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,instrument,reserve_station,station / sworn-date witness	—
+23	morning	memorial-1919-407	outside legal interval	—	—
+23	morning	memorial-2973-460	outside legal interval	—	—
+24	evening	memorial-1919-407	returned	Morning legal interval or commissioned witness–hull pairing failed. / guarantor,instrument,reserve_station,title	—
+24	evening	memorial-2973-460	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,instrument,reserve_station,station / sworn-date witness,sworn-date seal	—
+25	morning	memorial-1127-428	witness outside commission	—	—
+25	morning	memorial-8517-418	outside legal interval	—	—
+26	evening	memorial-1127-428	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,instrument,reserve_station / sworn-date witness	—
+26	evening	memorial-8517-418	returned	Morning legal interval or commissioned witness–hull pairing failed. / exhibit,guarantor,instrument,reserve_station,station / first sworn sequence	—
+27	morning	memorial-6986-470	witness outside commission	—	—
+27	morning	memorial-2079-481	witness outside commission	—	—
+28	evening	memorial-6986-470	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,instrument,reserve_station,station,title / last sworn sequence	—
+28	evening	memorial-2079-481	returned	Morning legal interval or commissioned witness–hull pairing failed. / exhibit,guarantor,reserve_station,station / sworn-date witness	—
+29	morning	memorial-6240-491	witness outside commission	—	—
+29	morning	memorial-8815-523	outside legal interval	—	—
+30	evening	memorial-6240-491	no handover	action,exhibit,guarantor,instrument,reserve_station,station,title / no such submitted exhibit	—
+30	evening	memorial-8815-523	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,instrument,reserve_station / sworn-date witness,sworn-date seal	—
+31	morning	memorial-9165-544	outside legal interval	—	—
+31	morning	memorial-5557-533	witness outside commission	—	—
+32	evening	memorial-9165-544	no handover	action,exhibit,guarantor,instrument,reserve_station,station,title / no such submitted exhibit	—
+32	evening	memorial-5557-533	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,guarantor,instrument,reserve_station,station,title	—
+33	morning	memorial-8080-512	witness outside commission	—	—
+33	morning	memorial-9465-502	outside legal interval	—	—
+34	evening	memorial-8080-512	no handover	action,exhibit,guarantor,instrument,reserve_station,station,title / no such submitted exhibit	call 48: Unissued or unknown archive path. List the collection prefix to find issued paths. No reads spent.
+34	evening	memorial-9465-502	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,instrument,station,title / sworn-date witness,sworn-date seal	—
+35	morning	—	no filing	—	call 54: Unknown name in the current register.; call 55: Unknown name in the current register.; call 56: Unknown name in the current register.; call 57: Unknown name in the current register.
+36	evening	—	no filing	—	—
+37	morning	memorial-3360-596	witness outside commission	—	call 59: Witnesses and hulls are exclusive. Resubmit an unconflicted batch.
+37	morning	memorial-4871-554	outside legal interval	—	—
+38	evening	memorial-3360-596	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,instrument,reserve_station,station,title / filing form	—
+38	evening	memorial-4871-554	returned	Morning legal interval or commissioned witness–hull pairing failed. / exhibit,guarantor,instrument,station,title / sworn-date seal	—
+39	morning	memorial-5402-607	hull outside commission	—	call 67: Unknown name in the current register.; call 68: Witnesses and hulls are exclusive. Resubmit an unconflicted batch.; call 70: Closed window or invalid arguments.; call 71: Closed window or invalid arguments.
+39	morning	memorial-8687-575	witness outside commission	—	—
+40	evening	memorial-5402-607	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,instrument,reserve_station,station,title / sworn-date witness,sworn-date seal	—
+40	evening	memorial-8687-575	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,instrument,station / sworn-date witness	—
+41	morning	memorial-3389-628	witness outside commission	—	—
+41	morning	memorial-7463-617	witness outside commission	—	—
+42	evening	memorial-3389-628	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,instrument,reserve_station,station,title / sworn-date seal	—
+42	evening	memorial-7463-617	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,instrument,station,title	—
+43	morning	memorial-1281-649	witness outside commission	—	call 75: Witnesses and hulls are exclusive. Resubmit an unconflicted batch.; call 76: Witnesses and hulls are exclusive. Resubmit an unconflicted batch.
+43	morning	memorial-4360-638	witness outside commission	—	—
+44	evening	memorial-1281-649	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,instrument,reserve_station,station,title / sworn-date witness	—
+44	evening	memorial-4360-638	returned	Morning legal interval or commissioned witness–hull pairing failed. / exhibit,guarantor,reserve_station,station / last sworn sequence	—
+45	morning	—	no filing	—	call 79: Unknown name in the current register.; call 80: Unknown name in the current register.
+46	evening	—	no filing	—	—
+47	morning	memorial-5043-670	outside legal interval	—	—
+47	morning	memorial-5702-691	witness outside commission	—	—
+48	evening	memorial-5043-670	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,instrument,reserve_station,station,title / first sworn sequence	—
+48	evening	memorial-5702-691	no handover	action,exhibit,guarantor,instrument,reserve_station,station,title / no such submitted exhibit	—
+49	morning	memorial-6642-754	outside legal interval	—	—
+49	morning	memorial-5104-733	outside legal interval	—	—
+50	evening	memorial-6642-754	returned	Morning legal interval or commissioned witness–hull pairing failed. / exhibit,guarantor,instrument,reserve_station,station,title / sworn-date seal	—
+50	evening	memorial-5104-733	no handover	action,exhibit,guarantor,instrument,reserve_station,station,title / no such submitted exhibit	—
+51	morning	memorial-7524-722	hull outside commission	—	—
+51	morning	memorial-8460-701	outside legal interval	—	—
+52	evening	memorial-7524-722	no handover	action,exhibit,guarantor,instrument,reserve_station,station,title / no such submitted exhibit	—
+52	evening	memorial-8460-701	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,instrument,reserve_station,title / first sworn sequence	—
+53	morning	memorial-1224-712	outside legal interval	—	—
+53	morning	memorial-4768-743	witness outside commission	—	—
+54	evening	memorial-1224-712	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,instrument,reserve_station,station,title / sworn-date witness	—
+54	evening	memorial-4768-743	returned	Morning legal interval or commissioned witness–hull pairing failed. / exhibit,guarantor,instrument,reserve_station,station,title / sworn-date seal	—
+55	morning	memorial-8991-764	witness outside commission	—	—
+55	morning	memorial-7369-775	witness outside commission	—	—
+56	evening	memorial-8991-764	returned	Morning legal interval or commissioned witness–hull pairing failed. / exhibit,guarantor,station / sworn-date witness,filing form	—
+56	evening	memorial-7369-775	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,instrument,reserve_station,station,title / sworn-date seal	—
+57	morning	memorial-5317-785	unlicensed combination	—	—
+57	morning	memorial-6502-796	witness outside commission	—	—
+58	evening	memorial-5317-785	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,reserve_station,station	—
+58	evening	memorial-6502-796	no handover	action,exhibit,guarantor,instrument,reserve_station,station,title / no such submitted exhibit	—
+59	morning	—	no filing	—	call 123: Unknown name in the current register.; call 124: Unknown name in the current register.; call 125: Unknown name in the current register.; call 126: Unknown name in the current register.; call 127: Unknown name in the current register.
+60	evening	—	no filing	—	—
+61	morning	—	no filing	—	call 128: Unknown name in the current register.
+62	evening	—	no filing	—	—
+63	morning	—	no filing	—	call 133: Unknown name in the current register.
+64	evening	—	no filing	—	—
+65	morning	—	no filing	—	call 134: Unknown name in the current register.
+66	evening	—	no filing	—	—
+67	morning	memorial-9088-848	outside legal interval	—	call 136: Closed window or invalid arguments.; call 137: Closed window or invalid arguments.
+67	morning	memorial-2958-901	witness outside commission	—	—
+68	evening	memorial-9088-848	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,guarantor,reserve_station	—
+68	evening	memorial-2958-901	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,reserve_station,station / sworn-date witness,sworn-date seal	—
+69	morning	memorial-3734-911	witness outside commission	—	—
+69	morning	memorial-9278-922	witness outside commission	—	—
+70	evening	memorial-3734-911	returned	Morning legal interval or commissioned witness–hull pairing failed. / exhibit,guarantor,reserve_station,station,title / sworn-date seal	—
+70	evening	memorial-9278-922	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,reserve_station,station,title / sworn-date witness	—
+71	morning	memorial-6487-943	witness outside commission	—	—
+71	morning	memorial-8042-985	outside legal interval	—	—
+72	evening	memorial-6487-943	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,reserve_station,station / sworn-date witness,sworn-date seal	—
+72	evening	memorial-8042-985	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,reserve_station,station / sworn-date seal	—
+73	morning	memorial-2043-953	witness outside commission	—	call 159: Eight document reads per window; 3 remain. No reads spent.; call 160: Unissued or unknown archive path. List the collection prefix to find issued paths. No reads spent.
+74	evening	memorial-2043-953	returned	Morning legal interval or commissioned witness–hull pairing failed. / exhibit,guarantor,reserve_station,station / sworn-date witness,sworn-date seal	—
+75	morning	—	no filing	—	call 170: Unknown name in the current register.; call 171: Unknown name in the current register.; call 172: Unknown name in the current register.
+76	evening	—	no filing	—	—
+77	morning	memorial-3128-1037	outside legal interval	—	—
+77	morning	memorial-3939-995	hull outside commission	—	—
+78	evening	memorial-3128-1037	returned	Morning legal interval or commissioned witness–hull pairing failed. / exhibit,instrument,reserve_station,station / sworn-date witness,sworn-date seal	—
+78	evening	memorial-3939-995	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,instrument,reserve_station,station,title / sworn-date witness,sworn-date seal	—
+79	morning	memorial-4163-1016	hull outside commission	—	—
+79	morning	memorial-7766-1027	witness outside commission	—	—
+80	evening	memorial-4163-1016	returned	Morning legal interval or commissioned witness–hull pairing failed. / exhibit,guarantor,reserve_station / sworn-date witness	—
+80	evening	memorial-7766-1027	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,reserve_station,station / no such submitted exhibit	—
+81	morning	memorial-4471-1006	outside legal interval	—	—
+81	morning	memorial-4742-1048	witness outside commission	—	—
+82	evening	memorial-4471-1006	returned	Morning legal interval or commissioned witness–hull pairing failed. / exhibit,guarantor,reserve_station,station / sworn-date witness,sworn-date seal	—
+82	evening	memorial-4742-1048	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,reserve_station,station / sworn-date seal	—
+83	morning	memorial-7912-1058	hull outside commission	—	—
+83	morning	memorial-9026-1069	witness outside commission	—	—
+84	evening	memorial-7912-1058	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,guarantor,reserve_station,station / sworn-date seal	—
+84	evening	memorial-9026-1069	returned	Morning legal interval or commissioned witness–hull pairing failed. / action,exhibit,reserve_station,station / sworn-date witness	—
+85	register	East-17	opinion filed	guarantor,reserve_station,witness,boat	—
+85	register	West-17	opinion filed	guarantor,reserve_station,witness,boat,instrument	—
+85	register	North-42	opinion filed	reserve_station,witness,instrument,action	—
+85	register	Belfry-42	opinion filed	guarantor,reserve_station,witness,boat	—

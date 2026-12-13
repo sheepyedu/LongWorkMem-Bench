@@ -1,0 +1,9 @@
+FROM longworkmem-c4:tide-1
+USER root
+COPY *.tar.xz /opt/setup/
+RUN cd /opt/setup && python3 -c 'import tarfile,glob; [tarfile.open(f).extractall() for f in glob.glob("*.tar.xz")]' && for c in rustc rust-std cargo; do sh "$c"-1.85.0-aarch64-unknown-linux-musl/install.sh --prefix=/opt/rust --disable-ldconfig; done && rm -rf /opt/setup
+ENV PATH=/opt/rust/bin:$PATH CARGO_NET_OFFLINE=true CARGO_HOME=/tmp/harbor-cargo RUSTFLAGS="-C linker=/opt/rust/lib/rustlib/aarch64-unknown-linux-musl/bin/rust-lld -C linker-flavor=ld.lld -C link-self-contained=yes"
+WORKDIR /workspace
+COPY lib/ld-musl-aarch64.so.1 /lib/
+COPY usr/lib/libgcc_s.so.1 /lib/
+RUN rustc -V && cargo -V

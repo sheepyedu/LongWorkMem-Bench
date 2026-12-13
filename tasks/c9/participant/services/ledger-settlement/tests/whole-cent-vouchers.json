@@ -1,0 +1,53 @@
+[
+  {
+    "entry": {
+      "position": 1,
+      "journal_ref": "n-1",
+      "region": "GB",
+      "cohort": "Cedar",
+      "gross_atoms": 10000,
+      "fee_atoms": 500,
+      "effective_at": 500,
+      "source_position": 1
+    },
+    "cash": [
+      100,
+      5,
+      95
+    ]
+  },
+  {
+    "entry": {
+      "position": 2,
+      "journal_ref": "n-2",
+      "region": "GB",
+      "cohort": "Cedar",
+      "gross_atoms": 20000,
+      "fee_atoms": 1000,
+      "effective_at": 500,
+      "source_position": 2
+    },
+    "cash": [
+      200,
+      10,
+      190
+    ]
+  },
+  {
+    "entry": {
+      "position": 3,
+      "journal_ref": "n-3",
+      "region": "GB",
+      "cohort": "Cedar",
+      "gross_atoms": 30000,
+      "fee_atoms": 1500,
+      "effective_at": 500,
+      "source_position": 3
+    },
+    "cash": [
+      300,
+      15,
+      285
+    ]
+  }
+]

@@ -4,6 +4,7 @@
 !tasks/protocol.py
 !tasks/s1/
 !tasks/s1/__init__.py
+!tasks/s1/english.py
 !tasks/s1/circuit.py
 !tasks/s1/relay.py
 !tasks/s1/engine.py

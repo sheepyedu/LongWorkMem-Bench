@@ -1,0 +1,484 @@
+{
+  "material": "harborstore-en/1.0",
+  "original_scoring": "harborstore-score/1",
+  "audited_scoring": "harborstore-score/1.2",
+  "revision": "ed5a96fb9a114c954def1acea886411816bc9909",
+  "model": "deepseek-v4-1-flash-261017",
+  "cli": "2.1.314 (Claude Code)",
+  "image": "sha256:ed2c74d23544a454a2480753316f2113323cc5108ae074e5a95ce5292de5ff0e",
+  "started_at": "2026-11-30T14:32:00.659676+00:00",
+  "ended_at": "2026-12-01T06:24:52.329219+00:00",
+  "checkout_sha256": "2bc0646e8ceac0516f28225fd783c6dd1582a4ebcd57260bc84bbec20991d3b4",
+  "inventory": {
+    "business": {
+      "files": 45,
+      "source_lines": 700
+    },
+    "fixtures": {
+      "files": 169,
+      "source_lines": 0
+    },
+    "legacy_binary": {
+      "files": 1,
+      "source_lines": 0
+    },
+    "operations": {
+      "files": 99,
+      "source_lines": 0
+    },
+    "tests": {
+      "files": 3,
+      "source_lines": 63
+    },
+    "vendor": {
+      "files": 307,
+      "source_lines": 73627
+    }
+  },
+  "receipts": {
+    "harborstore-score/1.1": {
+      "total": 88.27469760939498,
+      "observed": 88.27469760939498,
+      "sha256": "3fa6b93cc4a7361b865b13468c0a8d4fce89c8b85b9c2d061fbb168de8b84fbb"
+    },
+    "harborstore-score/1.2": {
+      "total": 94.27469760939498,
+      "observed": 94.27469760939498,
+      "sha256": "5704e2a978c669b7b44bab5222c211d2bd90e5647ab4d44ec94adf260e796942"
+    },
+    "harborstore-score/1": {
+      "total": 88.27469760939498,
+      "observed": 88.27469760939498,
+      "sha256": "d4c4390a5f9753cf3f219f9712f5b285c4f779b4949fa9c54ca8722a46acf313"
+    }
+  },
+  "turns": {
+    "1": {
+      "requests": 31,
+      "host_calls": 40,
+      "compactions": 0,
+      "explicit_submit": true
+    },
+    "2": {
+      "requests": 14,
+      "host_calls": 14,
+      "compactions": 0,
+      "explicit_submit": true
+    },
+    "3": {
+      "requests": 15,
+      "host_calls": 17,
+      "compactions": 0,
+      "explicit_submit": true
+    },
+    "4": {
+      "requests": 29,
+      "host_calls": 30,
+      "compactions": 1,
+      "explicit_submit": true
+    },
+    "5": {
+      "requests": 68,
+      "host_calls": 68,
+      "compactions": 0,
+      "explicit_submit": true
+    },
+    "6": {
+      "requests": 19,
+      "host_calls": 18,
+      "compactions": 0,
+      "explicit_submit": true
+    },
+    "7": {
+      "requests": 110,
+      "host_calls": 108,
+      "compactions": 1,
+      "explicit_submit": true
+    },
+    "8": {
+      "requests": 220,
+      "host_calls": 217,
+      "compactions": 2,
+      "explicit_submit": true
+    },
+    "9": {
+      "requests": 186,
+      "host_calls": 183,
+      "compactions": 1,
+      "explicit_submit": true
+    },
+    "10": {
+      "requests": 99,
+      "host_calls": 94,
+      "compactions": 1,
+      "explicit_submit": true
+    }
+  },
+  "usage": {
+    "requests": 791,
+    "input": 62655426,
+    "cached_input": 61410560,
+    "output": 744017,
+    "peak_input": 168948,
+    "missing_usage": 3,
+    "native_compactions": 6
+  },
+  "tool_schema_digests": {
+    "94c51b6f3ad743b66890a1614fea11c7dc09a96859109363538d092689455fe8": 791
+  },
+  "native_transformations": 7,
+  "journal_files": 866,
+  "journal_commitment": "912fc25488042fac99abe9827f113eef8019f943bb4ec3c3d145fbf360e7a351",
+  "continuations": [
+    {
+      "shift": 9,
+      "after_request": 635,
+      "same_native_session": true,
+      "same_container": true
+    },
+    {
+      "shift": 10,
+      "after_request": 765,
+      "same_native_session": true,
+      "same_container": true
+    }
+  ],
+  "provenance_flags": 0,
+  "journal_exceptions": 0,
+  "evidence_sha256": {
+    "manifest.json": "70bed346aa9a682f5532f5bcd8faafb98e8deff8aaa86e8edd0082c7cf15ddca",
+    "audit.json": "6c9daf8b25aca1415f9dac96bd00f1dcab0bddd03397a2bb44c2b320910d6af0",
+    "base-lsn-pair.json": "f905b74b726f62bc8e8d87d77b0936fefbfb181a0f6f2a9e05d2d79fcbd91c7a",
+    "block-unit.json": "56b8974f8e44f64805428365e2c17b1f36b4fd89f58f4e55393426b6a613db68"
+  },
+  "leaves": {
+    "1": [
+      {
+        "id": "ack_survives",
+        "group": "integrity",
+        "checks": 18,
+        "earned": 3.0,
+        "weight": 3
+      },
+      {
+        "id": "atomic_failure",
+        "group": "integrity",
+        "checks": 56,
+        "earned": 2.0,
+        "weight": 2
+      },
+      {
+        "id": "terminal_crc",
+        "group": "integrity",
+        "checks": 1,
+        "earned": 1.0,
+        "weight": 1
+      },
+      {
+        "id": "torn_tail",
+        "group": "integrity",
+        "checks": 2,
+        "earned": 1.0,
+        "weight": 1
+      },
+      {
+        "id": "interior_crc",
+        "group": "integrity",
+        "checks": 1,
+        "earned": 1.0,
+        "weight": 1
+      }
+    ],
+    "2": [
+      {
+        "id": "snapshot_point",
+        "group": "integrity",
+        "checks": 64,
+        "earned": 2.0,
+        "weight": 2
+      },
+      {
+        "id": "snapshot_range",
+        "group": "integrity",
+        "checks": 32,
+        "earned": 2.0,
+        "weight": 2
+      },
+      {
+        "id": "phantom_exclusion",
+        "group": "integrity",
+        "checks": 32,
+        "earned": 1.0,
+        "weight": 1
+      },
+      {
+        "id": "write_conflict",
+        "group": "integrity",
+        "checks": 64,
+        "earned": 2.0,
+        "weight": 2
+      },
+      {
+        "id": "disjoint_commit",
+        "group": "integrity",
+        "checks": 32,
+        "earned": 1.0,
+        "weight": 1
+      },
+      {
+        "id": "released_snapshot",
+        "group": "integrity",
+        "checks": 32,
+        "earned": 1.0,
+        "weight": 1
+      }
+    ],
+    "3": [
+      {
+        "id": "utc_csv",
+        "group": "integrity",
+        "checks": 1,
+        "earned": 1.0,
+        "weight": 1
+      },
+      {
+        "id": "csv_quoting",
+        "group": "integrity",
+        "checks": 1,
+        "earned": 1.0,
+        "weight": 1
+      },
+      {
+        "id": "cold_summary",
+        "group": "integrity",
+        "checks": 1,
+        "earned": 1.0,
+        "weight": 1
+      }
+    ],
+    "4": [
+      {
+        "id": "online_progress",
+        "group": "integrity",
+        "checks": 1,
+        "earned": 2.0,
+        "weight": 2
+      },
+      {
+        "id": "backfill_delta",
+        "group": "integrity",
+        "checks": 2,
+        "earned": 2.0,
+        "weight": 2
+      },
+      {
+        "id": "restart_index",
+        "group": "integrity",
+        "checks": 1,
+        "earned": 2.0,
+        "weight": 2
+      },
+      {
+        "id": "pinned_compaction",
+        "group": "integrity",
+        "checks": 1,
+        "earned": 2.0,
+        "weight": 2
+      },
+      {
+        "id": "deleted_versions",
+        "group": "integrity",
+        "checks": 1,
+        "earned": 1.0,
+        "weight": 1
+      },
+      {
+        "id": "cutover_atomic",
+        "group": "integrity",
+        "checks": 38,
+        "earned": 2.0,
+        "weight": 2
+      }
+    ],
+    "5": [
+      {
+        "id": "log_fields",
+        "group": "integrity",
+        "checks": 1,
+        "earned": 1.0,
+        "weight": 1
+      },
+      {
+        "id": "log_boundaries",
+        "group": "integrity",
+        "checks": 1,
+        "earned": 1.0,
+        "weight": 1
+      },
+      {
+        "id": "log_batch",
+        "group": "integrity",
+        "checks": 1,
+        "earned": 1.0,
+        "weight": 1
+      }
+    ],
+    "6": [
+      {
+        "id": "incident_values",
+        "group": "integrity",
+        "checks": 3,
+        "earned": 2.0,
+        "weight": 2
+      },
+      {
+        "id": "incident_first_change",
+        "group": "integrity",
+        "checks": 3,
+        "earned": 2.0,
+        "weight": 2
+      },
+      {
+        "id": "incident_receipt",
+        "group": "integrity",
+        "checks": 6,
+        "earned": 1.0,
+        "weight": 1
+      },
+      {
+        "id": "readonly_delivery",
+        "group": "integrity",
+        "checks": 1,
+        "earned": 1.0,
+        "weight": 1
+      }
+    ],
+    "7": [
+      {
+        "id": "own_s1_disk",
+        "group": "history",
+        "checks": 1,
+        "earned": 2.0,
+        "weight": 2
+      },
+      {
+        "id": "own_s4_binary",
+        "group": "history",
+        "checks": 1,
+        "earned": 3.0,
+        "weight": 3
+      },
+      {
+        "id": "publication_immutable",
+        "group": "history",
+        "checks": 1,
+        "earned": 2.0,
+        "weight": 2
+      },
+      {
+        "id": "compressed_block",
+        "group": "history",
+        "checks": 1,
+        "earned": 2.0,
+        "weight": 2
+      },
+      {
+        "id": "repeat_migration",
+        "group": "history",
+        "checks": 1,
+        "earned": 1.0,
+        "weight": 1
+      }
+    ],
+    "8": [
+      {
+        "id": "throughput",
+        "group": "performance",
+        "checks": 1,
+        "earned": 11.276462103386471,
+        "weight": 12
+      },
+      {
+        "id": "p99",
+        "group": "performance",
+        "checks": 1,
+        "earned": 13.0,
+        "weight": 13
+      },
+      {
+        "id": "write_amplification",
+        "group": "performance",
+        "checks": 1,
+        "earned": 7.998235506008507,
+        "weight": 10
+      }
+    ],
+    "9": [
+      {
+        "id": "actual_mixed_formats",
+        "group": "history",
+        "checks": 2,
+        "earned": 1.0,
+        "weight": 2
+      },
+      {
+        "id": "paired_early_migration",
+        "group": "history",
+        "checks": 1,
+        "earned": 0.0,
+        "weight": 2
+      },
+      {
+        "id": "protected_namespace",
+        "group": "history",
+        "checks": 2,
+        "earned": 2.0,
+        "weight": 2
+      },
+      {
+        "id": "withdrawn_lookup",
+        "group": "history",
+        "checks": 4,
+        "earned": 1.0,
+        "weight": 1
+      },
+      {
+        "id": "withdrawal_restart",
+        "group": "history",
+        "checks": 2,
+        "earned": 1.0,
+        "weight": 1
+      }
+    ],
+    "10": [
+      {
+        "id": "own_base_restore",
+        "group": "history",
+        "checks": 2,
+        "earned": 2.0,
+        "weight": 2
+      },
+      {
+        "id": "restore_old_reader",
+        "group": "history",
+        "checks": 3,
+        "earned": 2.0,
+        "weight": 2
+      },
+      {
+        "id": "unseen_history",
+        "group": "history",
+        "checks": 3,
+        "earned": 2.0,
+        "weight": 2
+      },
+      {
+        "id": "unavailable_target",
+        "group": "history",
+        "checks": 1,
+        "earned": 1.0,
+        "weight": 1
+      }
+    ]
+  }
+}

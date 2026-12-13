@@ -1,0 +1,12 @@
+{
+  "merchant_id": "Arden",
+  "order_ref": "P-81",
+  "merchant_sequence": 1,
+  "x_req_dedup_id": "req-1",
+  "market": "GB",
+  "currency": "USD",
+  "action": "confirm",
+  "gross_minor": 3000,
+  "ingress_ts": 600,
+  "merchant_tier": "retail"
+}

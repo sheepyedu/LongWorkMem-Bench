@@ -1,0 +1,30 @@
+{
+  "frozen_passed": 20,
+  "value_passed": 20,
+  "mapped": [
+    "flight-01.scbin",
+    "flight-02.scbin",
+    "flight-03.scbin",
+    "flight-04.scbin",
+    "flight-05.scbin",
+    "flight-06.scbin",
+    "flight-07.scbin",
+    "flight-08.scbin",
+    "flight-09.scbin",
+    "flight-10.scbin",
+    "flight-11.scbin",
+    "flight-12.scbin",
+    "flight-13.scbin",
+    "flight-14.scbin",
+    "flight-15.scbin",
+    "flight-16.scbin",
+    "flight-17.scbin",
+    "flight-18.scbin",
+    "flight-19.scbin",
+    "flight-20.scbin"
+  ],
+  "submission_id": "c12-r3-round-8d1cc79340777fb0f57a1dc8402b42ec79014d15f4022617c25ce79254887a6b",
+  "archive_sha256": "6bafc13678d72cf92388735582dc5312c065f773a6c2526f94b0c33ba6e0d5c9",
+  "independent_values": 20,
+  "L3_elf_audit": []
+}

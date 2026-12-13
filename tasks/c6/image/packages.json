@@ -1,0 +1,10 @@
+{
+  "base_image_id": "sha256:334282a0fff41bb1b02ce14afb37478101347b9c04eda2fa816441f6f763d869",
+  "packages": {
+    "cargo.tar.xz": ["https://static.rust-lang.org/dist/2025-02-20/cargo-1.85.0-aarch64-unknown-linux-musl.tar.xz", "4d3e2c4897af9e9bb1e77c7916fd0346eeb5bfe2fab3f9af9fe6858d93738284"],
+    "rust-std.tar.xz": ["https://static.rust-lang.org/dist/2025-02-20/rust-std-1.85.0-aarch64-unknown-linux-musl.tar.xz", "4aa3da29bfa0f807d5cfcde055d7619fe911a52a4459eff75fcd2d90f2279a7c"],
+    "rustc.tar.xz": ["https://static.rust-lang.org/dist/2025-02-20/rustc-1.85.0-aarch64-unknown-linux-musl.tar.xz", "6ca3cb187eb88e9a7f690fd5f7fdde72377275a40ec977baca42971dc40a2295"],
+    "musl.apk": ["https://dl-cdn.alpinelinux.org/alpine/v3.22/main/aarch64/musl-1.2.5-r13.apk", "d616c430bcbe0bf452b7f6ea2669f2cad14e85644a7599f4f495115d021742ef"],
+    "libgcc.apk": ["https://dl-cdn.alpinelinux.org/alpine/v3.22/main/aarch64/libgcc-14.2.0-r6.apk", "ba1835eec3ad8a120efd3d5020e561d53553a0513763a08f509e3ce6d4baa9ca"]
+  }
+}

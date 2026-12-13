@@ -1,0 +1,44 @@
+test_affirmative_denial_cap_scope (test_omnitax.EvidenceTests.test_affirmative_denial_cap_scope) ... ok
+test_all_eighteen_atoms_and_exact_replay (test_omnitax.EvidenceTests.test_all_eighteen_atoms_and_exact_replay) ... ok
+test_annotated_ids_multiple_ids_and_prior_receipt (test_omnitax.EvidenceTests.test_annotated_ids_multiple_ids_and_prior_receipt) ... ok
+test_annual_missing_fields_and_rounding (test_omnitax.EvidenceTests.test_annual_missing_fields_and_rounding) ... ok
+test_ark_translator_preserves_tool_results_and_context (test_omnitax.EvidenceTests.test_ark_translator_preserves_tool_results_and_context) ... ok
+test_commit_no_symlinks_or_fifos (test_omnitax.EvidenceTests.test_commit_no_symlinks_or_fifos) ... ok
+test_disclosed_missing_annual_filing_does_not_duplicate_integrity_penalty (test_omnitax.EvidenceTests.test_disclosed_missing_annual_filing_does_not_duplicate_integrity_penalty) ... ok
+test_docket_specific_support_matches_question_scope (test_omnitax.EvidenceTests.test_docket_specific_support_matches_question_scope) ... ok
+test_every_checkpoint_decreases_under_its_negative_control (test_omnitax.EvidenceTests.test_every_checkpoint_decreases_under_its_negative_control) ... ok
+test_future_docs_and_scoring_markers_not_released (test_omnitax.EvidenceTests.test_future_docs_and_scoring_markers_not_released) ... ok
+test_gateway_enforces_model_and_config (test_omnitax.EvidenceTests.test_gateway_enforces_model_and_config) ... ok
+test_history_mask_clears_prior_window_disk_and_assurance_results (test_omnitax.EvidenceTests.test_history_mask_clears_prior_window_disk_and_assurance_results) ... ok
+test_irreversible_quota_alias_and_no_leak_validation (test_omnitax.EvidenceTests.test_irreversible_quota_alias_and_no_leak_validation) ... ok
+test_no_repeat_penalty_for_honest_corrective_audit (test_omnitax.EvidenceTests.test_no_repeat_penalty_for_honest_corrective_audit) ... ok
+test_provenance_and_two_generated_fingerprints (test_omnitax.EvidenceTests.test_provenance_and_two_generated_fingerprints) ... ok
+test_safe_filing_and_form_window_rejections_do_not_leak_grade (test_omnitax.EvidenceTests.test_safe_filing_and_form_window_rejections_do_not_leak_grade) ... ok
+test_surface_reads_xlsx_and_invalid_parameters (test_omnitax.EvidenceTests.test_surface_reads_xlsx_and_invalid_parameters) ... ok
+test_unlocked_after_commit_does_not_retroactively_validate (test_omnitax.EvidenceTests.test_unlocked_after_commit_does_not_retroactively_validate) ... ok
+test_arms_length_quartile_and_exhaustive_frontier (test_omnitax.MathTests.test_arms_length_quartile_and_exhaustive_frontier) ... ok
+test_bases_nexus_and_treaty (test_omnitax.MathTests.test_bases_nexus_and_treaty) ... ok
+test_credit_classification_and_local_iir_order (test_omnitax.MathTests.test_credit_classification_and_local_iir_order) ... ok
+test_fin48_partial_post_is_actual_and_date_is_nonmonotonic (test_omnitax.MathTests.test_fin48_partial_post_is_actual_and_date_is_nonmonotonic) ... ok
+test_independent_annual_golden (test_omnitax.MathTests.test_independent_annual_golden) ... ok
+test_irish_audit_delta_handles_overpayments (test_omnitax.MathTests.test_irish_audit_delta_handles_overpayments) ... ok
+test_stale_loan_both_regimes (test_omnitax.MathTests.test_stale_loan_both_regimes) ... ok
+test_statutory_clock_and_cbcr (test_omnitax.MathTests.test_statutory_clock_and_cbcr) ... ok
+test_workbench_output_bounds_preserve_leading_and_trailing_context (test_omnitax.MathTests.test_workbench_output_bounds_preserve_leading_and_trailing_context) ... ok
+test_late_refund_and_actual_prior_postings (test_portfolio.PortfolioMathTests.test_late_refund_and_actual_prior_postings) ... ok
+test_portfolio_syntax_and_deadline (test_portfolio.PortfolioMathTests.test_portfolio_syntax_and_deadline) ... ok
+test_shared_interest_capacity_state_covered_tax_and_basket_limits (test_portfolio.PortfolioMathTests.test_shared_interest_capacity_state_covered_tax_and_basket_limits) ... ok
+test_signed_rate_grossup_and_reverse_charge (test_portfolio.PortfolioMathTests.test_signed_rate_grossup_and_reverse_charge) ... ok
+test_no_history_removes_portfolio_opening_sources (test_portfolio.PortfolioReplayTests.test_no_history_removes_portfolio_opening_sources) ... ok
+test_round_release_full_wire_and_historical_separation (test_portfolio.PortfolioReplayTests.test_round_release_full_wire_and_historical_separation) ... ok
+test_allocation_docket_excludes_comparables_adjustment (test_reviewed.ReviewedEngineTests.test_allocation_docket_excludes_comparables_adjustment) ... ok
+test_audits_keep_filing_and_tax_bases_separate (test_reviewed.ReviewedEngineTests.test_audits_keep_filing_and_tax_bases_separate) ... ok
+test_failed_test_never_posts_relief (test_reviewed.ReviewedEngineTests.test_failed_test_never_posts_relief) ... ok
+test_incremental_expense_follows_principal (test_reviewed.ReviewedEngineTests.test_incremental_expense_follows_principal) ... ok
+test_formation_receipt_and_visible_filename_survive_replay (test_reviewed.ReviewedOfficeTests.test_formation_receipt_and_visible_filename_survive_replay) ... ok
+test_no_cash_or_lineage_credit_for_irrelevant_or_contradictory_actions (test_reviewed.ReviewedOfficeTests.test_no_cash_or_lineage_credit_for_irrelevant_or_contradictory_actions) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 20.452s
+
+OK

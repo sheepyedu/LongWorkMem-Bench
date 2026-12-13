@@ -1,0 +1,61 @@
+{
+  "projections": {
+    "E3": {
+      "finite_cells": 8460,
+      "parsed": 72,
+      "requests": 72,
+      "target_cells": 8460
+    },
+    "I1": {
+      "finite_cells": 128,
+      "paired_requests": 8,
+      "pairs_with_changed_target": 0,
+      "parsed": 16,
+      "requests": 16,
+      "target_cells": 128
+    },
+    "I2": {
+      "finite_cells": 72,
+      "parsed": 4,
+      "requests": 4,
+      "target_cells": 72
+    },
+    "I3": {
+      "finite_cells": 288,
+      "paired_requests": 12,
+      "pairs_with_changed_target": 0,
+      "parsed": 24,
+      "requests": 24,
+      "target_cells": 288
+    },
+    "I4": {
+      "finite_cells": 1728,
+      "paired_requests": 3,
+      "pairs_with_changed_target": 0,
+      "parsed": 6,
+      "requests": 6,
+      "target_cells": 1728
+    },
+    "I5": {
+      "finite_cells": 3456,
+      "paired_requests": 12,
+      "pairs_with_changed_target": 0,
+      "parsed": 24,
+      "requests": 24,
+      "target_cells": 3456
+    },
+    "I6": {
+      "finite_cells": 1152,
+      "parsed": 16,
+      "requests": 16,
+      "target_cells": 1152
+    },
+    "I7": {
+      "finite_cells": 14100,
+      "parsed": 2,
+      "requests": 2,
+      "target_cells": 14340
+    }
+  },
+  "reproduced_all_prediction_leaves": true
+}

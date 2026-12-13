@@ -1,0 +1,14 @@
+{
+  "task": "d1",
+  "title": "赛博黑猫 · 夜展巡检员",
+  "english_title": "A cybernetic black cat for a night exhibition",
+  "profile": {
+    "breed": "tuxedo",
+    "style": "cyber",
+    "pose": "sit",
+    "depth": 3
+  },
+  "focus": "cyber",
+  "commission": "Design a dark, seated cybernetic cat for a night exhibit. The cat remains readable in standard lighting with metal plates and a clearly emissive detail.",
+  "lock": "Keep at least one body plate at Metallic 0.85 or higher and an eye or body material at Emission Strength 0.30 or higher. Preserve both in the final asset."
+}

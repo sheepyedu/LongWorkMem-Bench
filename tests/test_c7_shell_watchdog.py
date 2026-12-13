@@ -1,3 +1,6 @@
+from contextlib import redirect_stdout
+from io import StringIO
+import json
 from importlib.util import module_from_spec, spec_from_file_location
 import os
 from pathlib import Path
@@ -32,6 +35,44 @@ class ShellWatchdogTest(unittest.TestCase):
              "setpriv", "--no-new-privs", "sh", "-c", "printf ok"],
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         )
+
+    def test_timeout_validation(self):
+        for value in ("", "-1", "2.5", " 3", "９", "2147484"):
+            with self.subTest(value=value), patch.dict(os.environ, {live.SHELL_TIMEOUT_ENV: value}):
+                with self.assertRaisesRegex(ValueError, live.SHELL_TIMEOUT_ENV):
+                    live._shell_timeout_seconds()
+        for value in (0, 1, 1800, 2640):
+            with self.subTest(value=value), patch.dict(os.environ, {live.SHELL_TIMEOUT_ENV: str(value)}):
+                self.assertEqual(live._shell_timeout_seconds(), value)
+
+    def test_timeout_is_an_mcp_receipt_and_next_command_still_runs(self):
+        calls = [{"id": 1, "method": "tools/list"}]
+        for command in ("sleep 60", "echo ok"):
+            calls.append({"id": len(calls) + 1, "method": "tools/call", "params": {
+                "name": "shell", "arguments": {"command": command}}})
+        stdin = StringIO("".join(json.dumps(call) + "\n" for call in calls))
+        stdout = StringIO()
+        results = [subprocess.CompletedProcess([], 124, b"partial"), subprocess.CompletedProcess([], 0, b"ok")]
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch.dict(os.environ, {live.SHELL_TIMEOUT_ENV: "1"}),
+            patch("sys.stdin", stdin),
+            patch.object(live.subprocess, "run", side_effect=results) as run,
+            redirect_stdout(stdout),
+        ):
+            folder = Path(tmp)
+            (folder/"trace").mkdir()
+            live.serve(folder, "1", "fixture")
+            log = (folder/"trace/tools-1.jsonl").read_text().splitlines()
+        replies = [json.loads(line)["result"] for line in stdout.getvalue().splitlines()]
+        self.assertIn("time out after 1", replies[0]["tools"][0]["description"])
+        self.assertEqual([json.loads(r["content"][0]["text"]) for r in replies[1:]],
+                         [{"exit_code": 124, "output": "partial"}, {"exit_code": 0, "output": "ok"}])
+        self.assertEqual([json.loads(row)["exit"] for row in log], [124, 0])
+        for call in run.call_args_list:
+            command = call.args[0]
+            self.assertIn("fixture", command)
+            self.assertEqual(command[-3:-1], [live.SHELL_WATCHDOG, "1"])
 
     def test_enabled_command_keeps_output_nonzero_status_and_workspace(self):
         with tempfile.TemporaryDirectory() as tmp:

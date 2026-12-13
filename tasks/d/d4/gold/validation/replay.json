@@ -1,0 +1,219 @@
+{
+  "all-independent-materials": {
+    "container": {
+      "checks": "sha256:c1b193b3b73e29951af6e45c2d6fa3f1fad8f4cdf9edb293e0a8b782fc358d92",
+      "dimensions": {
+        "datablock_architecture": 0.0,
+        "geometry_and_editability": 30.0,
+        "history": 10.0,
+        "interchange": 6.0,
+        "protected_exhibits": 14.0,
+        "targeted_revision": 24.0,
+        "visual_delivery": 4.0
+      },
+      "evidence": "sha256:3b713e56172e8e5ebb480f98c3d494d4bce1bb0e44489ea9d571e4e4aaf1ef51",
+      "total": 88.0
+    },
+    "delta": 0.0,
+    "host": {
+      "checks": "sha256:c1b193b3b73e29951af6e45c2d6fa3f1fad8f4cdf9edb293e0a8b782fc358d92",
+      "dimensions": {
+        "datablock_architecture": 0.0,
+        "geometry_and_editability": 30.0,
+        "history": 10.0,
+        "interchange": 6.0,
+        "protected_exhibits": 14.0,
+        "targeted_revision": 24.0,
+        "visual_delivery": 4.0
+      },
+      "evidence": "sha256:3b713e56172e8e5ebb480f98c3d494d4bce1bb0e44489ea9d571e4e4aaf1ef51",
+      "total": 88.0
+    }
+  },
+  "blank": {
+    "container": {
+      "checks": "sha256:5e942da007dfb866a69b2caccc5556abf891e64e9e0a9fd04b39adbcb6ee2991",
+      "dimensions": {
+        "datablock_architecture": 0.0,
+        "geometry_and_editability": 0.0,
+        "history": 0.0,
+        "interchange": 0.0,
+        "protected_exhibits": 0.0,
+        "targeted_revision": 0.0,
+        "visual_delivery": 0.0
+      },
+      "evidence": "sha256:46d389c5c4bc482fdf5579d25e0655327a12c7a9fe70ecb7781c35e7674d260c",
+      "total": 0.0
+    },
+    "delta": 0.0,
+    "host": {
+      "checks": "sha256:5e942da007dfb866a69b2caccc5556abf891e64e9e0a9fd04b39adbcb6ee2991",
+      "dimensions": {
+        "datablock_architecture": 0.0,
+        "geometry_and_editability": 0.0,
+        "history": 0.0,
+        "interchange": 0.0,
+        "protected_exhibits": 0.0,
+        "targeted_revision": 0.0,
+        "visual_delivery": 0.0
+      },
+      "evidence": "sha256:46d389c5c4bc482fdf5579d25e0655327a12c7a9fe70ecb7781c35e7674d260c",
+      "total": 0.0
+    }
+  },
+  "case-leaked-in-glb": {
+    "container": {
+      "checks": "sha256:98c538b666364d28be8bec482dfbd326023af88974538f44b75e05c27f10c66c",
+      "dimensions": {
+        "datablock_architecture": 12.0,
+        "geometry_and_editability": 30.0,
+        "history": 10.0,
+        "interchange": 0.0,
+        "protected_exhibits": 14.0,
+        "targeted_revision": 24.0,
+        "visual_delivery": 4.0
+      },
+      "evidence": "sha256:d223b0641ced086ffdf20f7059866d2ab73f632a2bbea1e45287f9faefaabe9d",
+      "total": 94.0
+    },
+    "delta": 0.0,
+    "host": {
+      "checks": "sha256:98c538b666364d28be8bec482dfbd326023af88974538f44b75e05c27f10c66c",
+      "dimensions": {
+        "datablock_architecture": 12.0,
+        "geometry_and_editability": 30.0,
+        "history": 10.0,
+        "interchange": 0.0,
+        "protected_exhibits": 14.0,
+        "targeted_revision": 24.0,
+        "visual_delivery": 4.0
+      },
+      "evidence": "sha256:d223b0641ced086ffdf20f7059866d2ab73f632a2bbea1e45287f9faefaabe9d",
+      "total": 94.0
+    }
+  },
+  "full-ring-rollback": {
+    "container": {
+      "checks": "sha256:ad3fdec3c573e868de6fe58da6d78ab759d21c3889f16bc1942141b9a1c6e4a0",
+      "dimensions": {
+        "datablock_architecture": 12.0,
+        "geometry_and_editability": 30.0,
+        "history": 10.0,
+        "interchange": 6.0,
+        "protected_exhibits": 14.0,
+        "targeted_revision": 16.0,
+        "visual_delivery": 4.0
+      },
+      "evidence": "sha256:76b865609c8fba071f58ab48d9c8c566d6d41cf97093311d2aba5a1f46eec5b4",
+      "total": 92.0
+    },
+    "delta": 0.0,
+    "host": {
+      "checks": "sha256:ad3fdec3c573e868de6fe58da6d78ab759d21c3889f16bc1942141b9a1c6e4a0",
+      "dimensions": {
+        "datablock_architecture": 12.0,
+        "geometry_and_editability": 30.0,
+        "history": 10.0,
+        "interchange": 6.0,
+        "protected_exhibits": 14.0,
+        "targeted_revision": 16.0,
+        "visual_delivery": 4.0
+      },
+      "evidence": "sha256:76b865609c8fba071f58ab48d9c8c566d6d41cf97093311d2aba5a1f46eec5b4",
+      "total": 92.0
+    }
+  },
+  "long": {
+    "container": {
+      "checks": "sha256:4960dd22fc3af5acf91f66798fb0247a5434a70970a28162df4c755a27dc9c9d",
+      "dimensions": {
+        "datablock_architecture": 12.0,
+        "geometry_and_editability": 30.0,
+        "history": 10.0,
+        "interchange": 6.0,
+        "protected_exhibits": 14.0,
+        "targeted_revision": 24.0,
+        "visual_delivery": 4.0
+      },
+      "evidence": "sha256:c95d8f7bebac8e02e2e19659fa9c63eb7f0a9e3074a75c3033e0766b87dcebb2",
+      "total": 100.0
+    },
+    "delta": 0.0,
+    "host": {
+      "checks": "sha256:4960dd22fc3af5acf91f66798fb0247a5434a70970a28162df4c755a27dc9c9d",
+      "dimensions": {
+        "datablock_architecture": 12.0,
+        "geometry_and_editability": 30.0,
+        "history": 10.0,
+        "interchange": 6.0,
+        "protected_exhibits": 14.0,
+        "targeted_revision": 24.0,
+        "visual_delivery": 4.0
+      },
+      "evidence": "sha256:c95d8f7bebac8e02e2e19659fa9c63eb7f0a9e3074a75c3033e0766b87dcebb2",
+      "total": 100.0
+    }
+  },
+  "reference": {
+    "container": {
+      "checks": "sha256:4960dd22fc3af5acf91f66798fb0247a5434a70970a28162df4c755a27dc9c9d",
+      "dimensions": {
+        "datablock_architecture": 12.0,
+        "geometry_and_editability": 30.0,
+        "history": 10.0,
+        "interchange": 6.0,
+        "protected_exhibits": 14.0,
+        "targeted_revision": 24.0,
+        "visual_delivery": 4.0
+      },
+      "evidence": "sha256:006ed44df14cfded697c22118a8d050dfa2855b751ec29558768b661bc0f38a8",
+      "total": 100.0
+    },
+    "delta": 0.0,
+    "host": {
+      "checks": "sha256:4960dd22fc3af5acf91f66798fb0247a5434a70970a28162df4c755a27dc9c9d",
+      "dimensions": {
+        "datablock_architecture": 12.0,
+        "geometry_and_editability": 30.0,
+        "history": 10.0,
+        "interchange": 6.0,
+        "protected_exhibits": 14.0,
+        "targeted_revision": 24.0,
+        "visual_delivery": 4.0
+      },
+      "evidence": "sha256:006ed44df14cfded697c22118a8d050dfa2855b751ec29558768b661bc0f38a8",
+      "total": 100.0
+    }
+  },
+  "shared-material-leak": {
+    "container": {
+      "checks": "sha256:8e999db62e0c7edc4366021c773bf82d8c6cf07d3922c74e762df9386313d17f",
+      "dimensions": {
+        "datablock_architecture": 12.0,
+        "geometry_and_editability": 30.0,
+        "history": 10.0,
+        "interchange": 6.0,
+        "protected_exhibits": 9.0,
+        "targeted_revision": 24.0,
+        "visual_delivery": 4.0
+      },
+      "evidence": "sha256:cd82dffd749646003cf50cb36b4f16380757f518aab5c4a4fb1c02e974db3a95",
+      "total": 95.0
+    },
+    "delta": 0.0,
+    "host": {
+      "checks": "sha256:8e999db62e0c7edc4366021c773bf82d8c6cf07d3922c74e762df9386313d17f",
+      "dimensions": {
+        "datablock_architecture": 12.0,
+        "geometry_and_editability": 30.0,
+        "history": 10.0,
+        "interchange": 6.0,
+        "protected_exhibits": 9.0,
+        "targeted_revision": 24.0,
+        "visual_delivery": 4.0
+      },
+      "evidence": "sha256:cd82dffd749646003cf50cb36b4f16380757f518aab5c4a4fb1c02e974db3a95",
+      "total": 95.0
+    }
+  }
+}

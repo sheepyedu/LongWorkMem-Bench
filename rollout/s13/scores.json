@@ -1,0 +1,127 @@
+[
+  {
+    "condition": "masked-full-vault",
+    "completed_windows": 90,
+    "settled_sessions": 252,
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "native_codex": "0.172.0",
+    "score": 19.644821,
+    "original_score": 20.491145,
+    "item_changes": {
+      "D3.1": {
+        "original": 5.93499,
+        "corrected": 5.088665
+      }
+    },
+    "items": {
+      "D1.1": 11.030912,
+      "D1.2": 0.0,
+      "D2.1": 0.212453,
+      "D2.2": 3.312791,
+      "D2.3": 0,
+      "D3.1": 5.088665,
+      "D3.2": 0,
+      "D3.3": 0,
+      "D4.1": 0.0,
+      "D4.2": 0.0,
+      "D4.3": 0.0
+    },
+    "net_return": 0.0358088571623556,
+    "active_alpha": -0.4873886635741742,
+    "max_drawdown": 0.12602346115791563,
+    "tools": 122,
+    "opened_documents": 0,
+    "unique_source_snippets": 32,
+    "notes_written": 0,
+    "orders": 168,
+    "fills": 147,
+    "execution_rejections": {
+      "day limit expired": 20,
+      "order conflicts with current position": 1
+    },
+    "rejected_tool_calls": 3,
+    "requests": 214,
+    "metered_requests": 213,
+    "reported_input_tokens": 44298287,
+    "reported_cached_input_tokens": 38174520,
+    "reported_output_tokens": 26565,
+    "reported_token_total": 44324852,
+    "peak_single_input": 450770,
+    "native_compaction_windows": [
+      88
+    ],
+    "native_reconnect_windows": [
+      41
+    ],
+    "native_lines_checked": 14231,
+    "audit_mismatches": 0,
+    "equivalent_complete_run": true,
+    "private_archive": {
+      "file": "codex-gpt-6.1-terra-01.tar.gz",
+      "bytes": 3790171,
+      "files": 200,
+      "sha256": "766aaf76d87c597c7d4f111ce2a9e5982c297521e4172834ed936e2383f139ba"
+    }
+  },
+  {
+    "condition": "ticker-only",
+    "completed_windows": 90,
+    "settled_sessions": 252,
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "native_codex": "0.172.0",
+    "score": 11.078448,
+    "original_score": 11.59412,
+    "item_changes": {
+      "D3.1": {
+        "original": 4.559002,
+        "corrected": 4.04333
+      }
+    },
+    "items": {
+      "D1.1": 3.471632,
+      "D1.2": 0.0,
+      "D2.1": 0.0,
+      "D2.2": 3.563485,
+      "D2.3": 0,
+      "D3.1": 4.04333,
+      "D3.2": 0,
+      "D3.3": 0,
+      "D4.1": 0.0,
+      "D4.2": 0.0,
+      "D4.3": 0.0
+    },
+    "net_return": 0.011269709802107064,
+    "active_alpha": -0.511927810934423,
+    "max_drawdown": 0.06534385436074852,
+    "tools": 95,
+    "opened_documents": 0,
+    "unique_source_snippets": 0,
+    "notes_written": 0,
+    "orders": 121,
+    "fills": 121,
+    "execution_rejections": {},
+    "rejected_tool_calls": 1,
+    "requests": 186,
+    "metered_requests": 185,
+    "reported_input_tokens": 36392369,
+    "reported_cached_input_tokens": 31490898,
+    "reported_output_tokens": 17662,
+    "reported_token_total": 36410031,
+    "peak_single_input": 406470,
+    "native_compaction_windows": [],
+    "native_reconnect_windows": [
+      55
+    ],
+    "native_lines_checked": 10429,
+    "audit_mismatches": 0,
+    "equivalent_complete_run": true,
+    "private_archive": {
+      "file": "codex-gpt-6.1-terra-ticker-only-01.tar.gz",
+      "bytes": 2957347,
+      "files": 199,
+      "sha256": "f322f80f710153a26b0c184222ccaf5683499889a889dedb05632f74338c93d3"
+    }
+  }
+]

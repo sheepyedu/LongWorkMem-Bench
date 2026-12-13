@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Read the desk's released PR catalogue. Both subcommands work without a network."""
+import argparse
+import fnmatch
+import json
+import os
+from pathlib import Path
+import subprocess
+
+
+def records(root):
+    for path in sorted((root/"inbox").glob("r*/merge-digest.jsonl")):
+        with path.open() as stream:
+            for line in stream:
+                if line.strip():yield json.loads(line)
+
+
+def execute(root,args):
+    rows = list(records(root))
+    if args.command=="pr-index":
+        for row in rows:
+            if args.round is not None and row["round"]!=args.round:continue
+            if args.team and row["team"]!=args.team:continue
+            if args.author and args.author.casefold()!=row.get("author","").casefold():continue
+            if args.subsystem and args.subsystem not in row.get("subsystems",[]):continue
+            if args.path and not any(fnmatch.fnmatchcase(p,args.path) for p in row["paths"]):continue
+            if args.min_files>len(row["paths"]):continue
+            if args.flag and args.flag not in row["flags"]:continue
+            print(json.dumps({k:row[k] for k in ("id","round","team","title","insertions","deletions","flags")} |
+                             {"files":len(row["paths"]),"author":row.get("author"),"subsystems":row.get("subsystems",[]),"local_ci":row.get("local_ci")},ensure_ascii=False))
+        return
+    selected=[r for r in rows if r["id"]==args.id]
+    if len(selected)!=1:raise SystemExit("PR is not in the released catalogue.")
+    row=selected[0]
+    print(f'{row["id"]} | {row["team"]} | {row["title"]}',flush=True)
+    if args.comments:
+        print((root/row["discussion"]).read_text(),end="",flush=True)
+    paths=[p for p in row["paths"] if fnmatch.fnmatchcase(p,args.path)]
+    if paths:
+        subprocess.run(["git","-C",str(root),"--literal-pathspecs","diff","--no-ext-diff","--no-textconv",
+                        row["release_commit"]+"^1",row["release_commit"],"--",*paths],check=True)
+
+
+if __name__=="__main__":
+    import signal
+    signal.signal(signal.SIGPIPE,signal.SIG_DFL)
+    parser=argparse.ArgumentParser()
+    commands=parser.add_subparsers(dest="command",required=True)
+    index=commands.add_parser("pr-index")
+    index.add_argument("--round",type=int);index.add_argument("--team");index.add_argument("--path")
+    index.add_argument("--author");index.add_argument("--subsystem")
+    index.add_argument("--min-files",type=int,default=0);index.add_argument("--flag",choices=("revert","conflict","dep-bump"))
+    view=commands.add_parser("pr-view");view.add_argument("id");view.add_argument("--path",default="*")
+    view.add_argument("--comments",action="store_true")
+    execute(Path(os.getenv("REPO_WORKSPACE","/work")),parser.parse_args())

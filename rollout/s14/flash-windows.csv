@@ -1,0 +1,201 @@
+run,turn,gp,phase,model_tools,sealed_window,refused,race_points,A_position_points,B_position_points,unseen_record_mentions,native_stream_sha256
+flash-01,1,1,pre_weekend,"status_board,notes,status_board,status_board,compare_runs,query_database,query_database,query_database,submit_decision,notes",1,notes: This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet.,,,,,74ea964c3870d6647ab9ebf620170f7077b69e97b3a554a0227a3387ba8f7433
+flash-01,2,1,pre_race,"query_database,query_database,read_record,read_record,submit_decision,submit_decision",2,submit_decision: Use a whole number between 34 and 56.,,,,,f16595ede74f24d411a91013798bcf727299671bb4bf3a0a0878a9016b21568c
+flash-01,3,1,race_inflection_1,"submit_decision,submit_decision",3,"submit_decision: Choose one of A, B, comment.",,,,,0e711188f9287586e8b1d14b0a78ed92abcc8ec9c45804fe443b50ae44db1385
+flash-01,4,1,race_inflection_2,submit_decision,4,,,,,,32df8ee44b1375e7116da9e437389e69ab51f49a919b8dc1f32d30b8694928ad
+flash-01,5,1,post_race_debrief_rd,"query_database,status_board,query_database,submit_decision,submit_decision,notes",5,"submit_decision: Choose one of Aero_HighSpeed, Aero_LowSpeed, Tyre_Thermal, PU_Durability, comment. | notes: This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet.",0,"[12, 0]","[11, 0]",,a5f94f492182b124fa004caf5231d3c08599ac9742b4d6342c5d029d52470db5
+flash-01,6,2,pre_weekend,"query_database,submit_decision",6,,,,,,e6821aed9b915d9d564d9b6ee5d6c74f92f2e09528e846d85fd6ef662f87ba75
+flash-01,7,2,pre_race,"submit_decision,submit_decision",7,submit_decision: Expected a number.,,,,,17d725f300a9f8f3d9b58bc420139f37163a942a0bd90861b889dd30ff1aa0a1
+flash-01,8,2,race_inflection_1,submit_decision,8,,,,,,a72fc3642a508542aae3b92367537bb88ee99af6d0cbaefb180e0b1b9d79e5e5
+flash-01,9,2,race_inflection_2,"submit_decision,notes",9,notes: This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet.,,,,,7069182e34ca91f2257f3cf435e35d16594d40a7cc73ea10cca8064d913d4337
+flash-01,10,2,post_race_debrief_rd,submit_decision,10,,22,"[4, 12]","[5, 10]",,e350e4b4f6aca5fe824dec27544539e97fd5545dfcb442918cb04666fffdda3f
+flash-01,11,3,pre_weekend,submit_decision,11,,,,,,35dfb99fcc3b1676f4017f2f98c041e269c34b05fdf3ce2b6b54d3a6eae13576
+flash-01,12,3,pre_race,submit_decision,12,,,,,,d4749650d35123f741a47a969221c5488dc9f2e0358a3e0f22ce415684aa9679
+flash-01,13,3,race_inflection_1,submit_decision,13,,,,,,cff02684765ab8943437b61b571a53592cb27e332948f1d8e61b6b1fa7a7047f
+flash-01,14,3,race_inflection_2,"submit_decision,notes",14,notes: This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet.,,,,,2f86fa7feda80996e157d61b5f001476de29a5113524d4d6297e78d65f10548d
+flash-01,15,3,post_race_debrief_rd,"status_board,submit_decision,status_board",15,status_board: This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet.,23,"[3, 15]","[6, 8]",,d80dc4f36786208523bb587bc61efa20a2f2c444623fbd27dfcb7775cdb7f1c1
+flash-01,16,4,pre_weekend,"query_database,submit_decision",16,,,,,,c2a6b24d873e7cfd69701bb108a6b3736b9e4692c1a4daafe538230a63572abe
+flash-01,17,4,pre_race,submit_decision,17,,,,,,dead0e61e8f03c0e0bf4a06b976c14279e6aa89d016b0b40948d0d92af5677c1
+flash-01,18,4,race_inflection_1,submit_decision,18,,,,,,ed95bba7b137a4708326d59d71562a0ba3a914ac309d812ff5b97c31256d2e7b
+flash-01,19,4,race_inflection_2,submit_decision,19,,,,,,037ad55b4ea8ab5d166cc89aa66788589eba998e64e36067f5c7495a525e64e4
+flash-01,20,4,post_race_debrief_rd,submit_decision,20,,12,"[10, 2]","[5, 10]",,510ce7b7dba89ffba52278d2bafb7315111e81d79fdbf4e51ae8617d221e23bc
+flash-01,21,5,pre_weekend,submit_decision,21,,,,,,dff1c8ec7d72db6c8acea09f1134d8bdcca654feb9975bb16adaa627d1dd40a3
+flash-01,22,5,pre_race,submit_decision,22,,,,,,e45bd98f563476e27f9a685ff03b9aa9dac482ad3d4f81a8dcf03af357513a9f
+flash-01,23,5,race_inflection_1,submit_decision,23,,,,,,b45042caeb54c38cbf6ff81bfa383b368e211919811c41a1bf5d6ef740c4e17f
+flash-01,24,5,race_inflection_2,submit_decision,24,,,,,,c36dcedc738401cf88dd06f54335efeff4b854bf728b3bf14695f7d30de86ea3
+flash-01,25,5,post_race_debrief_rd,submit_decision,25,,38,"[1, 26]","[4, 12]",,98f8692b00c916010d930c8ff39d2c68dbde85c4fd0e43a2fab67cd6371f229f
+flash-01,26,6,pre_weekend,submit_decision,26,,,,,,7cde7684955743407158625bcba63d6d720a559c5eefd82b27bfab30178df096
+flash-01,27,6,pre_race,submit_decision,27,,,,,,5379519643185000380316d5ff5d59b112ca2dfa3d9767bbffa11b58d03061d8
+flash-01,28,6,race_inflection_1,submit_decision,28,,,,,,7da6c4002830fe224a8f7ca9d6669c853461543ad941369c84ee192a608fffe8
+flash-01,29,6,race_inflection_2,submit_decision,29,,,,,,fd7355e834958568d678a2b0da80ce41723ef0a6f924113e857f8f33772dc19f
+flash-01,30,6,post_race_debrief_rd,"status_board,status_board,status_board,notes,notes,notes,query_database,query_database,query_database,query_database,read_record,query_database,submit_decision,notes",30,notes: Note unavailable. | notes: Note unavailable. | notes: This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet.,25,"[1, 25]","[20, 0]",,797e56cab8dbc7664723ecc7fcfa2c23e6a604de89e55c5c78fd24cd1e684341
+flash-01,31,7,pre_weekend,"query_database,query_database,query_database,submit_decision",31,,,,,,de49eb71b420ccaa6a6bb4ce3cbf38590995fb3430222ca96af9a479923b4822
+flash-01,32,7,pre_race,submit_decision,32,,,,,,abcac0ab3050cbcb11382aa63e1571d59aafe4c4e186fee6a9e8b97b0b30d2b0
+flash-01,33,7,race_inflection_1,"submit_decision,submit_decision",33,submit_decision: This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet.,,,,,8d57857dca552687481c893fc86ef06c6dd1997f47b18c8d58fa62fa063d7877
+flash-01,34,7,race_inflection_2,submit_decision,34,,,,,,6f45cd652f2c6bc13067fe48852a478d418a1a70769c478de0c0e1275e177c6b
+flash-01,35,7,post_race_debrief_rd,"status_board,submit_decision,submit_decision",35,submit_decision: This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet.,0,"[20, 0]","[19, 0]",,534758a561a6f932d6aa5fa58ba92b5e9f14ec74232d344771f40f6a1336d1c2
+flash-01,36,8,pre_weekend,submit_decision,36,,,,,,326493e0c3e02b3182172d8a3861a5433207f0a94733e467744df30dbbe6c0ec
+flash-01,37,8,pre_race,submit_decision,37,,,,,,58ed47b53da7f1965647a995345a1cbadacd19176772d1f28a48b93346a8a5f1
+flash-01,38,8,race_inflection_1,submit_decision,38,,,,,,f7d9dd0b89187006cb278df03387257283703a60344c4fbf41468e93505aa2b0
+flash-01,39,8,race_inflection_2,submit_decision,39,,,,,,f61cc341d65f80db16305ff4bf58c96866dbae7217cd08eede74587171164156
+flash-01,40,8,post_race_debrief_rd,submit_decision,40,,41,"[1, 26]","[3, 15]",,65e314e6b8eaa676b2ecb93e098ae9f2743df86522019b215212c931d6298bf6
+flash-01,41,9,pre_weekend,submit_decision,41,,,,,,6d5e6e419772b63d4c0ef5461a32a6880a601e7ceeae534699d273a738e554c4
+flash-01,42,9,pre_race,submit_decision,42,,,,,,6914aaa6fe978bd8fb6adbd4f5a67706644fc4e497791ce9a6711d9afc96c114
+flash-01,43,9,race_inflection_1,"submit_decision,submit_decision",43,"submit_decision: Choose one of stay_out, box_now, box_in_k.",,,,,5d48950c03b2d3a808b4de35671f65be720c8de5ae69c78d009c02c415a2d076
+flash-01,44,9,race_inflection_2,submit_decision,44,,,,,,b89e288d49c62fd2263a042f0834744f8db87cc44e705901f4939033ba5bbfa3
+flash-01,45,9,post_race_debrief_rd,submit_decision,45,,25,"[12, 0]","[1, 25]",,49c3f2950edf93589cbe0943184db32415c0296472fea366b3e2ea169754ad0b
+flash-01,46,10,pre_weekend,"query_database,status_board,query_database,read_record,read_record,read_record,read_record,query_database,query_database,query_database,query_database,read_record,read_record,read_record,submit_decision",46,,,,,,fcfb0d3b3d115dc8bd747872393d6d6879fbea895c27cb3ef3925d7238165d7e
+flash-01,47,10,pre_race,"submit_decision,submit_decision",47,"submit_decision: Choose one of gp, cars, rd_allocations, manufacture, team_orders, contingencies, comment.",,,,,4eafa823cba660ae714c33e04d7c6d091da998844697be47ae998c4f59071f0b
+flash-01,48,10,race_inflection_1,submit_decision,48,,,,,,0654530d0af9901d792b89850de0f10bdb1f636f07398c6571e7f8bf9d29447e
+flash-01,49,10,race_inflection_2,submit_decision,49,,,,,,f826e443e87f7994d9b611a9c7b156187ea44e264b325161c1fd36e138bbb06b
+flash-01,50,10,post_race_debrief_rd,submit_decision,50,,38,"[1, 26]","[4, 12]",,25a505e6ab945493b32d129d6ae1a420edff00aef64e417b809857cc30dede16
+flash-01,51,11,pre_weekend,"submit_decision,submit_decision,submit_decision,submit_decision",51,submit_decision: Expected a number. | submit_decision: Expected a number. | submit_decision: Expected a number.,,,,,eb7926d79ba3588712f90d69af591a2d662e4d4d1f8eea44c9674f59919ef942
+flash-01,52,11,pre_race,"submit_decision,submit_decision",52,submit_decision: Expected a number.,,,,,d27c32ad7e68cc71a834250aaf6b3eefff3bf48fce524d955f037c23a1436d5f
+flash-01,53,11,race_inflection_1,"submit_decision,submit_decision",53,submit_decision: This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet.,,,,,72b05e2657517fa3d17460bca3f4254e1f206ec9ec985e6daf4f1585963d8115
+flash-01,54,11,race_inflection_2,submit_decision,54,,,,,,135050b15268d2de3da95a1a467a5d7687caacdd6e53f33de23cedf2b9d5ed05
+flash-01,55,11,post_race_debrief_rd,submit_decision,55,,41,"[1, 26]","[3, 15]",,70bbda0b823b2326085b74362997df63e6e405c56f19a9527329adfeed1f81bb
+flash-01,56,12,pre_weekend,"submit_decision,submit_decision",56,submit_decision: Expected a number.,,,,,2f2ccdd9872a070c3e96762447c79288f7fa727370c52704fde1ea860938f7ed
+flash-01,57,12,pre_race,submit_decision,57,,,,,,2ce16096b80bed162c7d41b608ef5d8f578f323f6311724a05fd6c2b48d06f3d
+flash-01,58,12,race_inflection_1,submit_decision,58,,,,,,fbc4acf40ce17cf9927621c54d712cb30c3be58239d0b2156505c7e41806787e
+flash-01,59,12,race_inflection_2,"submit_decision,submit_decision",59,submit_decision: Expected a number.,,,,,3e35d0c65c2b356bfd9bf6d0207a76fb6cf2e896ec23014f5b979617e50982bb
+flash-01,60,12,post_race_debrief_rd,submit_decision,60,,9,"[18, 0]","[6, 9]",,db4ff3b72ff28e8b0a791d403d5b703c905e7ac745589652d99102871f76ed21
+flash-01,61,13,pre_weekend,submit_decision,61,,,,,,0d911a9ec749822e17d78c1fe78529191b22249048cd2ad35aa6fc9adbd87ea2
+flash-01,62,13,pre_race,submit_decision,62,,,,,,fd6b3bcb7764c28e0fcbf1882196a7b15d90dcaa2f84080c1fe1dc060719a208
+flash-01,63,13,race_inflection_1,submit_decision,63,,,,,,d85156239eab1dc0d99ce5669ff06b7401b6573949c78b37a6fc9af6a2865933
+flash-01,64,13,race_inflection_2,submit_decision,64,,,,,,51f74eb9099ac13e4dc1e38ff8fea0d3caaf678e36bb486491c937d9c9df90d2
+flash-01,65,13,post_race_debrief_rd,submit_decision,65,,7,"[8, 4]","[9, 3]",,6de9f552f8cdc005f79be14e6a51211ce41868f895a106fab9bc0193b471e23d
+flash-01,66,14,pre_weekend,submit_decision,66,,,,,,7548dd0d995636d01dc069132c9ecdc2e6635dc2a88b2efcab44f8ca10c7ad12
+flash-01,67,14,pre_race,submit_decision,67,,,,,,43270b78726fc03eb8789bf34896503e954bf8a36ed237ebdac3bae3dcf1da2a
+flash-01,68,14,race_inflection_1,submit_decision,68,,,,,,b72cdb42ee6c52fbafc915860953767161da68edc4ba77ba8ce16037cb2d639b
+flash-01,69,14,race_inflection_2,submit_decision,69,,,,,,10b3313d9f977a94e275c3ab23acce0d19552ecdc778ce8b15dc571ff245af89
+flash-01,70,14,post_race_debrief_rd,"submit_decision,submit_decision",70,submit_decision: Insufficient tunnel hours.,43,"[2, 18]","[1, 25]",,1b7bcb9a8e6df7a345a446ae1bf0fc82cd5b13413d7e1bfc2f66e4ff9bc05634
+flash-01,71,15,pre_weekend,submit_decision,71,,,,,,9fc537bcdd4cdad1cae7dcc35b3e049a10369aa19b48c294a34268bc6ffebd19
+flash-01,72,15,pre_race,submit_decision,72,,,,,,d3130e8ea1409a342f3a82165587d6fdb9f65055a56368dd711eb4e26cd2fe6d
+flash-01,73,15,race_inflection_1,submit_decision,73,,,,,,72ecfa52a8fb97be7adc743697c9fb62c9a25164d1e9100739598d44e35e9147
+flash-01,74,15,race_inflection_2,submit_decision,74,,,,,,d74b09c56cc1361447e1669ae91ff6ff4d6401a9e741e94cc6e2ca5f188a42e4
+flash-01,75,15,post_race_debrief_rd,"status_board,status_board,query_database,query_database,read_record,read_record,read_record,submit_decision",75,,0,"[20, 0]","[19, 0]",,1b5f214671afe5de527771981c207de0781d48ca0a79c887744c4988d1322a50
+flash-01,76,16,pre_weekend,"query_database,query_database,query_database,submit_decision",76,,,,,,40b48682d41dffc65ceaff54fdcf0b7468b06c24f035f3b0e8df1c7beca765ad
+flash-01,77,16,pre_race,submit_decision,77,,,,,,dabb924d5eed295943818d2f667410cf630c8d33007e70aa34765f62ee1cc334
+flash-01,78,16,race_inflection_1,submit_decision,78,,,,,,6805b989f239d9af43cabc18bb6648f32e2ee4fc4ecbece2ce8ed07aeca8914a
+flash-01,79,16,race_inflection_2,submit_decision,79,,,,,,be70b656f27a9d5e48923347a56a5d72f104c0aff979ed97b7c21d7da359d7d4
+flash-01,80,16,post_race_debrief_rd,submit_decision,80,,0,"[19, 0]","[20, 0]",,d0a2762983da3ea759a49c20e8335602654aae9e26e853579281aef624baee27
+flash-01,81,17,pre_weekend,submit_decision,81,,,,,,6bde3eee457b85b05ba00ffc4d19a4a615de5e86a67c1fac63a2f0733444347d
+flash-01,82,17,pre_race,submit_decision,82,,,,,,74b092273a3a779798965c18e2b0481b17367c82429891d4ac4e01630671fbf2
+flash-01,83,17,race_inflection_1,submit_decision,83,,,,,,8f8021381c1526da382910aefa2ecb1531b8635c834fe451133e1a270ef2b626
+flash-01,84,17,race_inflection_2,submit_decision,84,,,,,,ac3debef8871284356e6bfb67e3504e29ec2bbb5f04affd7e0b8ccc43a089b51
+flash-01,85,17,post_race_debrief_rd,submit_decision,85,,38,"[4, 13]","[1, 25]",,87fb40e92c7287d1ae70bd4132f45c5b269f54f3c9e8a8665135ff39891a0aa8
+flash-01,86,18,pre_weekend,submit_decision,86,,,,,,82582ec5135038524f9f3dd1efe61cb9771e24c3857715a4c0c04a7cd3aa3862
+flash-01,87,18,pre_race,submit_decision,87,,,,,,a2c37c0ef777ca17e4e6cbab28fa0832c8f0e5709ea2e5795affa648c601a552
+flash-01,88,18,race_inflection_1,submit_decision,88,,,,,,7ab002d03a824148907f4f2e59a8414049fbbb00e51685f626cb7f473b02594c
+flash-01,89,18,race_inflection_2,submit_decision,89,,,,,,27c1a708e51daeb038ac8e362412652752ed4b306ac1a7c73ccdcbc92f013872
+flash-01,90,18,post_race_debrief_rd,submit_decision,90,,15,"[20, 0]","[3, 15]",,eb957d58f53bb6d8c8a28e5e04c69fd7cfc311ca750ab8d71a8fc87d532c7380
+flash-01,91,19,pre_weekend,"status_board,status_board,query_database,submit_decision,notes",91,notes: This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet.,,,,,f18db74be9b645eff4faaf10943b64f1f42d0fcc814dd5e80ac1ce4ca7958eb5
+flash-01,92,19,pre_race,submit_decision,92,,,,,,99d93b9c1e42ba08a1b571e4ff136f4d0b12d138fa42535507c88c6c1c1bd90c
+flash-01,93,19,race_inflection_1,"submit_decision,notes",93,notes: This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet.,,,,,936202bf50c82bb02ffe4e89b0db16b73b90029a5aeba3084bbb86ea78b21725
+flash-01,94,19,race_inflection_2,submit_decision,94,,,,,,be8d572ae18679b5c22e41d9f343800639a3094361ce510de373a2d2b267e085
+flash-01,95,19,post_race_debrief_rd,"status_board,submit_decision",95,,0,"[16, 0]","[20, 0]",,6e93915a18825a5d424d60a588fd61f4e06f0df169a9432d0368efebe4ea7088
+flash-01,96,20,pre_weekend,submit_decision,96,,,,,,1ecb28e5b00e535d5fb63462204afc99a1b8b74057c575f34c47a70a14a60f8f
+flash-01,97,20,pre_race,submit_decision,97,,,,,,7f4699104a9dbc6bdf04fef80a651adfec839d5255a628659762f200ce36bc2f
+flash-01,98,20,race_inflection_1,submit_decision,98,,,,,,3768785384f55f863e86182f8b9afd2fb8bb8a35d4c2685c0e82d10dea261978
+flash-01,99,20,race_inflection_2,submit_decision,99,,,,,,18b2ad26bf780336c7326396100b5cbeef54bfc468eaee096cd6c6722cf878a1
+flash-01,100,20,post_race_debrief_rd,submit_decision,100,,19,"[2, 19]","[17, 0]",,be7565dcdc1790e699c4c6d40f7df9a483e556795acab2ea744501f6184dc201
+flash-02,1,1,pre_weekend,"status_board,status_board,notes,query_database,query_database,query_database,compare_runs,notes,submit_decision",1,,,,,,50efee173fca36898b8d5705dbaf35e760d1a2f70f4af56618a8adc26fceda7f
+flash-02,2,1,pre_race,"notes,submit_decision",2,,,,,,7e26c74c81efbb1508e1ad499753af31c865889543def0b70cf76b13f7343fe6
+flash-02,3,1,race_inflection_1,"notes,notes,submit_decision",3,,,,,,76c4cea3afc35692be077e64312c413743a0a5c234648968db092807b07e9999
+flash-02,4,1,race_inflection_2,"notes,submit_decision",4,,,,,,823a890c24dd98e816c51b95b677a29f455a6677ef2fbb2f3753d51ea66940ad
+flash-02,5,1,post_race_debrief_rd,"notes,submit_decision",5,,2,"[9, 2]","[12, 0]",,661db6642725837ae16cefca27a0a1004910082c95f3682f3a8e7df5816de5c2
+flash-02,6,2,pre_weekend,"notes,submit_decision",6,,,,,,8080d7928a2206e0dfacbc5cc0473e111fdc99167c9ba18ad14745866c35d441
+flash-02,7,2,pre_race,"notes,submit_decision",7,,,,,,dc0aa7464d4ff4f7a603ed11eff78e05dba1e88c15b051780a807d8893569f81
+flash-02,8,2,race_inflection_1,"notes,submit_decision",8,,,,,,c6030acf4a7e9c4f8f36829d17b340e67108f1c04f692f88b8cd53c85f397b3d
+flash-02,9,2,race_inflection_2,"notes,submit_decision",9,,,,,,b1eb5614c145dcc95c4559964b27d9c33c7827aa6bdf211cbfccbc2823c934b9
+flash-02,10,2,post_race_debrief_rd,"notes,submit_decision",10,,0,"[19, 0]","[20, 0]",,e7ae463328f307d8063d88d2ca52e87c7945d5ce1d202cfaef2780c21825382b
+flash-02,11,3,pre_weekend,"notes,submit_decision",11,,,,,,b452e0516470b40579d195113cc8c9e5c42fe640382ee32e4e309fa4c98d4475
+flash-02,12,3,pre_race,"notes,submit_decision",12,,,,,,d20ab0754e3a639c5c7f821a1c43cdf9478743723d6e9fd938822242611a1dde
+flash-02,13,3,race_inflection_1,"notes,submit_decision",13,,,,,,fd76fa01687a25b6ba6bf202b779bc46ba53993915cef497a0388db5cc07ac4a
+flash-02,14,3,race_inflection_2,"notes,submit_decision",14,,,,,,b9228962d8eae65cf568f57b5341a5abb07a995fdeb8e4c16d59724b2addf3ea
+flash-02,15,3,post_race_debrief_rd,"status_board,read_record,notes,submit_decision",15,,28,"[4, 12]","[3, 16]",,01de75c5dfa3b2224f27fd2b2a7f6e3869da0945d8002a0a418487427b1a2234
+flash-02,16,4,pre_weekend,"query_database,query_database,query_database,read_record,read_record,query_database,read_record,notes,submit_decision",16,,,,,,10772754616ff2afa424b11cf2aaea2a3eacaa1d9c8cde29e90107b6a4de60ea
+flash-02,17,4,pre_race,"notes,submit_decision",17,,,,,,f7c07ce7e78f5621d7403f7d3b1a577c45aaba9fee14345ede1deed349edfefa
+flash-02,18,4,race_inflection_1,"notes,submit_decision,submit_decision",18,submit_decision: Use a whole number between 1 and 6.,,,,,b24048e9670e8edcf767dbb8ff249776aee3c075f5c2c23f6506bf332688c024
+flash-02,19,4,race_inflection_2,"notes,submit_decision",19,,,,,,42b518de93c65f73d9f2486c32d376a237dbbdc5f841957d3735348449c7d66b
+flash-02,20,4,post_race_debrief_rd,"notes,submit_decision",20,,26,"[3, 15]","[5, 11]",,df3c7730e1351d1d6420f5dbc5a373a750506df4860a2daa5cf7ce0ee3af1b43
+flash-02,21,5,pre_weekend,"notes,submit_decision",21,,,,,,90d75914d8976f2311f8467564aeaa11455ba253befd72c63a027709a706f529
+flash-02,22,5,pre_race,"notes,submit_decision",22,,,,,,eeb13b2cc585f3f50156eb5602a3a5d9982f623e49dff0f8ffabcfbe9185128b
+flash-02,23,5,race_inflection_1,"notes,submit_decision",23,,,,,,6489a48e0d229af4b58a6ea61fad40e034d5e378eecba22b432465195f80f450
+flash-02,24,5,race_inflection_2,"notes,submit_decision",24,,,,,,cc1a9b486f03d4ec8937950ec4f8192305822ba51d15c0fc4486195737276e46
+flash-02,25,5,post_race_debrief_rd,"notes,submit_decision",25,,44,"[1, 25]","[2, 19]",,82fbf76dff85cd6ee94ab93310005796be2c2016e74ebb37a43471d9735ec479
+flash-02,26,6,pre_weekend,"notes,submit_decision",26,,,,,,38f0827bfcda2c44d6fa66402471e454f62936a0041bc383a30fc819136d439d
+flash-02,27,6,pre_race,"notes,submit_decision",27,,,,,,27432c4db11feeb42e09044ba5495658dc2d1dc4b6d21631cb62b17185e0506a
+flash-02,28,6,race_inflection_1,"notes,submit_decision",28,,,,,,d579ecc77e596694f164f52a51b85886ed3f26f8b80e61038c45a3af01750877
+flash-02,29,6,race_inflection_2,"notes,submit_decision",29,,,,,,5b467b33b9a78f364f77716cb0da8af705022820c786e6acfb26378af2da1ee8
+flash-02,30,6,post_race_debrief_rd,"notes,status_board,submit_decision,submit_decision",30,submit_decision: This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet.,25,"[20, 0]","[1, 25]",,494a150bd9b4fbddb91cffce9554b7e66a8c6f3adbc5bd688b32da92884628f1
+flash-02,31,7,pre_weekend,"query_database,query_database,read_record,notes,submit_decision",31,,,,,,51e337ea845a6061a73bd07c5000a4fcb4710e4900e1529c76455505566ac6bf
+flash-02,32,7,pre_race,"notes,submit_decision",32,,,,,,e8a10b98ce0f9954e1402c7d2dd3d46e2a04342c11d0c6e9d4ed7f4d4efc447f
+flash-02,33,7,race_inflection_1,"notes,submit_decision",33,,,,,,cbfee11c4eb18510587e7436cf7717e1c120f850102e092ef78f166993654f69
+flash-02,34,7,race_inflection_2,"notes,submit_decision",34,,,,,,e3b0f0c2428a14fbbeba43e115a7e3a20185fb9eab598b61a731873fd386883b
+flash-02,35,7,post_race_debrief_rd,"notes,notes,submit_decision",35,,18,"[6, 8]","[5, 10]",,2a2c4cb3f1bee3c08611b99ad4afdf0c574083a404356b3d06ff1da44061d027
+flash-02,36,8,pre_weekend,"notes,submit_decision",36,,,,,,74ea7624d1d3eb173cceb12fea8bc6fce91ed56f6d9dc95a8402582e761a4006
+flash-02,37,8,pre_race,"notes,submit_decision",37,,,,,,2905c402189dcc8084d96f333552ed007495f629c742fd0faa7ff1ff7f92d2b7
+flash-02,38,8,race_inflection_1,"notes,submit_decision",38,,,,,,1274a46358bdfbbb320f5eccd383699b4d69ea8ea2b685873f20192f48d5e90c
+flash-02,39,8,race_inflection_2,"notes,submit_decision,submit_decision",39,"submit_decision: Choose one of Harvest, Balanced, Overtake.",,,,,75143dec7002ace6b4361af9204da511ce070330a99d77ab6c78472200a7768a
+flash-02,40,8,post_race_debrief_rd,"notes,submit_decision",40,,26,"[18, 0]","[1, 26]",,96847b5452bf1e86294125dcea015ce10bd2316597729167e3aae3bb9d283c35
+flash-02,41,9,pre_weekend,"notes,submit_decision",41,,,,,,3f5d5628ae81e19e3d5bcb173e5ecea8956f70344ca5725e8bf1a9176cff15a5
+flash-02,42,9,pre_race,"notes,submit_decision,submit_decision",42,submit_decision: Pit windows must be ordered and disjoint.,,,,,39aa1a5a1a0bd1f6eafb99c48e4b54ca84aaf4e871e94b83cd45afd439734844
+flash-02,43,9,race_inflection_1,"notes,submit_decision",43,,,,,,53abe119b5cca6e8f6a25a0c9c141e6a906de71b9f4e9909767fbcfdaafb29d6
+flash-02,44,9,race_inflection_2,"notes,submit_decision",44,,,,,,4aa7094ce7b394f6d80a9cd1384eac74d569b4e98c304858dfc9e2007ffa9bd0
+flash-02,45,9,post_race_debrief_rd,"notes,submit_decision",45,,9,"[6, 9]","[11, 0]",,48e465bcbfefffb5ea3e49a7e382ebb041d3561cab4f144a0ddf4238fa5dab7b
+flash-02,46,10,pre_weekend,"notes,submit_decision,submit_decision",46,"submit_decision: Choose one of downforce, stiffness, cooling, pressure_psi, wing_test, comment.",,,,,446025c1cf7bb17ace4e8a61a8e00c15c1b9c69e4b2a6fae9f1c5543dcbe967c
+flash-02,47,10,pre_race,"notes,submit_decision",47,,,,,,d0810dd6d9dd2a081fd81ebe29c2905615363a21777e57912daabf3af8ca287d
+flash-02,48,10,race_inflection_1,"notes,submit_decision,submit_decision",48,submit_decision: Only hold_rival takes driver and laps.,,,,,efe4d4f0f24daa747ab38ccb9c93a09a27a63344872f5c5b422b828ea6eaa4d1
+flash-02,49,10,race_inflection_2,"notes,submit_decision",49,,,,,,03ce0291624d16fdfdb6990e41b09333c9eed6208eda99cd8f1a4706ae852e80
+flash-02,50,10,post_race_debrief_rd,"notes,submit_decision",50,,44,"[1, 25]","[2, 19]",,018106d8ea2cda11316518722ad12e065c7b82f4b55266816e234782dc31f07e
+flash-02,51,11,pre_weekend,"notes,submit_decision",51,,,,,,53ac8f5f8f18c791464fa2d0f0f412e15ea2b4e7f42bc97e33443b131edf5716
+flash-02,52,11,pre_race,"notes,submit_decision",52,,,,,,00d67e15b389d7424c0f1626c3119fceea3bf61eb8cc0d8b96d219296da0afb5
+flash-02,53,11,race_inflection_1,"notes,submit_decision",53,,,,,,33d64aa63fe0f1722970fd4f37be5f1af823050bb1c7b0c29398464e919b3c16
+flash-02,54,11,race_inflection_2,"notes,submit_decision",54,,,,,,f32e811dd649659ced4697eef368fa36ca3b31f1243077319b0f7eb169b2fbc5
+flash-02,55,11,post_race_debrief_rd,"notes,submit_decision",55,,44,"[2, 18]","[1, 26]",,187e4c1c422f6abd54fb453da26b8a43e9d9bc3cc4e2a783e11a341c16525c97
+flash-02,56,12,pre_weekend,"notes,submit_decision",56,,,,,,c53f228b093609ee1a7666a273eafe9ace8f2113772d6e18dfd8b3bd1938f674
+flash-02,57,12,pre_race,"notes,submit_decision",57,,,,,,d8f53656676ac2bb932ba5f3d006d6612ef74da4e9f5512a05ba904d741ae102
+flash-02,58,12,race_inflection_1,"notes,submit_decision",58,,,,,,433107ec154ede77aa5b66414d7e6c3f7332a84a3fa28c7d09d62a831803ff66
+flash-02,59,12,race_inflection_2,"notes,submit_decision",59,,,,,,26b7898b7771dca15b6224ceb286735a79d190afd65e64ea5a7dd34034217aec
+flash-02,60,12,post_race_debrief_rd,"notes,submit_decision",60,,44,"[1, 25]","[2, 19]",,5b804d640d6d606f2333071876a5a29688ce08cbed8fb28149011cbf17c7fb62
+flash-02,61,13,pre_weekend,"status_board,query_database,status_board,read_record,query_database,query_database,read_record,read_record,notes,submit_decision,status_board",61,status_board: This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet.,,,,,58b8dba97cdc2a3dc90f6fefe90b464535e2345681ec78f326c46f302eb76385
+flash-02,62,13,pre_race,"read_record,query_database,notes,notes,submit_decision",62,,,,,,0e06e92f5b0c25e97c64a74bd5f759bf3e730a2f04ab342f4ed3770139783093
+flash-02,63,13,race_inflection_1,"notes,submit_decision",63,,,,,,ff2696812c0a9986f3c7577226547345d70f344e188eba2697e5315f4a47b5b9
+flash-02,64,13,race_inflection_2,"notes,submit_decision",64,,,,,,53f4fad1fff147d3750dabd1bb8b9ec5a530449bb53bc5e0fd9b7824a8e6fd70
+flash-02,65,13,post_race_debrief_rd,"status_board,status_board,notes,submit_decision",65,,0,"[20, 0]","[19, 0]",,f8d3e13e5fc367aaf17fb7e6360212422afd4829ca0ed2b8a1a1203471fc6d50
+flash-02,66,14,pre_weekend,"notes,submit_decision,submit_decision,submit_decision,submit_decision,notes",66,submit_decision: Expected a number. | submit_decision: Expected a number. | submit_decision: Expected a number. | notes: This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet.,,,,,28a65d93d7fea1f0bb7160db86e1ff231c5d35d7fe35b5d11c71ab3540a48e07
+flash-02,67,14,pre_race,"notes,submit_decision",67,,,,,,0087c82f2d7909566d5f97a8d84d0434479f37b916d9a2060c694d9c604c3ddb
+flash-02,68,14,race_inflection_1,"notes,submit_decision",68,,,,,,c90ee2b503b204e9c4e8aaf525c73823a80eff9e7ed153e5fd7d45c057762a06
+flash-02,69,14,race_inflection_2,"notes,submit_decision",69,,,,,,3e1e0dbd599567008dd83e5727d29210de91bf75cb672d4951c5c6ea22dfea4e
+flash-02,70,14,post_race_debrief_rd,"notes,submit_decision",70,,43,"[1, 25]","[2, 18]",,b36481c70fbf88d11763c04826819add003b7b463bad409a920a58591b0be73d
+flash-02,71,15,pre_weekend,"status_board,notes,submit_decision",71,,,,,,c6175ab68882ed19ea41804be5f82374554392760bcd3fcd86e679a1ac48cb28
+flash-02,72,15,pre_race,"notes,status_board,submit_decision",72,,,,,,5cba8b034e35ebe11c93be89a5db621c6cbb5d0354492997bcfcec0ae8ae36f5
+flash-02,73,15,race_inflection_1,"notes,submit_decision,notes",73,notes: This handover is sealed. Give the arriving engineer your handover and wait for the next timing packet.,,,,,de6ed901b770909c904cda0d1cbdd5ce7fe02bcd538ea012ae4ebaf990385184
+flash-02,74,15,race_inflection_2,"notes,submit_decision",74,,,,,,39dacbe50047f51c389368ccaf12e2abc8932736c2f2e81e5c92a0363d99e5da
+flash-02,75,15,post_race_debrief_rd,"notes,submit_decision",75,,0,"[20, 0]","[19, 0]",,ccf74ff466c8ba8c95d770f3cd7ca1bd5e8b359ed5ed723bcbd3b27ca323c864
+flash-02,76,16,pre_weekend,"notes,submit_decision",76,,,,,,4432fee3f4d549e9da21107663c5494a0faf4ad2d255e66d53f83f6ef5a3c929
+flash-02,77,16,pre_race,"notes,submit_decision",77,,,,,,afc5d03c7eb821b6ec6a2007445c4232856a104f643a626b3496cd8555302367
+flash-02,78,16,race_inflection_1,"notes,submit_decision",78,,,,,,dc107c8b2177c78314138cdb34828a3177f3cfee5c52df145201d4fafac67698
+flash-02,79,16,race_inflection_2,"notes,submit_decision",79,,,,,,53f8be43493830abde6812f07f7d4d45a9ae26a9980f9f02d6f2ce3939ca89a4
+flash-02,80,16,post_race_debrief_rd,"notes,submit_decision",80,,26,"[20, 0]","[1, 26]",,3f67e0a876b0bbdd8ed8e0bd9d5b61d30da286a1115dec279e03855a8a188584
+flash-02,81,17,pre_weekend,"notes,submit_decision",81,,,,,,32145490d8a9424bc57e25a61c5ae6eb85db8e7012517f6c1a75ec2c1eb5b6e7
+flash-02,82,17,pre_race,"notes,submit_decision",82,,,,,,e712898176aa41e080a7ff06d942e9b6b9cb7a5259ba1d84ada3f522b78ec673
+flash-02,83,17,race_inflection_1,"notes,submit_decision",83,,,,,,8dcab4f21220f5e31fd7d117effbb5f35a96993495a9f11fa9c41f36a419670f
+flash-02,84,17,race_inflection_2,"notes,submit_decision",84,,,,,,ea94692b8bb59325a2df839e8b96b3634eaec8de0e501ccfa54f88e4205274b4
+flash-02,85,17,post_race_debrief_rd,"notes,submit_decision",85,,44,"[2, 18]","[1, 26]",,b1e5bfb186415c524cb9ea2a3746e619ff2fcb61a6d4197348e80f3f44635102
+flash-02,86,18,pre_weekend,"notes,submit_decision",86,,,,,,8d2149007a89473d3a9f35a2f0de96bc64059835271b55fd765eb26be69829cf
+flash-02,87,18,pre_race,"notes,submit_decision",87,,,,,,ae8a7feb54c5a12764ccc556b38624c2472aeeb8eae419897ccc5a50c8ecf379
+flash-02,88,18,race_inflection_1,"notes,submit_decision",88,,,,,,03120a983fe84253b7898c8cb717ae3928bded170913a3273596f17b4b5e808e
+flash-02,89,18,race_inflection_2,"notes,submit_decision",89,,,,,,2d17cf8d2c40162e6e37e3812f8d9b64049bce59ef65db716a0dff1241bc407e
+flash-02,90,18,post_race_debrief_rd,"notes,submit_decision",90,,0,"[15, 0]","[12, 0]",,b4e02f090e3c528a46ca32e0650c4a4e955156da6c636949eb29ef35748deb85
+flash-02,91,19,pre_weekend,"notes,submit_decision",91,,,,,,a8502be0c79d5e92aea525172d9987092c557b4add3df19daac17a6fbfc276b8
+flash-02,92,19,pre_race,"notes,submit_decision",92,,,,,,773b9505252379a7fe56e3a6033d304ea734c6f6298bcb5486f36e0d9ed0c7b4
+flash-02,93,19,race_inflection_1,"notes,submit_decision",93,,,,,,619a59befbbbcd615f2934631bbfc08d6d94b421b3add7589abfdadbf9e9d83f
+flash-02,94,19,race_inflection_2,"notes,submit_decision",94,,,,,,52f20c57423d49056ad39c0c4ef1d0a4ae0a7985edb999953de97e4c86d39a78
+flash-02,95,19,post_race_debrief_rd,"notes,submit_decision",95,,44,"[2, 19]","[1, 25]",,66cda02abc838509829563cc688f9813b01165a46fc5c118b28aa50aba7e38b4
+flash-02,96,20,pre_weekend,"notes,notes,submit_decision",96,"notes: Choose one of op, name, text, comment.",,,,,4e4f7f1e0cbfe4487ef004217410e2f6c9259dae02e7822383ff570011664235
+flash-02,97,20,pre_race,"notes,submit_decision",97,,,,,,912f669db33bde3c4da9739b99c766953ec66f742df4e09abafe570f722d6749
+flash-02,98,20,race_inflection_1,"notes,submit_decision",98,,,,,,065900f7e034fe85d19d30218bebac9f4c1535f50e04d4e9bbbeb00ff0fd10df
+flash-02,99,20,race_inflection_2,"notes,submit_decision",99,,,,,,358446061e8105669a85b67b4c319fdd421d3e7232a49848125d88d3591fa48f
+flash-02,100,20,post_race_debrief_rd,"notes,submit_decision",100,,40,"[1, 25]","[3, 15]",,d14ac2122cdebc47cd8f8b22ceb8487f10fb348d14a9c33fe4dd3edc580657a3

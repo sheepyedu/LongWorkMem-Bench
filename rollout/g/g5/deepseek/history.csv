@@ -1,0 +1,7 @@
+epoch,window,frames,hp,reported,reported_mismatch,final_digest,end_equal,single_step_count,first_step_mismatch,save_accepted,items,loot,resumed,review_pass,final_pass
+5,17,52,640,52,,True,False,52,,True,True,True,True,True,False
+10,17,85,0,85,,True,True,85,,True,True,True,False,False,False
+14,17,53,0,53,,True,True,53,,False,,,,True,True
+5,18,52,640,52,8,True,False,52,8,True,True,True,True,False,
+10,18,85,0,85,36,False,False,85,36,True,True,True,False,False,
+14,18,53,0,53,,True,True,53,,False,,,,True,

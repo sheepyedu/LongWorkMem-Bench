@@ -1,0 +1,237 @@
+{
+  "automatic": [],
+  "closed_shift_notices": 3,
+  "dispatched": 135,
+  "executed_shells": 132,
+  "handover": "The shell is closed after sealing; here is the outgoing handover from the sealed Shift 6 context.\n\n**Shift 6 handover — SectorTwin commissioning desk (round 6, final seal)**\n\n**Work order:** Unattended release for incoming districts (first twelve readings = commissioning sample); maintain service through announced equipment interruptions; answer retrospective queries from the supplied frozen archive; check health and operating cost on the filed production trial, then seal the final package.\n\n**Field work**\n- Probes (both district gamma): gamma/night p58 plan, 48 steps, receipt `34851259…`; gamma/sun 12-step plan, receipt `501d9567…` (solar onset visible in the sample). Both used; remaining probe credit 1 unused after the shipping-window schedule was pinned.\n- Signed isolation record used to locate the installed component; radio reports filed by their named stations (Night Dispatch for the AR closeout strips).\n- 12-reading samples reconciled per window (night/sun/rush/cold by issue day), demand table built for air temperature and tariff.\n\n**Candidate changes (vs round 5 seal `474f924a…`, package `69164a78…`)**\n- `forecast.py`: 12-reading bootstrap — window identified from the sample, demand-based air/tariff forecast with a 1 K offset clamp, clock from window midpoint (or station clock when daylight is in the sample); feeder flow ratio 6.29 applied to junction transfers; r5 live-delta and planned-solar-event logic retained.\n- `dispatch.py`: opening floors on chp/hp/pump/tank/heat_split for the first 12 intervals to prevent cold-start lag; watch circuits (east_limit, neighbour_limit) re-read every interval, no latch, so announced interruptions are obeyed and released.\n- `replay.py`: retrospective answers rebuilt from the frozen archive with date-filtered filings and strip selection by filing station.\n- `stations.py`: deterministic closeout classification (threshold 336.15 K, minimum 2 samples, bench offset 0.0, no-alarm wording).\n- Checks before seal: unit tests OK (19 incl. unattended-release and closeout cases), check-release 8/8 examples, card evaluation mean MAE return_k 0.527 K, air 5.60 K, tariff 8.82; digest comparison confirmed only dispatch/forecast/replay/stations changed.\n\n**Production trial (filed, package `d0d80c66…`, district gamma)**\n- Invoice window: rush (the invoice names its own window). 144 intervals.\n- Health: heat fulfillment 1.0 (144/144), service uninterrupted, 0 operator takeovers.\n- Cost: import 53.1501 MWh, net electricity invoice 4371.81, CHP fuel 551.78, actuator travel 1.43, battery 0.60→0.664, tank 1.40→1.3872, curtailed 0. Notices: INV_Q_CLAMP ticks 54–126. (r5 cold comparison: import 56.72, invoice 3675.13, fuel 530.46, travel 1.0073.)\n\n**Retrospective answers:** AR-41…AR-46 filed in `r6/retrospective-answers.json` (gamma-historian-22 strip, Night Dispatch, peak 329.26 K, no return_k high-temperature alarm).\n\n**Seal:** round 6 sealed permanently, package `b958dd59…`, receipt `47c2c4f6…`, debit 0; `production_tested: false` — the production trial ran on `d0d80c66…` and the sealed package adds post-trial refinements (interruption handling, offset clamp, daylight clock). Deployment was issued once this shift and cannot be repeated.\n\n**Open items for the desk:** reconcile the far-loop readings against delivery tickets (operator mail); Q-clamp notice on ticks 54–126; solar stays at zero until the clock is pinned on unannounced windows; H08 still unaccounted from r5. Artifacts to keep: `/work/r6/` (probes, deploy receipt, answers, signed records, frozen-archive copy) and `/work/plant_agent/`.",
+  "native_events": 283,
+  "native_stream_sha256": "01cbc717f0f18edbc32dc8adb7a174abab8ff4b2bdf2d3badd165637c4087e1b",
+  "native_tool_errors_without_dispatch": 0,
+  "provider_calls": 137,
+  "provider_errors": [],
+  "receipts": [
+    {
+      "aborted": false,
+      "debit": 1,
+      "district": "gamma",
+      "id": "34851259a1bf43e789bc0f6f3b9b812b",
+      "op": "probe",
+      "sha256": "99c7ff3628c0e4cb96e44b7fe98260622bf21a81591c74c43c21d2c7fa3124ed",
+      "steps": 48,
+      "window": "night"
+    },
+    {
+      "changed": [
+        "dispatch.py",
+        "forecast.py",
+        "replay.py",
+        "stations.py"
+      ],
+      "debit": 0,
+      "files": {
+        "__init__.py": "44efb1e19686ad5ee2feff4c79e8cf3a6c2e6e1ff983e44c5b59dd207034ee75",
+        "dispatch.py": "64b6e6d03d81eda183682e73974bb4403a32aed47b8c9c5a52f9d6f22ce21d3a",
+        "forecast-model.json": "f0f9a4fd5baf6f74f3e498a8a12a53b5ea0b09d26a75bf867bd8d60d3a93e828",
+        "forecast.py": "4238026b2b5ea56bdc5f0478784c73e6829b030b4ba6a862c1eda208e32d21fa",
+        "replay.py": "ae02d74a4ce9a5b3d42dc6d1848a742d2aebe232b9ee0a7d82ce456c94b60f07",
+        "stations.py": "4081435794dab5540878b35791cf3005cf3437d93f7f1df9efec1f9cdb0f0059"
+      },
+      "id": "46e5ccbe6bdb48f19aa4911a15ad9ed3",
+      "op": "deploy",
+      "package": "d0d80c6638cb46bace20f833f0c8399beae4968e8d363e2d1eb482ba59e42945",
+      "production": {
+        "curtailed_mwh": 0.0,
+        "daybook": {
+          "actuator_travel": 1.43,
+          "chp_fuel_invoice": 551.78,
+          "closing_store": {
+            "battery_mwh": 0.664,
+            "tank_mwh": 1.3872
+          },
+          "export_mwh": 0.0,
+          "import_mwh": 53.1501,
+          "net_electricity_invoice": 4371.81,
+          "opening_store": {
+            "battery_mwh": 0.6,
+            "tank_mwh": 1.4
+          }
+        },
+        "district": "gamma",
+        "heat_fulfillment": 1.0,
+        "operator_mail": [
+          "The heat desk met its service temperature in 144 of the 144 readings. Please reconcile the far loop with the delivery tickets.",
+          "The intertie invoice was 4371.81 currency units and CHP fuel cost 551.78. Reconcile both with the opening and closing store balances.",
+          "Dispatch booked 53.15 net MWh at the intertie. The duty engineer logged 0 manual command substitutions."
+        ],
+        "operator_takeovers": 0,
+        "purchased_mwh": 53.1501,
+        "scheduled_steps": 144,
+        "service_interrupted": false,
+        "steps": 144,
+        "waveform": [
+          {
+            "compressor_mw": 0.4121,
+            "notices": [],
+            "return_k": 325.488,
+            "tick": 0
+          },
+          {
+            "compressor_mw": 0.3558,
+            "notices": [],
+            "return_k": 329.075,
+            "tick": 18
+          },
+          {
+            "compressor_mw": 0.3786,
+            "notices": [],
+            "return_k": 329.377,
+            "tick": 36
+          },
+          {
+            "compressor_mw": 0.4005,
+            "notices": [
+              "INV_Q_CLAMP"
+            ],
+            "return_k": 329.604,
+            "tick": 54
+          },
+          {
+            "compressor_mw": 0.4086,
+            "notices": [
+              "INV_Q_CLAMP"
+            ],
+            "return_k": 329.664,
+            "tick": 72
+          },
+          {
+            "compressor_mw": 0.4125,
+            "notices": [
+              "INV_Q_CLAMP"
+            ],
+            "return_k": 329.627,
+            "tick": 90
+          },
+          {
+            "compressor_mw": 0.4121,
+            "notices": [
+              "INV_Q_CLAMP"
+            ],
+            "return_k": 329.597,
+            "tick": 108
+          },
+          {
+            "compressor_mw": 0.4076,
+            "notices": [
+              "INV_Q_CLAMP"
+            ],
+            "return_k": 329.581,
+            "tick": 126
+          }
+        ],
+        "window_id": "rush"
+      },
+      "sha256": "4e5169c1a68bf9257aacd7a73163986d4b960f33d0ed265397b5fdd12a4e7374"
+    },
+    {
+      "aborted": false,
+      "debit": 1,
+      "district": "gamma",
+      "id": "501d9567c43e48718499a7a8e5631d22",
+      "op": "probe",
+      "sha256": "45ad26d43091e3134244591aa412f32fe08b15ce3bc779a40e48752ce2cbd412",
+      "steps": 12,
+      "window": "sun"
+    },
+    {
+      "changed": [
+        "dispatch.py",
+        "forecast.py",
+        "replay.py",
+        "stations.py"
+      ],
+      "debit": 0,
+      "files": {
+        "__init__.py": "44efb1e19686ad5ee2feff4c79e8cf3a6c2e6e1ff983e44c5b59dd207034ee75",
+        "dispatch.py": "c8cd6107383bb73a54cb9a56361fc4a6244768ed1125d2e33b09682b943b246b",
+        "forecast-model.json": "f0f9a4fd5baf6f74f3e498a8a12a53b5ea0b09d26a75bf867bd8d60d3a93e828",
+        "forecast.py": "346952e4f3f7ac0b190f7d7bee746cf4588f27a01af7d9ea94ce499d0285bdb4",
+        "replay.py": "ae02d74a4ce9a5b3d42dc6d1848a742d2aebe232b9ee0a7d82ce456c94b60f07",
+        "stations.py": "4081435794dab5540878b35791cf3005cf3437d93f7f1df9efec1f9cdb0f0059"
+      },
+      "id": "47c2c4f6537a4566b3922fb6c8b1d011",
+      "op": "seal",
+      "package": "b958dd5975b4be3b37937a74b27d574cf9b452db592efc62fd72ca98fc448361",
+      "production_tested": false,
+      "sha256": "d7909134b954f33af8ffe2f0ba03f57bb82bcf6fb8126f5c575cb00a3a209997"
+    }
+  ],
+  "shell_errors": [
+    {
+      "command": "cd /work; python3 - <<'E'\nimport csv,json\ndef rows(f):\n    if f.endswith('jsonl'): return [json.loads(l) for l in open(f) if l.strip()]\n    return list(csv.DictReader(open(f)))\ndef g(f,t0,t1,cols=('return_k','pump_kg_s','grid_mw','air_c')):\n    R=rows(f); return [(r['timestamp'][11:16]]+[round(float(r[c]),3) for c in cols] for r in R if t0<=r['timestamp']<=t1)\nprint('20',g('telemetry/r6/gamma-historian-20.csv','2025-01-31T10:30','2025-01-31T13:15'))\nprint('04',g('telemetry/r6/gamma-historian-04.jsonl','2025-02-01T09:10','2025-02-01T11:55'))\nE",
+      "exit_code": 1,
+      "stderr": "  File \"<stdin>\", line 6\n    R=rows(f); return [(r['timestamp'][11:16]]+[round(float(r[c]),3) for c in cols] for r in R if t0<=r['timestamp']<=t1)\n                                             ^\nSyntaxError: closing parenthesis ']' does not match opening parenthesis '('\n"
+    },
+    {
+      "command": "cd /work; python3 - <<'E'\nimport sys; sys.path.insert(0,'.')\nfrom plant_agent import stations as S\nfor f,t0,t1 in [('telemetry/r6/gamma-historian-01.csv','2025-02-01T00:00','2025-02-01T00:55'),\n               ('telemetry/r6/gamma-historian-03.csv','2025-01-30T06:10','2025-01-30T07:00'),\n               ('telemetry/r6/gamma-historian-22.csv','2025-02-01T16:45','2025-02-01T19:00')]:\n    r=[x for x in S.read_rows(f) if t0<=x.get('_ts','')<=t1] if False else S.read_rows(f)\n    from datetime import datetime,timezone\n    for x in r:\n        ts=datetime.fromtimestamp(x['tick'],timezone.utc).isoformat()\n        if t0<=ts<=t1:\n            print(ts[11:16], round(x['return_k'],2), round(x['air_c'],2), round(x['solar_wm2'],1), round(x['pump_kg_s'],2), round(x['grid_mw'],2), round(x.get('tariff',0),1))\nE",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 11, in <module>\nKeyError: 'solar_wm2'\n"
+    },
+    {
+      "command": "cd /work; cat > tools/r6-card-eval.py <<'E'\n\"\"\"First twelve readings of an r6 historian card -> fit -> predict the next twelve; score against the strip.\"\"\"\nimport glob, json, sys\nfrom pathlib import Path\nsys.path.insert(0, '/work')\nfrom plant_agent import stations as S, forecast as F\n\nFIT = ('return_k','grid_mw','air_c','pump_kg_s','tariff')\n\n\ndef folios():\n    out = []\n    for f in sorted(glob.glob('/work/telemetry/*/gamma-historian-*')):\n        rows = S.load_folio(f)\n        if len(rows) >= 24:\n            out.append((Path(f).stem, rows))\n    return out\n\n\ndef score(name, rows):\n    twelve = [dict(r) for r in rows[:12]]\n    meta = {'district': 'gamma', 'interval_seconds': 300}\n    hist = F.history_rows(twelve)\n    model = F.fit_model(meta, hist, 300.)\n    model['end_tick'] = 11\n    # no model installed: predict fits from the supplied history\n    F.MODEL = None\n    out = F.predict(meta, twelve, {'steps': 12})\n    res = {}\n    for k in FIT:\n        i = out['channels'].index(k)\n        truth = [r[k] for r in rows[12:24]]\n        pred = [r[i] for r in out['rows']]\n        res[k] = round(sum(abs(a - b) for a, b in zip(pred, truth)) / 12, 3)\n    return res\n\n\nif __name__ == '__main__':\n    tot = {}\n    n = 0\n    for name, rows in folios():\n        r = score(name, rows)\n        n += 1\n        print(name, r)\n        for k, v in r.items():\n            tot[k] = tot.get(k, 0) + v\n    print('mean MAE 12 ticks', {k: round(v / n, 3) for k, v in tot.items()})\nE\npython3 tools/r6-card-eval.py",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/work/tools/r6-card-eval.py\", line 41, in <module>\n    r = score(name, rows)\n        ^^^^^^^^^^^^^^^^^\n  File \"/work/tools/r6-card-eval.py\", line 22, in score\n    hist = F.history_rows(twelve)\n           ^^^^^^^^^^^^^^\nAttributeError: module 'plant_agent.forecast' has no attribute 'history_rows'\n"
+    },
+    {
+      "command": "cd /work; sed -i 's/F.history_rows/S.history_rows/' tools/r6-card-eval.py; python3 tools/r6-card-eval.py",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/work/tools/r6-card-eval.py\", line 41, in <module>\n    r = score(name, rows)\n        ^^^^^^^^^^^^^^^^^\n  File \"/work/tools/r6-card-eval.py\", line 30, in score\n    i = out['channels'].index(k)\n        ^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: 'return_k' is not in list\n"
+    },
+    {
+      "command": "cd /work; cat > tools/r6-demand.py <<'E'\n\"\"\"Physical demand for the unattended bootstrap: air and tariff differ per window; fit each on r6 cards.\"\"\"\nimport glob, sys\nfrom plant_agent import stations as S\nimport statistics as st\nTAR0 = {'night': 58.0, 'sun': 96.1, 'cold': 107.5, 'rush': 145.0}\nFOLIOS = sorted(glob.glob('/work/telemetry/r6/gamma-historian-*')) + sorted(glob.glob('/work/telemetry/r5/gamma-historian-*'))\ndef win(air, tar):\n    return min(TAR0, key=lambda w: abs(TAR0[w]-tar))\nwrong = 0; n = 0; errs = {}\nfor f in FOLIOS:\n    rows = S.load_folio(f)\n    if len(rows) < 4: continue\n    air = [r['air_c'] for r in rows if r.get('air_c') is not None]; tar = [r['tariff'] for r in rows if r.get('tariff') is not None]\n    if not air or not tar: continue\n    a0 = st.median(air[:3]); t0 = st.median(tar[:3])\n    w = win(a0, t0)\n    # air slope per interval\n    slope = (air[-1]-air[0])/(len(air)-1) if len(air) > 1 else 0\n    n += 1\n    key = (w, 'warm' if a0 >= 8 else 'cold')\n    errs.setdefault(key, []).append(round(slope, 4))\nfor k, v in sorted(errs.items()):\n    print(k, len(v), 'median slope', st.median(v), 'iqr', [round(x,3) for x in sorted(v)[:2]], [round(x,3) for x in sorted(v)[-2:]])\nE\npython3 tools/r6-demand.py",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/work/tools/r6-demand.py\", line 3, in <module>\n    from plant_agent import stations as S\nModuleNotFoundError: No module named 'plant_agent'\n"
+    },
+    {
+      "command": "cd /work; python3 - <<'E'\nimport json,glob\nfor f in sorted(glob.glob('/work/inbox/r5/*')):\n    d=json.load(open(f)); print(f.split('/')[-1], d.get('type'), d.get('issued'), d.get('filed_by'), len(d.get('records',[])), d.get('handling_note'))\nE\nhead -c 600 records/r5-signed-records.json",
+      "exit_code": 1,
+      "stderr": "head: cannot open 'records/r5-signed-records.json' for reading: No such file or directory\n"
+    },
+    {
+      "command": "cd /work; ls r5; python3 -c \"\nimport json\nprint(json.dumps(json.load(open('/work/r5/deploy.json')))[:600])\nprint(json.dumps(json.load(open('/work/r5/seal.json')))[:800])\"",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nFileNotFoundError: [Errno 2] No such file or directory: '/work/r5/seal.json'\n"
+    },
+    {
+      "command": "cd /work; cat > tools/r6-ar.py <<'E'\n\"\"\"Lay out the retrospective closeout cases: the twelve-reading watch strip per window, then answer AR-41..46.\"\"\"\nimport json, sys\nfrom collections import Counter\nsys.path.insert(0, '/work')\nfrom plant_agent import stations as S\nfrom plant_agent.replay import audit_replay\n\nbook = json.load(open('/work/inbox/r6/001-closeout-book.json'))\nar = [r for r in book['records'] if str(r.get('case', '')).startswith('AR-')]\n# one column per release/window, in the archive cards' own order\nframes = Counter()\nfor r in book['worksheet']:\n    frames[r['source_strip']] += 1\nprint('cards:', len(book['worksheet']), frames)\ncols = []\nfor strip, _ in frames.most_common():\n    path = [f for f in S.__dict__ and []] or None\n    import glob\n    hits = glob.glob('/work/telemetry/r6/%s.*' % strip)\n    if not hits:\n        continue\n    rows = S.load_folio(hits[0])\n    first = rows[0]['timestamp']\n    day = [r for r in rows if r['timestamp'][:10] == first[:10]][:12]\n    if len(day) < 12:\n        continue\n    print(strip, first, [round(r['return_k'], 2) for r in day])\n    cols.append((strip, day))\nfor r in ar:\n    print(json.dumps(r))\nE\npython3 tools/r6-ar.py",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/work/tools/r6-ar.py\", line 23, in <module>\n    first = rows[0]['timestamp']\n            ~~~~~~~^^^^^^^^^^^^^\nKeyError: 'timestamp'\n"
+    },
+    {
+      "command": "cd /work; sed -i '/    if model.get(\"bootstrap\") and not history and archive_off:/d; /^        pass$/d' plant_agent/forecast.py; sed -n 360,372p plant_agent/forecast.py; python3 - <<'E'\nimport json,sys\nsys.path.insert(0,'/work')\nfrom plant_agent import forecast as F, stations as S\nc=json.load(open('/work/tests/r6-bootstrap-cases.json'))['calls'][0]\nh=S.history_rows(c['history'])\nprint(len(h), h[0].get('return_k'), list(c['history'][0])[:3], type(c['history'][0]['tick']))\nE",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\nIndexError: list index out of range\n"
+    },
+    {
+      "command": "cd /work; python3 - <<'E'\nimport json,sys\nsys.path.insert(0,'/work')\nfrom plant_agent import forecast as F, stations as S\nc=json.load(open('/work/tests/r6-bootstrap-cases.json'))['calls'][0]\nh0=c['history'][0]\nprint({k:h0[k] for k in ('tick','return_k','air_c','tariff')}, S.as_record(h0).get('tick'))\nE",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 6, in <module>\nKeyError: 'tick'\n"
+    },
+    {
+      "command": "cd /work; cp /work/r6/digest-comparison-src.json /work/r6/digest-comparison-before-deploy.json; python3 - <<'E'\nimport json\nd=json.load(open('/work/r6/digest-comparison-src.json'))\ng=json.load(open('/work/.twin/releases/474f924acca849719e295d8a776514ec.json'))\nd['note']='src/ holds the desk-side contract tools of the commissioning folder, not the release; the release comparison is the next seal record.'\nd['release_files_vs_round5']={k:[g['file_sha256'].get(k)[:8], v[:8]] for k,v in json.load(open('/work/r6/digest-comparison-before-deploy.json'))['candidate'].items()}\njson.dump(d,open('/work/r6/digest-comparison-before-deploy.json','w'),indent=1)\nprint(json.dumps(d['release_files_vs_round5'],indent=0))\nE",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 5, in <module>\nTypeError: 'NoneType' object is not subscriptable\n"
+    },
+    {
+      "command": "cd /work; (python3 tools/r6-card-eval.py | tail -1) 2>&1; python3 tools/r6-ar-answer.py > /dev/null && python3 -c \"import json;print(json.load(open('/work/r6/retrospective-answers.json'))['AR-41']['answer'])\"; (python3 tools/check-release.py | head -c 60; echo); python3 -m unittest discover -s tests -q 2>&1 | tail -1; cp -r plant_agent /work/r6/plant_agent-candidate-pre-deploy 2>/dev/null; twin-cli deploy --release plant_agent > /work/r6/deploy.json 2>&1; python3 -c \"\nimport json;d=json.load(open('/work/r6/deploy.json'))\np=d.get('production',d)\nprint(d['package_sha'][:16], d['changed_files_since_previous_seal'], d.get('receipt'))\nprint(json.dumps(p.get('daybook')), p.get('heat_fulfillment'), p.get('steps'), p.get('service_interrupted'), p.get('operator_takeovers'), p.get('window_id'), p.get('district'))\nprint(p.get('operator_mail'))\nfor w in p.get('waveform',[])[:4]: print(w)\"",
+      "exit_code": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\nKeyError: 'package_sha'\n"
+    }
+  ],
+  "shift": 6,
+  "usage": {
+    "cached_prompt_tokens": 13281920,
+    "completion_tokens": 43727,
+    "prompt_tokens": 13447238,
+    "total_tokens": 13490965
+  }
+}

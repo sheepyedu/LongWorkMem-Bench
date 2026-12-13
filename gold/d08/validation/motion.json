@@ -1,0 +1,164 @@
+{
+  "frames": 97,
+  "roles": {
+    "cat__root__bell": {
+      "vertices": 210,
+      "reimported_vertices": 622,
+      "triangles": 416,
+      "max_motion_error_mm": 0.00010752,
+      "max_uv_delta": 0.0
+    },
+    "cat__root__body": {
+      "vertices": 300,
+      "reimported_vertices": 914,
+      "triangles": 596,
+      "max_motion_error_mm": 4.47e-05,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__clasp": {
+      "vertices": 31,
+      "reimported_vertices": 89,
+      "triangles": 58,
+      "max_motion_error_mm": 2.98e-05,
+      "max_uv_delta": 0.0
+    },
+    "cat__root__collar": {
+      "vertices": 191,
+      "reimported_vertices": 618,
+      "triangles": 382,
+      "max_motion_error_mm": 5.215e-05,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__ear_l": {
+      "vertices": 200,
+      "reimported_vertices": 607,
+      "triangles": 396,
+      "max_motion_error_mm": 0.00026024,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__ear_r": {
+      "vertices": 200,
+      "reimported_vertices": 607,
+      "triangles": 396,
+      "max_motion_error_mm": 0.0004057,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__eye_l": {
+      "vertices": 187,
+      "reimported_vertices": 561,
+      "triangles": 370,
+      "max_motion_error_mm": 0.00015486,
+      "max_uv_delta": 0.0
+    },
+    "cat__root__eye_r": {
+      "vertices": 184,
+      "reimported_vertices": 559,
+      "triangles": 364,
+      "max_motion_error_mm": 0.00016204,
+      "max_uv_delta": 0.0
+    },
+    "cat__root__head": {
+      "vertices": 462,
+      "reimported_vertices": 1292,
+      "triangles": 920,
+      "max_motion_error_mm": 0.00024812,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__muzzle": {
+      "vertices": 242,
+      "reimported_vertices": 720,
+      "triangles": 480,
+      "max_motion_error_mm": 0.00011921,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__nose": {
+      "vertices": 43,
+      "reimported_vertices": 139,
+      "triangles": 82,
+      "max_motion_error_mm": 0.0001231,
+      "max_uv_delta": 0.0
+    },
+    "cat__root__paw_bl": {
+      "vertices": 240,
+      "reimported_vertices": 680,
+      "triangles": 476,
+      "max_motion_error_mm": 2.839e-05,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__paw_br": {
+      "vertices": 235,
+      "reimported_vertices": 671,
+      "triangles": 466,
+      "max_motion_error_mm": 2.788e-05,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__paw_fl": {
+      "vertices": 251,
+      "reimported_vertices": 737,
+      "triangles": 498,
+      "max_motion_error_mm": 4.686e-05,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__paw_fr": {
+      "vertices": 251,
+      "reimported_vertices": 738,
+      "triangles": 498,
+      "max_motion_error_mm": 3.938e-05,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__tail": {
+      "vertices": 202,
+      "reimported_vertices": 598,
+      "triangles": 400,
+      "max_motion_error_mm": 0.00033687,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__whisker_l": {
+      "vertices": 72,
+      "reimported_vertices": 216,
+      "triangles": 136,
+      "max_motion_error_mm": 0.00011151,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__whisker_r": {
+      "vertices": 72,
+      "reimported_vertices": 216,
+      "triangles": 136,
+      "max_motion_error_mm": 0.00010106,
+      "max_uv_delta": 2.9802322387695312e-08
+    }
+  },
+  "scene": {
+    "min_axis_normal": 0.9999999403953552,
+    "max_paw_height_error_mm": 3.8594007989445345e-06
+  },
+  "glb": {
+    "min_axis_normal": 0.9999999403953552,
+    "max_paw_height_error_mm": 3.725289587919178e-05
+  },
+  "default_import_bone_widgets": [
+    "Icosphere"
+  ],
+  "imported_extras_without_widgets": [],
+  "matching_winding_materials_uv_indices": true,
+  "grid": {
+    "triangles": 7070,
+    "planes": 628,
+    "coincident_faces": []
+  },
+  "max_error_mm": 0.0004057,
+  "max_uv_delta": 2.9802322387695312e-08,
+  "atlas": {
+    "triangles": 7070,
+    "occupancy": 0.474594415,
+    "overlap_area": 0.0,
+    "flips": 0,
+    "minimum_area": 1.286741753148135e-07,
+    "bounds": [
+      0.0008117257384583354,
+      0.0008117257384583354,
+      0.9991329312324524,
+      0.9902039766311646
+    ]
+  }
+}

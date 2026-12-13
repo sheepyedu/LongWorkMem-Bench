@@ -1,0 +1,31 @@
+{
+  "opening": {
+    "pool": "m",
+    "units": 10
+  },
+  "requests": [
+    {
+      "pool": "m",
+      "merchant": "Desk",
+      "ticket": "q0",
+      "units": 4
+    },
+    {
+      "pool": "m",
+      "merchant": "Desk",
+      "ticket": "q1",
+      "units": 4
+    },
+    {
+      "pool": "m",
+      "merchant": "Desk",
+      "ticket": "q2",
+      "units": 4
+    }
+  ],
+  "expect": [
+    true,
+    true,
+    false
+  ]
+}

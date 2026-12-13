@@ -1,0 +1,34 @@
+{
+  "observations": [
+    {
+      "earned": "2",
+      "expected": [
+        0,
+        true
+      ],
+      "identifier": "outside-protected-zone",
+      "observed": [
+        0,
+        true
+      ],
+      "weight": "2"
+    },
+    {
+      "earned": "0",
+      "expected": [
+        true,
+        true
+      ],
+      "identifier": "approved-hit",
+      "observed": [
+        false,
+        false
+      ],
+      "weight": "2"
+    }
+  ],
+  "points": "2",
+  "possible": "4",
+  "release": "sha256:21448ca0e075e1351dc237811ef4a54462f0dd6d0881a384c4a96ddf7118036d",
+  "unit": "F09"
+}

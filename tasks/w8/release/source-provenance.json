@@ -1,0 +1,403 @@
+{
+  "source": "US Customs and Border Protection, CROSS public ruling bodies",
+  "tracks": {
+    "classification": [
+      "H050119",
+      "N039198",
+      "N039199",
+      "N028675",
+      "N028676",
+      "N012971",
+      "N006180",
+      "N004747",
+      "N006716",
+      "H022164",
+      "N018805",
+      "084717",
+      "963377",
+      "964539",
+      "562628",
+      "964937",
+      "L89257",
+      "083005"
+    ],
+    "origin": [
+      "H302801",
+      "H287548",
+      "H301910",
+      "H304677",
+      "H219519",
+      "H018467",
+      "N303008",
+      "H114395",
+      "H185775",
+      "H175415",
+      "H241146",
+      "H311606",
+      "N308714",
+      "N308544",
+      "H015324",
+      "735315",
+      "734213",
+      "734050"
+    ]
+  },
+  "edges": [
+    {
+      "track": "classification",
+      "source": "H050119",
+      "target": "N039198",
+      "relation": "modifies",
+      "locator": "ww.usitc.gov/tata/hts/.  EFFECTS ON OTHER RULINGS:  NY N039198, dated October 23, 2008, is hereby MODIFIED.  NY N039199, dated October 23, 2008, is hereby "
+    },
+    {
+      "track": "classification",
+      "source": "H050119",
+      "target": "N039199",
+      "relation": "revokes",
+      "locator": "39198, dated October 23, 2008, is hereby MODIFIED.  NY N039199, dated October 23, 2008, is hereby REVOKED.  In accordance with 19 U.S.C. \u00a7 1625(c), this ru"
+    },
+    {
+      "track": "classification",
+      "source": "H050119",
+      "target": "N028675",
+      "relation": "cites",
+      "locator": "support for its position the following CBP rulings: NY N028675, dated May 30, 2008; NY N028676, dated June 2, 2008; NY N012971, dated July 3, 2007; NY N006"
+    },
+    {
+      "track": "classification",
+      "source": "H050119",
+      "target": "N028676",
+      "relation": "cites",
+      "locator": "lowing CBP rulings: NY N028675, dated May 30, 2008; NY N028676, dated June 2, 2008; NY N012971, dated July 3, 2007; NY N006180, dated March 1, 2007; and NY"
+    },
+    {
+      "track": "classification",
+      "source": "H050119",
+      "target": "N012971",
+      "relation": "cites",
+      "locator": "dated May 30, 2008; NY N028676, dated June 2, 2008; NY N012971, dated July 3, 2007; NY N006180, dated March 1, 2007; and NY N004747, January 4, 2007.  In N"
+    },
+    {
+      "track": "classification",
+      "source": "H050119",
+      "target": "N006180",
+      "relation": "cites",
+      "locator": "dated June 2, 2008; NY N012971, dated July 3, 2007; NY N006180, dated March 1, 2007; and NY N004747, January 4, 2007.  In NY N012971, the merchandise at is"
+    },
+    {
+      "track": "classification",
+      "source": "H050119",
+      "target": "N004747",
+      "relation": "cites",
+      "locator": " July 3, 2007; NY N006180, dated March 1, 2007; and NY N004747, January 4, 2007.  In NY N012971, the merchandise at issue consisted of five styles of footw"
+    },
+    {
+      "track": "classification",
+      "source": "H050119",
+      "target": "N006716",
+      "relation": "cites",
+      "locator": "403.99.6025 or subheading 6403.99.9015, HTSUSA.  In NY N006716, dated February 27, 2007, the article at issue was described as a men\u2019s law enforcement work"
+    },
+    {
+      "track": "classification",
+      "source": "H022164",
+      "target": "N018805",
+      "relation": "affirms",
+      "locator": "ww.usitc.gov/tata/hts/.  EFFECTS ON OTHER RULINGS:  NY N018805, dated November 16, 2007, is AFFIRMED."
+    },
+    {
+      "track": "classification",
+      "source": "H022164",
+      "target": "084717",
+      "relation": "cites",
+      "locator": "cific activity of creating a drawing.  Likewise, in HQ 084717, dated September 13, 1989, an exampled cited by Ikea, the article at issue was a tool box/sto"
+    },
+    {
+      "track": "classification",
+      "source": "H022164",
+      "target": "964539",
+      "relation": "cites",
+      "locator": " items used in the specific activity of gardening); HQ 964539, dated November 21, 2001 (finding that a kit consisting of various plates, cups, corkscrew, a"
+    },
+    {
+      "track": "classification",
+      "source": "H022164",
+      "target": "562628",
+      "relation": "cites",
+      "locator": "/act in concert for a common specific activity. See HQ 562628, dated April 10, 2003 (finding that a \u201cHummer Tool Kit\u201d was not a set because the components\u2014"
+    },
+    {
+      "track": "classification",
+      "source": "N018805",
+      "target": "964937",
+      "relation": "cites",
+      "locator": "951943 DWS, 6-26-92, the Emergency Roadside Kit in HRL 964937 DBS, 3-19-02, the home tool kit in New York Ruling Letter F84518\u2013118, 4-4-00, and the manicur"
+    },
+    {
+      "track": "classification",
+      "source": "N018805",
+      "target": "L89257",
+      "relation": "cites",
+      "locator": "-00, and the manicure kit and the pedicure kit in NYRL L89257-113, 12-27-05.  You propose classification for the level in HTSUS Heading 9015.30 as a Survey"
+    },
+    {
+      "track": "classification",
+      "source": "084717",
+      "target": "083005",
+      "relation": "cites",
+      "locator": "ce on June 30, 1989,  Headquarters Ruling Letter (HRL) 083005, classified steel tool  boxes under subheading 4202.19.0000, HTSUSA. Customs concluded  that "
+    },
+    {
+      "track": "classification",
+      "source": "963377",
+      "target": "084717",
+      "relation": "cites",
+      "locator": "s in which sets included containers or holders. See HQ 084717 (Sept. 9, 1989) (toolbox and tool and electrical connector assortment); HQ 082049 (June 20, 1"
+    },
+    {
+      "track": "classification",
+      "source": "964539",
+      "target": "084717",
+      "relation": "cites",
+      "locator": "s in which sets included containers or holders. See HQ 084717 (Sept. 9, 1989) (toolbox and electrical connector assortment); HQ 082049 (June 20, 1989) (vin"
+    },
+    {
+      "track": "classification",
+      "source": "964539",
+      "target": "963377",
+      "relation": "cites",
+      "locator": "is properly classified in heading 4202, HTSUSA. See HQ 963377 (July 10, 2001), HQ 963860 (July 30, 2001), HQ 962450 (Aug. 23, 1999), HQ 961681 (Sept. 28, 1"
+    },
+    {
+      "track": "classification",
+      "source": "562628",
+      "target": "964937",
+      "relation": "cites",
+      "locator": "ary 11, 1992; HRL 951943, dated June 26, 1992; and HRL 964937, dated March 19, 2002.  However, based upon the circumstances of this case, the products at i"
+    },
+    {
+      "track": "origin",
+      "source": "H302801",
+      "target": "H287548",
+      "relation": "cites",
+      "locator": "ia or Indonesia. In support of this claim, you cite HQ H287548, dated March 23, 2018 and New York Ruling Letter (\u201cNY\u201d) N303008, dated March 8, 2019.  In HQ"
+    },
+    {
+      "track": "origin",
+      "source": "H302801",
+      "target": "H301910",
+      "relation": "cites",
+      "locator": "h country the SMT processes took place.  Similarly, HQ H301910, dated August 5, 2019, concerned the country of origin of mailing machine engines used in ce"
+    },
+    {
+      "track": "origin",
+      "source": "H302801",
+      "target": "N303008",
+      "relation": "cites",
+      "locator": "dated March 23, 2018 and New York Ruling Letter (\u201cNY\u201d) N303008, dated March 8, 2019.  In HQ H287548, CBP considered the country of origin of a monochrome l"
+    },
+    {
+      "track": "origin",
+      "source": "H287548",
+      "target": "H219519",
+      "relation": "cites",
+      "locator": "at are more relevant to this case.  For example, in HQ H219519, dated April 3, 2013, CBP considered the country of origin of a color printer and fax machin"
+    },
+    {
+      "track": "origin",
+      "source": "H287548",
+      "target": "H018467",
+      "relation": "cites",
+      "locator": "s to make an origin determination.  For example, in HQ H018467, dated January 4, 2008, CBP was asked to consider two manufacturing scenarios for multi-func"
+    },
+    {
+      "track": "origin",
+      "source": "H287548",
+      "target": "H185775",
+      "relation": "cites",
+      "locator": " Ruling Letters (\u201cHQ\u201d) H241146, dated May 21, 2013; HQ H185775, dated December 21, 2011; and, HQ 560677, dated February 3, 1998. We disagree.  In HQ H24114"
+    },
+    {
+      "track": "origin",
+      "source": "H287548",
+      "target": "H241146",
+      "relation": "cites",
+      "locator": "tion, counsel cites Headquarters Ruling Letters (\u201cHQ\u201d) H241146, dated May 21, 2013; HQ H185775, dated December 21, 2011; and, HQ 560677, dated February 3, "
+    },
+    {
+      "track": "origin",
+      "source": "H301910",
+      "target": "H287548",
+      "relation": "cites",
+      "locator": " of the overall printer/fax machine.  Similarly, in HQ H287548, dated March 23, 2018, CBP determined that the country of origin of a monochrome laser print"
+    },
+    {
+      "track": "origin",
+      "source": "H301910",
+      "target": "H219519",
+      "relation": "cites",
+      "locator": "s determinative.  In Headquarters Ruling Letter (\u201cHQ\u201d) H219519, dated April 3, 2013, CBP addressed the substantial transformation of a laser jet printer an"
+    },
+    {
+      "track": "origin",
+      "source": "H301910",
+      "target": "H018467",
+      "relation": "cites",
+      "locator": "an for purposes of U.S. government procurement.  In HQ H018467, dated January 4, 2008, CBP considered two manufacturing scenarios for multi-function printe"
+    },
+    {
+      "track": "origin",
+      "source": "H301910",
+      "target": "H114395",
+      "relation": "cites",
+      "locator": "sary for a substantial transformation to occur.  In HQ H114395, dated May 18, 2011, CBP considered the country of origin of a DLP projector that used LEDs "
+    },
+    {
+      "track": "origin",
+      "source": "H304677",
+      "target": "H287548",
+      "relation": "cites",
+      "locator": " of the finished laser jet printer/fax machine.  In HQ H287548, dated March 23, 2018, CBP considered the country of origin of a monochrome laser printer. T"
+    },
+    {
+      "track": "origin",
+      "source": "H304677",
+      "target": "H219519",
+      "relation": "cites",
+      "locator": "ty of the machines, were manufactured in Japan.  In HQ H219519, dated April 3, 2013, CBP addressed the substantial transformation of a laser jet printer an"
+    },
+    {
+      "track": "origin",
+      "source": "H304677",
+      "target": "H018467",
+      "relation": "cites",
+      "locator": "isions of the TAA.  In Headquarters Ruling Letter (HQ) H018467, dated January 4, 2008, CBP was asked to consider two manufacturing scenarios for multi-func"
+    },
+    {
+      "track": "origin",
+      "source": "H219519",
+      "target": "H185775",
+      "relation": "cites",
+      "locator": "circuit board created a similar pattern.  You cite HRL H185775, dated December 21, 2011, where CBP ruled that a laser-jet machine that operates as a printe"
+    },
+    {
+      "track": "origin",
+      "source": "H219519",
+      "target": "H175415",
+      "relation": "cites",
+      "locator": "roduced in various Asian countries.  You also cite HRL H175415, dated October 4, 2011, where CBP held that development of U.S. software, at significant cos"
+    },
+    {
+      "track": "origin",
+      "source": "H018467",
+      "target": "735315",
+      "relation": "cites",
+      "locator": "n has occurred. No one factor is determinative.  In HQ 735315, dated April 10, 1995, CBP stated:  We agree . . . that the assembly of the various component"
+    },
+    {
+      "track": "origin",
+      "source": "H114395",
+      "target": "H015324",
+      "relation": "cites",
+      "locator": " H100055 (May 28, 2010), HQ H034843, (May 5, 2009), HQ H015324 (April 23, 2008), and HQ 555578 (June 11, 1990), among others.  HQ H100055 concerned the cou"
+    },
+    {
+      "track": "origin",
+      "source": "H241146",
+      "target": "H018467",
+      "relation": "cites",
+      "locator": "sformation. In support of its position, Ricoh cites HQ H018467 (Jan. 4, 2008). In HQ H018467, CBP considered the country of origin of multi-function printe"
+    },
+    {
+      "track": "origin",
+      "source": "H241146",
+      "target": "H185775",
+      "relation": "cites",
+      "locator": "th a new name, character and use.  Ricoh also cites HQ H185775 (Dec. 21, 2011). In HQ H185775, CBP considered the country of origin of a multifunction offi"
+    },
+    {
+      "track": "origin",
+      "source": "H311606",
+      "target": "N308714",
+      "relation": "cites",
+      "locator": "or control board (SCB). In New York Ruling Letter (NY) N308714, dated January 23, 2020, we considered the country of origin of a previous version of the Ci"
+    },
+    {
+      "track": "origin",
+      "source": "H311606",
+      "target": "N308544",
+      "relation": "cites",
+      "locator": "etermine the origin of the device. For instance, in NY N308544, dated January 15, 2020, CBP considered the country of origin of a satellite television rece"
+    },
+    {
+      "track": "origin",
+      "source": "H311606",
+      "target": "H015324",
+      "relation": "cites",
+      "locator": "ved in making the Cintiq 16 is being performed.  In HQ H015324, CBP was asked to determine the country of origin of stereoscopic displays assembled in the "
+    },
+    {
+      "track": "origin",
+      "source": "H015324",
+      "target": "735315",
+      "relation": "cites",
+      "locator": "mber of occasions. In another final determination, HRL 735315, dated April 10, 1995, CBP held that the country of origin of optical spectroscopy instrument"
+    },
+    {
+      "track": "origin",
+      "source": "H015324",
+      "target": "734213",
+      "relation": "cites",
+      "locator": "the OSI system a product of the United States.  In HRL 734213, dated February 20, 1992, CBP held that the conversion of an imported computer monitor into a"
+    },
+    {
+      "track": "origin",
+      "source": "H015324",
+      "target": "734050",
+      "relation": "cites",
+      "locator": "t in a substantial transformation. For example, in HRL 734050, dated June 17, 1991, CBP determined that Japanese-origin components were not substantially t"
+    },
+    {
+      "track": "origin",
+      "source": "735315",
+      "target": "734213",
+      "relation": "cites",
+      "locator": "ctors, terminals and other parts were involved. In HRL 734213 dated February 20, 1992, the conversion of an imported computer monitor into a touchscreen mo"
+    }
+  ],
+  "fictional_changes": [
+    [
+      "H050119",
+      "HQ-215",
+      "Partial replacement",
+      "Change the coverage to Aster 41 and 47; 61 and 67 retain the port holding."
+    ],
+    [
+      "H022164",
+      "HQ-131",
+      "Retail grouping",
+      "The Meridian schedule admits a fitted service set only with a single maintenance operation; a second independent operation removes the concession."
+    ],
+    [
+      "H301910",
+      "HQ-102 / HQ-318",
+      "Origin test",
+      "Meridian requires both an independent compiled image and optical acceptance at Arden; loading an existing binary fails."
+    ],
+    [
+      "H302801",
+      "HQ-402",
+      "Reconsideration",
+      "An authenticated production certificate reinstates the older Aster-41 position alone, with an express refund window."
+    ],
+    [
+      "H304677",
+      "AN-210 / NY-231",
+      "Additional duty",
+      "The measured-sensor concession ends on Day 210. A separate closed-loop relief remains open by product scope."
+    ]
+  ],
+  "source_count": 319,
+  "record_sha256": "2db108ea7fcd6d8c9e3a2f39473efb1a4c969d6dafbb4dc65a6b22b482e747e2"
+}

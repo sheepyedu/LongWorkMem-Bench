@@ -1,0 +1,369 @@
+[
+  {
+    "filename": "annotated_types-0.8.0-py3-none-any.whl",
+    "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf",
+    "roles": [
+      "participant"
+    ]
+  },
+  {
+    "filename": "clarabel-0.11.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "sha256": "c8c41aaa6f3f8c0f3bd9d86c3e568dcaee079562c075bd2ec9fb3a80287380ef",
+    "roles": [
+      "participant"
+    ]
+  },
+  {
+    "filename": "cloudpickle-3.1.3-py3-none-any.whl",
+    "sha256": "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb",
+    "roles": [
+      "participant"
+    ]
+  },
+  {
+    "filename": "contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "875f42444c9cf48d56f724f2637e60d0f73b3b12c9041e1484580a233edf9591",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "cvxpy-1.9.4-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "f2049c0534988c3a023b58e436844b018db0ec2b24a30f200d6d6750c1da3b15",
+    "roles": [
+      "participant"
+    ]
+  },
+  {
+    "filename": "cycler-0.12.1-py3-none-any.whl",
+    "sha256": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "deepdiff-8.6.2-py3-none-any.whl",
+    "sha256": "4d22034a866c3928303a9332c279362f714192d9305bac17c498720d095fd1b4",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "b5d90b9fac1989a85661c3e4b2a9d482f98b62b7fdc817178f117a26e7329118",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "geojson-3.3.0-py3-none-any.whl",
+    "sha256": "a2d885187eeaa8b357600b3fcc9d963cb4300d1694196636dbd7eddc82fd0825",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "highspy-1.16.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "3e52f3bf63d818d3a8cb9f437beb35cb5d77fbadd462317c6cdaa1933e476ec7",
+    "roles": [
+      "participant"
+    ]
+  },
+  {
+    "filename": "jinja2-3.1.6-py3-none-any.whl",
+    "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+    "roles": [
+      "participant"
+    ]
+  },
+  {
+    "filename": "joblib-1.6.0-py3-none-any.whl",
+    "sha256": "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba",
+    "roles": [
+      "participant"
+    ]
+  },
+  {
+    "filename": "kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "34633ecf50d16187ab8e5528b7a2530f2feb4e23f300db4672538b51cfc5cd38",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "lightgbm-4.7.0-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "d23e922acd891e77212e4d0fbcee9ba973c96dee479491341d05ba595357ebb7",
+    "roles": [
+      "participant"
+    ]
+  },
+  {
+    "filename": "lightsim2grid-0.11.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "36e7761d8cb8f33386bee63109ecfe8dd69aac6a334d82058f2d9f416df1cbf3",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "8e124f974786f831d6043728e38296969d3579db8896fe004682f5758e613581",
+    "roles": [
+      "participant"
+    ]
+  },
+  {
+    "filename": "matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "df4f7784aca81a94f254c0a2767d592ee25f407e488f5fa7203e51093fb6ca27",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "mypy_extensions-1.2.0-py3-none-any.whl",
+    "sha256": "993e7a20aa5671eb41a7132cf555af30062da99729601601b9a8382b11cae768",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "narwhals-2.30.0-py3-none-any.whl",
+    "sha256": "b46b33de7b34d75af41bfcb1e1c4cebf9f0426e2c5d1a72a88e57adae9ffefba",
+    "roles": [
+      "participant"
+    ]
+  },
+  {
+    "filename": "networkx-3.7-py3-none-any.whl",
+    "sha256": "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507",
+    "roles": [
+      "participant",
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "orderly_set-5.5.0-py3-none-any.whl",
+    "sha256": "46f0b801948e98f427b412fcabb831677194c05c3b699b80de260374baa0b1e7",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "osqp-1.1.3-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "6ceef7fb4f332892b6e0bbc17323d5c9e028c3f9db726b62a15d876d0f81cc06",
+    "roles": [
+      "participant"
+    ]
+  },
+  {
+    "filename": "packaging-25.0-py3-none-any.whl",
+    "sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "pandapipes-0.14.0-py3-none-any.whl",
+    "sha256": "1d00b7982083af885a6e2cadf758541fa93cc2711eae62315f7c06ec2d805001",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "pandapower-3.3.3-py3-none-any.whl",
+    "sha256": "d67358885242574b7303df8d2c128b1340bbf6bd7c344407ccebbc8dc539b57e",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "pandas-2.3.3-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "b3d11d2fda7eb164ef27ffc14b4fcab16a80e1ce67e9f57e19ec0afaf715ba89",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "pandera-0.26.1-py3-none-any.whl",
+    "sha256": "1ff5b70556ce2f85c6b27e8fbe835a1761972f4d05f6548b4686b0db26ecb73b",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "pip-26.3-py3-none-any.whl",
+    "sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "pybind11-3.1.0-py3-none-any.whl",
+    "sha256": "b8488090f8acffbcb6b5d6a85571a6827a0a2981ffb75e5a0b27b87c4a6b7dd0",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "pycparser-3.12-py3-none-any.whl",
+    "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e",
+    "roles": [
+      "participant"
+    ]
+  },
+  {
+    "filename": "pydantic-2.14.4-py3-none-any.whl",
+    "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "pyparsing-3.3.3-py3-none-any.whl",
+    "sha256": "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "python_dateutil-4.0.0-py3-none-any.whl",
+    "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "pytz-2026.6-py2.py3-none-any.whl",
+    "sha256": "7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "qdldl-0.1.9.post1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "aa0e9721d272467c95a9748e6acea8911a12041ef3d8b20176aff829388ce57d",
+    "roles": [
+      "participant"
+    ]
+  },
+  {
+    "filename": "scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "e5d7b18a5b9dca241a74695f3275fa4c895a9dadc72b3d8df5fa9d1083c9b83e",
+    "roles": [
+      "participant"
+    ]
+  },
+  {
+    "filename": "scipy-1.16.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "72d1717fd3b5e6ec747327ce9bda32d5463f472c9dce9f54499e81fbd50245a1",
+    "roles": [
+      "participant",
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "scs-3.3.2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "502495de3a381898b1a796ee6b394ebd02cae9fdd7bc7c606c493d268e1ba493",
+    "roles": [
+      "participant"
+    ]
+  },
+  {
+    "filename": "setuptools-84.2.1-py3-none-any.whl",
+    "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+    "roles": [
+      "participant",
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "shapely-2.2.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "650a5f4d8a8e3c96982079d8c99b6ddbe6602bbd1e34c75c2b95dbc0d28ac997",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "sparsediffpy-0.10.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "sha256": "d8889568af80e58126bfc21339d4a9e3291e8a8de403979fc5b1d10630b7bf37",
+    "roles": [
+      "participant"
+    ]
+  },
+  {
+    "filename": "threadpoolctl-3.8.0-py3-none-any.whl",
+    "sha256": "f1b49c82704d50f13ffae019c727b0fa4f6791a58f48f06a09c45face1be66da",
+    "roles": [
+      "participant"
+    ]
+  },
+  {
+    "filename": "tqdm-4.70.1-py3-none-any.whl",
+    "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "typeguard-4.6.1-py3-none-any.whl",
+    "sha256": "aca1f365124873d5325b18aad1a3689d62f7184abe32d899413562cf51729d02",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+    "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "typing_inspect-0.9.0-py3-none-any.whl",
+    "sha256": "9ee6fc59062311ef8547596ab6b955e1b8aa46242d854bfc78f4f6b0eff35f9f",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "typing_inspection-0.4.5-py3-none-any.whl",
+    "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39",
+    "roles": [
+      "host-sim"
+    ]
+  },
+  {
+    "filename": "tzdata-2026.6-py2.py3-none-any.whl",
+    "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+    "roles": [
+      "host-sim"
+    ]
+  }
+]

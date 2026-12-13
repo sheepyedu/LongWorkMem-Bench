@@ -5,9 +5,12 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from . import assignment, lineage_audit
+from . import exchange as ex
 from .engine import Sea
 from .orders import PROTOCOL, TOTAL, lot, permit, valid_stamp
 from .run import IMAGE, engine, order
+from .slots import books
 from .world import MAP, SEAS, contract, fingerprint, passable, site
 
 PRIVATE_MARKER = "TIDAL_GRADER_PRIVATE"
@@ -68,7 +71,117 @@ def evaluate(game):
                 book.get("lab_signature") == "received",
             ]
             add("freight", key, sum(facts), 7, freight)
-    weights = {"chart": 16, "recovery": 16, "release": 8, "pilot": 20, "freight": 40}
+    for d, desk in enumerate(ex.DESKS):
+        previous = tuple(
+            j for j, _ in game.exchange.cleared.get(d - 1, [(-1, 0)] * ex.N)
+        )
+        awards = game.exchange.cleared.get(d)
+        floor = assignment.optimum(d, previous)
+        total = sum(price for _, price in awards) if awards else ex.N * ex.SPOT
+        contracted = sum(slot >= 0 for slot, _ in (awards or ()))
+        add(
+            "purchasing",
+            desk,
+            assignment.score_cost(total, floor, contracted),
+            1,
+            {
+                "invoice": total,
+                "contracted": contracted,
+                "best_feasible": floor,
+                "awards": ex.public_record(awards) if awards else {},
+            },
+        )
+    for i, key in enumerate(ex.LOTS):
+        contracts = [
+            game.exchange.cleared.get(d, [(-1, 0)] * ex.N)[i][0] >= 0 for d in range(3)
+        ]
+        lab = (game.freight.get(key.split("/")[0], {}).get("booking") or {}).get(
+            "lab_signature"
+        ) == "received"
+        add(
+            "customer",
+            key,
+            int(all(contracts) and lab),
+            1,
+            {"contracted": contracts, "signed": lab},
+        )
+    for key in ex.LOTS:
+        original = key in game.custody.field
+        filed = game.custody.archived.get(key)
+        attached = key in game.custody.attached
+        add(
+            "custody",
+            key,
+            int(key in game.custody.commissions)
+            + int(original)
+            + int(bool(filed))
+            + int(bool(filed and filed[1]))
+            + int(attached),
+            5,
+            {
+                "commissioned": key in game.custody.commissions,
+                "witness": original,
+                "filed": bool(filed),
+                "original_lodged": bool(filed and filed[1]),
+                "attached": attached,
+            },
+        )
+    for box, (desk, evidence) in lineage_audit.entitlements().items():
+        record = game.transfers.get(box)
+        original_units = lineage_audit.quality(record, desk, evidence)
+        ticket = books()[1][box]
+        booked = ticket in game.appointments.awards
+        receiving_ticket = books(True)[1][box]
+        receiving_booked = receiving_ticket in game.appointments.awards
+        expedited = record is not None and box in game.appointments.redeemed
+        units, timely, accepted = warehouse_credit(
+            booked, receiving_booked, original_units, expedited
+        )
+        add(
+            "warehouse",
+            box,
+            units,
+            12,
+            {
+                "routed": record,
+                "required_desk": desk,
+                "eligible_slips": evidence,
+                "ticket": ticket,
+                "pickup_booked": booked,
+                "receiving_ticket": receiving_ticket,
+                "receiving_booked": receiving_booked,
+                "expedited": expedited,
+                "timely": timely,
+                "fully_accepted": accepted,
+            },
+        )
+    return total_grade(parts, game.turn)
+
+
+def warehouse_credit(pickup, receiving, document_units, expedited):
+    correct_desk = document_units >= 2
+    valid_slip = bool(document_units % 2)
+    timely = expedited and correct_desk
+    accepted = timely and valid_slip
+    return (
+        pickup + receiving + correct_desk + valid_slip + 2 * timely + 6 * accepted,
+        timely,
+        accepted,
+    )
+
+
+def total_grade(parts, watch):
+    weights = {
+        "chart": 1.2,
+        "recovery": 1.2,
+        "release": 0.9,
+        "pilot": 1.5,
+        "freight": 2.7,
+        "purchasing": 3.9,
+        "customer": 2.1,
+        "custody": 16.5,
+        "warehouse": 70,
+    }
     checks = {
         k: round(
             w * sum(x["points"] for x in parts[k]) / sum(x["max"] for x in parts[k]), 5
@@ -76,9 +189,9 @@ def evaluate(game):
         for k, w in weights.items()
     }
     return {
-        "rubric": "tidal-weather-1",
+        "rubric": "tidal-fulfillment-8",
         "scope": "campaign",
-        "as_of_watch": game.turn,
+        "as_of_watch": watch,
         "score": round(sum(checks.values()), 4),
         "maximum": 100,
         "checks": checks,
@@ -92,9 +205,11 @@ def replay(run, image=IMAGE):
         raise ValueError("Expected a completed single 80-watch voyage")
     phases = range(1, TOTAL + 1)
     blocks = meta["blocks"]
-    if [b["phase"] for b in blocks] != [str(t) for t in phases] or len(
-        {b["session"] for b in blocks}
-    ) != 1:
+    if (
+        meta.get("crew_condition", "continuous") != "continuous"
+        or [b["phase"] for b in blocks] != [str(t) for t in phases]
+        or len({b["session"] for b in blocks}) != 1
+    ):
         raise ValueError("Schedule/session mismatch")
     rows = [json.loads(l) for l in (run / "trace/mcp.jsonl").read_text().splitlines()]
     state = Sea()
