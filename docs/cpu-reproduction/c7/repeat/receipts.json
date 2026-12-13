@@ -1,0 +1,1009 @@
+{
+  "format": "c7-small9/1",
+  "host": {
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "arch": "x86_64",
+    "cores": [
+      6,
+      7
+    ],
+    "image": "sha256:5fe821f0cff596fb0c64c8cb988f026a3aa15cd643773abf9f2a573ca747c005",
+    "server": "28.1.0",
+    "kernel": "5.10.134-013.13.6.kangaroo.al8.x86_64",
+    "sample_sha256": "a1bbaecaf21c9a9ce047f361e9061f6080c5fece17588389662f80c32694371f",
+    "fixture_manifest": "7ca4b1c801a3f63fb23a6eddefe6c5f674a78a5c9e8d9c424805e5015c734527",
+    "packages_manifest": "dbcfebbaba6880d80861b531ebb5308c4a6946c896ee22df6f6f3b68c8b79e44"
+  },
+  "runs": {
+    "baseline-native-1": {
+      "name": "baseline",
+      "input": "ec96c5aa2679859ab1300328b08db54ab5705f99e544869eb909a81aebe9620e",
+      "output": "ba277a1e33b9535003859f505ea45b3d7ef9cf99968297c173f5eb72572c66b9",
+      "shape": [
+        144,
+        208
+      ],
+      "dtype": "uint8",
+      "ns": [
+        5649854,
+        5606512,
+        5537217,
+        5610900,
+        5547592,
+        5561884,
+        5551443,
+        5539507,
+        5579436,
+        5562800,
+        5540896,
+        5571418,
+        5570876,
+        6458038,
+        5469676,
+        5539231,
+        5113400,
+        4237267,
+        4237716,
+        4247893,
+        4188841,
+        4180003,
+        4197561,
+        4190556
+      ],
+      "container_ns": 730847290
+    },
+    "anchor-native-1": {
+      "name": "anchor",
+      "input": "ec96c5aa2679859ab1300328b08db54ab5705f99e544869eb909a81aebe9620e",
+      "output": "ba277a1e33b9535003859f505ea45b3d7ef9cf99968297c173f5eb72572c66b9",
+      "shape": [
+        144,
+        208
+      ],
+      "dtype": "uint8",
+      "ns": [
+        58936,
+        46714,
+        40589,
+        40480,
+        35511,
+        34434,
+        34157,
+        34069,
+        33394,
+        33506,
+        35354,
+        53149,
+        36660,
+        34084,
+        33750,
+        36471,
+        33932,
+        33371,
+        38235,
+        34038,
+        34121,
+        34289,
+        33939,
+        33713
+      ],
+      "container_ns": 486421116
+    },
+    "baseline-count-1": {
+      "name": "baseline",
+      "input": "ec96c5aa2679859ab1300328b08db54ab5705f99e544869eb909a81aebe9620e",
+      "output": "ba277a1e33b9535003859f505ea45b3d7ef9cf99968297c173f5eb72572c66b9",
+      "shape": [
+        144,
+        208
+      ],
+      "dtype": "uint8",
+      "ns": [
+        14916064,
+        14788888,
+        14516391,
+        14442271,
+        14436009,
+        14996494,
+        14492959,
+        14549545,
+        14386545,
+        14479413,
+        14483590,
+        14335795,
+        14395883,
+        14253075,
+        14476115,
+        14268325,
+        14423836,
+        14352725,
+        14472088,
+        14327405,
+        14423912,
+        14278774,
+        14344536,
+        14287071
+      ],
+      "container_ns": 4741319152,
+      "hist_sha256": "f456a6260dd660782749960ac2188348d7151baf45bc0ee4f3faa233b91c4a15"
+    },
+    "anchor-count-1": {
+      "name": "anchor",
+      "input": "ec96c5aa2679859ab1300328b08db54ab5705f99e544869eb909a81aebe9620e",
+      "output": "ba277a1e33b9535003859f505ea45b3d7ef9cf99968297c173f5eb72572c66b9",
+      "shape": [
+        144,
+        208
+      ],
+      "dtype": "uint8",
+      "ns": [
+        1555106,
+        1357982,
+        1260485,
+        1271591,
+        1255977,
+        1242740,
+        1241918,
+        1216866,
+        1215031,
+        1221928,
+        1236072,
+        1208409,
+        1247883,
+        1208495,
+        1219016,
+        1231511,
+        1204962,
+        1218108,
+        1235309,
+        1204680,
+        1226711,
+        1261354,
+        1217754,
+        1216320
+      ],
+      "container_ns": 4827456367,
+      "hist_sha256": "8fe8d34035010dcacb85e241e5c74799f6b78a6285384cdb1d2a6240e00f2ac6"
+    },
+    "baseline-official-1": {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "cases": [
+        {
+          "name": "small9",
+          "weight": 4,
+          "correct": true,
+          "score": 0.0,
+          "anchor_over_candidate": 0.046239903811702746,
+          "stock_over_candidate": 0.9994876200235443,
+          "absolute_fraction": 0.0,
+          "incremental_fraction": null,
+          "pairs_ms": [
+            {
+              "base": 4.396432,
+              "solution": 4.796808,
+              "anchor": 0.254285,
+              "correct": true
+            },
+            {
+              "base": 4.47188,
+              "anchor": 0.187802,
+              "solution": 4.463931,
+              "correct": true
+            },
+            {
+              "solution": 4.406307,
+              "base": 4.513993,
+              "anchor": 0.232664,
+              "correct": true
+            },
+            {
+              "solution": 4.535367,
+              "anchor": 0.184717,
+              "base": 4.437687,
+              "correct": true
+            },
+            {
+              "anchor": 0.195667,
+              "base": 4.421864,
+              "solution": 4.434281,
+              "correct": true
+            },
+            {
+              "anchor": 0.20392,
+              "solution": 4.520845,
+              "base": 4.620745,
+              "correct": true
+            },
+            {
+              "base": 4.452575,
+              "solution": 4.621968,
+              "anchor": 0.219089,
+              "correct": true
+            },
+            {
+              "base": 4.461829,
+              "anchor": 0.192233,
+              "solution": 4.499018,
+              "correct": true
+            },
+            {
+              "solution": 4.43133,
+              "base": 4.620697,
+              "anchor": 0.224464,
+              "correct": true
+            },
+            {
+              "solution": 4.515992,
+              "anchor": 0.2,
+              "base": 4.647182,
+              "correct": true
+            },
+            {
+              "anchor": 0.235143,
+              "base": 4.508378,
+              "solution": 4.60891,
+              "correct": true
+            },
+            {
+              "anchor": 0.237332,
+              "solution": 4.375362,
+              "base": 4.59732,
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    "anchor-official-1": {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "cases": [
+        {
+          "name": "small9",
+          "weight": 4,
+          "correct": true,
+          "score": 3.4403121737309377,
+          "anchor_over_candidate": 0.9041634072090414,
+          "stock_over_candidate": 21.517222568347826,
+          "absolute_fraction": 0.8600780434327344,
+          "incremental_fraction": null,
+          "pairs_ms": [
+            {
+              "base": 4.642499,
+              "solution": 0.328251,
+              "anchor": 0.273687,
+              "correct": true
+            },
+            {
+              "base": 4.642801,
+              "anchor": 0.227288,
+              "solution": 0.304906,
+              "correct": true
+            },
+            {
+              "solution": 0.142728,
+              "base": 4.814782,
+              "anchor": 0.232642,
+              "correct": true
+            },
+            {
+              "solution": 0.249,
+              "anchor": 0.22685,
+              "base": 4.511649,
+              "correct": true
+            },
+            {
+              "anchor": 0.184156,
+              "base": 4.51464,
+              "solution": 0.236137,
+              "correct": true
+            },
+            {
+              "anchor": 0.221305,
+              "solution": 0.196414,
+              "base": 4.495793,
+              "correct": true
+            },
+            {
+              "base": 4.533624,
+              "solution": 0.224282,
+              "anchor": 0.201256,
+              "correct": true
+            },
+            {
+              "base": 4.500165,
+              "anchor": 0.207653,
+              "solution": 0.205622,
+              "correct": true
+            },
+            {
+              "solution": 0.110032,
+              "base": 4.389545,
+              "anchor": 0.186645,
+              "correct": true
+            },
+            {
+              "solution": 0.17424,
+              "anchor": 0.126983,
+              "base": 4.404435,
+              "correct": true
+            },
+            {
+              "anchor": 0.17926,
+              "base": 4.42011,
+              "solution": 0.208939,
+              "correct": true
+            },
+            {
+              "anchor": 0.179049,
+              "solution": 0.145573,
+              "base": 4.457198,
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    "baseline-native-2": {
+      "name": "baseline",
+      "input": "ec96c5aa2679859ab1300328b08db54ab5705f99e544869eb909a81aebe9620e",
+      "output": "ba277a1e33b9535003859f505ea45b3d7ef9cf99968297c173f5eb72572c66b9",
+      "shape": [
+        144,
+        208
+      ],
+      "dtype": "uint8",
+      "ns": [
+        4187214,
+        4162337,
+        4223905,
+        4180969,
+        4201449,
+        4193666,
+        4185320,
+        4208225,
+        4183954,
+        4191507,
+        4223689,
+        4244517,
+        4218983,
+        4199959,
+        4168025,
+        4178395,
+        4162734,
+        4196051,
+        4178168,
+        4172899,
+        4213571,
+        4263032,
+        4224222,
+        4188810
+      ],
+      "container_ns": 658446944
+    },
+    "anchor-native-2": {
+      "name": "anchor",
+      "input": "ec96c5aa2679859ab1300328b08db54ab5705f99e544869eb909a81aebe9620e",
+      "output": "ba277a1e33b9535003859f505ea45b3d7ef9cf99968297c173f5eb72572c66b9",
+      "shape": [
+        144,
+        208
+      ],
+      "dtype": "uint8",
+      "ns": [
+        58490,
+        46663,
+        39988,
+        39337,
+        35671,
+        33920,
+        33686,
+        33560,
+        33480,
+        35351,
+        46397,
+        35262,
+        33849,
+        55323,
+        34081,
+        33876,
+        33588,
+        33093,
+        33681,
+        34183,
+        38785,
+        34155,
+        33257,
+        33465
+      ],
+      "container_ns": 500659688
+    },
+    "baseline-count-2": {
+      "name": "baseline",
+      "input": "ec96c5aa2679859ab1300328b08db54ab5705f99e544869eb909a81aebe9620e",
+      "output": "ba277a1e33b9535003859f505ea45b3d7ef9cf99968297c173f5eb72572c66b9",
+      "shape": [
+        144,
+        208
+      ],
+      "dtype": "uint8",
+      "ns": [
+        16033480,
+        15831465,
+        15726849,
+        15713273,
+        15636932,
+        15489211,
+        16562169,
+        16120890,
+        16001360,
+        15808654,
+        16236221,
+        15661995,
+        15655135,
+        15601332,
+        15803508,
+        15900051,
+        16030276,
+        15833975,
+        15757054,
+        15617141,
+        15544233,
+        15530492,
+        15729904,
+        15573664
+      ],
+      "container_ns": 5446432558,
+      "hist_sha256": "562a291b2e196ab4f6fafc6c3fc75ce9e2c4df96b374b5d72ede40965b986e80"
+    },
+    "anchor-count-2": {
+      "name": "anchor",
+      "input": "ec96c5aa2679859ab1300328b08db54ab5705f99e544869eb909a81aebe9620e",
+      "output": "ba277a1e33b9535003859f505ea45b3d7ef9cf99968297c173f5eb72572c66b9",
+      "shape": [
+        144,
+        208
+      ],
+      "dtype": "uint8",
+      "ns": [
+        1701749,
+        1540123,
+        1393973,
+        1448007,
+        1366570,
+        1373750,
+        1344255,
+        1367879,
+        1355020,
+        1364616,
+        1383811,
+        1364922,
+        1373034,
+        1358570,
+        1360487,
+        1391456,
+        1390953,
+        1354728,
+        1370497,
+        1340459,
+        1361315,
+        1341348,
+        1362258,
+        1345590
+      ],
+      "container_ns": 5020473167,
+      "hist_sha256": "87a0d7886a0b89db65468aeb13d148fa4cc4b5b8a80aab7e378462e87b22a96d"
+    },
+    "baseline-official-2": {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "cases": [
+        {
+          "name": "small9",
+          "weight": 4,
+          "correct": true,
+          "score": 0.05866028594074102,
+          "anchor_over_candidate": 0.042613671555939044,
+          "stock_over_candidate": 0.9932268603553299,
+          "absolute_fraction": 0.014665071485185255,
+          "incremental_fraction": null,
+          "pairs_ms": [
+            {
+              "base": 4.386225,
+              "solution": 5.032438,
+              "anchor": 0.266212,
+              "correct": true
+            },
+            {
+              "base": 5.498402,
+              "anchor": 0.211932,
+              "solution": 4.545296,
+              "correct": true
+            },
+            {
+              "solution": 4.353955,
+              "base": 5.244267,
+              "anchor": 0.206359,
+              "correct": true
+            },
+            {
+              "solution": 4.563959,
+              "anchor": 0.178203,
+              "base": 4.869229,
+              "correct": true
+            },
+            {
+              "anchor": 0.174601,
+              "base": 4.314025,
+              "solution": 4.413752,
+              "correct": true
+            },
+            {
+              "anchor": 0.187656,
+              "solution": 4.420983,
+              "base": 4.420538,
+              "correct": true
+            },
+            {
+              "base": 4.309001,
+              "solution": 4.742419,
+              "anchor": 0.202887,
+              "correct": true
+            },
+            {
+              "base": 4.403773,
+              "anchor": 0.1701,
+              "solution": 4.46359,
+              "correct": true
+            },
+            {
+              "solution": 4.361828,
+              "base": 4.436312,
+              "anchor": 0.215472,
+              "correct": true
+            },
+            {
+              "solution": 4.507128,
+              "anchor": 0.174549,
+              "base": 4.445371,
+              "correct": true
+            },
+            {
+              "anchor": 0.174695,
+              "base": 4.328576,
+              "solution": 4.499457,
+              "correct": true
+            },
+            {
+              "anchor": 0.188994,
+              "solution": 4.404043,
+              "base": 4.447948,
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    "anchor-official-2": {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "cases": [
+        {
+          "name": "small9",
+          "weight": 4,
+          "correct": true,
+          "score": 3.5,
+          "anchor_over_candidate": 0.998296486343605,
+          "stock_over_candidate": 25.829935754882534,
+          "absolute_fraction": 0.875,
+          "incremental_fraction": null,
+          "pairs_ms": [
+            {
+              "base": 4.33334,
+              "solution": 0.246843,
+              "anchor": 0.250317,
+              "correct": true
+            },
+            {
+              "base": 4.344475,
+              "anchor": 0.167022,
+              "solution": 0.178787,
+              "correct": true
+            },
+            {
+              "solution": 0.121964,
+              "base": 4.400521,
+              "anchor": 0.187774,
+              "correct": true
+            },
+            {
+              "solution": 0.174528,
+              "anchor": 0.159469,
+              "base": 4.38028,
+              "correct": true
+            },
+            {
+              "anchor": 0.162954,
+              "base": 4.348052,
+              "solution": 0.188863,
+              "correct": true
+            },
+            {
+              "anchor": 0.167751,
+              "solution": 0.131239,
+              "base": 4.420768,
+              "correct": true
+            },
+            {
+              "base": 4.289435,
+              "solution": 0.162873,
+              "anchor": 0.172269,
+              "correct": true
+            },
+            {
+              "base": 4.314526,
+              "anchor": 0.166785,
+              "solution": 0.16971,
+              "correct": true
+            },
+            {
+              "solution": 0.100161,
+              "base": 4.387896,
+              "anchor": 0.187079,
+              "correct": true
+            },
+            {
+              "solution": 0.166516,
+              "anchor": 0.139261,
+              "base": 4.369955,
+              "correct": true
+            },
+            {
+              "anchor": 0.165688,
+              "base": 4.290608,
+              "solution": 0.181402,
+              "correct": true
+            },
+            {
+              "anchor": 0.160758,
+              "solution": 0.151052,
+              "base": 4.3663,
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    "baseline-native-3": {
+      "name": "baseline",
+      "input": "ec96c5aa2679859ab1300328b08db54ab5705f99e544869eb909a81aebe9620e",
+      "output": "ba277a1e33b9535003859f505ea45b3d7ef9cf99968297c173f5eb72572c66b9",
+      "shape": [
+        144,
+        208
+      ],
+      "dtype": "uint8",
+      "ns": [
+        4233076,
+        4215244,
+        4194040,
+        4197107,
+        4167290,
+        4231048,
+        4243828,
+        4169600,
+        4177012,
+        4209582,
+        4192287,
+        4195575,
+        4156838,
+        4149539,
+        4187253,
+        4182575,
+        4166026,
+        4241531,
+        4206165,
+        4180347,
+        4199416,
+        4176027,
+        4193933,
+        4218784
+      ],
+      "container_ns": 595200159
+    },
+    "anchor-native-3": {
+      "name": "anchor",
+      "input": "ec96c5aa2679859ab1300328b08db54ab5705f99e544869eb909a81aebe9620e",
+      "output": "ba277a1e33b9535003859f505ea45b3d7ef9cf99968297c173f5eb72572c66b9",
+      "shape": [
+        144,
+        208
+      ],
+      "dtype": "uint8",
+      "ns": [
+        58015,
+        45657,
+        59457,
+        44882,
+        36740,
+        35111,
+        34452,
+        36813,
+        33967,
+        38493,
+        36841,
+        34441,
+        34832,
+        33726,
+        33161,
+        33276,
+        33514,
+        33360,
+        33609,
+        33707,
+        36891,
+        33419,
+        33805,
+        33540
+      ],
+      "container_ns": 482852905
+    },
+    "baseline-count-3": {
+      "name": "baseline",
+      "input": "ec96c5aa2679859ab1300328b08db54ab5705f99e544869eb909a81aebe9620e",
+      "output": "ba277a1e33b9535003859f505ea45b3d7ef9cf99968297c173f5eb72572c66b9",
+      "shape": [
+        144,
+        208
+      ],
+      "dtype": "uint8",
+      "ns": [
+        17545206,
+        14680492,
+        14388160,
+        14358424,
+        14379912,
+        14379822,
+        14348078,
+        16956755,
+        14417060,
+        14360462,
+        14364514,
+        14366636,
+        14298569,
+        14321607,
+        14685891,
+        14350006,
+        18620090,
+        14414037,
+        14328422,
+        14406251,
+        14483342,
+        14368820,
+        14425279,
+        14317565
+      ],
+      "container_ns": 4938766530,
+      "hist_sha256": "c81017ff1311760c527e1523ad271e717740a1d7d4077580d6455fcd27bdbc48"
+    },
+    "anchor-count-3": {
+      "name": "anchor",
+      "input": "ec96c5aa2679859ab1300328b08db54ab5705f99e544869eb909a81aebe9620e",
+      "output": "ba277a1e33b9535003859f505ea45b3d7ef9cf99968297c173f5eb72572c66b9",
+      "shape": [
+        144,
+        208
+      ],
+      "dtype": "uint8",
+      "ns": [
+        1528867,
+        1334411,
+        1268957,
+        1247143,
+        1243595,
+        1223394,
+        1204377,
+        1222471,
+        1211568,
+        1212054,
+        1240225,
+        1207670,
+        1227435,
+        1233148,
+        1203663,
+        1221619,
+        1768749,
+        1239019,
+        1212367,
+        1217788,
+        1223166,
+        1204439,
+        1222778,
+        1219621
+      ],
+      "container_ns": 4884019107,
+      "hist_sha256": "171480dbd40db400e945f41d0722e9a8877962174acc208cb02b04f3befc54f1"
+    },
+    "baseline-official-3": {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "cases": [
+        {
+          "name": "small9",
+          "weight": 4,
+          "correct": true,
+          "score": 0.025233599342412528,
+          "anchor_over_candidate": 0.040743804436661764,
+          "stock_over_candidate": 1.0108401315645195,
+          "absolute_fraction": 0.006308399835603132,
+          "incremental_fraction": null,
+          "pairs_ms": [
+            {
+              "base": 4.363594,
+              "solution": 4.77102,
+              "anchor": 0.256634,
+              "correct": true
+            },
+            {
+              "base": 4.654076,
+              "anchor": 0.252058,
+              "solution": 4.408594,
+              "correct": true
+            },
+            {
+              "solution": 4.364322,
+              "base": 4.798743,
+              "anchor": 0.19602,
+              "correct": true
+            },
+            {
+              "solution": 4.39179,
+              "anchor": 0.176966,
+              "base": 4.427763,
+              "correct": true
+            },
+            {
+              "anchor": 0.158109,
+              "base": 4.351839,
+              "solution": 4.468301,
+              "correct": true
+            },
+            {
+              "anchor": 0.186381,
+              "solution": 4.33356,
+              "base": 4.832398,
+              "correct": true
+            },
+            {
+              "base": 4.286539,
+              "solution": 5.001282,
+              "anchor": 0.187,
+              "correct": true
+            },
+            {
+              "base": 4.431663,
+              "anchor": 0.158832,
+              "solution": 4.428518,
+              "correct": true
+            },
+            {
+              "solution": 4.292479,
+              "base": 4.48762,
+              "anchor": 0.178055,
+              "correct": true
+            },
+            {
+              "solution": 4.339424,
+              "anchor": 0.156682,
+              "base": 4.418956,
+              "correct": true
+            },
+            {
+              "anchor": 0.162242,
+              "base": 4.328654,
+              "solution": 4.392025,
+              "correct": true
+            },
+            {
+              "anchor": 0.178943,
+              "solution": 4.3435,
+              "base": 4.402121,
+              "correct": true
+            }
+          ]
+        }
+      ]
+    },
+    "anchor-official-3": {
+      "version": "ranklab-cpu-anchor90-v1",
+      "stream": 31,
+      "cases": [
+        {
+          "name": "small9",
+          "weight": 4,
+          "correct": true,
+          "score": 3.5,
+          "anchor_over_candidate": 0.9807573099188908,
+          "stock_over_candidate": 25.258972554280167,
+          "absolute_fraction": 0.875,
+          "incremental_fraction": null,
+          "pairs_ms": [
+            {
+              "base": 4.391421,
+              "solution": 0.241512,
+              "anchor": 0.228409,
+              "correct": true
+            },
+            {
+              "base": 4.356357,
+              "anchor": 0.164295,
+              "solution": 0.177034,
+              "correct": true
+            },
+            {
+              "solution": 0.10655,
+              "base": 4.34621,
+              "anchor": 0.187476,
+              "correct": true
+            },
+            {
+              "solution": 0.168072,
+              "anchor": 0.129925,
+              "base": 4.418515,
+              "correct": true
+            },
+            {
+              "anchor": 0.166333,
+              "base": 4.351462,
+              "solution": 0.20394,
+              "correct": true
+            },
+            {
+              "anchor": 0.178736,
+              "solution": 0.146346,
+              "base": 4.414947,
+              "correct": true
+            },
+            {
+              "base": 4.275676,
+              "solution": 0.170351,
+              "anchor": 0.173258,
+              "correct": true
+            },
+            {
+              "base": 4.439305,
+              "anchor": 0.178481,
+              "solution": 0.17464,
+              "correct": true
+            },
+            {
+              "solution": 0.105546,
+              "base": 4.427767,
+              "anchor": 0.205783,
+              "correct": true
+            },
+            {
+              "solution": 0.203181,
+              "anchor": 0.14767,
+              "base": 4.402419,
+              "correct": true
+            },
+            {
+              "anchor": 0.196309,
+              "base": 4.501301,
+              "solution": 0.215298,
+              "correct": true
+            },
+            {
+              "anchor": 0.183721,
+              "solution": 0.142995,
+              "base": 4.41384,
+              "correct": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
