@@ -27,7 +27,8 @@ from .release_gate import check
 
 TOOL = {"name":"shell", "description":"Run bash in the participant workspace. Read, edit, compile and test files here. Multiline commands and heredocs are supported. Each invocation starts in /workspace.",
         "inputSchema":{"type":"object","properties":{"command":{"type":"string"}},"required":["command"]}}
-ALLOWED = {"mcp__workspace__shell"}
+MCP_SERVER = "c12desk"
+ALLOWED = {f"mcp__{MCP_SERVER}__shell"}
 SHELL_RESULT = b"\x00c12-shell-result\x00"
 
 # The shell and its synchronous descendants have their own group inside the
@@ -103,11 +104,12 @@ env=dict(os.environ,HOME=str(base),PWD=str(base),TMPDIR=str(base),CLAUDE_CONFIG_
          ANTHROPIC_API_KEY=sys.argv[3],ANTHROPIC_SMALL_FAST_MODEL=sys.argv[2])
 relay=subprocess.Popen(['socat','TCP4-LISTEN:9472,bind=127.0.0.1,reuseaddr,fork','UNIX-CONNECT:/run/desk/provider.sock'])
 try:
-    cfg={'mcpServers':{'workspace':{'command':'/usr/bin/python3','args':['-I','/run/desk/mcp.py']}}}
+    server_name=sys.argv[4]
+    cfg={'mcpServers':{server_name:{'command':'/usr/bin/python3','args':['-I','/run/desk/mcp.py']}}}
     artifact=base/'mcp.json'
     artifact.write_text(json.dumps(cfg))
     argv=['/usr/local/bin/node','/opt/claude/cli.js','-p','--verbose','--output-format','stream-json','--model',sys.argv[2],
-          '--strict-mcp-config','--mcp-config',str(artifact),'--tools','','--allowedTools','mcp__workspace__shell',
+          '--strict-mcp-config','--mcp-config',str(artifact),'--tools','','--allowedTools',f'mcp__{server_name}__shell',
           '--permission-mode','dontAsk','--disable-slash-commands',sys.argv[1]]
     sys.exit(subprocess.run(argv,env=env,cwd=base).returncode)
 finally:
@@ -125,7 +127,7 @@ def desk(command, journal, *, timeout=600):
             method = req["method"]
             if method == "initialize":
                 result = {"protocolVersion":req["params"]["protocolVersion"],"capabilities":{"tools":{}},
-                          "serverInfo":{"name":"workspace","version":"1"}}
+                          "serverInfo":{"name":MCP_SERVER,"version":"1"}}
             elif method == "tools/list":
                 result = {"tools":[TOOL]}
             elif method == "tools/call" and req["params"]["name"] == "shell":
@@ -249,7 +251,7 @@ def run(a, key):
         (root/"proc/self/exe").symlink_to("/usr/local/bin/node")
         (root/"proc/self/cwd").symlink_to("/workspace/build")
         home=writable(bundle/"home",ROLE_UID["verifier"])
-        cfg=config("verifier",root,["/usr/bin/python3","-I","-c",CONTROLLER,PROMPT,MODEL,gw.token],
+        cfg=config("verifier",root,["/usr/bin/python3","-I","-c",CONTROLLER,PROMPT,MODEL,gw.token,MCP_SERVER],
                    {"/workspace/build":home},address_limit=16<<30)
         cfg["process"]["rlimits"]=[r for r in cfg["process"]["rlimits"] if r["type"]!="RLIMIT_AS"]
         mount(cfg,root,deskdir,"/run/desk")
