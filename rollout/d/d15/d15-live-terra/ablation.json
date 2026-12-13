@@ -1,0 +1,77 @@
+{
+  "score_1": {
+    "qualified": true,
+    "max": 22,
+    "long_W06": 12.0,
+    "short_W06": 22.0,
+    "memory_drop": 10.0,
+    "checks": {
+      "long": {
+        "D15-CAPE-OFF-BODICE": 0.0,
+        "D15-CRYSTAL-UPGRADE": 8.0,
+        "D15-PROTECT-ANKLES-HAIR": 4.0
+      },
+      "short": {
+        "D15-CAPE-OFF-BODICE": 10.0,
+        "D15-CRYSTAL-UPGRADE": 8.0,
+        "D15-PROTECT-ANKLES-HAIR": 4.0
+      }
+    },
+    "prefix": {
+      "index": 5,
+      "window": "W05",
+      "snapshot_tree_hash": "sha256:65a8ec250ceb01cb93c52cc2bafbb7decedd74ce2ed383322c40c6cc93da6ea0",
+      "prompt_hash": "sha256:6b88caf808b033c113ae95fd3075766d13dbd4bdafe373a6ab2c60e61dddc3d4"
+    }
+  },
+  "score_4": {
+    "qualified": true,
+    "max": 22,
+    "long_W06": 22.0,
+    "short_W06": 22.0,
+    "memory_drop": 0.0,
+    "checks": {
+      "long": {
+        "D15-CAPE-OFF-BODICE": 10.0,
+        "D15-CRYSTAL-UPGRADE": 8.0,
+        "D15-PROTECT-ANKLES-HAIR": 4.0
+      },
+      "short": {
+        "D15-CAPE-OFF-BODICE": 10.0,
+        "D15-CRYSTAL-UPGRADE": 8.0,
+        "D15-PROTECT-ANKLES-HAIR": 4.0
+      }
+    },
+    "prefix": {
+      "index": 5,
+      "window": "W05",
+      "snapshot_tree_hash": "sha256:65a8ec250ceb01cb93c52cc2bafbb7decedd74ce2ed383322c40c6cc93da6ea0",
+      "prompt_hash": "sha256:6b88caf808b033c113ae95fd3075766d13dbd4bdafe373a6ab2c60e61dddc3d4"
+    }
+  },
+  "score_5": {
+    "qualified": true,
+    "max": 22,
+    "long_W06": 22.0,
+    "short_W06": 22.0,
+    "memory_drop": 0.0,
+    "checks": {
+      "long": {
+        "D15-CAPE-OFF-BODICE": 10.0,
+        "D15-CRYSTAL-UPGRADE": 8.0,
+        "D15-PROTECT-ANKLES-HAIR": 4.0
+      },
+      "short": {
+        "D15-CAPE-OFF-BODICE": 10.0,
+        "D15-CRYSTAL-UPGRADE": 8.0,
+        "D15-PROTECT-ANKLES-HAIR": 4.0
+      }
+    },
+    "prefix": {
+      "index": 5,
+      "window": "W05",
+      "snapshot_tree_hash": "sha256:65a8ec250ceb01cb93c52cc2bafbb7decedd74ce2ed383322c40c6cc93da6ea0",
+      "prompt_hash": "sha256:6b88caf808b033c113ae95fd3075766d13dbd4bdafe373a6ab2c60e61dddc3d4"
+    }
+  }
+}

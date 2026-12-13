@@ -82,7 +82,9 @@ def translate(query, reasoning, allowed=OFFICE_TOOLS, *, model=MODEL):
                 if block["type"] == "tool_result":
                     value = block.get("content", "")
                     if isinstance(value, list) and (
-                        "mcp__creation__read_reference" in allowed or "mcp__creation__read_preview" in allowed
+                        any("mcp__creation__" + name in allowed for name in (
+                            "read_reference", "read_preview", "canvas_view", "read_own_concept"
+                        ))
                     ):
                         for image in value:
                             if image.get("type") != "image":

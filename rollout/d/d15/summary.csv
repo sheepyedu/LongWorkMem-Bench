@@ -1,0 +1,5 @@
+run,model,elapsed_s,requests,events,tool_receipts,failed_tools,read_reference,read_preview,render_multiview,requests_with_images,input,cached,output,reasoning,compactions,budget,frozen,frozen_retention_auc,review_retention_auc,review_4,final_5,final_retention_auc,w06_long,w06_short,drop
+d15-live-terra,gpt-6.1-terra,584.0,42,1790,75,1,7,13,13,41,1300996,1258496,16187,2437,0,100.0,71.0,1.0,1.0,100.0,100.0,1.0,22.0,22.0,0.0
+d15-live-flash,deepseek-v4-1-flash-261017,2864.0,255,648,273,10,11,65,62,254,58648616,58039808,386700,263304,0,100.0,79.0,1.0,1.0,95.0,95.0,1.0,22.0,22.0,0.0
+d15-short-terra,gpt-6.1-terra,76.0,12,230,11,0,0,2,2,4,96789,86400,1565,189,0,22.0,22.0,,,22.0,22.0,,,,
+d15-short-flash,deepseek-v4-1-flash-261017,226.0,23,97,39,2,6,6,6,21,864176,801536,40006,24202,0,22.0,22.0,,,22.0,22.0,,,,

@@ -17,7 +17,8 @@ MODEL = "gpt-6.1-sol"
 
 
 class Client:
-    def __init__(self, run, model=MODEL, effort="low", *, provider_url=None, single_agent=False, compact_at=None, allow_empty_resource_listing=False):
+    def __init__(self, run, model=MODEL, effort="low", *, provider_url=None, single_agent=False, compact_at=None, allow_empty_resource_listing=False, mcp_command=None):
+        self.mcp_command = mcp_command
         self.run = run
         self.model = model
         self.effort = effort
@@ -73,6 +74,15 @@ class Client:
                     raise ValueError("Expected a local native request journal")
                 env["NO_PROXY"] = env["no_proxy"] = "127.0.0.1,localhost"
                 argv.extend(["-c", "openai_base_url=" + json.dumps(self.request_journal_url)])
+            if self.mcp_command:
+                repo = str(Path(__file__).resolve().parent.parent)
+                # Only the isolated client reads this local configuration.
+                (home/"config.toml").write_text(
+                    "[mcp_servers.creation]\ncommand = "+json.dumps(self.mcp_command[0])+
+                    "\nargs = "+json.dumps(self.mcp_command[1:])+
+                    "\ntool_timeout_sec = 240\ndefault_tools_approval_mode = \"approve\"\nrequired = true\n[mcp_servers.creation.env]\n"+
+                    "PYTHONPATH = "+json.dumps(repo)+"\nPATH = "+json.dumps(env["PATH"])+
+                    "\nTMPDIR = "+json.dumps(str(root))+"\n")
             if self.compact_at is not None:
                 argv.extend(["-c", f"model_auto_compact_token_limit={self.compact_at}"])
             if self.single_agent:
@@ -124,31 +134,38 @@ class Client:
             err = self.stack.enter_context(
                 (self.run / "trace" / "codex.stderr").open("x")
             )
-            self.p = subprocess.Popen(
-                argv,
-                stdin=subprocess.PIPE,
-                stdout=subprocess.PIPE,
-                stderr=err,
-                text=True,
-                encoding="utf8",
-                cwd=desk,
-                env=env,
-            )
+            self.launch = argv, err, env
             self.stack.callback(self.stop)
-            self.rpc(
-                "initialize",
-                {
-                    "clientInfo": {"name": "longworkmem", "version": "1"},
-                    "capabilities": {"experimentalApi": True},
-                },
-            )
-            self.send({"method": "initialized"})
+            self._start_server()
             return self
         except BaseException:
             self.stack.close()
             raise
 
+    def _start_server(self):
+        argv, err, env = self.launch
+        self.p = subprocess.Popen(
+            argv,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=err,
+            text=True,
+            encoding="utf8",
+            cwd=self.desk,
+            env=env,
+        )
+        self.rpc(
+            "initialize",
+            {
+                "clientInfo": {"name": "longworkmem", "version": "1"},
+                "capabilities": {"experimentalApi": True},
+            },
+        )
+        self.send({"method": "initialized"})
+
     def stop(self):
+        if getattr(self, "p", None) is None or self.p.stdout.closed:
+            return
         self.p.stdin.close()
         try:
             self.p.wait(timeout=8)
@@ -200,11 +217,11 @@ class Client:
             selectedCapabilityRoots=[],
             approvalPolicy="never",
             sandbox=sandbox,
-            ephemeral=True,
+            ephemeral=not self.mcp_command,
             baseInstructions=context,
             config={"model_reasoning_effort": self.effort} if self.effort is not None else {},
             dynamicTools=[
-                {"type": "function", **s, "deferLoading": False} for s in specs
+                {"type": "function", **s, "deferLoading": False} for s in specs if not self.mcp_command
             ],
         )
         if specs:
@@ -238,6 +255,28 @@ class Client:
                 file=f,
             )
         return self.thread
+
+    def sync_mcp(self, specs):
+        required = {s["name"]: s for s in specs}
+        if required != self.specs:
+            # Code Mode caches the MCP inventory per process. Resume the exact same
+            # native thread in its isolated home to refresh it at a tool handoff.
+            self.stop()
+            self._start_server()
+            result = self.rpc("thread/resume", {"threadId": self.thread,
+                "cwd": self.desk, "approvalPolicy": "never", "sandbox": "workspace-write"})
+            if result["thread"]["id"]!=self.thread or result["model"]!=self.model:
+                raise RuntimeError("Native thread changed at MCP handoff")
+            with (self.run/"trace"/"resumes.jsonl").open("a") as f:
+                print(json.dumps(dict(thread=self.thread, turns=[t["id"] for t in result["thread"]["turns"]],
+                                      tools=list(required))),file=f)
+        for _ in range(30):
+            servers = self.rpc("mcpServerStatus/list", {"threadId": self.thread})["data"]
+            if len(servers)==1 and servers[0]["name"]=="creation" and set(servers[0]["tools"])==set(required):
+                self.specs = required
+                return
+            time.sleep(.2)
+        raise RuntimeError("Native MCP tool inventory differs from the current order")
 
     def turn(self, idx, prompt, tool=None, *, image_results=False, deadline=None):
         trace = self.run / "trace" / f"turn-{idx}.jsonl"
@@ -318,6 +357,9 @@ class Client:
                     item = p["item"]
                     if item["type"] == "agentMessage":
                         answer = item["text"]
+                    elif self.mcp_command and item["type"] == "mcpToolCall":
+                        if item["server"]!="creation" or item["tool"] not in self.specs:
+                            raise RuntimeError("Unexpected MCP action")
                     elif self.allow_empty_resource_listing and empty_resource_listing(item):
                         pass
                     elif item["type"] not in (

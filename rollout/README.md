@@ -1,7 +1,8 @@
 # Rollouts
 
-| Task | Completed English evidence on main |
+| Task | Completed English evidence |
 |---|---|
+| [D13](d13/) | Festival fox · two eight-window native submissions, v2 replay, gold and control checks. |
 | [W1](w1/) | No completed run for the current project-label and mail-interface revision |
 | [W2](w2/) | English performance clearing. Reviewed scores on 17217/A were 79.4489 for DeepSeek with Claude Code and 41.6800 for Terra with Codex. |
 | [W3](w3/) | Harbor Specialty. Two complete native 24-shift trajectories. The 2.1 review scores are 86.121875 for Codex/Terra high and 80.707212 for Claude Code/DeepSeek Flash. |
@@ -50,6 +51,6 @@
 | [S16 · Silent Meridian](s16/) | Continuous relief voyage, offline calibration and native run evidence. |
 | [S17](s17/) | MetroFlow. Six-policy calibration, native 80-window campaigns and independent rail-ledger audits. |
 | [G · Game development](g/) | G1 covers a ten-window campaign. G2, [G4](g/g4/) and [G5](g/g5/) include continuous native runs and sealed regrades. |
-| [D · 3D design](d/) | D01–D12 provide staged Blender briefs and offline controls. |
+| [D · 3D design](d/) | D01–D17 provide staged Blender briefs and offline controls. [D14](d/d14/), [D15](d/d15/), [D16](d/d16-rinne-v2/) and [D17](d/d17/) include paired native runs, reviewed scores and redacted trace indexes. |
 
 See each task directory for the evidence bundle and replay instructions.

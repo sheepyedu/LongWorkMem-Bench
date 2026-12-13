@@ -8,9 +8,22 @@ from unittest.mock import patch
 
 
 class TestCreation(unittest.TestCase):
+    def test_catalogue_without_image_dependencies(self):
+        import subprocess
+        import sys
+
+        raw = subprocess.check_output(
+            [sys.executable, "-S", "-m", "tasks.creation.materials"],
+            cwd=Path(__file__).resolve().parents[1],
+        )
+        self.assertEqual(json.loads(raw), json.loads(Path(__file__).with_name("creation-materials.json").read_text()))
+
     def test_creation_materials_and_paired_revisions(self):
         from tasks.creation.materials import fingerprints
 
+        from tasks.creation.desk import TASKS
+
+        self.assertEqual(len(TASKS), len(set(TASKS)))
         materials = fingerprints()
         fixture = Path(__file__).with_name("creation-materials.json")
         self.assertEqual(materials, json.loads(fixture.read_text()))
@@ -111,15 +124,15 @@ class TestCreation(unittest.TestCase):
         from tasks.creation import desk
         from tasks.d.d1.questions import QUESTIONS
 
-        self.assertEqual(list(QUESTIONS), [f"d{i:02d}" for i in range(1, 14)])
+        self.assertEqual(list(QUESTIONS), [f"d{i:02d}" for i in range(1, 18)])
         for index, question in enumerate(QUESTIONS.values(), 1):
             with self.subTest(question=question.code):
-                task = {10:"d2", 11:"d3", 12:"d4", 13:"d5"}.get(index, "d1")
+                task = "d1" if index <= 9 else f"d{index - 8}"
                 self.assertEqual(question.task, task)
                 adapter = desk.suite(task)
-                config = dict(case=question.code, variant="single" if task in ("d3", "d4", "d5") else "A", backend="b0", mode="progressive")
+                config = dict(case=question.code, variant="single" if index >= 11 else "A", backend="b0", mode="progressive")
                 windows = adapter.windows(config)
-                expected_length = 5 if index < 5 else 10 if index in (10, 12) else 8
+                expected_length = 5 if index < 5 else 10 if index in (10, 12, 17) else 8
                 self.assertEqual(windows, [f"W{i:02d}" for i in range(1, expected_length + 1)])
                 self.assertIn(question.opening, adapter.ticket(config, 1))
                 if task == "d1":

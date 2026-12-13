@@ -12,8 +12,7 @@ from tasks.protocol import (
 )
 
 __all__ = ["MATERIAL", "SCORING"]
-from . import controls, tickets, history, matrix, gauntlet, performance, probes, rubric
-from .eval_driver import session, Fault
+from . import controls, tickets
 from .scenario import catalog
 
 IMAGE = "g4-redchrono:1"
@@ -28,8 +27,13 @@ PRIVATE_MARKERS = (
 SHELL_LIMITS = dict(memory="3g", tmpfs="768m", timeout=160, container_prefix="g4-desk")
 WRITABLE = ("game", "dist")
 HERE = Path(__file__).parent
-capture = history.capture
 control = controls.install
+
+
+def capture(run, config, index):
+    from .history import capture as capture_history
+
+    return capture_history(run, config, index)
 
 
 def normalize(config):
@@ -104,6 +108,8 @@ def release(run, config, index):
     desk.write_text(folder / "radio.json", tickets.radio(index))
     desk.write_text(folder / "catalog.json", catalog(index))
     if index == 17:
+        from . import history
+
         history.release(run)
 
 
@@ -143,6 +149,9 @@ def instrumentation(run, image):
 
 
 def test_one(run, root, image, i, key):
+    from . import gauntlet, history, matrix, performance, probes
+    from .eval_driver import session
+
     if key == "ENGINE_300_PERF":
         return performance.score(run, root, image, instrumentation(run, image))
     with session(root, image) as p:
@@ -156,6 +165,9 @@ def test_one(run, root, image, i, key):
 
 
 def evaluate(run, config):
+    from . import probes, rubric
+    from .eval_driver import Fault
+
     manifest = desk.load(run, "g4")
     folder = run / "g4-evidence"
     folder.mkdir(exist_ok=True)

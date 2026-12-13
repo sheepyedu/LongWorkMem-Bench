@@ -1,0 +1,67 @@
+{
+  "source": "sha256:9258b4f9c732df80b77035f987c9c002be42a201175f3377f00347f38e623fa2",
+  "review": "redhood-adjudication/1",
+  "frozen": 100.0,
+  "score": 100.0,
+  "changes": [],
+  "resolved": {
+    "7": {
+      "hood_ears": "redhood__root__hood_ears",
+      "brooch": "redhood__root__brooch"
+    },
+    "8": {
+      "hood_ears": "redhood__root__hood_ears",
+      "brooch": "redhood__root__brooch"
+    },
+    "9": {
+      "hood_ears": "redhood__root__hood_ears",
+      "brooch": "redhood__root__brooch"
+    },
+    "10": {
+      "hood_ears": "redhood__root__hood_ears",
+      "brooch": "redhood__root__brooch"
+    }
+  },
+  "retention_auc": 1.0,
+  "replay": {
+    "host": {
+      "total": 100.0,
+      "dimensions": {
+        "drawing": 24.0,
+        "revision": 18.0,
+        "model": 36.0,
+        "delivery": 22.0
+      },
+      "checks": "sha256:e9096d1baf7def5dbae0736d0845ba00d95eb09e8db5536a62a1e919aa21a25c",
+      "evidence": "sha256:ce7feac199a5817d6108903d2a352fc059101d41f77459b8121e29031ec5d781"
+    },
+    "container": {
+      "dimensions": {
+        "drawing": 24.0,
+        "revision": 18.0,
+        "model": 36.0,
+        "delivery": 22.0
+      },
+      "total": 100.0,
+      "checks": "sha256:e9096d1baf7def5dbae0736d0845ba00d95eb09e8db5536a62a1e919aa21a25c",
+      "evidence": "sha256:ce7feac199a5817d6108903d2a352fc059101d41f77459b8121e29031ec5d781"
+    },
+    "delta": 0.0
+  },
+  "ablation": [
+    {
+      "window": 4,
+      "possible": 18.0,
+      "continuous": 18.0,
+      "reminded": 18.0,
+      "memory_drop": 0.0
+    },
+    {
+      "window": 7,
+      "possible": 20.0,
+      "continuous": 20.0,
+      "reminded": 20.0,
+      "memory_drop": 0.0
+    }
+  ]
+}

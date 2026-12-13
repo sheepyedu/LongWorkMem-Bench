@@ -83,6 +83,21 @@ class CodexReplayTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.replay("old-thread")
 
+    def test_native_creation_tools_require_an_explicit_staged_desk(self):
+        self.event("item/completed", dict(item=dict(
+            type="mcpToolCall", server="creation", tool="canvas_view", status="completed"
+        )))
+        self.rows.insert(-1, self.rows.pop())
+        with self.assertRaises(ValueError):
+            self.replay()
+        with self.assertRaises(ValueError):
+            recorded_turn(self.run, 1, "first", "R1", ["office_shell", "canvas_view"])
+        self.assertEqual(recorded_turn(
+            self.run, 1, "first", "R1", ["office_shell", "canvas_view"], creation_mcp=True
+        ), "done")
+        with self.assertRaises(ValueError):
+            recorded_turn(self.run, 1, "first", "R1", ["office_shell"], creation_mcp=True)
+
     def test_altered_tool_output_rejected(self):
         self.rows[3]["message"]["result"]["contentItems"] = []
         with self.assertRaises(ValueError):

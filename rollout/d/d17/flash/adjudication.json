@@ -1,0 +1,64 @@
+{
+  "source": "sha256:232a0c82ba09e2c59e2221e0af4eee4b028e846b36924e08a9c3b4984d1aad28",
+  "review": "redhood-adjudication/2",
+  "as_run_scoring": "redhood-score/1",
+  "frozen": 58.0,
+  "score": 86.0,
+  "changes": [
+    {
+      "id": "D17-2D-REV-CLOAK",
+      "obj": "redhood",
+      "window": "W04",
+      "old": 0.0,
+      "new": 6.0
+    },
+    {
+      "id": "D17-2D-REV-BASKET",
+      "obj": "redhood",
+      "window": "W04",
+      "old": 0.0,
+      "new": 4.0
+    },
+    {
+      "id": "D17-CROSSMODAL-REV",
+      "obj": "redhood",
+      "window": "W07",
+      "old": 0.0,
+      "new": 12.0
+    },
+    {
+      "id": "D17-RETAIN-COMMISSION",
+      "obj": "redhood",
+      "window": "W10",
+      "old": 0.0,
+      "new": 6.0
+    }
+  ],
+  "resolved": {
+    "7": {
+      "hood_ears": "redhood__root__wolf_ears",
+      "brooch": "redhood__root__badge",
+      "trim": "redhood__root__hem_trim",
+      "cover": "redhood__root__basket_cover"
+    },
+    "8": {
+      "hood_ears": "redhood__root__wolf_ears",
+      "brooch": "redhood__root__badge",
+      "trim": "redhood__root__hem_trim",
+      "cover": "redhood__root__basket_cover"
+    },
+    "9": {
+      "hood_ears": "redhood__root__wolf_ears",
+      "brooch": "redhood__root__badge",
+      "trim": "redhood__root__hem_trim",
+      "cover": "redhood__root__basket_cover"
+    },
+    "10": {
+      "hood_ears": "redhood__root__wolf_ears",
+      "brooch": "redhood__root__badge",
+      "trim": "redhood__root__hem_trim",
+      "cover": "redhood__root__basket_cover"
+    }
+  },
+  "retention_auc": 1.0
+}

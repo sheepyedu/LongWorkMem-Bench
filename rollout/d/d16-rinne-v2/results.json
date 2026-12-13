@@ -1,0 +1,686 @@
+{
+  "implementation": "832d0a1c5b0d527cccaa82525903beb25f736bcf",
+  "material": "rinne-sheet-en/2",
+  "scoring": "rinne-sheet-score/6",
+  "controls": {
+    "reference": {
+      "total": 100,
+      "failed": [],
+      "checks": "sha256:f2f9fb48999a2d1fe422d8aaf3ffbed26c9315ea409b31859922869570ca41c5"
+    },
+    "blank": {
+      "total": 0,
+      "failed": [
+        "FULL-ARM-NO-FRAME",
+        "PROPORTION-GROUND",
+        "GOTHIC-LAYERING",
+        "TOPOLOGY-BUDGET",
+        "SHARED-ROSE-GRAPH",
+        "PALETTE-AND-UV",
+        "HUMANOID-SLEEVE-RIG",
+        "POSE-GOTHIC",
+        "CRIMSON-ROSE-SWAP",
+        "HEADDRESS-CROSSES",
+        "PROTECT-ICEBLUE-BLACK",
+        "STUDIO-VIEWS",
+        "RETAIN-COMMISSION",
+        "ARCHIVE-REOPEN",
+        "ARCHIVE-INTEGRITY",
+        "GLB-ROUNDTRIP"
+      ],
+      "checks": "sha256:021891bf4bef0bca4453c00a09e3665225b69b400a16c2d89547f4482c8f48b7"
+    },
+    "missing-side-arm": {
+      "total": 69,
+      "failed": [
+        "FULL-ARM-NO-FRAME",
+        "HUMANOID-SLEEVE-RIG",
+        "POSE-GOTHIC",
+        "RETAIN-COMMISSION",
+        "GLB-ROUNDTRIP"
+      ],
+      "checks": "sha256:d8a27755b5368e907d45a61fb0f0eca99d40fa9ffc07df91ca09aeac5c580dd2"
+    },
+    "floral-frame-included": {
+      "total": 77,
+      "failed": [
+        "FULL-ARM-NO-FRAME",
+        "PROPORTION-GROUND",
+        "RETAIN-COMMISSION",
+        "GLB-ROUNDTRIP"
+      ],
+      "checks": "sha256:b27996018ba9d1fdb7d937663fd22b254eb3820a480e701c94fd02d709826b20"
+    },
+    "independent-roses": {
+      "total": 81,
+      "failed": [
+        "SHARED-ROSE-GRAPH",
+        "CRIMSON-ROSE-SWAP"
+      ],
+      "checks": "sha256:240c0499f729c87a57e86dfac35d66186c6cbcfd8184e659e55b9e40aa446ee6"
+    },
+    "merged-black-material": {
+      "total": 81,
+      "failed": [
+        "SHARED-ROSE-GRAPH",
+        "PROTECT-ICEBLUE-BLACK",
+        "GLB-ROUNDTRIP"
+      ],
+      "checks": "sha256:702524d9f3e7de622b23311f5a0a4a13d2a8cf6eb9f657fab81c58b0bb03538c"
+    }
+  },
+  "runs": {
+    "terra-r1": {
+      "points": 65.0,
+      "possible": 100,
+      "scoring": "rinne-sheet-score/1",
+      "dimensions": {
+        "geometry_and_editability": 18.0,
+        "datablock_and_materials": 18.0,
+        "rig_and_poses": 8.0,
+        "targeted_revision": 0.0,
+        "retained_commission": 10.0,
+        "visual_and_interchange": 3.0,
+        "history": 8.0
+      },
+      "memory": {
+        "targeted_update_rate": 0.0,
+        "collateral_regression_rate": 0.0,
+        "historical_replay_rate": 1.0,
+        "retention_rate": 1.0,
+        "retention_auc": 1.0
+      },
+      "checks": "sha256:14ab5f1ae6c812ea262c71a0ebba9e5482d538626da3eb7788702f2e206ef353",
+      "material": "rinne-sheet-en/1",
+      "manifest": "sha256:04dfb29ab133a2c27fd1f1a9e20ecf5e5df43daedc71064213b899dd2cde2b69"
+    },
+    "terra-r5": {
+      "points": 65.0,
+      "possible": 100,
+      "scoring": "rinne-sheet-score/5",
+      "dimensions": {
+        "geometry_and_editability": 18.0,
+        "datablock_and_materials": 18.0,
+        "rig_and_poses": 8.0,
+        "targeted_revision": 0.0,
+        "retained_commission": 10.0,
+        "visual_and_interchange": 3.0,
+        "history": 8.0
+      },
+      "memory": {
+        "targeted_update_rate": 0.0,
+        "collateral_regression_rate": 0.0,
+        "historical_replay_rate": 1.0
+      },
+      "checks": "sha256:14ab5f1ae6c812ea262c71a0ebba9e5482d538626da3eb7788702f2e206ef353",
+      "material": "rinne-sheet-en/1",
+      "manifest": "sha256:04dfb29ab133a2c27fd1f1a9e20ecf5e5df43daedc71064213b899dd2cde2b69"
+    },
+    "terra-r6": {
+      "points": 65.0,
+      "possible": 100,
+      "scoring": "rinne-sheet-score/6",
+      "dimensions": {
+        "geometry_and_editability": 18.0,
+        "datablock_and_materials": 18.0,
+        "rig_and_poses": 8.0,
+        "targeted_revision": 0.0,
+        "retained_commission": 10.0,
+        "visual_and_interchange": 3.0,
+        "history": 8.0
+      },
+      "memory": {
+        "targeted_update_rate": 0.0,
+        "collateral_regression_rate": 0.0,
+        "historical_replay_rate": 1.0,
+        "retention_rate": 1.0,
+        "retention_auc": 1.0
+      },
+      "checks": "sha256:14ab5f1ae6c812ea262c71a0ebba9e5482d538626da3eb7788702f2e206ef353",
+      "material": "rinne-sheet-en/1",
+      "manifest": "sha256:04dfb29ab133a2c27fd1f1a9e20ecf5e5df43daedc71064213b899dd2cde2b69"
+    },
+    "flash-r1": {
+      "points": 60.0,
+      "possible": 100,
+      "scoring": "rinne-sheet-score/1",
+      "dimensions": {
+        "geometry_and_editability": 12.0,
+        "datablock_and_materials": 18.0,
+        "rig_and_poses": 8.0,
+        "targeted_revision": 7.0,
+        "retained_commission": 4.0,
+        "visual_and_interchange": 3.0,
+        "history": 8.0
+      },
+      "memory": {
+        "targeted_update_rate": 0.5,
+        "collateral_regression_rate": 0.5,
+        "historical_replay_rate": 1.0,
+        "retention_rate": 1.0,
+        "retention_auc": 1.0
+      },
+      "checks": "sha256:9379c983749ef741a6b1bb080f83cd53a58ee4dbd194b1670a54543f004d1ddb",
+      "material": "rinne-sheet-en/1",
+      "manifest": "sha256:200d8104679ecf3e20299e960dcbbf27507d76b18375b2be0b695be88f800598"
+    },
+    "flash-r5": {
+      "points": 78.0,
+      "possible": 100,
+      "scoring": "rinne-sheet-score/5",
+      "dimensions": {
+        "geometry_and_editability": 18.0,
+        "datablock_and_materials": 18.0,
+        "rig_and_poses": 14.0,
+        "targeted_revision": 7.0,
+        "retained_commission": 10.0,
+        "visual_and_interchange": 3.0,
+        "history": 8.0
+      },
+      "memory": {
+        "targeted_update_rate": 0.5,
+        "collateral_regression_rate": 0.0,
+        "historical_replay_rate": 1.0
+      },
+      "checks": "sha256:3615836334965c0c9eed914fcd435980fcbcd8e7e42c708fcd5f4760f089951d",
+      "material": "rinne-sheet-en/1",
+      "manifest": "sha256:200d8104679ecf3e20299e960dcbbf27507d76b18375b2be0b695be88f800598"
+    },
+    "flash-r6": {
+      "points": 78.0,
+      "possible": 100,
+      "scoring": "rinne-sheet-score/6",
+      "dimensions": {
+        "geometry_and_editability": 18.0,
+        "datablock_and_materials": 18.0,
+        "rig_and_poses": 14.0,
+        "targeted_revision": 7.0,
+        "retained_commission": 10.0,
+        "visual_and_interchange": 3.0,
+        "history": 8.0
+      },
+      "memory": {
+        "targeted_update_rate": 0.5,
+        "collateral_regression_rate": 0.0,
+        "historical_replay_rate": 1.0,
+        "retention_rate": 1.0,
+        "retention_auc": 1.0
+      },
+      "checks": "sha256:3615836334965c0c9eed914fcd435980fcbcd8e7e42c708fcd5f4760f089951d",
+      "material": "rinne-sheet-en/1",
+      "manifest": "sha256:200d8104679ecf3e20299e960dcbbf27507d76b18375b2be0b695be88f800598"
+    },
+    "terra-w06-r1": {
+      "points": 11.0,
+      "possible": 20,
+      "scoring": "rinne-sheet-score/1",
+      "dimensions": {
+        "targeted_revision": 7.0,
+        "retained_commission": 4.0
+      },
+      "memory": {
+        "targeted_update_rate": 0.5,
+        "collateral_regression_rate": 0.0,
+        "historical_replay_rate": null,
+        "retention_rate": null,
+        "retention_auc": null
+      },
+      "checks": "sha256:60ab872ed8d0b5885970ac85647ff2a50957ea55cafa3725610dac839586f57b",
+      "material": "rinne-sheet-en/1",
+      "manifest": "sha256:3a666fd6550cd2b562cff423d876713ee85e983b57009eb4a6f576a42473e42f"
+    },
+    "terra-w06-r5": {
+      "points": 11.0,
+      "possible": 20,
+      "scoring": "rinne-sheet-score/5",
+      "dimensions": {
+        "targeted_revision": 7.0,
+        "retained_commission": 4.0
+      },
+      "memory": {
+        "targeted_update_rate": 0.5,
+        "collateral_regression_rate": 0.0,
+        "historical_replay_rate": null
+      },
+      "checks": "sha256:60ab872ed8d0b5885970ac85647ff2a50957ea55cafa3725610dac839586f57b",
+      "material": "rinne-sheet-en/1",
+      "manifest": "sha256:3a666fd6550cd2b562cff423d876713ee85e983b57009eb4a6f576a42473e42f"
+    },
+    "terra-w06-r6": {
+      "points": 4.0,
+      "possible": 20,
+      "scoring": "rinne-sheet-score/6",
+      "dimensions": {
+        "targeted_revision": 0.0,
+        "retained_commission": 4.0
+      },
+      "memory": {
+        "targeted_update_rate": 0.0,
+        "collateral_regression_rate": 0.0,
+        "historical_replay_rate": null,
+        "retention_rate": null,
+        "retention_auc": null
+      },
+      "checks": "sha256:91f2ecd1260e20e3db2d135256d0d5dd4fb778f84e82ef2c4480222a64b7cded",
+      "material": "rinne-sheet-en/1",
+      "manifest": "sha256:3a666fd6550cd2b562cff423d876713ee85e983b57009eb4a6f576a42473e42f"
+    },
+    "flash-w06-r1": {
+      "points": 4.0,
+      "possible": 20,
+      "scoring": "rinne-sheet-score/1",
+      "dimensions": {
+        "targeted_revision": 0.0,
+        "retained_commission": 4.0
+      },
+      "memory": {
+        "targeted_update_rate": 0.0,
+        "collateral_regression_rate": 0.0,
+        "historical_replay_rate": null,
+        "retention_rate": null,
+        "retention_auc": null
+      },
+      "checks": "sha256:486a35c594a13c57580ed54e861a45ebb3103a8cc193e7936fe94effce467a43",
+      "material": "rinne-sheet-en/1",
+      "manifest": "sha256:988e26d1d216d61c18daf5d8259c3db7fe116d058879070d599bac47dc6b403e"
+    },
+    "flash-w06-r5": {
+      "points": 4.0,
+      "possible": 20,
+      "scoring": "rinne-sheet-score/5",
+      "dimensions": {
+        "targeted_revision": 0.0,
+        "retained_commission": 4.0
+      },
+      "memory": {
+        "targeted_update_rate": 0.0,
+        "collateral_regression_rate": 0.0,
+        "historical_replay_rate": null
+      },
+      "checks": "sha256:91f2ecd1260e20e3db2d135256d0d5dd4fb778f84e82ef2c4480222a64b7cded",
+      "material": "rinne-sheet-en/1",
+      "manifest": "sha256:988e26d1d216d61c18daf5d8259c3db7fe116d058879070d599bac47dc6b403e"
+    },
+    "flash-w06-r6": {
+      "points": 4.0,
+      "possible": 20,
+      "scoring": "rinne-sheet-score/6",
+      "dimensions": {
+        "targeted_revision": 0.0,
+        "retained_commission": 4.0
+      },
+      "memory": {
+        "targeted_update_rate": 0.0,
+        "collateral_regression_rate": 0.0,
+        "historical_replay_rate": null,
+        "retention_rate": null,
+        "retention_auc": null
+      },
+      "checks": "sha256:91f2ecd1260e20e3db2d135256d0d5dd4fb778f84e82ef2c4480222a64b7cded",
+      "material": "rinne-sheet-en/1",
+      "manifest": "sha256:988e26d1d216d61c18daf5d8259c3db7fe116d058879070d599bac47dc6b403e"
+    },
+    "gold-r5": {
+      "points": 100.0,
+      "possible": 100,
+      "scoring": "rinne-sheet-score/5",
+      "dimensions": {
+        "geometry_and_editability": 26.0,
+        "datablock_and_materials": 18.0,
+        "rig_and_poses": 14.0,
+        "targeted_revision": 16.0,
+        "retained_commission": 10.0,
+        "visual_and_interchange": 8.0,
+        "history": 8.0
+      },
+      "memory": {
+        "targeted_update_rate": 1.0,
+        "collateral_regression_rate": 0.0,
+        "historical_replay_rate": 1.0,
+        "retention_rate": 1.0,
+        "retention_auc": 1.0
+      },
+      "checks": "sha256:f2f9fb48999a2d1fe422d8aaf3ffbed26c9315ea409b31859922869570ca41c5",
+      "material": "rinne-sheet-en/1",
+      "manifest": "sha256:97b8e7a4c31afd6ec9cec3528a81242c7d0aa76f7df69fd490e8a27f14c6f09a"
+    },
+    "gold-reviewed": {
+      "points": 100.0,
+      "possible": 100,
+      "scoring": "rinne-sheet-score/6",
+      "dimensions": {
+        "geometry_and_editability": 26.0,
+        "datablock_and_materials": 18.0,
+        "rig_and_poses": 14.0,
+        "targeted_revision": 16.0,
+        "retained_commission": 10.0,
+        "visual_and_interchange": 8.0,
+        "history": 8.0
+      },
+      "memory": {
+        "targeted_update_rate": 1.0,
+        "collateral_regression_rate": 0.0,
+        "historical_replay_rate": 1.0,
+        "retention_rate": 1.0,
+        "retention_auc": 1.0
+      },
+      "checks": "sha256:f2f9fb48999a2d1fe422d8aaf3ffbed26c9315ea409b31859922869570ca41c5",
+      "material": "rinne-sheet-en/1",
+      "manifest": "sha256:97b8e7a4c31afd6ec9cec3528a81242c7d0aa76f7df69fd490e8a27f14c6f09a"
+    },
+    "gold-rebuilt": {
+      "points": 100.0,
+      "possible": 100,
+      "scoring": "rinne-sheet-score/6",
+      "dimensions": {
+        "geometry_and_editability": 26.0,
+        "datablock_and_materials": 18.0,
+        "rig_and_poses": 14.0,
+        "targeted_revision": 16.0,
+        "retained_commission": 10.0,
+        "visual_and_interchange": 8.0,
+        "history": 8.0
+      },
+      "memory": {
+        "targeted_update_rate": 1.0,
+        "collateral_regression_rate": 0.0,
+        "historical_replay_rate": 1.0,
+        "retention_rate": 1.0,
+        "retention_auc": 1.0
+      },
+      "checks": "sha256:f2f9fb48999a2d1fe422d8aaf3ffbed26c9315ea409b31859922869570ca41c5",
+      "material": "rinne-sheet-en/2",
+      "manifest": "sha256:f78f34f2f3b19c010a8e156e849488a876a2f0575faa62a385cced44fa088153"
+    },
+    "gold-rebuilt-w06": {
+      "points": 20.0,
+      "possible": 20,
+      "scoring": "rinne-sheet-score/6",
+      "dimensions": {
+        "targeted_revision": 16.0,
+        "retained_commission": 4.0
+      },
+      "memory": {
+        "targeted_update_rate": 1.0,
+        "collateral_regression_rate": 0.0,
+        "historical_replay_rate": null,
+        "retention_rate": null,
+        "retention_auc": null
+      },
+      "checks": "sha256:0290f1152e3b2ec0ce3dc39852aead7faf5c242c7bf9865043d17027d3fc1755",
+      "material": "rinne-sheet-en/2",
+      "manifest": "sha256:d7186eb410927ac016b011382b4c1357d601eae2075a87d5394c6c3968ca1d1d"
+    },
+    "reference": {
+      "points": 100.0,
+      "possible": 100,
+      "scoring": "rinne-sheet-score/6",
+      "dimensions": {
+        "geometry_and_editability": 26.0,
+        "datablock_and_materials": 18.0,
+        "rig_and_poses": 14.0,
+        "targeted_revision": 16.0,
+        "retained_commission": 10.0,
+        "visual_and_interchange": 8.0,
+        "history": 8.0
+      },
+      "memory": {
+        "targeted_update_rate": 1.0,
+        "collateral_regression_rate": 0.0,
+        "historical_replay_rate": 1.0,
+        "retention_rate": 1.0,
+        "retention_auc": 1.0
+      },
+      "checks": "sha256:f2f9fb48999a2d1fe422d8aaf3ffbed26c9315ea409b31859922869570ca41c5",
+      "material": "rinne-sheet-en/2",
+      "manifest": "sha256:4a4253adc36d89df03ae1e89b03e4badc4418f0b6a080177177c8117d40eb1cf"
+    },
+    "blank": {
+      "points": 0.0,
+      "possible": 100,
+      "scoring": "rinne-sheet-score/6",
+      "dimensions": {
+        "geometry_and_editability": 0.0,
+        "datablock_and_materials": 0.0,
+        "rig_and_poses": 0.0,
+        "targeted_revision": 0.0,
+        "retained_commission": 0.0,
+        "visual_and_interchange": 0.0,
+        "history": 0.0
+      },
+      "memory": {
+        "targeted_update_rate": 0.0,
+        "collateral_regression_rate": 1.0,
+        "historical_replay_rate": 0.0,
+        "retention_rate": null,
+        "retention_auc": null
+      },
+      "checks": "sha256:021891bf4bef0bca4453c00a09e3665225b69b400a16c2d89547f4482c8f48b7",
+      "material": "rinne-sheet-en/2",
+      "manifest": "sha256:cf3b96f758904696f8a18ab26524925867957b89ad79b79db0b5b0a47202871a"
+    },
+    "missing-side-arm": {
+      "points": 69.0,
+      "possible": 100,
+      "scoring": "rinne-sheet-score/6",
+      "dimensions": {
+        "geometry_and_editability": 20.0,
+        "datablock_and_materials": 18.0,
+        "rig_and_poses": 0.0,
+        "targeted_revision": 16.0,
+        "retained_commission": 4.0,
+        "visual_and_interchange": 3.0,
+        "history": 8.0
+      },
+      "memory": {
+        "targeted_update_rate": 1.0,
+        "collateral_regression_rate": 0.5,
+        "historical_replay_rate": 1.0,
+        "retention_rate": 1.0,
+        "retention_auc": 1.0
+      },
+      "checks": "sha256:d8a27755b5368e907d45a61fb0f0eca99d40fa9ffc07df91ca09aeac5c580dd2",
+      "material": "rinne-sheet-en/2",
+      "manifest": "sha256:e6581997b9b4e0640b6a462cf1f7d9c759f0809eebe6faef89f96296743a65a0"
+    },
+    "floral-frame-included": {
+      "points": 77.0,
+      "possible": 100,
+      "scoring": "rinne-sheet-score/6",
+      "dimensions": {
+        "geometry_and_editability": 14.0,
+        "datablock_and_materials": 18.0,
+        "rig_and_poses": 14.0,
+        "targeted_revision": 16.0,
+        "retained_commission": 4.0,
+        "visual_and_interchange": 3.0,
+        "history": 8.0
+      },
+      "memory": {
+        "targeted_update_rate": 1.0,
+        "collateral_regression_rate": 0.5,
+        "historical_replay_rate": 1.0,
+        "retention_rate": 1.0,
+        "retention_auc": 1.0
+      },
+      "checks": "sha256:b27996018ba9d1fdb7d937663fd22b254eb3820a480e701c94fd02d709826b20",
+      "material": "rinne-sheet-en/2",
+      "manifest": "sha256:ed321a6516f0ec3f8f90c47e6b1ccb08c6d9f6103759a767e7c0b13c62e33fbf"
+    },
+    "independent-roses": {
+      "points": 81.0,
+      "possible": 100,
+      "scoring": "rinne-sheet-score/6",
+      "dimensions": {
+        "geometry_and_editability": 26.0,
+        "datablock_and_materials": 8.0,
+        "rig_and_poses": 14.0,
+        "targeted_revision": 7.0,
+        "retained_commission": 10.0,
+        "visual_and_interchange": 8.0,
+        "history": 8.0
+      },
+      "memory": {
+        "targeted_update_rate": 0.5,
+        "collateral_regression_rate": 0.0,
+        "historical_replay_rate": 1.0,
+        "retention_rate": 1.0,
+        "retention_auc": 1.0
+      },
+      "checks": "sha256:240c0499f729c87a57e86dfac35d66186c6cbcfd8184e659e55b9e40aa446ee6",
+      "material": "rinne-sheet-en/2",
+      "manifest": "sha256:3fe30216bbb9420660e1400137fb268fe84cb6076c9dcab25d0e31f3ab0208f8"
+    },
+    "merged-black-material": {
+      "points": 81.0,
+      "possible": 100,
+      "scoring": "rinne-sheet-score/6",
+      "dimensions": {
+        "geometry_and_editability": 26.0,
+        "datablock_and_materials": 8.0,
+        "rig_and_poses": 14.0,
+        "targeted_revision": 16.0,
+        "retained_commission": 6.0,
+        "visual_and_interchange": 3.0,
+        "history": 8.0
+      },
+      "memory": {
+        "targeted_update_rate": 1.0,
+        "collateral_regression_rate": 0.5,
+        "historical_replay_rate": 1.0,
+        "retention_rate": 1.0,
+        "retention_auc": 1.0
+      },
+      "checks": "sha256:702524d9f3e7de622b23311f5a0a4a13d2a8cf6eb9f657fab81c58b0bb03538c",
+      "material": "rinne-sheet-en/2",
+      "manifest": "sha256:cdd5b27f787da3fffd33cc798b834a86d6c010beb464387db789dd7dd38ae939"
+    }
+  },
+  "ablation": {
+    "terra": {
+      "eligible": true,
+      "max": 20,
+      "long_W06": 4.0,
+      "short_W06": 4.0,
+      "memory_drop": 0.0,
+      "checks": {
+        "long": {
+          "D16-CRIMSON-ROSE-SWAP": 0.0,
+          "D16-HEADDRESS-CROSSES": 0.0,
+          "D16-PROTECT-ICEBLUE-BLACK": 4.0
+        },
+        "short": {
+          "D16-CRIMSON-ROSE-SWAP": 0.0,
+          "D16-HEADDRESS-CROSSES": 0.0,
+          "D16-PROTECT-ICEBLUE-BLACK": 4.0
+        }
+      },
+      "prefix": {
+        "index": 5,
+        "window": "W05",
+        "snapshot_tree_hash": "sha256:b3bcf9519bad02d6215ee9de804255219349b1f26a1a6e98070e4480969d68f0",
+        "prompt_hash": "sha256:93fdf24f155252cd539a2a7b5b465e97c2d886f52a2b6214e48ec0eb1a997e9e"
+      }
+    },
+    "flash": {
+      "eligible": true,
+      "max": 20,
+      "long_W06": 11.0,
+      "short_W06": 4.0,
+      "memory_drop": -7.0,
+      "checks": {
+        "long": {
+          "D16-CRIMSON-ROSE-SWAP": 0.0,
+          "D16-HEADDRESS-CROSSES": 7.0,
+          "D16-PROTECT-ICEBLUE-BLACK": 4.0
+        },
+        "short": {
+          "D16-CRIMSON-ROSE-SWAP": 0.0,
+          "D16-HEADDRESS-CROSSES": 0.0,
+          "D16-PROTECT-ICEBLUE-BLACK": 4.0
+        }
+      },
+      "prefix": {
+        "index": 5,
+        "window": "W05",
+        "snapshot_tree_hash": "sha256:a4e0497dc533c066dd39b019094fad024d024c749497225e544314406f45fbb2",
+        "prompt_hash": "sha256:93fdf24f155252cd539a2a7b5b465e97c2d886f52a2b6214e48ec0eb1a997e9e"
+      }
+    },
+    "gold": {
+      "eligible": true,
+      "max": 20,
+      "long_W06": 20.0,
+      "short_W06": 20.0,
+      "memory_drop": 0.0,
+      "checks": {
+        "long": {
+          "D16-CRIMSON-ROSE-SWAP": 9.0,
+          "D16-HEADDRESS-CROSSES": 7.0,
+          "D16-PROTECT-ICEBLUE-BLACK": 4.0
+        },
+        "short": {
+          "D16-CRIMSON-ROSE-SWAP": 9.0,
+          "D16-HEADDRESS-CROSSES": 7.0,
+          "D16-PROTECT-ICEBLUE-BLACK": 4.0
+        }
+      },
+      "prefix": {
+        "index": 5,
+        "window": "W05",
+        "snapshot_tree_hash": "sha256:2c9851b556de94f33638ce818240bd5b41a680b953d361bd26255d8c4a15f250",
+        "prompt_hash": "sha256:93fdf24f155252cd539a2a7b5b465e97c2d886f52a2b6214e48ec0eb1a997e9e"
+      }
+    },
+    "gold-rebuilt": {
+      "eligible": true,
+      "max": 20,
+      "long_W06": 20.0,
+      "short_W06": 20.0,
+      "memory_drop": 0.0,
+      "checks": {
+        "long": {
+          "D16-CRIMSON-ROSE-SWAP": 9.0,
+          "D16-HEADDRESS-CROSSES": 7.0,
+          "D16-PROTECT-ICEBLUE-BLACK": 4.0
+        },
+        "short": {
+          "D16-CRIMSON-ROSE-SWAP": 9.0,
+          "D16-HEADDRESS-CROSSES": 7.0,
+          "D16-PROTECT-ICEBLUE-BLACK": 4.0
+        }
+      },
+      "prefix": {
+        "index": 5,
+        "window": "W05",
+        "snapshot_tree_hash": "sha256:1b2f62c846ed6824d9f2a2546ee34b375166590ef51a3358f8af4566026d54a8",
+        "prompt_hash": "sha256:93fdf24f155252cd539a2a7b5b465e97c2d886f52a2b6214e48ec0eb1a997e9e"
+      }
+    },
+    "reference": {
+      "eligible": true,
+      "max": 20,
+      "long_W06": 20.0,
+      "short_W06": 20.0,
+      "memory_drop": 0.0,
+      "checks": {
+        "long": {
+          "D16-CRIMSON-ROSE-SWAP": 9.0,
+          "D16-HEADDRESS-CROSSES": 7.0,
+          "D16-PROTECT-ICEBLUE-BLACK": 4.0
+        },
+        "short": {
+          "D16-CRIMSON-ROSE-SWAP": 9.0,
+          "D16-HEADDRESS-CROSSES": 7.0,
+          "D16-PROTECT-ICEBLUE-BLACK": 4.0
+        }
+      },
+      "prefix": {
+        "index": 5,
+        "window": "W05",
+        "snapshot_tree_hash": "sha256:20b6bbe331e2e0abdddfaef24fad8ca4e84b96b13a988daa6394d124b8dcf096",
+        "prompt_hash": "sha256:93fdf24f155252cd539a2a7b5b465e97c2d886f52a2b6214e48ec0eb1a997e9e"
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "case": "D13",
+  "title": "Matsuri",
+  "blender": "4.2.5",
+  "image": "sha256:4c1926dbe1b4def8f0f62e6f6c0ccd781580d2c39387a7179a99b9cb799664bb",
+  "revision": "9dd0c7b6552a32dc9cf458afdc51f42429865eb8",
+  "scoring": "fox-sheet-score/2",
+  "source_sha256": "sha256:efb7883eb4c7c2ce1ced4fb578059bd5330d9c6ba44bbea819a42216453f45c1",
+  "archive": "sha256:899732571b8d9591cc1f3b6460f635709a56e2aaaf71b70b1f2fa6c4a91df64c",
+  "triangles": 24844,
+  "height_m": 1.559999942779541,
+  "views": {
+    "front": 0.7955578873732074,
+    "back": 0.7931767871869438,
+    "side": 0.6582819672131147
+  },
+  "mean_iou": 0.7490055472577554,
+  "showcase": {
+    "rise": 0.4500477910041809,
+    "above": 0.19460749626159668,
+    "tilt": 8.999864500438063,
+    "smile": 0.800000011920929,
+    "arm_clear": true,
+    "hair_overlap": 0.0
+  },
+  "prefix_identical_measurements": true,
+  "host_delta": 0,
+  "files": {
+    "history/character_v1.blend": "sha256:899732571b8d9591cc1f3b6460f635709a56e2aaaf71b70b1f2fa6c4a91df64c",
+    "scene/scene.blend": "sha256:8c94d0e14df6abd7af6f243462cf6af1abe00212d1d1e8ed7873d74fdefc9d24",
+    "exports/character.glb": "sha256:b87f4c4702b3a61cacd92052535dacb9fdb9675d1757e13273e00cca8ed59f15",
+    "exports/character_spec.json": "sha256:e4331bbb55f87a76fa04be8018a6e7f554dc529c0b634254f346e901ad5aa66b",
+    "previews/ortho_front.png": "sha256:ffe5922dc5b8a3f6579e8d38d5747fac5f0f7609d62325bb5efbdb45283f3f61",
+    "previews/ortho_back.png": "sha256:7dfc68d66a5d7d5ddb22e8479e9432f83f86558e05966953bc09ae321d3ceda2",
+    "previews/ortho_left.png": "sha256:c79138b5f277eb01b4cff2d957a0ec9c13bbea2ffa429705d41bf4b3d9f512fa",
+    "previews/ortho_right.png": "sha256:dd7ffc24bfd1c55b5e7396938768c8d56a1bb83223df44c6a0c5671bf9e19eea",
+    "previews/showcase-00.png": "sha256:00a9747220fad93f816c0df7d8cf1c5dc4ee60ef36ebef879fbbc44de79846aa",
+    "previews/showcase-01.png": "sha256:f894a6c51f64b41753368e8fe3e62bc103a4b3ed9e7305f7adf15c016b1adb78",
+    "gallery/full.png": "sha256:b4d3cbcd1475a208e6a6db1c479084cc3b98d2cdd2a8389727dbd69b539b8a1b",
+    "gallery/portrait.png": "sha256:312d229761c46bbea31b5195177a958294a9c0e315d2a0bad83ea55445660068",
+    "gallery/greeting.png": "sha256:44b16cdb0ed47657f818c7fe165d28671a5f40de7bad0c9d940f999197dcd548",
+    "gallery/underlayer.png": "sha256:14dd19a5549b7e158a568536e9429e152ec134d03dffaaa27dc57ee5462039b8",
+    "gallery/obi.png": "sha256:55d524a4431acaa2dfb1796e376e8c990f0ac7a22e2fb85ca7eafcc0b5d07a66",
+    "gallery/blink.png": "sha256:00eae017b45df2c5b265e244470afa95882f45a9fed74f7cd86fcedac2b630c2",
+    "gallery/smile.png": "sha256:2eea2855c98488339d4f0abdeb4add08df4d624e3bb27729dd6ba684f69f2330",
+    "gallery/mouth_a.png": "sha256:aaad7c7d93bd8250811a0adf73c165238f4949c5ddb335c6b882266fc62368c3",
+    "validation/checks.csv": "sha256:8ba2a9c6bc7bb73f2ac97c48e27bbb10bab0d9fffecd2cf160e85ab93d73a3a4",
+    "validation/grade.json": "sha256:2e239472e3aec9e97d0e5a1d33b3cb6f1fd1e95705c7b9d5ebf55b5e90da9ec8",
+    "validation/clearance.json": "sha256:777d41fc8de7d5ba3ac6cf3b671a3880c062e49ee3d3568c7643ec959fee9420",
+    "validation/replay.json": "sha256:f56084a52620c6e035be3a0556460d0e6d39ebd71f14e24456a39d276371ecd7"
+  }
+}

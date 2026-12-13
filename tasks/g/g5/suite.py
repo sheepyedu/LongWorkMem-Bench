@@ -4,7 +4,7 @@ import shutil, subprocess, uuid
 import tempfile
 from tasks.creation import desk
 from tasks.protocol import G5_MATERIAL as MATERIAL, G5_SCORING as SCORING
-from . import controls, history
+from . import controls
 from .controls import control
 from .tickets import OFFLINE, attachments, ticket
 
@@ -89,10 +89,14 @@ def release(run, config, index):
         path.parent.mkdir(exist_ok=True)
         desk.write_text(path, content)
     if index == 17:
+        from . import history
+
         history.release(run)
 
 
 def capture(run, config, index):
+    from . import history
+
     if index in history.GENERATIONS:
         history.capture(run, index, config["image"])
     if index == 15:

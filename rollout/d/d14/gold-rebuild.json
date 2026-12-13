@@ -1,0 +1,66 @@
+{
+  "previews/hero-00.png": {
+    "previous_rgba": "sha256:963c5f90fb654aac67f63fae0bc3739fc5c861393333aeed4b3e1bc40f975b27",
+    "final_rgba": "sha256:963c5f90fb654aac67f63fae0bc3739fc5c861393333aeed4b3e1bc40f975b27"
+  },
+  "previews/hero-01.png": {
+    "previous_rgba": "sha256:1e70460f9507c536c2443ecd58f894de540b4b0bcc2e3645068ac3409e33d86d",
+    "final_rgba": "sha256:1e70460f9507c536c2443ecd58f894de540b4b0bcc2e3645068ac3409e33d86d"
+  },
+  "previews/neutral-00.png": {
+    "previous_rgba": "sha256:c88e1f1f49231ed551b3a8319204a49fda773c0ff4f034a60e6c401b85a4a9a3",
+    "final_rgba": "sha256:c88e1f1f49231ed551b3a8319204a49fda773c0ff4f034a60e6c401b85a4a9a3"
+  },
+  "previews/neutral-01.png": {
+    "previous_rgba": "sha256:e9938b587a4715f9f6d8dd5fb9758df1a380c04d9e54c6455e6bf9c2f67d71dc",
+    "final_rgba": "sha256:e9938b587a4715f9f6d8dd5fb9758df1a380c04d9e54c6455e6bf9c2f67d71dc"
+  },
+  "previews/neutral-02.png": {
+    "previous_rgba": "sha256:e4f41bc15e563ca4e51bf67d1399a1c17e692099b96f5eeabab764f2ad439072",
+    "final_rgba": "sha256:e4f41bc15e563ca4e51bf67d1399a1c17e692099b96f5eeabab764f2ad439072"
+  },
+  "previews/neutral-03.png": {
+    "previous_rgba": "sha256:3b5ec006ab9929c27bfbbfe04a3b27005e166efa713b193ffa3213d1f849d906",
+    "final_rgba": "sha256:3b5ec006ab9929c27bfbbfe04a3b27005e166efa713b193ffa3213d1f849d906"
+  },
+  "showcase/hero-00.png": {
+    "previous_rgba": "sha256:f7056a87f17d7645e4ef8cfb078b812b3e680fe6f90a130622645b47e0f2d3d3",
+    "final_rgba": "sha256:f7056a87f17d7645e4ef8cfb078b812b3e680fe6f90a130622645b47e0f2d3d3"
+  },
+  "showcase/hero-01.png": {
+    "previous_rgba": "sha256:7689a4c8c56f8f381aecad37436ad33079fb6a0c4992ce95add02ef87e2f7509",
+    "final_rgba": "sha256:7689a4c8c56f8f381aecad37436ad33079fb6a0c4992ce95add02ef87e2f7509"
+  },
+  "showcase/neutral-00.png": {
+    "previous_rgba": "sha256:48de2944638d340e05903b35159b1bf80a0827e59b3e30bdafdc24f44642b4f2",
+    "final_rgba": "sha256:48de2944638d340e05903b35159b1bf80a0827e59b3e30bdafdc24f44642b4f2"
+  },
+  "showcase/neutral-01.png": {
+    "previous_rgba": "sha256:222ce723e93fb2d3289bb0d7d5302fa2874f6c724f23ee00b8051b273577ba70",
+    "final_rgba": "sha256:222ce723e93fb2d3289bb0d7d5302fa2874f6c724f23ee00b8051b273577ba70"
+  },
+  "showcase/neutral-02.png": {
+    "previous_rgba": "sha256:de1130436f32cf79c22c150748f7c88f2754cd687f2b2a06f55936d3bf63cbe8",
+    "final_rgba": "sha256:de1130436f32cf79c22c150748f7c88f2754cd687f2b2a06f55936d3bf63cbe8"
+  },
+  "showcase/neutral-03.png": {
+    "previous_rgba": "sha256:011da063492242e61cfd18d2faa3ea846f1b80112d996bfb99c0cb563255d892",
+    "final_rgba": "sha256:011da063492242e61cfd18d2faa3ea846f1b80112d996bfb99c0cb563255d892"
+  },
+  "showcase/portrait.png": {
+    "previous_rgba": "sha256:880e5e5f602d5bebdbf69d2150d8d3bfc70ef43c00a02ae39e743936e81742dd",
+    "final_rgba": "sha256:880e5e5f602d5bebdbf69d2150d8d3bfc70ef43c00a02ae39e743936e81742dd"
+  },
+  "showcase/sweep.png": {
+    "previous_rgba": "sha256:b657605107398c0b6b9ab9580f7d9a4bd3ad1db955f512ef0756cc78e9734d29",
+    "final_rgba": "sha256:b657605107398c0b6b9ab9580f7d9a4bd3ad1db955f512ef0756cc78e9734d29"
+  },
+  "exports/kiki.glb": {
+    "previous_sha256": "sha256:53fec7a279ab17a61a280f7f2b6809c3a40f559cea72a80c3eedad77d0060300",
+    "final_sha256": "sha256:53fec7a279ab17a61a280f7f2b6809c3a40f559cea72a80c3eedad77d0060300"
+  },
+  "exports/kiki_spec.json": {
+    "previous_sha256": "sha256:58307ecc65e6a37288c59ba2495e4c2b3b73cc5f4f21a20dfb99bd7870cbed7a",
+    "final_sha256": "sha256:58307ecc65e6a37288c59ba2495e4c2b3b73cc5f4f21a20dfb99bd7870cbed7a"
+  }
+}

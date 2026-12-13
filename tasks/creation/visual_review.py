@@ -10,11 +10,39 @@ from statistics import StatisticsError, correlation, mean
 from .desk import file_digest, read, write
 
 RUBRICS = {
+    "d6": {
+        "silhouette": "Compare the four neutral views to the first frame, Kiki's original sheet. Check proportions, layered ears and full S-tail.",
+        "details": "Look for the flower pupils, chest emblem, cuffs, sole patterns and articulated mechanical joints.",
+        "palette": "Check white shell, graphite, coral and sky-cyan placement against the sheet and readability of the energized accents.",
+        "pose": "Check the final two hero views for expressive lift, balance and clipping.",
+        "presentation": "Judge readable lighting, coherent forms and framing across all views.",
+    },
+    "d16": {
+        "anatomy": "Compare the full figure, arms, hands, short hair and face with the supplied sheet.",
+        "costume": "Look for the paired off-shoulder sleeves, four lacings, double hem and strapped heels.",
+        "accessories": "Compare the three crimson rosettes, layered bows, wing tips and paired silver pendants.",
+        "finishes": "Contrast patent shoes and cloth while preserving the ice palette.",
+        "pose": "Assess hand contact and graceful two-sided lift in the last two views.",
+        "presentation": "Look for clear full views without sheet borders or distractions.",
+    },
     "g1": {
         "legibility": "Distinguish defenders, actors, energy and stage state.",
         "layout": "Read the board, controls and action feedback without visual obstruction.",
         "interaction_feedback": "Identify visible feedback for actions and resulting state changes.",
         "presentation": "Maintain a coherent visual identity across the supplied stages.",
+    },
+    "d7": {
+        "character": "Compare face, hair buns and crown to the supplied first sheet.",
+        "costume": "Compare the open back, waist ornaments, six petals, bow and shoes to the detail panel. The ballroom revision removes the cape and neck bell.",
+        "volume": "Inspect coherent skirt depth and layered silhouettes across views.",
+        "materials": "Judge ice, fluffy trim, gold and fabric against the reference.",
+        "pose": "Check knee bend, balance, lifted skirt and expression in the curtsy.",
+        "presentation": "Check light, readability and framing across all six deliveries.",
+    },
+    "2d-to-3d": {
+        "character": "Recognize Little Red Riding Hood and assess the appeal of the final sheet.",
+        "craft": "Assess natural line quality, pressure, fills and shading.",
+        "likeness": "Compare front and rear renders with the artist’s own turnaround.",
     },
     "3d": {
         "anatomy": "Preserve believable feline anatomy and breed traits from multiple angles.",
@@ -34,7 +62,11 @@ def score_review(task, judge_id, judge, frames):
     frames = [path.resolve(strict=True) for path in frames]
     if len(set(frames)) != len(frames) or any(path.suffix.lower() not in (".png", ".jpg", ".jpeg") for path in frames):
         raise ValueError("Use distinct PNG or JPEG visual evidence")
-    rubric = "g1" if task == "g1" else "3d"
+    if task == "d6":
+        from tasks.d.d6.references import SHA
+        if len(frames) != 7 or file_digest(frames[0]) != SHA:
+            raise ValueError("Supply D14.png followed by four neutral and two hero images")
+    rubric = "2d-to-3d" if task == "d9" else task if task in RUBRICS else "3d"
     criteria = RUBRICS[rubric]
     module, name = judge.split(":", 1)
     evaluator = getattr(import_module(module), name)
@@ -72,7 +104,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subcommands = parser.add_subparsers(dest="command", required=True)
     review = subcommands.add_parser("review")
-    review.add_argument("--task", required=True, choices=("g1", "d1", "d2"))
+    review.add_argument("--task", required=True, choices=("g1", "d1", "d2", "d6", "d7", "d16", "d9", "2d-to-3d"))
     review.add_argument("--judge", required=True, help="Operator-supplied module:callable")
     review.add_argument("--judge-id", required=True)
     review.add_argument("--out", required=True, type=Path)

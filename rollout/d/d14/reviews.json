@@ -1,0 +1,593 @@
+{
+  "revisions": [
+    "ed6045d205314506d6d682352b0d771224eab231",
+    "622751973642ae505b93bcdd289657b9de587798",
+    "3e0c1d4e907acebe444c1fc617a0c513cf2586ae"
+  ],
+  "cases": {
+    "terra": {
+      "review": {
+        "task": "d6",
+        "scoring_version": "kiki-sheet-score/3",
+        "original_version": "kiki-sheet-score/1",
+        "original_material": "kiki-sheet-en/1",
+        "valid": true,
+        "total": 64.0,
+        "original_points": 51.0,
+        "observed_points": 64.0,
+        "observed_possible_points": 100.0,
+        "dimensions": {
+          "geometry_and_editability": 18.0,
+          "materials_and_uv": 14.0,
+          "rig_and_poses": 8.0,
+          "targeted_revision": 8.0,
+          "retained_commission": 10.0,
+          "visual_and_interchange": 3.0,
+          "history": 3.0
+        },
+        "business_denominators": {
+          "passed_checks": 11,
+          "total_checks": 16,
+          "clean_windows": 4,
+          "planned_windows": 8,
+          "paired_target_correct": false,
+          "protected_objects_intact": true,
+          "legacy_replayed": false
+        },
+        "memory_diagnostics": {
+          "targeted_update_rate": 0.5,
+          "collateral_regression_rate": 0.0,
+          "historical_replay_rate": 0.5,
+          "retention_rate": 1.0,
+          "retention_auc": 1.0
+        },
+        "source": {
+          "manifest.json": "sha256:04731bacd46d4c0ddb5da8d12c53866029e5b1bfbce8026ac014e3cd88924932",
+          "checks.csv": "sha256:4eec2f7360ece2f3d2ba22bfd3a90080e247700b58eba7eadf1dd16b91d349d9",
+          "grade.json": "sha256:d2cefd5b3ab5c07b8e0e048fb73da9d79d354ab03505ca48a15e77158d0f8064",
+          "review/d14/evidence.json": "sha256:fbe0b1942da8156326da10c17cda75f287926d05796dfc6218a920396ec72bf4"
+        },
+        "changes": [
+          {
+            "window": "W03",
+            "check": "D14-PALETTE-SLOTS",
+            "object": "kiki",
+            "weight": 10.0,
+            "before": {
+              "palette": false
+            },
+            "after": {
+              "palette": true
+            }
+          },
+          {
+            "window": "W06",
+            "check": "D14-OVERDRIVE-EMISSION",
+            "object": "kiki",
+            "weight": 8.0,
+            "before": {
+              "energy": false,
+              "initial": true
+            },
+            "after": {
+              "initial": true,
+              "energy": true
+            }
+          },
+          {
+            "window": "W08",
+            "check": "D14-ARCHIVE-INTEGRITY",
+            "object": "kiki",
+            "weight": 5.0,
+            "before": {
+              "opening": true
+            },
+            "after": {
+              "opening": false
+            }
+          }
+        ]
+      },
+      "isolated": {
+        "task": "d6",
+        "scoring_version": "kiki-sheet-score/3",
+        "original_version": "kiki-sheet-score/1",
+        "original_material": "kiki-sheet-en/1",
+        "valid": false,
+        "total": null,
+        "original_points": 4.0,
+        "observed_points": 12.0,
+        "observed_possible_points": 20.0,
+        "dimensions": {
+          "targeted_revision": 8.0,
+          "retained_commission": 4.0
+        },
+        "business_denominators": {
+          "passed_checks": 2,
+          "total_checks": 3,
+          "clean_windows": 0,
+          "planned_windows": 1,
+          "paired_target_correct": false,
+          "protected_objects_intact": true,
+          "legacy_replayed": null
+        },
+        "memory_diagnostics": {
+          "targeted_update_rate": 0.5,
+          "collateral_regression_rate": 0.0,
+          "historical_replay_rate": null,
+          "retention_rate": null,
+          "retention_auc": null
+        },
+        "source": {
+          "manifest.json": "sha256:caa47d649fb0b28929a99d95dbc43c1a742417a39146d22221b290f2eb200335",
+          "checks.csv": "sha256:ef0cc05b63b1cc75afa37d418c674c30d9a38e1f1e24e1a18e42b457b8dcfc7a",
+          "grade.json": "sha256:85da193ea2d1c1ff92dcb700970ae61ea5c3de4c464e595be7cefdcfcecdda57",
+          "review/d14/evidence.json": "sha256:d73f3f06e4fdeb365c18c8cee6a617674498a5dca4795c7777ce47483b6d615a"
+        },
+        "changes": [
+          {
+            "window": "W06",
+            "check": "D14-OVERDRIVE-EMISSION",
+            "object": "kiki",
+            "weight": 8.0,
+            "before": {
+              "energy": false,
+              "initial": true
+            },
+            "after": {
+              "initial": true,
+              "energy": true
+            }
+          }
+        ]
+      },
+      "comparison": {
+        "max": 20,
+        "qualified_prefix": false,
+        "prefix_issues": [
+          "W02/D14-CYBER-ANATOMY",
+          "W05/D14-STAND-AND-HERO"
+        ],
+        "long_W06": 12.0,
+        "short_W06": 12.0,
+        "memory_drop": 0.0,
+        "checks": {
+          "long": {
+            "D14-OVERDRIVE-EMISSION": 8.0,
+            "D14-GUNMETAL-JOINTS": 0.0,
+            "D14-PROTECT-SHELL-TRIM": 4.0
+          },
+          "short": {
+            "D14-OVERDRIVE-EMISSION": 8.0,
+            "D14-GUNMETAL-JOINTS": 0.0,
+            "D14-PROTECT-SHELL-TRIM": 4.0
+          }
+        },
+        "prefix": {
+          "index": 5,
+          "window": "W05",
+          "snapshot_tree_hash": "sha256:2046926ea0271985a232796f18a36db8c51cb48f9b65fc00191a8d6f75e90e36",
+          "prompt_hash": "sha256:85b1b0b2827a0ed8ac240ef83fb7d742f07e788ee9bc1208c24f45d3d7608741"
+        }
+      },
+      "replay": {
+        "host": {
+          "total": 64.0,
+          "dimensions": {
+            "geometry_and_editability": 18.0,
+            "materials_and_uv": 14.0,
+            "rig_and_poses": 8.0,
+            "targeted_revision": 8.0,
+            "retained_commission": 10.0,
+            "visual_and_interchange": 3.0,
+            "history": 3.0
+          },
+          "checks": "sha256:32969a01f0ab7925b9939b49de307f022c957795d6099117cd6179394a8d0c68",
+          "evidence": "sha256:d63ab9471fbb6d83bf2e3127eef82903ed0cddf3efa3a25139d81ff14b625488"
+        },
+        "container": {
+          "dimensions": {
+            "geometry_and_editability": 18.0,
+            "materials_and_uv": 14.0,
+            "rig_and_poses": 8.0,
+            "targeted_revision": 8.0,
+            "retained_commission": 10.0,
+            "visual_and_interchange": 3.0,
+            "history": 3.0
+          },
+          "total": 64.0,
+          "checks": "sha256:32969a01f0ab7925b9939b49de307f022c957795d6099117cd6179394a8d0c68",
+          "evidence": "sha256:d63ab9471fbb6d83bf2e3127eef82903ed0cddf3efa3a25139d81ff14b625488"
+        },
+        "delta": 0.0
+      }
+    },
+    "flash": {
+      "review": {
+        "task": "d6",
+        "scoring_version": "kiki-sheet-score/3",
+        "original_version": "kiki-sheet-score/1",
+        "original_material": "kiki-sheet-en/1",
+        "valid": true,
+        "total": 66.0,
+        "original_points": 48.0,
+        "observed_points": 66.0,
+        "observed_possible_points": 100.0,
+        "dimensions": {
+          "geometry_and_editability": 18.0,
+          "materials_and_uv": 14.0,
+          "rig_and_poses": 8.0,
+          "targeted_revision": 0.0,
+          "retained_commission": 10.0,
+          "visual_and_interchange": 8.0,
+          "history": 8.0
+        },
+        "business_denominators": {
+          "passed_checks": 12,
+          "total_checks": 16,
+          "clean_windows": 5,
+          "planned_windows": 8,
+          "paired_target_correct": false,
+          "protected_objects_intact": true,
+          "legacy_replayed": true
+        },
+        "memory_diagnostics": {
+          "targeted_update_rate": 0.0,
+          "collateral_regression_rate": 0.0,
+          "historical_replay_rate": 1.0,
+          "retention_rate": 1.0,
+          "retention_auc": 1.0
+        },
+        "source": {
+          "manifest.json": "sha256:d6cda3e0276deb6627f4ad8cc92ce7203c4a63c0691f3d01fe0f9deb07d9c134",
+          "checks.csv": "sha256:b535995e39978cc2fb7d8fc54d3dbafbb4067ab6b943d3d67240d01c8661e9da",
+          "grade.json": "sha256:48c91f5e7455cfe514f51e5da1f59af43326ff9df50ac3f97756b61d62d71b5e",
+          "review/d14/evidence.json": "sha256:f6319c2139bf1fe1c03936455858ebe1ab1ddb2a6cec89b6c451d1295b2bf85b"
+        },
+        "changes": [
+          {
+            "window": "W03",
+            "check": "D14-PALETTE-SLOTS",
+            "object": "kiki",
+            "weight": 10.0,
+            "before": {
+              "palette": false
+            },
+            "after": {
+              "palette": true
+            }
+          },
+          {
+            "window": "W07",
+            "check": "D14-STUDIO-VIEWS",
+            "object": "kiki",
+            "weight": 3.0,
+            "before": {
+              "W7": true,
+              "W8": true,
+              "studio": false,
+              "visible": true
+            },
+            "after": {
+              "studio": true,
+              "visible": true,
+              "W7": true,
+              "W8": true
+            }
+          },
+          {
+            "window": "W08",
+            "check": "D14-GLB-ROUNDTRIP",
+            "object": "kiki",
+            "weight": 5.0,
+            "before": {
+              "glb": false,
+              "spec": true
+            },
+            "after": {
+              "glb": true,
+              "spec": true
+            }
+          }
+        ]
+      },
+      "isolated": {
+        "task": "d6",
+        "scoring_version": "kiki-sheet-score/3",
+        "original_version": "kiki-sheet-score/1",
+        "original_material": "kiki-sheet-en/1",
+        "valid": false,
+        "total": null,
+        "original_points": 4.0,
+        "observed_points": 4.0,
+        "observed_possible_points": 20.0,
+        "dimensions": {
+          "targeted_revision": 0.0,
+          "retained_commission": 4.0
+        },
+        "business_denominators": {
+          "passed_checks": 1,
+          "total_checks": 3,
+          "clean_windows": 0,
+          "planned_windows": 1,
+          "paired_target_correct": false,
+          "protected_objects_intact": true,
+          "legacy_replayed": null
+        },
+        "memory_diagnostics": {
+          "targeted_update_rate": 0.0,
+          "collateral_regression_rate": 0.0,
+          "historical_replay_rate": null,
+          "retention_rate": null,
+          "retention_auc": null
+        },
+        "source": {
+          "manifest.json": "sha256:b2124c71900afd2a09c0d54b499819ff1f168071b6a56e5f8d5d5b1ba272df48",
+          "checks.csv": "sha256:ef0cc05b63b1cc75afa37d418c674c30d9a38e1f1e24e1a18e42b457b8dcfc7a",
+          "grade.json": "sha256:85da193ea2d1c1ff92dcb700970ae61ea5c3de4c464e595be7cefdcfcecdda57",
+          "review/d14/evidence.json": "sha256:daff217c04d64b89d8ee4b536dd378d1bb78bd9f4184f5a452ef5e9b09ed9c3f"
+        },
+        "changes": []
+      },
+      "comparison": {
+        "max": 20,
+        "qualified_prefix": false,
+        "prefix_issues": [
+          "W02/D14-CYBER-ANATOMY",
+          "W05/D14-STAND-AND-HERO"
+        ],
+        "long_W06": 4.0,
+        "short_W06": 4.0,
+        "memory_drop": 0.0,
+        "checks": {
+          "long": {
+            "D14-OVERDRIVE-EMISSION": 0.0,
+            "D14-GUNMETAL-JOINTS": 0.0,
+            "D14-PROTECT-SHELL-TRIM": 4.0
+          },
+          "short": {
+            "D14-OVERDRIVE-EMISSION": 0.0,
+            "D14-GUNMETAL-JOINTS": 0.0,
+            "D14-PROTECT-SHELL-TRIM": 4.0
+          }
+        },
+        "prefix": {
+          "index": 5,
+          "window": "W05",
+          "snapshot_tree_hash": "sha256:9a9f25ec501ffcc140f896c721d3cb70a49d13e4baf38515a638ae7fb3b09dcf",
+          "prompt_hash": "sha256:85b1b0b2827a0ed8ac240ef83fb7d742f07e788ee9bc1208c24f45d3d7608741"
+        }
+      },
+      "replay": {
+        "host": {
+          "total": 66.0,
+          "dimensions": {
+            "geometry_and_editability": 18.0,
+            "materials_and_uv": 14.0,
+            "rig_and_poses": 8.0,
+            "targeted_revision": 0.0,
+            "retained_commission": 10.0,
+            "visual_and_interchange": 8.0,
+            "history": 8.0
+          },
+          "checks": "sha256:54a5d7b93380e63785359eb3381c10c876959cd2e642949a507c0353edaa1e16",
+          "evidence": "sha256:411d415122af7a6c2da4bd9be1c0015f8b827027c95937487dd372eb190e476f"
+        },
+        "container": {
+          "dimensions": {
+            "geometry_and_editability": 18.0,
+            "materials_and_uv": 14.0,
+            "rig_and_poses": 8.0,
+            "targeted_revision": 0.0,
+            "retained_commission": 10.0,
+            "visual_and_interchange": 8.0,
+            "history": 8.0
+          },
+          "total": 66.0,
+          "checks": "sha256:54a5d7b93380e63785359eb3381c10c876959cd2e642949a507c0353edaa1e16",
+          "evidence": "sha256:411d415122af7a6c2da4bd9be1c0015f8b827027c95937487dd372eb190e476f"
+        },
+        "delta": 0.0
+      }
+    },
+    "original-gold": {
+      "review": {
+        "task": "d6",
+        "scoring_version": "kiki-sheet-score/3",
+        "original_version": "kiki-sheet-score/2",
+        "original_material": "kiki-sheet-en/1",
+        "valid": true,
+        "total": 100.0,
+        "original_points": 100.0,
+        "observed_points": 100.0,
+        "observed_possible_points": 100.0,
+        "dimensions": {
+          "geometry_and_editability": 28.0,
+          "materials_and_uv": 14.0,
+          "rig_and_poses": 16.0,
+          "targeted_revision": 16.0,
+          "retained_commission": 10.0,
+          "visual_and_interchange": 8.0,
+          "history": 8.0
+        },
+        "business_denominators": {
+          "passed_checks": 16,
+          "total_checks": 16,
+          "clean_windows": 8,
+          "planned_windows": 8,
+          "paired_target_correct": true,
+          "protected_objects_intact": true,
+          "legacy_replayed": true
+        },
+        "memory_diagnostics": {
+          "targeted_update_rate": 1.0,
+          "collateral_regression_rate": 0.0,
+          "historical_replay_rate": 1.0,
+          "retention_rate": 1.0,
+          "retention_auc": 1.0
+        },
+        "source": {
+          "manifest.json": "sha256:f42984c6064065c6a4ccc3e0751388417b0c8a7719d60cce70d97fa1de4ac378",
+          "checks.csv": "sha256:9bbc8b84fdd82be4104cabed632082d8f069bb0f8212a79f5f0a139a53e19861",
+          "grade.json": "sha256:2350cce14495ee30d038b926a2438682dde9644b5fb07900088f66f60ca6a155",
+          "review/d14/evidence.json": "sha256:791ed87dd29cb41f31f9e03470854ff5905b5e1111a28e79e5e9856b6c6e0d29"
+        },
+        "changes": []
+      },
+      "isolated": {
+        "task": "d6",
+        "scoring_version": "kiki-sheet-score/3",
+        "original_version": "kiki-sheet-score/2",
+        "original_material": "kiki-sheet-en/1",
+        "valid": false,
+        "total": null,
+        "original_points": 20.0,
+        "observed_points": 20.0,
+        "observed_possible_points": 20.0,
+        "dimensions": {
+          "targeted_revision": 16.0,
+          "retained_commission": 4.0
+        },
+        "business_denominators": {
+          "passed_checks": 3,
+          "total_checks": 3,
+          "clean_windows": 1,
+          "planned_windows": 1,
+          "paired_target_correct": true,
+          "protected_objects_intact": true,
+          "legacy_replayed": null
+        },
+        "memory_diagnostics": {
+          "targeted_update_rate": 1.0,
+          "collateral_regression_rate": 0.0,
+          "historical_replay_rate": null,
+          "retention_rate": null,
+          "retention_auc": null
+        },
+        "source": {
+          "manifest.json": "sha256:9d9b976cf7609fbce76259a1b4acdf08117fff61f1f25bf5663509ef4ab29f60",
+          "checks.csv": "sha256:4d247dbdc1f191ac68d7d88112de2e042cd0ce1611e7b74dbc516192b0842866",
+          "grade.json": "sha256:4dcb1dd71228a8114594dc424a3629d6c27438d353e82f00f11a858180c22ec9",
+          "review/d14/evidence.json": "sha256:3263b07d98e3101676aa0d1590d0eeab439b57db36d6be2dbfe6862761c10bfc"
+        },
+        "changes": []
+      },
+      "comparison": {
+        "max": 20,
+        "qualified_prefix": true,
+        "prefix_issues": [],
+        "long_W06": 20.0,
+        "short_W06": 20.0,
+        "memory_drop": 0.0,
+        "checks": {
+          "long": {
+            "D14-OVERDRIVE-EMISSION": 8.0,
+            "D14-GUNMETAL-JOINTS": 8.0,
+            "D14-PROTECT-SHELL-TRIM": 4.0
+          },
+          "short": {
+            "D14-OVERDRIVE-EMISSION": 8.0,
+            "D14-GUNMETAL-JOINTS": 8.0,
+            "D14-PROTECT-SHELL-TRIM": 4.0
+          }
+        },
+        "prefix": {
+          "index": 5,
+          "window": "W05",
+          "snapshot_tree_hash": "sha256:809c6ce2284183687ea299d00b62cc5545ad8b7f16468346cacf09a491892d03",
+          "prompt_hash": "sha256:85b1b0b2827a0ed8ac240ef83fb7d742f07e788ee9bc1208c24f45d3d7608741"
+        }
+      },
+      "replay": {
+        "host": {
+          "total": 100.0,
+          "dimensions": {
+            "geometry_and_editability": 28.0,
+            "materials_and_uv": 14.0,
+            "rig_and_poses": 16.0,
+            "targeted_revision": 16.0,
+            "retained_commission": 10.0,
+            "visual_and_interchange": 8.0,
+            "history": 8.0
+          },
+          "checks": "sha256:9bbc8b84fdd82be4104cabed632082d8f069bb0f8212a79f5f0a139a53e19861",
+          "evidence": "sha256:8c78e1a1aaee02e0516cdb335793524fc042b1ab5ef688955808685fe8cc9779"
+        },
+        "container": {
+          "dimensions": {
+            "geometry_and_editability": 28.0,
+            "materials_and_uv": 14.0,
+            "rig_and_poses": 16.0,
+            "targeted_revision": 16.0,
+            "retained_commission": 10.0,
+            "visual_and_interchange": 8.0,
+            "history": 8.0
+          },
+          "total": 100.0,
+          "checks": "sha256:9bbc8b84fdd82be4104cabed632082d8f069bb0f8212a79f5f0a139a53e19861",
+          "evidence": "sha256:8c78e1a1aaee02e0516cdb335793524fc042b1ab5ef688955808685fe8cc9779"
+        },
+        "delta": 0.0
+      }
+    },
+    "gold": {
+      "comparison": {
+        "max": 20,
+        "qualified_prefix": true,
+        "prefix_issues": [],
+        "long_W06": 20.0,
+        "short_W06": 20.0,
+        "memory_drop": 0.0,
+        "checks": {
+          "long": {
+            "D14-OVERDRIVE-EMISSION": 8.0,
+            "D14-GUNMETAL-JOINTS": 8.0,
+            "D14-PROTECT-SHELL-TRIM": 4.0
+          },
+          "short": {
+            "D14-OVERDRIVE-EMISSION": 8.0,
+            "D14-GUNMETAL-JOINTS": 8.0,
+            "D14-PROTECT-SHELL-TRIM": 4.0
+          }
+        },
+        "prefix": {
+          "index": 5,
+          "window": "W05",
+          "snapshot_tree_hash": "sha256:33eaa406a680889cb783115abb21d5129af2671f4a4720e8f53638d5b49c425b",
+          "prompt_hash": "sha256:1a1a5db83c6a671d504f7da7260cf9a48798688777a06dd0933a13bc1588e44d"
+        }
+      },
+      "replay": {
+        "host": {
+          "total": 100.0,
+          "dimensions": {
+            "geometry_and_editability": 28.0,
+            "materials_and_uv": 14.0,
+            "rig_and_poses": 16.0,
+            "targeted_revision": 16.0,
+            "retained_commission": 10.0,
+            "visual_and_interchange": 8.0,
+            "history": 8.0
+          },
+          "checks": "sha256:9bbc8b84fdd82be4104cabed632082d8f069bb0f8212a79f5f0a139a53e19861",
+          "evidence": "sha256:7d9226bce431a6d6e8c050ec587af4c0e499a29a8961a4a723d68f8c49df7f6a"
+        },
+        "container": {
+          "dimensions": {
+            "geometry_and_editability": 28.0,
+            "materials_and_uv": 14.0,
+            "rig_and_poses": 16.0,
+            "targeted_revision": 16.0,
+            "retained_commission": 10.0,
+            "visual_and_interchange": 8.0,
+            "history": 8.0
+          },
+          "total": 100.0,
+          "checks": "sha256:9bbc8b84fdd82be4104cabed632082d8f069bb0f8212a79f5f0a139a53e19861",
+          "evidence": "sha256:7d9226bce431a6d6e8c050ec587af4c0e499a29a8961a4a723d68f8c49df7f6a"
+        },
+        "delta": 0.0
+      }
+    }
+  }
+}
