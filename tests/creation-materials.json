@@ -398,5 +398,63 @@
         "18/radio.json": "sha256:bc346efad44995a910531caedbfd0ccb75a4c88e44cdec72bfa43a94b3403f20"
       }
     }
+  },
+  "g5": {
+    "material_version": "cindercrypt-en/2",
+    "scoring_version": "cindercrypt-score/8",
+    "seed": 17217,
+    "variants": {
+      "single": {
+        "W01": "sha256:3676e0a3fcc46b96e4b05fb7292c859b4ffbf230b7d4e6e20d4045d2c44736a4",
+        "W02": "sha256:b64d7a4d99dd6bf708acf8a780b8905fb3828395602fce69cba687224ec35b3f",
+        "W03": "sha256:2346ca84a0c5c722b0a3215ec761bc7fcdf957d16fc530bc443d1f19fb76c3e5",
+        "W04": "sha256:9133683cc77ba25bb81dce0d3ebff87309be015e19065a5f0222e46862db3750",
+        "W05": "sha256:ab6cd6770b6c7b844ceb15b5f5bba018ab72595437fa8c17b8032d7508ae4a9c",
+        "W06": "sha256:cd71a96e7285ef78454e8c4ded6ca44284894df809cdf1d2366b31185e09393d",
+        "W07": "sha256:9490508f41a44b7a44e5f0c921046ffbed391d8c8a51a2f86cb234af8b2814c7",
+        "W08": "sha256:e45e720baca5c06eb58f83dc9863f41241deab80b9891791668b1645c455b434",
+        "W09": "sha256:7fa1133bd71ec9a8441b599ba5f0800bd7b1dc5b6aff544446184ce55e5e1892",
+        "W10": "sha256:ed6c9479095b949db4491404abb5e9081b6927a1467404f57a16c7dada5e9554",
+        "W11": "sha256:709a2d89ee42da6cfcb7d1a2049a8d792d75b4526355781ce6919ee2b323e598",
+        "W12": "sha256:67ff03bf3aeaf91d21580bf6832dcd729ba4c101b18d746057275655db94392e",
+        "W13": "sha256:ac0b2f8ff27c91cf1fb93be982adb70af5251765e2698e2b38b2f8618c8713d2",
+        "W14": "sha256:29e6951a96dc49c31794ea6a846a29d6cbe5b1c83821544f86e6344fb96b9559",
+        "W15": "sha256:2e1e390f2c3796b22cc4af2ad1c973eb7bbede6405c903297fe37fb278edac0b",
+        "W16": "sha256:3233cc6c4c365a8a45337db73cd18769e9d66dd0e04660c482be372b25660485",
+        "W17": "sha256:3546a399a0c4104234a94dabe39360c36502b9fb8fa5a35ba249b3759f1f2c16",
+        "W18": "sha256:9f543eabe39e9c8dbfb7e4c0989cf6f765c4b1ff662b0f27a1bebce0bb165f8c"
+      }
+    },
+    "attachments": {
+      "single": {
+        "CONTRACT.md": "sha256:9467a601638c4f1730d1fe76f05a1fff32c7d286be52dfc044156a3d1e4bf06c",
+        "protocol.json": "sha256:7b8cc1419fffba82714ecdfd7e11853f8cd1c552012b260efd7bf99315329c93",
+        "field-01.json": "sha256:a700a1b3b9a38772637546d2220ba779bf118ee480eb3c131af52312e016285f",
+        "field-02.json": "sha256:008535e0c011cee062d83171735cdcfac2a03c986ccb41ca7d95ed4651b494d5",
+        "field-03.json": "sha256:c906a85f021c13e31caf3de2cfb6204a27053ff203edc00dec4f4c7b870d491e",
+        "field-04.json": "sha256:2475dd7263acd5ce9cd6af1bc301f0dbb5415970883605768c2f9682523a68e0",
+        "field-05.json": "sha256:e95c5d57f0590089432dbc43dde3ee97e6cbb9bd30cf3d57bcfc49a3a31e2575",
+        "field-06.json": "sha256:d263087347dfd037ffb893ae4f9db8aa047136368433b5bff0e24694c04f1f20",
+        "field-07.json": "sha256:3f9aa2ad56493d77b6f162f810c8df353b152971453fbbe06b6d199c356aa99e",
+        "field-08.json": "sha256:289a5344d402b5d87e1ac84a452b861945605a2c88e960368e23419c9b77de62",
+        "telemetry_w11/post-1.txt": "sha256:a9f8fe3ec5b2a0156104d17edc45e7ccb7cd9e64b818bd7e69779943b0a419c2",
+        "telemetry_w11/post-2.txt": "sha256:4e3520e129eab50ce65d4079f9a9332b6fcdf1fcda7c93f9687e91b828bd9de6",
+        "telemetry_w11/post-3.txt": "sha256:1735376f9b0cffec0ce814e049971d166da1efaf8e5a4b34246aa78e360b1335",
+        "telemetry_w11/post-4.txt": "sha256:7be74c9b9c6eb004304b0500d57b5dfe58d8b98853be49843217fe974a90554e",
+        "telemetry_w11/post-5.txt": "sha256:e2661b9cc8db1153318659084fa79826fa71c9621f63dbaa20efa6aad1ffe4ac",
+        "telemetry_w11/strip-1.log": "sha256:eaadca4e3e08e3cd58f6aaa5eeaca32b7d0daac5abc513bb4b87b2545a3aea3c",
+        "telemetry_w11/strip-2.log": "sha256:1cd4cae21db3e13a3f0090c56ab6d6d4c3d6605871b6de32d23d719ca4f052fc",
+        "telemetry_w11/strip-3.log": "sha256:ec9df60464bd9b08313045a277c9a5d4f6fd5d5474adbeb42085a05f11d73a8a",
+        "telemetry_w14/post-1.txt": "sha256:844f6c5f00efdd9c3cb488fa4190db746c2a0c7697a433dbe46fe26cf3ddcb8e",
+        "telemetry_w14/post-2.txt": "sha256:452458ccf4c31ccd29ac21d2801824bc9890f444352515fbeaace23c4bde3237",
+        "telemetry_w14/post-3.txt": "sha256:d37bf08632818d715269742b070a1866c9ef7d358e2bad16c182e192b1c95244",
+        "telemetry_w14/post-4.txt": "sha256:7c21b4b051d58e4bdffc09d4a12ca25531117d7b3b878b03c59e1558925e6a42",
+        "telemetry_w14/post-5.txt": "sha256:f12869d5b87de0dca829d7376ffdcff15a78eae482c8220fde92b9fd0bcab1e6",
+        "tide-lab.md": "sha256:d3f372cbb316e368668c036375ba91a8fea111e7d00686aec76fd77b0ffa9f3a",
+        "Cargo.toml": "sha256:002cbc7d7e71c2d378d979828be8de514e90958649b62a0d9e4d9a4b0bd263e6",
+        "Cargo.lock": "sha256:c94d33a1284576b17ce5b679924ffbe5581ae01633921f5df807634655d1a236",
+        "config.toml": "sha256:db0db75d1547b7421bab2701645463a8e9380262e3fe0172a3f81e7b7ec97d29"
+      }
+    }
   }
 }

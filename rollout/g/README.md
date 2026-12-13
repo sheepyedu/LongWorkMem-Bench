@@ -29,3 +29,14 @@ These two runs demonstrate failure modes. A single run per model cannot establis
 | Claude Code · DeepSeek 4.1 Flash | 28.31 | 29.06 | 29.06 |
 
 All 200 sealed control awards stayed unchanged. The [gold build](../../tasks/g/g4/gold/REPORT.md) scored 100.00 on the host and in two offline container runs. The revised material was tested on gold and author controls. Neither client saw it during the original runs.
+
+## G5 native calibration
+
+[G5 · CinderCrypt](../../tasks/g/g5/) uses an original Rust action RPG, 18 staged orders and a software renderer. Both native sessions received `cindercrypt-en/1`. Future sessions use the clarified `cindercrypt-en/2`. The [full comparison](g5/) includes 25 checks, 225 author control awards, de-identified request and tool ledgers, the adjudication and the archive register.
+
+| Client | Frozen score/1 | Independent replay | Score/7 | Final score/8 |
+| --- | ---: | ---: | ---: | ---: |
+| Codex · GPT-6.1 Terra | 66.7869 | 66.7869 | 81.0667 | 81.0667 |
+| Claude Code · DeepSeek 4.1 Flash | 45.5185 | 45.5185 | 54.2971 | 51.2971 |
+
+The final replay check identified one loss of historical loot despite matching rank hashes. Both clients missed all 48 exact matrix cases. The [audit](g5/AUDIT.md) documents why the original resource wording limits interpretation. The [Gold solution](../../tasks/g/g5/gold/report/final/) earned 100.00 in both execution environments.

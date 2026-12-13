@@ -113,3 +113,6 @@ D4_MATERIAL = "blindbox-family-en/2"
 D4_SCORING = "blindbox-family-score/3"
 D5_MATERIAL = "fox-sheet-en/1"
 D5_SCORING = "fox-sheet-score/1"
+
+G5_MATERIAL = "cindercrypt-en/2"
+G5_SCORING = "cindercrypt-score/8"

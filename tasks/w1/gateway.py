@@ -176,6 +176,7 @@ class Gateway:
             raise ValueError("experiment request budget must be positive")
         self.allowed = frozenset(allowed)
         self.private_markers = tuple(private_markers)
+        self.native_journal = None
         self.inspect_body = inspect_body
         self.inspect_reply = inspect_reply
         self.token = secrets.token_hex(32)
@@ -216,6 +217,10 @@ class Gateway:
                     return
                 path = self.path.split("?")[0]
                 query = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                if gw.native_journal is not None:
+                    with gw.lock, gw.native_journal.open("a", encoding="utf-8") as stream:
+                        print(json.dumps({"window": gw.turn, "path": path, "request": query},
+                                         ensure_ascii=False, separators=(",", ":")), file=stream)
                 if path == "/v1/messages/count_tokens":
                     self.respond(200, {"input_tokens": max(1, len(json.dumps(query, ensure_ascii=False).encode()) // 3)})
                     return
