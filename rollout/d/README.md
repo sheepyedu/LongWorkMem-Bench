@@ -56,3 +56,15 @@ isolated W08 runs and all six original controls. The W08 comparison now
 uses the sealed scenes through W08 so later edits cannot affect it. The
 independent offline grader reproduced the check and evidence digests for both
 submissions and all six fresh controls. Raw client traces stay private.
+
+## D14 · Kiki the Cyber Squirrel
+
+The [character commission](../../tasks/d/d6/) has a [gold edition](../../tasks/d/d6/gold/),
+[five controls](d14-calibration.json) and [two native runs with isolated W06 pairs](d14/).
+The trials used material 1. Terra scored 51 and Flash scored 48 at freeze.
+Reviews 2 and 3 agree at 64 and 66. Neither native W05 met the clearance requirement.
+Use the qualified control and gold prefixes for the clean ablation.
+
+## D15 · Yukino Crystal
+
+The [eight work orders](../../tasks/d/d7/) use a single sheet-based commission. The [four public receipt sets](d15/) cover both native clients and their isolated W06 comparisons. Codex/Terra earned 71 on the frozen run and 100 on review. Claude Code/Flash earned 79 and 95. The [six controls](d15-calibration.json) retained their expected totals and failure sets. See the [audit and private archive inventory](../../docs/results/d15/) and the [reference verification](../../gold/d15/).

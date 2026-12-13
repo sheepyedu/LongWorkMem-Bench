@@ -26,3 +26,9 @@ W04 需要保存 `history/showroom_v1.blend`。W08 只能修改授权主推猫�
 - GLB 不得带入支架或其他额外网格。赛博猫的发光材质必须保留，目录记录必须与七个文件一一对应。
 
 对照包括 `reference`、`blank`、`shared-material-leak`、`wrong-cat-flipped`、`floating-or-clipping` 和 `flat-card-shortcut`。
+
+### D10 实物回归
+
+[Seven Paws 金标准](../d1/questions/d10/gold/README.md) 提供双授权的十轮重建和断网重放方法。
+`d2-score/2` 仅在 D2 的回读过程中关闭 Blender 自动创建的骨骼显示网格。GLB 实际携带的额外网格仍逐一检查，包括名为 `Icosphere` 的网格。旧版会把导入器的显示球误算作额外网格，导致带骨骼的干净导出损失互操作分。分值、容差和工单保持原样。
+`wrong-cat-flipped` 现在明确选择与当轮授权相反的猫，修复了 A 版对照恰好改中授权猫的问题。

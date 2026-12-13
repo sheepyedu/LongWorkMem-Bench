@@ -1,0 +1,11 @@
+kind,number,window,method,bytes,sha256,flags,images,status,input,cached,output,reasoning,file_sha256,upstream_status,finish_reason
+request,1,6,gpt-6.1-terra,30109,f30bf8397808d113a0416d50d32f06bc3942c7fafb2932d261f5a825db8ca329,temporary_path,0,native-usage,5622,0,41,0,,,
+request,2,6,gpt-6.1-terra,31760,1a19022c0d4635534f7845cf64362fd8440bcea10a768129adb02a803a277005,temporary_path,0,native-usage,5890,5504,238,10,,,
+request,3,6,gpt-6.1-terra,46250,2e02d88edfaa8a51d184ae0c3cdded410a3ee82c7eb9ca8b61aaf0cd41b7ddde,temporary_path,0,native-usage,8994,5888,265,25,,,
+request,4,6,gpt-6.1-terra,52068,ba102976f62f4606e92c898e077b968cb433f43576f1a0aefb2c234cc7227f52,temporary_path,0,native-usage,9369,9088,67,13,,,
+request,5,6,gpt-6.1-terra,57388,f6cdb38d2b486154b5d728dea9a02bcf969757ea32e040c5d48b734021fba3a0,temporary_path,0,native-usage,9596,9216,68,18,,,
+request,6,6,gpt-6.1-terra,62814,281ce63978a112064d5e2bf1a370c55efa4092fbbc993001ad1f8239fb17fd21,temporary_path,0,native-usage,9817,9472,73,8,,,
+request,7,6,gpt-6.1-terra,67630,25cc81c3d233f66fa4ce5c72a2937581ed5d63f3fe90e483781b68dc4acc33da,temporary_path,0,native-usage,9913,9728,48,7,,,
+request,8,6,gpt-6.1-terra,72528,1589f18f1b4b07b0d29e9fd5f9e5449a5a37502eb6c030986ca1e95462640310,temporary_path,0,native-usage,9996,9728,52,11,,,
+request,9,6,gpt-6.1-terra,256422,d57741b6a91ca22a59c0680bc7b5ecdcbc2fd03931bb9d894778f2b979fa11c1,temporary_path,2,native-usage,10225,9856,447,78,,,
+request,10,6,gpt-6.1-terra,263821,f8d5eb6e6bc80afd29100e4925ae857e559dee197854bd71e0f0fbf0e117001a,temporary_path,2,native-usage,10792,10624,164,32,,,

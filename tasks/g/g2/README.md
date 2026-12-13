@@ -11,6 +11,10 @@ RuleShift is an offline C# desktop puzzle. Movable word tiles change each room's
 | G2-D4b | fix-discovery | one-click | Diagnose those regressions from player reports and reproductions |
 | G2-D5 | editor-bench | one-click | Playable editor and two solver-verified original rooms |
 
+## Play the gold edition
+
+[RuleShift · Night Garden](gold/) is the finished native game. It includes seven original rooms, a visual editor, quick saves, a replay viewer with takeover and a [gallery of in-game captures](gold/#explore-the-rooms). See the [verification report](gold/REPORT.md) for the independent solver results and offline replay comparison. The gold project stays outside the participant starter and the benchmark images.
+
 ## Native toolchain
 
 The participant receives a .NET 8 project and a small C# SDL2 toolkit for a native window, CPU rendering, keyboard, mouse, clipboard, text and basic audio. Participants write their own rules engine and interface. They may replace the renderer with native code that satisfies the same desktop contract. The environment has no browser or external package feeds. The game runs from game/RuleShift.csproj with assets available locally.
@@ -31,9 +35,9 @@ The first command uses the current desktop display. The preview creates its own 
 
 ## Acceptance and runtime
 
-The host uses Python 3.11 or newer and Pillow for framebuffer analysis. Use fresh per-run POSIX directories.
+The host uses Python 3.11 or newer and Pillow for framebuffer analysis. The shared creation registry also imports NumPy. These versions were tested with Python 3.11.11. Use fresh per-run POSIX directories.
 
-    python -m pip install 'Pillow==11.1.0'
+    python -m pip install 'Pillow==11.1.0' 'numpy==1.26.4'
     python -m unittest tests.test_creation tasks.g.g2.tests.test_ruleshift -v
     python -m tasks.g.g2.acceptance /path/to/acceptance --jobs 3
     python -m tasks.g.g2.experiment /path/to/experiment --acceptance /path/to/acceptance/acceptance.json

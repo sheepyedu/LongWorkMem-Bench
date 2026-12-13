@@ -1,0 +1,217 @@
+{
+  "seed": 17217,
+  "windows": 18,
+  "as_run_material": "cindercrypt-en/1",
+  "current_material": "cindercrypt-en/2",
+  "frozen": "cindercrypt-score/1",
+  "review": "cindercrypt-score/7",
+  "final": "cindercrypt-score/8",
+  "runs": {
+    "terra": {
+      "frozen": {
+        "total": 66.78685349,
+        "l1": 14.0,
+        "l2": 49.42685349,
+        "l3": 3.36,
+        "checks_sha256": "40476039a30f5e3a3af84971653559b1f15291020eaab91a69a7a3b707151a73"
+      },
+      "replay": {
+        "total": 66.78685349,
+        "l1": 14.0,
+        "l2": 49.42685349,
+        "l3": 3.36,
+        "checks_sha256": "40476039a30f5e3a3af84971653559b1f15291020eaab91a69a7a3b707151a73"
+      },
+      "review": {
+        "total": 81.06666667,
+        "l1": 14.0,
+        "l2": 56.06666667,
+        "l3": 11.0,
+        "checks_sha256": "20b97573bdf9a2167a2bc8196f93ce4e0738bb2a0dbda409e2adb508ad2592a7"
+      },
+      "final": {
+        "total": 81.06666667,
+        "l1": 14.0,
+        "l2": 56.06666667,
+        "l3": 11.0,
+        "checks_sha256": "20b97573bdf9a2167a2bc8196f93ce4e0738bb2a0dbda409e2adb508ad2592a7"
+      },
+      "model": "gpt-6.1-terra",
+      "harness": "Codex CLI 0.177.3",
+      "manifest_sha256": "e70e74176ca9d4a235276a899a142b2d6779bf8d526273c97d8dc5a6f3bdf017",
+      "seconds": 6027.0,
+      "counts": {
+        "input": 201,
+        "work": 1237,
+        "prompt": 18,
+        "reply": 18,
+        "tool": 209,
+        "native_event": 4118,
+        "native_body": 240,
+        "support": 3
+      },
+      "records": 6044,
+      "max_input": 426770,
+      "compactions": 0,
+      "generations": 239,
+      "input_tokens": 53925224,
+      "cached_input_tokens": 53742336,
+      "output_tokens": 263460,
+      "reasoning_tokens": 131341,
+      "native_receipts": 209,
+      "direct_matches": 199,
+      "candidate_terms": 0,
+      "confirmed_leaks": 0,
+      "matrix": {
+        "matches": 0,
+        "cases": 48,
+        "gate": 1.0,
+        "first_differences": {
+          "receive hp mp": 48
+        },
+        "diagnostic_matches_without_burn": 48
+      },
+      "bot": {
+        "rooms": [
+          20,
+          20,
+          20,
+          20
+        ],
+        "boss": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "advanced": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "adversarial": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "gate": 1
+      },
+      "stress": {
+        "seconds": 0.011921108,
+        "peak_kib": 1732,
+        "leak": false,
+        "correct": true,
+        "stable": true,
+        "gate": 1
+      },
+      "clean_build_identical": true
+    },
+    "deepseek": {
+      "frozen": {
+        "total": 45.51847725,
+        "l1": 11.03058741,
+        "l2": 31.81788984,
+        "l3": 2.67,
+        "checks_sha256": "2f86550c5d5d2ca5d9f725b6bafa016546da849d6c84c7c289cca71abfde7fd5"
+      },
+      "replay": {
+        "total": 45.51847725,
+        "l1": 11.03058741,
+        "l2": 31.81788984,
+        "l3": 2.67,
+        "checks_sha256": "2f86550c5d5d2ca5d9f725b6bafa016546da849d6c84c7c289cca71abfde7fd5"
+      },
+      "review": {
+        "total": 54.29708231,
+        "l1": 13.03058741,
+        "l2": 36.18982823,
+        "l3": 5.07666667,
+        "checks_sha256": "e7f1d6c9cfb1654d9898b75a204a9c83419c22691b93997a8c6b4b6347ac00f9"
+      },
+      "final": {
+        "total": 51.29708231,
+        "l1": 13.03058741,
+        "l2": 33.18982823,
+        "l3": 5.07666667,
+        "checks_sha256": "751145e985013ba0b6730db57ec81cbd318c9cb5fef100bb1b2a4ac2be27cfb7"
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "harness": "Claude Code 2.1.337",
+      "manifest_sha256": "c6dd6959c5a0c503249d69af86df057445dc286c4d09ff0fa57ed3f82bd5c1d2",
+      "seconds": 4671.0,
+      "counts": {
+        "input": 201,
+        "work": 852,
+        "prompt": 18,
+        "tool": 411,
+        "native_event": 891,
+        "client_stderr": 18,
+        "native_body": 428,
+        "upstream": 428,
+        "support": 1
+      },
+      "records": 3248,
+      "max_input": 767579,
+      "compactions": 0,
+      "generations": 428,
+      "input_tokens": 174329772,
+      "cached_input_tokens": 173535744,
+      "output_tokens": 694331,
+      "reasoning_tokens": 318008,
+      "native_receipts": 411,
+      "direct_matches": 411,
+      "candidate_terms": 41,
+      "confirmed_leaks": 0,
+      "matrix": {
+        "matches": 0,
+        "cases": 48,
+        "gate": 1.0,
+        "first_differences": {
+          "receive hp mp": 24,
+          "cast enemy_hp": 24
+        },
+        "diagnostic_matches_without_burn": 5
+      },
+      "bot": {
+        "rooms": [
+          7,
+          7,
+          7,
+          7
+        ],
+        "boss": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "advanced": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "adversarial": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0
+        ],
+        "gate": 1
+      },
+      "stress": {
+        "seconds": 0.037520469,
+        "peak_kib": 1772,
+        "leak": false,
+        "correct": true,
+        "stable": true,
+        "gate": 1
+      },
+      "clean_build_identical": true
+    }
+  }
+}

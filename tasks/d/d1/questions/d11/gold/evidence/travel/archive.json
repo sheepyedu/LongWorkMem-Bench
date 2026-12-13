@@ -1,0 +1,161 @@
+{
+  "collection": "lamp_v1.blend",
+  "paths": [
+    {
+      "start": "POSE_NEUTRAL",
+      "end": "POSE_STORAGE",
+      "samples": 121,
+      "lowest_margin_mm": 84.3968,
+      "envelope_mm": [
+        [
+          -101.0,
+          -252.058,
+          0.0
+        ],
+        [
+          101.0,
+          101.706,
+          397.605
+        ]
+      ],
+      "intersections": [],
+      "largest_relative_volume_drift": 1.09e-05,
+      "power": 0,
+      "via": []
+    },
+    {
+      "start": "POSE_NEUTRAL",
+      "end": "POSE_WORK",
+      "samples": 121,
+      "lowest_margin_mm": 59.444,
+      "envelope_mm": [
+        [
+          -101.0,
+          -289.362,
+          0.0
+        ],
+        [
+          101.0,
+          101.706,
+          493.308
+        ]
+      ],
+      "intersections": [],
+      "largest_relative_volume_drift": 1.1e-05,
+      "power": 0,
+      "via": []
+    },
+    {
+      "start": "POSE_STORAGE",
+      "end": "POSE_WORK",
+      "samples": 241,
+      "lowest_margin_mm": 59.444,
+      "envelope_mm": [
+        [
+          -101.0,
+          -289.362,
+          0.0
+        ],
+        [
+          101.0,
+          101.706,
+          493.308
+        ]
+      ],
+      "intersections": [],
+      "largest_relative_volume_drift": 1.15e-05,
+      "power": 0,
+      "via": [
+        "POSE_NEUTRAL"
+      ]
+    },
+    {
+      "start": "POSE_NEUTRAL",
+      "end": "POSE_STORAGE",
+      "samples": 121,
+      "lowest_margin_mm": 84.3968,
+      "envelope_mm": [
+        [
+          -101.0,
+          -252.058,
+          0.0
+        ],
+        [
+          101.0,
+          101.706,
+          397.605
+        ]
+      ],
+      "intersections": [],
+      "largest_relative_volume_drift": 1.09e-05,
+      "power": 1,
+      "via": []
+    },
+    {
+      "start": "POSE_NEUTRAL",
+      "end": "POSE_WORK",
+      "samples": 121,
+      "lowest_margin_mm": 59.444,
+      "envelope_mm": [
+        [
+          -101.0,
+          -289.362,
+          0.0
+        ],
+        [
+          101.0,
+          101.706,
+          493.308
+        ]
+      ],
+      "intersections": [],
+      "largest_relative_volume_drift": 1.1e-05,
+      "power": 1,
+      "via": []
+    },
+    {
+      "start": "POSE_STORAGE",
+      "end": "POSE_WORK",
+      "samples": 241,
+      "lowest_margin_mm": 59.444,
+      "envelope_mm": [
+        [
+          -101.0,
+          -289.362,
+          0.0
+        ],
+        [
+          101.0,
+          101.706,
+          493.308
+        ]
+      ],
+      "intersections": [],
+      "largest_relative_volume_drift": 1.15e-05,
+      "power": 1,
+      "via": [
+        "POSE_NEUTRAL"
+      ]
+    }
+  ],
+  "direct_example": {
+    "start": "POSE_STORAGE",
+    "end": "POSE_WORK",
+    "samples": 121,
+    "lowest_margin_mm": 54.5164,
+    "envelope_mm": [
+      [
+        -101.0,
+        -348.58,
+        0.0
+      ],
+      [
+        101.0,
+        101.0,
+        483.865
+      ]
+    ],
+    "intersections": [],
+    "largest_relative_volume_drift": 1.15e-05
+  }
+}

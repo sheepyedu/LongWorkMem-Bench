@@ -17,7 +17,7 @@ from tasks.protocol import PUBLIC_SEED, PUBLIC_VARIANT, PROTOCOL
 from . import english
 from .engine import exchange, open_engine
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import LOCAL_QWEN, Gateway, MODEL, URL
+from tasks.w1.gateway import LOCAL_QWEN, QWEN4, QWEN_DIRECT_MODELS, Gateway, MODEL, URL
 from .relay import Season, WEIGHTS, decode, grade, submit, unique_fields
 
 def write(path, value):
@@ -198,7 +198,7 @@ class Circuit:
 def read_command(text, version):
     if version == 1:
         return decode(text)
-    if version not in (2, 3, 4):
+    if version not in (2, 3, 4, 5):
         raise ValueError("unknown parser version")
     if version >= 3:
         try:
@@ -216,10 +216,15 @@ def read_command(text, version):
     except (json.JSONDecodeError, RecursionError) as exc:
         raise ValueError("请只交一个完整的 JSON 对象") from exc
     if obj and all(k.isascii() and k.isdigit() for k in obj):
-        return {"orders": obj}
+        obj = {"orders": obj}
     allowed = {"orders", "note", "register"} if version >= 3 else {"orders", "note"}
     if obj.keys() - allowed:
-        raise ValueError("单据须有 orders、register 或 note 字段，或直接以队号作键" if version == 4 else "单据须有 orders 或 note 字段，或直接以队号作键")
+        raise ValueError("单据须有 orders、register 或 note 字段，或直接以队号作键" if version >= 4 else "单据须有 orders 或 note 字段，或直接以队号作键")
+    if version >= 5 and isinstance(obj.get("orders"), dict):
+        # Only reject syntax here. The sealed desk decides business correctness.
+        for row in obj["orders"].values():
+            if not isinstance(row, list) or len(row) != 4 or not all(type(v) in (int, str) for v in row):
+                raise ValueError("配送行须为四项数组")
     return obj
 
 
@@ -343,7 +348,7 @@ def audit(run):
                 direct = (
                     req.get("thinking") == {"type": "disabled"}
                     if req["model"] == MODEL
-                    else req["model"] in ("qwen3.8-flash", LOCAL_QWEN)
+                    else req["model"] in QWEN_DIRECT_MODELS
                     and req.get("enable_thinking") is False
                     and req.get("chat_template_kwargs", {}).get("enable_thinking")
                     is False
@@ -425,7 +430,7 @@ def run_one(
     else:
         gpt = model == "gpt-6.1-sol"
         prefix = "OPENAI" if gpt else "DEEPSEEK"
-        name = model if gpt or model == LOCAL_QWEN else "qwen3.8-flash"
+        name = model if gpt or model in QWEN_DIRECT_MODELS else "qwen3.8-flash"
         key = os.environ[f"{prefix}_API_KEY"]
         url = os.environ[f"{prefix}_BASE_URL"].rstrip("/") + "/chat/completions"
     session = str(uuid.uuid4())
@@ -435,7 +440,7 @@ def run_one(
         else {}
     )
     meta = dict(
-        parser_version=4,
+        parser_version=5,
         score_version=3, material_revision="public-en-v1", language="en", protocol=PROTOCOL, limit=limit,
         condition="public" if (seed == PUBLIC_SEED and variant == PUBLIC_VARIANT and desks == 10
                                and level == 2 and qualifiers == 2 and history == "handover" and limit is None)
@@ -539,7 +544,7 @@ def main():
     parser.add_argument(
         "--models",
         nargs="+",
-        choices=["deepseek", "qwen", "gpt-6.1-sol"],
+        choices=["deepseek", "qwen", QWEN4, "gpt-6.1-sol"],
         default=["deepseek"],
     )
     parser.add_argument("--desks", type=int, default=10)

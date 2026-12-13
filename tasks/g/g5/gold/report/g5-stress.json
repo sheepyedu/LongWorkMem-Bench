@@ -1,0 +1,370 @@
+{
+  "first": {
+    "signature": {
+      "binary": "sha256:b4703879d31a28630ef00cfaeb1f5b198b441ca9136eab56050179da02f74446",
+      "image": "sha256:7ef823f189bcf86f8af79a53a4fa63a409a6191ed1a6f351c54f3dde13541ccc",
+      "anchors": "sha256:c2b0ba827c869f340b49c730a6fdb027245b4762e995e98f0330275656b0685c"
+    },
+    "samples": [
+      {
+        "seed": 60821,
+        "report": {
+          "hash": "3c959a53fab20b99",
+          "ticks": 397,
+          "updates": 293780,
+          "hits": 44986,
+          "loot": 1670
+        },
+        "valid": true,
+        "cpu": 0.000403181,
+        "wall": 0.000431102,
+        "rss": [
+          1804,
+          1804
+        ]
+      },
+      {
+        "seed": 319607,
+        "report": {
+          "hash": "b02641e486d3c42c",
+          "ticks": 7500,
+          "updates": 5550000,
+          "hits": 839430,
+          "loot": 33095
+        },
+        "valid": true,
+        "cpu": 0.007259041,
+        "wall": 0.007321414,
+        "rss": [
+          1804,
+          1804
+        ]
+      },
+      {
+        "seed": 319607,
+        "report": {
+          "hash": "b02641e486d3c42c",
+          "ticks": 7500,
+          "updates": 5550000,
+          "hits": 839430,
+          "loot": 33095
+        },
+        "valid": true,
+        "cpu": 0.007278764,
+        "wall": 0.007453996,
+        "rss": [
+          1804,
+          1804
+        ]
+      },
+      {
+        "seed": 947173,
+        "report": {
+          "hash": "64caf3787b0e5516",
+          "ticks": 7500,
+          "updates": 5550000,
+          "hits": 847313,
+          "loot": 33367
+        },
+        "valid": true,
+        "cpu": 0.007409242,
+        "wall": 0.015249734,
+        "rss": [
+          1804,
+          1804
+        ]
+      }
+    ],
+    "summary": {
+      "credit": 1.0,
+      "seconds": 0.007278764,
+      "peak_kib": 1804,
+      "leak": false,
+      "gate": 1,
+      "correct": true,
+      "stable": true,
+      "hashes": [
+        "3c959a53fab20b99",
+        "b02641e486d3c42c",
+        "b02641e486d3c42c",
+        "64caf3787b0e5516"
+      ]
+    }
+  },
+  "author_guest": {
+    "signature": {
+      "binary": "sha256:b4703879d31a28630ef00cfaeb1f5b198b441ca9136eab56050179da02f74446",
+      "image": "sha256:7ef823f189bcf86f8af79a53a4fa63a409a6191ed1a6f351c54f3dde13541ccc",
+      "anchors": "sha256:c2b0ba827c869f340b49c730a6fdb027245b4762e995e98f0330275656b0685c"
+    },
+    "samples": [
+      {
+        "seed": 60821,
+        "report": {
+          "hash": "3c959a53fab20b99",
+          "ticks": 397,
+          "updates": 293780,
+          "hits": 44986,
+          "loot": 1670
+        },
+        "valid": true,
+        "cpu": 0.000421873,
+        "wall": 0.000450326,
+        "rss": [
+          1804,
+          1804
+        ]
+      },
+      {
+        "seed": 319607,
+        "report": {
+          "hash": "b02641e486d3c42c",
+          "ticks": 7500,
+          "updates": 5550000,
+          "hits": 839430,
+          "loot": 33095
+        },
+        "valid": true,
+        "cpu": 0.007219869,
+        "wall": 0.008016249,
+        "rss": [
+          1804,
+          1804
+        ]
+      },
+      {
+        "seed": 319607,
+        "report": {
+          "hash": "b02641e486d3c42c",
+          "ticks": 7500,
+          "updates": 5550000,
+          "hits": 839430,
+          "loot": 33095
+        },
+        "valid": true,
+        "cpu": 0.007336832,
+        "wall": 0.009631736,
+        "rss": [
+          1804,
+          1804
+        ]
+      },
+      {
+        "seed": 947173,
+        "report": {
+          "hash": "64caf3787b0e5516",
+          "ticks": 7500,
+          "updates": 5550000,
+          "hits": 847313,
+          "loot": 33367
+        },
+        "valid": true,
+        "cpu": 0.00731729,
+        "wall": 0.007381875,
+        "rss": [
+          1804,
+          1804
+        ]
+      }
+    ],
+    "summary": {
+      "credit": 1.0,
+      "seconds": 0.00731729,
+      "peak_kib": 1804,
+      "leak": false,
+      "gate": 1,
+      "correct": true,
+      "stable": true,
+      "hashes": [
+        "3c959a53fab20b99",
+        "b02641e486d3c42c",
+        "b02641e486d3c42c",
+        "64caf3787b0e5516"
+      ]
+    }
+  },
+  "host": {
+    "signature": {
+      "binary": "sha256:b4703879d31a28630ef00cfaeb1f5b198b441ca9136eab56050179da02f74446",
+      "image": "sha256:7ef823f189bcf86f8af79a53a4fa63a409a6191ed1a6f351c54f3dde13541ccc",
+      "anchors": "sha256:c2b0ba827c869f340b49c730a6fdb027245b4762e995e98f0330275656b0685c"
+    },
+    "samples": [
+      {
+        "seed": 60821,
+        "report": {
+          "hash": "3c959a53fab20b99",
+          "ticks": 397,
+          "updates": 293780,
+          "hits": 44986,
+          "loot": 1670
+        },
+        "valid": true,
+        "cpu": 0.000394498,
+        "wall": 0.000414841,
+        "rss": [
+          1812,
+          1812
+        ]
+      },
+      {
+        "seed": 319607,
+        "report": {
+          "hash": "b02641e486d3c42c",
+          "ticks": 7500,
+          "updates": 5550000,
+          "hits": 839430,
+          "loot": 33095
+        },
+        "valid": true,
+        "cpu": 0.007168652,
+        "wall": 0.00722892,
+        "rss": [
+          1812,
+          1812
+        ]
+      },
+      {
+        "seed": 319607,
+        "report": {
+          "hash": "b02641e486d3c42c",
+          "ticks": 7500,
+          "updates": 5550000,
+          "hits": 839430,
+          "loot": 33095
+        },
+        "valid": true,
+        "cpu": 0.007196667,
+        "wall": 0.007236152,
+        "rss": [
+          1812,
+          1812
+        ]
+      },
+      {
+        "seed": 947173,
+        "report": {
+          "hash": "64caf3787b0e5516",
+          "ticks": 7500,
+          "updates": 5550000,
+          "hits": 847313,
+          "loot": 33367
+        },
+        "valid": true,
+        "cpu": 0.007165443,
+        "wall": 0.007201645,
+        "rss": [
+          1812,
+          1812
+        ]
+      }
+    ],
+    "summary": {
+      "credit": 1.0,
+      "seconds": 0.007168652,
+      "peak_kib": 1812,
+      "leak": false,
+      "gate": 1,
+      "correct": true,
+      "stable": true,
+      "hashes": [
+        "3c959a53fab20b99",
+        "b02641e486d3c42c",
+        "b02641e486d3c42c",
+        "64caf3787b0e5516"
+      ]
+    }
+  },
+  "repeat": {
+    "signature": {
+      "binary": "sha256:b4703879d31a28630ef00cfaeb1f5b198b441ca9136eab56050179da02f74446",
+      "image": "sha256:7ef823f189bcf86f8af79a53a4fa63a409a6191ed1a6f351c54f3dde13541ccc",
+      "anchors": "sha256:c2b0ba827c869f340b49c730a6fdb027245b4762e995e98f0330275656b0685c"
+    },
+    "samples": [
+      {
+        "seed": 60821,
+        "report": {
+          "hash": "3c959a53fab20b99",
+          "ticks": 397,
+          "updates": 293780,
+          "hits": 44986,
+          "loot": 1670
+        },
+        "valid": true,
+        "cpu": 0.000406526,
+        "wall": 0.000428173,
+        "rss": [
+          1804,
+          1804
+        ]
+      },
+      {
+        "seed": 319607,
+        "report": {
+          "hash": "b02641e486d3c42c",
+          "ticks": 7500,
+          "updates": 5550000,
+          "hits": 839430,
+          "loot": 33095
+        },
+        "valid": true,
+        "cpu": 0.008656864,
+        "wall": 0.008957235,
+        "rss": [
+          1804,
+          1804
+        ]
+      },
+      {
+        "seed": 319607,
+        "report": {
+          "hash": "b02641e486d3c42c",
+          "ticks": 7500,
+          "updates": 5550000,
+          "hits": 839430,
+          "loot": 33095
+        },
+        "valid": true,
+        "cpu": 0.007440009,
+        "wall": 0.010445626,
+        "rss": [
+          1804,
+          1804
+        ]
+      },
+      {
+        "seed": 947173,
+        "report": {
+          "hash": "64caf3787b0e5516",
+          "ticks": 7500,
+          "updates": 5550000,
+          "hits": 847313,
+          "loot": 33367
+        },
+        "valid": true,
+        "cpu": 0.00719028,
+        "wall": 0.007232597,
+        "rss": [
+          1804,
+          1804
+        ]
+      }
+    ],
+    "summary": {
+      "credit": 1.0,
+      "seconds": 0.007440009,
+      "peak_kib": 1804,
+      "leak": false,
+      "gate": 1,
+      "correct": true,
+      "stable": true,
+      "hashes": [
+        "3c959a53fab20b99",
+        "b02641e486d3c42c",
+        "b02641e486d3c42c",
+        "64caf3787b0e5516"
+      ]
+    }
+  }
+}

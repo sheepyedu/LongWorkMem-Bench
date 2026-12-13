@@ -216,14 +216,26 @@ def _tool_rows(run, blocks, dsh, faults):
     return tools, raw_by_window
 
 
+def _receipt_hash(receipt, specs):
+    # Native clients can recode or resize images. Match calls and image response
+    # type here. The host's PNG and scene seals authenticate the actual pixels.
+    tool, args, value = receipt
+    if ("read_reference" in specs and tool in ("read_reference", "read_preview")
+            and isinstance(value, dict) and value.get("type") == "image"
+            and value.get("mimeType") in ("image/png", "image/jpeg", "image/webp") and value.get("data")):
+        return _value_hash((tool, args, {"type": "image"}))
+    return _value_hash(receipt)
+
+
 def _rinne_reference(specs):
-    if "read_reference" not in specs:
+    spec = specs.get("read_reference") if isinstance(specs, dict) else None
+    if not isinstance(spec, (tuple, list)) or len(spec) < 2:
         return False
-    schema = specs["read_reference"][1] or {}
+    schema = spec[1] or {}
     return "symbol" in schema.get("properties", {}).get("region", {}).get("enum", ())
 
 
-def _claude_receipts(events, session, model, specs, originals=()):
+def _claude_receipts(events, session, model, specs, originals=(), *, host_images=False, task=None):
     originals = list(originals)
     initial = [event for event in events if event.get("type") == "system" and event.get("subtype") == "init"]
     allowed = {f"mcp__creation__{name}" for name in specs}
@@ -249,11 +261,21 @@ def _claude_receipts(events, session, model, specs, originals=()):
             elif item["type"] == "tool_result":
                 destination = rejected if item.get("is_error") else results
                 parts = item["content"]
-                if destination is results and isinstance(parts, list) and len(parts) == 1 and parts[0].get("type") == "image":
-                    source = parts[0]["source"]
+                images = [part for part in parts if part.get("type") == "image"] if isinstance(parts, list) else []
+                if destination is results and images:
+                    if len(images) != 1 or any(
+                        part.get("type") != "text" or not re.fullmatch(r"\[Image: source: [^\r\n]+\]", part.get("text", ""))
+                        for part in parts if part.get("type") != "image"
+                    ):
+                        raise ValueError("unexpected Claude image annotation")
+                    source = images[0]["source"]
+                    if source.get("type") != "base64" or source.get("media_type") not in {"image/png", "image/jpeg"}:
+                        raise ValueError("unexpected Claude image format")
                     value = dict(type="image", data=source["data"], mimeType=source["media_type"])
-                    if "read_reference" in specs:
-                        if _rinne_reference(specs):
+                    if "read_reference" in specs and not host_images:
+                        if task == "d7":
+                            from tasks.d.d7.receipts import original_preview
+                        elif task == "d8" or (task is None and _rinne_reference(specs)):
                             from tasks.d.d8.receipts import original_preview
                         else:
                             from tasks.d.d5.receipts import original_preview
@@ -267,11 +289,12 @@ def _claude_receipts(events, session, model, specs, originals=()):
             raise ValueError("unexpected native Claude Code tool invocation")
     if not (results.keys() | rejected.keys()) <= calls.keys():
         raise ValueError("native Claude Code tool result has no matching call")
-    return Counter(_value_hash((*calls[identifier], json.loads(result)))
+    return Counter(_receipt_hash((*calls[identifier], json.loads(result)), specs if host_images else ())
                    for identifier, result in results.items()), results.values()
 
 
-def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools, faults):
+def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools, faults, *, host_images=False, task=None):
+    image_specs = specs if host_images else ()
     trace = run / "trace"
     harness = runtime.get("harness")
     attempts, compact, leaks = [], [], []
@@ -342,8 +365,8 @@ def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools,
                 faults.append(f"{window}: {exc}")
         if harness == "claude-code" and block.get("snapshot_tree_hash"):
             try:
-                native, returned = _claude_receipts(events, session, runtime.get("model"), specs, raw_tools[window])
-                if native != Counter(_value_hash(receipt) for receipt in raw_tools[window]):
+                native, returned = _claude_receipts(events, session, runtime.get("model"), specs, raw_tools[window], host_images=host_images, task=task)
+                if native != Counter(_receipt_hash(receipt, image_specs) for receipt in raw_tools[window]):
                     raise ValueError("tool journal differs from native Claude Code receipts")
                 for body in returned:
                     if any(marker in body for marker in markers):
@@ -381,18 +404,18 @@ def _native_audit(run, blocks, runtime, dsh, specs, markers, phrases, raw_tools,
                             result = json.loads(rendered)
                         except ValueError:
                             pass
-                    if _rinne_reference(specs) and isinstance(result, dict) and result.get("type") == "image":
+                    if task == "d8" and isinstance(result, dict) and result.get("type") == "image":
                         from tasks.d.d8.receipts import original_preview
                         try:
                             result = original_preview((item["tool"], item["arguments"]), result, originals)
                         except ValueError as exc:
                             faults.append(f"{window}: {exc}")
-                    completed.append(_value_hash((item.get("tool"), item.get("arguments"), result)))
+                    completed.append(_receipt_hash((item.get("tool"), item.get("arguments"), result), image_specs))
                     text = result.get("output", rendered) if isinstance(result, dict) else rendered
                     if isinstance(text, str):
                         seen[window].update(phrase for phrase in phrases[window] if phrase in text)
         if harness == "codex" and block.get("snapshot_tree_hash"):
-            if Counter(completed) != Counter(_value_hash(receipt) for receipt in raw_tools[window]):
+            if Counter(completed) != Counter(_receipt_hash(receipt, image_specs) for receipt in raw_tools[window]):
                 faults.append(f"{window}: tool journal differs from native Codex receipts")
         if harness == "codex" and session:
             baseline = previous_tokens.get(session, dict.fromkeys(TOKEN_FIELDS, 0))
@@ -429,6 +452,12 @@ def _memory(checks, windows):
                                retained_checks=retained, retention_denominator=preserved, regressed_checks=regressed,
                                retention_rate=_ratio(retained, preserved))
     return metrics
+
+
+def retention_metrics(checks, windows):
+    """D14 reviews store only retention, without the regression diagnostic."""
+    summary = retention_summary(_memory(checks, windows).values())
+    return {key: summary[key] for key in ("retention_rate", "retention_auc")}
 
 
 def retention_summary(ledger):
@@ -514,7 +543,8 @@ def audit(run, manifest, checks):
                 if observed != list(range(first, last + 1)):
                     faults.append(f"{window}: recorded {kind} range differs")
     native, compact_events, leaks, native_seen, window_tokens = _native_audit(
-        run, blocks, runtime, dsh, specs, markers, phrases, raw_tools, faults
+        run, blocks, runtime, dsh, specs, markers, phrases, raw_tools, faults,
+        host_images=manifest["task"] == "d6", task=manifest["task"]
     )
     for window, matches in native_seen.items():
         seen[window].update(matches)

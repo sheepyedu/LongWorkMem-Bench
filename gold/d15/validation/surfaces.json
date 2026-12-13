@@ -1,0 +1,67 @@
+{
+  "5": {
+    "poses": 26,
+    "detected_pairs": [
+      "ankle_bell_l + shoe_l",
+      "ankle_bell_r + shoe_r",
+      "back_bow + bodice",
+      "body + head",
+      "body + shoe_l",
+      "body + shoe_r",
+      "cape + neck_bell",
+      "eye_l + head",
+      "eye_r + head",
+      "hair + hair_bow",
+      "hair + hair_bun_l",
+      "hair + hair_bun_r",
+      "hair + head",
+      "hair + tiara",
+      "hair_bun_l + head",
+      "hair_bun_r + head",
+      "overskirt + snowflake_1",
+      "overskirt + snowflake_2",
+      "overskirt + snowflake_3",
+      "overskirt + snowflake_4",
+      "overskirt + snowflake_5"
+    ],
+    "unplanned_pairs": [],
+    "self_crossing_frames": [],
+    "inconsistent_rest": {},
+    "sole_range_mm": [
+      0.0,
+      0.07594
+    ]
+  },
+  "8": {
+    "poses": 26,
+    "detected_pairs": [
+      "ankle_bell_l + shoe_l",
+      "ankle_bell_r + shoe_r",
+      "back_bow + bodice",
+      "body + head",
+      "body + shoe_l",
+      "body + shoe_r",
+      "eye_l + head",
+      "eye_r + head",
+      "hair + hair_bow",
+      "hair + hair_bun_l",
+      "hair + hair_bun_r",
+      "hair + head",
+      "hair + tiara",
+      "hair_bun_l + head",
+      "hair_bun_r + head",
+      "overskirt + snowflake_1",
+      "overskirt + snowflake_2",
+      "overskirt + snowflake_3",
+      "overskirt + snowflake_4",
+      "overskirt + snowflake_5"
+    ],
+    "unplanned_pairs": [],
+    "self_crossing_frames": [],
+    "inconsistent_rest": {},
+    "sole_range_mm": [
+      0.0,
+      0.07594
+    ]
+  }
+}

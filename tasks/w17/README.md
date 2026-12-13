@@ -76,6 +76,8 @@ directories, private code and real credentials outside the participant
 container. Host summaries and document claims are tracked separately from
 private internal reasoning and raw captures.
 
+Use the [current 2.1 acceptance receipt](../../rollout/w17/case/acceptance-v2.1.json) with the published 2.1 source and case. It binds the corrected scorer and tests to 28 passing unit tests and four native offline fixtures, including a restart and recovery run.
+
 The [release review and complete public trajectories](../../rollout/w17/)
 include a frozen case, live journals, a corrected replay, and instructions for
 reproducing both scores. The [earlier rollout review](../../docs/results/w17-hard/)

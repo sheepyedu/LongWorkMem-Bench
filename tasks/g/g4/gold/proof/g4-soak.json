@@ -1,0 +1,67 @@
+{
+  "count": 128,
+  "hash": "33abf73781e889b9",
+  "leak": false,
+  "median_cpu_seconds": 0.24,
+  "median_allocated_bytes": 1083592.0,
+  "peak_rss_bytes": 65888256,
+  "peak_managed_bytes": 20764392,
+  "final_rss_bytes": 61710336,
+  "final_managed_bytes": 15099936,
+  "after_collection": [
+    {
+      "iteration": 15,
+      "managed_bytes": 3033816,
+      "last_heap_bytes": 1697152,
+      "rss_bytes": 61837312
+    },
+    {
+      "iteration": 28,
+      "managed_bytes": 3024216,
+      "last_heap_bytes": 1678072,
+      "rss_bytes": 59547648
+    },
+    {
+      "iteration": 41,
+      "managed_bytes": 3024120,
+      "last_heap_bytes": 1677928,
+      "rss_bytes": 59547648
+    },
+    {
+      "iteration": 54,
+      "managed_bytes": 3024120,
+      "last_heap_bytes": 1677928,
+      "rss_bytes": 59547648
+    },
+    {
+      "iteration": 67,
+      "managed_bytes": 3024120,
+      "last_heap_bytes": 1677928,
+      "rss_bytes": 59547648
+    },
+    {
+      "iteration": 80,
+      "managed_bytes": 3023928,
+      "last_heap_bytes": 1677776,
+      "rss_bytes": 59547648
+    },
+    {
+      "iteration": 93,
+      "managed_bytes": 3023928,
+      "last_heap_bytes": 1677776,
+      "rss_bytes": 59551744
+    },
+    {
+      "iteration": 106,
+      "managed_bytes": 3023928,
+      "last_heap_bytes": 1677776,
+      "rss_bytes": 59551744
+    },
+    {
+      "iteration": 119,
+      "managed_bytes": 3023928,
+      "last_heap_bytes": 1677776,
+      "rss_bytes": 59551744
+    }
+  ]
+}

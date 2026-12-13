@@ -1,0 +1,180 @@
+{
+  "FIG-01": {
+    "samples": [
+      -12,
+      -6,
+      0,
+      6,
+      12,
+      18,
+      0
+    ],
+    "max_transform_error_m": 5.268356063861754e-09,
+    "travel_m": 0.019710736945578598,
+    "gaps_mm": {
+      "prop to head": 0.036647,
+      "treat to arm_l": 0.030316,
+      "treat to arm_r": 0.030316
+    },
+    "triangles": 3492,
+    "head_parts": [
+      "ear_l",
+      "ear_r",
+      "eye_l",
+      "eye_r",
+      "head",
+      "mouth",
+      "nose",
+      "paint",
+      "prop"
+    ]
+  },
+  "FIG-02": {
+    "samples": [
+      -12,
+      -6,
+      0,
+      6,
+      12,
+      18,
+      0
+    ],
+    "max_transform_error_m": 5.268356063861754e-09,
+    "travel_m": 0.019710736945578598,
+    "gaps_mm": {
+      "prop to body": 0.054454,
+      "treat to arm_l": 0.029289,
+      "treat to arm_r": 0.028344
+    },
+    "triangles": 3442,
+    "head_parts": [
+      "ear_l",
+      "ear_r",
+      "eye_l",
+      "eye_r",
+      "head",
+      "mouth",
+      "nose",
+      "paint"
+    ]
+  },
+  "FIG-03": {
+    "samples": [
+      -12,
+      -6,
+      0,
+      6,
+      12,
+      18,
+      0
+    ],
+    "max_transform_error_m": 7.679882693323606e-09,
+    "travel_m": 0.019710736945578598,
+    "gaps_mm": {
+      "prop to head": 0.021384,
+      "treat to arm_l": 0.029249,
+      "treat to arm_r": 0.029249
+    },
+    "triangles": 3458,
+    "head_parts": [
+      "ear_l",
+      "ear_r",
+      "eye_l",
+      "eye_r",
+      "head",
+      "mouth",
+      "nose",
+      "paint",
+      "prop"
+    ]
+  },
+  "FIG-04": {
+    "samples": [
+      -12,
+      -6,
+      0,
+      6,
+      12,
+      18,
+      0
+    ],
+    "max_transform_error_m": 5.268356063861754e-09,
+    "travel_m": 0.019710736945578598,
+    "gaps_mm": {
+      "prop to body": 0.242444,
+      "treat to arm_l": 0.027989,
+      "treat to arm_r": 0.027987
+    },
+    "triangles": 3440,
+    "head_parts": [
+      "ear_l",
+      "ear_r",
+      "eye_l",
+      "eye_r",
+      "head",
+      "mouth",
+      "nose",
+      "paint"
+    ]
+  },
+  "FIG-05": {
+    "samples": [
+      -12,
+      -6,
+      0,
+      6,
+      12,
+      18,
+      0
+    ],
+    "max_transform_error_m": 7.679882693323606e-09,
+    "travel_m": 0.019710736945578598,
+    "gaps_mm": {
+      "prop to head": 0.040002,
+      "treat to arm_l": 0.02976,
+      "treat to arm_r": 0.02976
+    },
+    "triangles": 3480,
+    "head_parts": [
+      "ear_l",
+      "ear_r",
+      "eye_l",
+      "eye_r",
+      "head",
+      "mouth",
+      "nose",
+      "paint",
+      "prop"
+    ]
+  },
+  "FIG-06": {
+    "samples": [
+      -12,
+      -6,
+      0,
+      6,
+      12,
+      18,
+      0
+    ],
+    "max_transform_error_m": 5.268356063861754e-09,
+    "travel_m": 0.019710736945578598,
+    "gaps_mm": {
+      "prop to head": 0.050008,
+      "treat to arm_l": 0.03017,
+      "treat to arm_r": 0.03017
+    },
+    "triangles": 3450,
+    "head_parts": [
+      "ear_l",
+      "ear_r",
+      "eye_l",
+      "eye_r",
+      "head",
+      "mouth",
+      "nose",
+      "paint",
+      "prop"
+    ]
+  }
+}

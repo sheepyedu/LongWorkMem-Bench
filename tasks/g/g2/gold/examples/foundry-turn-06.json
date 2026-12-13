@@ -1,0 +1,2252 @@
+{
+  "version": 1,
+  "level": {
+    "id": "season_1",
+    "grid": [
+      "...#####...",
+      ".....#...#.",
+      "#..###.....",
+      "#..###.##.#",
+      "#.......#.#",
+      "##..#..##.#",
+      "#########.#",
+      ".....#.....",
+      ".....######"
+    ],
+    "entities": [
+      {
+        "id": "banner-6-9",
+        "kind": "banner",
+        "isText": false,
+        "row": 6,
+        "col": 9,
+        "dir": "right"
+      },
+      {
+        "id": "ember-4-5",
+        "kind": "ember",
+        "isText": false,
+        "row": 4,
+        "col": 5,
+        "dir": "right"
+      },
+      {
+        "id": "gate-3-6",
+        "kind": "gate",
+        "isText": false,
+        "row": 3,
+        "col": 6,
+        "dir": "right"
+      },
+      {
+        "id": "momo-2-1",
+        "kind": "momo",
+        "isText": false,
+        "row": 2,
+        "col": 1,
+        "dir": "right"
+      },
+      {
+        "id": "stone-4-3",
+        "kind": "stone",
+        "isText": false,
+        "row": 4,
+        "col": 3,
+        "dir": "right"
+      },
+      {
+        "id": "word-0-0",
+        "kind": "momo",
+        "isText": true,
+        "row": 0,
+        "col": 0,
+        "dir": "right"
+      },
+      {
+        "id": "word-0-1",
+        "kind": "is",
+        "isText": true,
+        "row": 0,
+        "col": 1,
+        "dir": "right"
+      },
+      {
+        "id": "word-0-2",
+        "kind": "you",
+        "isText": true,
+        "row": 0,
+        "col": 2,
+        "dir": "right"
+      },
+      {
+        "id": "word-0-8",
+        "kind": "banner",
+        "isText": true,
+        "row": 0,
+        "col": 8,
+        "dir": "right"
+      },
+      {
+        "id": "word-0-9",
+        "kind": "is",
+        "isText": true,
+        "row": 0,
+        "col": 9,
+        "dir": "right"
+      },
+      {
+        "id": "word-1-0",
+        "kind": "stone",
+        "isText": true,
+        "row": 1,
+        "col": 0,
+        "dir": "right"
+      },
+      {
+        "id": "word-1-1",
+        "kind": "is",
+        "isText": true,
+        "row": 1,
+        "col": 1,
+        "dir": "right"
+      },
+      {
+        "id": "word-1-10",
+        "kind": "win",
+        "isText": true,
+        "row": 1,
+        "col": 10,
+        "dir": "right"
+      },
+      {
+        "id": "word-1-2",
+        "kind": "push",
+        "isText": true,
+        "row": 1,
+        "col": 2,
+        "dir": "right"
+      },
+      {
+        "id": "word-1-3",
+        "kind": "and",
+        "isText": true,
+        "row": 1,
+        "col": 3,
+        "dir": "right"
+      },
+      {
+        "id": "word-1-4",
+        "kind": "melt",
+        "isText": true,
+        "row": 1,
+        "col": 4,
+        "dir": "right"
+      },
+      {
+        "id": "word-1-6",
+        "kind": "ember",
+        "isText": true,
+        "row": 1,
+        "col": 6,
+        "dir": "right"
+      },
+      {
+        "id": "word-1-7",
+        "kind": "is",
+        "isText": true,
+        "row": 1,
+        "col": 7,
+        "dir": "right"
+      },
+      {
+        "id": "word-1-8",
+        "kind": "hot",
+        "isText": true,
+        "row": 1,
+        "col": 8,
+        "dir": "right"
+      },
+      {
+        "id": "word-7-0",
+        "kind": "key",
+        "isText": true,
+        "row": 7,
+        "col": 0,
+        "dir": "right"
+      },
+      {
+        "id": "word-7-1",
+        "kind": "is",
+        "isText": true,
+        "row": 7,
+        "col": 1,
+        "dir": "right"
+      },
+      {
+        "id": "word-7-10",
+        "kind": "shut",
+        "isText": true,
+        "row": 7,
+        "col": 10,
+        "dir": "right"
+      },
+      {
+        "id": "word-7-2",
+        "kind": "push",
+        "isText": true,
+        "row": 7,
+        "col": 2,
+        "dir": "right"
+      },
+      {
+        "id": "word-7-3",
+        "kind": "and",
+        "isText": true,
+        "row": 7,
+        "col": 3,
+        "dir": "right"
+      },
+      {
+        "id": "word-7-4",
+        "kind": "open",
+        "isText": true,
+        "row": 7,
+        "col": 4,
+        "dir": "right"
+      },
+      {
+        "id": "word-7-6",
+        "kind": "gate",
+        "isText": true,
+        "row": 7,
+        "col": 6,
+        "dir": "right"
+      },
+      {
+        "id": "word-7-7",
+        "kind": "is",
+        "isText": true,
+        "row": 7,
+        "col": 7,
+        "dir": "right"
+      },
+      {
+        "id": "word-7-8",
+        "kind": "stop",
+        "isText": true,
+        "row": 7,
+        "col": 8,
+        "dir": "right"
+      },
+      {
+        "id": "word-7-9",
+        "kind": "and",
+        "isText": true,
+        "row": 7,
+        "col": 9,
+        "dir": "right"
+      },
+      {
+        "id": "word-8-0",
+        "kind": "stone",
+        "isText": true,
+        "row": 8,
+        "col": 0,
+        "dir": "right"
+      },
+      {
+        "id": "word-8-1",
+        "kind": "on",
+        "isText": true,
+        "row": 8,
+        "col": 1,
+        "dir": "right"
+      },
+      {
+        "id": "word-8-2",
+        "kind": "ember",
+        "isText": true,
+        "row": 8,
+        "col": 2,
+        "dir": "right"
+      },
+      {
+        "id": "word-8-3",
+        "kind": "has",
+        "isText": true,
+        "row": 8,
+        "col": 3,
+        "dir": "right"
+      },
+      {
+        "id": "word-8-4",
+        "kind": "key",
+        "isText": true,
+        "row": 8,
+        "col": 4,
+        "dir": "right"
+      }
+    ],
+    "ruleset": "season",
+    "meta": {
+      "title": "Ember Foundry",
+      "hint": "A stone remembers its shape. Push it through the fire, then finish the last sentence."
+    }
+  },
+  "current": {
+    "pieces": [
+      {
+        "id": "banner-6-9",
+        "kind": "banner",
+        "isText": false,
+        "row": 6,
+        "col": 9,
+        "dir": "right"
+      },
+      {
+        "id": "ember-4-5",
+        "kind": "ember",
+        "isText": false,
+        "row": 4,
+        "col": 5,
+        "dir": "right"
+      },
+      {
+        "id": "gate-3-6",
+        "kind": "gate",
+        "isText": false,
+        "row": 3,
+        "col": 6,
+        "dir": "right"
+      },
+      {
+        "id": "momo-2-1",
+        "kind": "momo",
+        "isText": false,
+        "row": 4,
+        "col": 5,
+        "dir": "right"
+      },
+      {
+        "id": "spawn-0",
+        "kind": "key",
+        "isText": false,
+        "row": 4,
+        "col": 6,
+        "dir": "right"
+      },
+      {
+        "id": "word-0-0",
+        "kind": "momo",
+        "isText": true,
+        "row": 0,
+        "col": 0,
+        "dir": "right"
+      },
+      {
+        "id": "word-0-1",
+        "kind": "is",
+        "isText": true,
+        "row": 0,
+        "col": 1,
+        "dir": "right"
+      },
+      {
+        "id": "word-0-2",
+        "kind": "you",
+        "isText": true,
+        "row": 0,
+        "col": 2,
+        "dir": "right"
+      },
+      {
+        "id": "word-0-8",
+        "kind": "banner",
+        "isText": true,
+        "row": 0,
+        "col": 8,
+        "dir": "right"
+      },
+      {
+        "id": "word-0-9",
+        "kind": "is",
+        "isText": true,
+        "row": 0,
+        "col": 9,
+        "dir": "right"
+      },
+      {
+        "id": "word-1-0",
+        "kind": "stone",
+        "isText": true,
+        "row": 1,
+        "col": 0,
+        "dir": "right"
+      },
+      {
+        "id": "word-1-1",
+        "kind": "is",
+        "isText": true,
+        "row": 1,
+        "col": 1,
+        "dir": "right"
+      },
+      {
+        "id": "word-1-10",
+        "kind": "win",
+        "isText": true,
+        "row": 1,
+        "col": 10,
+        "dir": "right"
+      },
+      {
+        "id": "word-1-2",
+        "kind": "push",
+        "isText": true,
+        "row": 1,
+        "col": 2,
+        "dir": "right"
+      },
+      {
+        "id": "word-1-3",
+        "kind": "and",
+        "isText": true,
+        "row": 1,
+        "col": 3,
+        "dir": "right"
+      },
+      {
+        "id": "word-1-4",
+        "kind": "melt",
+        "isText": true,
+        "row": 1,
+        "col": 4,
+        "dir": "right"
+      },
+      {
+        "id": "word-1-6",
+        "kind": "ember",
+        "isText": true,
+        "row": 1,
+        "col": 6,
+        "dir": "right"
+      },
+      {
+        "id": "word-1-7",
+        "kind": "is",
+        "isText": true,
+        "row": 1,
+        "col": 7,
+        "dir": "right"
+      },
+      {
+        "id": "word-1-8",
+        "kind": "hot",
+        "isText": true,
+        "row": 1,
+        "col": 8,
+        "dir": "right"
+      },
+      {
+        "id": "word-7-0",
+        "kind": "key",
+        "isText": true,
+        "row": 7,
+        "col": 0,
+        "dir": "right"
+      },
+      {
+        "id": "word-7-1",
+        "kind": "is",
+        "isText": true,
+        "row": 7,
+        "col": 1,
+        "dir": "right"
+      },
+      {
+        "id": "word-7-10",
+        "kind": "shut",
+        "isText": true,
+        "row": 7,
+        "col": 10,
+        "dir": "right"
+      },
+      {
+        "id": "word-7-2",
+        "kind": "push",
+        "isText": true,
+        "row": 7,
+        "col": 2,
+        "dir": "right"
+      },
+      {
+        "id": "word-7-3",
+        "kind": "and",
+        "isText": true,
+        "row": 7,
+        "col": 3,
+        "dir": "right"
+      },
+      {
+        "id": "word-7-4",
+        "kind": "open",
+        "isText": true,
+        "row": 7,
+        "col": 4,
+        "dir": "right"
+      },
+      {
+        "id": "word-7-6",
+        "kind": "gate",
+        "isText": true,
+        "row": 7,
+        "col": 6,
+        "dir": "right"
+      },
+      {
+        "id": "word-7-7",
+        "kind": "is",
+        "isText": true,
+        "row": 7,
+        "col": 7,
+        "dir": "right"
+      },
+      {
+        "id": "word-7-8",
+        "kind": "stop",
+        "isText": true,
+        "row": 7,
+        "col": 8,
+        "dir": "right"
+      },
+      {
+        "id": "word-7-9",
+        "kind": "and",
+        "isText": true,
+        "row": 7,
+        "col": 9,
+        "dir": "right"
+      },
+      {
+        "id": "word-8-0",
+        "kind": "stone",
+        "isText": true,
+        "row": 8,
+        "col": 0,
+        "dir": "right"
+      },
+      {
+        "id": "word-8-1",
+        "kind": "on",
+        "isText": true,
+        "row": 8,
+        "col": 1,
+        "dir": "right"
+      },
+      {
+        "id": "word-8-2",
+        "kind": "ember",
+        "isText": true,
+        "row": 8,
+        "col": 2,
+        "dir": "right"
+      },
+      {
+        "id": "word-8-3",
+        "kind": "has",
+        "isText": true,
+        "row": 8,
+        "col": 3,
+        "dir": "right"
+      },
+      {
+        "id": "word-8-4",
+        "kind": "key",
+        "isText": true,
+        "row": 8,
+        "col": 4,
+        "dir": "right"
+      }
+    ],
+    "phase": "playing",
+    "next": 1
+  },
+  "history": [
+    {
+      "pieces": [
+        {
+          "id": "banner-6-9",
+          "kind": "banner",
+          "isText": false,
+          "row": 6,
+          "col": 9,
+          "dir": "right"
+        },
+        {
+          "id": "ember-4-5",
+          "kind": "ember",
+          "isText": false,
+          "row": 4,
+          "col": 5,
+          "dir": "right"
+        },
+        {
+          "id": "gate-3-6",
+          "kind": "gate",
+          "isText": false,
+          "row": 3,
+          "col": 6,
+          "dir": "right"
+        },
+        {
+          "id": "momo-2-1",
+          "kind": "momo",
+          "isText": false,
+          "row": 2,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "stone-4-3",
+          "kind": "stone",
+          "isText": false,
+          "row": 4,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-0",
+          "kind": "momo",
+          "isText": true,
+          "row": 0,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-1",
+          "kind": "is",
+          "isText": true,
+          "row": 0,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-2",
+          "kind": "you",
+          "isText": true,
+          "row": 0,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-8",
+          "kind": "banner",
+          "isText": true,
+          "row": 0,
+          "col": 8,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-9",
+          "kind": "is",
+          "isText": true,
+          "row": 0,
+          "col": 9,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-0",
+          "kind": "stone",
+          "isText": true,
+          "row": 1,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-1",
+          "kind": "is",
+          "isText": true,
+          "row": 1,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-10",
+          "kind": "win",
+          "isText": true,
+          "row": 1,
+          "col": 10,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-2",
+          "kind": "push",
+          "isText": true,
+          "row": 1,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-3",
+          "kind": "and",
+          "isText": true,
+          "row": 1,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-4",
+          "kind": "melt",
+          "isText": true,
+          "row": 1,
+          "col": 4,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-6",
+          "kind": "ember",
+          "isText": true,
+          "row": 1,
+          "col": 6,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-7",
+          "kind": "is",
+          "isText": true,
+          "row": 1,
+          "col": 7,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-8",
+          "kind": "hot",
+          "isText": true,
+          "row": 1,
+          "col": 8,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-0",
+          "kind": "key",
+          "isText": true,
+          "row": 7,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-1",
+          "kind": "is",
+          "isText": true,
+          "row": 7,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-10",
+          "kind": "shut",
+          "isText": true,
+          "row": 7,
+          "col": 10,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-2",
+          "kind": "push",
+          "isText": true,
+          "row": 7,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-3",
+          "kind": "and",
+          "isText": true,
+          "row": 7,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-4",
+          "kind": "open",
+          "isText": true,
+          "row": 7,
+          "col": 4,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-6",
+          "kind": "gate",
+          "isText": true,
+          "row": 7,
+          "col": 6,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-7",
+          "kind": "is",
+          "isText": true,
+          "row": 7,
+          "col": 7,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-8",
+          "kind": "stop",
+          "isText": true,
+          "row": 7,
+          "col": 8,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-9",
+          "kind": "and",
+          "isText": true,
+          "row": 7,
+          "col": 9,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-0",
+          "kind": "stone",
+          "isText": true,
+          "row": 8,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-1",
+          "kind": "on",
+          "isText": true,
+          "row": 8,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-2",
+          "kind": "ember",
+          "isText": true,
+          "row": 8,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-3",
+          "kind": "has",
+          "isText": true,
+          "row": 8,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-4",
+          "kind": "key",
+          "isText": true,
+          "row": 8,
+          "col": 4,
+          "dir": "right"
+        }
+      ],
+      "phase": "playing",
+      "next": 0
+    },
+    {
+      "pieces": [
+        {
+          "id": "banner-6-9",
+          "kind": "banner",
+          "isText": false,
+          "row": 6,
+          "col": 9,
+          "dir": "right"
+        },
+        {
+          "id": "ember-4-5",
+          "kind": "ember",
+          "isText": false,
+          "row": 4,
+          "col": 5,
+          "dir": "right"
+        },
+        {
+          "id": "gate-3-6",
+          "kind": "gate",
+          "isText": false,
+          "row": 3,
+          "col": 6,
+          "dir": "right"
+        },
+        {
+          "id": "momo-2-1",
+          "kind": "momo",
+          "isText": false,
+          "row": 2,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "stone-4-3",
+          "kind": "stone",
+          "isText": false,
+          "row": 4,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-0",
+          "kind": "momo",
+          "isText": true,
+          "row": 0,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-1",
+          "kind": "is",
+          "isText": true,
+          "row": 0,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-2",
+          "kind": "you",
+          "isText": true,
+          "row": 0,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-8",
+          "kind": "banner",
+          "isText": true,
+          "row": 0,
+          "col": 8,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-9",
+          "kind": "is",
+          "isText": true,
+          "row": 0,
+          "col": 9,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-0",
+          "kind": "stone",
+          "isText": true,
+          "row": 1,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-1",
+          "kind": "is",
+          "isText": true,
+          "row": 1,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-10",
+          "kind": "win",
+          "isText": true,
+          "row": 1,
+          "col": 10,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-2",
+          "kind": "push",
+          "isText": true,
+          "row": 1,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-3",
+          "kind": "and",
+          "isText": true,
+          "row": 1,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-4",
+          "kind": "melt",
+          "isText": true,
+          "row": 1,
+          "col": 4,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-6",
+          "kind": "ember",
+          "isText": true,
+          "row": 1,
+          "col": 6,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-7",
+          "kind": "is",
+          "isText": true,
+          "row": 1,
+          "col": 7,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-8",
+          "kind": "hot",
+          "isText": true,
+          "row": 1,
+          "col": 8,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-0",
+          "kind": "key",
+          "isText": true,
+          "row": 7,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-1",
+          "kind": "is",
+          "isText": true,
+          "row": 7,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-10",
+          "kind": "shut",
+          "isText": true,
+          "row": 7,
+          "col": 10,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-2",
+          "kind": "push",
+          "isText": true,
+          "row": 7,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-3",
+          "kind": "and",
+          "isText": true,
+          "row": 7,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-4",
+          "kind": "open",
+          "isText": true,
+          "row": 7,
+          "col": 4,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-6",
+          "kind": "gate",
+          "isText": true,
+          "row": 7,
+          "col": 6,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-7",
+          "kind": "is",
+          "isText": true,
+          "row": 7,
+          "col": 7,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-8",
+          "kind": "stop",
+          "isText": true,
+          "row": 7,
+          "col": 8,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-9",
+          "kind": "and",
+          "isText": true,
+          "row": 7,
+          "col": 9,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-0",
+          "kind": "stone",
+          "isText": true,
+          "row": 8,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-1",
+          "kind": "on",
+          "isText": true,
+          "row": 8,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-2",
+          "kind": "ember",
+          "isText": true,
+          "row": 8,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-3",
+          "kind": "has",
+          "isText": true,
+          "row": 8,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-4",
+          "kind": "key",
+          "isText": true,
+          "row": 8,
+          "col": 4,
+          "dir": "right"
+        }
+      ],
+      "phase": "playing",
+      "next": 0
+    },
+    {
+      "pieces": [
+        {
+          "id": "banner-6-9",
+          "kind": "banner",
+          "isText": false,
+          "row": 6,
+          "col": 9,
+          "dir": "right"
+        },
+        {
+          "id": "ember-4-5",
+          "kind": "ember",
+          "isText": false,
+          "row": 4,
+          "col": 5,
+          "dir": "right"
+        },
+        {
+          "id": "gate-3-6",
+          "kind": "gate",
+          "isText": false,
+          "row": 3,
+          "col": 6,
+          "dir": "right"
+        },
+        {
+          "id": "momo-2-1",
+          "kind": "momo",
+          "isText": false,
+          "row": 3,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "id": "stone-4-3",
+          "kind": "stone",
+          "isText": false,
+          "row": 4,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-0",
+          "kind": "momo",
+          "isText": true,
+          "row": 0,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-1",
+          "kind": "is",
+          "isText": true,
+          "row": 0,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-2",
+          "kind": "you",
+          "isText": true,
+          "row": 0,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-8",
+          "kind": "banner",
+          "isText": true,
+          "row": 0,
+          "col": 8,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-9",
+          "kind": "is",
+          "isText": true,
+          "row": 0,
+          "col": 9,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-0",
+          "kind": "stone",
+          "isText": true,
+          "row": 1,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-1",
+          "kind": "is",
+          "isText": true,
+          "row": 1,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-10",
+          "kind": "win",
+          "isText": true,
+          "row": 1,
+          "col": 10,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-2",
+          "kind": "push",
+          "isText": true,
+          "row": 1,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-3",
+          "kind": "and",
+          "isText": true,
+          "row": 1,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-4",
+          "kind": "melt",
+          "isText": true,
+          "row": 1,
+          "col": 4,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-6",
+          "kind": "ember",
+          "isText": true,
+          "row": 1,
+          "col": 6,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-7",
+          "kind": "is",
+          "isText": true,
+          "row": 1,
+          "col": 7,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-8",
+          "kind": "hot",
+          "isText": true,
+          "row": 1,
+          "col": 8,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-0",
+          "kind": "key",
+          "isText": true,
+          "row": 7,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-1",
+          "kind": "is",
+          "isText": true,
+          "row": 7,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-10",
+          "kind": "shut",
+          "isText": true,
+          "row": 7,
+          "col": 10,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-2",
+          "kind": "push",
+          "isText": true,
+          "row": 7,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-3",
+          "kind": "and",
+          "isText": true,
+          "row": 7,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-4",
+          "kind": "open",
+          "isText": true,
+          "row": 7,
+          "col": 4,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-6",
+          "kind": "gate",
+          "isText": true,
+          "row": 7,
+          "col": 6,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-7",
+          "kind": "is",
+          "isText": true,
+          "row": 7,
+          "col": 7,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-8",
+          "kind": "stop",
+          "isText": true,
+          "row": 7,
+          "col": 8,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-9",
+          "kind": "and",
+          "isText": true,
+          "row": 7,
+          "col": 9,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-0",
+          "kind": "stone",
+          "isText": true,
+          "row": 8,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-1",
+          "kind": "on",
+          "isText": true,
+          "row": 8,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-2",
+          "kind": "ember",
+          "isText": true,
+          "row": 8,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-3",
+          "kind": "has",
+          "isText": true,
+          "row": 8,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-4",
+          "kind": "key",
+          "isText": true,
+          "row": 8,
+          "col": 4,
+          "dir": "right"
+        }
+      ],
+      "phase": "playing",
+      "next": 0
+    },
+    {
+      "pieces": [
+        {
+          "id": "banner-6-9",
+          "kind": "banner",
+          "isText": false,
+          "row": 6,
+          "col": 9,
+          "dir": "right"
+        },
+        {
+          "id": "ember-4-5",
+          "kind": "ember",
+          "isText": false,
+          "row": 4,
+          "col": 5,
+          "dir": "right"
+        },
+        {
+          "id": "gate-3-6",
+          "kind": "gate",
+          "isText": false,
+          "row": 3,
+          "col": 6,
+          "dir": "right"
+        },
+        {
+          "id": "momo-2-1",
+          "kind": "momo",
+          "isText": false,
+          "row": 4,
+          "col": 2,
+          "dir": "down"
+        },
+        {
+          "id": "stone-4-3",
+          "kind": "stone",
+          "isText": false,
+          "row": 4,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-0",
+          "kind": "momo",
+          "isText": true,
+          "row": 0,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-1",
+          "kind": "is",
+          "isText": true,
+          "row": 0,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-2",
+          "kind": "you",
+          "isText": true,
+          "row": 0,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-8",
+          "kind": "banner",
+          "isText": true,
+          "row": 0,
+          "col": 8,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-9",
+          "kind": "is",
+          "isText": true,
+          "row": 0,
+          "col": 9,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-0",
+          "kind": "stone",
+          "isText": true,
+          "row": 1,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-1",
+          "kind": "is",
+          "isText": true,
+          "row": 1,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-10",
+          "kind": "win",
+          "isText": true,
+          "row": 1,
+          "col": 10,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-2",
+          "kind": "push",
+          "isText": true,
+          "row": 1,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-3",
+          "kind": "and",
+          "isText": true,
+          "row": 1,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-4",
+          "kind": "melt",
+          "isText": true,
+          "row": 1,
+          "col": 4,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-6",
+          "kind": "ember",
+          "isText": true,
+          "row": 1,
+          "col": 6,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-7",
+          "kind": "is",
+          "isText": true,
+          "row": 1,
+          "col": 7,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-8",
+          "kind": "hot",
+          "isText": true,
+          "row": 1,
+          "col": 8,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-0",
+          "kind": "key",
+          "isText": true,
+          "row": 7,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-1",
+          "kind": "is",
+          "isText": true,
+          "row": 7,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-10",
+          "kind": "shut",
+          "isText": true,
+          "row": 7,
+          "col": 10,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-2",
+          "kind": "push",
+          "isText": true,
+          "row": 7,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-3",
+          "kind": "and",
+          "isText": true,
+          "row": 7,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-4",
+          "kind": "open",
+          "isText": true,
+          "row": 7,
+          "col": 4,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-6",
+          "kind": "gate",
+          "isText": true,
+          "row": 7,
+          "col": 6,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-7",
+          "kind": "is",
+          "isText": true,
+          "row": 7,
+          "col": 7,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-8",
+          "kind": "stop",
+          "isText": true,
+          "row": 7,
+          "col": 8,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-9",
+          "kind": "and",
+          "isText": true,
+          "row": 7,
+          "col": 9,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-0",
+          "kind": "stone",
+          "isText": true,
+          "row": 8,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-1",
+          "kind": "on",
+          "isText": true,
+          "row": 8,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-2",
+          "kind": "ember",
+          "isText": true,
+          "row": 8,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-3",
+          "kind": "has",
+          "isText": true,
+          "row": 8,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-4",
+          "kind": "key",
+          "isText": true,
+          "row": 8,
+          "col": 4,
+          "dir": "right"
+        }
+      ],
+      "phase": "playing",
+      "next": 0
+    },
+    {
+      "pieces": [
+        {
+          "id": "banner-6-9",
+          "kind": "banner",
+          "isText": false,
+          "row": 6,
+          "col": 9,
+          "dir": "right"
+        },
+        {
+          "id": "ember-4-5",
+          "kind": "ember",
+          "isText": false,
+          "row": 4,
+          "col": 5,
+          "dir": "right"
+        },
+        {
+          "id": "gate-3-6",
+          "kind": "gate",
+          "isText": false,
+          "row": 3,
+          "col": 6,
+          "dir": "right"
+        },
+        {
+          "id": "momo-2-1",
+          "kind": "momo",
+          "isText": false,
+          "row": 4,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "stone-4-3",
+          "kind": "stone",
+          "isText": false,
+          "row": 4,
+          "col": 4,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-0",
+          "kind": "momo",
+          "isText": true,
+          "row": 0,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-1",
+          "kind": "is",
+          "isText": true,
+          "row": 0,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-2",
+          "kind": "you",
+          "isText": true,
+          "row": 0,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-8",
+          "kind": "banner",
+          "isText": true,
+          "row": 0,
+          "col": 8,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-9",
+          "kind": "is",
+          "isText": true,
+          "row": 0,
+          "col": 9,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-0",
+          "kind": "stone",
+          "isText": true,
+          "row": 1,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-1",
+          "kind": "is",
+          "isText": true,
+          "row": 1,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-10",
+          "kind": "win",
+          "isText": true,
+          "row": 1,
+          "col": 10,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-2",
+          "kind": "push",
+          "isText": true,
+          "row": 1,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-3",
+          "kind": "and",
+          "isText": true,
+          "row": 1,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-4",
+          "kind": "melt",
+          "isText": true,
+          "row": 1,
+          "col": 4,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-6",
+          "kind": "ember",
+          "isText": true,
+          "row": 1,
+          "col": 6,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-7",
+          "kind": "is",
+          "isText": true,
+          "row": 1,
+          "col": 7,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-8",
+          "kind": "hot",
+          "isText": true,
+          "row": 1,
+          "col": 8,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-0",
+          "kind": "key",
+          "isText": true,
+          "row": 7,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-1",
+          "kind": "is",
+          "isText": true,
+          "row": 7,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-10",
+          "kind": "shut",
+          "isText": true,
+          "row": 7,
+          "col": 10,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-2",
+          "kind": "push",
+          "isText": true,
+          "row": 7,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-3",
+          "kind": "and",
+          "isText": true,
+          "row": 7,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-4",
+          "kind": "open",
+          "isText": true,
+          "row": 7,
+          "col": 4,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-6",
+          "kind": "gate",
+          "isText": true,
+          "row": 7,
+          "col": 6,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-7",
+          "kind": "is",
+          "isText": true,
+          "row": 7,
+          "col": 7,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-8",
+          "kind": "stop",
+          "isText": true,
+          "row": 7,
+          "col": 8,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-9",
+          "kind": "and",
+          "isText": true,
+          "row": 7,
+          "col": 9,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-0",
+          "kind": "stone",
+          "isText": true,
+          "row": 8,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-1",
+          "kind": "on",
+          "isText": true,
+          "row": 8,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-2",
+          "kind": "ember",
+          "isText": true,
+          "row": 8,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-3",
+          "kind": "has",
+          "isText": true,
+          "row": 8,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-4",
+          "kind": "key",
+          "isText": true,
+          "row": 8,
+          "col": 4,
+          "dir": "right"
+        }
+      ],
+      "phase": "playing",
+      "next": 0
+    },
+    {
+      "pieces": [
+        {
+          "id": "banner-6-9",
+          "kind": "banner",
+          "isText": false,
+          "row": 6,
+          "col": 9,
+          "dir": "right"
+        },
+        {
+          "id": "ember-4-5",
+          "kind": "ember",
+          "isText": false,
+          "row": 4,
+          "col": 5,
+          "dir": "right"
+        },
+        {
+          "id": "gate-3-6",
+          "kind": "gate",
+          "isText": false,
+          "row": 3,
+          "col": 6,
+          "dir": "right"
+        },
+        {
+          "id": "momo-2-1",
+          "kind": "momo",
+          "isText": false,
+          "row": 4,
+          "col": 4,
+          "dir": "right"
+        },
+        {
+          "id": "spawn-0",
+          "kind": "key",
+          "isText": false,
+          "row": 4,
+          "col": 5,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-0",
+          "kind": "momo",
+          "isText": true,
+          "row": 0,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-1",
+          "kind": "is",
+          "isText": true,
+          "row": 0,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-2",
+          "kind": "you",
+          "isText": true,
+          "row": 0,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-8",
+          "kind": "banner",
+          "isText": true,
+          "row": 0,
+          "col": 8,
+          "dir": "right"
+        },
+        {
+          "id": "word-0-9",
+          "kind": "is",
+          "isText": true,
+          "row": 0,
+          "col": 9,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-0",
+          "kind": "stone",
+          "isText": true,
+          "row": 1,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-1",
+          "kind": "is",
+          "isText": true,
+          "row": 1,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-10",
+          "kind": "win",
+          "isText": true,
+          "row": 1,
+          "col": 10,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-2",
+          "kind": "push",
+          "isText": true,
+          "row": 1,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-3",
+          "kind": "and",
+          "isText": true,
+          "row": 1,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-4",
+          "kind": "melt",
+          "isText": true,
+          "row": 1,
+          "col": 4,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-6",
+          "kind": "ember",
+          "isText": true,
+          "row": 1,
+          "col": 6,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-7",
+          "kind": "is",
+          "isText": true,
+          "row": 1,
+          "col": 7,
+          "dir": "right"
+        },
+        {
+          "id": "word-1-8",
+          "kind": "hot",
+          "isText": true,
+          "row": 1,
+          "col": 8,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-0",
+          "kind": "key",
+          "isText": true,
+          "row": 7,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-1",
+          "kind": "is",
+          "isText": true,
+          "row": 7,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-10",
+          "kind": "shut",
+          "isText": true,
+          "row": 7,
+          "col": 10,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-2",
+          "kind": "push",
+          "isText": true,
+          "row": 7,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-3",
+          "kind": "and",
+          "isText": true,
+          "row": 7,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-4",
+          "kind": "open",
+          "isText": true,
+          "row": 7,
+          "col": 4,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-6",
+          "kind": "gate",
+          "isText": true,
+          "row": 7,
+          "col": 6,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-7",
+          "kind": "is",
+          "isText": true,
+          "row": 7,
+          "col": 7,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-8",
+          "kind": "stop",
+          "isText": true,
+          "row": 7,
+          "col": 8,
+          "dir": "right"
+        },
+        {
+          "id": "word-7-9",
+          "kind": "and",
+          "isText": true,
+          "row": 7,
+          "col": 9,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-0",
+          "kind": "stone",
+          "isText": true,
+          "row": 8,
+          "col": 0,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-1",
+          "kind": "on",
+          "isText": true,
+          "row": 8,
+          "col": 1,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-2",
+          "kind": "ember",
+          "isText": true,
+          "row": 8,
+          "col": 2,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-3",
+          "kind": "has",
+          "isText": true,
+          "row": 8,
+          "col": 3,
+          "dir": "right"
+        },
+        {
+          "id": "word-8-4",
+          "kind": "key",
+          "isText": true,
+          "row": 8,
+          "col": 4,
+          "dir": "right"
+        }
+      ],
+      "phase": "playing",
+      "next": 1
+    }
+  ],
+  "inputs": [
+    "right",
+    "down",
+    "down",
+    "right",
+    "right",
+    "right"
+  ]
+}

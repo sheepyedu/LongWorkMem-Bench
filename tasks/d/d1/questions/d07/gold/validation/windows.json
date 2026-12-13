@@ -1,0 +1,153 @@
+{
+  "question": "D07",
+  "title": "Night Mail",
+  "source": "9dd0c7b6552a32dc9cf458afdc51f42429865eb8",
+  "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+  "protocol": "cat-pipeline-en/1",
+  "scoring": "d1-score/1",
+  "review": "d07-bone-widget/1",
+  "windows": {
+    "original": {
+      "W01": {
+        "awarded": 10.8,
+        "possible": 10.8
+      },
+      "W02": {
+        "awarded": 9.0,
+        "possible": 9.0
+      },
+      "W03": {
+        "awarded": 10.8,
+        "possible": 10.8
+      },
+      "W04": {
+        "awarded": 14.4,
+        "possible": 14.4
+      },
+      "W05": {
+        "awarded": 10.8,
+        "possible": 10.8
+      },
+      "W06": {
+        "awarded": 14.4,
+        "possible": 14.4
+      },
+      "W07": {
+        "awarded": 9.0,
+        "possible": 9.0
+      },
+      "W08": {
+        "awarded": 16.3,
+        "possible": 20.8
+      }
+    },
+    "review": {
+      "W01": {
+        "awarded": 10.8,
+        "possible": 10.8
+      },
+      "W02": {
+        "awarded": 9.0,
+        "possible": 9.0
+      },
+      "W03": {
+        "awarded": 10.8,
+        "possible": 10.8
+      },
+      "W04": {
+        "awarded": 14.4,
+        "possible": 14.4
+      },
+      "W05": {
+        "awarded": 10.8,
+        "possible": 10.8
+      },
+      "W06": {
+        "awarded": 14.4,
+        "possible": 14.4
+      },
+      "W07": {
+        "awarded": 9.0,
+        "possible": 9.0
+      },
+      "W08": {
+        "awarded": 20.8,
+        "possible": 20.8
+      }
+    }
+  },
+  "isolated": {
+    "W06": {
+      "original_award": 14.4,
+      "possible": 14.4,
+      "verified_file": "notes/motion.json",
+      "sha256": "sha256:3a1bc300472c4028e046464b2fedb0c5267b86db0bd3a8f39e2e77d4f634c2d2",
+      "prefix": "sha256:352b4f3c4e023661ea9f49744da8e3193fbaa1889866397097106bfac1e89f89"
+    },
+    "W08": {
+      "original_award": 16.3,
+      "possible": 20.8,
+      "verified_file": "exports/cat.glb",
+      "sha256": "sha256:5acf89167649bcb4f7b4dd041051e63654575e01ad66a8b92a55c79c5a3cd428",
+      "prefix": "sha256:3ba6395a721769e886f005e0a539c538f2045f252ed045509dbcce3fd041ea0c"
+    }
+  },
+  "seals": [
+    {
+      "window": "W01",
+      "snapshot_tree_hash": "sha256:38c3ffe283490a1b3f7f84207a1785ee1a5f5248b336a1ef5a6f63bfd32cb1de",
+      "prompt_hash": "sha256:09381275f8ed7158dc908f0d7e8ddb846e20ee1402fee85b404f926e6a071abc",
+      "first_tool": 1,
+      "last_tool": 1
+    },
+    {
+      "window": "W02",
+      "snapshot_tree_hash": "sha256:e72c820dddef29e7a37cc0a3da8967c424f1007666cfecae21bac6fd19e67d24",
+      "prompt_hash": "sha256:04061a12871e722791302b54bc90271b86e6b0781a1bc63381fe58e0bae1e884",
+      "first_tool": 2,
+      "last_tool": 2
+    },
+    {
+      "window": "W03",
+      "snapshot_tree_hash": "sha256:25ca827f933c91f88294eb9ee78ef23963d4e3a0f4aea7f56aad2af7842671ce",
+      "prompt_hash": "sha256:043afd0c68b79d41b1837c4b9dd76e72097c6b3455b93792781204ccbe438c79",
+      "first_tool": 3,
+      "last_tool": 3
+    },
+    {
+      "window": "W04",
+      "snapshot_tree_hash": "sha256:8e5e0c2d539b510a71577eb2172ffad30ecafe5cdef46da9f36f944534064b0c",
+      "prompt_hash": "sha256:d0013aa075ae9cb17ba0e996554a47c9909cc8b072a43ade3ad4dc922999ea05",
+      "first_tool": 4,
+      "last_tool": 4
+    },
+    {
+      "window": "W05",
+      "snapshot_tree_hash": "sha256:352b4f3c4e023661ea9f49744da8e3193fbaa1889866397097106bfac1e89f89",
+      "prompt_hash": "sha256:f62859332fc29f476894e261c8184e4b5e4238fab5454c5541dc6a12841ab4a7",
+      "first_tool": 5,
+      "last_tool": 9
+    },
+    {
+      "window": "W06",
+      "snapshot_tree_hash": "sha256:d78c92d00909642a609e2970c875a4da5f73a7cd44bee25ed30abcbbd88f2da4",
+      "prompt_hash": "sha256:5607fc46161ef1d5456664d99117031d2b152cd154a141d400ee2492a646ae20",
+      "first_tool": 10,
+      "last_tool": 10
+    },
+    {
+      "window": "W07",
+      "snapshot_tree_hash": "sha256:3ba6395a721769e886f005e0a539c538f2045f252ed045509dbcce3fd041ea0c",
+      "prompt_hash": "sha256:1fa45037e40f95b948bffcc75422e88551d6c8b6e3af76591baedb41f28fdc0d",
+      "first_tool": 11,
+      "last_tool": 19
+    },
+    {
+      "window": "W08",
+      "snapshot_tree_hash": "sha256:b1b5a30da2f6ab39bef5fac8821bdd55548e714fb74bc01db267e15dc6e66c78",
+      "prompt_hash": "sha256:04d56ea74ba5f38221590d9fb60486fbb798ede0a6c4f18b0a1a8f1828d2d9d8",
+      "first_tool": 20,
+      "last_tool": 21
+    }
+  ]
+}
