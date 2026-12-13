@@ -103,3 +103,31 @@ python -m tasks.s9.grade rollout/s9/qwen.jsonl
 python -m tasks.s9.trajectory verify rollout/s9/trajectories/deepseek
 python -m tasks.s9.trajectory verify rollout/s9/trajectories/qwen
 ```
+
+## Paired passive-order diagnostic
+
+Run `python -m tasks.s9.equivalence` to compare empty seals with up to 18
+stationary holds per window. For seeds 17217, 17218 and 17219 the two arms
+match across all 96 pulses in physical token state (including charge), stock,
+balances, energy, production, links and debits. The comparison excludes order
+bookkeeping and opponent memory. The official v3 hold scores are 14.708,
+14.708 and 14.659. All empty seals score zero. On 17217 both arms apply
+1,329 units in total, but v3 attributes 1,268 to active pieces after holds.
+The public rule only says a hold anchors a piece.
+
+Use `python -m tasks.s9.effect_score rollout/s9/deepseek.jsonl` for the separate
+`s9-darkfront-score-v4` diagnostic. It verifies the complete v3 log and checks
+every public receipt again under the new attribution. An opening piece becomes
+eligible for activity credit after travel, a charged exchange or an explicit
+structure exchange. Production also qualifies new pieces. The private activity
+projection covers pulses, front-line support, presence and readers. A release
+in an exchange requires positive applied contribution from an eligible piece.
+Production costs, automatic draws, supply cuts and all public rules stay fixed.
+Both passive arms now score zero. The two archived journals score 25.747 and
+21.886 under v4. Their official v3 scores remain 27.531 and 21.887.
+
+Across all three seeds the W15 correction matches exactly 12 of 48 signal
+folios by reader, faceplate and acquisition window. The v4 report separately
+counts actual travel to each lure and arrivals aimed at that lure, excluding
+scouts and harvesters. Neither archived journal shows such arrivals during
+the four response intervals. No message labels or v3 calibration files change.
