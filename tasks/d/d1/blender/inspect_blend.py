@@ -440,9 +440,11 @@ def emission_radiance(material):
     return np.array(material.get("Emission Color", (0, 0, 0, 1))[:3]) * material.get("Emission Strength", 0)
 
 
-def compare_glb(path, identifier, baseline):
+def compare_glb(path, identifier, baseline, *, disable_bone_shape=False):
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    bpy.ops.import_scene.gltf(filepath=path)
+    # Blender creates an Icosphere display helper for bones during import.
+    # Suppress its creation for D2. Every mesh actually in the GLB is still inspected.
+    bpy.ops.import_scene.gltf(filepath=path, disable_bone_shape=disable_bone_shape)
     imported = inspect_cat(identifier, cloud=True)
     if not imported or not baseline.get("cloud") or not imported.get("cloud"):
         return {"mesh": False, "materials": False, "rig": False}
@@ -511,7 +513,8 @@ def main():
                              cloud=payload.get("cloud", False))
     elif operation == "roundtrip":
         baseline = inspect_cat(payload["id"], cloud=True)
-        result = compare_glb(payload["file"], payload["id"], baseline)
+        result = compare_glb(payload["file"], payload["id"], baseline,
+                             disable_bone_shape=payload.get("disable_bone_shape", False))
     elif operation == "ray":
         result = ray_probe(payload["origin"], payload["direction"], payload["distance"])
     elif operation == "views":

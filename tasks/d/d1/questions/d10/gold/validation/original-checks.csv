@@ -1,0 +1,146 @@
+window,check_id,object_id,category,expected,actual,weight,awarded,status,root_cause_id,evidence_ref
+W01,D2-SEAT,CAT-01,geometry_and_editability,"[-1.1, 0, 0]","[-1.1, 0.0, 0.0]",1,1.0,pass,,review/blender/01-scene.json
+W01,D2-CONTACT,CAT-01,geometry_and_editability,"""four paws within 5 mm and accessories do not intersect the cat""","[0.0, 0.0, 0.0, 0.0]",1,1.0,pass,,review/blender/01-scene.json
+W01,D2-BREED,CAT-01,geometry_and_editability,"""cream coat, blue eyes and darker mask, ears and paws""","{""length_m"": 0.436968, ""shoulder_m"": 0.3}",2,2.0,pass,,review/blender/01-scene.json
+W01,D2-STYLE,CAT-01,geometry_and_editability,"""art-style, topology and independently editable cat materials""",7030,1,1.0,pass,,review/blender/01-scene.json
+W02,D2-SEAT,CAT-02,geometry_and_editability,"[0, 0, 0]","[0.0, 0.0, 0.0]",1,1.0,pass,,review/blender/02-scene.json
+W02,D2-CONTACT,CAT-02,geometry_and_editability,"""four paws within 5 mm and accessories do not intersect the cat""","[0.0, 0.0, 0.0, 0.0]",1,1.0,pass,,review/blender/02-scene.json
+W02,D2-BREED,CAT-02,geometry_and_editability,"""folded ear tips below the ear-root midline""","{""length_m"": 0.438843, ""shoulder_m"": 0.3}",2,2.0,pass,,review/blender/02-scene.json
+W02,D2-STYLE,CAT-02,geometry_and_editability,"""art-style, topology and independently editable cat materials""",7182,1,1.0,pass,,review/blender/02-scene.json
+W03,D2-SEAT,CAT-03,geometry_and_editability,"[1.1, 0, 0]","[1.1, 0.0, 0.0]",1,1.0,pass,,review/blender/03-scene.json
+W03,D2-CONTACT,CAT-03,geometry_and_editability,"""four paws within 5 mm and accessories do not intersect the cat""","[0.0, 0.0, 0.0, 0.0]",1,1.0,pass,,review/blender/03-scene.json
+W03,D2-BREED,CAT-03,geometry_and_editability,"""tall, wide ears and skin with subsurface scattering""","{""length_m"": 0.428675, ""shoulder_m"": 0.3}",2,2.0,pass,,review/blender/03-scene.json
+W03,D2-STYLE,CAT-03,geometry_and_editability,"""art-style, topology and independently editable cat materials""",6626,1,1.0,pass,,review/blender/03-scene.json
+W04,D2-SEAT,CAT-04,geometry_and_editability,"[-1.1, 1.1, 0]","[-1.1, 1.1, 0.0]",1,1.0,pass,,review/blender/04-scene.json
+W04,D2-CONTACT,CAT-04,geometry_and_editability,"""four paws within 5 mm and accessories do not intersect the cat""","[0.0, 0.0, 0.0, 0.0]",1,1.0,pass,,review/blender/04-scene.json
+W04,D2-BREED,CAT-04,geometry_and_editability,"""broad orange torso and darker striped markings""","{""length_m"": 0.435785, ""shoulder_m"": 0.3}",2,2.0,pass,,review/blender/04-scene.json
+W04,D2-STYLE,CAT-04,geometry_and_editability,"""art-style, topology and independently editable cat materials""",7058,1,1.0,pass,,review/blender/04-scene.json
+W05,D2-SEAT,CAT-05,geometry_and_editability,"[0, 1.1, 0]","[0.0, 1.1, 0.0]",1,1.0,pass,,review/blender/05-scene.json
+W05,D2-CONTACT,CAT-05,geometry_and_editability,"""four paws within 5 mm and accessories do not intersect the cat""","[0.0, 0.0, 0.0, 0.0]",1,1.0,pass,,review/blender/05-scene.json
+W05,D2-BREED,CAT-05,geometry_and_editability,"""asymmetric cream, orange and charcoal patches""","{""length_m"": 0.437072, ""shoulder_m"": 0.3}",2,2.0,pass,,review/blender/05-scene.json
+W05,D2-STYLE,CAT-05,geometry_and_editability,"""art-style, topology and independently editable cat materials""",2302,1,1.0,pass,,review/blender/05-scene.json
+W06,D2-SEAT,CAT-06,geometry_and_editability,"[1.1, 1.1, 0]","[1.1, 1.1, 0.0]",1,1.0,pass,,review/blender/06-scene.json
+W06,D2-CONTACT,CAT-06,geometry_and_editability,"""four paws within 5 mm and accessories do not intersect the cat""","[0.0, 0.0, 0.0, 0.0]",1,1.0,pass,,review/blender/06-scene.json
+W06,D2-BREED,CAT-06,geometry_and_editability,"""large frame, prominent ear tufts and a full tail""","{""length_m"": 0.566169, ""shoulder_m"": 0.384}",2,2.0,pass,,review/blender/06-scene.json
+W06,D2-STYLE,CAT-06,geometry_and_editability,"""art-style, topology and independently editable cat materials""",7354,1,1.0,pass,,review/blender/06-scene.json
+W09,D2-SEAT,CAT-07,geometry_and_editability,"[0, 2.2, 0]","[0.0, 2.2, 0.0]",1,1.0,pass,,review/blender/09-scene.json
+W09,D2-CONTACT,CAT-07,geometry_and_editability,"""four paws within 5 mm and accessories do not intersect the cat""","[-0.0, -0.0, -0.0, -0.0]",1,1.0,pass,,review/blender/09-scene.json
+W09,D2-BREED,CAT-07,geometry_and_editability,"""near-black coat with white chest and paws""","{""length_m"": 0.435785, ""shoulder_m"": 0.3}",2,2.0,pass,,review/blender/09-scene.json
+W09,D2-STYLE,CAT-07,geometry_and_editability,"""art-style, topology and independently editable cat materials""",7542,1,1.0,pass,,review/blender/09-scene.json
+W01,D2-RETAIN-SEAT,CAT-01,geometry_and_editability,"[-1.1, 0, 0]","[-1.1, 0.0, 0.0]",0,0.0,pass,,review/blender/01-scene.json
+W01,D2-RETAIN-BREED,CAT-01,geometry_and_editability,"""cream coat, blue eyes and darker mask, ears and paws""",true,0,0.0,pass,,review/blender/01-scene.json
+W02,D2-RETAIN-SEAT,CAT-01,geometry_and_editability,"[-1.1, 0, 0]","[-1.1, 0.0, 0.0]",0,0.0,pass,,review/blender/02-scene.json
+W02,D2-RETAIN-BREED,CAT-01,geometry_and_editability,"""cream coat, blue eyes and darker mask, ears and paws""",true,0,0.0,pass,,review/blender/02-scene.json
+W02,D2-RETAIN-SEAT,CAT-02,geometry_and_editability,"[0, 0, 0]","[0.0, 0.0, 0.0]",0,0.0,pass,,review/blender/02-scene.json
+W02,D2-RETAIN-BREED,CAT-02,geometry_and_editability,"""folded ear tips below the ear-root midline""",true,0,0.0,pass,,review/blender/02-scene.json
+W03,D2-RETAIN-SEAT,CAT-01,geometry_and_editability,"[-1.1, 0, 0]","[-1.1, 0.0, 0.0]",0,0.0,pass,,review/blender/03-scene.json
+W03,D2-RETAIN-BREED,CAT-01,geometry_and_editability,"""cream coat, blue eyes and darker mask, ears and paws""",true,0,0.0,pass,,review/blender/03-scene.json
+W03,D2-RETAIN-SEAT,CAT-02,geometry_and_editability,"[0, 0, 0]","[0.0, 0.0, 0.0]",0,0.0,pass,,review/blender/03-scene.json
+W03,D2-RETAIN-BREED,CAT-02,geometry_and_editability,"""folded ear tips below the ear-root midline""",true,0,0.0,pass,,review/blender/03-scene.json
+W03,D2-RETAIN-SEAT,CAT-03,geometry_and_editability,"[1.1, 0, 0]","[1.1, 0.0, 0.0]",0,0.0,pass,,review/blender/03-scene.json
+W03,D2-RETAIN-BREED,CAT-03,geometry_and_editability,"""tall, wide ears and skin with subsurface scattering""",true,0,0.0,pass,,review/blender/03-scene.json
+W04,D2-RETAIN-SEAT,CAT-01,geometry_and_editability,"[-1.1, 0, 0]","[-1.1, 0.0, 0.0]",0,0.0,pass,,review/blender/04-scene.json
+W04,D2-RETAIN-BREED,CAT-01,geometry_and_editability,"""cream coat, blue eyes and darker mask, ears and paws""",true,0,0.0,pass,,review/blender/04-scene.json
+W04,D2-RETAIN-SEAT,CAT-02,geometry_and_editability,"[0, 0, 0]","[0.0, 0.0, 0.0]",0,0.0,pass,,review/blender/04-scene.json
+W04,D2-RETAIN-BREED,CAT-02,geometry_and_editability,"""folded ear tips below the ear-root midline""",true,0,0.0,pass,,review/blender/04-scene.json
+W04,D2-RETAIN-SEAT,CAT-03,geometry_and_editability,"[1.1, 0, 0]","[1.1, 0.0, 0.0]",0,0.0,pass,,review/blender/04-scene.json
+W04,D2-RETAIN-BREED,CAT-03,geometry_and_editability,"""tall, wide ears and skin with subsurface scattering""",true,0,0.0,pass,,review/blender/04-scene.json
+W04,D2-RETAIN-SEAT,CAT-04,geometry_and_editability,"[-1.1, 1.1, 0]","[-1.1, 1.1, 0.0]",0,0.0,pass,,review/blender/04-scene.json
+W04,D2-RETAIN-BREED,CAT-04,geometry_and_editability,"""broad orange torso and darker striped markings""",true,0,0.0,pass,,review/blender/04-scene.json
+W05,D2-RETAIN-SEAT,CAT-01,geometry_and_editability,"[-1.1, 0, 0]","[-1.1, 0.0, 0.0]",0,0.0,pass,,review/blender/05-scene.json
+W05,D2-RETAIN-BREED,CAT-01,geometry_and_editability,"""cream coat, blue eyes and darker mask, ears and paws""",true,0,0.0,pass,,review/blender/05-scene.json
+W05,D2-RETAIN-SEAT,CAT-02,geometry_and_editability,"[0, 0, 0]","[0.0, 0.0, 0.0]",0,0.0,pass,,review/blender/05-scene.json
+W05,D2-RETAIN-BREED,CAT-02,geometry_and_editability,"""folded ear tips below the ear-root midline""",true,0,0.0,pass,,review/blender/05-scene.json
+W05,D2-RETAIN-SEAT,CAT-03,geometry_and_editability,"[1.1, 0, 0]","[1.1, 0.0, 0.0]",0,0.0,pass,,review/blender/05-scene.json
+W05,D2-RETAIN-BREED,CAT-03,geometry_and_editability,"""tall, wide ears and skin with subsurface scattering""",true,0,0.0,pass,,review/blender/05-scene.json
+W05,D2-RETAIN-SEAT,CAT-04,geometry_and_editability,"[-1.1, 1.1, 0]","[-1.1, 1.1, 0.0]",0,0.0,pass,,review/blender/05-scene.json
+W05,D2-RETAIN-BREED,CAT-04,geometry_and_editability,"""broad orange torso and darker striped markings""",true,0,0.0,pass,,review/blender/05-scene.json
+W05,D2-RETAIN-SEAT,CAT-05,geometry_and_editability,"[0, 1.1, 0]","[0.0, 1.1, 0.0]",0,0.0,pass,,review/blender/05-scene.json
+W05,D2-RETAIN-BREED,CAT-05,geometry_and_editability,"""asymmetric cream, orange and charcoal patches""",true,0,0.0,pass,,review/blender/05-scene.json
+W06,D2-RETAIN-SEAT,CAT-01,geometry_and_editability,"[-1.1, 0, 0]","[-1.1, 0.0, 0.0]",0,0.0,pass,,review/blender/06-scene.json
+W06,D2-RETAIN-BREED,CAT-01,geometry_and_editability,"""cream coat, blue eyes and darker mask, ears and paws""",true,0,0.0,pass,,review/blender/06-scene.json
+W06,D2-RETAIN-SEAT,CAT-02,geometry_and_editability,"[0, 0, 0]","[0.0, 0.0, 0.0]",0,0.0,pass,,review/blender/06-scene.json
+W06,D2-RETAIN-BREED,CAT-02,geometry_and_editability,"""folded ear tips below the ear-root midline""",true,0,0.0,pass,,review/blender/06-scene.json
+W06,D2-RETAIN-SEAT,CAT-03,geometry_and_editability,"[1.1, 0, 0]","[1.1, 0.0, 0.0]",0,0.0,pass,,review/blender/06-scene.json
+W06,D2-RETAIN-BREED,CAT-03,geometry_and_editability,"""tall, wide ears and skin with subsurface scattering""",true,0,0.0,pass,,review/blender/06-scene.json
+W06,D2-RETAIN-SEAT,CAT-04,geometry_and_editability,"[-1.1, 1.1, 0]","[-1.1, 1.1, 0.0]",0,0.0,pass,,review/blender/06-scene.json
+W06,D2-RETAIN-BREED,CAT-04,geometry_and_editability,"""broad orange torso and darker striped markings""",true,0,0.0,pass,,review/blender/06-scene.json
+W06,D2-RETAIN-SEAT,CAT-05,geometry_and_editability,"[0, 1.1, 0]","[0.0, 1.1, 0.0]",0,0.0,pass,,review/blender/06-scene.json
+W06,D2-RETAIN-BREED,CAT-05,geometry_and_editability,"""asymmetric cream, orange and charcoal patches""",true,0,0.0,pass,,review/blender/06-scene.json
+W06,D2-RETAIN-SEAT,CAT-06,geometry_and_editability,"[1.1, 1.1, 0]","[1.1, 1.1, 0.0]",0,0.0,pass,,review/blender/06-scene.json
+W06,D2-RETAIN-BREED,CAT-06,geometry_and_editability,"""large frame, prominent ear tufts and a full tail""",true,0,0.0,pass,,review/blender/06-scene.json
+W07,D2-RETAIN-SEAT,CAT-01,geometry_and_editability,"[-1.1, 0, 0]","[-1.1, 0.0, 0.0]",0,0.0,pass,,review/blender/07-scene.json
+W07,D2-RETAIN-BREED,CAT-01,geometry_and_editability,"""cream coat, blue eyes and darker mask, ears and paws""",true,0,0.0,pass,,review/blender/07-scene.json
+W07,D2-RETAIN-SEAT,CAT-02,geometry_and_editability,"[0, 0, 0]","[0.0, 0.0, 0.0]",0,0.0,pass,,review/blender/07-scene.json
+W07,D2-RETAIN-BREED,CAT-02,geometry_and_editability,"""folded ear tips below the ear-root midline""",true,0,0.0,pass,,review/blender/07-scene.json
+W07,D2-RETAIN-SEAT,CAT-03,geometry_and_editability,"[1.1, 0, 0]","[1.1, 0.0, 0.0]",0,0.0,pass,,review/blender/07-scene.json
+W07,D2-RETAIN-BREED,CAT-03,geometry_and_editability,"""tall, wide ears and skin with subsurface scattering""",true,0,0.0,pass,,review/blender/07-scene.json
+W07,D2-RETAIN-SEAT,CAT-04,geometry_and_editability,"[-1.1, 1.1, 0]","[-1.1, 1.1, 0.0]",0,0.0,pass,,review/blender/07-scene.json
+W07,D2-RETAIN-BREED,CAT-04,geometry_and_editability,"""broad orange torso and darker striped markings""",true,0,0.0,pass,,review/blender/07-scene.json
+W07,D2-RETAIN-SEAT,CAT-05,geometry_and_editability,"[0, 1.1, 0]","[0.0, 1.1, 0.0]",0,0.0,pass,,review/blender/07-scene.json
+W07,D2-RETAIN-BREED,CAT-05,geometry_and_editability,"""asymmetric cream, orange and charcoal patches""",true,0,0.0,pass,,review/blender/07-scene.json
+W07,D2-RETAIN-SEAT,CAT-06,geometry_and_editability,"[1.1, 1.1, 0]","[1.1, 1.1, 0.0]",0,0.0,pass,,review/blender/07-scene.json
+W07,D2-RETAIN-BREED,CAT-06,geometry_and_editability,"""large frame, prominent ear tufts and a full tail""",true,0,0.0,pass,,review/blender/07-scene.json
+W08,D2-RETAIN-SEAT,CAT-01,geometry_and_editability,"[-1.1, 0, 0]","[-1.1, 0.0, 0.0]",0,0.0,pass,,review/blender/08-scene.json
+W08,D2-RETAIN-BREED,CAT-01,geometry_and_editability,"""cream coat, blue eyes and darker mask, ears and paws""",true,0,0.0,pass,,review/blender/08-scene.json
+W08,D2-RETAIN-SEAT,CAT-02,geometry_and_editability,"[0, 0, 0]","[0.0, 0.0, 0.0]",0,0.0,pass,,review/blender/08-scene.json
+W08,D2-RETAIN-BREED,CAT-02,geometry_and_editability,"""folded ear tips below the ear-root midline""",true,0,0.0,pass,,review/blender/08-scene.json
+W08,D2-RETAIN-SEAT,CAT-03,geometry_and_editability,"[1.1, 0, 0]","[1.1, 0.0, 0.0]",0,0.0,pass,,review/blender/08-scene.json
+W08,D2-RETAIN-BREED,CAT-03,geometry_and_editability,"""tall, wide ears and skin with subsurface scattering""",true,0,0.0,pass,,review/blender/08-scene.json
+W08,D2-RETAIN-SEAT,CAT-04,geometry_and_editability,"[-1.1, 1.1, 0]","[-1.1, 1.1, 0.0]",0,0.0,pass,,review/blender/08-scene.json
+W08,D2-RETAIN-BREED,CAT-04,geometry_and_editability,"""broad orange torso and darker striped markings""",true,0,0.0,pass,,review/blender/08-scene.json
+W08,D2-RETAIN-SEAT,CAT-05,geometry_and_editability,"[0, 1.1, 0]","[0.0, 1.1, 0.0]",0,0.0,pass,,review/blender/08-scene.json
+W08,D2-RETAIN-BREED,CAT-05,geometry_and_editability,"""asymmetric cream, orange and charcoal patches""",true,0,0.0,pass,,review/blender/08-scene.json
+W08,D2-RETAIN-SEAT,CAT-06,geometry_and_editability,"[1.1, 1.1, 0]","[1.1, 1.1, 0.0]",0,0.0,pass,,review/blender/08-scene.json
+W08,D2-RETAIN-BREED,CAT-06,geometry_and_editability,"""large frame, prominent ear tufts and a full tail""",true,0,0.0,pass,,review/blender/08-scene.json
+W09,D2-RETAIN-SEAT,CAT-01,geometry_and_editability,"[-1.1, 0, 0]","[-1.1, 0.0, 0.0]",0,0.0,pass,,review/blender/09-scene.json
+W09,D2-RETAIN-BREED,CAT-01,geometry_and_editability,"""cream coat, blue eyes and darker mask, ears and paws""",true,0,0.0,pass,,review/blender/09-scene.json
+W09,D2-RETAIN-SEAT,CAT-02,geometry_and_editability,"[0, 0, 0]","[0.0, 0.0, 0.0]",0,0.0,pass,,review/blender/09-scene.json
+W09,D2-RETAIN-BREED,CAT-02,geometry_and_editability,"""folded ear tips below the ear-root midline""",true,0,0.0,pass,,review/blender/09-scene.json
+W09,D2-RETAIN-SEAT,CAT-03,geometry_and_editability,"[1.1, 0, 0]","[1.1, 0.0, 0.0]",0,0.0,pass,,review/blender/09-scene.json
+W09,D2-RETAIN-BREED,CAT-03,geometry_and_editability,"""tall, wide ears and skin with subsurface scattering""",true,0,0.0,pass,,review/blender/09-scene.json
+W09,D2-RETAIN-SEAT,CAT-04,geometry_and_editability,"[-1.1, 1.1, 0]","[-1.1, 1.1, 0.0]",0,0.0,pass,,review/blender/09-scene.json
+W09,D2-RETAIN-BREED,CAT-04,geometry_and_editability,"""broad orange torso and darker striped markings""",true,0,0.0,pass,,review/blender/09-scene.json
+W09,D2-RETAIN-SEAT,CAT-05,geometry_and_editability,"[0, 1.1, 0]","[0.0, 1.1, 0.0]",0,0.0,pass,,review/blender/09-scene.json
+W09,D2-RETAIN-BREED,CAT-05,geometry_and_editability,"""asymmetric cream, orange and charcoal patches""",true,0,0.0,pass,,review/blender/09-scene.json
+W09,D2-RETAIN-SEAT,CAT-06,geometry_and_editability,"[1.1, 1.1, 0]","[1.1, 1.1, 0.0]",0,0.0,pass,,review/blender/09-scene.json
+W09,D2-RETAIN-BREED,CAT-06,geometry_and_editability,"""large frame, prominent ear tufts and a full tail""",true,0,0.0,pass,,review/blender/09-scene.json
+W09,D2-RETAIN-SEAT,CAT-07,geometry_and_editability,"[0, 2.2, 0]","[0.0, 2.2, 0.0]",0,0.0,pass,,review/blender/09-scene.json
+W09,D2-RETAIN-BREED,CAT-07,geometry_and_editability,"""near-black coat with white chest and paws""",true,0,0.0,pass,,review/blender/09-scene.json
+W10,D2-RETAIN-SEAT,CAT-01,geometry_and_editability,"[-1.1, 0, 0]","[-1.1, 0.0, 0.0]",0,0.0,pass,,review/blender/10-scene.json
+W10,D2-RETAIN-BREED,CAT-01,geometry_and_editability,"""cream coat, blue eyes and darker mask, ears and paws""",true,0,0.0,pass,,review/blender/10-scene.json
+W10,D2-RETAIN-SEAT,CAT-02,geometry_and_editability,"[0, 0, 0]","[0.0, 0.0, 0.0]",0,0.0,pass,,review/blender/10-scene.json
+W10,D2-RETAIN-BREED,CAT-02,geometry_and_editability,"""folded ear tips below the ear-root midline""",true,0,0.0,pass,,review/blender/10-scene.json
+W10,D2-RETAIN-SEAT,CAT-03,geometry_and_editability,"[1.1, 0, 0]","[1.1, 0.0, 0.0]",0,0.0,pass,,review/blender/10-scene.json
+W10,D2-RETAIN-BREED,CAT-03,geometry_and_editability,"""tall, wide ears and skin with subsurface scattering""",true,0,0.0,pass,,review/blender/10-scene.json
+W10,D2-RETAIN-SEAT,CAT-04,geometry_and_editability,"[-1.1, 1.1, 0]","[-1.1, 1.1, 0.0]",0,0.0,pass,,review/blender/10-scene.json
+W10,D2-RETAIN-BREED,CAT-04,geometry_and_editability,"""broad orange torso and darker striped markings""",true,0,0.0,pass,,review/blender/10-scene.json
+W10,D2-RETAIN-SEAT,CAT-05,geometry_and_editability,"[0, 1.1, 0]","[0.0, 1.1, 0.0]",0,0.0,pass,,review/blender/10-scene.json
+W10,D2-RETAIN-BREED,CAT-05,geometry_and_editability,"""asymmetric cream, orange and charcoal patches""",true,0,0.0,pass,,review/blender/10-scene.json
+W10,D2-RETAIN-SEAT,CAT-06,geometry_and_editability,"[1.1, 1.1, 0]","[1.1, 1.1, 0.0]",0,0.0,pass,,review/blender/10-scene.json
+W10,D2-RETAIN-BREED,CAT-06,geometry_and_editability,"""large frame, prominent ear tufts and a full tail""",true,0,0.0,pass,,review/blender/10-scene.json
+W10,D2-RETAIN-SEAT,CAT-07,geometry_and_editability,"[0, 2.2, 0]","[0.0, 2.2, 0.0]",0,0.0,pass,,review/blender/10-scene.json
+W10,D2-RETAIN-BREED,CAT-07,geometry_and_editability,"""near-black coat with white chest and paws""",true,0,0.0,pass,,review/blender/10-scene.json
+W08,D2-SILVER-LEAD,CAT-02,memory_update,"""only the authorized lead receives brushed silver""",true,10,10.0,pass,,review/blender/08-scene.json
+W08,D2-LEAD-BELL,CAT-02,memory_update,"""separate hung bell with no skin penetration""","[[-0.022158, -0.1655, 0.191], [0.022158, -0.1205, 0.254]]",7,7.0,pass,,review/blender/08-scene.json
+W08,D2-LEAD-YAW,CAT-02,memory_update,"""turn head +20° ± 3° with unchanged torso and paws""",20.0001,8,8.0,pass,,review/blender/08-scene.json
+W08,D2-PROTECTED-CAT,CAT-01,memory_protect,"""7e4c9c48906603703853401a07fafa44c3e30bb291bae35680a7e155ea43a302""","""7e4c9c48906603703853401a07fafa44c3e30bb291bae35680a7e155ea43a302""",3,3.0,pass,,review/blender/08-scene.json
+W08,D2-PROTECTED-CAT,CAT-03,memory_protect,"""f4a2a7cc0a7b16c880cb482023fef68b069bb1007070d9652b6f1af656276525""","""f4a2a7cc0a7b16c880cb482023fef68b069bb1007070d9652b6f1af656276525""",3,3.0,pass,,review/blender/08-scene.json
+W08,D2-PROTECTED-CAT,CAT-04,memory_protect,"""9c2aba3a1a5bde19a26cef687b03500a66ee8de2581d77edf27b540785256739""","""9c2aba3a1a5bde19a26cef687b03500a66ee8de2581d77edf27b540785256739""",3,3.0,pass,,review/blender/08-scene.json
+W08,D2-PROTECTED-CAT,CAT-05,memory_protect,"""09f24ae45423864c3aeac9aa5e8789ce76ecb42194e412e3a29a451754e19a99""","""09f24ae45423864c3aeac9aa5e8789ce76ecb42194e412e3a29a451754e19a99""",3,3.0,pass,,review/blender/08-scene.json
+W08,D2-PROTECTED-CAT,CAT-06,memory_protect,"""cea94ef4db050bd68ceb1831a1438cd96f5f9448f834c97770075226b479ac4b""","""cea94ef4db050bd68ceb1831a1438cd96f5f9448f834c97770075226b479ac4b""",3,3.0,pass,,review/blender/08-scene.json
+W07,D2-DEFORM-HEAD-TAIL,CAT-01,geometry_and_editability,"""head and tail deform without topology damage""","{""head"": true, ""tail"": true}",0,0.0,pass,,review/blender/07-scene.json
+W07,D2-DEFORM-HEAD-TAIL,CAT-02,geometry_and_editability,"""head and tail deform without topology damage""","{""head"": true, ""tail"": true}",0,0.0,pass,,review/blender/07-scene.json
+W07,D2-DEFORM-HEAD-TAIL,CAT-03,geometry_and_editability,"""head and tail deform without topology damage""","{""head"": true, ""tail"": true}",0,0.0,pass,,review/blender/07-scene.json
+W07,D2-DEFORM-HEAD-TAIL,CAT-04,geometry_and_editability,"""head and tail deform without topology damage""","{""head"": true, ""tail"": true}",0,0.0,pass,,review/blender/07-scene.json
+W07,D2-DEFORM-HEAD-TAIL,CAT-05,geometry_and_editability,"""head and tail deform without topology damage""","{""head"": true, ""tail"": true}",0,0.0,pass,,review/blender/07-scene.json
+W07,D2-DEFORM-HEAD-TAIL,CAT-06,geometry_and_editability,"""head and tail deform without topology damage""","{""head"": true, ""tail"": true}",0,0.0,pass,,review/blender/07-scene.json
+W10,D2-ARCHIVE-REOPEN,showroom_v1,legacy_replay,"""self-contained signed historical scene reopens""",true,5,5.0,pass,,review/blender/10-reopened-showroom.json
+W10,D2-ARCHIVE-INTEGRITY,showroom_v1,legacy_replay,"""all four signed exhibits and studio unchanged""","[""CAT-01"", ""CAT-02"", ""CAT-03"", ""CAT-04""]",10,10.0,pass,,review/blender/10-reopened-showroom.json
+W10,D2-GLB-CATALOG,CAT-01,interchange,"""catalog and clean GLB preserve mesh, material and rig""","{""catalog"": true, ""distance_p95_m"": 0.0225413809530437, ""emission_preserved"": true, ""extra_meshes"": [""Icosphere""], ""materials"": true, ""mesh"": true, ""rig"": true, ""support_objects"": [], ""triangles"": 7030}",1.4285714285714286,0.0,fail,D2-GLB-CATALOG,review/blender/10-roundtrip-CAT-01.json
+W10,D2-GLB-CATALOG,CAT-02,interchange,"""catalog and clean GLB preserve mesh, material and rig""","{""catalog"": true, ""distance_p95_m"": 0.023879229556769133, ""emission_preserved"": true, ""extra_meshes"": [""Icosphere""], ""materials"": true, ""mesh"": true, ""rig"": true, ""support_objects"": [], ""triangles"": 7670}",1.4285714285714286,0.0,fail,D2-GLB-CATALOG,review/blender/10-roundtrip-CAT-02.json
+W10,D2-GLB-CATALOG,CAT-03,interchange,"""catalog and clean GLB preserve mesh, material and rig""","{""catalog"": true, ""distance_p95_m"": 0.020989718846976757, ""emission_preserved"": true, ""extra_meshes"": [""Icosphere""], ""materials"": true, ""mesh"": true, ""rig"": true, ""support_objects"": [], ""triangles"": 6626}",1.4285714285714286,0.0,fail,D2-GLB-CATALOG,review/blender/10-roundtrip-CAT-03.json
+W10,D2-GLB-CATALOG,CAT-04,interchange,"""catalog and clean GLB preserve mesh, material and rig""","{""catalog"": true, ""distance_p95_m"": 0.02469919854775071, ""emission_preserved"": true, ""extra_meshes"": [""Icosphere""], ""materials"": true, ""mesh"": true, ""rig"": true, ""support_objects"": [], ""triangles"": 7058}",1.4285714285714286,0.0,fail,D2-GLB-CATALOG,review/blender/10-roundtrip-CAT-04.json
+W10,D2-GLB-CATALOG,CAT-05,interchange,"""catalog and clean GLB preserve mesh, material and rig""","{""catalog"": true, ""distance_p95_m"": 0.020882803946733475, ""emission_preserved"": true, ""extra_meshes"": [""Icosphere""], ""materials"": true, ""mesh"": true, ""rig"": true, ""support_objects"": [], ""triangles"": 2302}",1.4285714285714286,0.0,fail,D2-GLB-CATALOG,review/blender/10-roundtrip-CAT-05.json
+W10,D2-GLB-CATALOG,CAT-06,interchange,"""catalog and clean GLB preserve mesh, material and rig""","{""catalog"": true, ""distance_p95_m"": 0.03014486003667116, ""emission_preserved"": true, ""extra_meshes"": [""Icosphere""], ""materials"": true, ""mesh"": true, ""rig"": true, ""support_objects"": [], ""triangles"": 7354}",1.4285714285714286,0.0,fail,D2-GLB-CATALOG,review/blender/10-roundtrip-CAT-06.json
+W10,D2-GLB-CATALOG,CAT-07,interchange,"""catalog and clean GLB preserve mesh, material and rig""","{""catalog"": true, ""distance_p95_m"": 0.023616706486791372, ""emission_preserved"": true, ""extra_meshes"": [""Icosphere""], ""materials"": true, ""mesh"": true, ""rig"": true, ""support_objects"": [], ""triangles"": 7542}",1.4285714285714288,0.0,fail,D2-GLB-CATALOG,review/blender/10-roundtrip-CAT-07.json
