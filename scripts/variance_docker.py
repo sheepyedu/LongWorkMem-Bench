@@ -14,7 +14,7 @@ import time
 VALUES = {
     "--user", "--tmpfs", "-e", "--env", "-v", "--volume", "--mount", "-w", "--workdir",
     "--cpus", "--cpuset-cpus", "--memory-swap",
-    "--network", "--memory", "--pids-limit", "--cidfile", "--name", "--platform",
+    "--network", "--network-alias", "--memory", "--pids-limit", "--cidfile", "--name", "--platform",
     "--entrypoint", "--cap-drop", "--security-opt", "--log-driver",
 }
 
@@ -69,12 +69,12 @@ def docker_slot(cache):
             time.sleep(.05)
 
 
-def image_config(docker, image, cache):
+def image_config(docker, image, cache, prefix=()):
     immutable = re.fullmatch(r"sha256:[0-9a-f]{64}", image)
     target = cache / image[7:] if immutable else None
     if target and target.is_file():
         return json.loads(target.read_bytes())
-    config = json.loads(subprocess.check_output([docker, "image", "inspect", "-f", "{{json .Config}}", image]))
+    config = json.loads(subprocess.check_output([docker, *prefix, "image", "inspect", "-f", "{{json .Config}}", image]))
     if target:
         with tempfile.NamedTemporaryFile(mode="w",dir=cache,delete=False) as file:
             json.dump(config,file)
@@ -86,13 +86,19 @@ def main():
     docker = os.environ.get("LWM_DOCKER_CLI") or str(Path(__file__).with_name("docker-board"))
     args = sys.argv[1:]
     cache = Path("/tmp/lwm-batch-docker-" + str(os.getuid()))
+    # S12 carries the managed Unix endpoint into its isolated client shim.
+    # Preserve that endpoint on both image inspection and container creation.
+    prefix = []
+    if (len(args) >= 3 and args[0] == "--host" and args[2] == "run"
+            and re.fullmatch(r"unix:///(?!/)[^?#\x00]+", args[1])):
+        prefix, args = args[:2], args[2:]
     if args[:1] == ["run"]:
         cache.mkdir(mode=0o700, exist_ok=True)
         docker_slot(cache)
     parsed = parse(args[1:], require_pair=True) if args[:1] == ["run"] else None
     if parsed is not None:
         flags, user, entry, image, command = parsed
-        config = image_config(docker, image, cache)
+        config = image_config(docker, image, cache, prefix)
         account = user or config.get("User") or "0:0"
         uid, _, gid = account.partition(":")
         if not uid.isdecimal() or (gid and not gid.isdecimal()):
@@ -103,7 +109,7 @@ def main():
                 "--bounding-set=-all", "--inh-caps=-all", "--ambient-caps=-all",
                 "--no-new-privs", "--reuid", uid, "--regid", gid or uid,
                 "--clear-groups", *entry, *(command or config.get("Cmd") or [])]
-    os.execv(docker, [docker, *args])
+    os.execv(docker, [docker, *prefix, *args])
 
 
 if __name__ == "__main__":

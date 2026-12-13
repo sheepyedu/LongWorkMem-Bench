@@ -1,4 +1,4 @@
-"""DockerBoard command boundaries shared by the G and D runners."""
+"""DockerBoard command boundaries shared by the benchmark runners."""
 import unittest
 from unittest.mock import patch
 
@@ -44,7 +44,49 @@ class DockerBoardOptions(unittest.TestCase):
         image.assert_not_called()
         self.assertEqual(command, ["run", *args])
 
+    def test_s12_local_socket_and_relay_alias(self):
+        host = ["--host", "unix:///var/run/managed.sock"]
+        restrictions = ["--cap-drop", "ALL", "--security-opt", "no-new-privileges"]
+        for prefix, network in [
+            (host, ["--network", "desk"]),
+            ([], ["--network", "desk", "--network-alias", "provider"]),
+        ]:
+            flags = ["--rm", "-i", *network, "--read-only"]
+            payload = ["app-server", "--host", "example"]
+            args = [*prefix, "run", *flags, *restrictions, "--user", "65534:65534", "seat", *payload]
+            with self.subTest(prefix=prefix), patch.object(board.sys, "argv", ["docker", *args]), \
+                    patch.object(board, "docker_slot") as slot, \
+                    patch.object(board.subprocess, "check_output", return_value=b"{}") as inspect, \
+                    patch.object(board.os, "execv") as execute:
+                board.main()
+                slot.assert_called_once()
+                docker, command = execute.call_args.args
+                inspect.assert_called_once_with(
+                    [docker, *prefix, "image", "inspect", "-f", "{{json .Config}}", "seat"])
+                self.assertEqual(command, [
+                    docker, *prefix, "run", *flags, "--user", "0:0", "--entrypoint",
+                    "/usr/bin/setpriv", "seat", "--bounding-set=-all", "--inh-caps=-all",
+                    "--ambient-caps=-all", "--no-new-privs", "--reuid", "65534",
+                    "--regid", "65534", "--clear-groups", *payload,
+                ])
+
+    def test_unsupported_host_or_command_is_forwarded_unchanged(self):
+        restricted = ["run", "--cap-drop=ALL", "--security-opt=no-new-privileges", "seat"]
+        for args in [
+            ["--host", "tcp://example.invalid:2376", *restricted],
+            ["--host", "unix://relative", *restricted],
+            ["--host", "unix:///var/run/managed.sock", "image", "ls"],
+            ["--host", "unix:///var/run/managed.sock", "run", "--cap-drop=ALL", "seat"],
+            ["--host"],
+        ]:
+            with self.subTest(args=args), patch.object(board.sys, "argv", ["docker", *args]), \
+                    patch.object(board, "docker_slot"), patch.object(board, "image_config") as image, \
+                    patch.object(board.os, "execv") as execute:
+                board.main()
+                image.assert_not_called()
+                self.assertEqual(execute.call_args.args[1][1:], args)
+
     def test_incomplete_options(self):
-        for args in (["--env"], ["--user=1"], ["--volume", "/a:/b"]):
+        for args in (["--env"], ["--user=1"], ["--volume", "/a:/b"], ["--network-alias"]):
             with self.subTest(args=args), self.assertRaises(ValueError):
                 board.parse(args)
