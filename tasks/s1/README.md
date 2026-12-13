@@ -4,7 +4,7 @@ Operate a central equipment desk across ten interleaved districts. Each district
 
 At turn 40 the agent submits its own cross-district handover in `note`; turn 41 begins a new session with that full note. The public instance uses 17217/A, ten districts, two smaller districts, level 2 and handover mode. The English presentation uses the same teams, draws, approvals and withdrawals. Registration has a maximum of 30 points and actual deliveries 70. Registration alone cannot fill a shipping order. The isolated Docker engine accepts JSON forms; no model tools are exposed. [English rules and bulletins](english.py) · [Engine](engine.py)
 
-Use Python 3.12, Docker and Claude Code. DeepSeek reads `ARK_API_KEY` from the host. Qwen uses `DEEPSEEK_BASE_URL` and `DEEPSEEK_API_KEY`. Parser version 4 accepts the documented forms, including phase-wrapped registration rows; only malformed submissions are retried.
+Use Python 3.12, Docker and Claude Code. DeepSeek reads `ARK_API_KEY` from the host. Qwen uses `DEEPSEEK_BASE_URL` and `DEEPSEEK_API_KEY`. New Claude sessions record parser version 5. Malformed delivery arrays now enter the same one-retry path as malformed registration forms. Each delivery row must contain four strings or integers. Well-formed but incorrect answers receive no format feedback. Historical parser versions 1–4 keep their original behavior during replay. The English review reconstructs the district names and stock in the recorded language.
 
 ## Run and verify
 

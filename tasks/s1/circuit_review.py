@@ -22,6 +22,7 @@ def review(run):
         meta["level"],
         meta.get("qualifiers", 0),
         version=meta.get("score_version", 1),
+        language=meta.get("language", "zh"),
     )
     stock_receipts = []
     changed = hits = historical = recovered = 0
