@@ -7,15 +7,15 @@ from pathlib import Path
 from tasks.codex_trace import native_usage, recorded_turn
 
 from .records import read_lines
-from .schedule import CONTEXT, PROMPTS, PROTOCOL
+from .schedule import CONTEXT, PROMPTS
+from .scoring import score_version
 from .tools import TOOLS
 
 
 def audit(run):
     trace = run / "trace"
     manifest = json.loads((run / "manifest.json").read_text())
-    if manifest["protocol"] != PROTOCOL:
-        raise ValueError("Unexpected S4 schedule")
+    score_version(manifest)
     (thread,) = read_lines(trace / "threads.jsonl")
     allowed = [t["name"] for t in TOOLS]
     if (

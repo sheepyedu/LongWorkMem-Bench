@@ -17,7 +17,7 @@ from tasks.w1.gateway import MODEL, Gateway
 from .engine import connect
 from .records import read_lines, write
 from .schedule import CONTEXT, PHASES, PROMPTS, PROTOCOL, RULES, SHARED_TURNS
-from .scoring import grade, player_trade
+from .scoring import VERSION, grade, player_trade, score_version
 from .tools import ALLOWED, Table, broker
 
 
@@ -114,6 +114,7 @@ def run_claude_game(dest, key, upstream, image, *, model=MODEL):
     session = str(uuid.uuid4())
     meta = {
         "protocol": PROTOCOL,
+        "scoring_version": VERSION,
         "arm": "single",
         "case": "site21",
         "opponent": "strategic",
@@ -215,13 +216,13 @@ def run_claude_game(dest, key, upstream, image, *, model=MODEL):
 
 def replay(dest, image=None):
     meta = json.loads((dest / "manifest.json").read_text())
+    version = score_version(meta)
     if (
-        meta["protocol"],
         meta["status"],
         meta["arm"],
         meta["case"],
         meta["opponent"],
-    ) != (PROTOCOL, "complete", "single", "site21", "strategic"):
+    ) != ("complete", "single", "site21", "strategic"):
         raise ValueError(
             "Expected a completed S4 40-turn run with the fixed board and seats"
         )
@@ -279,4 +280,4 @@ def replay(dest, image=None):
                 b["phase"]: history[b["before"]["position"] : b["after"]["position"]]
                 for b in blocks
             }
-    return grade(rows, states, events)
+    return grade(rows, states, events, version=version)

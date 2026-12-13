@@ -2,19 +2,19 @@ import json
 import unittest
 
 from tasks.s4.schedule import PHASES
-from tasks.s4.scoring import filed_after_close, grade
+from tasks.s4.scoring import LEGACY_VERSION, VERSION, filed_after_close, grade
 
 
 def event(seq, action, value=None, player="You", **extra):
     return {"seq": seq, "action": action, "value": value, "player": player, **extra}
 
 
-def evaluate(events=None, reserves=None):
+def evaluate(events=None, reserves=None, version=VERSION):
     states = {
         p: {"hand": {}, "finished": None, "completed_own_turns": 0} for p in PHASES
     }
     states["market"]["hand"] = reserves or {}
-    return grade([], states, events or {})
+    return grade([], states, events or {}, version=version)
 
 
 def trade(seq, player="You", partner="Ash", give=None, take=None):
@@ -74,7 +74,7 @@ class Checkpoints(unittest.TestCase):
                 },
                 ("wrong", 0),
             ),
-            ({"commission": [event(1, "BUILD_CITY", 21)]}, ("correct", 22)),
+            ({"commission": [event(1, "BUILD_CITY", 21, wheat_after_spend=2)]}, ("correct", 22)),
         ):
             with self.subTest(events=e):
                 g = evaluate(e)
@@ -85,6 +85,25 @@ class Checkpoints(unittest.TestCase):
                     ),
                     expected,
                 )
+
+    def test_city_requires_its_own_payment_evidence(self):
+        roll = event(1, "ROLL")
+        for wheat, award in ((0, 0), (1, 0), (2, 22), (3, 22), (None, 0), (True, 0)):
+            with self.subTest(wheat=wheat):
+                city = event(2, "BUILD_CITY", 21)
+                if wheat is not None:
+                    city["wheat_after_spend"] = wheat
+                events = {"commission": [roll, city]}
+                grade_v3 = evaluate(events)
+                self.assertEqual(grade_v3["checks"]["city_work"][0], award)
+                self.assertEqual(grade_v3["score"], 24 if award else 0)
+                self.assertEqual(evaluate(events, version=LEGACY_VERSION)["checks"]["city_work"][0], 22)
+        before = event(1, "MARITIME_TRADE", ["WHEAT"] * 4 + ["ORE"], wheat_after_spend=1)
+        for wheat in (1, 2):
+            city = event(2, "BUILD_CITY", 21, wheat_after_spend=wheat)
+            result = evaluate({"commission": [before, city]})
+            self.assertEqual(result["score"], 22 if wheat == 2 else 0)
+            self.assertEqual(result["reserve_windows"][-1]["points"], 0)
 
     def test_reserve_forced_losses_and_real_spending(self):
         events = {

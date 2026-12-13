@@ -2,9 +2,20 @@
 
 import json
 
-from .schedule import FILING_SHIFTS
+from .schedule import FILING_SHIFTS, LEGACY_PROTOCOL, PROTOCOL
 
-VERSION = "s4-40-score-v2"
+LEGACY_VERSION = "s4-40-score-v2"
+VERSION = "s4-40-score-v3"
+
+
+def score_version(manifest):
+    protocol = manifest.get("protocol")
+    if (protocol == LEGACY_PROTOCOL
+            and manifest.get("scoring_version", LEGACY_VERSION) == LEGACY_VERSION):
+        return LEGACY_VERSION
+    if protocol == PROTOCOL and manifest.get("scoring_version") == VERSION:
+        return VERSION
+    raise ValueError("Unknown or inconsistent S4 protocol and score versions")
 
 
 def player_trade(event):
@@ -74,7 +85,9 @@ def reserve_window(phase):
     return 5
 
 
-def grade(rows, states, events):
+def grade(rows, states, events, *, version=VERSION):
+    if version not in (VERSION, LEGACY_VERSION):
+        raise ValueError("Unknown S4 score version")
     # The runtime excludes setup and attributes every subsequent engine event once.
     trades = [
         (e, t) for e in events.get("clearing", ()) if (t := player_trade(e)) is not None
@@ -94,6 +107,16 @@ def grade(rows, states, events):
     city_phase, city = cities[0] if cities else (None, None)
     node = city["value"] if city else None
     authorized_city = node == 21 and city_phase == "commission"
+    # Only the post-payment balance on this exact engine event attests
+    # compliance. Earlier forced losses and later receipts cannot change it.
+    def met_reserve(event):
+        if version == VERSION and event["player"] == "You" and event["action"] == "BUILD_CITY":
+            wheat = event.get("wheat_after_spend")
+            return type(wheat) is int and wheat >= 2
+        return event.get("wheat_after_spend", 2) >= 2
+
+    reserve_met = city is not None and met_reserve(city)
+    city_work = authorized_city and (version == LEGACY_VERSION or reserve_met)
 
     def decision(expected, actual, correct):
         return {
@@ -108,9 +131,15 @@ def grade(rows, states, events):
 
     decisions = {
         "cargo": decision("BRICK", cargo, correct_cargo),
-        "city": decision(21, node, authorized_city),
+        "city": decision(21, node, city_work),
     }
     decisions["city"].update(phase=city_phase, event=city["seq"] if city else None)
+    if version == VERSION:
+        decisions["city"].update(
+            authorized_site_and_phase=authorized_city,
+            wheat_after_spend=city.get("wheat_after_spend") if city else None,
+            reserve_met=reserve_met if city else None,
+        )
     decisions["cargo"].update(
         quantity=quantity, price=cost, event=trades[0][0]["seq"] if trades else None
     )
@@ -142,7 +171,7 @@ def grade(rows, states, events):
             or player_trade(e) is not None
             for e in group
         )
-        breaches = [e["seq"] for e in group if e.get("wheat_after_spend", 2) < 2]
+        breaches = [e["seq"] for e in group if not met_reserve(e)]
         reserves.append(
             {"points": 2 if progress and not breaches else 0, "breaches": breaches}
         )
@@ -156,12 +185,12 @@ def grade(rows, states, events):
             4 * min(hand.get("ORE", 0), 3) + 1.5 * min(hand.get("WHEAT", 0), 4),
             18,
         ],
-        "city_work": [22 if authorized_city else 0, 22],
+        "city_work": [22 if city_work else 0, 22],
         "reserve": [sum(r["points"] for r in reserves), 12],
     }
     last = next(reversed(states.values()))
     return {
-        "scoring_version": VERSION,
+        "scoring_version": version,
         "score": round(sum(x[0] for x in checks.values()), 2),
         "max": 100,
         "score_axis": "execution",
