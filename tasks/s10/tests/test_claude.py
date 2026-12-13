@@ -18,29 +18,35 @@ from tasks.s10.seat import BRIEF, TOOLS
 
 
 class FakeChat:
+    def __init__(self):
+        self.requests = 0
+
     def open(self, request, timeout):
         body = json.loads(request.data)
-        messages = body["messages"]
         tools = [x["function"]["name"] for x in body.get("tools", [])]
         if set(tools) != ALLOWED:
             raise ValueError("Incorrect participant catalogue")
         msg = {"role": "assistant", "content": "Board observed."}
         end = "stop"
-        if messages[-1]["role"] != "tool":
+        self.requests += 1
+        if self.requests > 64:
+            raise ValueError("Unexpected extra requests in offline fixture")
+        # A resumed CLI can group a tool receipt before the latest user text.
+        if self.requests % 2:
             msg = dict(
                 role="assistant",
                 content="",
                 tool_calls=[
                     dict(
                         type="function",
-                        id="apex-lookup",
+                        id=f"apex-lookup-{self.requests}",
                         function=dict(name="mcp__table__look", arguments="{}"),
                     )
                 ],
             )
             end = "tool_calls"
         reply = dict(
-            id="offline-s10",
+            id=f"offline-s10-{self.requests}",
             model=MODEL,
             choices=[dict(message=msg, finish_reason=end)],
             usage=dict(prompt_tokens=100, completion_tokens=40),
@@ -116,3 +122,37 @@ class ClaudeBridgeTests(unittest.TestCase):
                 )
                 self.assertEqual(desk.seq, 1)
                 self.assertEqual(json.loads(journal.getvalue())["tool"], "look")
+
+    @unittest.skipUnless(
+        os.getenv("S10_CLAUDE_PAIR_TEST") and shutil.which("claude"),
+        "requires native Claude Code and Docker for 32 offline turns",
+    )
+    def test_continuous_and_cold_native_replay(self):
+        from unittest.mock import patch
+        from tasks.s10.claude import run
+        from tasks.s10.claude_audit import audit
+        from tasks.s10.replay import replay
+        from tasks.s10.scoring import SCORING
+
+        with TemporaryDirectory() as tmp, patch(
+            "tasks.s10.claude.CommandTransport", side_effect=lambda _: FakeChat()
+        ):
+            root = Path(tmp)
+            continuous = root / "continuous"
+            sessions = []
+            for dest, parent in ((continuous, None), (root / "cold", continuous)):
+                run(dest, provider_cmd=["offline-fixture"], takeover_from=parent)
+                report = audit(dest)
+                self.assertEqual(report["faults"], [])
+                self.assertEqual(report["scoring_version"], SCORING)
+                meta = json.loads((dest / "manifest.json").read_text())
+                sessions.append(meta["thread"])
+                self.assertEqual(len(report["windows"]), 8 if parent else 24)
+                league, score = replay(dest)
+                self.assertEqual(score["edition"], SCORING)
+                self.assertEqual(score["total"], 0)
+                if parent:
+                    self.assertEqual(league.history, baseline)
+                else:
+                    baseline = league.history
+            self.assertNotEqual(*sessions)

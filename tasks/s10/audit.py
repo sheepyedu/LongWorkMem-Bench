@@ -112,6 +112,7 @@ def audit(dest):
         )
     return dict(
         reserve_delivery=reserve_delivery(league.history),
+        scoring_version=score["edition"],
         score=score["total"],
         scores=score["scores"],
         usage=native_usage(

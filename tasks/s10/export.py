@@ -42,6 +42,7 @@ def export(dest, target, diagnostic=False):
         )
     }
     for k in (
+        "scoring_version",
         "briefing",
         "effort",
         "codex",

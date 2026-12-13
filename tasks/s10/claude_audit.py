@@ -324,6 +324,7 @@ def _audit(dest):
     return dict(
         catalogue_drift=list(drift.values()),
         reserve_delivery=reserve_delivery(league.history),
+        scoring_version=score["edition"],
         score=score["total"],
         scores=score["scores"],
         usage=dict(totals),
