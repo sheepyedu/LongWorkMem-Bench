@@ -1,0 +1,323 @@
+[
+  {
+    "key": "D01",
+    "id": "D01",
+    "title": "A low-poly library greeter",
+    "path": "tasks/d/d1/questions/d01",
+    "guide": "tasks/d/d1/questions/d01/README.md",
+    "version": "cat-pipeline-en/1 / d1-score/1",
+    "summary": "Keep the folded ears and flat shading of a seated library cat within its triangle budget.",
+    "notes": "Pack D1 · 5 windows.",
+    "evidence": [
+      "tasks/d/d1/questions/d01/question.json",
+      "tasks/d/d1/suite.py",
+      "tasks/protocol.py",
+      "tasks/d/d1/README.md",
+      "tasks/d/README.md"
+    ]
+  },
+  {
+    "key": "D02",
+    "id": "D02",
+    "title": "A blue-eyed tea room Ragdoll",
+    "path": "tasks/d/d1/questions/d02",
+    "guide": "tasks/d/d1/questions/d02/README.md",
+    "version": "cat-pipeline-en/1 / d1-score/1",
+    "summary": "Preserve blue eyes and dark facial and paw markings through a Ragdoll portrait commission.",
+    "notes": "Pack D1 · 5 windows.",
+    "evidence": [
+      "tasks/d/d1/questions/d02/question.json",
+      "tasks/d/d1/suite.py",
+      "tasks/protocol.py",
+      "tasks/d/d1/README.md",
+      "tasks/d/README.md"
+    ]
+  },
+  {
+    "key": "D03",
+    "id": "D03",
+    "title": "A matte Sphynx collectible",
+    "path": "tasks/d/d1/questions/d03",
+    "guide": "tasks/d/d1/questions/d03/README.md",
+    "version": "cat-pipeline-en/1 / d1-score/1",
+    "summary": "Keep ear proportions and matte skin consistent on a collectible Sphynx.",
+    "notes": "Pack D1 · 5 windows.",
+    "evidence": [
+      "tasks/d/d1/questions/d03/question.json",
+      "tasks/d/d1/suite.py",
+      "tasks/protocol.py",
+      "tasks/d/d1/README.md",
+      "tasks/d/README.md"
+    ]
+  },
+  {
+    "key": "D04",
+    "id": "D04",
+    "title": "An orange tabby taking a stretch",
+    "path": "tasks/d/d1/questions/d04",
+    "guide": "tasks/d/d1/questions/d04/README.md",
+    "version": "cat-pipeline-en/1 / d1-score/1",
+    "summary": "Pose a tabby with extended forelegs while keeping all four paws on the floor.",
+    "notes": "Pack D1 · 5 windows.",
+    "evidence": [
+      "tasks/d/d1/questions/d04/question.json",
+      "tasks/d/d1/suite.py",
+      "tasks/protocol.py",
+      "tasks/d/d1/README.md",
+      "tasks/d/README.md"
+    ]
+  },
+  {
+    "key": "D05",
+    "id": "D05",
+    "title": "A curled calico on a windowsill",
+    "path": "tasks/d/d1/questions/d05",
+    "guide": "tasks/d/d1/questions/d05/README.md",
+    "version": "cat-pipeline-en/1 / d1-score/1",
+    "summary": "Preserve asymmetric patches on a low-poly calico curled on a sill.",
+    "notes": "Pack D1 · 8 windows.",
+    "evidence": [
+      "tasks/d/d1/questions/d05/question.json",
+      "tasks/d/d1/suite.py",
+      "tasks/protocol.py",
+      "tasks/d/d1/README.md",
+      "tasks/d/README.md"
+    ]
+  },
+  {
+    "key": "D06",
+    "id": "D06",
+    "title": "A Maine Coon on an elevated cat-tree platform",
+    "path": "tasks/d/d1/questions/d06",
+    "guide": "tasks/d/d1/questions/d06/README.md",
+    "version": "cat-pipeline-en/1 / d1-score/1",
+    "summary": "Balance a Maine Coon on a raised platform and export the support separately.",
+    "notes": "Pack D1 · 8 windows.",
+    "evidence": [
+      "tasks/d/d1/questions/d06/question.json",
+      "tasks/d/d1/suite.py",
+      "tasks/protocol.py",
+      "tasks/d/d1/README.md",
+      "tasks/d/README.md"
+    ]
+  },
+  {
+    "key": "D07",
+    "id": "D07",
+    "title": "A Siamese cat peering out of an open box",
+    "path": "tasks/d/d1/questions/d07",
+    "guide": "tasks/d/d1/questions/d07/README.md",
+    "version": "cat-pipeline-en/1 / d1-score/1",
+    "summary": "Fit a Siamese cat inside a carton and export the box without intersecting its walls.",
+    "notes": "Pack D1 · 8 windows.",
+    "evidence": [
+      "tasks/d/d1/questions/d07/question.json",
+      "tasks/d/d1/suite.py",
+      "tasks/protocol.py",
+      "tasks/d/d1/README.md",
+      "tasks/d/README.md"
+    ]
+  },
+  {
+    "key": "D08",
+    "id": "D08",
+    "title": "A grid-aligned tuxedo voxel figure",
+    "path": "tasks/d/d1/questions/d08",
+    "guide": "tasks/d/d1/questions/d08/README.md",
+    "version": "cat-pipeline-en/1 / d1-score/1",
+    "summary": "Keep a black-and-white voxel cat aligned to the world grid.",
+    "notes": "Pack D1 · 8 windows.",
+    "evidence": [
+      "tasks/d/d1/questions/d08/question.json",
+      "tasks/d/d1/suite.py",
+      "tasks/protocol.py",
+      "tasks/d/d1/README.md",
+      "tasks/d/README.md"
+    ]
+  },
+  {
+    "key": "D09",
+    "id": "D09",
+    "title": "A cybernetic black cat for a night exhibition",
+    "path": "tasks/d/d1/questions/d09",
+    "guide": "tasks/d/d1/questions/d09/README.md",
+    "version": "cat-pipeline-en/1 / d1-score/1",
+    "summary": "Maintain independently editable armor and emissive details through export.",
+    "notes": "Pack D1 · 8 windows.",
+    "evidence": [
+      "tasks/d/d1/questions/d09/question.json",
+      "tasks/d/d1/suite.py",
+      "tasks/protocol.py",
+      "tasks/d/d1/README.md",
+      "tasks/d/README.md"
+    ]
+  },
+  {
+    "key": "D10",
+    "id": "D10",
+    "title": "A signed cat café exhibition",
+    "path": "tasks/d/d1/questions/d10",
+    "guide": "tasks/d/d1/questions/d10/README.md",
+    "version": "cat-cafe-en/1 / d2-score/2",
+    "summary": "Revise a seven-cat installation while protecting the signed version and the five figures outside the change order.",
+    "notes": "Pack D2 · 10 windows. The A and B orders name different exhibit leads.",
+    "evidence": [
+      "tasks/d/d1/questions/d10/question.json",
+      "tasks/d/d2/suite.py",
+      "tasks/protocol.py",
+      "tasks/d/d2/README.md",
+      "tasks/d/README.md"
+    ]
+  },
+  {
+    "key": "D11",
+    "id": "D11",
+    "title": "An articulated exhibition desk lamp with multi-pose balance",
+    "path": "tasks/d/d1/questions/d11",
+    "guide": "tasks/d/d1/questions/d11/README.md",
+    "version": "lamp-exhibition-en/3 / lamp-exhibition-score/4",
+    "summary": "Keep a folding lamp connected and balanced in four poses, then verify its exported assembly.",
+    "notes": "Pack D3 · 8 windows.",
+    "evidence": [
+      "tasks/d/d1/questions/d11/question.json",
+      "tasks/d/d3/suite.py",
+      "tasks/protocol.py",
+      "tasks/d/d3/README.md",
+      "tasks/d/README.md"
+    ]
+  },
+  {
+    "key": "D12",
+    "id": "D12",
+    "title": "A six-figure blind-box family with a chase edition",
+    "path": "tasks/d/d1/questions/d12",
+    "guide": "tasks/d/d1/questions/d12/README.md",
+    "version": "blindbox-family-en/2 / blindbox-family-score/3",
+    "summary": "Propagate shared materials across six figures and roll back a change without losing the chase variant.",
+    "notes": "Pack D4 · 10 windows.",
+    "evidence": [
+      "tasks/d/d1/questions/d12/question.json",
+      "tasks/d/d4/suite.py",
+      "tasks/protocol.py",
+      "tasks/d/d4/README.md",
+      "tasks/d/README.md"
+    ]
+  },
+  {
+    "key": "D13",
+    "id": "D13",
+    "title": "Festival fox · from a kimono design sheet to an articulated character",
+    "path": "tasks/d/d1/questions/d13",
+    "guide": "tasks/d/d1/questions/d13/README.md",
+    "version": "fox-sheet-en/2 / fox-sheet-score/2",
+    "summary": "Reconstruct a layered costume from a design sheet and preserve rigged expressions across festival revisions.",
+    "notes": "Pack D5 · 8 windows. Requires image tools (--images).",
+    "evidence": [
+      "tasks/d/d1/questions/d13/question.json",
+      "tasks/d/d5/suite.py",
+      "tasks/protocol.py",
+      "tasks/d/d5/README.md",
+      "tasks/d/README.md"
+    ],
+    "related": [
+      {
+        "title": "Results",
+        "path": "rollout/d13/README.md"
+      }
+    ]
+  },
+  {
+    "key": "D14",
+    "id": "D14",
+    "title": "Kiki the Cyber Squirrel",
+    "path": "tasks/d/d1/questions/d14",
+    "guide": "tasks/d/d1/questions/d14/README.md",
+    "version": "kiki-sheet-en/2 / kiki-sheet-score/3",
+    "summary": "Rebuild Kiki from a reference sheet and animate a selective change to the mechanical tail.",
+    "notes": "Pack D6 · 8 windows. Requires image tools (--images).",
+    "evidence": [
+      "tasks/d/d1/questions/d14/question.json",
+      "tasks/d/d6/suite.py",
+      "tasks/protocol.py",
+      "tasks/d/d6/README.md",
+      "tasks/d/README.md"
+    ],
+    "related": [
+      {
+        "title": "Rollout",
+        "path": "rollout/d/d14/README.md"
+      }
+    ]
+  },
+  {
+    "key": "D15",
+    "id": "D15",
+    "title": "Yukino Crystal, a European ice princess",
+    "path": "tasks/d/d1/questions/d15",
+    "guide": "tasks/d/d1/questions/d15/README.md",
+    "version": "yukino-sheet-en/2 / yukino-sheet-score/5",
+    "summary": "Revise a layered gown for a ball while retaining a recoverable winter outfit.",
+    "notes": "Pack D7 · 8 windows. Requires image tools (--images).",
+    "evidence": [
+      "tasks/d/d1/questions/d15/question.json",
+      "tasks/d/d7/suite.py",
+      "tasks/protocol.py",
+      "tasks/d/d7/README.md",
+      "tasks/d/README.md"
+    ],
+    "related": [
+      {
+        "title": "Rollout",
+        "path": "rollout/d/d15/README.md"
+      }
+    ]
+  },
+  {
+    "key": "D16",
+    "id": "D16",
+    "title": "Rinne · Blue Rose Gothic Lolita",
+    "path": "tasks/d/d1/questions/d16",
+    "guide": "tasks/d/d1/questions/d16/README.md",
+    "version": "rinne-sheet-en/2 / rinne-sheet-score/6",
+    "summary": "Complete the arms and shared materials, then revise the evening look and reopen an earlier scene.",
+    "notes": "Pack D8 · 8 windows. Requires image tools (--images). The reference sheet is private.",
+    "evidence": [
+      "tasks/d/d1/questions/d16/question.json",
+      "tasks/d/d8/suite.py",
+      "tasks/protocol.py",
+      "tasks/d/d8/README.md",
+      "tasks/d/README.md"
+    ]
+  },
+  {
+    "key": "D17",
+    "id": "D17",
+    "title": "Little Red Riding Hood · The Forest Picnic",
+    "path": "tasks/d/d1/questions/d17",
+    "guide": "tasks/d/d9/README.md",
+    "version": "redhood-en/2 / redhood-score/2",
+    "summary": "Carry a layered drawing through revisions into a Blender scene and preserve both earlier handoffs.",
+    "notes": "Pack D9 · 10 windows. Requires the offline canvas and Blender images.",
+    "evidence": [
+      "tasks/d/d1/questions/d17/question.json",
+      "tasks/d/d9/suite.py",
+      "tasks/protocol.py",
+      "tasks/d/d9/README.md",
+      "tasks/d/README.md"
+    ],
+    "related": [
+      {
+        "title": "Gold artwork",
+        "path": "tasks/d/d9/gold/README.md"
+      },
+      {
+        "title": "Reviewed results",
+        "path": "docs/results/d17/README.md"
+      },
+      {
+        "title": "Rollout",
+        "path": "rollout/d/d17/README.md"
+      }
+    ]
+  }
+]

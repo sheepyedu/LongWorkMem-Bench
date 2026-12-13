@@ -1,0 +1,108 @@
+[
+  {
+    "key": "G1",
+    "id": "G1",
+    "title": "Greenhouse Defense",
+    "path": "tasks/g/g1",
+    "guide": "tasks/g/g1/README.md",
+    "version": "pvz-greenhouse-en/2 / g1-score/2",
+    "summary": "Develop a browser tower defense game across ten releases and preserve compatibility with earlier saves.",
+    "notes": "Use --case campaign for the long session. Short cases cover individual features and repairs.",
+    "evidence": [
+      "tasks/g/g1/README.md",
+      "tasks/g/g1/suite.py",
+      "tasks/protocol.py",
+      "tasks/g/README.md"
+    ]
+  },
+  {
+    "key": "G2",
+    "id": "G2",
+    "title": "RuleShift",
+    "path": "tasks/g/g2",
+    "guide": "tasks/g/g2/README.md",
+    "version": "ruleshift-native-en/2 / ruleshift-native-score/3",
+    "summary": "Build a word-based puzzle engine and maintain Classic keyboard replay alongside new Season rules.",
+    "notes": "One ten-window instance. Scores 1 and 2 are archived.",
+    "evidence": [
+      "tasks/g/g2/README.md",
+      "tasks/g/g2/suite.py",
+      "tasks/protocol.py",
+      "tasks/g/README.md"
+    ]
+  },
+  {
+    "key": "G3",
+    "id": "G3",
+    "title": "ThunderWing",
+    "path": "tasks/g/g3",
+    "guide": "tasks/g/g3/README.md",
+    "version": "thunderwing-en/3 / thunderwing-score/3",
+    "summary": "Ship a fleet game in fifty playable increments while preserving replay and simulation throughput.",
+    "notes": "Ten chapters share one native session and working directory.",
+    "evidence": [
+      "tasks/g/g3/README.md",
+      "tasks/g/g3/suite.py",
+      "tasks/protocol.py",
+      "tasks/g/README.md"
+    ],
+    "related": [
+      {
+        "title": "Gold",
+        "path": "tasks/g/g3/gold/README.md"
+      },
+      {
+        "title": "Native runs",
+        "path": "rollout/g/g3/README.md"
+      }
+    ]
+  },
+  {
+    "key": "G4",
+    "id": "G4",
+    "title": "RedChrono",
+    "path": "tasks/g/g4",
+    "guide": "tasks/g/g4/README.md",
+    "version": "g4-redchrono-en/2 / g4-redchrono-score/2",
+    "summary": "Maintain a real-time strategy game with a 30 Hz engine and three generations of input replay.",
+    "notes": "Eighteen windows. Keep the first edition for historical replay.",
+    "evidence": [
+      "tasks/g/g4/README.md",
+      "tasks/g/g4/suite.py",
+      "tasks/protocol.py",
+      "tasks/g/README.md"
+    ],
+    "related": [
+      {
+        "title": "Scores and traces",
+        "path": "rollout/g/g4/README.md"
+      }
+    ]
+  },
+  {
+    "key": "G5",
+    "id": "G5",
+    "title": "CinderCrypt",
+    "path": "tasks/g/g5",
+    "guide": "tasks/g/g5/README.md",
+    "version": "cindercrypt-en/2 / cindercrypt-score/8",
+    "summary": "Build a Rust action RPG through eighteen orders, preserving legacy saves, campaign progress and input replays.",
+    "notes": "CPU-only. Historical score reviews retain their recorded editions.",
+    "evidence": [
+      "tasks/g/g5/README.md",
+      "tasks/g/g5/suite.py",
+      "tasks/protocol.py",
+      "tasks/g/README.md"
+    ],
+    "related": [
+      {
+        "title": "Gold",
+        "path": "tasks/g/g5/gold/README.md"
+      },
+      {
+        "title": "Scores and traces",
+        "path": "rollout/g/g5/README.md"
+      }
+    ]
+  }
+]
