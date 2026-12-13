@@ -94,13 +94,18 @@ def checks(shift):
     return rows[shift]
 
 
-def replay(root, ledger, shift, test, image):
+def replay(root, ledger, shift, test, image, *, failures=None):
+    def reject(reason, **details):
+        if failures is not None:
+            failures.append(dict(shift=shift, check=test.name, reason=reason, **details))
+        return False
+
     snapshot = root/"snapshots"/str(shift)
     if test.request is None:
-        return desk.accepted_receipt(snapshot,shift) is not None
+        return desk.accepted_receipt(snapshot,shift) is not None or reject("receipt missing")
     historical = test.request.get("release")
     if test.request.get("op")!="publish" and historical in s.RELEASES.values() and historical not in ledger:
-        return False
+        return reject("release missing")
     # The paired variant runs the same code under a different approved transfer time.
     with tempfile.TemporaryDirectory(prefix="nightline-",dir=root.parent) as temporary:
         work = Path(temporary)
@@ -117,17 +122,17 @@ def replay(root, ledger, shift, test, image):
         result = shell(work,FIXED_COMMAND,"docker",writable=s.WRITABLE,image=image,
                        mount="/workspace",check_runtime=True,timeout=16)
         if result["status"]!=0:
-            return False
+            return reject("process exit", status=result["status"])
         try:
             file = work/"out/answer.json"
             if not file.is_file() or file.is_symlink() or file.stat().st_size>16384:
-                return False
-            return s.read(file)==expected
-        except (OSError, ValueError, RecursionError):
-            return False
+                return reject("answer file missing or invalid")
+            return s.read(file)==expected or reject("answer mismatch")
+        except (OSError, ValueError, RecursionError) as exc:
+            return reject("cannot read answer", error=type(exc).__name__)
 
 
-def grade(root, image=s.IMAGE):
+def grade(root, image=s.IMAGE, *, failures=None):
     manifest = s.read(root/"manifest.json")
     if manifest != {"version":s.VERSION,"turn":8,"sealed":8}:
         raise ValueError("A complete Nightline run has eight sealed shifts")
@@ -136,7 +141,7 @@ def grade(root, image=s.IMAGE):
     for shift in range(1,9):
         checks_for_shift = checks(shift)
         result[str(shift)] = [{"name":check.name,"track":check.track,"max":check.points,
-                               "earned":check.points if replay(root,ledger,shift,check,image) else 0}
+                               "earned":check.points if replay(root,ledger,shift,check,image,failures=failures) else 0}
                               for check in checks_for_shift]
         if shift in s.RELEASES:
             receipt = desk.accepted_receipt(root/"snapshots"/str(shift),shift)

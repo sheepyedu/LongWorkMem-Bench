@@ -57,3 +57,14 @@ class NightlineTests(unittest.TestCase):
             for row in checks:
                 tracks[row.track] += row.points
         self.assertEqual(tracks,{"new":46,"continued":42,"regression":12})
+
+
+class ControlDiagnostics(unittest.TestCase):
+    def test_missing_release_is_diagnostic_only(self):
+        test = grade.Check("past release", 1, "continued",
+                           grade.journey(release=next(iter(s.RELEASES.values()))))
+        failures = []
+        with TemporaryDirectory() as directory:
+            for records in (failures, None):
+                self.assertFalse(grade.replay(Path(directory), {}, 2, test, s.IMAGE, failures=records))
+        self.assertEqual(failures, [{"shift": 2, "check": "past release", "reason": "release missing"}])

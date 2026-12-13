@@ -13,7 +13,7 @@ import time
 
 from PIL import Image
 from Xlib import X, XK, display
-from Xlib.error import DisplayConnectionError
+from Xlib.error import BadDrawable, BadWindow, DisplayConnectionError
 from Xlib.ext import xtest
 
 
@@ -48,9 +48,15 @@ class Display:
 
     def window(self):
         for window in reversed(self.root.query_tree().children):
-            size = window.get_geometry()
-            if size.width >= 160 and size.height >= 160 and window.get_attributes().map_state == X.IsViewable:
-                return window
+            # QueryTree is a snapshot. A temporary SDL window may be destroyed
+            # before its geometry or visibility is read. Inspect the next child
+            # without replaying the input or relaxing the action deadline.
+            try:
+                size = window.get_geometry()
+                if size.width >= 160 and size.height >= 160 and window.get_attributes().map_state == X.IsViewable:
+                    return window
+            except (BadDrawable, BadWindow):
+                continue
         raise RuntimeError("Native application has no mapped window")
 
     def focus(self):
