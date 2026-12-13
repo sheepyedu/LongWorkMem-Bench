@@ -92,6 +92,7 @@ class Rail:
         self.trains = {}
         self.queues = {}
         self.time = 0
+        self.legacy_access = False
         self.block_free = {}
         self.junction_free = {}
         self.timetable_last = {}
@@ -220,9 +221,43 @@ class Rail:
                 self.physical[a].append((b, t))
                 self.physical[b].append((a, t))
 
+    def _staffed_stops(self, trains):
+        """Find the live parts of each service after its empty yard moves."""
+        reached = defaultdict(set)
+        for name, service in self.desired.items():
+            # Never unload a real passenger or advance the actual train during a draft.
+            train = replace(trains.get(name, Train()), load=[])
+            train.location = train.moving_to or train.location
+            self._adopt(name, train, service)
+            start = train.location
+            target = train.target_terminal
+            if target and target != start and self._road_to(start, (target,)):
+                start = target
+            elif start not in service.path:
+                route = self._road_to(start, service.path)
+                if not route:
+                    continue
+                start = route[-1]
+            seen = reached[service.key]
+            pending = [start]
+            while pending:
+                current = pending.pop()
+                if current in seen:
+                    continue
+                seen.add(current)
+                for direction in (1, -1):
+                    neighbor = self._step_sign(service, current, direction)
+                    if neighbor is not None:
+                        pending.append(neighbor)
+        return reached
+
     def preview_access(self, network, active, week, phase, origins):
         preview = Rail(self.scenario)
         preview._prep(network, active, week, phase)
+        if not self.legacy_access:
+            staffed = preview._staffed_stops(self.trains)
+            for dest, legs in preview.graph.items():
+                preview.graph[dest] = [leg for leg in legs if leg[0] in staffed[leg[2][0]]]
         destinations = {origin: [] for origin in origins}
         for stop in sorted(active):
             routes = preview._routes_to(stop)
