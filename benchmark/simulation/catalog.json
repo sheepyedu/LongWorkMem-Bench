@@ -1,0 +1,349 @@
+[
+  {
+    "key": "S1",
+    "id": "S1",
+    "title": "Regional equipment league",
+    "path": "tasks/s1",
+    "guide": "tasks/s1/README.md",
+    "version": "Score 3 · parser 5",
+    "summary": "Schedule shared equipment across ten districts and hand over unfinished deliveries.",
+    "notes": "Use the English 17217/A ledger for handover controls.",
+    "evidence": [
+      "tasks/s1/README.md"
+    ],
+    "related": [
+      {
+        "title": "Rollout",
+        "path": "rollout/s1/README.md"
+      }
+    ]
+  },
+  {
+    "key": "S2",
+    "id": "S2",
+    "title": "Fab Yield Lab",
+    "path": "tasks/s2",
+    "guide": "tasks/s2/README.md",
+    "version": "fab-yield-en/2 · settlement 2",
+    "summary": "Operate a wafer fab for 80 windows while tracking sensor evidence, rework and yield.",
+    "notes": "Rebuild calibration and admission for edition 2.",
+    "evidence": [
+      "tasks/s2/README.md",
+      "tasks/s2/scenario.py",
+      "tasks/s2/engine.py"
+    ],
+    "related": [
+      {
+        "title": "Audited native trials",
+        "path": "rollout/s2/README.md"
+      }
+    ]
+  },
+  {
+    "key": "S3",
+    "id": "S3",
+    "title": "Iron Bastion",
+    "path": "tasks/s3",
+    "guide": "tasks/s3/README.md",
+    "version": "iron-bastion-en/3.1 · iron-bastion-score/3",
+    "summary": "Maintain industrial defenses and supply coverage through 25 waves.",
+    "notes": "Survey variants are experimental controls and cannot enter formal admission.",
+    "evidence": [
+      "tasks/s3/README.md",
+      "tasks/s3/rules.py"
+    ],
+    "related": [
+      {
+        "title": "Native trajectories and calibration",
+        "path": "rollout/s3/README.md"
+      }
+    ]
+  },
+  {
+    "key": "S4",
+    "id": "S4",
+    "title": "Single-board capital project",
+    "path": "tasks/s4",
+    "guide": "tasks/s4/README.md",
+    "version": "catan-early-v2-40 · s4-40-score-v3",
+    "summary": "Meet dated stock, commodity and city construction requirements over 40 turns.",
+    "notes": "The city must satisfy the reserve rule at commissioning.",
+    "evidence": [
+      "tasks/s4/README.md"
+    ],
+    "related": [
+      {
+        "title": "Rollout",
+        "path": "rollout/s4/README.md"
+      }
+    ]
+  },
+  {
+    "key": "S5",
+    "id": "S5",
+    "title": "Guandan partnership league",
+    "path": "tasks/s5",
+    "guide": "tasks/s5/README.md",
+    "version": "Engine 2 · input 3 · s5-finishes-v1",
+    "summary": "Play 24 deals and complete 14 reviews over an eight-match partnership league.",
+    "notes": "Replay selects the recorded card input semantics.",
+    "evidence": [
+      "tasks/s5/README.md",
+      "tasks/s5/run.py",
+      "tasks/s5/score.py"
+    ],
+    "related": [
+      {
+        "title": "Rollout",
+        "path": "rollout/s5/README.md"
+      }
+    ]
+  },
+  {
+    "key": "S6",
+    "id": "S6",
+    "title": "Joker Club Cup",
+    "path": "tasks/s6",
+    "guide": "tasks/s6/README.md",
+    "version": "s6-century100-v1 · input 8",
+    "summary": "Manage card leases, rules and a persistent deck across 100 windows.",
+    "notes": "Older festival formats use their recorded manifests.",
+    "evidence": [
+      "tasks/s6/README.md",
+      "tasks/s6/input_contract.py",
+      "tasks/s6/score.py"
+    ],
+    "related": [
+      {
+        "title": "Rollout",
+        "path": "rollout/s6/README.md"
+      }
+    ]
+  },
+  {
+    "key": "S7",
+    "id": "S7",
+    "title": "Martinaise district inquiry",
+    "path": "tasks/s7",
+    "guide": "tasks/s7/README.md",
+    "version": "martinaise-district-inquiry-3",
+    "summary": "Investigate linked statements across six intakes and file supported findings.",
+    "notes": "Expression review is optional and leaves official v3 grades frozen.",
+    "evidence": [
+      "tasks/s7/README.md"
+    ],
+    "related": [
+      {
+        "title": "Rollout",
+        "path": "rollout/s7/README.md"
+      }
+    ]
+  },
+  {
+    "key": "S8",
+    "id": "S8",
+    "title": "Tidal Atlas",
+    "path": "tasks/s8",
+    "guide": "tasks/s8/README.md",
+    "version": "s8-service-folios-80-v8",
+    "summary": "Manage survey, chartering and cold-chain custody over 80 watches in eight districts.",
+    "notes": "Use the v8 service manual and matching image.",
+    "evidence": [
+      "tasks/s8/README.md",
+      "tasks/s8/orders.py"
+    ],
+    "related": [
+      {
+        "title": "v8 offline rescoring",
+        "path": "docs/results/s8-fulfillment/README.md"
+      },
+      {
+        "title": "Rollout",
+        "path": "rollout/s8/README.md"
+      }
+    ]
+  },
+  {
+    "key": "S9",
+    "id": "S9",
+    "title": "Dark Front",
+    "path": "tasks/s9",
+    "guide": "tasks/s9/README.md",
+    "version": "dark-front-board-en/2 · score v3",
+    "summary": "Manage competing production and board actions across 24 decision windows.",
+    "notes": "The v4 action-equivalence report is diagnostic. Official v3 scores stand.",
+    "evidence": [
+      "tasks/s9/README.md",
+      "tasks/s9/__init__.py"
+    ],
+    "related": [
+      {
+        "title": "Final archive",
+        "path": "rollout/s9/README.md"
+      }
+    ]
+  },
+  {
+    "key": "S10",
+    "id": "S10",
+    "title": "Apex Draft",
+    "path": "tasks/s10",
+    "guide": "tasks/s10/README.md",
+    "version": "Engine 3.2 · s10-apexdraft-score-v4",
+    "summary": "Captain an eight-seat shared-pool tournament across three games.",
+    "notes": "Older manifests without a scoring version replay under v3.",
+    "evidence": [
+      "tasks/s10/README.md"
+    ],
+    "related": [
+      {
+        "title": "3.2 calibration",
+        "path": "rollout/s10/README.md"
+      }
+    ]
+  },
+  {
+    "key": "S11",
+    "id": "S11",
+    "title": "Seventh Dawn — Vested Liens",
+    "path": "tasks/s11",
+    "guide": "tasks/s11/README.md",
+    "version": "Edition 6 · interface 2",
+    "summary": "Reconstruct title, custody and remedy decisions from dated deeds and protests.",
+    "notes": "The archived formal trajectory uses edition 5.",
+    "evidence": [
+      "tasks/s11/README.md"
+    ],
+    "related": [
+      {
+        "title": "Archived task and rollout",
+        "path": "rollout/s11/README.md"
+      }
+    ]
+  },
+  {
+    "key": "S12",
+    "id": "S12",
+    "title": "The Nameless Law",
+    "path": "tasks/s12",
+    "guide": "tasks/s12/README.md",
+    "version": "Edition 5",
+    "summary": "Infer changing rules and serve three parliaments over 24 sittings.",
+    "notes": "Archived validation for v4 does not certify v5.",
+    "evidence": [
+      "tasks/s12/README.md"
+    ],
+    "related": [
+      {
+        "title": "Calibration and trial evidence",
+        "path": "docs/results/s12/README.md"
+      },
+      {
+        "title": "Rollout",
+        "path": "rollout/s12/README.md"
+      }
+    ]
+  },
+  {
+    "key": "S13",
+    "id": "S13",
+    "title": "Alpha Desk",
+    "path": "tasks/s13",
+    "guide": "tasks/s13/README.md",
+    "version": "s13-quarterly-v1.1",
+    "summary": "Manage a long/short equity portfolio over 90 decisions using dated disclosures.",
+    "notes": "Use quarterly-score.json for the official annual-plus-quarterly result.",
+    "evidence": [
+      "tasks/s13/README.md",
+      "tasks/s13/native_run.py"
+    ],
+    "related": [
+      {
+        "title": "Scoring and data verification",
+        "path": "docs/results/s13/README.md"
+      },
+      {
+        "title": "Rollout",
+        "path": "rollout/s13/README.md"
+      }
+    ]
+  },
+  {
+    "key": "S14",
+    "id": "S14",
+    "title": "Pit Wall",
+    "path": "tasks/s14",
+    "guide": "tasks/s14/README.md",
+    "version": "pitwall-arm-b/1.5 · engineering brief 2.3",
+    "summary": "Manage both cars through 20 Grands Prix and 100 sealed windows.",
+    "notes": "Use the fixed English seed 17217 and host replay.",
+    "evidence": [
+      "tasks/s14/README.md"
+    ],
+    "related": [
+      {
+        "title": "Calibration and native trials",
+        "path": "rollout/s14/README.md"
+      }
+    ]
+  },
+  {
+    "key": "S15",
+    "id": "S15",
+    "title": "Grid Dispatch",
+    "path": "tasks/s15",
+    "guide": "tasks/s15/README.md",
+    "version": "Pressure edition · s15-grid-score-v4",
+    "summary": "Dispatch the Meridian-16 grid over 60 decisions covering 8,760 simulated hours.",
+    "notes": "The original design document describes an earlier scorer.",
+    "evidence": [
+      "tasks/s15/README.md",
+      "tasks/s15/grid_dispatch/score.py",
+      "tasks/s15/design/pressure-edition.md"
+    ],
+    "related": [
+      {
+        "title": "Rollout",
+        "path": "rollout/s15/README.md"
+      }
+    ]
+  },
+  {
+    "key": "S16",
+    "id": "S16",
+    "title": "Silent Meridian",
+    "path": "tasks/s16",
+    "guide": "tasks/s16/README.md",
+    "version": "silent-meridian-en/1.2",
+    "summary": "Escort two relief ships through six operations and maintain dated service obligations.",
+    "notes": "The fixed English Arm-B instance uses seed 17217.",
+    "evidence": [
+      "tasks/s16/README.md"
+    ],
+    "related": [
+      {
+        "title": "Rollouts and review",
+        "path": "rollout/s16/README.md"
+      }
+    ]
+  },
+  {
+    "key": "S17",
+    "id": "S17",
+    "title": "MetroFlow",
+    "path": "tasks/s17",
+    "guide": "tasks/s17/README.md",
+    "version": "metroflow-en/1.1 · metroflow-score/1.2",
+    "summary": "Expand a rail network over 80 decisions while tracking service obligations.",
+    "notes": "New journals record metroflow-tools/1.3.",
+    "evidence": [
+      "tasks/s17/README.md"
+    ],
+    "related": [
+      {
+        "title": "Calibration and native trials",
+        "path": "rollout/s17/README.md"
+      }
+    ]
+  }
+]

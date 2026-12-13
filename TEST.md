@@ -1,5 +1,9 @@
 # Test guide
 
+## Check task selection
+
+Use a full checkout with directory links enabled. Run `python -m scripts.task_catalog --check` and `python -m unittest tests.test_task_catalog` from the repository root. These checks validate [category guides](benchmark/), task coverage and source paths offline. Use the selected release guide for its own controls and runtime requirements.
+
 ## G1, G2, D1 and D2
 
 On PAI DockerBoard, check option parsing with `python -m unittest tests.test_variance_docker`.

@@ -1,0 +1,350 @@
+[
+  {
+    "key": "C1",
+    "id": "C1",
+    "title": "Ticket-hour settlement and guarantee clearing",
+    "path": "tasks/c1",
+    "guide": "tasks/c1/README.md",
+    "version": "Level 3, 17217/A",
+    "summary": "Reconcile corrections, lot allocations and guarantees across seven handovers.",
+    "notes": "Shifts 5 and 7 start fresh sessions with the saved workspace and notes.",
+    "evidence": [
+      "tasks/c1/README.md",
+      "tasks/c1/settlement_grade.py"
+    ],
+    "related": [
+      {
+        "title": "Rollout",
+        "path": "rollout/c1/README.md"
+      }
+    ]
+  },
+  {
+    "key": "C2",
+    "id": "C2",
+    "title": "Customer identity migration and delivery recovery",
+    "path": "tasks/c2",
+    "guide": "tasks/c2/README.md",
+    "version": "public-en-v1 · calendar-cohorts-v2/final-1",
+    "summary": "Maintain a calendar portal through ten shifts of migrations, withdrawals and delivery recovery.",
+    "notes": "Replay uses the English 17217/A instance.",
+    "evidence": [
+      "tasks/c2/README.md"
+    ],
+    "related": [
+      {
+        "title": "Rollout",
+        "path": "rollout/c2/README.md"
+      }
+    ]
+  },
+  {
+    "key": "C3",
+    "id": "C3",
+    "title": "Wind forecast operations desk",
+    "path": "tasks/c3",
+    "guide": "tasks/c3/README.md",
+    "version": "English 3.1.1",
+    "summary": "Upgrade a forecasting service while preserving clients and recovering two accepted releases.",
+    "notes": "The compact route has a scoped withdrawal.",
+    "evidence": [
+      "tasks/c3/README.md"
+    ],
+    "related": [
+      {
+        "title": "Rollout",
+        "path": "rollout/c3/README.md"
+      }
+    ]
+  },
+  {
+    "key": "C4",
+    "id": "C4",
+    "title": "Crossport",
+    "path": "tasks/c4",
+    "guide": "tasks/c4/README.md",
+    "version": "5.5",
+    "summary": "Maintain a browser dispatcher across nine releases for two port accounts.",
+    "notes": "Both accounts receive the same inputs but retain separate histories.",
+    "evidence": [
+      "tasks/c4/README.md"
+    ],
+    "related": [
+      {
+        "title": "Run the blind commissioning desk",
+        "path": "tasks/c4/v55/README.md"
+      },
+      {
+        "title": "Rollouts and scoring audit",
+        "path": "rollout/c4/README.md"
+      }
+    ]
+  },
+  {
+    "key": "C5",
+    "id": "C5",
+    "title": "Nightline timetable release desk",
+    "path": "tasks/c5",
+    "guide": "tasks/c5/README.md",
+    "version": "Eight-shift English desk",
+    "summary": "Add overnight departures, transfers and accessible routing to an existing transit service.",
+    "notes": "Preserve the daytime client and historical publications.",
+    "evidence": [
+      "tasks/c5/README.md",
+      "tasks/c5/public/HANDBOOK.md"
+    ]
+  },
+  {
+    "key": "C6",
+    "id": "C6",
+    "title": "HarborStore",
+    "path": "tasks/c6",
+    "guide": "tasks/c6/README.md",
+    "version": "English 2.2 · harbor-probes/3",
+    "summary": "Maintain an embedded Rust store through ten deadlines and recover earlier client data.",
+    "notes": "Calibrate on the grading daemon with the recorded probe edition.",
+    "evidence": [
+      "tasks/c6/README.md",
+      "tasks/c6/SCORING.md"
+    ],
+    "related": [
+      {
+        "title": "Linux results",
+        "path": "rollout/c6/linux-terra/README.md"
+      }
+    ]
+  },
+  {
+    "key": "C7",
+    "id": "C7",
+    "title": "RankLab",
+    "path": "tasks/c7",
+    "guide": "tasks/c7/README.md",
+    "version": "Five-release native CPU desk",
+    "summary": "Optimize rank filters and reconstruct historical camera profiles from signed decisions.",
+    "notes": "Prepare and validate controls on the native Linux CPU host.",
+    "evidence": [
+      "tasks/c7/README.md",
+      "tasks/c7/native_cpu.py"
+    ],
+    "related": [
+      {
+        "title": "Rollout",
+        "path": "rollout/c7/README.md"
+      }
+    ]
+  },
+  {
+    "key": "C8",
+    "id": "C8",
+    "title": "SectorTwin",
+    "path": "tasks/c8",
+    "guide": "tasks/c8/README.md",
+    "version": "sectortwin-en/3.0",
+    "summary": "Commission energy districts over six shifts using readings and limited experiments.",
+    "notes": "Report sectortwin-score/5 and sectortwin-field/2 separately.",
+    "evidence": [
+      "tasks/c8/README.md",
+      "tasks/c8/SCORING.md"
+    ],
+    "related": [
+      {
+        "title": "Rollout",
+        "path": "rollout/c8/README.md"
+      }
+    ]
+  },
+  {
+    "key": "C9",
+    "id": "C9",
+    "title": "ArchCourt",
+    "path": "tasks/c9",
+    "guide": "tasks/c9/README.md",
+    "version": "1.1",
+    "summary": "Update an offline clearing system while preserving signed operational decisions across five releases.",
+    "notes": "Use the frozen release kit and the matching runtime.",
+    "evidence": [
+      "tasks/c9/README.md"
+    ],
+    "related": [
+      {
+        "title": "Audited trials",
+        "path": "rollout/c9/README.md"
+      }
+    ]
+  },
+  {
+    "key": "C10",
+    "id": "C10",
+    "title": "ChaosColleagues",
+    "path": "tasks/c10/train",
+    "guide": "tasks/c10/train/README.md",
+    "version": "Commercial integration train 3.2",
+    "summary": "Integrate 1,060 incoming changes over five handovers while preserving contracts and settlement behavior.",
+    "notes": "The parent directory also documents the earlier v2 engineering task.",
+    "evidence": [
+      "tasks/c10/train/README.md",
+      "tasks/c10/README.md"
+    ],
+    "related": [
+      {
+        "title": "Final v3.2 task and validation",
+        "path": "tasks/c10/train/FINAL-NOTES.md"
+      },
+      {
+        "title": "Rollout",
+        "path": "rollout/c10/README.md"
+      }
+    ]
+  },
+  {
+    "key": "C11-metasolver",
+    "id": "C11",
+    "title": "MetaSolver",
+    "path": "tasks/c11",
+    "guide": "tasks/c11/README.md",
+    "version": "Original workshop",
+    "summary": "Maintain a CPU scheduling solver across five Earth-observation service periods.",
+    "notes": "Keep the original protocol separate from OrbitCraft.",
+    "evidence": [
+      "tasks/c11/README.md"
+    ]
+  },
+  {
+    "key": "C11-orbitcraft",
+    "id": "C11",
+    "title": "OrbitCraft",
+    "path": "tasks/c11/orbitcraft",
+    "guide": "tasks/c11/orbitcraft/README.md",
+    "version": "2.2",
+    "summary": "Maintain a four-shell, 240-vehicle observation planner through five customer orders.",
+    "notes": "Use the OrbitCraft package and its own trajectories.",
+    "evidence": [
+      "tasks/c11/orbitcraft/README.md",
+      "tasks/c11/README.md",
+      "rollout/c11/orbitcraft/README.md"
+    ],
+    "related": [
+      {
+        "title": "Terra and DeepSeek trajectories and scoring audits",
+        "path": "rollout/c11/orbitcraft/README.md"
+      }
+    ]
+  },
+  {
+    "key": "C12",
+    "id": "C12",
+    "title": "SymCore-to-C",
+    "path": "tasks/c12",
+    "guide": "tasks/c12/README.md",
+    "version": "symcore-en/2.2 · symcore-score/3.4",
+    "summary": "Migrate a fixed symbolic mathematics workload to C across five releases.",
+    "notes": "Archived evaluations retain their material and scorer revisions.",
+    "evidence": [
+      "tasks/c12/README.md"
+    ],
+    "related": [
+      {
+        "title": "Final audit and trajectories",
+        "path": "rollout/c12/final/README.md"
+      }
+    ]
+  },
+  {
+    "key": "C13",
+    "id": "C13",
+    "title": "SQLGlot-to-C",
+    "path": "tasks/c13",
+    "guide": "tasks/c13/README.md",
+    "version": "Materials 1.3 · scoring 2.6",
+    "summary": "Port a fixed SQLGlot frontend, optimizer and executor to C11 or C++20 over five releases.",
+    "notes": "The source baseline is SQLGlot 25.34.1.",
+    "evidence": [
+      "tasks/c13/README.md"
+    ],
+    "related": [
+      {
+        "title": "Native sessions and clean replays",
+        "path": "rollout/c13/README.md"
+      }
+    ]
+  },
+  {
+    "key": "C14",
+    "id": "C14",
+    "title": "SiliconECO",
+    "path": "tasks/c14",
+    "guide": "tasks/c14/README.md",
+    "version": "siliconeco/1.3",
+    "summary": "Integrate a dual-hart controller and revise the Sky130 design against frozen signoff records.",
+    "notes": "The archived native trajectories use edition 1.1.",
+    "evidence": [
+      "tasks/c14/README.md",
+      "tasks/c14/HANDOFF.md"
+    ],
+    "related": [
+      {
+        "title": "Final case, native trajectories and replay",
+        "path": "rollout/c14/README.md"
+      }
+    ]
+  },
+  {
+    "key": "C15",
+    "id": "C15",
+    "title": "ThermalTwin",
+    "path": "tasks/c15",
+    "guide": "tasks/c15/README.md",
+    "version": "Six releases · final rescore 1.2",
+    "summary": "Calibrate a liquid-cooled battery module and account for measurement and ageing changes.",
+    "notes": "The former C16 design is published under C15.",
+    "evidence": [
+      "tasks/c15/README.md",
+      "rollout/c15/README.md"
+    ],
+    "related": [
+      {
+        "title": "Native trials and scoring audit",
+        "path": "rollout/c15/README.md"
+      }
+    ]
+  },
+  {
+    "key": "C16",
+    "id": "C16",
+    "title": "AeroCore-3D",
+    "path": "tasks/c16",
+    "guide": "tasks/c16/README.md",
+    "version": "1.2",
+    "summary": "Maintain a C++20 CPU flow solver across six engineering releases.",
+    "notes": "Archive stage sources and checkpoints for replay.",
+    "evidence": [
+      "tasks/c16/README.md"
+    ],
+    "related": [
+      {
+        "title": "Case archive and native trajectories",
+        "path": "rollout/c16/README.md"
+      }
+    ]
+  },
+  {
+    "key": "C17",
+    "id": "C17",
+    "title": "FaultForge",
+    "path": "tasks/c17",
+    "guide": "tasks/c17/README.md",
+    "version": "faultforge-en/1.4",
+    "summary": "Maintain a multi-tenant Go transaction store across six releases.",
+    "notes": "The archived trajectories preserve the in-session release correction.",
+    "evidence": [
+      "tasks/c17/README.md"
+    ],
+    "related": [
+      {
+        "title": "Case archive and native trajectories",
+        "path": "rollout/c17/README.md"
+      }
+    ]
+  }
+]

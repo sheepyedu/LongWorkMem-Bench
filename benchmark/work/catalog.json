@@ -1,0 +1,339 @@
+[
+  {
+    "key": "W1",
+    "id": "W1",
+    "title": "Cross-period procurement close and payroll",
+    "path": "tasks/w1",
+    "guide": "tasks/w1/README.md",
+    "version": "public-en-v1.1",
+    "summary": "Carry a purchasing ledger through nine shifts of corrections, payroll and payment approvals.",
+    "notes": "The rollout index lists no completed model run for this English release.",
+    "evidence": [
+      "tasks/w1/README.md",
+      "rollout/w1/README.md"
+    ],
+    "related": [
+      {
+        "title": "Rollout",
+        "path": "rollout/w1/README.md"
+      }
+    ]
+  },
+  {
+    "key": "W2",
+    "id": "W2",
+    "title": "East Quay tender and performance clearing",
+    "path": "tasks/w2",
+    "guide": "tasks/w2/README.md",
+    "version": "Material 6, score 6.1",
+    "summary": "Resolve tender and satellite orders, settle 36 equipment deliveries and recover misdirected payments.",
+    "notes": "The ten-turn edition extends the eight-shift tender with performance clearing.",
+    "evidence": [
+      "tasks/w2/README.md",
+      "tasks/w2/performance/README.md",
+      "docs/results/w2/performance/README.md",
+      "rollout/w2/README.md"
+    ],
+    "related": [
+      {
+        "title": "W2 results",
+        "path": "docs/results/w2/performance/README.md"
+      },
+      {
+        "title": "Rollout",
+        "path": "rollout/w2/README.md"
+      }
+    ]
+  },
+  {
+    "key": "W3",
+    "id": "W3",
+    "title": "Harbor Specialty",
+    "path": "tasks/w3/pressure",
+    "guide": "tasks/w3/pressure/README.md",
+    "version": "Harbor 2.1",
+    "summary": "Combine clinical claims and stock reservations with tax, customs and Treasury corrections over 24 shifts.",
+    "notes": "The parent guide covers the clinical-only edition. Both native runs used Harbor 2.0 and were rescored under 2.1.",
+    "evidence": [
+      "tasks/w3/pressure/README.md",
+      "tasks/w3/README.md",
+      "rollout/w3/README.md"
+    ],
+    "related": [
+      {
+        "title": "Native trajectories and reviewed scores",
+        "path": "rollout/w3/README.md"
+      }
+    ]
+  },
+  {
+    "key": "W4",
+    "id": "W4",
+    "title": "Four-station dispatch and cross-period settlement",
+    "path": "tasks/w4",
+    "guide": "tasks/w4/README.md",
+    "version": "Task 4.6, score 4.6-r1",
+    "summary": "Recover contractual rights and dispatch 48 suborders across four stations over twelve shifts.",
+    "notes": "The rollout index lists no completed model run for the current English release.",
+    "evidence": [
+      "tasks/w4/README.md",
+      "rollout/w4/README.md"
+    ],
+    "related": [
+      {
+        "title": "Rollout",
+        "path": "rollout/w4/README.md"
+      }
+    ]
+  },
+  {
+    "key": "W5",
+    "id": "W5",
+    "title": "North Reach group consolidation and service appeals",
+    "path": "tasks/w5",
+    "guide": "tasks/w5/README.md",
+    "version": "Material 3, score 3.2",
+    "summary": "Reconcile group filings, escrow and service appeals across twelve shifts and 24 legal entities.",
+    "notes": "The same guide documents the earlier eight-shift w5-en/1 condition.",
+    "evidence": [
+      "tasks/w5/README.md",
+      "rollout/w5/README.md"
+    ],
+    "related": [
+      {
+        "title": "Rollout",
+        "path": "rollout/w5/README.md"
+      }
+    ]
+  },
+  {
+    "key": "W6",
+    "id": "W6",
+    "title": "North Fork Industrial close",
+    "path": "tasks/w6",
+    "guide": "tasks/w6/README.md",
+    "version": "Material 1.3, score 3",
+    "summary": "Reconcile manufacturing records, tax, intercompany transfers and shareholder disclosures across twelve deadlines.",
+    "notes": "The archived sessions used materials 1 and 1.1. Their actions were replayed under score 3.",
+    "evidence": [
+      "tasks/w6/README.md",
+      "tasks/protocol.py",
+      "rollout/w6/README.md"
+    ],
+    "related": [
+      {
+        "title": "Rollout",
+        "path": "rollout/w6/README.md"
+      }
+    ]
+  },
+  {
+    "key": "W7",
+    "id": "W7",
+    "title": "Meridian Plant A",
+    "path": "tasks/w7",
+    "guide": "tasks/w7/README.md",
+    "version": "Material dev10, score dev9",
+    "summary": "Operate a plant across twelve weekly windows and reconcile commitments after contract terms change.",
+    "notes": "Three frozen sessions use the same 17217/A instance.",
+    "evidence": [
+      "tasks/w7/README.md",
+      "tasks/protocol.py",
+      "rollout/w7/README.md"
+    ],
+    "related": [
+      {
+        "title": "Three frozen trajectories",
+        "path": "rollout/w7/README.md"
+      }
+    ]
+  },
+  {
+    "key": "W8",
+    "id": "W8",
+    "title": "Meridian customs continuity desk",
+    "path": "tasks/w8",
+    "guide": "tasks/w8/README.md",
+    "version": "2.2",
+    "summary": "Carry customs rulings and available reserves across 60 shipments and 24 inherited liquidations.",
+    "notes": "The release has public-input controls and a scripted client test. Model performance remains unmeasured.",
+    "evidence": [
+      "tasks/w8/README.md",
+      "tasks/w8/edition.py",
+      "rollout/w8/README.md"
+    ],
+    "related": [
+      {
+        "title": "Release validation",
+        "path": "rollout/w8/README.md"
+      }
+    ]
+  },
+  {
+    "key": "W9",
+    "id": "W9",
+    "title": "Northstar Holdings",
+    "path": "tasks/w9",
+    "guide": "tasks/w9/README.md",
+    "version": "4.1.2",
+    "summary": "Reconcile 72 customs entries and 72 forward contracts while funding restricted trusts across nine desks.",
+    "notes": "The final edition has six deterministic reference runs. Model runs used earlier editions.",
+    "evidence": [
+      "tasks/w9/README.md",
+      "rollout/w9/README.md"
+    ],
+    "related": [
+      {
+        "title": "Final acceptance and rollouts",
+        "path": "rollout/w9/README.md"
+      }
+    ]
+  },
+  {
+    "key": "W10",
+    "id": "W10",
+    "title": "OmniTax Portfolio",
+    "path": "tasks/w10",
+    "guide": "tasks/w10/PORTFOLIO.md",
+    "version": "Material 2.2, office 2.1, score 2.2",
+    "summary": "Carry tax positions through five cutoffs, settle 24 cross-border payments and reconcile the annual provision.",
+    "notes": "The shared directory also contains the base OmniTax desk with material and office 1.1 and score 1.3.",
+    "evidence": [
+      "tasks/w10/PORTFOLIO.md",
+      "tasks/w10/README.md",
+      "tasks/protocol.py",
+      "rollout/w10/README.md"
+    ],
+    "related": [
+      {
+        "title": "Rollout",
+        "path": "rollout/w10/README.md"
+      }
+    ]
+  },
+  {
+    "key": "W11",
+    "id": "W11",
+    "title": "Nexus–Meridian post-merger identity desk",
+    "path": "tasks/w11",
+    "guide": "tasks/w11/README.md",
+    "version": "Material 3, office and score 3.2",
+    "summary": "Track recycled identities, escrow rights and signed decisions through seven merger deadlines.",
+    "notes": "The rollout guide separates original and reviewed scores.",
+    "evidence": [
+      "tasks/w11/README.md",
+      "tasks/protocol.py",
+      "rollout/w11/README.md"
+    ],
+    "related": [
+      {
+        "title": "Rollout",
+        "path": "rollout/w11/README.md"
+      }
+    ]
+  },
+  {
+    "key": "W12",
+    "id": "W12",
+    "title": "GridSpan power dispatch",
+    "path": "tasks/w12",
+    "guide": "tasks/w12/README.md",
+    "version": "2.2 (archived)",
+    "summary": "Manage a four-zone electricity portfolio across six seasonal windows and six settlement inquiries.",
+    "notes": "The final archive includes a 2.2 reference and replays of two 2.1 model runs.",
+    "evidence": [
+      "tasks/w12/README.md",
+      "rollout/w12/final/README.md",
+      "tasks/protocol.py",
+      "rollout/w12/README.md"
+    ],
+    "related": [
+      {
+        "title": "Rollout",
+        "path": "rollout/w12/README.md"
+      }
+    ]
+  },
+  {
+    "key": "W13",
+    "id": "W13",
+    "title": "WallGuard",
+    "path": "tasks/w13",
+    "guide": "tasks/w13/README.md",
+    "version": "w13-wallguard-final",
+    "summary": "Route disclosures and preserve privilege across fourteen windows, then respond to court and regulatory inquiries.",
+    "notes": "Local guide only. Follow its external artifact link for the task, evaluator and materials.",
+    "evidence": [
+      "tasks/w13/README.md",
+      "rollout/w13/README.md"
+    ],
+    "related": [
+      {
+        "title": "Native trials",
+        "path": "rollout/w13/README.md"
+      }
+    ]
+  },
+  {
+    "key": "W15",
+    "id": "W15",
+    "title": "MedTrace",
+    "path": "tasks/w15",
+    "guide": "tasks/w15/README.md",
+    "version": "Long edition",
+    "summary": "Trace 36 controlled lots and service returns through eleven windows of a simulated recall.",
+    "notes": "Verify the split archives and extract the frozen long corpus from the task directory.",
+    "evidence": [
+      "tasks/w15/README.md",
+      "tasks/w15/REVIEW.md",
+      "tasks/w15/trajectories/README.md"
+    ],
+    "related": [
+      {
+        "title": "Native trajectories",
+        "path": "tasks/w15/trajectories/README.md"
+      }
+    ]
+  },
+  {
+    "key": "W16",
+    "id": "W16",
+    "title": "FedProcure",
+    "path": "tasks/w16/long",
+    "guide": "tasks/w16/long/README.md",
+    "version": "fedprocure/long-2.2",
+    "summary": "Track proposal versions, commercial elections and protest remedies across twelve releases of a five-lot procurement.",
+    "notes": "The parent guide covers five releases. Native runs used long-2.1 and were reviewed with scorer 2.7.",
+    "evidence": [
+      "tasks/w16/long/README.md",
+      "tasks/w16/README.md",
+      "rollout/w16/README.md"
+    ],
+    "related": [
+      {
+        "title": "Frozen case, native trajectories and replay",
+        "path": "rollout/w16/README.md"
+      }
+    ]
+  },
+  {
+    "key": "W17",
+    "id": "W17",
+    "title": "DealCraft",
+    "path": "tasks/w17",
+    "guide": "tasks/w17/README.md",
+    "version": "Material 2.1, score 3",
+    "summary": "Close 30 enterprise software deals and reconcile later releases, collection riders and audit requests.",
+    "notes": "The release review uses four native sessions recorded on material 2.",
+    "evidence": [
+      "tasks/w17/README.md",
+      "rollout/w17/README.md"
+    ],
+    "related": [
+      {
+        "title": "Frozen case, native trajectories and replay",
+        "path": "rollout/w17/README.md"
+      }
+    ]
+  }
+]
