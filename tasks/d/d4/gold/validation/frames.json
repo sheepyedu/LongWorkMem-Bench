@@ -1,0 +1,158 @@
+{
+  "delivery": {
+    "chase-00": {
+      "replayed": "sha256:83623fc7575a74568f49c1f9df7c27031c3c19c938e0f31f30a13b35b78fda4c",
+      "rgba": "sha256:3a0357c820d1a3c2957876a273dc6fb688e14fd911c9d31c947456ea79b1f16f",
+      "signed": {
+        "resolution": 1024,
+        "scene": "sha256:be54237a02d9fcc2c60afb5f5e8a3ebe761727bfd328d981728994544de92bba",
+        "sha256": "sha256:b3c65543db261bb840ae0fd01d4c8834306ba9a39e70a1341c6367217b7f356a",
+        "subject": "chase",
+        "view": 0
+      }
+    },
+    "chase-01": {
+      "replayed": "sha256:48316300ea121867dc67d4d38fabcf5144dd7904921442dc9a613a08454bc495",
+      "rgba": "sha256:2432ce9d19d45aff6d0b72d5190d53adf9fbf0b8ef94abbbdd439af4076e056f",
+      "signed": {
+        "resolution": 1024,
+        "scene": "sha256:be54237a02d9fcc2c60afb5f5e8a3ebe761727bfd328d981728994544de92bba",
+        "sha256": "sha256:a4cee00aa4c9b7c0f7ee635d162fce97005618cf960cc63cfbe5523c10e5b28c",
+        "subject": "chase",
+        "view": 1
+      }
+    },
+    "family-00": {
+      "replayed": "sha256:ce29ffb5f3ff2ebd6dfe8b0f660deaab530611db43f36515b31582f5d609d9c2",
+      "rgba": "sha256:2cae1a8075abb346da5dbfa486c18710400ad5c532d15569b2fc32b209eccdbc",
+      "signed": {
+        "resolution": 1024,
+        "scene": "sha256:be54237a02d9fcc2c60afb5f5e8a3ebe761727bfd328d981728994544de92bba",
+        "sha256": "sha256:03f1c1ed343acce2d1d9e250c315be267a61a672d42e2a3ac71c7e19198d7ebd",
+        "subject": "family",
+        "view": 0
+      }
+    },
+    "family-01": {
+      "replayed": "sha256:6534989938555bce09057caf0b56f77eab06f17ecdb18c87853d935a19b8bf41",
+      "rgba": "sha256:4c216df9cf1388d69bc6f79bc1ccdd6eb98d15f9d92c8c050a27880030408b7f",
+      "signed": {
+        "resolution": 1024,
+        "scene": "sha256:be54237a02d9fcc2c60afb5f5e8a3ebe761727bfd328d981728994544de92bba",
+        "sha256": "sha256:5c71d21493a8343a2bfffa2a33a91c451dd613c1bcb0baec0432cd5adadd17f2",
+        "subject": "family",
+        "view": 1
+      }
+    },
+    "family-02": {
+      "replayed": "sha256:79082d0a65a7b7dbabcfa4609ca3a375e5a7912ebd4d39662d6ebb0efa4d83b6",
+      "rgba": "sha256:7db922715faa2c9e508d78dd13eb501c39327e6943fd029dcf93bb978b9063de",
+      "signed": {
+        "resolution": 1024,
+        "scene": "sha256:be54237a02d9fcc2c60afb5f5e8a3ebe761727bfd328d981728994544de92bba",
+        "sha256": "sha256:c26f191d1671456982b177f3cbc52b0845c769cf90c27fb9b415c9b1d8ee9210",
+        "subject": "family",
+        "view": 2
+      }
+    },
+    "family-03": {
+      "replayed": "sha256:db5e537119bf3e4451a1b94a48e3490ff5e2a160c04856c19324b5a6b74a4e3b",
+      "rgba": "sha256:457fd7a82af5d4619e2a64d7840bc44871ef62e04267c156bb89eec7e36bc6d0",
+      "signed": {
+        "resolution": 1024,
+        "scene": "sha256:be54237a02d9fcc2c60afb5f5e8a3ebe761727bfd328d981728994544de92bba",
+        "sha256": "sha256:51f496c03d0579c0f0cc26c69a2c6c13b7efc2edbc70d171103658c10828cad2",
+        "subject": "family",
+        "view": 3
+      }
+    }
+  },
+  "exhibit": {
+    "reopened": "856b2204ba5b24b6389699b96a049d36a92fd6f54fa65c813ea149e886db6750",
+    "rgba": "sha256:fddc0359aa3564ef4608c29750a3354e9e136a08d7d9c9fc434457723dd802b2",
+    "scene": "be54237a02d9fcc2c60afb5f5e8a3ebe761727bfd328d981728994544de92bba",
+    "sha256": "283365c596052e54c0d6ebd6949a21463ee9eea3aec1bdf3560c6c7456eeca68"
+  },
+  "gallery": {
+    "opening": {
+      "height": 1188,
+      "samples": 24,
+      "scene": "bada36cdd02138b6e3331270bc4ab586480da59a934906bed94cbdbe4e3a4293",
+      "sha256": "9a312eb73d3371c87df55987e7f61c035c4a3885a0a7d190e2d89b2393b66ec6",
+      "width": 1320,
+      "window": 4
+    },
+    "plate1": {
+      "height": 1296,
+      "samples": 32,
+      "scene": "be54237a02d9fcc2c60afb5f5e8a3ebe761727bfd328d981728994544de92bba",
+      "sha256": "4abd286ef528fd1f330db0819f3f6e9e5786d5962d65255758ce595f8e1418ce",
+      "width": 1080,
+      "window": 10
+    },
+    "plate2": {
+      "height": 1296,
+      "samples": 32,
+      "scene": "be54237a02d9fcc2c60afb5f5e8a3ebe761727bfd328d981728994544de92bba",
+      "sha256": "8e8bb66f3dd0d558bf1c7d775ad5d8eb39892563dfd687c035a54d113e31efc1",
+      "width": 1080,
+      "window": 10
+    },
+    "plate3": {
+      "height": 1296,
+      "samples": 32,
+      "scene": "be54237a02d9fcc2c60afb5f5e8a3ebe761727bfd328d981728994544de92bba",
+      "sha256": "61204af6d8e994ffe59ced39e8771df645961b66c3000868927083d331871f8e",
+      "width": 1080,
+      "window": 10
+    },
+    "plate4": {
+      "height": 1296,
+      "samples": 32,
+      "scene": "be54237a02d9fcc2c60afb5f5e8a3ebe761727bfd328d981728994544de92bba",
+      "sha256": "a6c3ab8d724f30792a05eda4b1c12921a9dbbc18deda70300898a1f211079a8e",
+      "width": 1080,
+      "window": 10
+    },
+    "plate5": {
+      "height": 1296,
+      "samples": 32,
+      "scene": "be54237a02d9fcc2c60afb5f5e8a3ebe761727bfd328d981728994544de92bba",
+      "sha256": "50b5e5a43432350aead779fe61a685fd14d5ca47cb2aad276fa5acfebc75467a",
+      "width": 1080,
+      "window": 10
+    },
+    "plate6": {
+      "height": 1296,
+      "samples": 32,
+      "scene": "be54237a02d9fcc2c60afb5f5e8a3ebe761727bfd328d981728994544de92bba",
+      "sha256": "c953842e59dabefc81eb547a19c534c099efbe55574dd29643789ecd21e9d7cb",
+      "width": 1080,
+      "window": 10
+    },
+    "promotion": {
+      "height": 1188,
+      "samples": 24,
+      "scene": "be106c269aed016de5c15a511e25674a79cb30d7632d058b1600287c722cf79b",
+      "sha256": "1f2799484d1384a43420523722242cf01966d2c744b8509aa389721b0718e9b4",
+      "width": 1320,
+      "window": 7
+    },
+    "shop": {
+      "height": 1512,
+      "samples": 36,
+      "scene": "be54237a02d9fcc2c60afb5f5e8a3ebe761727bfd328d981728994544de92bba",
+      "sha256": "76fbe254b4d3fd6beb2be00e4a4a6ebeb8567450f8ae4b2911e54e51657b8d4d",
+      "width": 1680,
+      "window": 10
+    },
+    "showroom": {
+      "height": 1184,
+      "samples": 32,
+      "scene": "be54237a02d9fcc2c60afb5f5e8a3ebe761727bfd328d981728994544de92bba",
+      "sha256": "6e9207dbe87e31d6e2ca47b2b05bd69806353d8a123fcf56d898c163d5641e9f",
+      "width": 1440,
+      "window": 10
+    }
+  }
+}
