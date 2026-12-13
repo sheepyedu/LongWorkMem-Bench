@@ -29,6 +29,8 @@ An offline rebuild can use matching ARM64 wheels for NumPy, SciPy and ziglang pl
 
 Both commands require their respective authenticated CLI. Each starts a separate five-order session. The host saves a SHA-256 digest and a source snapshot after each delivery. Use the staged English [work orders](public/orders/) and [packaging contract](agent-run/starter/DELIVERY.md) for other harnesses. Give participants the isolated shell only. Keep this author directory and the published rollouts outside their workspace.
 
+For a per-command deadline in the Claude Code shell, set `LWM_C7_SHELL_TIMEOUT_SECONDS` to an integer number of seconds (for example, `1800`). Leave it unset or set it to `0` to keep the default shell. The runner records an enabled deadline in the manifest and tool description. On expiry, it kills the command process group in the container and returns exit code 124 with partial output. The next command uses the same workspace. The batch runtime and idle limits still apply independently.
+
 If the host stops the Claude Code seat with SIGTERM, the runner requests removal of its own container (12-second limit), records a failed manifest and preserves the native transcript. Exit code 143 indicates termination. Check the host log for Docker cleanup failures.
 
 For a configured OpenAI-compatible endpoint, set `LWM_C7_CHAT_URL` to its complete Chat Completions URL, `LWM_C7_MODEL` to the exact returned model ID, and `LWM_C7_KEY_ENV` to the name of the environment variable containing its key. The defaults use the Ark endpoint, the original DeepSeek model, and `ARK_API_KEY`. The Qwen profile uses `LWM_C7_COMPACT_WINDOW=272000` and `LWM_C7_COMPACT_PERCENT=90`. The gateway checks the response model on every request.
