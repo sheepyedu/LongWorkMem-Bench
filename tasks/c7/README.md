@@ -23,6 +23,8 @@ python3 agent-run/codex_live.py /absolute/path/to/new-codex-run
 python3 agent-run/live.py /absolute/path/to/new-claude-run
 ```
 
+Rebuild the participant image to apply the compiler affinity fix. Inside that image, `cc` and `c++` run Zig on the lowest allowed logical CPU. The parent shell keeps its affinity. The timing workers and judge use the separate CPU pair described below.
+
 An offline rebuild can use matching ARM64 wheels for NumPy, SciPy and ziglang plus the base distribution’s procps and binutils packages with their dependencies in the ignored dependencies/ directory. Pass --build-arg PIP_NO_INDEX=1 and --network none once the base image is present.
 
 Both commands require their respective authenticated CLI. Each starts a separate five-order session. The host saves a SHA-256 digest and a source snapshot after each delivery. Use the staged English [work orders](public/orders/) and [packaging contract](agent-run/starter/DELIVERY.md) for other harnesses. Give participants the isolated shell only. Keep this author directory and the published rollouts outside their workspace.
