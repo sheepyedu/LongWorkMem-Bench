@@ -1,0 +1,30 @@
+{
+  "host": {
+    "total": 100.0,
+    "dimensions": {
+      "geometry_and_editability": 70.2,
+      "visual_delivery": 9.0,
+      "retained_commission": 10.0,
+      "interchange": 10.8
+    },
+    "checks": "sha256:a22c2938e0b5495d70294486217fdbc2d5ac2d314e872040b7459b088531bebb",
+    "evidence": "sha256:f6312e47ad62d1cd731bbaf81f677d6258bda03d6c5d573c029b7cbeb0593de4"
+  },
+  "container": {
+    "dimensions": {
+      "geometry_and_editability": 70.2,
+      "visual_delivery": 9.0,
+      "retained_commission": 10.0,
+      "interchange": 10.8
+    },
+    "total": 100.0,
+    "checks": "sha256:a22c2938e0b5495d70294486217fdbc2d5ac2d314e872040b7459b088531bebb",
+    "evidence": "sha256:f6312e47ad62d1cd731bbaf81f677d6258bda03d6c5d573c029b7cbeb0593de4",
+    "interfaces": [
+      "lo"
+    ]
+  },
+  "network": "none",
+  "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+  "difference": 0.0
+}

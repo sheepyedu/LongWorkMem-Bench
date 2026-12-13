@@ -9,6 +9,11 @@ SYSTEM_LIBRARY = re.compile(
     r"|libpython3\.\d+[a-z]*\.so(?:\.\d+)*"
 )
 NEEDED = re.compile(r"\(NEEDED\).*?\[([^\]]+)\]")
+GLIBC_TLS_LOADERS = {
+    "Advanced Micro Devices X86-64": ("ld-linux-x86-64.so.2", "GLIBC_2.3"),
+    "AArch64": ("ld-linux-aarch64.so.1", "GLIBC_2.17"),
+}
+VERSIONED_IMPORT = re.compile(r"\bUND[ \t]+(\S+)[ \t]+\((\d+)\)[ \t]*$", re.MULTILINE)
 # Match API identifiers, independent of C++ demangling and ELF symbol versions.
 FORBIDDEN_API = re.compile(
     r"SymEngine::|GiNaC::|giac::|casadi::|"
@@ -26,6 +31,22 @@ def inspect(tool, flags, path):
     return result.stdout.decode("utf-8", errors="replace")
 
 
+def uses_glibc_tls_only(path, loader, abi_version):
+    """Check the only versioned import attributed to this loader is TLS lookup."""
+    versions = inspect("readelf", ["-VW"], path)
+    need = re.search(
+        rf"^\s*\w+: Version: \d+ +File: {re.escape(loader)} +Cnt: 1 *\n"
+        rf"[ \t]*\w+: +Name: {re.escape(abi_version)} +Flags: none +Version: (\d+) *$",
+        versions,
+        re.MULTILINE,
+    )
+    if not need:
+        return False
+    symbols = inspect("readelf", ["--dyn-syms", "-W"], path)
+    imports = [name for name, index in VERSIONED_IMPORT.findall(symbols) if index == need[1]]
+    return imports == [f"__tls_get_addr@{abi_version}"]
+
+
 def audit_shared_objects(artifacts):
     """Return private structured findings. Input paths come from the trusted build."""
     paths = [Path(p) for p in artifacts]
@@ -39,11 +60,16 @@ def audit_shared_objects(artifacts):
             header = inspect("readelf", ["-hW"], path)
             if not re.search(r"^\s*Type:\s+DYN\b", header, re.MULTILINE):
                 raise ValueError("Expected ELF shared object")
+            machine = re.search(r"^ *Machine: +(.+)$", header, re.MULTILINE)
+            loader, abi_version = GLIBC_TLS_LOADERS.get(machine[1] if machine else "", (None, None))
             dynamic = inspect("readelf", ["-dW"], path)
             for lib in NEEDED.findall(dynamic):
-                if not SYSTEM_LIBRARY.fullmatch(lib) and lib != "libsymcore.so":
-                    findings.append({"layer": "L3", "artifact": path.name,
-                                     "kind": "illegal_dependency", "library": lib})
+                if SYSTEM_LIBRARY.fullmatch(lib) or lib == "libsymcore.so":
+                    continue
+                if lib == loader and uses_glibc_tls_only(path, loader, abi_version):
+                    continue
+                findings.append({"layer": "L3", "artifact": path.name,
+                                 "kind": "illegal_dependency", "library": lib})
             witnesses = {}
             for tool, flags in (("nm", ["-C"]), ("nm", ["-DC"]), ("strings", ["-a"])):
                 for hit in FORBIDDEN_API.finditer(inspect(tool, flags, path)):

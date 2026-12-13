@@ -13,6 +13,9 @@ from .dossier import plan
 from .ledger import validate
 from .resources import Usage, address_limit
 
+# Leave time for exact OCI cleanup before the 650-second station RPC expires.
+SHELL_COMMAND_TIMEOUT = 600
+
 PUBLIC_FILES = {
     w: tuple(f"{e.label}.{e.suffix}" for e in plan() if e.window == w)
     for w in range(1, 8)
@@ -148,6 +151,7 @@ class Trial:
         try:
             validate(name, args)
             if name == "shell":
+                timed_out = False
                 with Container(
                     self.runtime,
                     self.state,
@@ -160,12 +164,20 @@ class Trial:
                     stderr=subprocess.STDOUT,
                 ) as seat:
                     self.usage.add("participant", seat.process.pid)
-                    output, _ = seat.process.communicate()
-                    self.usage.drop(seat.process.pid)
-                    result = {
-                        "status": seat.process.returncode,
-                        "output": output.decode(errors="replace"),
-                    }
+                    try:
+                        output, _ = seat.process.communicate(timeout=SHELL_COMMAND_TIMEOUT)
+                        status = seat.process.returncode
+                    except subprocess.TimeoutExpired as error:
+                        # Container.__exit__ stops the exact shell role before
+                        # the station acts on another request.
+                        output = error.output or b""
+                        status = 124
+                        timed_out = True
+                    finally:
+                        self.usage.drop(seat.process.pid)
+                result = {"status": status, "output": output.decode(errors="replace")}
+                if timed_out:
+                    result["timed_out"] = True
             else:
                 result = self.rpc("call", window=self.window, tool=name, args=args)
         except ValueError as error:

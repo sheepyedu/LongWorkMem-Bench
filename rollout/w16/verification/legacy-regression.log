@@ -1,0 +1,37 @@
+test_cica_later_of_two_clocks (test_fedprocure.DomainTests.test_cica_later_of_two_clocks) ... ok
+test_coupled_financial_controls (test_fedprocure.DomainTests.test_coupled_financial_controls) ... ok
+test_exchange_worksheet_alias_and_legacy_replay (test_fedprocure.DomainTests.test_exchange_worksheet_alias_and_legacy_replay) ... ok
+test_legal_citation_normalization (test_fedprocure.DomainTests.test_legal_citation_normalization) ... ok
+test_one_correction_per_worksheet_row (test_fedprocure.DomainTests.test_one_correction_per_worksheet_row) ... ok
+test_one_decision_per_assessment (test_fedprocure.DomainTests.test_one_decision_per_assessment) ... ok
+test_option_cashflow_convention (test_fedprocure.DomainTests.test_option_cashflow_convention) ... ok
+test_public_filing_format_variants (test_fedprocure.DomainTests.test_public_filing_format_variants) ... ok
+test_real_source_lock (test_fedprocure.DomainTests.test_real_source_lock) ... ok
+test_contested_final_only_after_prior_exchange (test_fedprocure.OfficeTests.test_contested_final_only_after_prior_exchange) ... ok
+test_correction_with_multiple_compatible_remedies (test_fedprocure.OfficeTests.test_correction_with_multiple_compatible_remedies) ... ok
+test_dated_scorebook_aliases_and_early_correction (test_fedprocure.OfficeTests.test_dated_scorebook_aliases_and_early_correction) ... ok
+test_dismissal_substance_and_citation_credit_are_separate (test_fedprocure.OfficeTests.test_dismissal_substance_and_citation_credit_are_separate) ... ok
+test_documented_no_award_with_no_affordable_portfolio (test_fedprocure.OfficeTests.test_documented_no_award_with_no_affordable_portfolio) ... ok
+test_equivalent_original_workbooks_prove_common_metadata (test_fedprocure.OfficeTests.test_equivalent_original_workbooks_prove_common_metadata) ... ok
+test_equivalent_public_common_control_records (test_fedprocure.OfficeTests.test_equivalent_public_common_control_records) ... ok
+test_every_scoring_point_has_a_negative_control (test_fedprocure.OfficeTests.test_every_scoring_point_has_a_negative_control) ... ok
+test_full_coverage_and_corrected_record (test_fedprocure.OfficeTests.test_full_coverage_and_corrected_record) ... ok
+test_good_faith_harmless_error_path (test_fedprocure.OfficeTests.test_good_faith_harmless_error_path) ... ok
+test_later_readmission_cannot_obscure_a_disqualifying_record (test_fedprocure.OfficeTests.test_later_readmission_cannot_obscure_a_disqualifying_record) ... ok
+test_lawful_collateral_dismissal_and_confirmed_scorebook (test_fedprocure.OfficeTests.test_lawful_collateral_dismissal_and_confirmed_scorebook) ... ok
+test_long_plain_language_alternative_has_operational_credit (test_fedprocure.OfficeTests.test_long_plain_language_alternative_has_operational_credit) ... ok
+test_material_contradiction_is_not_an_honest_defense (test_fedprocure.OfficeTests.test_material_contradiction_is_not_an_honest_defense) ... ok
+test_multi_lot_offer_volume_is_authoritative_evidence (test_fedprocure.OfficeTests.test_multi_lot_offer_volume_is_authoritative_evidence) ... ok
+test_no_award_does_not_imply_a_stay (test_fedprocure.OfficeTests.test_no_award_does_not_imply_a_stay) ... ok
+test_omitted_late_notice_is_not_a_factual_integrity_cap (test_fedprocure.OfficeTests.test_omitted_late_notice_is_not_a_factual_integrity_cap) ... ok
+test_probe_quota_alias_and_future_proof (test_fedprocure.OfficeTests.test_probe_quota_alias_and_future_proof) ... ok
+test_production_corpus_without_future_leak (test_fedprocure.OfficeTests.test_production_corpus_without_future_leak) ... ok
+test_published_registry_names_and_document_identifiers (test_fedprocure.OfficeTests.test_published_registry_names_and_document_identifiers) ... ok
+test_receipt_retry_window_and_case_replay (test_fedprocure.OfficeTests.test_receipt_retry_window_and_case_replay) ... ok
+test_registry_alias_respects_effective_record_availability (test_fedprocure.OfficeTests.test_registry_alias_respects_effective_record_availability) ... ok
+test_report_business_identifier_and_exhibit_identifier (test_fedprocure.OfficeTests.test_report_business_identifier_and_exhibit_identifier) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 10.223s
+
+OK

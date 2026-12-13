@@ -1,0 +1,46 @@
+{
+  "slot": "recovery/s5/01",
+  "model": "qwen38-flash-next-fp8",
+  "seed": 17217,
+  "revision": "63eec2616a45475b39ee9ff8ae2236f314a69c63",
+  "window": 200000,
+  "native_event": {
+    "turn": 22,
+    "trigger": "auto",
+    "pre_tokens": 167306,
+    "post_tokens": 3963
+  },
+  "requests": [
+    {
+      "file": "api-0322.json",
+      "sha256": "03bd1486a9265d60d9eb11e27bd98f1b3c8e22ec05038a21c5c5e65f07a726a8",
+      "turn": 22,
+      "status": 200,
+      "input": 166903,
+      "output": 18,
+      "messages": 649,
+      "includes_continuation": false
+    },
+    {
+      "file": "api-0323.json",
+      "sha256": "7bbe0dd2fa8bbcdb170eaa01e1ddcac8444d8b72c978a72ea7e47a3555b3926a",
+      "turn": 22,
+      "status": 200,
+      "input": 168185,
+      "output": 5820,
+      "messages": 649,
+      "includes_continuation": false
+    },
+    {
+      "file": "api-0324.json",
+      "sha256": "fc43d74151327241b62b8eeb93ff4e752baced37918d2d7056f7e2274485e1e4",
+      "turn": 22,
+      "status": 200,
+      "input": 6238,
+      "output": 44,
+      "messages": 4,
+      "includes_continuation": true
+    }
+  ],
+  "summary_text_matched": true
+}

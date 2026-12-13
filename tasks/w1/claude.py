@@ -16,6 +16,13 @@ def run_claude(run, turn, gw, session, prompt, client, *, config, context, allow
            "DISABLE_ERROR_REPORTING":"1", "CLAUDE_CODE_DISABLE_AUTO_MEMORY":"1",
            "CLAUDE_CODE_ATTRIBUTION_HEADER":"0", "ENABLE_TOOL_SEARCH":"false",
            "NO_PROXY":"127.0.0.1,localhost", "LANG": "en_US.UTF-8"}
+    if compact_window is None and "LWM_AUTO_COMPACT_WINDOW" in os.environ:
+        window = int(os.environ["LWM_AUTO_COMPACT_WINDOW"])
+        if not 100_000 <= window <= 1_000_000:
+            raise ValueError("Native auto-compact window must be 100000 to 1000000")
+        compact_window = window
+    if sandbox := os.environ.get("LWM_CLAUDE_SANDBOX"):
+        env["LWM_CLAUDE_SANDBOX"] = sandbox
     if compact_percent is not None:
         if type(compact_percent) is not int or not 1 <= compact_percent <= 100:
             raise ValueError("Expected a compaction percentage from 1 to 100")
@@ -25,6 +32,7 @@ def run_claude(run, turn, gw, session, prompt, client, *, config, context, allow
         if type(compact_window) is not int or not 100000 <= compact_window <= 1000000:
             raise ValueError("Invalid native auto-compact window")
         settings["autoCompactWindow"] = compact_window
+        env["CLAUDE_CODE_AUTO_COMPACT_WINDOW"] = str(compact_window)
     if max_output_tokens is not None:
         if type(max_output_tokens) is not int or max_output_tokens < 1:
             raise ValueError("Invalid native output allowance")

@@ -1,0 +1,330 @@
+{
+  "batch": "en-qwen-20261129",
+  "utc": "2026-11-29T14:27:51+00:00",
+  "failures": [
+    {
+      "slot": "w1/01",
+      "log_sha256": "7a0e52db23596c7fbb911878247ac66603c402c34df4c46dd5313eaea0b74e75",
+      "end": "2026-11-29T12:44:56+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230173,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "w4/01",
+      "log_sha256": "f2a0d3fa48e0286a8c48c33c59b28cc918be84109e6c6c784e0cf5af29c6b901",
+      "end": "2026-11-29T12:46:26+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230209,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "c1/01",
+      "log_sha256": "81ee677633b8d3567a6c209a9c7493762bc9303920156a99d2727fbc43665226",
+      "end": "2026-11-29T12:53:12+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230559,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "c2/01",
+      "log_sha256": "b13fcaaf5a880755eb9febb7db90c22fd0ca58ed06ceb52c6052f6e04fa6c70d",
+      "end": "2026-11-29T12:57:27+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230513,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "w4/02",
+      "log_sha256": "543bc02c4442e13daa99227391bd67bf20ef374c4a63053f9661663070bd49df",
+      "end": "2026-11-29T12:43:50+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230652,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "c1/02",
+      "log_sha256": "04c824371ad40c73109cfeaff2ba89b50cde36b34e40e3a4adf46414e4565575",
+      "end": "2026-11-29T12:49:41+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230182,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "c2/02",
+      "log_sha256": "48bbffada8d57403623c1bb7e94d528ea046e8a65ebc4527d2c9cc9f92c849aa",
+      "end": "2026-11-29T13:03:22+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230423,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "w1/02",
+      "log_sha256": "1d7b1c3604a004375dc868f52964242575fe53bfddc60e791ddb7501b6becf73",
+      "end": "2026-11-29T12:58:33+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230921,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "c1/03",
+      "log_sha256": "4f0b1485ed5d4b6790726d572e7d556b4caa0dc127a20fe60c2624489746616e",
+      "end": "2026-11-29T13:11:16+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230379,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "c2/03",
+      "log_sha256": "23ef8e299562316eeb205032791ebc8f706c31264fc0de20941072656e07c69e",
+      "end": "2026-11-29T13:09:12+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 231199,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "s4/03",
+      "log_sha256": "3a4a99b591721c5c21f0f546e9e7e2506f9ac8f075db6bd50c05fc3da0dab872",
+      "end": "2026-11-29T12:59:46+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230529,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "w1/03",
+      "log_sha256": "770e7924dfec556ce65a2d03ccfb2488e87d7af6b2f08f579ba9a7f5e249cf9b",
+      "end": "2026-11-29T13:11:49+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230590,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "w4/03",
+      "log_sha256": "d7775f158e88675ad89d25668f003927028e6fda0c7a1d726c01a84de3c0752c",
+      "end": "2026-11-29T13:10:08+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 231889,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "c2/04",
+      "log_sha256": "6e17063172bd6a0c4f80212fdb46095d88af2583b5213224b318a8f078b8e441",
+      "end": "2026-11-29T13:23:13+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230196,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "w1/04",
+      "log_sha256": "632271869ce698aada92e829522cb14447e4145a4757c1e0dff87dabc70f79a3",
+      "end": "2026-11-29T13:17:09+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230364,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "w4/04",
+      "log_sha256": "777a74ad16d52e31a3d9f4dc82ecd783a759635de4c5762c511d8a54a4cc961d",
+      "end": "2026-11-29T13:20:12+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 231557,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "c1/04",
+      "log_sha256": "e5154d389eb2686bcfb963efff38d9978535dbca6c61246f05e82f43c14a0fe5",
+      "end": "2026-11-29T13:34:49+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230349,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "s4/05",
+      "log_sha256": "9913370d0813c0041c7d109b2d116a11b5803323d25167fa1d6f9fadcee69dfb",
+      "end": "2026-11-29T13:20:11+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 231114,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "w1/05",
+      "log_sha256": "fa8904e98395710bf3fba07f5307e987ed02870f52c41e999d35eec7344af1d4",
+      "end": "2026-11-29T13:26:56+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230182,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "w4/05",
+      "log_sha256": "ed78158a90a50c1135196f15234e687d5abcd07ac11177881564ca0a63a89a93",
+      "end": "2026-11-29T13:25:32+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 234274,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "c1/05",
+      "log_sha256": "ab97c450977c12b3f75792de06c909b800fe8aae051dba84359e50d8b5fd92df",
+      "end": "2026-11-29T13:42:08+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 231375,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "c2/05",
+      "log_sha256": "ae8b4352000e710f471299dcd20faefcc76cfff862abcc5fee59131f4d38d79e",
+      "end": "2026-11-29T13:49:30+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230286,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "w1/06",
+      "log_sha256": "ce51f5713e49986e2c766e5a9535c03b93de048243d52c40b89e1a1398d2ce75",
+      "end": "2026-11-29T13:37:19+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230609,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "w4/06",
+      "log_sha256": "a1261121a66ee1f300ab014fab8d56e93ae18026d67f86cfa8c525d5e4e6d08b",
+      "end": "2026-11-29T13:39:21+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 232825,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "c1/06",
+      "log_sha256": "d1f7681e161919076de2974185a62265887c9d828f1f841afc985e570a598434",
+      "end": "2026-11-29T14:08:11+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230295,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "c2/06",
+      "log_sha256": "ac6671f612064ba3b03b05140a8e3b4fb6de647e6dd32d3896cbd040e11e8118",
+      "end": "2026-11-29T13:55:01+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230178,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "w1/07",
+      "log_sha256": "11102abbedf8ccced5e8e0b9ec403f091a7921dc2059a40670a2635f834b86e0",
+      "end": "2026-11-29T13:48:35+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230242,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "w4/07",
+      "log_sha256": "3554923cc3ba088a09448bb9f32ff7cdfe28e1d6df2a47fed7d2c3fb7c282add",
+      "end": "2026-11-29T13:52:05+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230551,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "c1/07",
+      "log_sha256": "a3787aae3457d286629408f026b98228c7032412353c02a87dd04f8f6539d771",
+      "end": "2026-11-29T14:02:45+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230524,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "c2/07",
+      "log_sha256": "998c665ac7493cb818c54f4c2b45fc6d885775d08dd8fdab78a898a0d5c3f92e",
+      "end": "2026-11-29T14:11:30+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230670,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "w4/08",
+      "log_sha256": "d83b3e03c805b6c07bd719d5ba24caac6c15c4fe6bf28b6da34871e8b5965e68",
+      "end": "2026-11-29T14:05:32+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230899,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "c1/08",
+      "log_sha256": "53864c3a6cc19a39b27d1c8fb1accd7cb121da03a81712d9596b92f5fb4b2c41",
+      "end": "2026-11-29T14:13:59+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230219,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "c2/08",
+      "log_sha256": "dab09827d48d260af583c89cb0db39da769ab4a0840eeeee4778dc36ad45ad3e",
+      "end": "2026-11-29T14:23:05+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 231855,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "w1/08",
+      "log_sha256": "517d792062bbea42312c3df5ba4dd8cf438b5b1834d5ef9ca09b2488e4e80a68",
+      "end": "2026-11-29T14:10:29+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 232904,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "c1/09",
+      "log_sha256": "a59293976be48060dc8fa705cd33b757161527be4f6add4dbc5abdad98cb0df6",
+      "end": "2026-11-29T14:24:07+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230860,
+      "reserved_output": 32000
+    },
+    {
+      "slot": "w1/09",
+      "log_sha256": "0f5ef242b787d3c71a317bed2f6ecf251b2013708ad3370a67c96a42dc132ec2",
+      "end": "2026-11-29T14:25:21+00:00",
+      "reason": "context_window_http_400",
+      "window": 262144,
+      "input": 230957,
+      "reserved_output": 32000
+    }
+  ]
+}

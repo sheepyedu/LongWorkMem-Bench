@@ -68,7 +68,7 @@ W12_MATERIAL = "gridspan-17217-A/2.2"
 W12_SCORING = "gridspan-score/2.2"
 
 C12_MATERIAL = "symcore-en/2.2"
-C12_SCORING = "symcore-score/3.3"
+C12_SCORING = "symcore-score/3.4"
 
 C13_LEGACY_MATERIAL = "sqlglot-warehouse-25.34.1/1.1"
 C13_PREVIOUS_MATERIAL = "sqlglot-warehouse-25.34.1/1.2"
@@ -76,3 +76,43 @@ C13_MATERIAL = "sqlglot-warehouse-25.34.1/1.3"
 C13_SCORING = "sqlglot-native-score/2.6"
 C13_LEGACY_INTERFACE = "sql-desk-blind/1"
 C13_INTERFACE = "sql-desk-blind/2"
+
+S2_FAB_MATERIAL = "fab-yield-en/2"
+S2_FAB_SCORING = "fab-yield-score/2"
+
+C16_INSTANCE = "aerocore-3d-continuous/1"
+C16_MATERIAL = "aerocore-en/1.2"
+C16_BANK = "c16-independent-truth-v2"
+C16_SCORING = "c16-private-rubric-v3"
+
+S3_BASTION_SEED = 17217
+S3_BASTION_MATERIAL = "iron-bastion-en/3"
+S3_BASTION_SCORING = "iron-bastion-score/1"
+
+C17_INSTANCE = "faultforge-continuous/17217"
+C17_MATERIAL = "faultforge-en/1.4"
+C17_SCORING = "c17-private-rubric-v5"
+
+G1_MATERIAL = "pvz-greenhouse-en/2"
+G1_SCORING = "g1-score/2"
+G2_MATERIAL = "ruleshift-native-en/2"
+G2_SCORING = "ruleshift-native-score/3"
+G2_ARCHIVED_MATERIAL = "ruleshift-native-en/1"
+G2_ARCHIVED_SCORES = ("ruleshift-native-score/1", "ruleshift-native-score/2")
+G4_MATERIAL = "g4-redchrono-en/2"
+G4_SCORING = "g4-redchrono-score/2"
+G4_ARCHIVED_MATERIAL = "g4-redchrono-en/1"
+G4_ARCHIVED_SCORES = ("g4-redchrono-score/1",)
+D1_MATERIAL = "cat-pipeline-en/1"
+D1_SCORING = "d1-score/1"
+D2_MATERIAL = "cat-cafe-en/1"
+D2_SCORING = "d2-score/2"
+D3_MATERIAL = "lamp-exhibition-en/3"
+D3_SCORING = "lamp-exhibition-score/4"
+D4_MATERIAL = "blindbox-family-en/2"
+D4_SCORING = "blindbox-family-score/3"
+D5_MATERIAL = "fox-sheet-en/1"
+D5_SCORING = "fox-sheet-score/1"
+
+G5_MATERIAL = "cindercrypt-en/2"
+G5_SCORING = "cindercrypt-score/8"

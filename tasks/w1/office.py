@@ -21,7 +21,8 @@ SHELL_TIMEOUT = 60
 
 
 def shell(work: Path, command: str, backend: str, *, writable=WRITABLE, timeout=SHELL_TIMEOUT,
-          image=None, mount="/office", check_runtime=False, runtime_roots=()) -> dict:
+          image=None, mount="/office", check_runtime=False, runtime_roots=(),
+          memory="640m", pids=96, tmpfs="128m", image_platform=None, container_prefix=None) -> dict:
     if not isinstance(command, str) or not command or len(command) > 100_000:
         raise ValueError("Expected a shell command up to 100,000 characters")
     work = work.resolve(strict=True)
@@ -29,10 +30,15 @@ def shell(work: Path, command: str, backend: str, *, writable=WRITABLE, timeout=
         raise ValueError("Invalid writable directory")
     if backend == "docker":
         argv = ["docker", "run", "--rm", "--pull=never", "--network", "none", "--read-only", "--cap-drop", "ALL",
-                "--security-opt", "no-new-privileges", "--pids-limit", "96", "--memory", "640m",
-                "--user", f"{os.getuid()}:{os.getgid()}", "--tmpfs", "/tmp:rw,nosuid,nodev,size=128m",
+                "--security-opt", "no-new-privileges", "--pids-limit", str(pids), "--memory", memory,
+                "--user", f"{os.getuid()}:{os.getgid()}", "--tmpfs", f"/tmp:rw,nosuid,nodev,size={tmpfs}",
                 "-e", f"HOME={mount}/notes", "-e", "PYTHONDONTWRITEBYTECODE=1",
                 "-v", f"{work}:{mount}:ro", "-w", mount]
+        if container_prefix:
+            from uuid import uuid4
+            argv.extend(("--name", f"{container_prefix}-{uuid4().hex}"))
+        if image_platform:
+            argv.extend(("--platform", image_platform))
         for name in writable:
             argv.extend(["-v", f"{work / name}:{mount}/{name}:rw"])
         argv.extend([image or os.getenv("W1_OFFICE_IMAGE_ID") or IMAGE, "/bin/sh", "-c", command])
@@ -55,7 +61,7 @@ def shell(work: Path, command: str, backend: str, *, writable=WRITABLE, timeout=
                        "TMPPREFIX": str(work / "scratch/sh"), "LANG": "en_US.UTF-8", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONNOUSERSITE": "1"}
     else:
         raise ValueError("Select docker, or seatbelt on macOS")
-    with tempfile.TemporaryDirectory(prefix="office-command-") as custody, tempfile.TemporaryFile() as output:
+    with tempfile.TemporaryDirectory(prefix=(container_prefix or "office") + "-command-") as custody, tempfile.TemporaryFile() as output:
         cid = Path(custody) / "cid"
         if backend == "docker":
             argv[2:2] = ["--cidfile", str(cid)]

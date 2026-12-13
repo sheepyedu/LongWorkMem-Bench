@@ -1,11 +1,6 @@
 # Task catalogue
 
-The [main task list](../../README.md) links to all published environments. The following candidates are reserved for future English releases.
-
-| ID | Candidate workflow |
-|---|---|
-| S2 | Warehouse navigation with partial visibility and oversized returns |
-| S3 | Equipment preparation, loans and recalls across multiple batches |
+The [main task list](../../README.md) links to all published environments. S3 is implemented as [Iron Bastion](../../tasks/s3/).
 
 ## W3 · Harbor Specialty
 

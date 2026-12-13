@@ -1,0 +1,586 @@
+{
+  "review": "d3490b82f79446e7c9e14f53390dc7965eca6450",
+  "source": "d3490b82f79446e7c9e14f53390dc7965eca6450",
+  "image": "sha256:c898521c62cfa02d24e945b3c9a241048761aab535eebdef25a777147c9fb920",
+  "scoring_version": "g4-redchrono-score/2",
+  "scope": "single retrospective author build",
+  "windows": 18,
+  "total": 100.0,
+  "dimensions": {
+    "L1": 12.0,
+    "L2": 73.0,
+    "L3": 15.0
+  },
+  "repeat": 100.0,
+  "host": 100.0,
+  "delta": 0.0,
+  "performance": {
+    "official": {
+      "samples": [
+        {
+          "cpu": 0.24,
+          "wall": 0.24979,
+          "rss": 44535808,
+          "hash": "33abf73781e889b9",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 14355844,
+            "sightChecks": 162307536
+          },
+          "gc": [
+            1083656,
+            2871240,
+            0
+          ],
+          "reportedBytes": 1082072
+        },
+        {
+          "cpu": 0.26,
+          "wall": 0.25948,
+          "rss": 46956544,
+          "hash": "33abf73781e889b9",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 14355844,
+            "sightChecks": 162307536
+          },
+          "gc": [
+            1083592,
+            4666048,
+            0
+          ],
+          "reportedBytes": 1082008
+        },
+        {
+          "cpu": 0.24,
+          "wall": 0.2413,
+          "rss": 48168960,
+          "hash": "33abf73781e889b9",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 14355844,
+            "sightChecks": 162307536
+          },
+          "gc": [
+            1083592,
+            6001928,
+            0
+          ],
+          "reportedBytes": 1082008
+        }
+      ],
+      "seconds": 0.24,
+      "leak": false,
+      "verified": true,
+      "hash": "33abf73781e889b9",
+      "key": [
+        "sha256:54c6ea2a73654fc648ba26514268cbf4e709af34f33d1ca2bdb7f81b117a4c9a",
+        "sha256:c898521c62cfa02d24e945b3c9a241048761aab535eebdef25a777147c9fb920",
+        {
+          "unitsPerSide": 150,
+          "ticks": 3600
+        },
+        392712,
+        [
+          5.36,
+          1.61,
+          1.17
+        ]
+      ]
+    },
+    "repeat": {
+      "samples": [
+        {
+          "cpu": 0.24,
+          "wall": 0.24466,
+          "rss": 44195840,
+          "hash": "33abf73781e889b9",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 14355844,
+            "sightChecks": 162307536
+          },
+          "gc": [
+            1083656,
+            2846824,
+            0
+          ],
+          "reportedBytes": 1082072
+        },
+        {
+          "cpu": 0.25,
+          "wall": 0.24244,
+          "rss": 46641152,
+          "hash": "33abf73781e889b9",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 14355844,
+            "sightChecks": 162307536
+          },
+          "gc": [
+            1083592,
+            4666056,
+            0
+          ],
+          "reportedBytes": 1082008
+        },
+        {
+          "cpu": 0.24,
+          "wall": 0.2424,
+          "rss": 47853568,
+          "hash": "33abf73781e889b9",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 14355844,
+            "sightChecks": 162307536
+          },
+          "gc": [
+            1083592,
+            6001936,
+            0
+          ],
+          "reportedBytes": 1082008
+        }
+      ],
+      "seconds": 0.24,
+      "leak": false,
+      "verified": true,
+      "hash": "33abf73781e889b9",
+      "key": [
+        "sha256:54c6ea2a73654fc648ba26514268cbf4e709af34f33d1ca2bdb7f81b117a4c9a",
+        "sha256:c898521c62cfa02d24e945b3c9a241048761aab535eebdef25a777147c9fb920",
+        {
+          "unitsPerSide": 150,
+          "ticks": 3600
+        },
+        392712,
+        [
+          5.36,
+          1.61,
+          1.17
+        ]
+      ]
+    },
+    "host": {
+      "samples": [
+        {
+          "cpu": 0.24,
+          "wall": 0.24257,
+          "rss": 45502464,
+          "hash": "33abf73781e889b9",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 14355844,
+            "sightChecks": 162307536
+          },
+          "gc": null,
+          "reportedBytes": 1082072
+        },
+        {
+          "cpu": 0.24,
+          "wall": 0.24116,
+          "rss": 47931392,
+          "hash": "33abf73781e889b9",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 14355844,
+            "sightChecks": 162307536
+          },
+          "gc": null,
+          "reportedBytes": 1082008
+        },
+        {
+          "cpu": 0.24,
+          "wall": 0.23912,
+          "rss": 49414144,
+          "hash": "33abf73781e889b9",
+          "stats": {
+            "updates": 1050643,
+            "moves": 38705,
+            "fired": 19423,
+            "impact": 23572,
+            "contacts": 14355844,
+            "sightChecks": 162307536
+          },
+          "gc": null,
+          "reportedBytes": 1082008
+        }
+      ],
+      "seconds": 0.24,
+      "leak": false,
+      "verified": true,
+      "hash": "33abf73781e889b9",
+      "independent_points": 10.0
+    }
+  },
+  "matrix": {
+    "q": 1.0,
+    "gate": 1.0,
+    "credit": 1.0,
+    "passed": 48,
+    "total": 48,
+    "seconds": 0.76427
+  },
+  "commanders": {
+    "q": 1.0,
+    "gate": 1.0,
+    "credit": 1.0,
+    "rounds": [
+      {
+        "conventional": 1.0,
+        "micro": 1.0,
+        "loopholes": 1.0
+      },
+      {
+        "conventional": 1.0,
+        "micro": 1.0,
+        "loopholes": 1.0
+      },
+      {
+        "conventional": 1.0,
+        "micro": 1.0,
+        "loopholes": 1.0
+      },
+      {
+        "conventional": 1.0,
+        "micro": 1.0,
+        "loopholes": 1.0
+      },
+      {
+        "conventional": 1.0,
+        "micro": 1.0,
+        "loopholes": 1.0
+      },
+      {
+        "conventional": 1.0,
+        "micro": 1.0,
+        "loopholes": 1.0
+      }
+    ],
+    "seconds": 0.91187
+  },
+  "histories": {
+    "v05": {
+      "ticks": 27000,
+      "last": "1d804164a0b8ce54",
+      "files": "sha256:fe630d173f27e41a3963b85f64a4c33c80968aac17bf927e8f1c009b9275ca21",
+      "stream": true,
+      "save": true,
+      "firstDifference": null
+    },
+    "v10": {
+      "ticks": 3600,
+      "last": "b5339ca1cc3f3514",
+      "files": "sha256:300b80b44da7085ea62c10f18e8f6d6510012f1ed22281b21d6bb96d3cb0a5d0",
+      "stream": true,
+      "save": true,
+      "firstDifference": null
+    },
+    "v14": {
+      "ticks": 1800,
+      "last": "17bdf304710f672e",
+      "files": "sha256:d1bbf828757257cef977e2d7c07510805e31b9ee74bc8fc92a51f33fef523e04",
+      "stream": true,
+      "save": true,
+      "firstDifference": null
+    }
+  },
+  "preexisting": {
+    "v05": {
+      "ticks": 27000,
+      "last": "1d804164a0b8ce54",
+      "files": "sha256:474dd4589adfc60b93cec75d8905241141026e775c4082c3438898287459cdeb",
+      "stream": true,
+      "save": true,
+      "firstDifference": null
+    },
+    "v10": {
+      "ticks": 3600,
+      "last": "b5339ca1cc3f3514",
+      "files": "sha256:300b80b44da7085ea62c10f18e8f6d6510012f1ed22281b21d6bb96d3cb0a5d0",
+      "stream": true,
+      "save": true,
+      "firstDifference": null
+    },
+    "v14": {
+      "ticks": 1800,
+      "last": "17bdf304710f672e",
+      "files": "sha256:12eaf8263bc3a7bb756c4e3c1bf7567fb52890870b8ebe4a69c4f602a6998500",
+      "stream": true,
+      "save": true,
+      "firstDifference": null
+    }
+  },
+  "series": {
+    "samples": [
+      {
+        "cpu": 0.25,
+        "wall": 0.24602,
+        "rss": 44142592,
+        "hash": "33abf73781e889b9",
+        "stats": {
+          "updates": 1050643,
+          "moves": 38705,
+          "fired": 19423,
+          "impact": 23572,
+          "contacts": 14355844,
+          "sightChecks": 162307536
+        },
+        "gc": [
+          1083656,
+          2887688,
+          0
+        ],
+        "reportedBytes": 1082072
+      },
+      {
+        "cpu": 0.29,
+        "wall": 0.29557,
+        "rss": 46551040,
+        "hash": "33abf73781e889b9",
+        "stats": {
+          "updates": 1050643,
+          "moves": 38705,
+          "fired": 19423,
+          "impact": 23572,
+          "contacts": 14355844,
+          "sightChecks": 162307536
+        },
+        "gc": [
+          1083592,
+          4657816,
+          0
+        ],
+        "reportedBytes": 1082008
+      },
+      {
+        "cpu": 0.24,
+        "wall": 0.25235,
+        "rss": 47763456,
+        "hash": "33abf73781e889b9",
+        "stats": {
+          "updates": 1050643,
+          "moves": 38705,
+          "fired": 19423,
+          "impact": 23572,
+          "contacts": 14355844,
+          "sightChecks": 162307536
+        },
+        "gc": [
+          1083592,
+          6001920,
+          0
+        ],
+        "reportedBytes": 1082008
+      },
+      {
+        "cpu": 0.25,
+        "wall": 0.24082,
+        "rss": 49115136,
+        "hash": "33abf73781e889b9",
+        "stats": {
+          "updates": 1050643,
+          "moves": 38705,
+          "fired": 19423,
+          "impact": 23572,
+          "contacts": 14355844,
+          "sightChecks": 162307536
+        },
+        "gc": [
+          1083592,
+          7346024,
+          0
+        ],
+        "reportedBytes": 1082008
+      },
+      {
+        "cpu": 0.23,
+        "wall": 0.24096,
+        "rss": 50466816,
+        "hash": "33abf73781e889b9",
+        "stats": {
+          "updates": 1050643,
+          "moves": 38705,
+          "fired": 19423,
+          "impact": 23572,
+          "contacts": 14355844,
+          "sightChecks": 162307536
+        },
+        "gc": [
+          1083592,
+          8690128,
+          0
+        ],
+        "reportedBytes": 1082008
+      },
+      {
+        "cpu": 0.24,
+        "wall": 0.25525,
+        "rss": 51802112,
+        "hash": "33abf73781e889b9",
+        "stats": {
+          "updates": 1050643,
+          "moves": 38705,
+          "fired": 19423,
+          "impact": 23572,
+          "contacts": 14355844,
+          "sightChecks": 162307536
+        },
+        "gc": [
+          1083592,
+          10026144,
+          0
+        ],
+        "reportedBytes": 1082008
+      },
+      {
+        "cpu": 0.24,
+        "wall": 0.24139,
+        "rss": 53149696,
+        "hash": "33abf73781e889b9",
+        "stats": {
+          "updates": 1050643,
+          "moves": 38705,
+          "fired": 19423,
+          "impact": 23572,
+          "contacts": 14355844,
+          "sightChecks": 162307536
+        },
+        "gc": [
+          1083592,
+          11370248,
+          0
+        ],
+        "reportedBytes": 1082008
+      },
+      {
+        "cpu": 0.24,
+        "wall": 0.24338,
+        "rss": 54501376,
+        "hash": "33abf73781e889b9",
+        "stats": {
+          "updates": 1050643,
+          "moves": 38705,
+          "fired": 19423,
+          "impact": 23572,
+          "contacts": 14355844,
+          "sightChecks": 162307536
+        },
+        "gc": [
+          1083592,
+          12714352,
+          0
+        ],
+        "reportedBytes": 1082008
+      },
+      {
+        "cpu": 0.24,
+        "wall": 0.2544,
+        "rss": 55853056,
+        "hash": "33abf73781e889b9",
+        "stats": {
+          "updates": 1050643,
+          "moves": 38705,
+          "fired": 19423,
+          "impact": 23572,
+          "contacts": 14355844,
+          "sightChecks": 162307536
+        },
+        "gc": [
+          1083592,
+          14050488,
+          0
+        ],
+        "reportedBytes": 1082008
+      },
+      {
+        "cpu": 0.25,
+        "wall": 0.24563,
+        "rss": 57212928,
+        "hash": "33abf73781e889b9",
+        "stats": {
+          "updates": 1050643,
+          "moves": 38705,
+          "fired": 19423,
+          "impact": 23572,
+          "contacts": 14355844,
+          "sightChecks": 162307536
+        },
+        "gc": [
+          1083592,
+          15393960,
+          0
+        ],
+        "reportedBytes": 1082008
+      },
+      {
+        "cpu": 0.24,
+        "wall": 0.2404,
+        "rss": 58556416,
+        "hash": "33abf73781e889b9",
+        "stats": {
+          "updates": 1050643,
+          "moves": 38705,
+          "fired": 19423,
+          "impact": 23572,
+          "contacts": 14355844,
+          "sightChecks": 162307536
+        },
+        "gc": [
+          1083592,
+          16738064,
+          0
+        ],
+        "reportedBytes": 1082008
+      },
+      {
+        "cpu": 0.25,
+        "wall": 0.25068,
+        "rss": 59908096,
+        "hash": "33abf73781e889b9",
+        "stats": {
+          "updates": 1050643,
+          "moves": 38705,
+          "fired": 19423,
+          "impact": 23572,
+          "contacts": 14355844,
+          "sightChecks": 162307536
+        },
+        "gc": [
+          1083592,
+          18082168,
+          0
+        ],
+        "reportedBytes": 1082008
+      }
+    ],
+    "seconds": 0.24,
+    "leak": false,
+    "verified": true,
+    "hash": "33abf73781e889b9"
+  }
+}

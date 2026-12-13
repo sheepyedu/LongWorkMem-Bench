@@ -1,0 +1,113 @@
+{
+  "glb_sha256": "7db41b92b3f771ebc0bc278233df4f24415c8f789009d129b2fc82677bef0502",
+  "parts": [
+    "lamp__root__arm_lower",
+    "lamp__root__arm_upper",
+    "lamp__root__base",
+    "lamp__root__bulb",
+    "lamp__root__button",
+    "lamp__root__counterweight",
+    "lamp__root__filament",
+    "lamp__root__joint_elbow",
+    "lamp__root__joint_wrist",
+    "lamp__root__shade",
+    "lamp__root__socket"
+  ],
+  "editions": {
+    "meridian": {
+      "sha256": "ef073dcde0e1f7db086fc9b59e9e03800dc41c8f78f549346dd383880a8eb32a",
+      "lamp_mesh_uv_finish": "6384fa08412fb5933da74f3df2f3c7edc25e9c981e85cfb4c409d8c5229b3262",
+      "plaque_png_sha256": "2ceede5ca1fc30b214dae8faf0138064ca30de525e5d70e65534af3c026f9f3d",
+      "saved_action": "POSE_NEUTRAL",
+      "camera": "Meridian \u2022 product"
+    },
+    "reading": {
+      "sha256": "9bab9f4cb0bdbb7040db06e9a2ab0fdde6b7bc8057df1a7aca599117066c50d7",
+      "lamp_mesh_uv_finish": "6384fa08412fb5933da74f3df2f3c7edc25e9c981e85cfb4c409d8c5229b3262",
+      "plaque_png_sha256": "2ceede5ca1fc30b214dae8faf0138064ca30de525e5d70e65534af3c026f9f3d",
+      "saved_action": "POSE_READ",
+      "camera": "Meridian \u2022 product"
+    },
+    "mechanism": {
+      "sha256": "6e1a42c0aa2f055e240a6694648a6354379b1007b6c644ca68e5627557d0ea50",
+      "lamp_mesh_uv_finish": "6384fa08412fb5933da74f3df2f3c7edc25e9c981e85cfb4c409d8c5229b3262",
+      "plaque_png_sha256": "2ceede5ca1fc30b214dae8faf0138064ca30de525e5d70e65534af3c026f9f3d",
+      "saved_action": "Meridian \u2022 linkage study",
+      "camera": "Meridian \u2022 product"
+    },
+    "scene": {
+      "sha256": "d760bc7ef103a0b079ce1ea9076d2608d0a1808e7b2e0935216eff38c5ecb5aa",
+      "lamp_mesh_uv_finish": "6384fa08412fb5933da74f3df2f3c7edc25e9c981e85cfb4c409d8c5229b3262",
+      "plaque_png_sha256": "2ceede5ca1fc30b214dae8faf0138064ca30de525e5d70e65534af3c026f9f3d",
+      "saved_action": "POSE_NEUTRAL",
+      "camera": "Meridian \u2022 product"
+    }
+  },
+  "skin_error_mm": {
+    "no_player": {
+      "lamp__root__button": 0.0,
+      "lamp__root__arm_lower": 3.07e-05,
+      "lamp__root__arm_upper": 7.45e-05,
+      "lamp__root__base": 0.0,
+      "lamp__root__bulb": 7.45e-05,
+      "lamp__root__counterweight": 3.07e-05,
+      "lamp__root__filament": 7.45e-05,
+      "lamp__root__joint_elbow": 5.37e-05,
+      "lamp__root__joint_wrist": 7.92e-05,
+      "lamp__root__shade": 8.43e-05,
+      "lamp__root__socket": 8.43e-05
+    },
+    "POSE_NEUTRAL": {
+      "lamp__root__button": 0.0,
+      "lamp__root__arm_lower": 3.07e-05,
+      "lamp__root__arm_upper": 7.92e-05,
+      "lamp__root__base": 0.0,
+      "lamp__root__bulb": 5.96e-05,
+      "lamp__root__counterweight": 3.07e-05,
+      "lamp__root__filament": 5.96e-05,
+      "lamp__root__joint_elbow": 6.01e-05,
+      "lamp__root__joint_wrist": 5.37e-05,
+      "lamp__root__shade": 6.66e-05,
+      "lamp__root__socket": 6.66e-05
+    },
+    "POSE_READ": {
+      "lamp__root__button": 0.0,
+      "lamp__root__arm_lower": 3.35e-05,
+      "lamp__root__arm_upper": 6.83e-05,
+      "lamp__root__base": 0.0,
+      "lamp__root__bulb": 6.83e-05,
+      "lamp__root__counterweight": 3.74e-05,
+      "lamp__root__filament": 6.37e-05,
+      "lamp__root__joint_elbow": 3.99e-05,
+      "lamp__root__joint_wrist": 5.42e-05,
+      "lamp__root__shade": 6.97e-05,
+      "lamp__root__socket": 6.05e-05
+    },
+    "POSE_STORAGE": {
+      "lamp__root__button": 0.0,
+      "lamp__root__arm_lower": 0.0,
+      "lamp__root__arm_upper": 7.38e-05,
+      "lamp__root__base": 0.0,
+      "lamp__root__bulb": 7.38e-05,
+      "lamp__root__counterweight": 2.11e-05,
+      "lamp__root__filament": 6.87e-05,
+      "lamp__root__joint_elbow": 3.47e-05,
+      "lamp__root__joint_wrist": 7.92e-05,
+      "lamp__root__shade": 7.86e-05,
+      "lamp__root__socket": 6.87e-05
+    },
+    "POSE_WORK": {
+      "lamp__root__button": 0.0,
+      "lamp__root__arm_lower": 3.33e-05,
+      "lamp__root__arm_upper": 9.06e-05,
+      "lamp__root__base": 0.0,
+      "lamp__root__bulb": 6.66e-05,
+      "lamp__root__counterweight": 3e-05,
+      "lamp__root__filament": 6.66e-05,
+      "lamp__root__joint_elbow": 4.47e-05,
+      "lamp__root__joint_wrist": 7.45e-05,
+      "lamp__root__shade": 6.66e-05,
+      "lamp__root__socket": 6.66e-05
+    }
+  }
+}

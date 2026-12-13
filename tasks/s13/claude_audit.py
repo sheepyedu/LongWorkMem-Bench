@@ -2,6 +2,7 @@
 
 from collections import Counter, defaultdict
 import json
+from pathlib import Path
 from .blindness import HIDDEN
 from .claude_run import CATALOG
 from .trace_review import filed_batch, rows
@@ -9,6 +10,48 @@ from .trace_review import filed_batch, rows
 
 def canonical(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=False)
+
+
+def tool_reply(path, block):
+    content = block["content"]
+    value = (
+        content[0]["text"]
+        if isinstance(content, list) and len(content) == 1
+        else content
+    )
+    if not isinstance(value, str):
+        return value
+    try:
+        return json.loads(value)
+    except ValueError:
+        pass
+
+    lines = value.split("\n", 2)
+    if len(lines) < 2 or lines[0] != "<persisted-output>":
+        return value
+    _, _, reference = lines[1].partition(". Full output saved to: ")
+    name = f"{block['tool_use_id']}.txt"
+    if Path(name).name != name or not reference.endswith(f"/tool-results/{name}"):
+        return value
+
+    attachment = path / "native" / "tool-results" / name
+    if any(
+        entry.is_symlink()
+        for entry in (attachment, attachment.parent, attachment.parent.parent)
+    ):
+        return value
+    try:
+        result = json.loads(attachment.read_bytes())
+        if (
+            isinstance(result, list)
+            and len(result) == 1
+            and isinstance(result[0], dict)
+            and result[0].get("type") == "text"
+        ):
+            return json.loads(result[0]["text"])
+        return result
+    except (OSError, KeyError, TypeError, ValueError):
+        return value
 
 
 def review(path, manifest):
@@ -43,18 +86,7 @@ def review(path, manifest):
                         block["input"],
                     )
                 if block.get("type") == "tool_result":
-                    content = block["content"]
-                    value = (
-                        content[0]["text"]
-                        if isinstance(content, list) and len(content) == 1
-                        else content
-                    )
-                    if isinstance(value, str):
-                        try:
-                            value = json.loads(value)
-                        except ValueError:
-                            pass
-                    replies[block["tool_use_id"]] = value
+                    replies[block["tool_use_id"]] = tool_reply(path, block)
         if len(summaries) != 1 or not summaries[0].strip():
             issues.append(
                 dict(window=window, issue="Missing or ambiguous Claude final report")
