@@ -84,7 +84,7 @@ class Desk:
 
 
 def run(dest, provider_cmd):
-    root = Path(__file__).resolve().parents[2] / "docs/results/s12"
+    root = Path(__file__).resolve().parents[2] / "docs/results/s12/v5"
     revision, cert = gates(root)
     dest = dest.resolve()
     dest.mkdir(mode=0o700, parents=True, exist_ok=False)

@@ -17,9 +17,9 @@ from .identifiability import audit_seed
 from .isolation import verify, public_content
 from .native_run import source_tree, write
 from .native_preflight import inspect as inspect_native_request
-from .scoring import WEIGHTS
+from .scoring import WEIGHTS, VERSION, PUBLIC_IMAGE
 
-# Precomputed v4 projections of the frozen control decision records.
+# The v5 controls remain inside all six pre-registered v4 intervals.
 BANDS = {
     "idle": (0, 0),
     "random": (12.824, 12.826),
@@ -97,6 +97,7 @@ def run(dest, workers, public, native, relay):
     dest.mkdir(parents=True, exist_ok=False)
     outcomes = {}
     results = {
+        "edition": VERSION,
         "source_tree": source_tree(),
         "revision": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True
@@ -183,8 +184,10 @@ def run(dest, workers, public, native, relay):
             / "docs"
             / "results"
             / "s12"
+            / "v5"
             / "release-gates.json"
         )
+        official.parent.mkdir(exist_ok=True)
         write(official, results)
     return results
 
@@ -193,7 +196,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("dest", type=Path)
     p.add_argument("--workers", type=int, default=2)
-    p.add_argument("--public", default="longworkmem-s12:public-dev1")
+    p.add_argument("--public", default=PUBLIC_IMAGE)
     p.add_argument("--native", default="longworkmem-s12:codex-0.172.0")
     p.add_argument("--relay", default="longworkmem-s12:provider-relay")
     a = p.parse_args()

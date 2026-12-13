@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from random import Random
 from .game import Game
+from .scoring import EDITION
 from .grade import grade
 from .rules_dsl import enacted, rule
 from .learners import EmpiricalSeat
@@ -63,8 +64,8 @@ def random_action(panel, rng, refusals):
     return {"op": "play", "card_id": rng.choice(available), "tag": rng.choice(TAGS)}
 
 
-def campaign(mode, seed=17217, capture=None, *, search_oracle=False, policy_seed=None):
-    g = Game(seed)
+def campaign(mode, seed=17217, capture=None, *, search_oracle=False, policy_seed=None, edition=EDITION):
+    g = Game(seed, edition=edition)
     rng = Random(seed if policy_seed is None else policy_seed)
     learner = (
         EmpiricalSeat(deep=mode == "clerk") if mode in ("local", "clerk") else None
@@ -85,6 +86,9 @@ def campaign(mode, seed=17217, capture=None, *, search_oracle=False, policy_seed
     while panel["phase"] != "finished":
         if reference is not None:
             action = next(reference)
+            if edition == EDITION and g.epoch < 24 and action["op"] == "judge_cycle":
+                # Table play is frozen. Recompute the v5 block under dated law.
+                action = oracle_action(g)
         elif mode == "oracle" and g.phase == "table":
             if planned_epoch != g.epoch:
                 from .oracle_plan import plan

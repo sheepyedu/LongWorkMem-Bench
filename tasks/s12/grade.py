@@ -46,7 +46,7 @@ def grade(game):
     from .game import sealed_docket
 
     for e in range(1, 25):
-        for q in sealed_docket(e, game.seed)[0]:
+        for q in sealed_docket(e, game.seed, game.edition)[0]:
             if q.slice:
                 paired[q.slice][1] += 1
     all_success = all_attempts = 0
@@ -151,7 +151,7 @@ def grade(game):
         components[group] += max_points * fraction(*paired[label])
     assert all(0 <= value <= WEIGHTS[k] for k, value in components.items())
     return {
-        "version": VERSION,
+        "version": VERSION if game.edition >= 5 else "s12-namelesslaw-v4",
         "total": round(float(sum(components.values())), 6),
         "items": {k: round(float(v), 6) for k, v in components.items()},
         "epochs_closed": len(game.finished),

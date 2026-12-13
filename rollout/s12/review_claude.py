@@ -41,7 +41,7 @@ def audit(root):
     journal = [json.loads(x) for x in (trace / "tools.jsonl").read_bytes().splitlines()]
     archived = load(root / "grade.json")
     historical = archived["version"] == "s12-namelesslaw-v3"
-    game = Game(meta["seed"], replay_v3=historical)
+    game = Game.from_manifest(meta, archived["version"])
     assignments = (
         {t["first_call"]: t["epoch"] for t in meta["turns"]}
         if meta.get("epoch_boundary")

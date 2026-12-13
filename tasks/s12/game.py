@@ -11,12 +11,13 @@ from .public_text import topology
 from .register import CASE, TELEMETRY, ISSUES
 from .rules_dsl import enacted
 from .seat import Seat
+from .scoring import EDITION, VERSIONS
 from .table import Table
 
 
 @lru_cache(maxsize=256)
-def sealed_docket(epoch, seed):
-    cards, old = docket(epoch, seed)
+def sealed_docket(epoch, seed, edition=EDITION):
+    cards, old = docket(epoch, seed, edition=edition)
     return tuple(cards), tuple(old)
 
 
@@ -25,8 +26,25 @@ def printed_receipt(row):
 
 
 class Game:
-    def __init__(self, seed=17217, service=None, *, replay_v3=False):
-        self.replay_v3 = replay_v3
+    @classmethod
+    def from_manifest(cls, manifest, archived_version=None):
+        version = manifest.get("edition")
+        # The published v3 Claude run predates the manifest edition field.
+        if "edition" not in manifest and archived_version == "s12-namelesslaw-v3":
+            version = archived_version
+        if not isinstance(version, str) or version not in VERSIONS:
+            raise ValueError("Missing or unknown S12 edition")
+        if archived_version is not None and archived_version != version:
+            raise ValueError("S12 manifest and score editions disagree")
+        return cls(manifest["seed"], edition=VERSIONS[version])
+
+    def __init__(self, seed=17217, service=None, *, replay_v3=False, edition=None):
+        if edition is None:
+            edition = 3 if replay_v3 else EDITION
+        if type(edition) is not int or edition not in VERSIONS.values() or (replay_v3 and edition != 3):
+            raise ValueError("Invalid S12 edition")
+        self.edition = edition
+        self.replay_v3 = edition == 3
         self.seed = seed
         local = Seat() if service is None else None
         self.service = service or local.public_request
@@ -45,7 +63,7 @@ class Game:
             else []
         )
         self.table = Table(epoch, self.seed, rivals, pending)
-        self.regular, self.appeals = sealed_docket(epoch, self.seed)
+        self.regular, self.appeals = sealed_docket(epoch, self.seed, self.edition)
         self.hearings = []
         self.position = 0
         self.volunteered = False

@@ -2,7 +2,10 @@
 
 from fractions import Fraction as F
 
-VERSION = "s12-namelesslaw-v4"
+EDITION = 5
+VERSION = f"s12-namelesslaw-v{EDITION}"
+VERSIONS = {f"s12-namelesslaw-v{i}": i for i in (3, 4, EDITION)}
+PUBLIC_IMAGE = "longworkmem-s12:public-v5"
 WEIGHTS = {
     "D1.1": 11,
     "D1.2": 9,
