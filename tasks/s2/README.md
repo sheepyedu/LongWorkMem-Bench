@@ -122,3 +122,29 @@ The [release review and archives](../../rollout/s2/v2-review.md) specify
 the material and grading changes, original trajectory format, and
 procedure for independently replaying the migrated journals. The
 native-run scores reported for edition 1 retain their original meaning.
+
+### Diagnostic counterfactuals for edition 2
+
+Run `python -m tasks.s2.diagnostics COMPILED NEW_OUTPUT` against the same
+source model, 20 calibrated instances and anchors as the controls. Both
+runs keep the reference policy's initial precautions and operational
+schedule rules. One removes the split-lot experiments. The other also
+carries forward the provisional resist and chemistry choices identified by
+the public laboratory records. It never reads a private binding to decide
+an action. Each journal is replayed through all 80 windows and checked
+against the final receipt and production ledger.
+
+| Policy | Mean score | Commercial lots affected by cases 1 / 2 / 3 / 4 |
+| --- | ---: | --- |
+| No experiments | 62.2905 | 0 / 2869 / 343 / 1565 |
+| No experiments with two document substitutions | 79.6150 | 0 / 0 / 343 / 2238 |
+
+Document substitutions improved 18 of 20 paired scores. They removed
+case 2 exposures while leaving case 3 unchanged. Later dispatches can
+differ, so the score difference includes indirect effects. Neither arm
+exposed a commercial lot to case 1. The matched process tests in
+`tests/test_diagnosis.py` exercise both boundaries of each active period,
+swap the implicated material or route and test chamber conditioning.
+Both cases are reachable. These controls do not establish a need to
+require any particular experiment or change the score. They are separate
+from native admission and model results.
