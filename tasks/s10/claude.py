@@ -15,6 +15,7 @@ import uuid
 from tasks.s4.tools import broker, serve
 from tasks.w1.claude import run_claude
 from tasks.w1.gateway import Gateway, MODEL, URL
+from .scoring import SCORING
 from .catalog import SEED
 from .run import (
     EDITION,
@@ -146,6 +147,7 @@ def run(
     sid = str(uuid.uuid4())
     meta = dict(
         edition=EDITION,
+        scoring_version=SCORING,
         briefing=BRIEF_EDITION,
         seed=SEED,
         model=MODEL,

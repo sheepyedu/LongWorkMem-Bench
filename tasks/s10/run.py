@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import subprocess
 from tasks.codex_client import Client
+from .scoring import SCORING
 from .catalog import EDITION, SEED
 from .seat import BRIEF, BRIEF_EDITION, TOOLS
 
@@ -159,6 +160,7 @@ def run(dest, condition="continuous", source=None):
     ).strip()
     meta = dict(
         edition=EDITION,
+        scoring_version=SCORING,
         briefing=BRIEF_EDITION,
         seed=SEED,
         model="gpt-6.1-terra",

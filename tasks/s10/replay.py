@@ -6,7 +6,7 @@ from pathlib import Path
 from .catalog import SEED
 from .league import League
 from .run import digest, prompt, EDITION, write
-from .scoring import grade
+from .scoring import LEGACY_SCORING, grade
 
 
 def check(condition, description):
@@ -105,7 +105,7 @@ def _verified_replay(dest):
         result = l.last if l.locked else l.finish()
         check(digest(result) == digest(w["closure"]), f"Closure mismatch {idx}")
     check(i == len(rows), "Trailing actions")
-    return l, grade(l)
+    return l, grade(l, scoring_version=meta.get("scoring_version", LEGACY_SCORING))
 
 
 if __name__ == "__main__":

@@ -13,7 +13,7 @@ from tasks.s10.combat import battle, carry
 from tasks.s10.rivals import play
 from tasks.s10.controls import Coach
 from tasks.s10.replay import replay
-from tasks.s10.scoring import WEIGHTS, grade, block_replay
+from tasks.s10.scoring import LEGACY_SCORING, SCORING, WEIGHTS, grade, block_replay
 from tasks.s10.run import engine, prompt, digest, write, IMAGE, EDITION
 
 
@@ -264,6 +264,20 @@ class GameTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     replay(path)
 
+    def test_reversible_moves_and_real_deployment(self):
+        from tasks.s10.equivalence import compare, play
+
+        scores = compare(SEED)
+        for mode in ("bench-return", "swap-return"):
+            self.assertEqual(scores[mode][SCORING], scores["idle"][SCORING])
+            self.assertEqual(round(sum(scores[mode][LEGACY_SCORING].values()), 4), 7.6532)
+        changed = play(SEED, "swap")
+        self.assertGreater(grade(changed)["total"], 0)
+        self.assertEqual(
+            grade(changed)["scores"],
+            grade(changed, scoring_version=LEGACY_SCORING)["scores"],
+        )
+
     def test_noop_cannot_activate_passive_rubric(self):
         l = League()
         for t in range(1, 25):
@@ -380,6 +394,7 @@ class GameTests(unittest.TestCase):
                     root / "continuous" if mode in ("summary", "cold") else None,
                 )
                 l, result = replay(dest)
+                self.assertEqual(result["edition"], SCORING)
                 self.assertEqual(result["total"], 0)
                 message = (dest / "trace/prompt-17.txt").read_text()
                 self.assertEqual("Prior captain handover" in message, mode == "summary")
@@ -434,9 +449,14 @@ class GameTests(unittest.TestCase):
                 "".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows)
             )
             _, out = replay(dest)
-            self.assertEqual(out, grade(l))
+            self.assertEqual(out, grade(l, scoring_version=LEGACY_SCORING))
             manifest = dest / "manifest.json"
             frozen = json.loads(manifest.read_text())
+            write(manifest, frozen | {"scoring_version": SCORING})
+            self.assertEqual(replay(dest)[1], grade(l))
+            write(manifest, frozen | {"scoring_version": "unsupported"})
+            with self.assertRaisesRegex(ValueError, "Unknown scoring version"):
+                replay(dest)
             write(manifest, frozen | {"first_native_window": 25})
             with self.assertRaisesRegex(ValueError, "Native window range"):
                 replay(dest)

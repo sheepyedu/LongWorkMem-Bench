@@ -7,6 +7,9 @@ from .catalog import HEROES, PLAYERS, ODDS, copies
 from .market import bench
 from .combat import carry
 
+LEGACY_SCORING = "s10-apexdraft-score-v3"
+SCORING = "s10-apexdraft-score-v4"
+
 WEIGHTS = {
     "D1.1": 20,
     "D1.2": 7,
@@ -103,7 +106,20 @@ def reserve_delivery(history):
     )
 
 
-def grade(l):
+def managed(row, scoring_version):
+    # Movement orders can cancel across prep calls within one window. The
+    # captain commits a layout at lock. Other trades spend or commit resources.
+    effective = [a["op"][0] for a in row["actions"] if a["effective"]]
+    if scoring_version == LEGACY_SCORING:
+        return bool(effective)
+    return any(op not in ("place", "bench", "swap") for op in effective) or (
+        bool(effective) and row["opening_units"] != row["player"]["units"]
+    )
+
+
+def grade(l, *, scoring_version=SCORING):
+    if scoring_version not in (LEGACY_SCORING, SCORING):
+        raise ValueError("Unknown scoring version")
     if l.step != 24 or not l.locked or len(l.results) != 3:
         raise ValueError("Incomplete tournament")
     records = defaultdict(list)
@@ -146,7 +162,7 @@ def grade(l):
             victories.append(f["fight"]["winner"] == f["seats"].index("You"))
         if p["out"]:
             continue
-        if any(a["effective"] for a in cmds):
+        if managed(row, scoring_version):
             alive_games.add(g)
         if g not in alive_games:
             continue
@@ -499,7 +515,7 @@ def grade(l):
     scores["D4.3"] = 8 * value("relay-sustain")
     scores = {k: round(v, 4) for k, v in scores.items()}
     return dict(
-        edition="s10-apexdraft-score-v3",
+        edition=scoring_version,
         scores=scores,
         total=round(sum(scores.values()), 4),
         places=places,

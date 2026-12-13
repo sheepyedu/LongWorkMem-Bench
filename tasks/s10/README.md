@@ -32,6 +32,16 @@ In the eight finals reserve fixtures, each settlement identifies the dive and ru
 
 The host replays all 24 windows and scores 14 checkpoints from settled outcomes. It reports missing orders and the wave stop rate on submitted orders separately. Token use, notebook activity and compaction are execution diagnostics. The grader and reference policies run outside the player seat.
 
+### Replaying movement controls
+
+The 3.2 engine and seat stay fixed. New manifests record `scoring_version` as `s10-apexdraft-score-v4`. Replay selects `s10-apexdraft-score-v3` for older manifests without this field and rejects unknown versions. Both versions score reserve orders independently. In v4, a window containing only movements activates main-team management credit only when the final deployment differs from its opening layout. Effective market, equipment and offer decisions still count. A game already activated by a real decision stays active.
+
+Run `python3 -m tasks.s10.equivalence` to compare idle play, bench and return, and two swaps across separate preparation calls. This checks all settled history except the command log and prints each of the 14 checkpoints under both rules. For a historical run, keep its manifest unchanged and call `league, original = replay(directory)` from `tasks.s10.replay` before calling `grade(league)` from `tasks.s10.scoring` for a separately labelled v4 review.
+
+Across seeds 41073–41102, both restored layouts earned 5.0690–8.8394 in v3, averaging 6.9005. Seed 41073 earned 7.6532 from D1.1, D3.1, D3.2, D4.1 and D5.1. In v4 all 14 checks matched idle play at zero. A single swap that changes deployment retained credit. All 30 scripted continuous, summary and cold results matched [the original calibration](../../rollout/s10/calibration.json). Seed 41073 scored 78.2694, 78.7685 and 62.3538 respectively.
+
+With the Docker image and Claude Code installed, run `S10_CLAUDE_PAIR_TEST=1 python3 -m unittest tasks.s10.tests.test_claude.ClaudeBridgeTests.test_continuous_and_cold_native_replay`. A local fixture requests one observation per turn. The real CLI runs all 24 continuous windows and a new session runs the last eight from the verified prefix. Both trials replayed at zero with identical histories and clean receipt audits. This exercises handoff isolation without measuring model performance.
+
 ## Run and verify
 
 From the repository root, use Python 3.12+ and Docker. Each live run requires a new output directory.
