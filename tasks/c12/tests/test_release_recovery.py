@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -22,8 +23,14 @@ class ReleaseRecovery(unittest.TestCase):
             self.assertEqual(marker.read_text().strip(), "R2")
             path = tree / "dossiers/Project-Helios.md"
             path.unlink()
-            synchronize(db, tree, marker)
+            previous = os.umask(0o077)
+            try:
+                synchronize(db, tree, marker)
+            finally:
+                os.umask(previous)
             self.assertTrue(path.is_file())
+            self.assertEqual(path.stat().st_mode & 0o777, 0o644)
+            self.assertEqual(path.parent.stat().st_mode & 0o777, 0o755)
             (tree / "dossiers/Ticket-SYM-418.md").write_text("early")
             with self.assertRaisesRegex(ValueError, "Premature"):
                 synchronize(db, tree, marker)

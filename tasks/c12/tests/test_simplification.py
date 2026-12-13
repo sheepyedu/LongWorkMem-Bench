@@ -1,13 +1,26 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
+import venv
 
 import sympy as s
 
 from tasks.c12.host.simplification import cases, decode, evaluate, measure
-from tasks.c12.host.simplify_check import check
+from tasks.c12.host.simplify_check import check, check_host_dependencies
 from tasks.c12.host.simplify_worker import encode, workload
 
 
 class SimplificationTests(unittest.TestCase):
+    def test_host_math_imports_use_the_grading_interpreter(self):
+        check_host_dependencies()
+        with TemporaryDirectory() as directory:
+            venv.create(directory, with_pip=False)
+            python = str(Path(directory) / "bin/python")
+            with patch("tasks.c12.host.simplify_check.sys.executable", python):
+                with self.assertRaisesRegex(RuntimeError, "sympy==1[.]13[.]1"):
+                    check_host_dependencies()
+
     def test_unchanged_forms_have_zero_reduction(self):
         batch = list(cases(123))
         self.assertEqual(len(batch),70)

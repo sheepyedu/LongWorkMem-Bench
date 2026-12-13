@@ -12,7 +12,7 @@ An inspection line uses SciPy 1.15.3 rank filters. Across five English work orde
 
 ## Run an agent
 
-Use Linux ARM64 Docker with two available logical CPUs, Python 3.11+ on the host and the repository on PYTHONPATH. Run the following from this directory. Image preparation downloads the dependencies. Participant execution has one CPU core, an offline shell and a writable SciPy checkout. Only the shared instructions and current or earlier orders are available inside the container.
+Use native Linux Docker with two available logical CPUs, Python 3.11+ on the host and the repository on PYTHONPATH. Run the following from this directory. Image preparation downloads the dependencies. Participant execution has one CPU core, an offline shell and a writable SciPy checkout. Only the shared instructions and current or earlier orders are available inside the container.
 
 ```sh
 docker build --platform linux/arm64 --target runtime -t ranklab:runtime .
@@ -26,6 +26,8 @@ python3 agent-run/live.py /absolute/path/to/new-claude-run
 An offline rebuild can use matching ARM64 wheels for NumPy, SciPy and ziglang plus the base distribution’s procps and binutils packages with their dependencies in the ignored dependencies/ directory. Pass --build-arg PIP_NO_INDEX=1 and --network none once the base image is present.
 
 Both commands require their respective authenticated CLI. Each starts a separate five-order session. The host saves a SHA-256 digest and a source snapshot after each delivery. Use the staged English [work orders](public/orders/) and [packaging contract](agent-run/starter/DELIVERY.md) for other harnesses. Give participants the isolated shell only. Keep this author directory and the published rollouts outside their workspace.
+
+For a configured OpenAI-compatible endpoint, set `LWM_C7_CHAT_URL` to its complete Chat Completions URL, `LWM_C7_MODEL` to the exact returned model ID, and `LWM_C7_KEY_ENV` to the name of the environment variable containing its key. The defaults use the Ark endpoint, the original DeepSeek model, and `ARK_API_KEY`. The Qwen profile uses `LWM_C7_COMPACT_WINDOW=272000` and `LWM_C7_COMPACT_PERCENT=90`. The gateway checks the response model on every request.
 
 ## Grade and replay
 
@@ -47,3 +49,25 @@ The archive contains the upstream SciPy source and licenses. The solution direct
 After a full grade, run `python3 agent-run/scores.py "$WORK"` and `python3 agent-run/recompute.py "$WORK"` for per-unit scores and an independent recomputation from timing receipts.
 
 For source inspection or rebuilding the controls, the builder target supplies the upstream headers and compiler. Tag the builder as ranklab:builder, then run `python3 build_references.py DIRECTORY` for the stock and predecessor controls or add `--optimized90` for the reference sources. Published measurements use the signed binaries in artifacts/.
+
+
+### Native CPU calibration
+
+The historical paired trials use ARM64. For a native x86-64 or ARM64 cohort, build the runtime, builder and participant targets on its Docker daemon without a foreign platform override. Use the three image names above and `ranklab:builder`, or set `RANK_IMAGE`, `RANK_BUILDER` and `RANK_PARTICIPANT_IMAGE`. All three image architectures must match the daemon. Set `RANK_TIMING_CORES` to two distinct allowed logical CPU IDs to pin the workers and judge. The default uses the first two available CPUs.
+
+```sh
+python3 native_cpu.py "$CONTROLS"
+python3 validate_native.py "$CONTROLS"
+python3 grade.py "$WORK/entries" "$WORK/grades" --replay 31 \
+  --calibration "$CONTROLS/calibration" --anchor "$CONTROLS/anchor" --native-profile "$CONTROLS"
+```
+
+Choose a fresh absolute Docker-shared directory for `CONTROLS`. Preparation rebuilds the stock implementation, predecessors and optimized reference from versioned sources, freezes binary checksums and records the native CPU, timing host, image IDs and CPU affinity. Validation exercises all 35 units with the reference as the submission, then independently recomputes all points from receipts. The Qwen batch queues 16 sessions and releases them once validation succeeds. A lock serializes C7 grading on that CPU pair. Report timing scores with their CPU cohort. Cache, memory bandwidth and architecture-specific optimization can change the score distribution across machines.
+
+Set `LWM_C7_CONTROLS` to the validated directory for the variance queue. The queue checks
+the calibration profile digest and all 35 results before claiming a slot. Rebuild into a
+new directory if the CPU profile changes. On DockerBoard, set `LWM_DOCKER_CLI` to the
+absolute path of the original Docker CLI. Set `RANK_DOCKER_SCRATCH` before preparation
+when the daemon needs local directories for the worker sockets. Other Docker hosts can
+use named volumes. The queue provides the endpoint, model and compact window explicitly.
+Standalone runs still read the provider settings above.

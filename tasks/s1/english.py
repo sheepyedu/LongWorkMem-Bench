@@ -94,6 +94,7 @@ def retry_message(exc, language):
         return f"单据格式未接收：{exc}。请重交本轮单据。"
     messages = {
         "重复字段": "duplicate field",
+        "配送行须为四项数组": "each orders row must be a four-element array of strings or integers",
         "请提交 JSON 对象": "submit a JSON object",
         "请只交一个完整的 JSON 对象": "submit one complete JSON object",
         "请只交一个完整 JSON 对象，队号作键": "submit one complete JSON object keyed by team IDs",

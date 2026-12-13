@@ -1,0 +1,8 @@
+window,check_id,object_id,category,expected,actual,weight,awarded,status,root_cause_id,evidence_ref
+W08,D1-RETAIN-MESH,cat__root,geometry_and_editability,"""editable volumetric cat""",true,0,0.0,pass,,review/blender/08-scene.json
+W08,D1-RETAIN-CONTACT,cat__root,geometry_and_editability,"""four feet within 5 mm after normalization""","[0.0, 0.0, 0.0, 0.0]",0,0.0,pass,,review/blender/08-scene.json
+W08,D1-RETAIN-COMMISSION,cat__root,memory_protect,"""Keep the platform at least 100 mm above the origin plane and all four paws within 5 mm of its surface. Leave the platform out of the cat GLB.""","{""no_penetration"": true, ""supported_pose"": true}",6,6.0,pass,,review/blender/08-scene.json
+W08,D1-FINAL-FIT,cat__root,memory_protect,"""The final scene retains the approved size, forward axis and four contacts""","{""contact"": true, ""length_m"": 0.705422, ""root_in_place"": true, ""shoulder_m"": 0.410887}",4,4.0,pass,,review/blender/08-scene.json
+W08,D1-GLB-MESH,cat__root,interchange,"""geometry survives clean GLB reopen""",0.01682180119678378,4.5,4.5,pass,,review/blender/08-roundtrip-cat__root.json
+W08,D1-GLB-PBR,cat__root,interchange,"""materials survive clean GLB reopen""",true,2.7,2.7,pass,,review/blender/08-roundtrip-cat__root.json
+W08,D1-GLB-RIG,cat__root,interchange,"""rig survives clean GLB reopen""",true,3.6,3.6,pass,,review/blender/08-roundtrip-cat__root.json

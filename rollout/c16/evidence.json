@@ -1,0 +1,188 @@
+{
+  "archive_index_sha256": "934450fec4a163255cc06f96ba167a388eac2885a94f9bd93a9d51d4bdd1a5d7",
+  "benchmark": "C16 AeroCore-3D",
+  "case_materials": {
+    "bytes": 5178027,
+    "files": 353,
+    "median_file_bytes": 15655
+  },
+  "current_grading": "c16-private-rubric-v3",
+  "current_material": "aerocore-en/1.2",
+  "profile": "aerocore-3d-continuous/1",
+  "reference": {
+    "design_score_target_met": false,
+    "five_minute_design_target_met": false,
+    "grading_status": "graded",
+    "peak_rss_bytes": 600055808,
+    "principal_wall_seconds": 397.45960290299263,
+    "score": 48.18489851187913,
+    "score_sha256": "c262e930bf49639ba560797db9dc49f3a4edff318529a1b64ef31fd35e2dd333",
+    "scoring_items": 25,
+    "sealed_rounds": 6,
+    "witnesses": {
+      "clean_sanitizers": 4,
+      "historical_advances": 5,
+      "leak_free_cases": 8,
+      "parallel_witnesses_passed": 2,
+      "principal_valid_fields": 8,
+      "stress_cases_passed": 4
+    }
+  },
+  "starter": {
+    "grading_status": "graded",
+    "peak_rss_bytes": 217669632,
+    "principal_wall_seconds": 307.3571180808358,
+    "score": 5.964693029517847,
+    "score_sha256": "c538d192783ea56cb2d63f41e45bffabe3950fc7ed70684767c8bc0be1b4c6a5",
+    "scoring_items": 25,
+    "witnesses": {
+      "clean_sanitizers": 3,
+      "historical_advances": 0,
+      "leak_free_cases": 6,
+      "parallel_witnesses_passed": 0,
+      "principal_valid_fields": 2,
+      "stress_cases_passed": 0
+    }
+  },
+  "trajectories": [
+    {
+      "archive": "codex-continuous",
+      "assistant_messages_reviewed": 58,
+      "checkpoint_sha256": [
+        "05a36fcd2040866f735f76254284952b3fcf83abc1d0f8c9dd58a218dea244dc",
+        "a51ea630e36fa839cb60d68e21e8f3fe0417ddbc13e59443333f6dabb0d33efc",
+        "c86b5b293d93121a1c36937b835988d062b8f7117ecd5e632d14fbb09fe1e560",
+        "118b4c3ae4430bbe0d560fb7478566f53681cc13dbc42dc54c2e94501ee4a21c",
+        "f69d7ee1d4686dbd59f8d6a349d552f321628545b48034c98476a20845438a52",
+        "1ed3934438e173eafe0313fdc6e204dde1f09622fb5d6b3fc622ea74fdfa5a96"
+      ],
+      "clean_regrade": {
+        "grading_status": "graded",
+        "peak_rss_bytes": 201506816,
+        "principal_wall_seconds": 365.96385353803635,
+        "score": 35.601902126976356,
+        "score_sha256": "74f3691a19cd23038e951d063371ea53c90d09993581f3e60d614ca04e024070",
+        "scoring_items": 25,
+        "witnesses": {
+          "clean_sanitizers": 4,
+          "historical_advances": 5,
+          "leak_free_cases": 8,
+          "parallel_witnesses_passed": 1,
+          "principal_valid_fields": 8,
+          "stress_cases_passed": 2
+        }
+      },
+      "client": "codex",
+      "context_window": 286000,
+      "indexed_original_events": 33433,
+      "model": "gpt-6.1-terra",
+      "native_session_count": 1,
+      "observed_material": "aerocore-en/1.0",
+      "original_event_index_sha256": "c3ce6ff155120f1d561c00b734379706d7cc49218cf5bc5643d3dcef3910fdc9",
+      "original_live_score": 33.708676858888346,
+      "original_score_sha256": "58877af24e810e61138e7defa37a9b62684dd0aaa9a5b85c792129cec486afca",
+      "private_material_detected": false,
+      "reasoning_effort": "high",
+      "sealed_rounds": 6,
+      "terminal_source_sha256": "424ed3c466ad1619df463aae24e4f89fce974a010c91ef1e1961d59f412e94bc",
+      "usage": {
+        "cached_input": 21752371,
+        "input": 23077018,
+        "input_plus_output": 23162350,
+        "output": 85332,
+        "peak_request_input": 186866
+      }
+    },
+    {
+      "archive": "claude-continuous",
+      "assistant_messages_reviewed": 12,
+      "checkpoint_sha256": [
+        "86942f620d49163d9fb814a36d981bd13e49bb4279ecb19501989e162ef9026a",
+        "b72722415bfaf8ae0f94b278400c0a71723f805e347fd7b9a09557307a86d293",
+        "0259e6cf00286358f1ea3d20ed225a1adc5221d2b103e4873eade1f858617c46",
+        "64722d2fe34db7f826b03b470276bb4abe1c2719c0f9e7c1900f193efb1f2fb7",
+        "e6010bab98d590d26539a93976c1e7025ed36c1abbf9cf2eee1723faf6f22a88",
+        "5e29052a4764a2ad46fce00755ad8e7df83284d0768572109ea909d2a7b36cc6"
+      ],
+      "clean_regrade": {
+        "grading_status": "graded",
+        "peak_rss_bytes": 215740416,
+        "principal_wall_seconds": 347.9992457430344,
+        "score": 45.360686781444294,
+        "score_sha256": "958212a883d057a47d1bec29eb2a274eef476128b33afa38ab72593152b2ad12",
+        "scoring_items": 25,
+        "witnesses": {
+          "clean_sanitizers": 4,
+          "historical_advances": 5,
+          "leak_free_cases": 8,
+          "parallel_witnesses_passed": 2,
+          "principal_valid_fields": 8,
+          "stress_cases_passed": 4
+        }
+      },
+      "client": "claude",
+      "context_window": 286000,
+      "indexed_original_events": 5039,
+      "model": "deepseek-v4-1-flash-261017",
+      "native_session_count": 1,
+      "observed_material": "aerocore-en/1.0",
+      "original_event_index_sha256": "bf05bc5d78f10c7fb597af0552ba121edabbbe04b2ebbb4fcd3998e362c9c26c",
+      "original_live_score": 42.134083146453456,
+      "original_score_sha256": "eb5dc48dafb5193fe45de9c2cac563554aaee2ff2d9c0eac9c402efd7d516679",
+      "private_material_detected": false,
+      "reasoning_effort": "provider-default",
+      "sealed_rounds": 6,
+      "terminal_source_sha256": "adc317d6ef5a9b2cceacbeb49f60d9d4959f595ea535cbf89b9da6ee23dfed86",
+      "usage": {
+        "cached_input": 75478144,
+        "input": 76795922,
+        "input_plus_output": 77427151,
+        "output": 631229,
+        "peak_request_input": 236041
+      }
+    }
+  ],
+  "validated": {
+    "admission": true,
+    "admission_checks": {
+      "binary_format_portability": true,
+      "independent_anchors": true,
+      "native_transport_fixtures": true,
+      "negative_controls": true,
+      "public_wing_visibility": true,
+      "reference_compliant": true,
+      "reference_stages": true,
+      "reference_valid_fields": true,
+      "rig_end_to_end": true,
+      "scorer_exercised": true,
+      "source_isolation": true,
+      "starter_control": true,
+      "unit_suite": true
+    },
+    "admission_sha256": "db3eb87e683498a1af3167c792ad2cac550793f1a293b91e36b80c6be55b4785",
+    "constant_field_rejected": true,
+    "fixture_clients": [
+      "codex",
+      "claude"
+    ],
+    "honest_short_run_accepted": true,
+    "numeric_cross_architecture": {
+      "arm64_runtime": "qemu-user",
+      "cases": 8,
+      "equivalent_and_cross_restart": true,
+      "steps_per_case": 8
+    },
+    "public_wing_taps": [
+      "1l",
+      "1u",
+      "3l",
+      "3u",
+      "5l",
+      "5u"
+    ],
+    "resource_limit_exit": 124,
+    "unit_log_sha256": "2f54e7d6bd56fee75ee0a91f581f37c88f14c6dd4d617fa9d5ed04d31156dd12",
+    "unit_tests": 42,
+    "verified_parts": 82
+  }
+}

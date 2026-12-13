@@ -328,6 +328,7 @@ class GameTests(unittest.TestCase):
 
     @unittest.skipUnless(os.getenv("S10_DOCKER_TEST"), "requires built Docker image")
     def test_native_runner_conditions_with_scripted_seat(self):
+        import subprocess
         from unittest.mock import patch
         from contextlib import redirect_stdout
         from io import StringIO
@@ -357,9 +358,17 @@ class GameTests(unittest.TestCase):
                 call("ready", {})
                 return ("Prior captain handover" if t == 16 else "Done"), None
 
+        check_output = subprocess.check_output
+
+        def version_or_command(argv, *args, **kwargs):
+            if argv == ["codex", "--version"]:
+                return "codex-scripted-fixture"
+            return check_output(argv, *args, **kwargs)
+
         with (
             TemporaryDirectory() as tmp,
             patch("tasks.s10.run.Client", Script),
+            patch("tasks.s10.run.subprocess.check_output", side_effect=version_or_command),
             redirect_stdout(StringIO()),
         ):
             root = Path(tmp)

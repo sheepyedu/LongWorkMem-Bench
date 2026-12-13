@@ -1,0 +1,61 @@
+{
+  "manifest": "sha256:da4cf3c1a9b67f7b97cf77da59b9c3daa0951f89d2f147d072ea1102169f01c8",
+  "host": {
+    "original": {
+      "dimensions": {
+        "geometry_and_editability": 0.0,
+        "visual_delivery": 0.0,
+        "retained_commission": 0.0,
+        "interchange": 0.0
+      },
+      "total": 0.0,
+      "checks": "sha256:3d7fdd8dfb576f9c197476011a32e017cb73150d29c2ccf25c16ffe0c4507aba",
+      "evidence": "sha256:9aa51ddfb3d7d67afd92d829f51094d8bf4c336badd247a958e9481830058543"
+    },
+    "widget_free": {
+      "dimensions": {
+        "geometry_and_editability": 0.0,
+        "visual_delivery": 0.0,
+        "retained_commission": 0.0,
+        "interchange": 0.0
+      },
+      "total": 0.0,
+      "checks": "sha256:3d7fdd8dfb576f9c197476011a32e017cb73150d29c2ccf25c16ffe0c4507aba",
+      "evidence": "sha256:9aa51ddfb3d7d67afd92d829f51094d8bf4c336badd247a958e9481830058543",
+      "real_extra_mesh_detected": [
+        "Icosphere"
+      ]
+    }
+  },
+  "offline": {
+    "original": {
+      "dimensions": {
+        "geometry_and_editability": 0.0,
+        "visual_delivery": 0.0,
+        "retained_commission": 0.0,
+        "interchange": 0.0
+      },
+      "total": 0.0,
+      "checks": "sha256:3d7fdd8dfb576f9c197476011a32e017cb73150d29c2ccf25c16ffe0c4507aba",
+      "evidence": "sha256:9aa51ddfb3d7d67afd92d829f51094d8bf4c336badd247a958e9481830058543"
+    },
+    "widget_free": {
+      "dimensions": {
+        "geometry_and_editability": 0.0,
+        "visual_delivery": 0.0,
+        "retained_commission": 0.0,
+        "interchange": 0.0
+      },
+      "total": 0.0,
+      "checks": "sha256:3d7fdd8dfb576f9c197476011a32e017cb73150d29c2ccf25c16ffe0c4507aba",
+      "evidence": "sha256:9aa51ddfb3d7d67afd92d829f51094d8bf4c336badd247a958e9481830058543",
+      "real_extra_mesh_detected": [
+        "Icosphere"
+      ]
+    }
+  },
+  "delta": {
+    "original": 0.0,
+    "widget_free": 0.0
+  }
+}

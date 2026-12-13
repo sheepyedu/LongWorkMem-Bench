@@ -1,0 +1,27 @@
+{
+  "g2-night-garden-linux-x64.tar.zst": {
+    "path": "/mnt/oss/CPU-DEV/results/g2-gold-faf4836f/g2-night-garden-linux-x64.tar.zst",
+    "bytes": 889783,
+    "sha256": "fb2e44b49a58e74e22d7dee2864f4fbebfe4945b98f9bd4aacb856f2c18b68a7"
+  },
+  "g2-source.tar.zst": {
+    "path": "/mnt/oss/CPU-DEV/work/g2-ruleshift-gold/g2-gold-faf4836f/g2-source.tar.zst",
+    "bytes": 824499,
+    "sha256": "adc02508dfbc3d7300a9fb55274866956e2e2c3a5e6c5ed0ca8f55be00e061c5"
+  },
+  "g2-native-docker.tar.zst": {
+    "path": "/mnt/oss/CPU-DEV/work/g2-ruleshift-gold/g2-gold-faf4836f/g2-native-docker.tar.zst",
+    "bytes": 374018616,
+    "sha256": "911ab290fdf28331f9bc6ab886eb97987800bfeb22b5912f89d2d10298132775"
+  },
+  "g2-runs.tar.zst": {
+    "path": "/mnt/oss/CPU-DEV/results/g2-gold-faf4836f/g2-runs.tar.zst",
+    "bytes": 1562880,
+    "sha256": "91816818ef188c0a2d9644f2e716d537e45e25577a6c34f433d30217052862c6"
+  },
+  "g2-controls.tar.zst": {
+    "path": "/mnt/oss/CPU-DEV/results/g2-gold-faf4836f/g2-controls.tar.zst",
+    "bytes": 4798608,
+    "sha256": "dd3a7e7c074a44be1d9da38a5d60b831eb74cfb7e814107de0075009669eae2c"
+  }
+}

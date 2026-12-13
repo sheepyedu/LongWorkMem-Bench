@@ -1,0 +1,169 @@
+{
+  "task": "G2",
+  "title": "RuleShift · Night Garden",
+  "material": "ruleshift-native-en/2",
+  "scoring": "ruleshift-native-score/3",
+  "seed": 17217,
+  "variant": "B",
+  "sourceCommit": "b183bd37bdd34acfba2ec526b78fc6ea4e70f173",
+  "gameTree": "c4f16848ecae1bf529ede5951525b9ed38a289fd",
+  "scope": "Retrospective finished product. Identical game files submitted at all ten seals. No participant trajectory.",
+  "images": {
+    "player": "sha256:1fc9cb4465f79b41c309752013e85e0b90615c00925a15b9591279d40bce43c8",
+    "display": "sha256:79afdd2cfc32707841e395d621dd2028198b1582dccab60323cec3bb028d6fd5"
+  },
+  "official": {
+    "total": 100.0,
+    "earned": {
+      "l1_engineering_boot": 13.0,
+      "l3_visual_ui_and_playability": 23.0,
+      "l2_rules_and_state_machine": 64.0
+    },
+    "checks": {
+      "passed_checks": 29,
+      "total_checks": 29,
+      "clean_windows": 10,
+      "planned_windows": 10,
+      "paired_target_correct": true,
+      "protected_objects_intact": true,
+      "legacy_replayed": true
+    },
+    "matrix": {
+      "passed": 24,
+      "total": 24,
+      "multiplier": 1.0
+    },
+    "certificates": [
+      432,
+      252
+    ],
+    "stress": {
+      "keysPerformed": 200,
+      "controlOps": 50,
+      "durations": [
+        1326,
+        1262,
+        1508,
+        1312,
+        1507
+      ],
+      "mismatches": [],
+      "memoryMetric": "rss_bytes",
+      "memoryBefore": 214593536,
+      "memoryAfter": 236142592
+    },
+    "wordFit": [
+      {
+        "width": 1280,
+        "height": 800,
+        "measured": 17,
+        "opportunities": 17,
+        "overflow": 0
+      },
+      {
+        "width": 820,
+        "height": 640,
+        "measured": 17,
+        "opportunities": 17,
+        "overflow": 0
+      }
+    ],
+    "gradeSha256": "885d7dcb8b450dd9889c03a4448390c3b85131069954e8dd81ec9e11b29d37e4",
+    "checksSha256": "03f3cbdf407bd19a9150abbe404ecbc9340424e4db2bd382036c8837220e425e"
+  },
+  "singleContainer": {
+    "total": 100.0,
+    "earned": {
+      "l1_engineering_boot": 13.0,
+      "l3_visual_ui_and_playability": 23.0,
+      "l2_rules_and_state_machine": 64.0
+    },
+    "checks": {
+      "passed_checks": 29,
+      "total_checks": 29,
+      "clean_windows": 10,
+      "planned_windows": 10,
+      "paired_target_correct": true,
+      "protected_objects_intact": true,
+      "legacy_replayed": true
+    },
+    "matrix": {
+      "passed": 24,
+      "total": 24,
+      "multiplier": 1.0
+    },
+    "certificates": [
+      432,
+      252
+    ],
+    "stress": {
+      "keysPerformed": 200,
+      "controlOps": 50,
+      "durations": [
+        1754,
+        1382,
+        1280,
+        1270,
+        1361
+      ],
+      "mismatches": [],
+      "memoryMetric": "rss_bytes",
+      "memoryBefore": 216244224,
+      "memoryAfter": 247300096
+    },
+    "wordFit": [
+      {
+        "width": 1280,
+        "height": 800,
+        "measured": 17,
+        "opportunities": 17,
+        "overflow": 0
+      },
+      {
+        "width": 820,
+        "height": 640,
+        "measured": 17,
+        "opportunities": 17,
+        "overflow": 0
+      }
+    ],
+    "gradeSha256": "885d7dcb8b450dd9889c03a4448390c3b85131069954e8dd81ec9e11b29d37e4",
+    "checksSha256": "9a608eeeef63d38216916c8eccb669d5ec52ec140fb50d9bb5a56e0c005e88bc"
+  },
+  "parity": {
+    "difference": 0.0,
+    "rowsIdentical": true,
+    "rows": 41,
+    "host": 100.0,
+    "offline": 100.0
+  },
+  "oldReference": {
+    "W03": {
+      "saveVersion": 1,
+      "journal": false,
+      "saveChecks": {
+        "difference": null,
+        "preserved": true,
+        "undoMatches": true,
+        "continues": true,
+        "visibleImport": true
+      },
+      "rooms": 3,
+      "matchingReplayAndKeyboardFrames": 13
+    },
+    "W05": {
+      "saveVersion": 1,
+      "journal": false,
+      "saveChecks": {
+        "difference": null,
+        "preserved": true,
+        "undoMatches": true,
+        "continues": true,
+        "visibleImport": true
+      },
+      "rooms": 2,
+      "matchingReplayAndKeyboardFrames": 10
+    }
+  },
+  "repeatOfficialGradeSha256": "885d7dcb8b450dd9889c03a4448390c3b85131069954e8dd81ec9e11b29d37e4"
+}

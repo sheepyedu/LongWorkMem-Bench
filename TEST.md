@@ -1,5 +1,15 @@
 # Test guide
 
+## G1, G2, D1 and D2
+
+On PAI DockerBoard, check option parsing with `python -m unittest tests.test_variance_docker`.
+Use the [wrapper](scripts/variance_docker.py) as `docker` and set `LWM_DOCKER_CLI` to the original CLI.
+Verify both the G1 campaign and the D01 reference control on this path, then replay each sealed run.
+
+Run `python -m unittest tests.test_creation -v` to verify public material fingerprints, question discovery, the Codex image option and checkpoint seals. Build the [G1 browser images](tasks/g/g1/) and the [shared Blender image](tasks/d/d1/) to run the published positive and negative controls. Run `replay` on the sealed outputs to check their scores without provider credentials.
+
+G2 runs a native .NET 8 and SDL2 game on a separate CPU display. Build the [G2 CPU images](tasks/g/g2/), install Pillow and run `python -m unittest tests.test_creation tasks.g.g2.tests.test_ruleshift -v`. Run `python -m tasks.g.g2.acceptance RUN_DIRECTORY` in a fresh directory. This exercises all six cases on the single B instance, independent challenge search, physical replay and the 16 × 16 repair matrix. The acceptance receipt must match both the material and scoring versions before a live experiment.
+
 ## S13
 
 Install the host dependencies from `tasks/s13/requirements.txt` and run `python -m unittest discover -s tasks/s13/tests -t .`. The native six-tool preflight uses the isolated Codex client with an offline provider fixture. The sealed-market validator and host/Docker 100-point replay are documented in the [S13 task](tasks/s13/README.md). The six anticipated score ranges are reported separately from release acceptance.
@@ -98,3 +108,14 @@ Run the regulator and resource unit tests with `python -m unittest discover -s t
 ## S14 · Pit Wall
 
 Run `python -m unittest discover -v -s tasks/s14/tests -t .` for material regeneration, all 100 time gates, simultaneous race orders, zero-passive controls, malformed receipts and the public full-score season. The [task guide](tasks/s14/) includes crun acceptance, separate Codex and Claude Code offline wire fixtures, and independent replay. The official CLI scorer also has repository-level tests for missing and malformed terminal receipts.
+
+## S17 · MetroFlow
+
+```bash
+python -m unittest discover -s tasks/s17/tests -t . -v
+python -m unittest rollout.s17.test_review -v
+python -m tasks.s17.calibrate "$METROFLOW_CALIBRATION"
+python -m rollout.s17.archive verify rollout/s17/trajectories
+```
+
+The [operator instructions](tasks/s17/README.md) describe the frozen Docker admission and both native clients. The offline checks exercise each scoring item, the 80-window ledger, incident deduplication, demand coverage, draft access, the visible certificate correction, closed and stale windows, historical record access, atomic edits and independent replay.

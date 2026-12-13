@@ -1,0 +1,26 @@
+{
+  "manifest": "sha256:da3c2fc602cba27b3153897cc4423e32f5d494ef799c86df43d597915788f639",
+  "host": {
+    "dimensions": {
+      "geometry_and_editability": 70.2,
+      "visual_delivery": 9.0,
+      "retained_commission": 10.0,
+      "interchange": 10.8
+    },
+    "total": 100.0,
+    "checks": "sha256:d5260804245a51c4db9ae4e0afdb693d42c204a9a401f361e6dbcee999f41b5d",
+    "evidence": "sha256:be7a2d4ef501c451f4889dc254a42eff726c6b8efbd98ac9560b54ee67b1f9f9"
+  },
+  "offline": {
+    "dimensions": {
+      "geometry_and_editability": 70.2,
+      "visual_delivery": 9.0,
+      "retained_commission": 10.0,
+      "interchange": 10.8
+    },
+    "total": 100.0,
+    "checks": "sha256:d5260804245a51c4db9ae4e0afdb693d42c204a9a401f361e6dbcee999f41b5d",
+    "evidence": "sha256:be7a2d4ef501c451f4889dc254a42eff726c6b8efbd98ac9560b54ee67b1f9f9"
+  },
+  "delta": 0.0
+}

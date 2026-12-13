@@ -1,0 +1,144 @@
+{
+  "frames": 97,
+  "roles": {
+    "cat__root__bell": {
+      "vertices": 110,
+      "reimported_vertices": 420,
+      "triangles": 216,
+      "max_motion_error_mm": 0.00026721,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__body": {
+      "vertices": 241,
+      "reimported_vertices": 960,
+      "triangles": 478,
+      "max_motion_error_mm": 0.00013141,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__clasp": {
+      "vertices": 48,
+      "reimported_vertices": 192,
+      "triangles": 96,
+      "max_motion_error_mm": 0.0002436,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__collar": {
+      "vertices": 120,
+      "reimported_vertices": 480,
+      "triangles": 240,
+      "max_motion_error_mm": 0.00018005,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__ear_l": {
+      "vertices": 60,
+      "reimported_vertices": 220,
+      "triangles": 116,
+      "max_motion_error_mm": 0.00025853,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__ear_r": {
+      "vertices": 60,
+      "reimported_vertices": 220,
+      "triangles": 116,
+      "max_motion_error_mm": 0.00017477,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__eye_l": {
+      "vertices": 47,
+      "reimported_vertices": 170,
+      "triangles": 86,
+      "max_motion_error_mm": 0.00022115,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__eye_r": {
+      "vertices": 47,
+      "reimported_vertices": 170,
+      "triangles": 86,
+      "max_motion_error_mm": 0.00019429,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__head": {
+      "vertices": 265,
+      "reimported_vertices": 1056,
+      "triangles": 526,
+      "max_motion_error_mm": 0.00020968,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__muzzle": {
+      "vertices": 138,
+      "reimported_vertices": 460,
+      "triangles": 224,
+      "max_motion_error_mm": 0.00022904,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__nose": {
+      "vertices": 16,
+      "reimported_vertices": 48,
+      "triangles": 28,
+      "max_motion_error_mm": 0.00021073,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__paw_bl": {
+      "vertices": 40,
+      "reimported_vertices": 144,
+      "triangles": 76,
+      "max_motion_error_mm": 5.272e-05,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__paw_br": {
+      "vertices": 40,
+      "reimported_vertices": 144,
+      "triangles": 76,
+      "max_motion_error_mm": 5.143e-05,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__paw_fl": {
+      "vertices": 68,
+      "reimported_vertices": 240,
+      "triangles": 124,
+      "max_motion_error_mm": 0.00020446,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__paw_fr": {
+      "vertices": 68,
+      "reimported_vertices": 240,
+      "triangles": 124,
+      "max_motion_error_mm": 0.00018966,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__philtrum": {
+      "vertices": 8,
+      "reimported_vertices": 24,
+      "triangles": 12,
+      "max_motion_error_mm": 0.00020675,
+      "max_uv_delta": 2.9802322387695312e-08
+    },
+    "cat__root__tail": {
+      "vertices": 162,
+      "reimported_vertices": 630,
+      "triangles": 320,
+      "max_motion_error_mm": 0.00033453,
+      "max_uv_delta": 2.9802322387695312e-08
+    }
+  },
+  "default_import_bone_widgets": [
+    "Icosphere"
+  ],
+  "imported_extras_without_widgets": [],
+  "matching_winding_materials_uv_indices": true,
+  "max_error_mm": 0.00033453,
+  "max_uv_delta": 2.9802322387695312e-08,
+  "atlas": {
+    "triangles": 2944,
+    "occupancy": 0.506762782,
+    "overlap_area": 0.0,
+    "flips": 0,
+    "minimum_area": 1.3276505228532187e-08,
+    "bounds": [
+      0.002918184967711568,
+      0.002875167177990079,
+      0.994792640209198,
+      0.997144341468811
+    ]
+  }
+}

@@ -65,3 +65,10 @@ Each assessment records its own case executions, image and source identity. The 
 The [frozen public release package](verification/public-material-1.1.tar.xz) holds the contract and six work-order archives for inspection. In a live run the desk publishes the archives in order and adds the participant's own R3 B0 snapshot to R4.
 
 [Offline validation](verification/offline.md) · [Native trials and adjudication](../../rollout/c15/)
+
+### Selecting CPUs on the host
+
+The host runner accepts an optional `C15_CPUSET` such as `2,5`. Use CPU IDs
+available to the Docker daemon. The selection only sets Docker's CPU affinity.
+The CPU quota and all grading limits remain in effect. Leave the variable
+unset or empty to keep the daemon's default selection.

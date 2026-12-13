@@ -1,0 +1,202 @@
+[
+  {
+    "name": "hazard3",
+    "repository": "Wren6991/Hazard3",
+    "revision": "918aaee103df3140fab604ffa0f989579f3304cf",
+    "url": "https://codeload.github.com/Wren6991/Hazard3/tar.gz/918aaee103df3140fab604ffa0f989579f3304cf",
+    "sha256": "5b20534db4a4c712b681861751f2e41f86dc65a0175b17cda5744ac0ca27a388",
+    "bytes": 836449,
+    "file": "hazard3.tgz",
+    "extract": true
+  },
+  {
+    "name": "hazard3-spare",
+    "repository": "Wren6991/Hazard3",
+    "revision": "8af992930f71a69b0e06c38734c1094f41a05ca0",
+    "url": "https://codeload.github.com/Wren6991/Hazard3/tar.gz/8af992930f71a69b0e06c38734c1094f41a05ca0",
+    "sha256": "9f1ededc994cb696746d9b4da412afa22b10fb78c285920772854004c0e9a3a2",
+    "bytes": 608763,
+    "file": "hazard3-spare.tgz",
+    "extract": true
+  },
+  {
+    "name": "libfpga",
+    "repository": "Wren6991/libfpga",
+    "revision": "964ceca7ab31330eda3b65e175afe5ccf23d6ea8",
+    "url": "https://codeload.github.com/Wren6991/libfpga/tar.gz/964ceca7ab31330eda3b65e175afe5ccf23d6ea8",
+    "sha256": "61715c39aae53bbe08bb2e2ef7233dddc48143a9e3331699293535ad045d819c",
+    "bytes": 67859,
+    "file": "libfpga.tgz",
+    "extract": true
+  },
+  {
+    "name": "aes",
+    "repository": "secworks/aes",
+    "revision": "422caf0c7099b00fff748d903e5494812d4a1dde",
+    "url": "https://codeload.github.com/secworks/aes/tar.gz/422caf0c7099b00fff748d903e5494812d4a1dde",
+    "sha256": "1565fc26fab348b22337127c76cd61534445d8b4c16f0a861757e3e0cda75e89",
+    "bytes": 44024,
+    "file": "aes.tgz",
+    "extract": true
+  },
+  {
+    "name": "sha256",
+    "repository": "secworks/sha256",
+    "revision": "9242d918e0660fb8d782144bca0012424b1295dc",
+    "url": "https://codeload.github.com/secworks/sha256/tar.gz/9242d918e0660fb8d782144bca0012424b1295dc",
+    "sha256": "3e68a053dfe031f1f5a26306c2afe558efc79aea53a465a49bc910d7a34da095",
+    "bytes": 38714,
+    "file": "sha256.tgz",
+    "extract": true
+  },
+  {
+    "name": "riscv-tests",
+    "repository": "riscv-software-src/riscv-tests",
+    "revision": "d354105370717e634014241eae710b1dec6d2f72",
+    "url": "https://codeload.github.com/riscv-software-src/riscv-tests/tar.gz/d354105370717e634014241eae710b1dec6d2f72",
+    "sha256": "131102ad7fef7efa46d79a14e953e6722e128840814c06ea4935dabae7723d8b",
+    "bytes": 555205,
+    "file": "riscv-tests.tgz",
+    "extract": true
+  },
+  {
+    "name": "riscv-test-env",
+    "repository": "riscv/riscv-test-env",
+    "revision": "a1c373ec89a3500630bafabf406108a8fc568bcc",
+    "url": "https://codeload.github.com/riscv/riscv-test-env/tar.gz/a1c373ec89a3500630bafabf406108a8fc568bcc",
+    "sha256": "6ba22debbe6dc3f13a35035d8f331d00f6485e328b1b5077712e8fc246d410dc",
+    "bytes": 41205,
+    "file": "riscv-test-env.tgz",
+    "extract": true
+  },
+  {
+    "name": "coremark",
+    "repository": "eembc/coremark",
+    "revision": "1f483d5b8316753a742cbf5590caf5bd0a4e4777",
+    "url": "https://codeload.github.com/eembc/coremark/tar.gz/1f483d5b8316753a742cbf5590caf5bd0a4e4777",
+    "sha256": "4067e7f260218df13f2875d8f821a8ff32a84153c6e0759d7c89f96c0a8bf987",
+    "bytes": 405671,
+    "file": "coremark.tgz",
+    "extract": true
+  },
+  {
+    "name": "embench",
+    "repository": "embench/embench-iot",
+    "revision": "09c2ed8c3b7008c95d08b038de4a3f6dc103ed70",
+    "url": "https://codeload.github.com/embench/embench-iot/tar.gz/09c2ed8c3b7008c95d08b038de4a3f6dc103ed70",
+    "sha256": "715bd9f368564cebb2694c555d35d58028fe0293ac7635a2528863fde57f0480",
+    "bytes": 3395101,
+    "file": "embench.tgz",
+    "extract": true
+  },
+  {
+    "name": "opensta",
+    "repository": "parallaxsw/OpenSTA",
+    "revision": "499e6e723c6a9aa341673a36d619104fa6822b23",
+    "url": "https://codeload.github.com/parallaxsw/OpenSTA/tar.gz/499e6e723c6a9aa341673a36d619104fa6822b23",
+    "sha256": "2fb12544748526bbd84e39f74ad9b68b1ccf92cb812465cb216baf8e1d6de0eb",
+    "bytes": 13572105,
+    "file": "opensta.tgz",
+    "extract": true
+  },
+  {
+    "name": "orfs",
+    "repository": "The-OpenROAD-Project/OpenROAD-flow-scripts",
+    "revision": "e11f4f16fdaebaffdf01d8214e57a2c7043f4f8b",
+    "url": "https://codeload.github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/tar.gz/e11f4f16fdaebaffdf01d8214e57a2c7043f4f8b",
+    "sha256": "c04dc6ed11e9bde979d86ca69bbe7099201183a53c72e804c5117d3ff3f08d1a",
+    "bytes": 505418496,
+    "file": "orfs.tgz",
+    "extract": true
+  },
+  {
+    "name": "sby",
+    "repository": "YosysHQ/sby",
+    "revision": "b21f778333efc1e7c33fe22b56d43f87e4f759d4",
+    "url": "https://codeload.github.com/YosysHQ/sby/tar.gz/b21f778333efc1e7c33fe22b56d43f87e4f759d4",
+    "sha256": "0d9d9b8329b913a5bf82bac12b2e9f40df0dc7d5d77360bc7dae5783757e9c17",
+    "bytes": 180052,
+    "file": "sby.tgz",
+    "extract": true
+  },
+  {
+    "name": "pdk",
+    "repository": "chipfoundry/volare",
+    "revision": "sky130-fa87f8f4bbcc7255b6f0c0fb506960f531ae2392",
+    "url": "https://github.com/chipfoundry/volare/releases/download/sky130-fa87f8f4bbcc7255b6f0c0fb506960f531ae2392/sky130_fd_sc_hd.tar.zst",
+    "file": "sky130_fd_sc_hd.tar.zst",
+    "sha256": "d4081b3c0fbfa2afe31dba789c03157ad137ea08b11910e2c8b3ec81b2a61bf6",
+    "bytes": 166744319,
+    "extract": false
+  },
+  {
+    "name": "cudd",
+    "repository": "ivmai/cudd",
+    "revision": "cudd-3.0.0",
+    "url": "https://codeload.github.com/ivmai/cudd/tar.gz/refs/tags/cudd-3.0.0",
+    "file": "cudd.tgz",
+    "sha256": "5fe145041c594689e6e7cf4cd623d5f2b7c36261708be8c9a72aed72cf67acce",
+    "bytes": 1170745,
+    "extract": false
+  },
+  {
+    "name": "yosys",
+    "repository": "YosysHQ/yosys",
+    "revision": "v0.52",
+    "url": "https://codeload.github.com/YosysHQ/yosys/tar.gz/refs/tags/v0.52",
+    "file": "yosys.tgz",
+    "sha256": "b6212f132edb4127099406ebdd1c6aee0f5db4175d8ce44053c45089e00dabbe",
+    "bytes": 3295413,
+    "extract": false
+  },
+  {
+    "name": "abc",
+    "repository": "YosysHQ/abc",
+    "revision": "e55d316cc9a7f72a84a76eda555aa6ec083c9d0d",
+    "url": "https://codeload.github.com/YosysHQ/abc/tar.gz/e55d316cc9a7f72a84a76eda555aa6ec083c9d0d",
+    "file": "abc.tgz",
+    "sha256": "3572b97f6660f9a6b602c2302d483373e579cd10dc71efb667f08c0144151d26",
+    "bytes": 7057168,
+    "extract": false
+  },
+  {
+    "name": "cxxopts",
+    "repository": "jarro2783/cxxopts",
+    "revision": "v3.2.0",
+    "url": "https://codeload.github.com/jarro2783/cxxopts/tar.gz/refs/tags/v3.2.0",
+    "file": "cxxopts.tgz",
+    "sha256": "9f43fa972532e5df6c5fd5ad0f5bac606cdec541ccaf1732463d8070bbb7f03b",
+    "bytes": 160534,
+    "extract": false
+  },
+  {
+    "name": "openroad-amd64",
+    "repository": "Precision-Innovations/OpenROAD",
+    "revision": "26Q2-1164-g08f67ee5ec",
+    "url": "https://vaultlink.precisioninno.com/api/releases/26Q2-1164-g08f67ee5ec/openroad_26Q2-1164-g08f67ee5ec_amd64-ubuntu-24.04.deb/download",
+    "file": "openroad-amd64.deb",
+    "sha256": "f3f1eeaa18f327503f72cc45dcef5b1514ec2e89726ec53b4553bf4f951168a3",
+    "bytes": 63800256,
+    "extract": false
+  },
+  {
+    "name": "native-codex",
+    "repository": "openai/codex",
+    "revision": "0.174.0-linux-x64",
+    "url": "https://registry.npmjs.org/@openai/codex/-/codex-0.174.0-linux-x64.tgz",
+    "file": "codex.tgz",
+    "sha256": "8e5c8e15326c377a93e4fc713120dfe3c3bb0f29582ec89d053ac8c36fb29052",
+    "bytes": 152999284,
+    "extract": false
+  },
+  {
+    "name": "native-claude",
+    "repository": "@anthropic-ai/claude-code-linux-x64",
+    "revision": "2.1.337",
+    "url": "https://registry.npmjs.org/@anthropic-ai/claude-code-linux-x64/-/claude-code-linux-x64-2.1.337.tgz",
+    "file": "claude.tgz",
+    "sha256": "707ad7e061a871d06bb8bc6ef2d0b8ea9b75402b106bfc31fae0b3e0806740e9",
+    "bytes": 196161336,
+    "extract": false
+  }
+]

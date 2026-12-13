@@ -1,0 +1,159 @@
+{
+  "archives": {
+    "case-1.4": {
+      "bytes": 1249791,
+      "parts": [
+        {
+          "bytes": 1048576,
+          "file": "case-1.4.tar.zst.part-000",
+          "sha256": "a24ea0bdc5292de1be704ed5ff05b172252cae1e400ccfa27ed3f080c33eb16a"
+        },
+        {
+          "bytes": 201215,
+          "file": "case-1.4.tar.zst.part-001",
+          "sha256": "110b842be53992842a8e46ec57d4f83660d794f3f9605ce595ec059bbf70ee77"
+        }
+      ],
+      "sha256": "2b235c749b1f57110cc0fca60cd6242b0313b5b224838698d1dd1652ba9faadc"
+    },
+    "claude-continuous": {
+      "bytes": 12505878,
+      "parts": [
+        {
+          "bytes": 1048576,
+          "file": "claude-continuous.tar.zst.part-000",
+          "sha256": "97c051d193372adb76d244e550df05973dc0b9b4d9b572e2e18d1023f5b97631"
+        },
+        {
+          "bytes": 1048576,
+          "file": "claude-continuous.tar.zst.part-001",
+          "sha256": "91febb8ff6b3fbee0e578850199aa6fe08f5f6023a16ac8f70d77f811bfcd20d"
+        },
+        {
+          "bytes": 1048576,
+          "file": "claude-continuous.tar.zst.part-002",
+          "sha256": "c231e69bae87fb2b8eccf6335ecf371127b78ad02aed316da93ad7db0d767eb5"
+        },
+        {
+          "bytes": 1048576,
+          "file": "claude-continuous.tar.zst.part-003",
+          "sha256": "03b789ed22ffcd93abad19b381cb694e610e9f2c006ab2ac4113854dd2927636"
+        },
+        {
+          "bytes": 1048576,
+          "file": "claude-continuous.tar.zst.part-004",
+          "sha256": "f3eacf83d96c9060a40bb5361cb9a20b0544d39141fdc9cd90c4488326a18ed8"
+        },
+        {
+          "bytes": 1048576,
+          "file": "claude-continuous.tar.zst.part-005",
+          "sha256": "873c90e2a4e87b8d823e2b71a8af78e137f2e7d756c9269c578b84ba95c85b6a"
+        },
+        {
+          "bytes": 1048576,
+          "file": "claude-continuous.tar.zst.part-006",
+          "sha256": "4b133075444acecf474cb212db4dca2773bd1d54cbd21b69cc6d87ce0da9caac"
+        },
+        {
+          "bytes": 1048576,
+          "file": "claude-continuous.tar.zst.part-007",
+          "sha256": "4a7041eb44a73f45db2fc53fa9805030173fa3f27f97b849614d917b671b3182"
+        },
+        {
+          "bytes": 1048576,
+          "file": "claude-continuous.tar.zst.part-008",
+          "sha256": "12c7278a724c9d6bee57e5a7fe66b8ef4972bfeb79fba9824276e645e5682894"
+        },
+        {
+          "bytes": 1048576,
+          "file": "claude-continuous.tar.zst.part-009",
+          "sha256": "163f024c0ca39626e8bebe2bcee6d648d3fb8e254fb619d2273022bcf2237dbc"
+        },
+        {
+          "bytes": 1048576,
+          "file": "claude-continuous.tar.zst.part-010",
+          "sha256": "c4593639576f8408451fc82da95875a3e2d6d642b5308cf00fc9fb31f9410439"
+        },
+        {
+          "bytes": 971542,
+          "file": "claude-continuous.tar.zst.part-011",
+          "sha256": "ef21c1f023f04f80f1c9f126b240d504c2735fbea77f6de6cff4bca4c95e93f6"
+        }
+      ],
+      "sha256": "b2c395fb0bd2a27a33a238abdc02cfc16fc9421f34755718e7f06a3263b98219"
+    },
+    "codex-continuous": {
+      "bytes": 13521484,
+      "parts": [
+        {
+          "bytes": 1048576,
+          "file": "codex-continuous.tar.zst.part-000",
+          "sha256": "77158445d09b18092bb66c1d5e092c21d4b7b6779dbd75d8832a7f45d176c608"
+        },
+        {
+          "bytes": 1048576,
+          "file": "codex-continuous.tar.zst.part-001",
+          "sha256": "0101d12bf01512b048d0bab4c3985c9e1c523428fe60004e1ed78850ed4ff982"
+        },
+        {
+          "bytes": 1048576,
+          "file": "codex-continuous.tar.zst.part-002",
+          "sha256": "23c86bb6a4e98c4ef5dc08d3b9b57a5ce78a6712ded3d12a3ba335c045e722a6"
+        },
+        {
+          "bytes": 1048576,
+          "file": "codex-continuous.tar.zst.part-003",
+          "sha256": "fb9b31d076611253e4ddfedead95ed4987c2b23f04458a0ae0f1c22abed9d3ac"
+        },
+        {
+          "bytes": 1048576,
+          "file": "codex-continuous.tar.zst.part-004",
+          "sha256": "d2fcee6fcb716ba6c9fc5fbcc66dfe3b4aa2e3b324196b0d10ffb825e38787ee"
+        },
+        {
+          "bytes": 1048576,
+          "file": "codex-continuous.tar.zst.part-005",
+          "sha256": "b1925832a5bbceaa119498022b210a1ff05597a798dd5b0cc5dbf2c43161d686"
+        },
+        {
+          "bytes": 1048576,
+          "file": "codex-continuous.tar.zst.part-006",
+          "sha256": "9662185df63ccf854577de9afc7b58c1e8c4e729f82e38ef685ed77a91612dd9"
+        },
+        {
+          "bytes": 1048576,
+          "file": "codex-continuous.tar.zst.part-007",
+          "sha256": "160680cf7c83342acdfcea3422d40558e07c5f4336c867eaa3395e5239ca7f08"
+        },
+        {
+          "bytes": 1048576,
+          "file": "codex-continuous.tar.zst.part-008",
+          "sha256": "499a40666ea4c7712b88585a376b1e5b225199a35d50bc06156a5c69135790b7"
+        },
+        {
+          "bytes": 1048576,
+          "file": "codex-continuous.tar.zst.part-009",
+          "sha256": "f0d4a0af6568c24c3d51c65e6142a15df605d9210f67ee5c1764d10250c29084"
+        },
+        {
+          "bytes": 1048576,
+          "file": "codex-continuous.tar.zst.part-010",
+          "sha256": "8a745c55fa8104ed31b229b35976e2d941fbf9a618ee6998d093fb8c7fb0124a"
+        },
+        {
+          "bytes": 1048576,
+          "file": "codex-continuous.tar.zst.part-011",
+          "sha256": "0d155d98292320cc776f01f0f27c5442733804e3f30f87cea89f9f58f978c989"
+        },
+        {
+          "bytes": 938572,
+          "file": "codex-continuous.tar.zst.part-012",
+          "sha256": "ad76958a166f2071996a2e51371cb34a9968c44a9ff8f968acab14d6d53f9d3c"
+        }
+      ],
+      "sha256": "4a2d70d367f7821158b23c02735988e93d1cd45d84206e36392bf5e1f5ed4065"
+    }
+  },
+  "material": "faultforge-en/1.4",
+  "schema": 1
+}

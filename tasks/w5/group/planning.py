@@ -31,7 +31,7 @@ def scenarios(bank):
 
 
 SCRIPT = """
-import json, subprocess
+import json, os, subprocess
 from openpyxl import load_workbook
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -52,7 +52,7 @@ for label,(seats,day,cash) in CASES.items():
                 for row,edits in EDITS[label].items():
                     for col,value in edits.items(): x.cell(row,col,value)
             w.save(p/'book.xlsx')
-            subprocess.run(['libreoffice','--headless','--convert-to','xlsx','--outdir',str(p/'result'),str(p/'book.xlsx')],check=True,timeout=22,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+            subprocess.run(['libreoffice','--headless','--convert-to','xlsx','--outdir',str(p/'result'),str(p/'book.xlsx')],check=True,env={**os.environ,'MAX_CONCURRENCY':'2','OMP_NUM_THREADS':'1'},timeout=22,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
             wb=load_workbook(p/'result/book.xlsx',read_only=True,data_only=True)
             s=wb['Planning']
             if 'Exchange' in wb: results[label+'/exchange']=list(wb['Exchange'].iter_rows(min_row=2,max_row=8,max_col=11,values_only=True))
@@ -94,6 +94,7 @@ def probe(run, image, bank):
             if isinstance(value, str) and value in (
                 "FileNotFoundError",
                 "TimeoutExpired",
+                "CalledProcessError",
             ):
                 raise RuntimeError("Board recalculation unavailable: " + value)
             output[label] = value

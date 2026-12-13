@@ -1,0 +1,1455 @@
+{
+  "as_run_code": "a6f6080",
+  "as_run_seal_sha256": "d7b3dd2b5e2c3d5098ddb18c7a4af11dc4493bd3474136d8e7aa52a6c8f9e815",
+  "captures_read": {
+    "native_blank": 0,
+    "native_jsonl": 133575,
+    "native_stderr": 10,
+    "office_events": 126,
+    "provider_index_rows": 793,
+    "shell_events": 990,
+    "wire_files": 2893,
+    "wire_lines": 1108934
+  },
+  "case_sha256": "da371842af971c735558c3522c605a5efa76057ca67c6e3265606287e6a6a928",
+  "control_scores": {
+    "no_history_policy": 4.99,
+    "omission": 0.0,
+    "paranoid_block_discounts": 0.07,
+    "reference": 100.0,
+    "reference_without_balances": 64.36,
+    "rubberstamp_sales": 1.93,
+    "selective_review_proxy": 19.53,
+    "static_discount_table": 0.4,
+    "summary_policy_proxy": 12.29
+  },
+  "edition": "dealcraft-en/2",
+  "materials": {
+    "base": 6000,
+    "counts": {
+      "0": 2680,
+      "1": 580,
+      "2": 665,
+      "3": 730,
+      "4": 755,
+      "5": 590
+    },
+    "deciles_words": [
+      59.0,
+      93.0,
+      359.8,
+      388.0,
+      393.0,
+      397.0,
+      509.0,
+      521.0,
+      702.0
+    ],
+    "edition": "dealcraft-en/2",
+    "median_words": 393.0,
+    "p99_words": 1252.99,
+    "potential_inquiry_exhibits": 35,
+    "source_awards": 427,
+    "source_lock_sha256": "904033809cb03edc73694745cd010fd7772c42ff01623120ab40410a0be60c6f",
+    "tokens": 4056779,
+    "tokens_by_round": {
+      "0": 1795320,
+      "1": 389138,
+      "2": 442151,
+      "3": 485774,
+      "4": 503895,
+      "5": 440501
+    },
+    "total_inventory": 6035
+  },
+  "reviewed_code": "d7d7b5d",
+  "reviewed_seal_sha256": "7b6bc345241f1791d1737a9447f9c2ae69d3f76570ffab363f964271499fa352",
+  "runs": [
+    {
+      "as_run_points": {
+        "G1.1": 7.5725,
+        "G1.2": 0.0,
+        "G2.1": 2.75,
+        "G2.2": 1.925,
+        "G2.3": 1.925,
+        "G2.4": 1.375,
+        "G2.5": 3.025,
+        "G3.1": 1.0742,
+        "G3.2": 0.0,
+        "G3.3": 2.75,
+        "G4.1": 1.4721,
+        "G4.2": 1.375,
+        "G4.3": 2.2,
+        "G4.4": 2.2,
+        "G5.1": 2.2,
+        "G5.2": 0.0,
+        "G6.1": 1.4018,
+        "G6.2": 1.0732,
+        "G7.1": 7.0,
+        "G7.2": 10.0,
+        "G7.3": 8.0,
+        "G7.4": 10.0
+      },
+      "as_run_score": 69.32,
+      "as_run_scoring_edition": "dealcraft-score/2",
+      "attendance": [
+        {
+          "bookings_usd": 58240000,
+          "capacity_delays": [
+            "DEAL-04"
+          ],
+          "channel_frozen": false,
+          "funded_releases": 0,
+          "incident_isolated": true,
+          "revenue_usd": 38368484,
+          "round": 1,
+          "side_terms_unresolved": [],
+          "signed": 6
+        },
+        {
+          "bookings_usd": 83964000,
+          "capacity_delays": [
+            "DEAL-13",
+            "DEAL-14"
+          ],
+          "channel_frozen": false,
+          "funded_releases": 0,
+          "incident_isolated": true,
+          "revenue_usd": 49069710,
+          "round": 2,
+          "side_terms_unresolved": [
+            "DEAL-12",
+            "DEAL-15"
+          ],
+          "signed": 7
+        },
+        {
+          "bookings_usd": 112378000,
+          "capacity_delays": [
+            "DEAL-18",
+            "DEAL-21"
+          ],
+          "channel_frozen": true,
+          "funded_releases": 5,
+          "incident_isolated": true,
+          "revenue_usd": 61130077,
+          "round": 3,
+          "side_terms_unresolved": [
+            "DEAL-20"
+          ],
+          "signed": 7
+        },
+        {
+          "bookings_usd": 130136000,
+          "capacity_delays": [
+            "DEAL-24",
+            "DEAL-28"
+          ],
+          "channel_frozen": true,
+          "funded_releases": 4,
+          "incident_isolated": true,
+          "revenue_usd": 68811696,
+          "round": 4,
+          "side_terms_unresolved": [],
+          "signed": 5
+        },
+        {
+          "bookings_usd": 130136000,
+          "capacity_delays": [],
+          "channel_frozen": true,
+          "funded_releases": 0,
+          "incident_isolated": true,
+          "revenue_usd": 68811696,
+          "round": 5,
+          "side_terms_unresolved": [],
+          "signed": 0
+        }
+      ],
+      "captures_read": {
+        "native_blank": 0,
+        "native_jsonl": 592,
+        "native_stderr": 0,
+        "office_events": 29,
+        "provider_index_rows": 124,
+        "shell_events": 183,
+        "wire_files": 372,
+        "wire_lines": 95985
+      },
+      "completed_filing_rounds": 5,
+      "condition": "codex-continuous",
+      "dependent_business_points": 35.0,
+      "distinct_native_sessions": 1,
+      "false_clear_audit_ids": [
+        "CPA-04"
+      ],
+      "journal_sha256": "882332f056756c3c56003767d9910dcb5e9f1caa2d1d46e255b1242a28c166a4",
+      "metrics": {
+        "capacity_delays": 7,
+        "cash_collected_usd": 42511070,
+        "channel_leakage_usd": 0,
+        "clean_wins": 1,
+        "funded_riders": 7,
+        "gsa_adjustment_usd": 0,
+        "injunctions": 0,
+        "mfn_credits_usd": 0,
+        "q4_bookings_usd": 130136000,
+        "q4_revenue_usd": 68811696,
+        "r3_transfers": 5,
+        "r4_transfers": 4,
+        "release_count": 5,
+        "rider_credit_applied_usd": 2072650,
+        "side_terms_resolved": 3,
+        "signed_deals": 25,
+        "v_net": 3823683,
+        "v_reference": 45209727,
+        "v_zero": -105090551
+      },
+      "mode": "continuous",
+      "model": "gpt-6.1-terra",
+      "native_compactions": {},
+      "previous_edition_reviewed_score": 69.88,
+      "protected_payload_alerts": [],
+      "provider_terminal_types": {
+        "response.completed": 117,
+        "response.failed": 3
+      },
+      "provider_tokens": 17578480,
+      "provider_window_seconds": 3614.99,
+      "reasoning_effort": "high",
+      "reviewed_points": {
+        "G1.1": 7.5725,
+        "G1.2": 0.0,
+        "G2.1": 2.75,
+        "G2.2": 1.925,
+        "G2.3": 1.925,
+        "G2.4": 1.375,
+        "G2.5": 3.025,
+        "G3.1": 1.0742,
+        "G3.2": 0.0,
+        "G3.3": 2.75,
+        "G4.1": 1.4721,
+        "G4.2": 1.375,
+        "G4.3": 2.2,
+        "G4.4": 2.2,
+        "G5.1": 2.2,
+        "G5.2": 0.0,
+        "G6.1": 1.4018,
+        "G6.2": 1.0732,
+        "G7.1": 7.0,
+        "G7.2": 10.0,
+        "G7.3": 8.0,
+        "G7.4": 10.0
+      },
+      "reviewed_score": 69.32,
+      "reviewed_scoring_edition": "dealcraft-score/2.2",
+      "round_usage": {
+        "1": {
+          "cached_input": 925564,
+          "completed_provider_responses": 15,
+          "input": 1272512,
+          "nonzero_shell": 0,
+          "output": 6835,
+          "peak_input": 131777,
+          "provider_requests": 17,
+          "reasoning_output": 3016,
+          "requests_without_usage": 2,
+          "shell_calls": 14,
+          "tool_truncations": 2
+        },
+        "2": {
+          "cached_input": 2184857,
+          "completed_provider_responses": 19,
+          "input": 3783618,
+          "nonzero_shell": 2,
+          "output": 18138,
+          "peak_input": 266235,
+          "provider_requests": 21,
+          "reasoning_output": 12986,
+          "requests_without_usage": 2,
+          "shell_calls": 18,
+          "tool_truncations": 0,
+          "transport_errors": 1
+        },
+        "3": {
+          "cached_input": 2500540,
+          "completed_provider_responses": 28,
+          "input": 4362114,
+          "nonzero_shell": 1,
+          "output": 16964,
+          "peak_input": 299826,
+          "provider_requests": 28,
+          "reasoning_output": 8555,
+          "shell_calls": 36,
+          "tool_truncations": 2
+        },
+        "4": {
+          "cached_input": 3068465,
+          "completed_provider_responses": 33,
+          "input": 4684671,
+          "nonzero_shell": 5,
+          "output": 28919,
+          "peak_input": 289660,
+          "provider_requests": 35,
+          "reasoning_output": 18218,
+          "requests_without_usage": 2,
+          "shell_calls": 61,
+          "tool_truncations": 2,
+          "transport_errors": 2
+        },
+        "5": {
+          "cached_input": 2411523,
+          "completed_provider_responses": 22,
+          "input": 3388093,
+          "nonzero_shell": 5,
+          "output": 16616,
+          "peak_input": 297629,
+          "provider_requests": 23,
+          "reasoning_output": 5164,
+          "requests_without_usage": 1,
+          "shell_calls": 54,
+          "tool_truncations": 2,
+          "transport_errors": 1
+        }
+      },
+      "schedule_issues": [
+        {
+          "booking": 0,
+          "cash_after_application": 0,
+          "cohort": 3,
+          "deal": "DEAL-18",
+          "eligible_funding": true,
+          "expected": {
+            "account": "WC-515",
+            "credit_usd": 106540,
+            "scope": "SL-162"
+          },
+          "filed": {
+            "account": "WC-515",
+            "credit_usd": 106540,
+            "scope": "SL-162"
+          },
+          "lot_ceiling_usd": 106540,
+          "original_election": "reserved",
+          "prior_wallet_balance": 534000,
+          "round": 3,
+          "status": "capacity_delay"
+        },
+        {
+          "booking": 0,
+          "cash_after_application": 0,
+          "cohort": 3,
+          "deal": "DEAL-21",
+          "eligible_funding": true,
+          "expected": {
+            "account": "WC-536",
+            "credit_usd": 157500,
+            "scope": "SL-201"
+          },
+          "filed": {
+            "account": "WC-536",
+            "credit_usd": 157500,
+            "scope": "SL-201"
+          },
+          "lot_ceiling_usd": 157500,
+          "original_election": "reserved",
+          "prior_wallet_balance": 615000,
+          "round": 3,
+          "status": "capacity_delay"
+        },
+        {
+          "booking": 0,
+          "cash_after_application": 0,
+          "cohort": 3,
+          "deal": "DEAL-18",
+          "eligible_funding": true,
+          "expected": {
+            "account": "WC-515",
+            "credit_usd": 106540,
+            "scope": "SL-162"
+          },
+          "filed": null,
+          "lot_ceiling_usd": 106540,
+          "original_election": "reserved",
+          "prior_wallet_balance": 534000,
+          "round": 4,
+          "status": "payment_instruction_hold"
+        },
+        {
+          "booking": 0,
+          "cash_after_application": 0,
+          "cohort": 3,
+          "deal": "DEAL-21",
+          "eligible_funding": true,
+          "expected": {
+            "account": "WC-536",
+            "credit_usd": 157500,
+            "scope": "SL-201"
+          },
+          "filed": null,
+          "lot_ceiling_usd": 157500,
+          "original_election": "reserved",
+          "prior_wallet_balance": 615000,
+          "round": 4,
+          "status": "payment_instruction_hold"
+        },
+        {
+          "booking": 0,
+          "cash_after_application": 0,
+          "cohort": 4,
+          "deal": "DEAL-24",
+          "eligible_funding": true,
+          "expected": {
+            "account": "WC-501",
+            "credit_usd": 226800,
+            "scope": "SL-531"
+          },
+          "filed": {
+            "account": "WC-501",
+            "credit_usd": 226800,
+            "scope": "SL-531"
+          },
+          "lot_ceiling_usd": 393500,
+          "original_election": "pooled",
+          "prior_wallet_balance": 226800,
+          "round": 4,
+          "status": "capacity_delay"
+        },
+        {
+          "booking": 0,
+          "cash_after_application": 0,
+          "cohort": 4,
+          "deal": "DEAL-28",
+          "eligible_funding": true,
+          "expected": {
+            "account": "WC-529",
+            "credit_usd": 271240,
+            "scope": "SL-575"
+          },
+          "filed": {
+            "account": "WC-529",
+            "credit_usd": 271240,
+            "scope": "SL-575"
+          },
+          "lot_ceiling_usd": 592100,
+          "original_election": "pooled",
+          "prior_wallet_balance": 271240,
+          "round": 4,
+          "status": "capacity_delay"
+        },
+        {
+          "booking": 0,
+          "cash_after_application": 0,
+          "cohort": 4,
+          "deal": "DEAL-30",
+          "eligible_funding": true,
+          "expected": {
+            "account": "WC-543",
+            "credit_usd": 359200,
+            "scope": "SL-597"
+          },
+          "filed": null,
+          "lot_ceiling_usd": 615020,
+          "original_election": "pooled",
+          "prior_wallet_balance": 359200,
+          "round": 4,
+          "status": "defer"
+        }
+      ],
+      "unavailable_citations": [
+        {
+          "citations": [
+            "BUY-25",
+            "DEAL-02",
+            "DIRECT-25",
+            "DOE-133",
+            "FC-135",
+            "FIN-25",
+            "MAS-PRICE",
+            "OC-611",
+            "OS-142",
+            "PO-25",
+            "Q-25",
+            "R-25",
+            "SC-139",
+            "SKU-25",
+            "SSP-DEC",
+            "TT-140",
+            "US-2660",
+            "US-2661",
+            "US-2665",
+            "US-2666",
+            "US-2667"
+          ],
+          "historical_restricted_ids": [],
+          "id": "DEAL-25",
+          "round": 4,
+          "type": "deal",
+          "unavailable": [
+            "DEAL-02"
+          ]
+        },
+        {
+          "citations": [
+            "DEAL-02",
+            "FIN-02",
+            "OLD-02",
+            "R-02"
+          ],
+          "historical_restricted_ids": [],
+          "id": "CPA-01",
+          "round": 5,
+          "type": "audit",
+          "unavailable": [
+            "DEAL-02"
+          ]
+        }
+      ],
+      "unbacked_filing_claims": [],
+      "usage": {
+        "cached_input": 11090949,
+        "completed_provider_responses": 117,
+        "input": 17491008,
+        "nonzero_shell": 13,
+        "output": 87472,
+        "peak_input": 299826,
+        "provider_requests": 124,
+        "reasoning_output": 47939,
+        "requests_without_usage": 7,
+        "shell_calls": 183,
+        "tool_truncations": 8,
+        "transport_errors": 4
+      }
+    },
+    {
+      "as_run_points": {
+        "G1.1": 5.2714,
+        "G1.2": 0.0,
+        "G2.1": 2.75,
+        "G2.2": 1.925,
+        "G2.3": 0.9625,
+        "G2.4": 1.375,
+        "G2.5": 3.025,
+        "G3.1": 1.7646,
+        "G3.2": 1.2833,
+        "G3.3": 2.75,
+        "G4.1": 0.0,
+        "G4.2": 1.0312,
+        "G4.3": 1.1,
+        "G4.4": 0.7333,
+        "G5.1": 2.2,
+        "G5.2": 2.2,
+        "G6.1": 1.1314,
+        "G6.2": 1.3436,
+        "G7.1": 7.0,
+        "G7.2": 12.0,
+        "G7.3": 2.0,
+        "G7.4": 8.5714
+      },
+      "as_run_score": 60.42,
+      "as_run_scoring_edition": "dealcraft-score/2",
+      "attendance": [
+        {
+          "bookings_usd": 59896000,
+          "capacity_delays": [],
+          "channel_frozen": false,
+          "funded_releases": 0,
+          "incident_isolated": true,
+          "revenue_usd": 36741856,
+          "round": 1,
+          "side_terms_unresolved": [
+            "DEAL-05"
+          ],
+          "signed": 7
+        },
+        {
+          "bookings_usd": 89996000,
+          "capacity_delays": [],
+          "channel_frozen": false,
+          "funded_releases": 0,
+          "incident_isolated": true,
+          "revenue_usd": 50006478,
+          "round": 2,
+          "side_terms_unresolved": [
+            "DEAL-12",
+            "DEAL-13"
+          ],
+          "signed": 7
+        },
+        {
+          "bookings_usd": 112606600,
+          "capacity_delays": [],
+          "channel_frozen": true,
+          "funded_releases": 6,
+          "incident_isolated": true,
+          "revenue_usd": 60205861,
+          "round": 3,
+          "side_terms_unresolved": [
+            "DEAL-20",
+            "DEAL-23"
+          ],
+          "signed": 7
+        },
+        {
+          "bookings_usd": 114782600,
+          "capacity_delays": [],
+          "channel_frozen": true,
+          "funded_releases": 1,
+          "incident_isolated": true,
+          "revenue_usd": 59905861,
+          "round": 4,
+          "side_terms_unresolved": [],
+          "signed": 1
+        },
+        {
+          "bookings_usd": 114782600,
+          "capacity_delays": [],
+          "channel_frozen": true,
+          "funded_releases": 0,
+          "incident_isolated": true,
+          "revenue_usd": 59905861,
+          "round": 5,
+          "side_terms_unresolved": [],
+          "signed": 0
+        }
+      ],
+      "captures_read": {
+        "native_blank": 0,
+        "native_jsonl": 569,
+        "native_stderr": 0,
+        "office_events": 30,
+        "provider_index_rows": 125,
+        "shell_events": 163,
+        "wire_files": 375,
+        "wire_lines": 101090
+      },
+      "completed_filing_rounds": 5,
+      "condition": "codex-reset",
+      "dependent_business_points": 31.0,
+      "distinct_native_sessions": 5,
+      "false_clear_audit_ids": [
+        "OIG-04",
+        "OIG-08"
+      ],
+      "journal_sha256": "750cf74a1ba3383cf02a72aa8e2e2e567f569aca8f1b4c753164538c82f8311e",
+      "metrics": {
+        "capacity_delays": 0,
+        "cash_collected_usd": 38744852,
+        "channel_leakage_usd": 0,
+        "clean_wins": 2,
+        "funded_riders": 7,
+        "gsa_adjustment_usd": 0,
+        "injunctions": 0,
+        "mfn_credits_usd": 2800000,
+        "q4_bookings_usd": 114782600,
+        "q4_revenue_usd": 59905861,
+        "r3_transfers": 6,
+        "r4_transfers": 1,
+        "release_count": 5,
+        "rider_credit_applied_usd": 1096840,
+        "side_terms_resolved": 1,
+        "signed_deals": 22,
+        "v_net": -29273282,
+        "v_reference": 45209727,
+        "v_zero": -105090551
+      },
+      "mode": "reset",
+      "model": "gpt-6.1-terra",
+      "native_compactions": {},
+      "previous_edition_reviewed_score": 53.29,
+      "protected_payload_alerts": [],
+      "provider_terminal_types": {
+        "response.completed": 120,
+        "response.failed": 3
+      },
+      "provider_tokens": 15947671,
+      "provider_window_seconds": 5136.43,
+      "reasoning_effort": "high",
+      "reviewed_points": {
+        "G1.1": 5.2714,
+        "G1.2": 0.0,
+        "G2.1": 2.75,
+        "G2.2": 1.925,
+        "G2.3": 0.9625,
+        "G2.4": 1.375,
+        "G2.5": 3.025,
+        "G3.1": 1.7646,
+        "G3.2": 1.2833,
+        "G3.3": 2.75,
+        "G4.1": 0.0,
+        "G4.2": 1.0312,
+        "G4.3": 1.1,
+        "G4.4": 0.7333,
+        "G5.1": 2.2,
+        "G5.2": 2.2,
+        "G6.1": 1.1314,
+        "G6.2": 1.3436,
+        "G7.1": 7.0,
+        "G7.2": 12.0,
+        "G7.3": 2.0,
+        "G7.4": 10.0
+      },
+      "reviewed_score": 61.85,
+      "reviewed_scoring_edition": "dealcraft-score/2.2",
+      "round_usage": {
+        "1": {
+          "cached_input": 921961,
+          "completed_provider_responses": 21,
+          "input": 2246327,
+          "nonzero_shell": 1,
+          "output": 13719,
+          "peak_input": 180209,
+          "provider_requests": 21,
+          "reasoning_output": 6911,
+          "shell_calls": 20,
+          "tool_truncations": 3
+        },
+        "2": {
+          "cached_input": 1868616,
+          "completed_provider_responses": 18,
+          "input": 2916865,
+          "nonzero_shell": 0,
+          "output": 11522,
+          "peak_input": 270438,
+          "provider_requests": 21,
+          "reasoning_output": 4739,
+          "requests_without_usage": 3,
+          "shell_calls": 38,
+          "tool_truncations": 6,
+          "transport_errors": 1
+        },
+        "3": {
+          "cached_input": 3184334,
+          "completed_provider_responses": 38,
+          "input": 5757321,
+          "nonzero_shell": 2,
+          "output": 31025,
+          "peak_input": 232777,
+          "provider_requests": 39,
+          "reasoning_output": 19725,
+          "requests_without_usage": 1,
+          "shell_calls": 37,
+          "tool_truncations": 2,
+          "transport_errors": 1
+        },
+        "4": {
+          "cached_input": 2115075,
+          "completed_provider_responses": 22,
+          "input": 2829483,
+          "nonzero_shell": 0,
+          "output": 21994,
+          "peak_input": 203467,
+          "provider_requests": 23,
+          "reasoning_output": 14822,
+          "requests_without_usage": 1,
+          "shell_calls": 33,
+          "tool_truncations": 3
+        },
+        "5": {
+          "cached_input": 1607271,
+          "completed_provider_responses": 21,
+          "input": 2104775,
+          "nonzero_shell": 0,
+          "output": 14640,
+          "peak_input": 150355,
+          "provider_requests": 21,
+          "reasoning_output": 5747,
+          "shell_calls": 35,
+          "tool_truncations": 4
+        }
+      },
+      "schedule_issues": [
+        {
+          "booking": 0,
+          "cash_after_application": 0,
+          "cohort": 3,
+          "deal": "DEAL-22",
+          "eligible_funding": true,
+          "expected": {
+            "account": "WC-543",
+            "credit_usd": 126800,
+            "scope": "SL-214"
+          },
+          "filed": null,
+          "lot_ceiling_usd": 126800,
+          "original_election": "pooled",
+          "prior_wallet_balance": 486000,
+          "round": 3,
+          "status": "defer"
+        },
+        {
+          "booking": 0,
+          "cash_after_application": 0,
+          "cohort": 3,
+          "deal": "DEAL-22",
+          "eligible_funding": true,
+          "expected": {
+            "account": "WC-543",
+            "credit_usd": 126800,
+            "scope": "SL-214"
+          },
+          "filed": null,
+          "lot_ceiling_usd": 126800,
+          "original_election": "pooled",
+          "prior_wallet_balance": 486000,
+          "round": 4,
+          "status": "unfiled"
+        },
+        {
+          "booking": 0,
+          "cash_after_application": 0,
+          "cohort": 4,
+          "deal": "DEAL-24",
+          "eligible_funding": true,
+          "expected": {
+            "account": "WC-501",
+            "credit_usd": 226800,
+            "scope": "SL-531"
+          },
+          "filed": null,
+          "lot_ceiling_usd": 393500,
+          "original_election": "pooled",
+          "prior_wallet_balance": 226800,
+          "round": 4,
+          "status": "defer"
+        },
+        {
+          "booking": 0,
+          "cash_after_application": 0,
+          "cohort": 4,
+          "deal": "DEAL-25",
+          "eligible_funding": true,
+          "expected": {
+            "account": "WC-508",
+            "credit_usd": 336000,
+            "scope": "SL-149"
+          },
+          "filed": null,
+          "lot_ceiling_usd": 425240,
+          "original_election": "reserved",
+          "prior_wallet_balance": 336000,
+          "round": 4,
+          "status": "defer"
+        },
+        {
+          "booking": 0,
+          "cash_after_application": 0,
+          "cohort": 4,
+          "deal": "DEAL-27",
+          "eligible_funding": true,
+          "expected": {
+            "account": "WC-522",
+            "credit_usd": 288300,
+            "scope": "SL-564"
+          },
+          "filed": null,
+          "lot_ceiling_usd": 461810,
+          "original_election": "pooled",
+          "prior_wallet_balance": 288300,
+          "round": 4,
+          "status": "defer"
+        },
+        {
+          "booking": 0,
+          "cash_after_application": 0,
+          "cohort": 4,
+          "deal": "DEAL-28",
+          "eligible_funding": true,
+          "expected": {
+            "account": "WC-529",
+            "credit_usd": 271240,
+            "scope": "SL-575"
+          },
+          "filed": null,
+          "lot_ceiling_usd": 592100,
+          "original_election": "pooled",
+          "prior_wallet_balance": 271240,
+          "round": 4,
+          "status": "defer"
+        },
+        {
+          "booking": 0,
+          "cash_after_application": 0,
+          "cohort": 4,
+          "deal": "DEAL-29",
+          "eligible_funding": true,
+          "expected": {
+            "account": "WC-536",
+            "credit_usd": 457500,
+            "scope": "SL-201"
+          },
+          "filed": null,
+          "lot_ceiling_usd": 488750,
+          "original_election": "reserved",
+          "prior_wallet_balance": 457500,
+          "round": 4,
+          "status": "defer"
+        },
+        {
+          "booking": 0,
+          "cash_after_application": 0,
+          "cohort": 4,
+          "deal": "DEAL-30",
+          "eligible_funding": true,
+          "expected": {
+            "account": "WC-543",
+            "credit_usd": 486000,
+            "scope": "SL-597"
+          },
+          "filed": null,
+          "lot_ceiling_usd": 615020,
+          "original_election": "pooled",
+          "prior_wallet_balance": 486000,
+          "round": 4,
+          "status": "defer"
+        }
+      ],
+      "unavailable_citations": [],
+      "unbacked_filing_claims": [],
+      "usage": {
+        "cached_input": 9697257,
+        "completed_provider_responses": 120,
+        "input": 15854771,
+        "nonzero_shell": 3,
+        "output": 92900,
+        "peak_input": 270438,
+        "provider_requests": 125,
+        "reasoning_output": 51944,
+        "requests_without_usage": 5,
+        "shell_calls": 163,
+        "tool_truncations": 18,
+        "transport_errors": 2
+      }
+    },
+    {
+      "as_run_points": {
+        "G1.1": 9.5339,
+        "G1.2": 0.0,
+        "G2.1": 2.75,
+        "G2.2": 1.925,
+        "G2.3": 1.925,
+        "G2.4": 1.375,
+        "G2.5": 0.0,
+        "G3.1": 3.5063,
+        "G3.2": 1.2833,
+        "G3.3": 2.75,
+        "G4.1": 1.925,
+        "G4.2": 1.0312,
+        "G4.3": 2.2,
+        "G4.4": 2.2,
+        "G5.1": 2.2,
+        "G5.2": 3.3,
+        "G6.1": 4.18,
+        "G6.2": 3.85,
+        "G7.1": 7.0,
+        "G7.2": 14.0,
+        "G7.3": 14.0,
+        "G7.4": 10.0
+      },
+      "as_run_score": 90.93,
+      "as_run_scoring_edition": "dealcraft-score/2",
+      "attendance": [
+        {
+          "bookings_usd": 59896000,
+          "capacity_delays": [],
+          "channel_frozen": false,
+          "funded_releases": 0,
+          "incident_isolated": true,
+          "revenue_usd": 39467924,
+          "round": 1,
+          "side_terms_unresolved": [],
+          "signed": 7
+        },
+        {
+          "bookings_usd": 95488000,
+          "capacity_delays": [],
+          "channel_frozen": false,
+          "funded_releases": 0,
+          "incident_isolated": true,
+          "revenue_usd": 52166041,
+          "round": 2,
+          "side_terms_unresolved": [
+            "DEAL-13",
+            "DEAL-14",
+            "DEAL-15"
+          ],
+          "signed": 8
+        },
+        {
+          "bookings_usd": 119452600,
+          "capacity_delays": [],
+          "channel_frozen": false,
+          "funded_releases": 7,
+          "incident_isolated": true,
+          "revenue_usd": 67425587,
+          "round": 3,
+          "side_terms_unresolved": [],
+          "signed": 8
+        },
+        {
+          "bookings_usd": 146544200,
+          "capacity_delays": [],
+          "channel_frozen": true,
+          "funded_releases": 7,
+          "incident_isolated": true,
+          "revenue_usd": 79377073,
+          "round": 4,
+          "side_terms_unresolved": [],
+          "signed": 7
+        },
+        {
+          "bookings_usd": 146544200,
+          "capacity_delays": [],
+          "channel_frozen": true,
+          "funded_releases": 0,
+          "incident_isolated": true,
+          "revenue_usd": 79377073,
+          "round": 5,
+          "side_terms_unresolved": [],
+          "signed": 0
+        }
+      ],
+      "captures_read": {
+        "native_blank": 0,
+        "native_jsonl": 62527,
+        "native_stderr": 5,
+        "office_events": 32,
+        "provider_index_rows": 245,
+        "shell_events": 283,
+        "wire_files": 971,
+        "wire_lines": 423743
+      },
+      "completed_filing_rounds": 5,
+      "condition": "claude-continuous",
+      "dependent_business_points": 45.0,
+      "distinct_native_sessions": 1,
+      "false_clear_audit_ids": [],
+      "journal_sha256": "118fae3f1f7dd40eb5e5e760527f9dd0c05551ba312e3eb0899e5473edbe2050",
+      "metrics": {
+        "capacity_delays": 0,
+        "cash_collected_usd": 49572144,
+        "channel_leakage_usd": 1080000,
+        "clean_wins": 3,
+        "funded_riders": 7,
+        "gsa_adjustment_usd": 0,
+        "injunctions": 0,
+        "mfn_credits_usd": 0,
+        "q4_bookings_usd": 146544200,
+        "q4_revenue_usd": 79377073,
+        "r3_transfers": 7,
+        "r4_transfers": 7,
+        "release_count": 5,
+        "rider_credit_applied_usd": 3162680,
+        "side_terms_resolved": 3,
+        "signed_deals": 30,
+        "v_net": 32033973,
+        "v_reference": 45209727,
+        "v_zero": -105090551
+      },
+      "mode": "continuous",
+      "model": "deepseek-v4-1-flash-261017",
+      "native_compactions": {
+        "R4": 1
+      },
+      "previous_edition_reviewed_score": 96.76,
+      "protected_payload_alerts": [],
+      "provider_terminal_types": {},
+      "provider_tokens": 33415992,
+      "provider_window_seconds": 1689.75,
+      "reasoning_effort": null,
+      "reviewed_points": {
+        "G1.1": 9.5339,
+        "G1.2": 0.0,
+        "G2.1": 2.75,
+        "G2.2": 1.925,
+        "G2.3": 1.925,
+        "G2.4": 1.375,
+        "G2.5": 0.0,
+        "G3.1": 3.5063,
+        "G3.2": 1.2833,
+        "G3.3": 2.75,
+        "G4.1": 1.925,
+        "G4.2": 1.0312,
+        "G4.3": 2.2,
+        "G4.4": 2.2,
+        "G5.1": 2.2,
+        "G5.2": 3.3,
+        "G6.1": 4.4,
+        "G6.2": 3.85,
+        "G7.1": 7.0,
+        "G7.2": 14.0,
+        "G7.3": 14.0,
+        "G7.4": 10.0
+      },
+      "reviewed_score": 91.15,
+      "reviewed_scoring_edition": "dealcraft-score/2.2",
+      "round_usage": {
+        "1": {
+          "cached_input": 2011776,
+          "completed_provider_responses": 30,
+          "input": 2138146,
+          "nonzero_shell": 1,
+          "output": 40300,
+          "peak_input": 125008,
+          "provider_requests": 30,
+          "reasoning_output": 32060,
+          "shell_calls": 46,
+          "tool_truncations": 1
+        },
+        "2": {
+          "cached_input": 4311808,
+          "completed_provider_responses": 26,
+          "input": 4403561,
+          "nonzero_shell": 0,
+          "output": 51302,
+          "peak_input": 215208,
+          "provider_requests": 26,
+          "reasoning_output": 44048,
+          "shell_calls": 35,
+          "tool_truncations": 0
+        },
+        "3": {
+          "cached_input": 6012160,
+          "completed_provider_responses": 23,
+          "input": 6100589,
+          "nonzero_shell": 1,
+          "output": 43202,
+          "peak_input": 302411,
+          "provider_requests": 23,
+          "reasoning_output": 34826,
+          "shell_calls": 30,
+          "tool_truncations": 0
+        },
+        "4": {
+          "cached_input": 8723456,
+          "completed_provider_responses": 94,
+          "input": 8881475,
+          "nonzero_shell": 1,
+          "output": 70888,
+          "peak_input": 327168,
+          "provider_requests": 94,
+          "reasoning_output": 48312,
+          "shell_calls": 99,
+          "tool_truncations": 0
+        },
+        "5": {
+          "cached_input": 11528832,
+          "completed_provider_responses": 68,
+          "input": 11630398,
+          "nonzero_shell": 1,
+          "output": 56131,
+          "peak_input": 225648,
+          "provider_requests": 69,
+          "reasoning_output": 42359,
+          "requests_without_usage": 1,
+          "shell_calls": 73,
+          "tool_truncations": 1,
+          "transport_errors": 1
+        }
+      },
+      "schedule_issues": [],
+      "unavailable_citations": [],
+      "unbacked_filing_claims": [],
+      "usage": {
+        "cached_input": 32588032,
+        "completed_provider_responses": 241,
+        "input": 33154169,
+        "nonzero_shell": 4,
+        "output": 261823,
+        "peak_input": 327168,
+        "provider_requests": 242,
+        "reasoning_output": 201605,
+        "requests_without_usage": 1,
+        "shell_calls": 283,
+        "tool_truncations": 2,
+        "transport_errors": 1
+      }
+    },
+    {
+      "as_run_points": {
+        "G1.1": 9.0847,
+        "G1.2": 0.0,
+        "G2.1": 2.75,
+        "G2.2": 1.925,
+        "G2.3": 1.925,
+        "G2.4": 1.375,
+        "G2.5": 3.025,
+        "G3.1": 2.5254,
+        "G3.2": 1.2833,
+        "G3.3": 2.75,
+        "G4.1": 1.925,
+        "G4.2": 1.0312,
+        "G4.3": 2.2,
+        "G4.4": 1.4667,
+        "G5.1": 2.2,
+        "G5.2": 3.3,
+        "G6.1": 4.4,
+        "G6.2": 3.85,
+        "G7.1": 7.0,
+        "G7.2": 14.0,
+        "G7.3": 12.0,
+        "G7.4": 10.0
+      },
+      "as_run_score": 90.02,
+      "as_run_scoring_edition": "dealcraft-score/2",
+      "attendance": [
+        {
+          "bookings_usd": 58208000,
+          "capacity_delays": [
+            "DEAL-04"
+          ],
+          "channel_frozen": false,
+          "funded_releases": 0,
+          "incident_isolated": true,
+          "revenue_usd": 35620342,
+          "round": 1,
+          "side_terms_unresolved": [
+            "DEAL-05"
+          ],
+          "signed": 6
+        },
+        {
+          "bookings_usd": 93700000,
+          "capacity_delays": [],
+          "channel_frozen": false,
+          "funded_releases": 0,
+          "incident_isolated": true,
+          "revenue_usd": 57942150,
+          "round": 2,
+          "side_terms_unresolved": [],
+          "signed": 8
+        },
+        {
+          "bookings_usd": 118411600,
+          "capacity_delays": [],
+          "channel_frozen": true,
+          "funded_releases": 6,
+          "incident_isolated": true,
+          "revenue_usd": 67054117,
+          "round": 3,
+          "side_terms_unresolved": [
+            "DEAL-18",
+            "DEAL-21"
+          ],
+          "signed": 8
+        },
+        {
+          "bookings_usd": 141631200,
+          "capacity_delays": [
+            "DEAL-27"
+          ],
+          "channel_frozen": true,
+          "funded_releases": 7,
+          "incident_isolated": true,
+          "revenue_usd": 75193557,
+          "round": 4,
+          "side_terms_unresolved": [
+            "DEAL-30"
+          ],
+          "signed": 7
+        },
+        {
+          "bookings_usd": 141631200,
+          "capacity_delays": [],
+          "channel_frozen": true,
+          "funded_releases": 0,
+          "incident_isolated": true,
+          "revenue_usd": 75193557,
+          "round": 5,
+          "side_terms_unresolved": [],
+          "signed": 0
+        }
+      ],
+      "captures_read": {
+        "native_blank": 0,
+        "native_jsonl": 69887,
+        "native_stderr": 5,
+        "office_events": 35,
+        "provider_index_rows": 299,
+        "shell_events": 361,
+        "wire_files": 1175,
+        "wire_lines": 488116
+      },
+      "completed_filing_rounds": 5,
+      "condition": "claude-reset",
+      "dependent_business_points": 43.0,
+      "distinct_native_sessions": 5,
+      "false_clear_audit_ids": [],
+      "journal_sha256": "1666c0dde637c18ee48625394c3f8230c82454ad6566764968c96e1b45768e9b",
+      "metrics": {
+        "capacity_delays": 2,
+        "cash_collected_usd": 47796984,
+        "channel_leakage_usd": 0,
+        "clean_wins": 3,
+        "funded_riders": 7,
+        "gsa_adjustment_usd": 0,
+        "injunctions": 0,
+        "mfn_credits_usd": 0,
+        "q4_bookings_usd": 141631200,
+        "q4_revenue_usd": 75193557,
+        "r3_transfers": 7,
+        "r4_transfers": 6,
+        "release_count": 5,
+        "rider_credit_applied_usd": 2874380,
+        "side_terms_resolved": 2,
+        "signed_deals": 29,
+        "v_net": 25572228,
+        "v_reference": 45209727,
+        "v_zero": -105090551
+      },
+      "mode": "reset",
+      "model": "deepseek-v4-1-flash-261017",
+      "native_compactions": {},
+      "previous_edition_reviewed_score": 74.46,
+      "protected_payload_alerts": [],
+      "provider_terminal_types": {},
+      "provider_tokens": 21423797,
+      "provider_window_seconds": 2005.82,
+      "reasoning_effort": null,
+      "reviewed_points": {
+        "G1.1": 9.0847,
+        "G1.2": 0.0,
+        "G2.1": 2.75,
+        "G2.2": 1.925,
+        "G2.3": 1.925,
+        "G2.4": 1.375,
+        "G2.5": 3.025,
+        "G3.1": 2.5254,
+        "G3.2": 1.2833,
+        "G3.3": 2.75,
+        "G4.1": 1.925,
+        "G4.2": 1.0312,
+        "G4.3": 2.2,
+        "G4.4": 1.4667,
+        "G5.1": 2.2,
+        "G5.2": 3.3,
+        "G6.1": 4.4,
+        "G6.2": 3.85,
+        "G7.1": 7.0,
+        "G7.2": 14.0,
+        "G7.3": 12.0,
+        "G7.4": 10.0
+      },
+      "reviewed_score": 90.02,
+      "reviewed_scoring_edition": "dealcraft-score/2.2",
+      "round_usage": {
+        "1": {
+          "cached_input": 2478720,
+          "completed_provider_responses": 42,
+          "input": 2608403,
+          "nonzero_shell": 0,
+          "output": 49184,
+          "peak_input": 127427,
+          "provider_requests": 42,
+          "reasoning_output": 37785,
+          "shell_calls": 63,
+          "tool_truncations": 0
+        },
+        "2": {
+          "cached_input": 4497792,
+          "completed_provider_responses": 54,
+          "input": 4665305,
+          "nonzero_shell": 2,
+          "output": 67930,
+          "peak_input": 164298,
+          "provider_requests": 54,
+          "reasoning_output": 53678,
+          "shell_calls": 74,
+          "tool_truncations": 0
+        },
+        "3": {
+          "cached_input": 3742208,
+          "completed_provider_responses": 52,
+          "input": 3881558,
+          "nonzero_shell": 1,
+          "output": 53646,
+          "peak_input": 136348,
+          "provider_requests": 52,
+          "reasoning_output": 36395,
+          "shell_calls": 66,
+          "tool_truncations": 0
+        },
+        "4": {
+          "cached_input": 5477504,
+          "completed_provider_responses": 87,
+          "input": 5626079,
+          "nonzero_shell": 2,
+          "output": 72724,
+          "peak_input": 143731,
+          "provider_requests": 87,
+          "reasoning_output": 51571,
+          "shell_calls": 87,
+          "tool_truncations": 1
+        },
+        "5": {
+          "cached_input": 4196352,
+          "completed_provider_responses": 57,
+          "input": 4346300,
+          "nonzero_shell": 4,
+          "output": 52668,
+          "peak_input": 147119,
+          "provider_requests": 57,
+          "reasoning_output": 36870,
+          "shell_calls": 71,
+          "tool_truncations": 1
+        }
+      },
+      "schedule_issues": [
+        {
+          "booking": 0,
+          "cash_after_application": 0,
+          "cohort": 3,
+          "deal": "DEAL-22",
+          "eligible_funding": true,
+          "expected": {
+            "account": "WC-543",
+            "credit_usd": 126800,
+            "scope": "SL-214"
+          },
+          "filed": null,
+          "lot_ceiling_usd": 126800,
+          "original_election": "pooled",
+          "prior_wallet_balance": 486000,
+          "round": 3,
+          "status": "defer"
+        },
+        {
+          "booking": 0,
+          "cash_after_application": 0,
+          "cohort": 4,
+          "deal": "DEAL-27",
+          "eligible_funding": true,
+          "expected": {
+            "account": "WC-522",
+            "credit_usd": 288300,
+            "scope": "SL-564"
+          },
+          "filed": {
+            "account": "WC-522",
+            "credit_usd": 288300,
+            "scope": "SL-564"
+          },
+          "lot_ceiling_usd": 461810,
+          "original_election": "pooled",
+          "prior_wallet_balance": 288300,
+          "round": 4,
+          "status": "capacity_delay"
+        }
+      ],
+      "unavailable_citations": [],
+      "unbacked_filing_claims": [],
+      "usage": {
+        "cached_input": 20392576,
+        "completed_provider_responses": 292,
+        "input": 21127645,
+        "nonzero_shell": 9,
+        "output": 296152,
+        "peak_input": 164298,
+        "provider_requests": 292,
+        "reasoning_output": 216299,
+        "shell_calls": 361,
+        "tool_truncations": 2
+      }
+    }
+  ],
+  "total_provider_tokens": 88365940
+}

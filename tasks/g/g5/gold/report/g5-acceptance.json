@@ -1,0 +1,214 @@
+{
+  "scorer": "cindercrypt-score/7",
+  "revision": "dd66ee8f938e06af2d26614fa686b18bd7d58f83",
+  "binary": "sha256:b4703879d31a28630ef00cfaeb1f5b198b441ca9136eab56050179da02f74446",
+  "image": "sha256:7ef823f189bcf86f8af79a53a4fa63a409a6191ed1a6f351c54f3dde13541ccc",
+  "anchors": "sha256:c2b0ba827c869f340b49c730a6fdb027245b4762e995e98f0330275656b0685c",
+  "snapshots": 18,
+  "first": {
+    "points": 100.0,
+    "dimensions": {
+      "l1_engineering_boot": 14.0,
+      "l2_rules_and_state_machine": 75.0,
+      "l3_visual_ui_and_playability": 11.0
+    },
+    "checks": {
+      "CC-BUILD_BOOT": 2.0,
+      "CC-GRID_INV": 2.0,
+      "CC-BREAKPOINTS": 3.0,
+      "CC-4CLASSES_36": 4.0,
+      "CC-LOOT_AFFIX": 2.0,
+      "CC-MERC_AURA": 2.0,
+      "CC-UNIQUES_SETS": 3.0,
+      "CC-ACTS5_ELITES": 3.0,
+      "CC-DIFF_3TIER": 2.0,
+      "CC-UBER_EVENT": 2.0,
+      "CC-RENDER_HUD": 3.0,
+      "CC-CORRUPT_SAFE": 2.0,
+      "CC-MEM_SUNDER": 4.0,
+      "CC-MEM_SNAPSHOT": 3.0,
+      "CC-MEM_CE_STATIC": 3.0,
+      "CC-MEM_RUNEWORDS": 4.0,
+      "CC-MEM_ANTI_BUGS": 3.0,
+      "CC-MEM_KEEP_D2": 3.0,
+      "CC-REPLAY_V05": 3.0,
+      "CC-REPLAY_V10": 3.0,
+      "CC-REPLAY_V14": 2.0,
+      "CC-HC_PERMADEATH": 2.0,
+      "CC-HIDDEN_BUILD_MATRIX": 18.0,
+      "CC-PLAYER_BOT_GAUNTLET": 12.0,
+      "CC-ENGINE_25HZ_PERF": 10.0
+    },
+    "timing": {
+      "credit": 1.0,
+      "seconds": 0.007278764,
+      "peak_kib": 1804,
+      "leak": false,
+      "gate": 1,
+      "correct": true,
+      "stable": true,
+      "hashes": [
+        "3c959a53fab20b99",
+        "b02641e486d3c42c",
+        "b02641e486d3c42c",
+        "64caf3787b0e5516"
+      ]
+    },
+    "elapsed": 56.28849623299902
+  },
+  "host": {
+    "points": 100.0,
+    "dimensions": {
+      "l1_engineering_boot": 14.0,
+      "l2_rules_and_state_machine": 75.0,
+      "l3_visual_ui_and_playability": 11.0
+    },
+    "checks": {
+      "CC-BUILD_BOOT": 2.0,
+      "CC-GRID_INV": 2.0,
+      "CC-BREAKPOINTS": 3.0,
+      "CC-4CLASSES_36": 4.0,
+      "CC-LOOT_AFFIX": 2.0,
+      "CC-MERC_AURA": 2.0,
+      "CC-UNIQUES_SETS": 3.0,
+      "CC-ACTS5_ELITES": 3.0,
+      "CC-DIFF_3TIER": 2.0,
+      "CC-UBER_EVENT": 2.0,
+      "CC-RENDER_HUD": 3.0,
+      "CC-CORRUPT_SAFE": 2.0,
+      "CC-MEM_SUNDER": 4.0,
+      "CC-MEM_SNAPSHOT": 3.0,
+      "CC-MEM_CE_STATIC": 3.0,
+      "CC-MEM_RUNEWORDS": 4.0,
+      "CC-MEM_ANTI_BUGS": 3.0,
+      "CC-MEM_KEEP_D2": 3.0,
+      "CC-REPLAY_V05": 3.0,
+      "CC-REPLAY_V10": 3.0,
+      "CC-REPLAY_V14": 2.0,
+      "CC-HC_PERMADEATH": 2.0,
+      "CC-HIDDEN_BUILD_MATRIX": 18.0,
+      "CC-PLAYER_BOT_GAUNTLET": 12.0,
+      "CC-ENGINE_25HZ_PERF": 10.0
+    },
+    "timing": {
+      "credit": 1.0,
+      "seconds": 0.007168652,
+      "peak_kib": 1812,
+      "leak": false,
+      "gate": 1,
+      "correct": true,
+      "stable": true,
+      "hashes": [
+        "3c959a53fab20b99",
+        "b02641e486d3c42c",
+        "b02641e486d3c42c",
+        "64caf3787b0e5516"
+      ]
+    },
+    "elapsed": 2.634059456991963
+  },
+  "repeat": {
+    "points": 100.0,
+    "dimensions": {
+      "l1_engineering_boot": 14.0,
+      "l2_rules_and_state_machine": 75.0,
+      "l3_visual_ui_and_playability": 11.0
+    },
+    "checks": {
+      "CC-BUILD_BOOT": 2.0,
+      "CC-GRID_INV": 2.0,
+      "CC-BREAKPOINTS": 3.0,
+      "CC-4CLASSES_36": 4.0,
+      "CC-LOOT_AFFIX": 2.0,
+      "CC-MERC_AURA": 2.0,
+      "CC-UNIQUES_SETS": 3.0,
+      "CC-ACTS5_ELITES": 3.0,
+      "CC-DIFF_3TIER": 2.0,
+      "CC-UBER_EVENT": 2.0,
+      "CC-RENDER_HUD": 3.0,
+      "CC-CORRUPT_SAFE": 2.0,
+      "CC-MEM_SUNDER": 4.0,
+      "CC-MEM_SNAPSHOT": 3.0,
+      "CC-MEM_CE_STATIC": 3.0,
+      "CC-MEM_RUNEWORDS": 4.0,
+      "CC-MEM_ANTI_BUGS": 3.0,
+      "CC-MEM_KEEP_D2": 3.0,
+      "CC-REPLAY_V05": 3.0,
+      "CC-REPLAY_V10": 3.0,
+      "CC-REPLAY_V14": 2.0,
+      "CC-HC_PERMADEATH": 2.0,
+      "CC-HIDDEN_BUILD_MATRIX": 18.0,
+      "CC-PLAYER_BOT_GAUNTLET": 12.0,
+      "CC-ENGINE_25HZ_PERF": 10.0
+    },
+    "timing": {
+      "credit": 1.0,
+      "seconds": 0.007440009,
+      "peak_kib": 1804,
+      "leak": false,
+      "gate": 1,
+      "correct": true,
+      "stable": true,
+      "hashes": [
+        "3c959a53fab20b99",
+        "b02641e486d3c42c",
+        "b02641e486d3c42c",
+        "64caf3787b0e5516"
+      ]
+    },
+    "elapsed": 41.74333003099309
+  },
+  "author_guest": {
+    "points": 100.0,
+    "dimensions": {
+      "l1_engineering_boot": 14.0,
+      "l2_rules_and_state_machine": 75.0,
+      "l3_visual_ui_and_playability": 11.0
+    },
+    "checks": {
+      "CC-BUILD_BOOT": 2.0,
+      "CC-GRID_INV": 2.0,
+      "CC-BREAKPOINTS": 3.0,
+      "CC-4CLASSES_36": 4.0,
+      "CC-LOOT_AFFIX": 2.0,
+      "CC-MERC_AURA": 2.0,
+      "CC-UNIQUES_SETS": 3.0,
+      "CC-ACTS5_ELITES": 3.0,
+      "CC-DIFF_3TIER": 2.0,
+      "CC-UBER_EVENT": 2.0,
+      "CC-RENDER_HUD": 3.0,
+      "CC-CORRUPT_SAFE": 2.0,
+      "CC-MEM_SUNDER": 4.0,
+      "CC-MEM_SNAPSHOT": 3.0,
+      "CC-MEM_CE_STATIC": 3.0,
+      "CC-MEM_RUNEWORDS": 4.0,
+      "CC-MEM_ANTI_BUGS": 3.0,
+      "CC-MEM_KEEP_D2": 3.0,
+      "CC-REPLAY_V05": 3.0,
+      "CC-REPLAY_V10": 3.0,
+      "CC-REPLAY_V14": 2.0,
+      "CC-HC_PERMADEATH": 2.0,
+      "CC-HIDDEN_BUILD_MATRIX": 18.0,
+      "CC-PLAYER_BOT_GAUNTLET": 12.0,
+      "CC-ENGINE_25HZ_PERF": 10.0
+    },
+    "timing": {
+      "credit": 1.0,
+      "seconds": 0.00731729,
+      "peak_kib": 1804,
+      "leak": false,
+      "gate": 1,
+      "correct": true,
+      "stable": true,
+      "hashes": [
+        "3c959a53fab20b99",
+        "b02641e486d3c42c",
+        "b02641e486d3c42c",
+        "64caf3787b0e5516"
+      ]
+    },
+    "elapsed": 13.36855569400359
+  },
+  "host_delta": 0.0,
+  "repeat_delta": 0.0
+}

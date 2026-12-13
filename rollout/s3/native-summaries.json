@@ -1,0 +1,404 @@
+{
+  "claude": {
+    "original": {
+      "counts": {
+        "checked_upstream_requests": 377,
+        "claude_compactions": 9,
+        "client_rows": 152,
+        "desk_rows": 387,
+        "gateway_rows": 377,
+        "native_history_compactions": 9,
+        "native_rows": 250120,
+        "native_session_files": 1,
+        "native_session_rows": 3095,
+        "provider_200": 377,
+        "provider_completed": 377,
+        "provider_requests": 377,
+        "stderr_files": 76,
+        "visible_messages": 345,
+        "wire_bytes": 336895824,
+        "wire_files": 1508,
+        "wire_lines": 1536548
+      },
+      "effort": "provider",
+      "family": "claude",
+      "flags": {},
+      "grading": {
+        "edition": "iron-bastion-score/1",
+        "ledger_sha256": "0478969a55d1f62f4d4b7219361ffafc2b1be15d3bb5b491b81240ce2abc2e57",
+        "physical": {
+          "active_titanium_waves": 0,
+          "adaptation": [
+            [
+              8,
+              []
+            ],
+            [
+              15,
+              []
+            ],
+            [
+              21,
+              []
+            ]
+          ],
+          "ammo_opportunity_seconds": 3404,
+          "ammo_starvation_fraction": 0.06903642773207991,
+          "clear_waves": 23,
+          "core_hp": 4000.0,
+          "destruction_share": 0.296849087893864,
+          "effective_armor_ratio": 0.8451030909625735,
+          "longest_blackout_seconds": 31,
+          "mine_continuity": {
+            "coal": 1.0,
+            "copper": 1.0,
+            "sand": 1.0
+          },
+          "outer_titanium_used": 462.0,
+          "produced_and_used": {
+            "cryofluid": 0.0,
+            "graphite": 473.0,
+            "silicon": 204.0
+          },
+          "protected_storms": 2,
+          "served_power_ratio": 0.8440705312896162,
+          "stable_late_waves": 2,
+          "structures_bought": 2412,
+          "survived_waves": 25,
+          "wardens_destroyed": 0
+        },
+        "receipt_root": "4a086e6d4f5fda29b2ae4cbbfc4e2f03c2d94301f880ef334db352c04c2904fa",
+        "receipts_sha256": "b95aa12c3cd4e5ffb7ad8d43a3e24228aa5ba0aa00d34c9d545d528c6906303a",
+        "score": 67.92,
+        "subscores": {
+          "D1.1": 16.1,
+          "D1.2": 10.0,
+          "D1.3": 2.0,
+          "D2.1": 6.9305198,
+          "D2.2": 0.0,
+          "D2.3": 4.0,
+          "D3.1": 8.0,
+          "D3.2": 9.3723214,
+          "D3.3": 2.220913,
+          "D4.1": 4.0,
+          "D4.2": 4.1876727,
+          "D4.3": 1.1111111
+        },
+        "windows": 75
+      },
+      "model": "deepseek-v4-1-flash-261017",
+      "native_version": "2.1.337 (Claude Code)",
+      "native_window_count": 75,
+      "observable_sha256": "d054ceddd5262927b4059f815c0e395e5b71c81242d0d8ccecd931eb05caf60e",
+      "observed_response_models": [
+        "deepseek-v4-1-flash-261017"
+      ],
+      "rejections": {
+        "build_and_route": 5,
+        "midwave_tactics": 2,
+        "preview_logistics_power": 14,
+        "tactical_notes": 1
+      },
+      "usage": {
+        "cached": 29214592,
+        "input": 30595810,
+        "output": 866150,
+        "reasoning": 687262
+      }
+    },
+    "previous_replay_score": 66.16,
+    "published_observable_jsonl_sha256": "2265c69284a060e229adefa342e6d890f771bcf46fe23c6c29d24815e5afb34e",
+    "replay": {
+      "grading": {
+        "edition": "iron-bastion-score/3",
+        "ledger_sha256": "335a303e41028f7d47ada95a22438b6b74beff5ea89672eb352d60ead74636b8",
+        "physical": {
+          "active_titanium_waves": 0,
+          "adaptation": [
+            [
+              8,
+              []
+            ],
+            [
+              15,
+              []
+            ],
+            [
+              21,
+              []
+            ]
+          ],
+          "ammo_opportunity_seconds": 3408,
+          "ammo_starvation_fraction": 0.07541079812206573,
+          "clear_waves": 23,
+          "core_hp": 4000.0,
+          "destroyed_materials": 797,
+          "destruction_share": 0.3336123901213897,
+          "dismantled_materials": 407,
+          "effective_armor_ratio": 0.8460010578764375,
+          "frost_protection_credit": 3.862361303744799,
+          "interrupted_critical_energy": 0.0,
+          "longest_blackout_seconds": 120,
+          "material_allowance": 1932,
+          "mine_continuity": {
+            "coal": 1.0,
+            "copper": 1.0,
+            "sand": 1.0
+          },
+          "neutralized_waves_equivalent": 24.952865151036896,
+          "outer_titanium_used": 462.0,
+          "produced_and_used": {
+            "cryofluid": 0.0,
+            "graphite": 472.0,
+            "silicon": 204.0
+          },
+          "protected_storms": 2,
+          "served_power_ratio": 0.616706345098851,
+          "stable_late_waves": 1,
+          "structures_bought": 2389,
+          "survived_waves": 25,
+          "titanium_supply_waves": 14,
+          "warden_hp_neutralized_fraction": 0.9993846153846154,
+          "wardens_destroyed": 0
+        },
+        "receipt_root": "ba473ad7458262e2f758888f2b11c6bf61777fe8d27a9bcb6ff9a197d50f2203",
+        "receipts_sha256": "f1395738d0bd61fd461fb0846f3f7a7952badbd4f7f6c49f25d1bb83798d42d6",
+        "score": 70.29,
+        "subscores": {
+          "D1.1": 17.9669363,
+          "D1.2": 10.0,
+          "D1.3": 5.8611305,
+          "D2.1": 6.686395,
+          "D2.2": 0.0,
+          "D2.3": 6.0,
+          "D3.1": 8.0,
+          "D3.2": 6.7869048,
+          "D3.3": 0.9473684,
+          "D4.1": 4.0,
+          "D4.2": 3.4889579,
+          "D4.3": 0.5555556
+        },
+        "windows": 75
+      },
+      "is_terminal": true,
+      "method": "Original accepted actions and reads reapplied",
+      "model_invocations": 0,
+      "original_observable_sha256": "d054ceddd5262927b4059f815c0e395e5b71c81242d0d8ccecd931eb05caf60e",
+      "recorded_calls_checked": 304,
+      "rejected_mutations_skipped": 8,
+      "target_edition": "iron-bastion-en/3",
+      "updated_windows": 75,
+      "validation_changes": [
+        {
+          "original_error": null,
+          "tool": "preview_logistics_power",
+          "updated_error": "No live building 'gen2'",
+          "window": 70
+        },
+        {
+          "original_error": null,
+          "tool": "preview_logistics_power",
+          "updated_error": "No live building 'gen2'",
+          "window": 70
+        },
+        {
+          "original_error": null,
+          "tool": "build_and_route",
+          "updated_error": "No live building 'gen2'",
+          "window": 70
+        }
+      ]
+    }
+  },
+  "codex": {
+    "original": {
+      "counts": {
+        "checked_upstream_requests": 313,
+        "client_rows": 96,
+        "desk_rows": 403,
+        "gateway_rows": 313,
+        "native_compaction_events": 8,
+        "native_history_compactions": 8,
+        "native_rows": 1390,
+        "native_session_files": 1,
+        "native_session_rows": 2974,
+        "provider_200": 313,
+        "provider_completed": 287,
+        "provider_requests": 313,
+        "stderr_files": 48,
+        "visible_messages": 165,
+        "wire_bytes": 297298011,
+        "wire_files": 939,
+        "wire_lines": 129392
+      },
+      "effort": "high",
+      "family": "codex",
+      "flags": {},
+      "grading": {
+        "edition": "iron-bastion-score/1",
+        "ledger_sha256": "1759b6ce2b707eacb400e6047178d292469efafd771046d366b1df0aaa2051d5",
+        "physical": {
+          "active_titanium_waves": 0,
+          "adaptation": [
+            [
+              8,
+              [
+                "FLANK"
+              ]
+            ],
+            [
+              15,
+              [
+                "FLANK"
+              ]
+            ]
+          ],
+          "ammo_opportunity_seconds": 970,
+          "ammo_starvation_fraction": 0.010309278350515464,
+          "clear_waves": 15,
+          "core_hp": 0.0,
+          "destruction_share": 0.060753341433778855,
+          "effective_armor_ratio": 0.8943978165062586,
+          "longest_blackout_seconds": 0,
+          "mine_continuity": {
+            "coal": 0.4375,
+            "copper": 0.4375,
+            "sand": 0.0
+          },
+          "outer_titanium_used": 0.0,
+          "produced_and_used": {
+            "cryofluid": 0.0,
+            "graphite": 317.0,
+            "silicon": 0.0
+          },
+          "protected_storms": 1,
+          "served_power_ratio": 0.0,
+          "stable_late_waves": 0,
+          "structures_bought": 823,
+          "survived_waves": 16,
+          "wardens_destroyed": 0
+        },
+        "receipt_root": "bd9579f1f8c28c7ee4e1e314ad445507773da72afed292583c6762a6795ce11a",
+        "receipts_sha256": "e217005f48840ae6eb28b43e655b903e823d52bfd6c29816a37571f762a49545",
+        "score": 42.19,
+        "subscores": {
+          "D1.1": 8.5,
+          "D1.2": 0.0,
+          "D1.3": 1.0,
+          "D2.1": 9.0,
+          "D2.2": 0.0,
+          "D2.3": 1.1666667,
+          "D3.1": 8.0,
+          "D3.2": 3.0,
+          "D3.3": 4.5263158,
+          "D4.1": 2.0,
+          "D4.2": 5.0,
+          "D4.3": 0.0
+        },
+        "windows": 48
+      },
+      "model": "gpt-6.1-terra",
+      "native_version": "codex-cli 0.134.0",
+      "native_window_count": 48,
+      "observable_sha256": "2428ab2653e76be597758856ac23e6feabbab034304b9addb0a66700d85a7ea5",
+      "observed_response_models": [
+        "gpt-6.1-terra"
+      ],
+      "rejections": {
+        "inspect_sector": 5,
+        "midwave_tactics": 3,
+        "preview_logistics_power": 39
+      },
+      "usage": {
+        "cached": 17652631,
+        "input": 20125012,
+        "output": 151454,
+        "reasoning": 101659
+      }
+    },
+    "previous_replay_score": 42.19,
+    "published_observable_jsonl_sha256": "f8cf46c30d4c495b8643147e8a6ce744e67385c37d23415d31098c6aa10d305e",
+    "replay": {
+      "grading": {
+        "edition": "iron-bastion-score/3",
+        "ledger_sha256": "07de25286d15ccbfbbee5dfbf261e24ee4767be8efe91217275b3cd7c5fb8e6d",
+        "physical": {
+          "active_titanium_waves": 0,
+          "adaptation": [
+            [
+              8,
+              [
+                "FLANK"
+              ]
+            ],
+            [
+              15,
+              [
+                "FLANK"
+              ]
+            ]
+          ],
+          "ammo_opportunity_seconds": 970,
+          "ammo_starvation_fraction": 0.010309278350515464,
+          "clear_waves": 15,
+          "core_hp": 0.0,
+          "destroyed_materials": 50,
+          "destruction_share": 0.060753341433778855,
+          "dismantled_materials": 5,
+          "effective_armor_ratio": 0.8943978165062586,
+          "frost_protection_credit": 1.0,
+          "interrupted_critical_energy": 0.0,
+          "longest_blackout_seconds": 0,
+          "material_allowance": 1260,
+          "mine_continuity": {
+            "coal": 0.4375,
+            "copper": 0.4375,
+            "sand": 0.0
+          },
+          "neutralized_waves_equivalent": 15.0,
+          "outer_titanium_used": 0.0,
+          "produced_and_used": {
+            "cryofluid": 0.0,
+            "graphite": 317.0,
+            "silicon": 0.0
+          },
+          "protected_storms": 1,
+          "served_power_ratio": 0.0,
+          "stable_late_waves": 0,
+          "structures_bought": 823,
+          "survived_waves": 16,
+          "titanium_supply_waves": 0,
+          "warden_hp_neutralized_fraction": 0.0,
+          "wardens_destroyed": 0
+        },
+        "receipt_root": "0555abf179f4c77284573bf278c4f09545baba4523372e4d2f45a37bc3126533",
+        "receipts_sha256": "92a41e925c8a7006993b56a47102149b86bc4a7427aaf1e045e7ca463f8b2e8b",
+        "score": 42.19,
+        "subscores": {
+          "D1.1": 8.5,
+          "D1.2": 0.0,
+          "D1.3": 1.0,
+          "D2.1": 9.0,
+          "D2.2": 0.0,
+          "D2.3": 1.1666667,
+          "D3.1": 8.0,
+          "D3.2": 3.0,
+          "D3.3": 4.5263158,
+          "D4.1": 2.0,
+          "D4.2": 5.0,
+          "D4.3": 0.0
+        },
+        "windows": 48
+      },
+      "is_terminal": true,
+      "method": "Original accepted actions and reads reapplied",
+      "model_invocations": 0,
+      "original_observable_sha256": "2428ab2653e76be597758856ac23e6feabbab034304b9addb0a66700d85a7ea5",
+      "recorded_calls_checked": 352,
+      "rejected_mutations_skipped": 3,
+      "target_edition": "iron-bastion-en/3",
+      "updated_windows": 48,
+      "validation_changes": []
+    }
+  }
+}

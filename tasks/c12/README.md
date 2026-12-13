@@ -1,6 +1,8 @@
 # C12 · SymCore-to-C
 
-The published workstation uses symcore-en/2.2 and the host evaluator uses symcore-score/3.3. Generate a single release with `python -m tasks.c12.workstation DEST --round R1`. The paired trial and earlier trial retain their original material editions. [Final audit and replays](../../rollout/c12/final/README.md) · [Public trajectories and submissions](../../rollout/c12/trajectories/README.md)
+The published workstation uses `symcore-en/2.2`. Generate a single release with `python -m tasks.c12.workstation DEST --round R1`. The paired trial and earlier trial retain their original material editions. [Final audit and replays](../../rollout/c12/final/README.md) · [Public trajectories and submissions](../../rollout/c12/trajectories/README.md)
+
+The host evaluator in this checkout uses `symcore-score/3.4`. Its ELF audit accepts the architecture's glibc loader as a standard runtime dependency when the only import it supplies is the versioned TLS resolver. Published evaluations remain tied to their frozen evaluator archive and score edition.
 
 The upstream reading corpus is locked to the published SymPy 1.13.1 wheel. With that distribution already installed, run the following offline from the repository root. Supply a fresh output directory.
 
@@ -53,6 +55,11 @@ Run the host-only exact differential control against the pinned SymPy installati
     python -m tasks.c12.host.fuzz --seed 482103
 
 The generator emits sparse rational polynomial DAGs with signed evaluation points and six operations. A separate coefficient evaluator computes the exact expected rational. The verifier-side fuzz_worker receives the input case only; host/fuzz_transport.py communicates with a separately launched worker and classifies process failure independently from an exception result. The private extreme-value batch covers 500-digit integer identities, removable singularities near zero, infinite and indeterminate quantities and complex principal branches.
+
+Install `sympy==1.13.1` and `mpmath==1.3.0` in the host virtual environment
+that launches `tasks.c12.host.grade_oci`. The isolated host processes for
+simplification and equation checking ignore `PYTHONPATH`. The scorer checks
+the installed versions before opening an evaluation directory.
 
 ### Frontier control
 
@@ -285,7 +292,22 @@ commands. Build the five dated submissions and generate their frozen cache
 with the reference writer before evaluating the final receipt.
 
     python -m tasks.c12.host.reference_stages CRUN VERIFIER_ROOT PRIVATE_CHECKPOINTS
-    python -m tasks.c12.host.grade_oci --help
+    python scripts/c12_host_grader.py FROZEN_SOURCE HOST_DEPS --help
+
+For a worker using a separate host dependency directory, install the pinned
+SymPy 1.13.1 and mpmath 1.3.0 there and run the launcher preflight before claiming
+a slot. Pass the frozen evaluator's positional arguments and options after
+those two directories. The launcher passes both import roots to the evaluator
+process and preserves its exit status. Use a host temporary directory
+traversable by the mapped OCI verifier UID (for example, `TMPDIR=/var/tmp` on the
+H20 workstation). The evaluator inputs, outputs and logs may stay in a private
+directory.
+
+If the native session has a valid final receipt and the grader fails to start,
+preserve the original attempt. Replay the original intake, egress and inventory
+with the same evaluator edition and seed. Keep the replay separate from the
+original attempt. A verifier startup failure before candidate code runs is an
+infrastructure failure and cannot be used as a score.
 
 The optional frontier memory control uses the same million-entry dense
 symbolic matrix for both libraries and checks 66 entries after construction.
