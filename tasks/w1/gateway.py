@@ -274,7 +274,7 @@ class Gateway:
                     if gw.direct_response:
                         if gw.model == MODEL:
                             payload["thinking"] = {"type": "disabled"}
-                        elif gw.model in QWEN_DIRECT_MODELS:
+                        elif gw.direct_response == "qwen" or gw.model in QWEN_DIRECT_MODELS:
                             payload.update(enable_thinking=False, chat_template_kwargs={"enable_thinking": False})
                         else:
                             raise ValueError("Unknown direct-response model")
