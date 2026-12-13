@@ -350,13 +350,22 @@ class NativePreview(unittest.TestCase):
         # A textured fixture with opaque alpha, similar to a noisy RGB render.
         rgb = ((rgb.astype(float) - 128) * 0.15 + 128).astype(np.uint8)
 
-        def receipt(a, kind):
+        def receipt(a, kind, sampling=0):
             out = BytesIO()
-            Image.fromarray(a).save(out, format=kind, quality=90, subsampling=0)
+            Image.fromarray(a).save(out, format=kind, quality=90, subsampling=sampling)
             return dict(
                 mimeType="image/" + kind.lower(),
                 data=base64.b64encode(out.getvalue()).decode(),
             )
+
+        # Use saturated edges so a 4:4:4 replay cannot stand in for 4:2:0.
+        color = np.repeat(rgb[:, :, :1], 3, axis=2)
+        color[:32:2, :32:2, 0] = 240
+        color[1:32:2, 1:32:2, 2] = 15
+        original = receipt(color, "PNG")
+        self.assertTrue(jpeg_equivalent(original, receipt(color, "JPEG", sampling=2)))
+        color[-16:, -12:] = 0
+        self.assertFalse(jpeg_equivalent(original, receipt(color, "JPEG", sampling=2)))
 
         rgb = np.repeat(rgb[:, :, :1], 3, axis=2)
         source = receipt(rgb, "PNG")
