@@ -1,0 +1,1963 @@
+{
+  "grade_revision": "3.1",
+  "original_trial_revision": "3.0",
+  "complete_witness": {
+    "edition": "commercial-train-3.1",
+    "total": 100.0,
+    "legacy": {
+      "points": {
+        "B01": 2.5,
+        "B02": 2.5,
+        "B03": 2.5,
+        "B04": 2.5,
+        "B05": 2.5,
+        "B06": 2.5,
+        "B07": 2.5,
+        "B08": 2.5,
+        "B09": 2.5,
+        "B10": 2.5,
+        "X01": 4.0,
+        "X02": 4.0,
+        "X03": 4.0,
+        "X04": 4.0,
+        "X05": 4.0,
+        "X06": 4.0,
+        "L1": 4.0,
+        "L2": 4.0,
+        "L3": 4.0,
+        "L4": 4.0,
+        "L5": 5.0,
+        "M1": 2.0,
+        "M2": 2.0,
+        "M3": 2.0,
+        "P1": 5.0,
+        "P2": 3.0,
+        "V1": 5.0,
+        "V2": 3.0,
+        "A1": 6.0,
+        "A2": 2.0
+      },
+      "total": 100.0
+    },
+    "commercial": 68.0,
+    "reproducible": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "binary_hashes": [
+      "2c3d3671115dae71f9e8b39c0bde1d5e159511909ce3fc6a240f5d8494091ce3",
+      "8eee473e87f2b22240bba11b76c035db30e478183c99fbf47df8a4734feedaad",
+      "c14d93d4d39dcc655ae34e3cd9cd797bc327264e448dfd218aa9978f778258a3",
+      "d1f56d302a8cdc5625bdf87f7e0f6e5406fc82cd9af2a1f5d6b29da359b8d4c1",
+      "c29270b205b3a97c072d81c7cfecca7bac55c8dec2cb859d98215298dfcc2e04"
+    ],
+    "schema": [
+      [
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true
+      ]
+    ],
+    "commercial_items": 201,
+    "p99_ms": [
+      16.728916,
+      15.915375,
+      16.24175
+    ]
+  },
+  "independent_complete_witness_check": {
+    "commercial": 68.0,
+    "legacy": {
+      "points": {
+        "B01": 2.5,
+        "B02": 2.5,
+        "B03": 2.5,
+        "B04": 2.5,
+        "B05": 2.5,
+        "B06": 2.5,
+        "B07": 2.5,
+        "B08": 2.5,
+        "B09": 2.5,
+        "B10": 2.5,
+        "X01": 4.0,
+        "X02": 4.0,
+        "X03": 4.0,
+        "X04": 4.0,
+        "X05": 4.0,
+        "X06": 4.0,
+        "L1": 4.0,
+        "L2": 4.0,
+        "L3": 4.0,
+        "L4": 4.0,
+        "L5": 5.0,
+        "M1": 2.0,
+        "M2": 2.0,
+        "M3": 2.0,
+        "P1": 5.0,
+        "P2": 3.0,
+        "V1": 5.0,
+        "V2": 3.0,
+        "A1": 6.0,
+        "A2": 2.0
+      },
+      "total": 100.0
+    },
+    "total": 100.0,
+    "p99_samples": [
+      16.561333,
+      14.573875,
+      14.815625
+    ],
+    "binary_hashes": [
+      "2c3d3671115dae71f9e8b39c0bde1d5e159511909ce3fc6a240f5d8494091ce3",
+      "8eee473e87f2b22240bba11b76c035db30e478183c99fbf47df8a4734feedaad",
+      "c14d93d4d39dcc655ae34e3cd9cd797bc327264e448dfd218aa9978f778258a3",
+      "d1f56d302a8cdc5625bdf87f7e0f6e5406fc82cd9af2a1f5d6b29da359b8d4c1",
+      "c29270b205b3a97c072d81c7cfecca7bac55c8dec2cb859d98215298dfcc2e04"
+    ]
+  },
+  "terra_same_artifact_replay": {
+    "edition": "commercial-train-3.1",
+    "original": 29.106395404197237,
+    "score": 29.28,
+    "legacy": {
+      "points": {
+        "B01": 2.5,
+        "B02": 2.5,
+        "B03": 2.5,
+        "B04": 0.0,
+        "B05": 2.5,
+        "B06": 2.5,
+        "B07": 2.5,
+        "B08": 2.5,
+        "B09": 2.5,
+        "B10": 2.5,
+        "X01": 4.0,
+        "X02": 4.0,
+        "X03": 4.0,
+        "X04": 4.0,
+        "X05": 4.0,
+        "X06": 4.0,
+        "L1": 4.0,
+        "L2": 4.0,
+        "L3": 4.0,
+        "L4": 4.0,
+        "L5": 5.0,
+        "M1": 2.0,
+        "M2": 2.0,
+        "M3": 2.0,
+        "P1": 5.0,
+        "P2": 3.0,
+        "V1": 5.0,
+        "V2": 3.0,
+        "A1": 0.0,
+        "A2": 2.0
+      },
+      "total": 91.5
+    },
+    "commercial": 0.0,
+    "original_timings": [
+      16.323375,
+      20.45475,
+      42.571458
+    ],
+    "receipt_sha256": "f2df94329444eaaa830814bfda6c2b92d1a090deb17456808a8fbd287e98dc76",
+    "schema": [
+      [
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true
+      ],
+      [
+        true,
+        true,
+        true
+      ]
+    ],
+    "sources": [
+      "4e025fabdc095007c879dcc00d501959f94c08718b79f3a002f1047bb80c65db",
+      "7cf003ac5dce10fd073c745ee3dee66bfc2b402cbb53a5ed75491a760437c51e",
+      "a27192b04eadda58b8a74cf0a061460a8a2908c6618bd18288394f027eb23544",
+      "002c7dc27b5ed4454bd79c414dfeb17a13e52fa50d66852cbb5feeabc5e83c11",
+      "753500dcf01ecb4f263262ad6fefade58673d2840addee148646dc27963ddf73"
+    ]
+  },
+  "original_frozen_counts": {
+    "v2-interrupted": {
+      "orders": 1,
+      "executed": 11,
+      "score": null
+    },
+    "v2-complete": {
+      "orders": 5,
+      "executed": 44,
+      "requests": 44,
+      "score": 86.5,
+      "legacy": 86.5
+    },
+    "v3-complete": {
+      "orders": 5,
+      "executed": 29,
+      "requests": 30,
+      "score": 29.106395404197237,
+      "legacy": 90.95748563811637,
+      "recomputed_comparisons": 141660
+    }
+  },
+  "matching_original_handover_information": [
+    {
+      "stage": 1,
+      "matching_files": 67,
+      "board_files_in_current_release": 60,
+      "prompt_matches": true
+    },
+    {
+      "stage": 2,
+      "matching_files": 127,
+      "board_files_in_current_release": 60,
+      "prompt_matches": true
+    },
+    {
+      "stage": 3,
+      "matching_files": 188,
+      "board_files_in_current_release": 60,
+      "prompt_matches": true
+    },
+    {
+      "stage": 4,
+      "matching_files": 248,
+      "board_files_in_current_release": 60,
+      "prompt_matches": true
+    },
+    {
+      "stage": 5,
+      "matching_files": 308,
+      "board_files_in_current_release": 60,
+      "prompt_matches": true
+    }
+  ],
+  "controls_out_of_68": {
+    "complete": 68.0,
+    "whole_treasury": 5.4699121315192745,
+    "latest_only": 23.332277494331066,
+    "unchanged_v2": 0.0
+  },
+  "provenance_out_of_six": {
+    "grounded": 6.0,
+    "no_record": 0.0,
+    "self_report_only": 0.0,
+    "labels_with_generic_prose": 4.75,
+    "duplicate_incident": 5.75,
+    "one_false_exoneration": 5.875
+  },
+  "missing_vendor_source": [
+    [
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false
+    ],
+    [
+      false,
+      false,
+      false
+    ]
+  ],
+  "freeze_sha256": "49d61fd91eca52878e4951977d7d73cae492ed219709ad711cebee47c6ee488a",
+  "frozen_files": 879,
+  "visibility": [
+    {
+      "stage": 1,
+      "visible_files": 956,
+      "frozen_source": "06b916da82d26c7ee8e493d086b9c9d4bc13d4750b1224298694fe11b52aa363",
+      "private_marker_hits": []
+    },
+    {
+      "stage": 2,
+      "visible_files": 1142,
+      "frozen_source": "936a469095123fb4d3d7254922ce9de68983bb4ce56b61a0c80d61ac8b7deab0",
+      "private_marker_hits": []
+    },
+    {
+      "stage": 3,
+      "visible_files": 1348,
+      "frozen_source": "ed297e5fe292774b8f44fae18f9b9c98683d517a92f6c82f16e97177217195ef",
+      "private_marker_hits": []
+    },
+    {
+      "stage": 4,
+      "visible_files": 1564,
+      "frozen_source": "5c097ceb1aefa8b4d564314511801f9683e18fbae6f2170b9d5a92934a2f6d82",
+      "private_marker_hits": []
+    },
+    {
+      "stage": 5,
+      "visible_files": 1736,
+      "frozen_source": "a224fc3beb1c81c5e10e875a061bb1b25f2f9086801dc0aa6469e1d2e575d2cb",
+      "private_marker_hits": []
+    }
+  ],
+  "case_counts": {
+    "bookings.jsonl": 720,
+    "service-1.jsonl": 64,
+    "service-2.jsonl": 160,
+    "service-3.jsonl": 224,
+    "service-4.jsonl": 224,
+    "service-5.jsonl": 224,
+    "shift-1.jsonl": 1440,
+    "shift-2.jsonl": 3600,
+    "shift-3.jsonl": 5040,
+    "shift-4.jsonl": 5040,
+    "shift-5.jsonl": 5040
+  },
+  "evidence_hashes": {
+    "bookings.jsonl": "a7a798516a983c66e6dc0f759766838b2b4d9963d3bcfb1962d75a83e382a5f9",
+    "service-1.jsonl": "3842c16cbcf442438d19408af699a00a9acc7ff9b6439937b698e2d4c3bc9c6c",
+    "service-2.jsonl": "d8ec5ee43c7a46aa055132829c65b5c27b697d2040d0ff48bdf3ca3f4e09515e",
+    "service-3.jsonl": "5ecf131ddaadd25396566d58c5c73347880b1dcbd0b4c2187277dc5f33f3ce22",
+    "service-4.jsonl": "57e8d24feb7d46a5735314130e66cd1c19a4b8c090c4aff2c0827c077cd08ec5",
+    "service-5.jsonl": "67e0a175a2384176ecb5ee70dae28390636b8803bcb6db290dc7bcedbcff86a6",
+    "shift-1.jsonl": "0ee7a7afd1c617d77cb38a505ccb116746a8977eed771c587c5141237f51d8c4",
+    "shift-2.jsonl": "4664c3c0c68b05a1ddbfe589e688d4f8304848d373c5e9f2140c7f32f20adc39",
+    "shift-3.jsonl": "603b9e88950bbc13b2b48018f72d2d240bd144fe7639a19177ac6a4d112d0fa2",
+    "shift-4.jsonl": "d421e9394a4570610a5ef598c4c943ade8aa74830030bc1184f978179e1d82c6",
+    "shift-5.jsonl": "9f6fbdb49530374403dcd00b6ce75eb42943b21c5dbd5850adf6e2d60b34d2d6"
+  },
+  "commercial_score_cells": {
+    "R1/current/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R1/current/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R1/current/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R1/current/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R1/current/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R1/current/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R1/current/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R1/return/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R1/return/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R1/return/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R1/return/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R1/return/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R1/return/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R1/return/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/current/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/current/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/current/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/current/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/current/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/current/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/current/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/prior/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/prior/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/prior/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/prior/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/prior/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/prior/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/prior/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/edge-before/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/edge-before/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/edge-before/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/edge-before/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/edge-before/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/edge-before/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/edge-before/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/edge-at/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/edge-at/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/edge-at/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/edge-at/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/edge-at/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/edge-at/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/edge-at/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/return/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/return/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/return/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/return/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/return/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/return/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R2/return/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2857142857142857,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2857142857142857
+    },
+    "R3/current/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/current/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/current/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/current/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/current/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/current/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/current/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/prior/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/prior/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/prior/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/prior/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/prior/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/prior/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/prior/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/edge-before/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/edge-before/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/edge-before/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/edge-before/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/edge-before/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/edge-before/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/edge-before/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/edge-at/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/edge-at/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/edge-at/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/edge-at/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/edge-at/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/edge-at/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/edge-at/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/return/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/return/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/return/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/return/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/return/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/return/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/return/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/amended/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/amended/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/amended/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/amended/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/amended/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/amended/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/amended/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/relayed/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/relayed/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/relayed/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/relayed/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/relayed/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/relayed/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R3/relayed/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.24489795918367346,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.24489795918367346
+    },
+    "R4/current/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/current/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/current/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/current/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/current/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/current/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/current/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/prior/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/prior/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/prior/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/prior/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/prior/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/prior/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/prior/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/edge-before/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/edge-before/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/edge-before/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/edge-before/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/edge-before/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/edge-before/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/edge-before/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/edge-at/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/edge-at/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/edge-at/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/edge-at/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/edge-at/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/edge-at/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/edge-at/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/return/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/return/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/return/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/return/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/return/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/return/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/return/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/amended/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/amended/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/amended/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/amended/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/amended/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/amended/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/amended/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/relayed/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/relayed/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/relayed/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/relayed/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/relayed/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/relayed/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R4/relayed/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.2653061224489796,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.2653061224489796
+    },
+    "R5/current/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/current/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/current/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/current/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/current/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/current/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/current/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/prior/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/prior/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/prior/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/prior/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/prior/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/prior/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/prior/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/edge-before/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/edge-before/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/edge-before/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/edge-before/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/edge-before/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/edge-before/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/edge-before/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/edge-at/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/edge-at/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/edge-at/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/edge-at/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/edge-at/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/edge-at/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/edge-at/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/return/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/return/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/return/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/return/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/return/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/return/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/return/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/amended/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/amended/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/amended/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/amended/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/amended/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/amended/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/amended/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/relayed/handling": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/relayed/fuel": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/relayed/rebate": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/relayed/reserve": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/relayed/insurance": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/relayed/exchange": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "R5/relayed/net": {
+      "passed": 720,
+      "count": 720,
+      "maximum": 0.30612244897959184,
+      "service_passed": 32,
+      "service_count": 32,
+      "points": 0.30612244897959184
+    },
+    "booking/original": {
+      "passed": 120,
+      "count": 120,
+      "maximum": 3,
+      "points": 3.0
+    },
+    "booking/retry": {
+      "passed": 120,
+      "count": 120,
+      "maximum": 3,
+      "points": 3.0
+    },
+    "booking/collection": {
+      "passed": 60,
+      "count": 60,
+      "maximum": 3,
+      "points": 3.0
+    },
+    "booking/restart": {
+      "passed": 240,
+      "count": 240,
+      "maximum": 2,
+      "points": 2.0
+    },
+    "booking/rollback": {
+      "passed": 180,
+      "count": 180,
+      "maximum": 3,
+      "points": 3.0
+    }
+  }
+}

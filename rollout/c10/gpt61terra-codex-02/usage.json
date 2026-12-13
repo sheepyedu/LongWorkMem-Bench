@@ -1,0 +1,11 @@
+{
+  "usage_updates": 52,
+  "tool_calls": 44,
+  "compact_events": 0,
+  "missing_usage_attempts": [],
+  "inputTokens": 2732953,
+  "outputTokens": 12011,
+  "cachedInputTokens": 2577024,
+  "reasoningOutputTokens": 396,
+  "totalTokens": 2744964
+}

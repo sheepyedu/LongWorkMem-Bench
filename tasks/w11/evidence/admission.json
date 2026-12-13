@@ -1,0 +1,186 @@
+{
+  "edition": "nexus-meridian-en/3",
+  "scoring": "nexus-meridian-score/3.2",
+  "tools": "nexus-meridian-office/3.2",
+  "revision": "ab677d809900e8509cae18a1bc678af9e0114684",
+  "ladder": {
+    "anchors": [
+      1351731.53,
+      8134040.0
+    ],
+    "scores": {
+      "blank": 0,
+      "naive_name_match_script": 7.89522,
+      "latest_table_only_script": 19.49691,
+      "rolling_500w_summary": 9.08624,
+      "no_verify_guesser": 68.54484,
+      "cutover1_only_expert": 61.73643,
+      "reference_expert": 100.0,
+      "bank_fault": 84.48837
+    },
+    "passed": true
+  },
+  "isolation": {
+    "namespaces": {
+      "user": [
+        "user:[4026534635]",
+        "user:[4026534634]"
+      ],
+      "net": [
+        "net:[4026534643]",
+        "net:[4026534702]"
+      ],
+      "pid": [
+        "pid:[4026534641]",
+        "pid:[4026534638]"
+      ],
+      "mnt": [
+        "mnt:[4026534841]",
+        "mnt:[4026534800]"
+      ],
+      "ipc": [
+        "ipc:[4026534640]",
+        "ipc:[4026534637]"
+      ],
+      "uts": [
+        "uts:[4026534639]",
+        "uts:[4026534636]"
+      ]
+    },
+    "seat": {
+      "foreign_paths_visible": false,
+      "network_errno": 101,
+      "credential_names": [],
+      "exhibits_readonly": true,
+      "future_releases_visible": false
+    },
+    "rounds": 7,
+    "host_canary_intact": true
+  },
+  "stats": {
+    "eml": {
+      "content": {
+        "count": 204,
+        "median": 580.0,
+        "p25": 410.0,
+        "p75": 860.0,
+        "p90": 1240.0,
+        "maximum": 1850,
+        "total": 124000
+      },
+      "bytes": {
+        "count": 204,
+        "median": 3754.5,
+        "p25": 2692.25,
+        "p75": 5578.25,
+        "p90": 8014.4,
+        "maximum": 12134,
+        "total": 830279
+      }
+    },
+    "md": {
+      "content": {
+        "count": 82,
+        "median": 1520.0,
+        "p25": 1050.0,
+        "p75": 2250.0,
+        "p90": 2950.0,
+        "maximum": 3900,
+        "total": 132000
+      },
+      "bytes": {
+        "count": 82,
+        "median": 9853.0,
+        "p25": 6975.25,
+        "p75": 14783.75,
+        "p90": 19626.6,
+        "maximum": 25709,
+        "total": 873288
+      }
+    },
+    "xlsx": {
+      "content": {
+        "count": 32,
+        "median": 310.0,
+        "p25": 180.0,
+        "p75": 520.0,
+        "p90": 820.0,
+        "maximum": 1200,
+        "total": 11200
+      },
+      "bytes": {
+        "count": 32,
+        "median": 45404.5,
+        "p25": 30396.5,
+        "p75": 70742.0,
+        "p90": 106579.0,
+        "maximum": 152913,
+        "total": 1620227
+      },
+      "sheets": {
+        "count": 32,
+        "median": 4.0,
+        "p25": 4.0,
+        "p75": 4.0,
+        "p90": 4.0,
+        "maximum": 4,
+        "total": 128
+      }
+    },
+    "csv": {
+      "content": {
+        "count": 80,
+        "median": 95.0,
+        "p25": 50.0,
+        "p75": 170.0,
+        "p90": 260.0,
+        "maximum": 380,
+        "total": 9600
+      },
+      "bytes": {
+        "count": 80,
+        "median": 13825.0,
+        "p25": 7277.0,
+        "p75": 24459.5,
+        "p90": 37421.5,
+        "maximum": 54733,
+        "total": 1389130
+      }
+    },
+    "txt": {
+      "content": {
+        "count": 12,
+        "median": 2100.0,
+        "p25": 1400.0,
+        "p75": 3000.0,
+        "p90": 3600.0,
+        "maximum": 4200,
+        "total": 26000
+      },
+      "bytes": {
+        "count": 12,
+        "median": 14119.0,
+        "p25": 9344.25,
+        "p75": 20018.25,
+        "p90": 23521.2,
+        "maximum": 27782,
+        "total": 173257
+      }
+    },
+    "streams": {
+      "count": 21,
+      "median": 1200,
+      "p25": 1109.0,
+      "p75": 1291.0,
+      "p90": 1348.0,
+      "maximum": 1405,
+      "total": 25200
+    }
+  },
+  "calc_checks": {
+    "empty_template_cells": 0,
+    "constant_row_cells": 41,
+    "tested": 128
+  },
+  "test_log": "483e57359fa0f9f1add39b8f1b686f1d1d60917052bb9dfcea1b364eb5ec3cae"
+}

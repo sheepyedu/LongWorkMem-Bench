@@ -1,0 +1,12 @@
+{
+  "edition": "1",
+  "owner": "dispatcher",
+  "method": "POST",
+  "path": "/v1/confirm",
+  "description": "Acknowledge or defer a delivery under its current lease fence.",
+  "request": {
+    "type": "array",
+    "max": 1024,
+    "items": "ack"
+  }
+}

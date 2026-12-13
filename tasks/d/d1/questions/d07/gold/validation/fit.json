@@ -1,0 +1,44 @@
+{
+  "frames": 49,
+  "collisions": [],
+  "hardware_contacts": [
+    [
+      "bell",
+      "jump_ring"
+    ],
+    [
+      "collar",
+      "jump_ring"
+    ],
+    [
+      "collar",
+      "keep"
+    ],
+    [
+      "jump_ring",
+      "keep"
+    ]
+  ],
+  "max_floor_error_mm": 4e-06,
+  "min_tail_vertex_carton_mm": 10.845,
+  "min_band_vertex_body_mm": 1.81,
+  "min_bell_vertex_body_mm": 4.081,
+  "max_body_tail_edge_relative_change": 0.18448,
+  "excursion_mm": {
+    "head": 34.114,
+    "tail": 18.519
+  },
+  "max_glb_vertex_error_mm": {
+    "1": 0.000217,
+    "13": 0.000219,
+    "25": 0.000273,
+    "37": 0.000178,
+    "49": 0.000217
+  },
+  "mesh_count": 39,
+  "bones": 26,
+  "glb_images": 12,
+  "packed_images": 16,
+  "animation": "A distant footstep",
+  "glb_triangles": 7914
+}

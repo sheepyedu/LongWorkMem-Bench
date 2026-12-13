@@ -1,0 +1,42 @@
+{
+  "R1": {
+    "files": 270,
+    "bytes": 6330700,
+    "median_bytes": 9808.5,
+    "p25_bytes": 1906.5,
+    "p75_bytes": 27184.75,
+    "fingerprint": "afc6b2d6f62ee91d2c993bd9715f805a77099c89071781a33eb85f608a0f5377"
+  },
+  "R2": {
+    "files": 288,
+    "bytes": 6337367,
+    "median_bytes": 8661.5,
+    "p25_bytes": 658.5,
+    "p75_bytes": 25101.25,
+    "fingerprint": "e09eb8d1a05a10ab68d9b36b3ac242342f660acfd4955236b124fcb684317c42"
+  },
+  "R3": {
+    "files": 298,
+    "bytes": 6348058,
+    "median_bytes": 8051.0,
+    "p25_bytes": 648.0,
+    "p75_bytes": 24782.75,
+    "fingerprint": "f0b23a5eadbcf07e19a14c08d6b5ca710f11e7ef6b5a84cc67db51af42e12656"
+  },
+  "R4": {
+    "files": 316,
+    "bytes": 6355584,
+    "median_bytes": 6609.0,
+    "p25_bytes": 573.0,
+    "p75_bytes": 23541.5,
+    "fingerprint": "5419c8d6b5a5f9f457a46aaca66bc8b64be6926e98c605f103b3473543e08c10"
+  },
+  "R5": {
+    "files": 324,
+    "bytes": 6358842,
+    "median_bytes": 6275.0,
+    "p25_bytes": 528.0,
+    "p75_bytes": 22877.0,
+    "fingerprint": "6feda8027b5412a2a41e03b3b5f4f85c98f8a4cb65f1f65125e7d412b7bacfa6"
+  }
+}

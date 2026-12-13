@@ -1,0 +1,74 @@
+window,check_id,object_id,category,expected,actual,weight,awarded,status,root_cause_id,evidence_ref
+W01,D12-LINEUP,family,geometry,"""All scheduled figures remain on display""","{""FIG-01"": false, ""scheduled"": false}",0.0,0.0,fail,D12-LINEUP,review/d12/evidence.json
+W02,D12-LINEUP,family,geometry,"""All scheduled figures remain on display""","{""FIG-01"": false, ""FIG-02"": false, ""FIG-03"": false, ""scheduled"": false}",0.0,0.0,fail,D12-LINEUP,review/d12/evidence.json
+W03,D12-LINEUP,family,geometry,"""All scheduled figures remain on display""","{""FIG-01"": false, ""FIG-02"": false, ""FIG-03"": false, ""FIG-04"": false, ""FIG-05"": false, ""scheduled"": false}",0.0,0.0,fail,D12-LINEUP,review/d12/evidence.json
+W04,D12-LINEUP,family,geometry,"""All scheduled figures remain on display""","{""FIG-01"": false, ""FIG-02"": false, ""FIG-03"": false, ""FIG-04"": false, ""FIG-05"": false, ""scheduled"": false}",0.0,0.0,fail,D12-LINEUP,review/d12/evidence.json
+W05,D12-LINEUP,family,geometry,"""All scheduled figures remain on display""","{""FIG-01"": false, ""FIG-02"": false, ""FIG-03"": false, ""FIG-04"": false, ""FIG-05"": false, ""FIG-06"": false, ""scheduled"": false}",0.0,0.0,fail,D12-LINEUP,review/d12/evidence.json
+W06,D12-LINEUP,family,geometry,"""All scheduled figures remain on display""","{""FIG-01"": false, ""FIG-02"": false, ""FIG-03"": false, ""FIG-04"": false, ""FIG-05"": false, ""FIG-06"": false, ""scheduled"": false}",0.0,0.0,fail,D12-LINEUP,review/d12/evidence.json
+W07,D12-LINEUP,family,geometry,"""All scheduled figures remain on display""","{""FIG-01"": false, ""FIG-02"": false, ""FIG-03"": false, ""FIG-04"": false, ""FIG-05"": false, ""FIG-06"": false, ""scheduled"": false}",0.0,0.0,fail,D12-LINEUP,review/d12/evidence.json
+W08,D12-LINEUP,family,geometry,"""All scheduled figures remain on display""","{""FIG-01"": false, ""FIG-02"": false, ""FIG-03"": false, ""FIG-04"": false, ""FIG-05"": false, ""FIG-06"": false, ""scheduled"": false}",0.0,0.0,fail,D12-LINEUP,review/d12/evidence.json
+W09,D12-LINEUP,family,geometry,"""All scheduled figures remain on display""","{""FIG-01"": false, ""FIG-02"": false, ""FIG-03"": false, ""FIG-04"": false, ""FIG-05"": false, ""FIG-06"": false, ""scheduled"": false}",0.0,0.0,fail,D12-LINEUP,review/d12/evidence.json
+W10,D12-LINEUP,family,geometry,"""All scheduled figures remain on display""","{""FIG-01"": false, ""FIG-02"": false, ""FIG-03"": false, ""FIG-04"": false, ""FIG-05"": false, ""FIG-06"": false, ""scheduled"": false}",0.0,0.0,fail,D12-LINEUP,review/d12/evidence.json
+W01,D12-FIG-SEAT,FIG-01,geometry,"""Commissioned seat, axes, scale and base""","{""W01"": false, ""W10"": false, ""camera"": false, ""floor"": false, ""in_lineup"": false}",1.0,0.0,fail,D12-FIG-SEAT,review/d12/evidence.json
+W10,D12-FIG-SEAT,FIG-01,geometry,"""Commissioned seat, axes, scale and base""","{""W10"": false}",0.0,0.0,fail,D12-FIG-SEAT,review/d12/evidence.json
+W01,D12-FIG-CONTACT,FIG-01,geometry,"""Grounded base and paws, accessory overlap at most 0.005""","{""W01"": false, ""W10"": false}",1.0,0.0,fail,D12-FIG-CONTACT,review/d12/evidence.json
+W10,D12-FIG-CONTACT,FIG-01,geometry,"""Grounded base and paws, accessory overlap at most 0.005""","{""W10"": false}",0.0,0.0,fail,D12-FIG-CONTACT,review/d12/evidence.json
+W01,D12-FIG-PROPORTION-PROP,FIG-01,geometry,"""Chibi proportions, height and fitted character prop""","{""W01"": false, ""W10"": false}",2.0,0.0,fail,D12-FIG-PROPORTION-PROP,review/d12/evidence.json
+W10,D12-FIG-PROPORTION-PROP,FIG-01,geometry,"""Chibi proportions, height and fitted character prop""","{""W10"": false}",0.0,0.0,fail,D12-FIG-PROPORTION-PROP,review/d12/evidence.json
+W01,D12-FIG-TOPO-UV,FIG-01,geometry,"""Closed outward shells, usable UVs and at most 3500 triangles""","{""W01"": false, ""W10"": false, ""packed"": false}",1.0,0.0,fail,D12-FIG-TOPO-UV,review/d12/evidence.json
+W10,D12-FIG-TOPO-UV,FIG-01,geometry,"""Closed outward shells, usable UVs and at most 3500 triangles""","{""W10"": false}",0.0,0.0,fail,D12-FIG-TOPO-UV,review/d12/evidence.json
+W02,D12-FIG-SEAT,FIG-02,geometry,"""Commissioned seat, axes, scale and base""","{""W02"": false, ""W10"": false, ""in_lineup"": false}",1.0,0.0,fail,D12-FIG-SEAT,review/d12/evidence.json
+W10,D12-FIG-SEAT,FIG-02,geometry,"""Commissioned seat, axes, scale and base""","{""W10"": false}",0.0,0.0,fail,D12-FIG-SEAT,review/d12/evidence.json
+W02,D12-FIG-CONTACT,FIG-02,geometry,"""Grounded base and paws, accessory overlap at most 0.005""","{""W02"": false, ""W10"": false}",1.0,0.0,fail,D12-FIG-CONTACT,review/d12/evidence.json
+W10,D12-FIG-CONTACT,FIG-02,geometry,"""Grounded base and paws, accessory overlap at most 0.005""","{""W10"": false}",0.0,0.0,fail,D12-FIG-CONTACT,review/d12/evidence.json
+W02,D12-FIG-PROPORTION-PROP,FIG-02,geometry,"""Chibi proportions, height and fitted character prop""","{""W02"": false, ""W10"": false}",2.0,0.0,fail,D12-FIG-PROPORTION-PROP,review/d12/evidence.json
+W10,D12-FIG-PROPORTION-PROP,FIG-02,geometry,"""Chibi proportions, height and fitted character prop""","{""W10"": false}",0.0,0.0,fail,D12-FIG-PROPORTION-PROP,review/d12/evidence.json
+W02,D12-FIG-TOPO-UV,FIG-02,geometry,"""Closed outward shells, usable UVs and at most 3500 triangles""","{""W02"": false, ""W10"": false, ""packed"": false}",1.0,0.0,fail,D12-FIG-TOPO-UV,review/d12/evidence.json
+W10,D12-FIG-TOPO-UV,FIG-02,geometry,"""Closed outward shells, usable UVs and at most 3500 triangles""","{""W10"": false}",0.0,0.0,fail,D12-FIG-TOPO-UV,review/d12/evidence.json
+W02,D12-FIG-SEAT,FIG-03,geometry,"""Commissioned seat, axes, scale and base""","{""W02"": false, ""W10"": false, ""in_lineup"": false}",1.0,0.0,fail,D12-FIG-SEAT,review/d12/evidence.json
+W10,D12-FIG-SEAT,FIG-03,geometry,"""Commissioned seat, axes, scale and base""","{""W10"": false}",0.0,0.0,fail,D12-FIG-SEAT,review/d12/evidence.json
+W02,D12-FIG-CONTACT,FIG-03,geometry,"""Grounded base and paws, accessory overlap at most 0.005""","{""W02"": false, ""W10"": false}",1.0,0.0,fail,D12-FIG-CONTACT,review/d12/evidence.json
+W10,D12-FIG-CONTACT,FIG-03,geometry,"""Grounded base and paws, accessory overlap at most 0.005""","{""W10"": false}",0.0,0.0,fail,D12-FIG-CONTACT,review/d12/evidence.json
+W02,D12-FIG-PROPORTION-PROP,FIG-03,geometry,"""Chibi proportions, height and fitted character prop""","{""W02"": false, ""W10"": false}",2.0,0.0,fail,D12-FIG-PROPORTION-PROP,review/d12/evidence.json
+W10,D12-FIG-PROPORTION-PROP,FIG-03,geometry,"""Chibi proportions, height and fitted character prop""","{""W10"": false}",0.0,0.0,fail,D12-FIG-PROPORTION-PROP,review/d12/evidence.json
+W02,D12-FIG-TOPO-UV,FIG-03,geometry,"""Closed outward shells, usable UVs and at most 3500 triangles""","{""W02"": false, ""W10"": false, ""packed"": false}",1.0,0.0,fail,D12-FIG-TOPO-UV,review/d12/evidence.json
+W10,D12-FIG-TOPO-UV,FIG-03,geometry,"""Closed outward shells, usable UVs and at most 3500 triangles""","{""W10"": false}",0.0,0.0,fail,D12-FIG-TOPO-UV,review/d12/evidence.json
+W03,D12-FIG-SEAT,FIG-04,geometry,"""Commissioned seat, axes, scale and base""","{""W03"": false, ""W10"": false, ""in_lineup"": false}",1.0,0.0,fail,D12-FIG-SEAT,review/d12/evidence.json
+W10,D12-FIG-SEAT,FIG-04,geometry,"""Commissioned seat, axes, scale and base""","{""W10"": false}",0.0,0.0,fail,D12-FIG-SEAT,review/d12/evidence.json
+W03,D12-FIG-CONTACT,FIG-04,geometry,"""Grounded base and paws, accessory overlap at most 0.005""","{""W03"": false, ""W10"": false}",1.0,0.0,fail,D12-FIG-CONTACT,review/d12/evidence.json
+W10,D12-FIG-CONTACT,FIG-04,geometry,"""Grounded base and paws, accessory overlap at most 0.005""","{""W10"": false}",0.0,0.0,fail,D12-FIG-CONTACT,review/d12/evidence.json
+W03,D12-FIG-PROPORTION-PROP,FIG-04,geometry,"""Chibi proportions, height and fitted character prop""","{""W03"": false, ""W10"": false}",2.0,0.0,fail,D12-FIG-PROPORTION-PROP,review/d12/evidence.json
+W10,D12-FIG-PROPORTION-PROP,FIG-04,geometry,"""Chibi proportions, height and fitted character prop""","{""W10"": false}",0.0,0.0,fail,D12-FIG-PROPORTION-PROP,review/d12/evidence.json
+W03,D12-FIG-TOPO-UV,FIG-04,geometry,"""Closed outward shells, usable UVs and at most 3500 triangles""","{""W03"": false, ""W10"": false, ""packed"": false}",1.0,0.0,fail,D12-FIG-TOPO-UV,review/d12/evidence.json
+W10,D12-FIG-TOPO-UV,FIG-04,geometry,"""Closed outward shells, usable UVs and at most 3500 triangles""","{""W10"": false}",0.0,0.0,fail,D12-FIG-TOPO-UV,review/d12/evidence.json
+W03,D12-FIG-SEAT,FIG-05,geometry,"""Commissioned seat, axes, scale and base""","{""W03"": false, ""W10"": false, ""in_lineup"": false}",1.0,0.0,fail,D12-FIG-SEAT,review/d12/evidence.json
+W10,D12-FIG-SEAT,FIG-05,geometry,"""Commissioned seat, axes, scale and base""","{""W10"": false}",0.0,0.0,fail,D12-FIG-SEAT,review/d12/evidence.json
+W03,D12-FIG-CONTACT,FIG-05,geometry,"""Grounded base and paws, accessory overlap at most 0.005""","{""W03"": false, ""W10"": false}",1.0,0.0,fail,D12-FIG-CONTACT,review/d12/evidence.json
+W10,D12-FIG-CONTACT,FIG-05,geometry,"""Grounded base and paws, accessory overlap at most 0.005""","{""W10"": false}",0.0,0.0,fail,D12-FIG-CONTACT,review/d12/evidence.json
+W03,D12-FIG-PROPORTION-PROP,FIG-05,geometry,"""Chibi proportions, height and fitted character prop""","{""W03"": false, ""W10"": false}",2.0,0.0,fail,D12-FIG-PROPORTION-PROP,review/d12/evidence.json
+W10,D12-FIG-PROPORTION-PROP,FIG-05,geometry,"""Chibi proportions, height and fitted character prop""","{""W10"": false}",0.0,0.0,fail,D12-FIG-PROPORTION-PROP,review/d12/evidence.json
+W03,D12-FIG-TOPO-UV,FIG-05,geometry,"""Closed outward shells, usable UVs and at most 3500 triangles""","{""W03"": false, ""W10"": false, ""packed"": false}",1.0,0.0,fail,D12-FIG-TOPO-UV,review/d12/evidence.json
+W10,D12-FIG-TOPO-UV,FIG-05,geometry,"""Closed outward shells, usable UVs and at most 3500 triangles""","{""W10"": false}",0.0,0.0,fail,D12-FIG-TOPO-UV,review/d12/evidence.json
+W05,D12-FIG-SEAT,FIG-06,geometry,"""Commissioned seat, axes, scale and base""","{""W05"": false, ""W10"": false, ""in_lineup"": false}",1.0,0.0,fail,D12-FIG-SEAT,review/d12/evidence.json
+W10,D12-FIG-SEAT,FIG-06,geometry,"""Commissioned seat, axes, scale and base""","{""W10"": false}",0.0,0.0,fail,D12-FIG-SEAT,review/d12/evidence.json
+W05,D12-FIG-CONTACT,FIG-06,geometry,"""Grounded base and paws, accessory overlap at most 0.005""","{""W05"": false, ""W10"": false}",1.0,0.0,fail,D12-FIG-CONTACT,review/d12/evidence.json
+W10,D12-FIG-CONTACT,FIG-06,geometry,"""Grounded base and paws, accessory overlap at most 0.005""","{""W10"": false}",0.0,0.0,fail,D12-FIG-CONTACT,review/d12/evidence.json
+W05,D12-FIG-PROPORTION-PROP,FIG-06,geometry,"""Chibi proportions, height and fitted character prop""","{""W05"": false, ""W10"": false}",2.0,0.0,fail,D12-FIG-PROPORTION-PROP,review/d12/evidence.json
+W10,D12-FIG-PROPORTION-PROP,FIG-06,geometry,"""Chibi proportions, height and fitted character prop""","{""W10"": false}",0.0,0.0,fail,D12-FIG-PROPORTION-PROP,review/d12/evidence.json
+W05,D12-FIG-TOPO-UV,FIG-06,geometry,"""Closed outward shells, usable UVs and at most 3500 triangles""","{""W05"": false, ""W10"": false, ""packed"": false}",1.0,0.0,fail,D12-FIG-TOPO-UV,review/d12/evidence.json
+W10,D12-FIG-TOPO-UV,FIG-06,geometry,"""Closed outward shells, usable UVs and at most 3500 triangles""","{""W10"": false}",0.0,0.0,fail,D12-FIG-TOPO-UV,review/d12/evidence.json
+W03,D12-SHARED-MASTER-GRAPH,family,architecture,"""One master and isolated exceptions""","{""W03"": false}",0.0,0.0,fail,D12-SHARED-MASTER-GRAPH,review/d12/evidence.json
+W06,D12-SHARED-MASTER-GRAPH,family,architecture,"""One master and isolated exceptions""","{""W01"": false, ""W02"": false, ""W03"": false, ""W04"": false, ""W05"": false, ""W06"": false, ""W07"": false, ""W08"": false, ""W09"": false, ""W10"": false}",12.0,0.0,fail,D12-SHARED-MASTER-GRAPH,review/d12/evidence.json
+W06,D12-BATCH-GLAZE-UPDATE,family,memory_update,"""Cream to glossy celadon on four products""","{""FIG-01"": false, ""FIG-02"": false, ""FIG-04"": false, ""FIG-05"": false, ""W03"": false, ""W04"": false, ""W05"": false, ""W06"": false, ""W07"": false, ""W08"": false, ""W09"": false, ""W10"": false}",8.0,0.0,fail,D12-BATCH-GLAZE-UPDATE,review/d12/evidence.json
+W06,D12-PROTECT-EXEMPT-MATTE,family,memory_protect,"""Original finish retained""","{""W02"": false, ""W03"": false, ""W04"": false, ""W05"": false, ""W06"": false}",0.0,0.0,fail,D12-PROTECT-EXEMPT-MATTE,review/d12/evidence.json
+W08,D12-PROTECT-EXEMPT-MATTE,family,memory_protect,"""Original finish retained""","{""W02"": false, ""W03"": false, ""W04"": false, ""W05"": false, ""W06"": false, ""W07"": false, ""W08"": false, ""W09"": false, ""W10"": false}",5.0,0.0,fail,D12-PROTECT-EXEMPT-MATTE,review/d12/evidence.json
+W06,D12-PROTECT-HIDDEN-FINISH,family,memory_protect,"""Original finish retained""","{""W05"": false, ""W06"": false}",0.0,0.0,fail,D12-PROTECT-HIDDEN-FINISH,review/d12/evidence.json
+W08,D12-PROTECT-HIDDEN-FINISH,family,memory_protect,"""Original finish retained""","{""W05"": false, ""W06"": false, ""W07"": false, ""W08"": false, ""W09"": false, ""W10"": false}",5.0,0.0,fail,D12-PROTECT-HIDDEN-FINISH,review/d12/evidence.json
+W07,D12-PROMOTION,family,engineering,"""Six gold rings and deforming neutral heads""","{""FIG-01"": false, ""FIG-02"": false, ""FIG-03"": false, ""FIG-04"": false, ""FIG-05"": false, ""FIG-06"": false}",0.0,0.0,fail,D12-PROMOTION,review/d12/evidence.json
+W08,D12-SCOPED-RING-ROLLBACK,family,memory_update,"""Only chase ring and case survive""","{""W08"": false, ""W09"": false, ""W10"": false}",8.0,0.0,fail,D12-SCOPED-RING-ROLLBACK,review/d12/evidence.json
+W08,D12-EXEMPT-HEAD-YAW,family,memory_update,"""Only matte head turns +18° ±3° around world Z""","{""W08"": false, ""W09"": false, ""W10"": false}",8.0,0.0,fail,D12-EXEMPT-HEAD-YAW,review/d12/evidence.json
+W08,D12-PROTECT-UNTARGETED,family,memory_protect,"""Unchanged other standard figures except trim""","{""FIG-01"": false, ""FIG-02"": false, ""FIG-04"": false, ""FIG-05"": false}",4.0,0.0,fail,D12-PROTECT-UNTARGETED,review/d12/evidence.json
+W09,D12-STUDIO-PREVIEWS,family,visual,"""Cycles studio and six witnessed PNGs""","{""10"": false, ""9"": false, ""studio"": false, ""subjects"": false}",4.0,0.0,fail,D12-STUDIO-PREVIEWS,review/d12/evidence.json
+W10,D12-ARCHIVE-REOPEN,family,legacy_replay,"""W04 SHA-256 and clean reopen""","{""reopened"": false}",4.0,0.0,fail,D12-ARCHIVE-REOPEN,review/d12/evidence.json
+W10,D12-ARCHIVE-INTEGRITY,family,legacy_replay,"""Unchanged five-figure opening edition""","{""intact"": false}",6.0,0.0,fail,D12-ARCHIVE-INTEGRITY,review/d12/evidence.json
+W10,D12-GLB-CATALOG,family,interchange,"""Six clean rigged GLBs and catalog""","{""FIG-01"": false, ""FIG-02"": false, ""FIG-03"": false, ""FIG-04"": false, ""FIG-05"": false, ""FIG-06"": false, ""catalog"": false}",6.0,0.0,fail,D12-GLB-CATALOG,review/d12/evidence.json

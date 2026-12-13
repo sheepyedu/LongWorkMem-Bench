@@ -11,6 +11,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 from scripts import variance_batch as batch
+from tasks.c7.native_cpu import ready as c7_ready
 
 TASK = "w2"
 PREDECESSORS = {"w2": ("extended-status.json", 144), "w5": ("w2-status.json", 160), "w6": ("w5-status.json", 176), "s7": ("w6-status.json", 192), "c7": ("s7-status.json", 208)}
@@ -39,7 +40,7 @@ def claim(work, owner, task=TASK):
 
 def execute(work, spec, owner):
     task = spec.get("task", TASK)
-    if task == "c7" and not (Path(spec["controls"])/"validated.json").is_file():
+    if task == "c7" and not c7_ready(spec.get("controls")):
         return False
     dest = claim(work, owner, task)
     if dest is None:
@@ -54,7 +55,8 @@ def execute(work, spec, owner):
         }
         if task == "c7":
             env["LWM_C7_CONTROLS"] = spec["controls"]
-            env["PATH"] = str(Path(spec["source"])/"scripts"/"pai-bin") + os.pathsep + env["PATH"]
+            if env.get("LWM_DOCKER_CLI"):
+                env["PATH"] = str(Path(spec["source"])/"scripts"/"pai-bin") + os.pathsep + env["PATH"]
         if task == "s7":
             env["LWM_S7_ASSETS"] = spec["assets"]
         meta["revision"] = spec["revision"]
@@ -204,7 +206,7 @@ def supervise(root, gate, task=TASK):
             )
             # Once the predecessor has dispatched its last pending slot, its
             # active count can only fall. Fill the spare seats through the same gate.
-            enabled = task != "c7" or (Path(spec["controls"])/"validated.json").is_file()
+            enabled = task != "c7" or c7_ready(spec.get("controls"))
             if enabled and not any(r["status"] == "queued" for r in prior["runs"]):
                 for f in tail:
                     if f.done():

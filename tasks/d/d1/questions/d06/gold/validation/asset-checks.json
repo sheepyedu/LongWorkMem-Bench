@@ -1,0 +1,28 @@
+{
+  "clean": {
+    "checked_mesh_count": 22,
+    "custom_shape_users": 32,
+    "default_extra": "Icosphere",
+    "default_extra_faces": 80,
+    "max_bidirectional_vertex_error_m": 1.0202671774095506e-06,
+    "no_shapes_extra": [],
+    "raw_mesh_count": 22
+  },
+  "glb": "b3c03b29a5de2a1d6244c7440cd0a3b4392c30e1ab87460ccc3b5604e5637105",
+  "history": "56b9b40110b1f70c8088ee855c019d5a9b531085a1696e4f8122029172145019",
+  "history_reopened": true,
+  "history_triangles": 7990,
+  "negative": {
+    "platform": [
+      "cat__root__support",
+      "cat__root__support_foot",
+      "cat__root__support_pillars",
+      "cat__root__support_piping",
+      "cat__root__support_topstitch"
+    ],
+    "real_extras": [
+      "Icosphere"
+    ]
+  },
+  "scene": "ab3264745a771a1d61cbe4e3ea8d26151d7e152ab4e0a6a486c8850ae2db05e7"
+}

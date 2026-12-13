@@ -1,0 +1,17 @@
+{
+  "source_id": "c12-r1-round-e20c487b67490010d1b89c9b4b05ef1e07ae19ce573f52a13ca6220463243f25",
+  "clean": {
+    "build_ok": true,
+    "artifacts": {
+      "build/_symcore.so": "2aa8ed12698c41935a37d09b03f705555ab9a2a8b622aadf861a040aa5dbebba",
+      "build/libsymcore.so": "22666317892bfc626380230136e31bafc295ec551f21f2edd6880bbdbfd019d8",
+      "build/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_C.bin": "ba6646aa78bf3dd0a7997f89bcc1154630fcb86d28103e0bfcd5200b21f54c7c",
+      "build/CMakeFiles/3.28.3/CompilerIdC/a.out": "88aa2744b35746a2f6464f0d7f31c3991c8fdb255d08727ecfbf676478e051b8"
+    },
+    "L3": []
+  },
+  "broken": {
+    "build_ok": false,
+    "returncode": 1
+  }
+}

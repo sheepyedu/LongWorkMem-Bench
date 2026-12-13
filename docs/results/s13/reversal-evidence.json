@@ -1,0 +1,23 @@
+[
+  {
+    "symbol": "EQ10",
+    "released_day": -17,
+    "revenue": 49168000.0,
+    "income": 12165000.0,
+    "margin": 0.24741701919947934
+  },
+  {
+    "symbol": "EQ10",
+    "released_day": 44,
+    "revenue": 48172000.0,
+    "income": 13503000.0,
+    "margin": 0.28030806277505604
+  },
+  {
+    "symbol": "EQ10",
+    "released_day": 108,
+    "revenue": 49167000.0,
+    "income": -408000.0,
+    "margin": -0.008298248825431691
+  }
+]

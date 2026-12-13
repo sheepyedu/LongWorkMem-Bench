@@ -20,6 +20,8 @@ def run_codex_game(dest, model="gpt-6.1-terra", effort="medium"):
     meta = {
         "model": model,
         "effort": effort,
+        "crew_condition": "continuous",
+        "native_compact_at": None,
         "harness": "codex-app-server",
         "protocol": PROTOCOL,
         "briefing": BRIEFING_EDITION,
@@ -38,7 +40,12 @@ def run_codex_game(dest, model="gpt-6.1-terra", effort="medium"):
     try:
         with (
             engine(trace, meta["image"]) as desk,
-            Client(dest, model, effort) as client,
+            Client(
+                dest,
+                model,
+                effort,
+                allow_empty_resource_listing=True,
+            ) as client,
         ):
             session = client.start(FIELD_MANUAL, TOOLS, language="en")
             for idx in range(1, TOTAL + 1):
@@ -75,4 +82,5 @@ if __name__ == "__main__":
 
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("dest", type=Path)
-    run_codex_game(p.parse_args().dest)
+    args = p.parse_args()
+    run_codex_game(args.dest)

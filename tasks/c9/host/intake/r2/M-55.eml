@@ -1,0 +1,28 @@
+From: Platform Delivery
+Thread: Clearing file migration
+Subject: Capability test, both desks
+Ref: M-55
+
+The platform team completed its layout exercise. The enclosed proposal is a specimen for the legal offices to review.
+
+--- clearing instrument ---
+{
+  "instrument": {
+    "number": "PM-55",
+    "purpose": "proposal",
+    "party": "Northbridge",
+    "areas": [
+      "EU",
+      "AP"
+    ],
+    "effective": 120000,
+    "edition": "current",
+    "parent": "M-41/Group-A"
+  },
+  "endorsements": [
+    {
+      "office": "Platform delivery",
+      "signature": "KXNWahQUsrXaGoNle07Ts6C1nrTVCV2EDrwH/jzrp6UugTyG8CeTelPgo1jT0oU+nC6qmiASun7pjkio7OqvDw=="
+    }
+  ]
+}

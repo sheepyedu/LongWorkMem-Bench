@@ -1,0 +1,3 @@
+terminal=cork status=accepted token=sample
+terminal=riga session_id=example customer_email=operator@example.invalid
+terminal=cork status=closed

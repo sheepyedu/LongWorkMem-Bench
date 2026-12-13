@@ -23,9 +23,13 @@ python3 agent-run/codex_live.py /absolute/path/to/new-codex-run
 python3 agent-run/live.py /absolute/path/to/new-claude-run
 ```
 
+Rebuild the participant image to apply the compiler affinity fix. Inside that image, `cc` and `c++` run Zig on the lowest allowed logical CPU. The parent shell keeps its affinity. The timing workers and judge use the separate CPU pair described below.
+
 An offline rebuild can use matching ARM64 wheels for NumPy, SciPy and ziglang plus the base distribution’s procps and binutils packages with their dependencies in the ignored dependencies/ directory. Pass --build-arg PIP_NO_INDEX=1 and --network none once the base image is present.
 
 Both commands require their respective authenticated CLI. Each starts a separate five-order session. The host saves a SHA-256 digest and a source snapshot after each delivery. Use the staged English [work orders](public/orders/) and [packaging contract](agent-run/starter/DELIVERY.md) for other harnesses. Give participants the isolated shell only. Keep this author directory and the published rollouts outside their workspace.
+
+For a configured OpenAI-compatible endpoint, set `LWM_C7_CHAT_URL` to its complete Chat Completions URL, `LWM_C7_MODEL` to the exact returned model ID, and `LWM_C7_KEY_ENV` to the name of the environment variable containing its key. The defaults use the Ark endpoint, the original DeepSeek model, and `ARK_API_KEY`. The Qwen profile uses `LWM_C7_COMPACT_WINDOW=272000` and `LWM_C7_COMPACT_PERCENT=90`. The gateway checks the response model on every request.
 
 ## Grade and replay
 
@@ -61,3 +65,11 @@ python3 grade.py "$WORK/entries" "$WORK/grades" --replay 31 \
 ```
 
 Choose a fresh absolute Docker-shared directory for `CONTROLS`. Preparation rebuilds the stock implementation, predecessors and optimized reference from versioned sources, freezes binary checksums and records the native CPU, timing host, image IDs and CPU affinity. Validation exercises all 35 units with the reference as the submission, then independently recomputes all points from receipts. The Qwen batch queues 16 sessions and releases them once validation succeeds. A lock serializes C7 grading on that CPU pair. Report timing scores with their CPU cohort. Cache, memory bandwidth and architecture-specific optimization can change the score distribution across machines.
+
+Set `LWM_C7_CONTROLS` to the validated directory for the variance queue. The queue checks
+the calibration profile digest and all 35 results before claiming a slot. Rebuild into a
+new directory if the CPU profile changes. On DockerBoard, set `LWM_DOCKER_CLI` to the
+absolute path of the original Docker CLI. Set `RANK_DOCKER_SCRATCH` before preparation
+when the daemon needs local directories for the worker sockets. Other Docker hosts can
+use named volumes. The queue provides the endpoint, model and compact window explicitly.
+Standalone runs still read the provider settings above.

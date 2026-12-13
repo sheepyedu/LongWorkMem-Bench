@@ -1,0 +1,22 @@
+name: S12 court and scoring
+on:
+  push:
+    paths: ['tasks/s12/**', 'rollout/s12/**', '.github/workflows/s12.yml']
+  pull_request:
+    paths: ['tasks/s12/**', 'rollout/s12/**', '.github/workflows/s12.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check court transitions, grades and attainable decisions
+        run: |
+          python -m unittest discover -s tasks/s12/tests -t .
+          python -m rollout.s12.check_decisions
+          python -m rollout.s12.replay_public rollout/s12/terra-arm-b.tar.gz
+          python -m rollout.s12.replay_public rollout/s12/deepseek-cc.tar.gz

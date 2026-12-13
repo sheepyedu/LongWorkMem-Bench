@@ -1,0 +1,72 @@
+[
+  {
+    "calibration_sha256": "17695cc3f96fd806a0ccbe3d26de549751b0c506309329b4ace1986eb738314d",
+    "certificate_sha256": "d11a63f5a2ddbd4a6b27b12ca94246bf468e394cca592f63978f071524628807",
+    "clients": {
+      "claude": {
+        "binary_sha256": "e102f5752019657477a0f39f9c8eed2bab7bf99e6adbbe4be10f939a8990e282",
+        "fixture_sha256": "fce0597ab502a0c038de22d64ca551773e2a02103534bef3af91809b129c90fe"
+      },
+      "codex": {
+        "binary_sha256": "acee12c59490ff7132d95edce9ba830f4c3cc77c997b0a24f5ded098b7054a2d",
+        "fixture_sha256": "98814a8b73e17f22fa845c8462231e1a994f7a216910b0fed8bf1ab4e3e1eeda"
+      }
+    },
+    "edition": "iron-bastion-en/1",
+    "images": {
+      "lwmb-s3-referee:1": "sha256:1e46b30751d06964e53fab80c7ab3e03c684587d42869a616d50c6065752b9b0",
+      "lwmb-s3-seat:1": "sha256:0e644a0d6312372dc1b0b333642ef575a4959a774fc58aed8f341886c620cf0b"
+    },
+    "scoring_edition": "iron-bastion-score/1",
+    "test_result": "----------------------------------------------------------------------\nRan 21 tests in 0.289s\n\nOK",
+    "tested_reference_replays": 20
+  },
+  {
+    "calibration_sha256": "502a15b86000236cd6da6091e1ab37e25b509daf50df2949eddb912e3bfdad64",
+    "certificate_sha256": "406c3b1733e77ea2b7734dfcbbb16bb6304fe1fb9be7de0fb643b12168be1448",
+    "clients": {
+      "claude": {
+        "binary_sha256": "e102f5752019657477a0f39f9c8eed2bab7bf99e6adbbe4be10f939a8990e282",
+        "fixture_sha256": "d64cf7f93871fc8c265a401941872274b79c502b4e08dc5f545bf829653539a5"
+      },
+      "codex": {
+        "binary_sha256": "acee12c59490ff7132d95edce9ba830f4c3cc77c997b0a24f5ded098b7054a2d",
+        "fixture_sha256": "aa51194d31b8665cefee315bf5e6f2713112f4a191210aeadc1524fc14bccf2b"
+      }
+    },
+    "edition": "iron-bastion-en/2",
+    "images": {
+      "lwmb-s3-referee:2": "sha256:2883e4e9f5a156caf88e67cc96f09d8990c7d3dc4e2a45fd2c27a6c84e06454d",
+      "lwmb-s3-seat:1": "sha256:0e644a0d6312372dc1b0b333642ef575a4959a774fc58aed8f341886c620cf0b"
+    },
+    "independent_control_replays": 120,
+    "independent_control_sha256": "bccbe398749619da3df94ba2be7ea903f018c1e810b2bdcaa871b552f1ea3355",
+    "scoring_edition": "iron-bastion-score/2",
+    "test_result": "----------------------------------------------------------------------\nRan 24 tests in 0.479s\n\nOK",
+    "tested_reference_replays": 20
+  },
+  {
+    "calibration_sha256": "05430184c0e0dadc653185dd89bbe18fc0b3e1e638c0c974d593c25cb6dff851",
+    "certificate_sha256": "196d0421878012a1ba09cff0a47a0b7385d9686d3b03dce35a4c541639b44e6d",
+    "clients": {
+      "claude": {
+        "binary_sha256": "e102f5752019657477a0f39f9c8eed2bab7bf99e6adbbe4be10f939a8990e282",
+        "fixture_sha256": "13e8cdbbf7ac128ce19bc38a3e8a10b1140b512aef21ba00193b7c5e4016c965"
+      },
+      "codex": {
+        "binary_sha256": "acee12c59490ff7132d95edce9ba830f4c3cc77c997b0a24f5ded098b7054a2d",
+        "fixture_sha256": "0c51c3591f6b65659e4f8f21766fa3d9053edc2a69f5e59eb68120fe03589033"
+      }
+    },
+    "edition": "iron-bastion-en/3",
+    "images": {
+      "lwmb-s3-referee:3": "sha256:f21b4f42d45a8ee9c151684051b2e1f1d8a5d31926f1dc60c322f7a71c262317",
+      "lwmb-s3-seat:1": "sha256:0e644a0d6312372dc1b0b333642ef575a4959a774fc58aed8f341886c620cf0b"
+    },
+    "independent_control_replays": 120,
+    "independent_control_sha256": "6ff1736d39e8787f132f47c503c7ec0d8241a3aa439a780dfe17d47b51de840c",
+    "scoring_edition": "iron-bastion-score/3",
+    "test_result": "----------------------------------------------------------------------\nRan 34 tests in 0.296s\n\nOK",
+    "tested_reference_replays": 20
+  }
+]

@@ -1,0 +1,5 @@
+orekit-jpype==13.1.9.0
+jdk4py==25.0.5.1
+numpy==2.5.5
+scipy==1.18.1
+highspy==1.16.0

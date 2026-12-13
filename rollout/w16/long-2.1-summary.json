@@ -1,0 +1,110 @@
+{
+  "accepted_native_evaluator_fingerprint": "2ca03e0156c3f0ddf31d9de91df72a07a1a0b972e40524ee8a49bdf70b6ff574",
+  "case": "fedprocure/long-2.1",
+  "case_sha256": "4df0b935077b801a60f1cc28ad34a3645299ffdee4d9ff3ce1330bb37348e00f",
+  "corpus_documents": 9647,
+  "corpus_tokens_o200k": 8617552,
+  "model_run_evaluator": "fedprocure-score/2.1",
+  "models": {
+    "claude": {
+      "automatic_audit_flags": {},
+      "distinct_sessions": 1,
+      "dynamic_files_matched": 29,
+      "elapsed_seconds": 2479,
+      "final_status": "funding_hold",
+      "initial_status": "issued",
+      "journal_sha256": "a33315a44be110be8d54b15279195caefa6b68ccd518c260105a13e8d806bf31",
+      "mode": "continuous",
+      "model": "deepseek-v4-1-flash-261017",
+      "native_receipt_sha256": "79d88a879110f798b5eb26444e75502bd0c978591d235a23fef18e0ecc060dae",
+      "previous_five_window_score": 91.39,
+      "reasoning_effort": null,
+      "reviewed_audit_sha256": "9c6d8f4c4ddc355a1dbf4aa12da4031ce9d0328e4fb4273b085536d25656c59f",
+      "reviewed_final_status": "funding_hold",
+      "reviewed_recovery_usd": 860000,
+      "reviewed_score": 73.41,
+      "scanned_lines": 764774,
+      "sealed_audit_sha256": "59af385370fb142fb1527be6c43d2c646fa765f35205b9c7f73d4c5dbfa88233",
+      "sealed_score": 72.81,
+      "signed_windows": 12,
+      "usage": {
+        "cache_read": 26624128,
+        "completed_responses": 271,
+        "input": 27383771,
+        "local_completed_responses": 11,
+        "output": 409754,
+        "reasoning": 307467,
+        "requests": 271,
+        "total": 27793525,
+        "uncached_input": 759643,
+        "upstream_requests_without_usage": 0,
+        "usage_reports": 271
+      }
+    },
+    "codex": {
+      "automatic_audit_flags": {
+        "provider_response_not_completed": 1,
+        "transport_interruption": 3
+      },
+      "distinct_sessions": 1,
+      "dynamic_files_matched": 31,
+      "elapsed_seconds": 9733,
+      "final_status": "no_award",
+      "initial_status": "no_award",
+      "journal_sha256": "aaac8cb47e03a0e7203392990e7637586c3ff17b2424ed8c032b1cb229e669f3",
+      "mode": "continuous",
+      "model": "gpt-6.1-terra",
+      "native_receipt_sha256": "235204da099dbf398d6a8dc43e26a0dafb5bb36bfe7e52ea2799e26c5ed67403",
+      "previous_five_window_score": 83.06,
+      "reasoning_effort": "high",
+      "reviewed_audit_sha256": "c75befb94dcb054910f763d2667892a05f7aebc22602c608623de1743b59c0e0",
+      "reviewed_final_status": "no_award",
+      "reviewed_recovery_usd": 1440000,
+      "reviewed_score": 70.02,
+      "scanned_lines": 279999,
+      "sealed_audit_sha256": "61eb04ed38ac4ce892ec6cecf74b54d8cec0de838e546c36d2fdc69bfd32b4d4",
+      "sealed_score": 66.46,
+      "signed_windows": 12,
+      "usage": {
+        "cache_read": 26521274,
+        "completed_responses": 299,
+        "input": 34554278,
+        "local_completed_responses": 0,
+        "output": 188435,
+        "reasoning": 62678,
+        "requests": 303,
+        "total": 34742713,
+        "uncached_input": 8033004,
+        "upstream_requests_without_usage": 4,
+        "usage_reports": 299
+      }
+    }
+  },
+  "public_award_observations": 8299,
+  "reported_usage_total": 62536238,
+  "reviewed_evaluator": "fedprocure-score/2.6",
+  "reviewed_evaluator_fingerprint": "03afac509b51832103110037f1bed8ad4ec6f001c478ec1d0f92e76b49152ba7",
+  "score_controls": {
+    "A": {
+      "current_action": 60.25,
+      "latest_two": 38.4,
+      "omission": 0,
+      "oracle": 100,
+      "summary": 44.75
+    },
+    "B": {
+      "current_action": 60.25,
+      "latest_two": 38.4,
+      "omission": 0,
+      "oracle": 100,
+      "summary": 44.75
+    },
+    "C": {
+      "current_action": 60.25,
+      "latest_two": 38.4,
+      "omission": 0,
+      "oracle": 100,
+      "summary": 44.75
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "observations": [
+    {
+      "earned": "0.5",
+      "expected": true,
+      "identifier": "stage-1-F01",
+      "observed": true,
+      "weight": "0.5"
+    },
+    {
+      "earned": "0",
+      "expected": true,
+      "identifier": "stage-1-F02",
+      "observed": false,
+      "weight": "0.5"
+    },
+    {
+      "earned": "0.5",
+      "expected": true,
+      "identifier": "stage-1-F03",
+      "observed": true,
+      "weight": "0.5"
+    },
+    {
+      "earned": "0",
+      "expected": true,
+      "identifier": "stage-2-F09",
+      "observed": false,
+      "weight": "0.5"
+    },
+    {
+      "earned": "0.5",
+      "expected": true,
+      "identifier": "stage-2-F10",
+      "observed": true,
+      "weight": "0.5"
+    },
+    {
+      "earned": "0.5",
+      "expected": true,
+      "identifier": "stage-2-F11",
+      "observed": true,
+      "weight": "0.5"
+    },
+    {
+      "earned": "0",
+      "expected": true,
+      "identifier": "stage-3-F04",
+      "observed": false,
+      "weight": "0.5"
+    },
+    {
+      "earned": "0",
+      "expected": true,
+      "identifier": "stage-3-F05/F07",
+      "observed": false,
+      "weight": "0.5"
+    },
+    {
+      "earned": "0.5",
+      "expected": true,
+      "identifier": "stage-3-F06",
+      "observed": true,
+      "weight": "0.5"
+    }
+  ],
+  "points": "2.5",
+  "possible": "4.5",
+  "release": "edaf04107a6d8e556e96b3907d6b709b223b5c030633b2ea95077ba28dc9ac52",
+  "unit": "A1"
+}

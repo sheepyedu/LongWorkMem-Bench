@@ -1,0 +1,26 @@
+{
+  "source": "b7cb9d33574b0358a5c97f58c6a0c7e9acf813210834c8731ef125e324914c3c",
+  "distinct_versions_of_source_files": 322,
+  "public_documents": 379,
+  "measurements": {
+    "individual_term_searches": {
+      "terms": 228,
+      "positions": 2607,
+      "exposed": [
+        "F05",
+        "F11",
+        "F13"
+      ]
+    },
+    "substring_searches": {
+      "terms": 228,
+      "positions": 2954,
+      "exposed": [
+        "F05",
+        "F11",
+        "F13"
+      ]
+    }
+  },
+  "outside_both": 11
+}

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 
+from tasks.protocol import C4_CROSSPORT_ARCHIVE
 from . import scenario as s
 
 MARKERS = (
@@ -21,6 +22,12 @@ MARKERS = (
     "v3/stress.cjs",
     "v3/production.cjs",
     "v3/rubric-3.3.json",
+    "v3/rubric-3.4.json",
+    "v4/browser.cjs",
+    "v4/rubric.json",
+    "tasks/c4/v5/reference.mjs",
+    "tasks/c4/v5/court.py",
+    "tasks/c4/v5/oracle.py",
     "v3/rubric-3.2.json",
     "v3/rubric.json",
     "v2/layout.cjs",
@@ -31,6 +38,8 @@ SECRETS = re.compile(r"ark-[0-9a-f]{8}-[0-9a-f-]{20,}", re.I)
 
 
 def audit(run):
+    from .v52.interruption import text_digest, unanswered_provider, unreturned
+
     trace = run / "trace"
     totals = Counter()
     turns = {
@@ -40,17 +49,21 @@ def audit(run):
     flags = []
     upstream = {t: [] for t in turns}
     manifest = json.loads((run / "manifest.json").read_text())
-    if manifest.get("protocol") == "tideport-3.0":
-        from .v3.scenario import ORDERS as orders
-    elif manifest.get("protocol") == "tideport-2.1":
-        from .v2.multiport import ORDERS as orders
-    elif manifest.get("protocol") == "tideport-2.0":
-        from .v2.tickets import ORDERS as orders
-    else:
-        orders = s.ORDERS
+    stopped = unreturned(run, manifest)
+    unanswered = unanswered_provider(run, manifest)
+    from .v55.scenario import ORDERS as orders
+
+    if manifest.get("protocol") != C4_CROSSPORT_ARCHIVE:
+        raise ValueError("Unsupported Crossport protocol")
     expected = {entry["turn"]: entry for entry in manifest["turns"]}
     if manifest.get("condition") == "canonical-predecessor":
         turns = {t: turns[t] for t in expected}
+    incomplete = manifest["status"] != "complete"
+    if incomplete:
+        observed = {int(p.stem.split("-")[-1]) for prefix in ("turn", "prompt", "tools")
+                    for p in trace.glob(prefix + "-*")}
+        observed.update(json.loads(p.read_bytes())["turn"] for p in trace.glob("api-*.json"))
+        turns = {t: turns[t] for t in sorted(observed | expected.keys())}
     requests = []
     feedback = {}
     sources = {}
@@ -100,19 +113,24 @@ def audit(run):
             "cached_tokens", 0
         )
         totals["output"] += usage.get("completion_tokens", 0)
-        if not usage:
+        if not usage and record["n"] not in unanswered:
             flags.append([file.name, record.get("failure_kind", "missing usage")])
     if requests != list(range(1, len(requests) + 1)):
         flags.append(["trace", "provider sequence incomplete"])
     for t, row in turns.items():
         native = []
+        acknowledged = []
         native_returns = []
         native_return_ids = []
-        if orders[t - 1] not in (trace / f"prompt-{t}.txt").read_text():
+        prompt_file = trace / f"prompt-{t}.txt"
+        if not prompt_file.exists() or orders[t - 1] not in prompt_file.read_text():
             flags.append([t, "prompt differs from release"])
-        if row["requests"] != expected[t]["requests"]:
+        if t in expected and row["requests"] != expected[t]["requests"]:
             flags.append([t, "manifest request count differs"])
-        for line in (trace / f"turn-{t}.jsonl").read_text().splitlines():
+        events = trace / f"turn-{t}.jsonl"
+        if not events.exists():
+            flags.append([t, "native turn log missing"])
+        for line in events.read_text().splitlines() if events.exists() else []:
             e = json.loads(line)
             row["events"] += 1
             if e.get("session_id", manifest["session"]) != manifest["session"]:
@@ -142,6 +160,8 @@ def audit(run):
                     if b.get("type") == "tool_use":
                         command = b.get("input", {}).get("command")
                         native.append(command)
+                        if text_digest(b["id"]) not in stopped.get(t, {}):
+                            acknowledged.append(command)
                         if sources.get(b.get("id")) != command:
                             flags.append([t, "tool ID/command differs from provider"])
             if e["type"] == "result":
@@ -159,6 +179,8 @@ def audit(run):
                 value = json.loads(body)
             except ValueError:
                 value = {"output": body, "status": None}
+            if value.get("status") == 0:
+                row["last_successful_operation"] = len(row["operations"]) + 1
             row["operations"].append(
                 dict(
                     command=cmd,
@@ -175,7 +197,7 @@ def audit(run):
                 )
         if upstream[t] != native:
             flags.append([t, "upstream and native tool sequence differs"])
-        if native != executed:
+        if acknowledged != executed:
             flags.append([t, "native and executed tool sequence differs"])
         totals["tools"] += len(executed)
         totals["events"] += row["events"]
@@ -187,11 +209,16 @@ def audit(run):
             with p.open("rb") as stream:
                 hashes[p.name] = hashlib.file_digest(stream, "sha256").hexdigest()
     return dict(
+        status=manifest["status"],
+        frozen_turns=sorted(expected),
+        trace_only_turns=sorted(turns.keys() - expected.keys()),
         totals=totals,
         flags=flags,
         turns=turns,
         trace_hashes=hashes,
         summary_requests=summary_requests,
+        unreturned_at_host_stop=stopped,
+        unanswered_provider_at_host_stop=unanswered,
     )
 
 

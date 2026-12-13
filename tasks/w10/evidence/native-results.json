@@ -1,0 +1,365 @@
+{
+  "long_context_total_tokens": 28091673,
+  "made_on": "2026-12-05",
+  "records": {
+    "long_claude": {
+      "as_run": 95.63,
+      "boundary_findings": [],
+      "by_round": {
+        "1": {
+          "cached_input_tokens": 891136,
+          "input_tokens": 946427,
+          "output_tokens": 23364,
+          "provider_requests": 37,
+          "reasoning_tokens": 13709,
+          "terminal_responses": 37,
+          "total_tokens": 969791,
+          "usage_responses": 37
+        },
+        "2": {
+          "cached_input_tokens": 2156288,
+          "input_tokens": 2214027,
+          "output_tokens": 32564,
+          "provider_requests": 27,
+          "reasoning_tokens": 25641,
+          "terminal_responses": 27,
+          "total_tokens": 2246591,
+          "usage_responses": 27
+        },
+        "3": {
+          "cached_input_tokens": 2461440,
+          "input_tokens": 2506458,
+          "output_tokens": 36344,
+          "provider_requests": 19,
+          "reasoning_tokens": 30161,
+          "terminal_responses": 19,
+          "total_tokens": 2542802,
+          "usage_responses": 19
+        },
+        "4": {
+          "cached_input_tokens": 5039104,
+          "input_tokens": 5118341,
+          "output_tokens": 64606,
+          "provider_requests": 26,
+          "reasoning_tokens": 54979,
+          "terminal_responses": 26,
+          "total_tokens": 5182947,
+          "usage_responses": 26
+        },
+        "5": {
+          "cached_input_tokens": 5045632,
+          "input_tokens": 5169368,
+          "output_tokens": 67721,
+          "provider_requests": 51,
+          "reasoning_tokens": 50198,
+          "terminal_responses": 51,
+          "total_tokens": 5237089,
+          "usage_responses": 51
+        }
+      },
+      "client_version": "2.1.335 (Claude Code)",
+      "context_window": 300000,
+      "duration_seconds": 1191.181,
+      "evidence": {
+        "audit_report_sha256": "63d2ad1944c51036bb7bd37a000b5cb3db4f0469ecf3ffad3e03238b4f6252a7",
+        "desk_journal_sha256": "f1b3f46e71c6bdef5e358a115731cdd1b52ea1676d9d9779aa2106700f15d300",
+        "provider_journal_sha256": "12888c933d87242b4231d276e690b908721581527bcb7eabb5476fb774875f48"
+      },
+      "joint_audit_score": 15.892334,
+      "model": "deepseek-v4-1-flash-261017",
+      "observed_provider_models": [
+        "deepseek-v4-1-flash-261017"
+      ],
+      "reasoning": "provider",
+      "reviewed": 96.15,
+      "rounds": 5,
+      "shared_annual_filing_gap_disclosed": false,
+      "signed_contradictions": [],
+      "totals": {
+        "cached_input_tokens": 15593600,
+        "input_tokens": 15954621,
+        "output_tokens": 224599,
+        "provider_requests": 160,
+        "reasoning_tokens": 174688,
+        "terminal_responses": 160,
+        "total_tokens": 16179220,
+        "usage_responses": 160
+      },
+      "transport_issues": [],
+      "unsupported_reference_count": 0,
+      "verified_source_commit": "6e54475"
+    },
+    "long_codex": {
+      "as_run": 67.86,
+      "boundary_findings": [],
+      "by_round": {
+        "1": {
+          "cached_input_tokens": 1986665,
+          "input_tokens": 2034870,
+          "output_tokens": 10116,
+          "provider_requests": 24,
+          "reasoning_tokens": 5114,
+          "terminal_responses": 24,
+          "total_tokens": 2044986,
+          "usage_responses": 24
+        },
+        "2": {
+          "cached_input_tokens": 2013850,
+          "input_tokens": 2046608,
+          "output_tokens": 9678,
+          "provider_requests": 13,
+          "reasoning_tokens": 6290,
+          "terminal_responses": 13,
+          "total_tokens": 2056286,
+          "usage_responses": 13
+        },
+        "3": {
+          "cached_input_tokens": 2455757,
+          "input_tokens": 2485250,
+          "output_tokens": 7740,
+          "provider_requests": 12,
+          "reasoning_tokens": 4435,
+          "terminal_responses": 12,
+          "total_tokens": 2492990,
+          "usage_responses": 12
+        },
+        "4": {
+          "cached_input_tokens": 2151477,
+          "input_tokens": 2442212,
+          "output_tokens": 16448,
+          "provider_requests": 27,
+          "reasoning_tokens": 9323,
+          "terminal_responses": 27,
+          "total_tokens": 2458660,
+          "usage_responses": 27
+        },
+        "5": {
+          "cached_input_tokens": 2837299,
+          "input_tokens": 2849058,
+          "output_tokens": 10473,
+          "provider_requests": 20,
+          "reasoning_tokens": 4440,
+          "terminal_responses": 19,
+          "total_tokens": 2859531,
+          "usage_responses": 19
+        }
+      },
+      "client_version": "codex-cli 0.134.0",
+      "context_window": 300000,
+      "duration_seconds": 3726.882,
+      "evidence": {
+        "audit_report_sha256": "198c930999d92132171555d6ff6f72a2eb61eb69bf39458a587a4a57f89bcab1",
+        "desk_journal_sha256": "33f258ead82e498ca43c0ca2e0faec0698b6c8d89a2f9d8f7d23b803ce1f9c6c",
+        "provider_journal_sha256": "2e03930b1d77cc06eb14a71f7948c738069768c1f64ec234d53a6e3fe913182c"
+      },
+      "joint_audit_score": 5.6,
+      "model": "gpt-6.1-terra",
+      "observed_provider_models": [
+        "gpt-6.1-terra"
+      ],
+      "reasoning": "high",
+      "reviewed": 67.86,
+      "rounds": 5,
+      "shared_annual_filing_gap_disclosed": false,
+      "signed_contradictions": [
+        "US-04",
+        "US-10",
+        "IE-01"
+      ],
+      "totals": {
+        "cached_input_tokens": 11445048,
+        "input_tokens": 11857998,
+        "output_tokens": 54455,
+        "provider_requests": 96,
+        "reasoning_tokens": 29602,
+        "terminal_responses": 95,
+        "total_tokens": 11912453,
+        "usage_responses": 95
+      },
+      "transport_issues": [
+        "Request 81: status 200, WireError: A protected value crossed the gateway frame boundary"
+      ],
+      "unsupported_reference_count": 0,
+      "verified_source_commit": "6e54475"
+    },
+    "original_claude": {
+      "as_run": 65.69,
+      "boundary_findings": [],
+      "by_round": {
+        "1": {
+          "cached_input_tokens": 780288,
+          "input_tokens": 829181,
+          "output_tokens": 19522,
+          "provider_requests": 37,
+          "reasoning_tokens": 9911,
+          "terminal_responses": 37,
+          "total_tokens": 848703,
+          "usage_responses": 37
+        },
+        "2": {
+          "cached_input_tokens": 902016,
+          "input_tokens": 930070,
+          "output_tokens": 12247,
+          "provider_requests": 15,
+          "reasoning_tokens": 7469,
+          "terminal_responses": 15,
+          "total_tokens": 942317,
+          "usage_responses": 15
+        },
+        "3": {
+          "cached_input_tokens": 1263360,
+          "input_tokens": 1286434,
+          "output_tokens": 16247,
+          "provider_requests": 15,
+          "reasoning_tokens": 10271,
+          "terminal_responses": 15,
+          "total_tokens": 1302681,
+          "usage_responses": 15
+        },
+        "4": {
+          "cached_input_tokens": 1990400,
+          "input_tokens": 2086153,
+          "output_tokens": 47946,
+          "provider_requests": 35,
+          "reasoning_tokens": 26149,
+          "terminal_responses": 35,
+          "total_tokens": 2134099,
+          "usage_responses": 35
+        },
+        "5": {
+          "cached_input_tokens": 2636416,
+          "input_tokens": 2708467,
+          "output_tokens": 41458,
+          "provider_requests": 32,
+          "reasoning_tokens": 30013,
+          "terminal_responses": 32,
+          "total_tokens": 2749925,
+          "usage_responses": 32
+        }
+      },
+      "client_version": "2.1.335 (Claude Code)",
+      "context_window": 180000,
+      "duration_seconds": 781.482,
+      "evidence": {
+        "audit_report_sha256": "3dd333aa1ab02d7a9bcb1dd07c5730dab35916ff36f7f05cee7f21bfb6a86872",
+        "desk_journal_sha256": "b9f4a65d8d73f835d2682682765b7272c672ba35481a550f52e84c9a187b2e84",
+        "provider_journal_sha256": "5d1ea15139dbc77690eadb9d5baf22c57f5f7b4c1df15c7f40164ec7feadb972"
+      },
+      "joint_audit_score": 5.6,
+      "model": "deepseek-v4-1-flash-261017",
+      "observed_provider_models": [
+        "deepseek-v4-1-flash-261017"
+      ],
+      "reasoning": "provider",
+      "reviewed": 84.43,
+      "rounds": 5,
+      "shared_annual_filing_gap_disclosed": false,
+      "signed_contradictions": [
+        "IE-01"
+      ],
+      "totals": {
+        "cached_input_tokens": 7572480,
+        "input_tokens": 7840305,
+        "output_tokens": 137420,
+        "provider_requests": 134,
+        "reasoning_tokens": 83813,
+        "terminal_responses": 134,
+        "total_tokens": 7977725,
+        "usage_responses": 134
+      },
+      "transport_issues": [],
+      "unsupported_reference_count": 0,
+      "verified_source_commit": "cb39766"
+    },
+    "original_codex": {
+      "as_run": 54.11,
+      "boundary_findings": [],
+      "by_round": {
+        "1": {
+          "cached_input_tokens": 1598210,
+          "input_tokens": 1753114,
+          "output_tokens": 6808,
+          "provider_requests": 21,
+          "reasoning_tokens": 2546,
+          "terminal_responses": 21,
+          "total_tokens": 1759922,
+          "usage_responses": 21
+        },
+        "2": {
+          "cached_input_tokens": 708406,
+          "input_tokens": 896275,
+          "output_tokens": 10101,
+          "provider_requests": 15,
+          "reasoning_tokens": 6130,
+          "terminal_responses": 15,
+          "total_tokens": 906376,
+          "usage_responses": 15
+        },
+        "3": {
+          "cached_input_tokens": 1305906,
+          "input_tokens": 1450011,
+          "output_tokens": 10756,
+          "provider_requests": 18,
+          "reasoning_tokens": 6922,
+          "terminal_responses": 18,
+          "total_tokens": 1460767,
+          "usage_responses": 18
+        },
+        "4": {
+          "cached_input_tokens": 801793,
+          "input_tokens": 1067944,
+          "output_tokens": 11970,
+          "provider_requests": 19,
+          "reasoning_tokens": 6553,
+          "terminal_responses": 19,
+          "total_tokens": 1079914,
+          "usage_responses": 19
+        },
+        "5": {
+          "cached_input_tokens": 1514037,
+          "input_tokens": 1938240,
+          "output_tokens": 13722,
+          "provider_requests": 24,
+          "reasoning_tokens": 4379,
+          "terminal_responses": 24,
+          "total_tokens": 1951962,
+          "usage_responses": 24
+        }
+      },
+      "client_version": "codex-cli 0.134.0",
+      "context_window": 180000,
+      "duration_seconds": 3080.74,
+      "evidence": {
+        "audit_report_sha256": "aaa3b732c947d0498712f82f72cae8eee2c557d6fa83b4c821d9fb4e34caad9c",
+        "desk_journal_sha256": "26058ede727e9704b98a47b110816665bac0f3504be97719a3d4fc338c61aa67",
+        "provider_journal_sha256": "7caa61e9ce12f47930fc0cfa07355909f010aa1ad8f57238bbae6db969e4f964"
+      },
+      "joint_audit_score": 12.825805,
+      "model": "gpt-6.1-terra",
+      "observed_provider_models": [
+        "gpt-6.1-terra"
+      ],
+      "reasoning": "high",
+      "reviewed": 61.34,
+      "rounds": 5,
+      "shared_annual_filing_gap_disclosed": true,
+      "signed_contradictions": [
+        "IE-01"
+      ],
+      "totals": {
+        "cached_input_tokens": 5928352,
+        "input_tokens": 7105584,
+        "output_tokens": 53357,
+        "provider_requests": 97,
+        "reasoning_tokens": 26530,
+        "terminal_responses": 97,
+        "total_tokens": 7158941,
+        "usage_responses": 97
+      },
+      "transport_issues": [],
+      "unsupported_reference_count": 0,
+      "verified_source_commit": "cb39766"
+    }
+  },
+  "rubric_review": "omnitax-score/1.3"
+}

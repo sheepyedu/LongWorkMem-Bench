@@ -1,0 +1,12 @@
+# Geometry and observations
+
+| Source | Locked material | Interpretation |
+| --- | --- | --- |
+| [Schäfer and Turek, 1996](https://kent-and.github.io/mek4250/2021/SchaeferTurek1996.pdf) and [Turek et al., 2010, Table I](https://wwwold.mathematik.tu-dortmund.de/lsiii/cms/papers/TurekMierkaHysingKuzmin2010.pdf) | Fig. 3 geometry and John reference coefficients | A published numerical benchmark. The half-span plane is at the physical center. The assembly uses the full-span reference area when forces are doubled. |
+| [Enayet et al., NASA CR-3551](https://ntrs.nasa.gov/citations/19820015543) | `enayet-centerline.csv` | Selects the symmetry-plane beam traverses from both laminar appendices. Rows retain the printed page and source transcript line. A suspect OCR reading at the Re 1093 exit midline is excluded. Wall pressure in the original is available for the turbulent experiment. Secondary velocity and laminar total pressure comparisons use independent CFD. |
+| [Armaly et al., JFM 127](https://doi.org/10.1017/S0022112083002839) | `armaly-figure-picks.json` and derived SI `armaly-figures-9-10.csv` | Selected marker centers from p. 483, with original raster calibration. Fig. 9 uses Re 397 and 648. Fig. 10 uses Re 648. The measurements are streamwise velocity. Digitization uncertainty applies. Geometry variants use independent numerical truth. |
+| [NASA Glenn ONERA M6 archive](https://www.grc.nasa.gov/www/wind/valid/m6wing/m6wing.html) | `cp1*.ex` through `cp7*.ex` and the root coordinates | Test 2308 at Mach .8395 and 3.06 degrees. The raw WIND files store the vertical plotting ordinate, negative physical pressure coefficient. The scorer changes its sign. All seven span stations are in the public archive. |
+| [SU2 Tutorial grid](https://github.com/su2code/Tutorials/tree/master/compressible_flow/Turbulent_ONERAM6) | 43,008-hexahedron geometry and the higher resolution tetrahedral grid | Only coordinate, topology and patch tags are imported. The candidate runtime has no SU2 installation. |
+| [NASA TMR grid release](https://tmbwg.github.io/turbmodels/onerawingnumerics_grids.html) | Named source archive with its original input decks | Trusted mesh reproducibility. |
+
+The three internal-flow meshes are deterministic discretizations of the published physical dimensions. Variant geometries and new conditions are benchmark constructions with numerical references. The release correspondence is fictional. The downloaded material and the converted numerical selections retain separate SHA-256 digests in [source-lock.json](source-lock.json).

@@ -42,7 +42,7 @@ def prepare(directory):
                  "if s.startswith(('model name','Hardware'))),platform.machine())]))")
     machine, cores, cpu = json.loads(docker("run", "--rm", "--network", "none",
         "--entrypoint", "python", images["runtime"], "-c", cpu_probe))
-    if machine != arch or len(cores) < 2:
+    if arch not in TARGETS.values() or machine != arch or len(cores) < 2:
         raise ValueError("Native paired timing requires two available logical CPUs")
     chosen = os.getenv("RANK_TIMING_CORES")
     pair = [int(value) for value in chosen.split(",")] if chosen else cores[:2]
@@ -53,10 +53,35 @@ def prepare(directory):
         target = directory / name
         subprocess.run([sys.executable, str(LAB/"build_references.py"), str(target), *extra],
                        check=True, env={**os.environ, "RANK_BUILDER": images["builder"]})
+        # Each stage is mounted read-only by itself for the unprivileged worker.
+        for stage in target.iterdir():
+            if stage.is_dir():
+                stage.chmod(0o755)
+                for artifact in stage.iterdir():
+                    if artifact.is_file():
+                        artifact.chmod(0o644)
         hashes[name] = files(target)
     profile = dict(architecture=arch, cpu=cpu, cores=pair, images=images, hashes=hashes,
                    dockerScratch=os.getenv("RANK_DOCKER_SCRATCH"), dockerHost=docker("info", "-f", "{{.Name}}"))
     (directory/"profile.json").write_text(json.dumps(profile, indent=2))
+
+
+def ready(directory):
+    """Require the full anchor result for this exact CPU and image profile."""
+    if not directory:
+        return False
+    root = Path(directory)
+    try:
+        summary = json.loads((root / "validated.json").read_bytes())
+        profile_hash = hashlib.sha256((root / "profile.json").read_bytes()).hexdigest()
+        stages = summary["stages"]
+        return (summary["profile_sha256"] == profile_hash
+                and summary["units"] == 35 and summary["replay"] == 31
+                and [s["stage"] for s in stages] == [1, 2, 3, 4, 5]
+                and sum(s["capability_pass"] for s in stages) == 20
+                and sum(s["performance_correct"] for s in stages) == 15)
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
 
 
 def verified(directory):

@@ -1,0 +1,32 @@
+From: Contract Officer, Beacon
+Thread: Clearing file migration
+Subject: Return copy of circulation slip BC-69
+Ref: M-69
+
+Enclosed is the return copy requested by the registrar. The marks on this slip attest that the proposed layout reached our office.
+
+--- clearing instrument ---
+{
+  "instrument": {
+    "number": "BC-69",
+    "purpose": "delivery-receipt",
+    "party": "Beacon",
+    "areas": [
+      "EU",
+      "AP"
+    ],
+    "effective": 120000,
+    "edition": "current",
+    "parent": "M-41/Group-B"
+  },
+  "endorsements": [
+    {
+      "office": "Beacon contract office",
+      "signature": "cEaX60MrGB+jAJ5nanvR/Kxxs/1r3QqqICxPjHqi2mX7Fj/WyiOGf7f8dGF07v7+KZBTBPRglNf5krEr0aFtAw=="
+    },
+    {
+      "office": "Correspondent registrar",
+      "signature": "H5YSIGGnmeYGNe6ha3hlPSlTjHc8wGK9jAwx7jkAvROJlIFOnDQ7hck6DjQXg7Xg9SLll4QaQUR91Ddk0mHODA=="
+    }
+  ]
+}

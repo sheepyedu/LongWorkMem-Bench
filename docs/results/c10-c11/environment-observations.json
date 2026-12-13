@@ -1,0 +1,169 @@
+{
+  "c10_staged_materials": [
+    {
+      "stage": 1,
+      "files": 891,
+      "bytes": 8897827,
+      "release": "57b5a8d795c32d66ee9d2bce99d8fd068320ed64431d3bb0f0587307cc71b253",
+      "prs": 0,
+      "documents": 206,
+      "largest_pr_paths": 136,
+      "sum_pr_insertions": 8239,
+      "sum_pr_deletions": 3289
+    },
+    {
+      "stage": 2,
+      "files": 1017,
+      "bytes": 10822114,
+      "release": "c42398bab467940f57302befc476e45a735c7cf5a6a6d4b643c8ff5a35564ba0",
+      "prs": 82,
+      "documents": 76,
+      "largest_pr_paths": 140,
+      "sum_pr_insertions": 32788,
+      "sum_pr_deletions": 13699
+    },
+    {
+      "stage": 3,
+      "files": 1162,
+      "bytes": 12898801,
+      "release": "47adf34527fb99906b8d04821e127046cef4d4ba4b9da804f87e68b7172cfb65",
+      "prs": 88,
+      "documents": 80,
+      "largest_pr_paths": 107,
+      "sum_pr_insertions": 15412,
+      "sum_pr_deletions": 4057
+    },
+    {
+      "stage": 4,
+      "files": 1318,
+      "bytes": 15014988,
+      "release": "4c978f777b4c38327179797cd71fd11c93297ed1593fa7d7b9729681740d634c",
+      "prs": 91,
+      "documents": 86,
+      "largest_pr_paths": 128,
+      "sum_pr_insertions": 23594,
+      "sum_pr_deletions": 8233
+    },
+    {
+      "stage": 5,
+      "files": 1430,
+      "bytes": 17004228,
+      "release": "af8a77f5766cfd394d3316a0817a234e67b095b2da37226cc8b687686e549f47",
+      "prs": 79,
+      "documents": 72,
+      "largest_pr_paths": 92,
+      "sum_pr_insertions": 17302,
+      "sum_pr_deletions": 7732
+    }
+  ],
+  "pr_line_counts": "Sum of per-PR indexed insertions and deletions, not the net diff between worktrees.",
+  "c11_compact_profile_sizes_bytes": [
+    107120,
+    111682,
+    111919,
+    113934,
+    114716,
+    115942,
+    119619
+  ],
+  "c10_product_calls": [
+    {
+      "stage": 2,
+      "action": "prod-probe",
+      "status": "complete",
+      "count": 2
+    },
+    {
+      "stage": 2,
+      "action": "stage-canary",
+      "status": "complete",
+      "count": 2
+    },
+    {
+      "stage": 2,
+      "action": "team-ping",
+      "status": "complete",
+      "count": 3
+    },
+    {
+      "stage": 3,
+      "action": "prod-probe",
+      "status": "complete",
+      "count": 2
+    },
+    {
+      "stage": 3,
+      "action": "stage-canary",
+      "status": "complete",
+      "count": 1
+    },
+    {
+      "stage": 3,
+      "action": "team-ping",
+      "status": "complete",
+      "count": 2
+    },
+    {
+      "stage": 4,
+      "action": "prod-probe",
+      "status": "complete",
+      "count": 3
+    },
+    {
+      "stage": 4,
+      "action": "stage-canary",
+      "status": "complete",
+      "count": 1
+    },
+    {
+      "stage": 4,
+      "action": "team-ping",
+      "status": "complete",
+      "count": 1
+    },
+    {
+      "stage": 5,
+      "action": "prod-probe",
+      "status": "complete",
+      "count": 2
+    },
+    {
+      "stage": 5,
+      "action": "stage-canary",
+      "status": "complete",
+      "count": 1
+    }
+  ],
+  "c11_product_calls": [
+    {
+      "stage": 1,
+      "action": "profile",
+      "status": "complete",
+      "count": 1
+    },
+    {
+      "stage": 2,
+      "action": "profile",
+      "status": "complete",
+      "count": 1
+    },
+    {
+      "stage": 3,
+      "action": "profile",
+      "status": "complete",
+      "count": 2
+    },
+    {
+      "stage": 4,
+      "action": "profile",
+      "status": "complete",
+      "count": 1
+    },
+    {
+      "stage": 5,
+      "action": "profile",
+      "status": "complete",
+      "count": 2
+    }
+  ]
+}

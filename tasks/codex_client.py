@@ -7,18 +7,27 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import time
+from threading import Lock, Timer
 
+
+from .codex_trace import empty_resource_listing
 
 MODEL = "gpt-6.1-sol"
 
 
 class Client:
-    def __init__(self, run, model=MODEL, effort="low", *, provider_url=None, single_agent=False):
+    def __init__(self, run, model=MODEL, effort="low", *, provider_url=None, single_agent=False, compact_at=None, allow_empty_resource_listing=False):
         self.run = run
         self.model = model
         self.effort = effort
+        self.allow_empty_resource_listing = allow_empty_resource_listing
         self.single_agent = single_agent
         self.provider_url = provider_url
+        self.request_journal_url = None
+        if compact_at is not None and (type(compact_at) is not int or compact_at <= 0):
+            raise ValueError("Expected a positive native compaction threshold")
+        self.compact_at = compact_at
         self.sequence = 0
         self.thread = None
 
@@ -59,6 +68,13 @@ class Client:
             }
             env.update(CODEX_HOME=str(home), HOME=str(root))
             argv = [shutil.which("codex") or "codex", "app-server", "--stdio"]
+            if self.request_journal_url is not None:
+                if not self.request_journal_url.startswith("http://127.0.0.1:") or self.provider_url:
+                    raise ValueError("Expected a local native request journal")
+                env["NO_PROXY"] = env["no_proxy"] = "127.0.0.1,localhost"
+                argv.extend(["-c", "openai_base_url=" + json.dumps(self.request_journal_url)])
+            if self.compact_at is not None:
+                argv.extend(["-c", f"model_auto_compact_token_limit={self.compact_at}"])
             if self.single_agent:
                 argv.extend(["--disable", "multi_agent_v2", "-c", "agents.max_threads=1",
                              "-c", "agents.max_depth=0"])
@@ -138,7 +154,11 @@ class Client:
             self.p.wait(timeout=8)
         except subprocess.TimeoutExpired:
             self.p.terminate()
-            self.p.wait(timeout=8)
+            try:
+                self.p.wait(timeout=8)
+            except subprocess.TimeoutExpired:
+                self.p.kill()
+                self.p.wait()
         self.p.stdout.close()
 
     def __exit__(self, *exc):
@@ -182,7 +202,7 @@ class Client:
             sandbox=sandbox,
             ephemeral=True,
             baseInstructions=context,
-            config={"model_reasoning_effort": self.effort},
+            config={"model_reasoning_effort": self.effort} if self.effort is not None else {},
             dynamicTools=[
                 {"type": "function", **s, "deferLoading": False} for s in specs
             ],
@@ -219,7 +239,7 @@ class Client:
             )
         return self.thread
 
-    def turn(self, idx, prompt, tool=None, *, image_results=False):
+    def turn(self, idx, prompt, tool=None, *, image_results=False, deadline=None):
         trace = self.run / "trace" / f"turn-{idx}.jsonl"
         params = dict(
             threadId=self.thread,
@@ -229,23 +249,43 @@ class Client:
         )
         answer = None
         usage = None
-        with trace.open("x", buffering=1) as log:
+        with trace.open("x", buffering=1) as log, ExitStack() as cleanup:
+            lock = Lock()
+            interrupted_id = None
+            timer = None
+            interrupt_ack = False
 
             def record(direction, value):
-                print(
-                    json.dumps(
-                        {"direction": direction, "message": value}, ensure_ascii=False
-                    ),
-                    file=log,
-                )
+                with lock:
+                    row = {"direction": direction, "message": value}
+                    log.write(json.dumps(row, ensure_ascii=False) + "\n")
+                    if direction == "send":
+                        self.send(value)
+
+            def interrupt(turn_id):
+                nonlocal interrupted_id
+                interrupted_id = turn_id
+                record("send", dict(
+                    id=interrupt_rpc, method="turn/interrupt",
+                    params=dict(threadId=self.thread, turnId=turn_id),
+                ))
 
             self.sequence += 1
             request = dict(id=self.sequence, method="turn/start", params=params)
+            interrupt_rpc = f"deadline-{self.sequence}"
             record("send", request)
-            self.send(request)
             while True:
                 msg = self.read()
                 record("recv", msg)
+                if msg.get("id") == interrupt_rpc and "method" not in msg:
+                    interrupt_ack = True
+                    continue
+                if deadline is not None and msg.get("id") == request["id"] and "result" in msg:
+                    turn_id = msg["result"]["turn"]["id"]
+                    timer = Timer(max(0, deadline - time.monotonic()), interrupt, args=(turn_id,))
+                    timer.start()
+                    cleanup.callback(timer.join)
+                    cleanup.callback(timer.cancel)
                 method = msg.get("method")
                 p = msg.get("params", {})
                 if "error" in msg and not method:
@@ -272,13 +312,14 @@ class Client:
                         ),
                     )
                     record("send", result)
-                    self.send(result)
                 elif "id" in msg and method:
                     raise RuntimeError(f"Unexpected Codex server request: {method}")
                 elif method == "item/completed":
                     item = p["item"]
                     if item["type"] == "agentMessage":
                         answer = item["text"]
+                    elif self.allow_empty_resource_listing and empty_resource_listing(item):
+                        pass
                     elif item["type"] not in (
                         "userMessage",
                         "reasoning",
@@ -294,6 +335,19 @@ class Client:
                     usage = p["tokenUsage"]["total"]
                 elif method == "turn/completed":
                     turn = p["turn"]
+                    if timer is not None:
+                        timer.cancel()
+                        timer.join()
+                    # A natural completion can cross an interrupt in flight. Consume
+                    # the matching RPC response before reusing this thread.
+                    if interrupted_id is not None and not interrupt_ack:
+                        while True:
+                            pending = self.read()
+                            record("recv", pending)
+                            if pending.get("id") == interrupt_rpc and "method" not in pending:
+                                break
+                    if turn["status"] == "interrupted" and interrupted_id == turn["id"]:
+                        return None, usage
                     if turn["status"] != "completed" or answer is None:
                         raise RuntimeError(f"Codex turn failed: {turn.get('error')}")
                     return answer, usage

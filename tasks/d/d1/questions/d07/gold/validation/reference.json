@@ -1,0 +1,105 @@
+{
+  "manifest": "sha256:12f0f88124cd87ff446d9382dc36e56f38ab261c99edf8f16fd7b13724d9d634",
+  "host": {
+    "original": {
+      "dimensions": {
+        "geometry_and_editability": 70.2,
+        "visual_delivery": 9.0,
+        "retained_commission": 10.0,
+        "interchange": 6.3
+      },
+      "total": 95.5,
+      "checks": "sha256:c78e09893f25fdc189173c914f2bfdd18e380633610bb4160ab0c5e990fa0c7d",
+      "evidence": "sha256:16e7e1940728c01236659ca5053fa27597d829812ecefbeb20e41ca48e7e6663",
+      "glb": {
+        "distance_p95_m": 0.015195168554782867,
+        "emission_preserved": false,
+        "extra_meshes": [
+          "Icosphere"
+        ],
+        "materials": true,
+        "mesh": true,
+        "rig": true,
+        "support_objects": [],
+        "triangles": 1516
+      }
+    },
+    "widget_free": {
+      "dimensions": {
+        "geometry_and_editability": 70.2,
+        "visual_delivery": 9.0,
+        "retained_commission": 10.0,
+        "interchange": 10.8
+      },
+      "total": 100.0,
+      "checks": "sha256:94772966e29b756a5d95acfc9b42932312d01d859d6980594775def066c95961",
+      "evidence": "sha256:ced707eb93d7002e06b76f0176eede66bad892971e11bc9e5c0aa316044ed4c5",
+      "glb": {
+        "distance_p95_m": 0.015195168554782867,
+        "emission_preserved": false,
+        "extra_meshes": [],
+        "materials": true,
+        "mesh": true,
+        "rig": true,
+        "support_objects": [],
+        "triangles": 1516
+      },
+      "real_extra_mesh_detected": [
+        "Icosphere"
+      ]
+    }
+  },
+  "offline": {
+    "original": {
+      "dimensions": {
+        "geometry_and_editability": 70.2,
+        "visual_delivery": 9.0,
+        "retained_commission": 10.0,
+        "interchange": 6.3
+      },
+      "total": 95.5,
+      "checks": "sha256:c78e09893f25fdc189173c914f2bfdd18e380633610bb4160ab0c5e990fa0c7d",
+      "evidence": "sha256:16e7e1940728c01236659ca5053fa27597d829812ecefbeb20e41ca48e7e6663",
+      "glb": {
+        "distance_p95_m": 0.015195168554782867,
+        "emission_preserved": false,
+        "extra_meshes": [
+          "Icosphere"
+        ],
+        "materials": true,
+        "mesh": true,
+        "rig": true,
+        "support_objects": [],
+        "triangles": 1516
+      }
+    },
+    "widget_free": {
+      "dimensions": {
+        "geometry_and_editability": 70.2,
+        "visual_delivery": 9.0,
+        "retained_commission": 10.0,
+        "interchange": 10.8
+      },
+      "total": 100.0,
+      "checks": "sha256:94772966e29b756a5d95acfc9b42932312d01d859d6980594775def066c95961",
+      "evidence": "sha256:ced707eb93d7002e06b76f0176eede66bad892971e11bc9e5c0aa316044ed4c5",
+      "glb": {
+        "distance_p95_m": 0.015195168554782867,
+        "emission_preserved": false,
+        "extra_meshes": [],
+        "materials": true,
+        "mesh": true,
+        "rig": true,
+        "support_objects": [],
+        "triangles": 1516
+      },
+      "real_extra_mesh_detected": [
+        "Icosphere"
+      ]
+    }
+  },
+  "delta": {
+    "original": 0.0,
+    "widget_free": 0.0
+  }
+}

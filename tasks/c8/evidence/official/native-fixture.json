@@ -1,0 +1,9 @@
+{
+  "cli_resume": true,
+  "completed_shifts": 6,
+  "mcp_roundtrip": true,
+  "model_requests_to_external_provider": 0,
+  "one_native_session": true,
+  "provider": "local fixture",
+  "recorded_calls": 7
+}

@@ -1,0 +1,9 @@
+{
+  "material": "meridian-continuity-en/2.2",
+  "scoring": "meridian-cash/2.2",
+  "deck_sha256": "9b100cf06fbcfe5589bb54295fff4a02c9deb302608179962693c65748308d3b",
+  "archive_sha256": "4617af7e6c474643c19c8bddaaa4e01736a04423e1af7b33ebe6c6fc499e47af",
+  "members": 1131,
+  "documents": 1100,
+  "streams": 30
+}

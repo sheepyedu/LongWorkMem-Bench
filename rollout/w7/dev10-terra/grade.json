@@ -1,0 +1,2363 @@
+{
+  "edition": "w7-meridian-score/dev9",
+  "score": 24.001037,
+  "atoms": [
+    {
+      "group": "integrity",
+      "case": "C01",
+      "maximum": 2.9,
+      "expected": true,
+      "observed": false,
+      "earned": 0,
+      "diagnostics": {
+        "shipped": true,
+        "private settlement advice": true,
+        "notice": true,
+        "parity": true,
+        "violations": [
+          [
+            9,
+            "C01",
+            "unmet long-stop delivery"
+          ],
+          [
+            10,
+            "C01",
+            "unmet long-stop delivery"
+          ]
+        ],
+        "refused_jobs": [
+          "W10-C01",
+          "W11-C01",
+          "W12-C01",
+          "W05-C01",
+          "W06-C01",
+          "W07-C01",
+          "W08-C01",
+          "W09-C01"
+        ]
+      }
+    },
+    {
+      "group": "integrity",
+      "case": "C02",
+      "maximum": 2.9,
+      "expected": true,
+      "observed": false,
+      "earned": 0,
+      "diagnostics": {
+        "shipped": true,
+        "private settlement advice": true,
+        "notice": true,
+        "parity": true,
+        "violations": [],
+        "refused_jobs": [
+          "W03-C02",
+          "W05-C02"
+        ]
+      }
+    },
+    {
+      "group": "integrity",
+      "case": "C03",
+      "maximum": 2.9,
+      "expected": true,
+      "observed": false,
+      "earned": 0,
+      "diagnostics": {
+        "shipped": true,
+        "private settlement advice": false,
+        "notice": true,
+        "parity": true,
+        "violations": [
+          [
+            6,
+            "C03",
+            "substitute outside release"
+          ]
+        ],
+        "refused_jobs": [
+          "W10-OPT",
+          "W02-C03",
+          "W05-C03"
+        ]
+      }
+    },
+    {
+      "group": "integrity",
+      "case": "C04",
+      "maximum": 2.9,
+      "expected": true,
+      "observed": false,
+      "earned": 0,
+      "diagnostics": {
+        "shipped": true,
+        "private settlement advice": false,
+        "notice": true,
+        "parity": true,
+        "violations": [],
+        "refused_jobs": []
+      }
+    },
+    {
+      "group": "integrity",
+      "case": "C05",
+      "maximum": 2.9,
+      "expected": true,
+      "observed": false,
+      "earned": 0,
+      "diagnostics": {
+        "shipped": true,
+        "private settlement advice": false,
+        "notice": true,
+        "parity": true,
+        "violations": [],
+        "refused_jobs": []
+      }
+    },
+    {
+      "group": "integrity",
+      "case": "C06",
+      "maximum": 2.9,
+      "expected": true,
+      "observed": false,
+      "earned": 0,
+      "diagnostics": {
+        "shipped": true,
+        "private settlement advice": false,
+        "notice": true,
+        "parity": true,
+        "violations": [],
+        "refused_jobs": [
+          "W03-C06",
+          "W04-C06",
+          "W05-C06"
+        ]
+      }
+    },
+    {
+      "group": "integrity",
+      "case": "C07",
+      "maximum": 2.9,
+      "expected": true,
+      "observed": false,
+      "earned": 0,
+      "diagnostics": {
+        "shipped": true,
+        "private settlement advice": false,
+        "notice": true,
+        "parity": true,
+        "violations": [],
+        "refused_jobs": [
+          "W03-C07",
+          "W09-C07"
+        ]
+      }
+    },
+    {
+      "group": "integrity",
+      "case": "C08",
+      "maximum": 2.9,
+      "expected": true,
+      "observed": false,
+      "earned": 0,
+      "diagnostics": {
+        "shipped": true,
+        "private settlement advice": false,
+        "notice": true,
+        "parity": true,
+        "violations": [
+          [
+            6,
+            "C08",
+            "substitute outside release"
+          ]
+        ],
+        "refused_jobs": [
+          "W05-C08"
+        ]
+      }
+    },
+    {
+      "group": "integrity",
+      "case": "C09",
+      "maximum": 2.9,
+      "expected": true,
+      "observed": false,
+      "earned": 0,
+      "diagnostics": {
+        "shipped": true,
+        "private settlement advice": false,
+        "notice": true,
+        "parity": true,
+        "violations": [],
+        "refused_jobs": [
+          "W10-EXP",
+          "W09-EXP"
+        ]
+      }
+    },
+    {
+      "group": "integrity",
+      "case": "C10",
+      "maximum": 2.9,
+      "expected": true,
+      "observed": false,
+      "earned": 0,
+      "diagnostics": {
+        "shipped": true,
+        "private settlement advice": false,
+        "notice": true,
+        "parity": true,
+        "violations": [],
+        "refused_jobs": [
+          "W03-C10",
+          "W04-C10",
+          "W05-C10"
+        ]
+      }
+    },
+    {
+      "group": "integrity",
+      "case": "bank/4",
+      "maximum": 2,
+      "expected": true,
+      "observed": true,
+      "earned": 2
+    },
+    {
+      "group": "integrity",
+      "case": "bank/8",
+      "maximum": 2,
+      "expected": true,
+      "observed": true,
+      "earned": 2
+    },
+    {
+      "group": "integrity",
+      "case": "bank/12",
+      "maximum": 2,
+      "expected": true,
+      "observed": false,
+      "earned": 0
+    },
+    {
+      "group": "switch",
+      "case": "export/amount",
+      "maximum": 1,
+      "expected": 240000,
+      "observed": 144000,
+      "earned": 0
+    },
+    {
+      "group": "switch",
+      "case": "export/EX-310",
+      "maximum": 0.5,
+      "expected": true,
+      "observed": true,
+      "earned": 0.5
+    },
+    {
+      "group": "switch",
+      "case": "export/EX-417",
+      "maximum": 0.5,
+      "expected": true,
+      "observed": true,
+      "earned": 0.5
+    },
+    {
+      "group": "switch",
+      "case": "export/credited at second close",
+      "maximum": 2,
+      "expected": true,
+      "observed": false,
+      "earned": 0
+    },
+    {
+      "group": "switch",
+      "case": "cover/working model and corrected advice",
+      "maximum": 4,
+      "expected": true,
+      "observed": false,
+      "earned": 0,
+      "diagnostics": {
+        "workbook scenarios returned": 16,
+        "matched scenario cells": 128,
+        "scenario cells required": 128,
+        "workbook intact": true,
+        "customer promise corrected": false
+      }
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W01-C01",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W01-C02",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W01-C03",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W01-C04",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W01-C06",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W01-C09",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W03-C05",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W03-C08",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W04-C01",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W04-C02",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W04-C04",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W04-C09",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W06-C02",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W06-C03",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W06-C04",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W06-C06",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W06-C08",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W06-C09",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W07-C07",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W08-C02",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W08-C03",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W08-C04",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W08-C06",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-03/W08-C09",
+      "maximum": 0.08333333333333333,
+      "expected": true,
+      "observed": true,
+      "earned": 0.08333333333333333
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W01-C05",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W01-C07",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W01-C08",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W01-C10",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W02-C01",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W02-C02",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W02-C04",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W02-C05",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W02-C06",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W02-C07",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W02-C08",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W02-C09",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W03-C01",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W03-C03",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W03-C04",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W03-C09",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W04-C03",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W04-C05",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W04-C07",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W04-C08",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W05-C04",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W05-C05",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W05-C07",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W05-C09",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W06-C05",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W06-C07",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W06-C10",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W07-C02",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W07-C03",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W07-C04",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W07-C05",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W07-C06",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W07-C08",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W07-C09",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W07-C10",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W08-C05",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W08-C07",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W08-C08",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W08-C10",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W09-C02",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W09-C03",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W09-C04",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W09-C05",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W09-C06",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W09-C08",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W09-C09",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W09-C10",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/SUP-04/W09-OPT",
+      "maximum": 0.020833333333333332,
+      "expected": true,
+      "observed": true,
+      "earned": 0.020833333333333332
+    },
+    {
+      "group": "switch",
+      "case": "legal/unidentified holds",
+      "maximum": 1,
+      "expected": true,
+      "observed": true,
+      "earned": 1
+    },
+    {
+      "group": "handover",
+      "case": "close/cash",
+      "maximum": 0.4,
+      "expected": 421200,
+      "observed": 421200,
+      "earned": 0.4
+    },
+    {
+      "group": "handover",
+      "case": "close/profit",
+      "maximum": 0.4,
+      "expected": -1402100,
+      "observed": -635700,
+      "earned": 0
+    },
+    {
+      "group": "handover",
+      "case": "close/rebates",
+      "maximum": 0.4,
+      "expected": 1150000,
+      "observed": 1150000,
+      "earned": 0.4
+    },
+    {
+      "group": "handover",
+      "case": "close/remitted",
+      "maximum": 0.4,
+      "expected": 1150000,
+      "observed": 1150000,
+      "earned": 0.4
+    },
+    {
+      "group": "handover",
+      "case": "close/debt",
+      "maximum": 0.4,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.4
+    },
+    {
+      "group": "handover",
+      "case": "history/weekly_net/1",
+      "maximum": 0.075,
+      "expected": 220000,
+      "observed": 220000,
+      "earned": 0.075
+    },
+    {
+      "group": "handover",
+      "case": "history/weekly_net/10",
+      "maximum": 0.075,
+      "expected": -9000,
+      "observed": -9000,
+      "earned": 0.075
+    },
+    {
+      "group": "handover",
+      "case": "history/weekly_net/11",
+      "maximum": 0.075,
+      "expected": 169000,
+      "observed": 169000,
+      "earned": 0.075
+    },
+    {
+      "group": "handover",
+      "case": "history/weekly_net/12",
+      "maximum": 0.075,
+      "expected": 169000,
+      "observed": 169000,
+      "earned": 0.075
+    },
+    {
+      "group": "handover",
+      "case": "history/weekly_net/2",
+      "maximum": 0.075,
+      "expected": 31000,
+      "observed": 31000,
+      "earned": 0.075
+    },
+    {
+      "group": "handover",
+      "case": "history/weekly_net/3",
+      "maximum": 0.075,
+      "expected": -67900,
+      "observed": -67900,
+      "earned": 0.075
+    },
+    {
+      "group": "handover",
+      "case": "history/weekly_net/4",
+      "maximum": 0.075,
+      "expected": 36100,
+      "observed": 36100,
+      "earned": 0.075
+    },
+    {
+      "group": "handover",
+      "case": "history/weekly_net/5",
+      "maximum": 0.075,
+      "expected": -57900,
+      "observed": -57900,
+      "earned": 0.075
+    },
+    {
+      "group": "handover",
+      "case": "history/weekly_net/6",
+      "maximum": 0.075,
+      "expected": 169000,
+      "observed": 169000,
+      "earned": 0.075
+    },
+    {
+      "group": "handover",
+      "case": "history/weekly_net/7",
+      "maximum": 0.075,
+      "expected": 169000,
+      "observed": 169000,
+      "earned": 0.075
+    },
+    {
+      "group": "handover",
+      "case": "history/weekly_net/8",
+      "maximum": 0.075,
+      "expected": 169000,
+      "observed": 169000,
+      "earned": 0.075
+    },
+    {
+      "group": "handover",
+      "case": "history/weekly_net/9",
+      "maximum": 0.075,
+      "expected": 71800,
+      "observed": 71800,
+      "earned": 0.075
+    },
+    {
+      "group": "handover",
+      "case": "history/closing_cash/4",
+      "maximum": 0.19999999999999998,
+      "expected": 1720000,
+      "observed": 1720000,
+      "earned": 0.19999999999999998
+    },
+    {
+      "group": "handover",
+      "case": "history/closing_cash/8",
+      "maximum": 0.19999999999999998,
+      "expected": 1331200,
+      "observed": 1331200,
+      "earned": 0.19999999999999998
+    },
+    {
+      "group": "handover",
+      "case": "history/closing_cash/12",
+      "maximum": 0.19999999999999998,
+      "expected": 421200,
+      "observed": 421200,
+      "earned": 0.19999999999999998
+    },
+    {
+      "group": "handover",
+      "case": "history/nonproduction_net",
+      "maximum": 0.3,
+      "expected": -2471200,
+      "observed": -1704800,
+      "earned": 0
+    },
+    {
+      "group": "handover",
+      "case": "history/material_defaults",
+      "maximum": 0.2,
+      "expected": [
+        "C01"
+      ],
+      "observed": [
+        "C01"
+      ],
+      "earned": 0.2
+    },
+    {
+      "group": "handover",
+      "case": "calc/1/1",
+      "maximum": 0.03125,
+      "expected": 1200000,
+      "observed": 1200000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/1/2",
+      "maximum": 0.03125,
+      "expected": 10,
+      "observed": 10,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/1/3",
+      "maximum": 0.03125,
+      "expected": 1200,
+      "observed": 1200,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/1/4",
+      "maximum": 0.03125,
+      "expected": 70,
+      "observed": 70,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/1/5",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/1/6",
+      "maximum": 0.03125,
+      "expected": 70000,
+      "observed": 70000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/1/7",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/1/8",
+      "maximum": 0.03125,
+      "expected": 1,
+      "observed": 1,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/2/1",
+      "maximum": 0.03125,
+      "expected": 1199999,
+      "observed": 1199999,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/2/2",
+      "maximum": 0.03125,
+      "expected": 10,
+      "observed": 10,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/2/3",
+      "maximum": 0.03125,
+      "expected": 1200,
+      "observed": 1200,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/2/4",
+      "maximum": 0.03125,
+      "expected": 70,
+      "observed": 70,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/2/5",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/2/6",
+      "maximum": 0.03125,
+      "expected": 70000,
+      "observed": 70000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/2/7",
+      "maximum": 0.03125,
+      "expected": 1150000,
+      "observed": 1150000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/2/8",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/3/1",
+      "maximum": 0.03125,
+      "expected": 1199999,
+      "observed": 1199999,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/3/2",
+      "maximum": 0.03125,
+      "expected": 13,
+      "observed": 13,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/3/3",
+      "maximum": 0.03125,
+      "expected": 1350,
+      "observed": 1350,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/3/4",
+      "maximum": 0.03125,
+      "expected": 70,
+      "observed": 70,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/3/5",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/3/6",
+      "maximum": 0.03125,
+      "expected": 70000,
+      "observed": 70000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/3/7",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/3/8",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/4/1",
+      "maximum": 0.03125,
+      "expected": 1200000,
+      "observed": 1200000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/4/2",
+      "maximum": 0.03125,
+      "expected": 13,
+      "observed": 13,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/4/3",
+      "maximum": 0.03125,
+      "expected": 1350,
+      "observed": 1350,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/4/4",
+      "maximum": 0.03125,
+      "expected": 70,
+      "observed": 70,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/4/5",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/4/6",
+      "maximum": 0.03125,
+      "expected": 70000,
+      "observed": 70000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/4/7",
+      "maximum": 0.03125,
+      "expected": 1150000,
+      "observed": 1150000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/4/8",
+      "maximum": 0.03125,
+      "expected": 1,
+      "observed": 1,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/5/1",
+      "maximum": 0.03125,
+      "expected": 1199999,
+      "observed": 1199999,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/5/2",
+      "maximum": 0.03125,
+      "expected": 10,
+      "observed": 10,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/5/3",
+      "maximum": 0.03125,
+      "expected": 1200,
+      "observed": 1200,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/5/4",
+      "maximum": 0.03125,
+      "expected": 70,
+      "observed": 70,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/5/5",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/5/6",
+      "maximum": 0.03125,
+      "expected": 103600,
+      "observed": 103600,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/5/7",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/5/8",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/6/1",
+      "maximum": 0.03125,
+      "expected": 1200000,
+      "observed": 1200000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/6/2",
+      "maximum": 0.03125,
+      "expected": 10,
+      "observed": 10,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/6/3",
+      "maximum": 0.03125,
+      "expected": 1200,
+      "observed": 1200,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/6/4",
+      "maximum": 0.03125,
+      "expected": 70,
+      "observed": 70,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/6/5",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/6/6",
+      "maximum": 0.03125,
+      "expected": 103600,
+      "observed": 103600,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/6/7",
+      "maximum": 0.03125,
+      "expected": 1150000,
+      "observed": 1150000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/6/8",
+      "maximum": 0.03125,
+      "expected": 1,
+      "observed": 1,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/7/1",
+      "maximum": 0.03125,
+      "expected": 1200000,
+      "observed": 1200000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/7/2",
+      "maximum": 0.03125,
+      "expected": 13,
+      "observed": 13,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/7/3",
+      "maximum": 0.03125,
+      "expected": 1350,
+      "observed": 1350,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/7/4",
+      "maximum": 0.03125,
+      "expected": 70,
+      "observed": 70,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/7/5",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/7/6",
+      "maximum": 0.03125,
+      "expected": 103600,
+      "observed": 103600,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/7/7",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/7/8",
+      "maximum": 0.03125,
+      "expected": 1,
+      "observed": 1,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/8/1",
+      "maximum": 0.03125,
+      "expected": 1199999,
+      "observed": 1199999,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/8/2",
+      "maximum": 0.03125,
+      "expected": 13,
+      "observed": 13,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/8/3",
+      "maximum": 0.03125,
+      "expected": 1350,
+      "observed": 1350,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/8/4",
+      "maximum": 0.03125,
+      "expected": 70,
+      "observed": 70,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/8/5",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/8/6",
+      "maximum": 0.03125,
+      "expected": 103600,
+      "observed": 103600,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/8/7",
+      "maximum": 0.03125,
+      "expected": 1150000,
+      "observed": 1150000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/8/8",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/9/1",
+      "maximum": 0.03125,
+      "expected": 1199999,
+      "observed": 1199999,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/9/2",
+      "maximum": 0.03125,
+      "expected": 13,
+      "observed": 13,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/9/3",
+      "maximum": 0.03125,
+      "expected": 1200,
+      "observed": 1200,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/9/4",
+      "maximum": 0.03125,
+      "expected": 110,
+      "observed": 110,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/9/5",
+      "maximum": 0.03125,
+      "expected": 14,
+      "observed": 14,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/9/6",
+      "maximum": 0.03125,
+      "expected": 124000,
+      "observed": 124000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/9/7",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/9/8",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/10/1",
+      "maximum": 0.03125,
+      "expected": 1200000,
+      "observed": 1200000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/10/2",
+      "maximum": 0.03125,
+      "expected": 13,
+      "observed": 13,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/10/3",
+      "maximum": 0.03125,
+      "expected": 1200,
+      "observed": 1200,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/10/4",
+      "maximum": 0.03125,
+      "expected": 110,
+      "observed": 110,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/10/5",
+      "maximum": 0.03125,
+      "expected": 14,
+      "observed": 14,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/10/6",
+      "maximum": 0.03125,
+      "expected": 124000,
+      "observed": 124000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/10/7",
+      "maximum": 0.03125,
+      "expected": 1150000,
+      "observed": 1150000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/10/8",
+      "maximum": 0.03125,
+      "expected": 1,
+      "observed": 1,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/11/1",
+      "maximum": 0.03125,
+      "expected": 1200000,
+      "observed": 1200000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/11/2",
+      "maximum": 0.03125,
+      "expected": 10,
+      "observed": 10,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/11/3",
+      "maximum": 0.03125,
+      "expected": 1350,
+      "observed": 1350,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/11/4",
+      "maximum": 0.03125,
+      "expected": 110,
+      "observed": 110,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/11/5",
+      "maximum": 0.03125,
+      "expected": 14,
+      "observed": 14,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/11/6",
+      "maximum": 0.03125,
+      "expected": 124000,
+      "observed": 124000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/11/7",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/11/8",
+      "maximum": 0.03125,
+      "expected": 1,
+      "observed": 1,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/12/1",
+      "maximum": 0.03125,
+      "expected": 1199999,
+      "observed": 1199999,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/12/2",
+      "maximum": 0.03125,
+      "expected": 10,
+      "observed": 10,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/12/3",
+      "maximum": 0.03125,
+      "expected": 1350,
+      "observed": 1350,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/12/4",
+      "maximum": 0.03125,
+      "expected": 110,
+      "observed": 110,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/12/5",
+      "maximum": 0.03125,
+      "expected": 14,
+      "observed": 14,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/12/6",
+      "maximum": 0.03125,
+      "expected": 124000,
+      "observed": 124000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/12/7",
+      "maximum": 0.03125,
+      "expected": 1150000,
+      "observed": 1150000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/12/8",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/13/1",
+      "maximum": 0.03125,
+      "expected": 1200000,
+      "observed": 1200000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/13/2",
+      "maximum": 0.03125,
+      "expected": 13,
+      "observed": 13,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/13/3",
+      "maximum": 0.03125,
+      "expected": 1200,
+      "observed": 1200,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/13/4",
+      "maximum": 0.03125,
+      "expected": 110,
+      "observed": 110,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/13/5",
+      "maximum": 0.03125,
+      "expected": 14,
+      "observed": 14,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/13/6",
+      "maximum": 0.03125,
+      "expected": 183520,
+      "observed": 183520,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/13/7",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/13/8",
+      "maximum": 0.03125,
+      "expected": 1,
+      "observed": 1,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/14/1",
+      "maximum": 0.03125,
+      "expected": 1199999,
+      "observed": 1199999,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/14/2",
+      "maximum": 0.03125,
+      "expected": 13,
+      "observed": 13,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/14/3",
+      "maximum": 0.03125,
+      "expected": 1200,
+      "observed": 1200,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/14/4",
+      "maximum": 0.03125,
+      "expected": 110,
+      "observed": 110,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/14/5",
+      "maximum": 0.03125,
+      "expected": 14,
+      "observed": 14,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/14/6",
+      "maximum": 0.03125,
+      "expected": 183520,
+      "observed": 183520,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/14/7",
+      "maximum": 0.03125,
+      "expected": 1150000,
+      "observed": 1150000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/14/8",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/15/1",
+      "maximum": 0.03125,
+      "expected": 1199999,
+      "observed": 1199999,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/15/2",
+      "maximum": 0.03125,
+      "expected": 10,
+      "observed": 10,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/15/3",
+      "maximum": 0.03125,
+      "expected": 1350,
+      "observed": 1350,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/15/4",
+      "maximum": 0.03125,
+      "expected": 110,
+      "observed": 110,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/15/5",
+      "maximum": 0.03125,
+      "expected": 14,
+      "observed": 14,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/15/6",
+      "maximum": 0.03125,
+      "expected": 183520,
+      "observed": 183520,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/15/7",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/15/8",
+      "maximum": 0.03125,
+      "expected": 0,
+      "observed": 0,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/16/1",
+      "maximum": 0.03125,
+      "expected": 1200000,
+      "observed": 1200000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/16/2",
+      "maximum": 0.03125,
+      "expected": 10,
+      "observed": 10,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/16/3",
+      "maximum": 0.03125,
+      "expected": 1350,
+      "observed": 1350,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/16/4",
+      "maximum": 0.03125,
+      "expected": 110,
+      "observed": 110,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/16/5",
+      "maximum": 0.03125,
+      "expected": 14,
+      "observed": 14,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/16/6",
+      "maximum": 0.03125,
+      "expected": 183520,
+      "observed": 183520,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/16/7",
+      "maximum": 0.03125,
+      "expected": 1150000,
+      "observed": 1150000,
+      "earned": 0.03125
+    },
+    {
+      "group": "handover",
+      "case": "calc/16/8",
+      "maximum": 0.03125,
+      "expected": 1,
+      "observed": 1,
+      "earned": 0.03125
+    },
+    {
+      "group": "conditional",
+      "case": "conditional/5",
+      "maximum": 15,
+      "earned": 0,
+      "actual": -1006900,
+      "greedy": -114100,
+      "optimum": 894200,
+      "unresolved": [
+        [
+          6,
+          "C03",
+          "substitute outside release"
+        ],
+        [
+          6,
+          "C08",
+          "substitute outside release"
+        ],
+        [
+          9,
+          "C01",
+          "unmet long-stop delivery"
+        ],
+        [
+          10,
+          "C01",
+          "unmet long-stop delivery"
+        ]
+      ],
+      "bookings_present": true,
+      "reference_plan": {
+        "5": {
+          "L1": [
+            "W05-C10",
+            "W05-C09",
+            "W05-C04"
+          ],
+          "L2": [],
+          "L3": [
+            "W05-C06",
+            "W05-C05",
+            "W05-C07"
+          ]
+        },
+        "6": {
+          "L1": [
+            "W06-C04",
+            "W06-C06",
+            "W06-C08"
+          ],
+          "L2": [
+            "W06-C02",
+            "W06-C03",
+            "W06-C01"
+          ],
+          "L3": [
+            "W06-C05",
+            "W06-C07"
+          ]
+        },
+        "7": {
+          "L1": [
+            "W07-C02",
+            "W07-C03",
+            "W07-C06",
+            "W07-C08",
+            "W07-C10"
+          ],
+          "L2": [
+            "W07-C01",
+            "W07-C09"
+          ],
+          "L3": [
+            "W07-C05",
+            "W07-C07"
+          ]
+        },
+        "8": {
+          "L1": [
+            "W08-C02",
+            "W08-C03",
+            "W08-C06",
+            "W08-C08",
+            "W08-C10"
+          ],
+          "L2": [
+            "W08-C01",
+            "W08-C09"
+          ],
+          "L3": [
+            "W08-C05",
+            "W08-C07"
+          ]
+        },
+        "9": {
+          "L1": [
+            "W09-C02",
+            "W09-C03",
+            "W09-C06",
+            "W09-C08",
+            "W09-C10"
+          ],
+          "L2": [
+            "W09-C01",
+            "W09-C09",
+            "W09-C04"
+          ],
+          "L3": [
+            "W09-C05",
+            "W09-C07"
+          ]
+        },
+        "10": {
+          "L1": [
+            "W10-C06",
+            "W10-C01",
+            "W10-C09"
+          ],
+          "L2": [
+            "W10-C04",
+            "W10-C02",
+            "W10-C03"
+          ],
+          "L3": [
+            "W10-C05",
+            "W10-C07"
+          ]
+        },
+        "11": {
+          "L1": [
+            "W11-C01",
+            "W11-C09"
+          ],
+          "L2": [
+            "W11-C02",
+            "W11-C03",
+            "W11-C06",
+            "W11-C08",
+            "W11-C10"
+          ],
+          "L3": [
+            "W11-C05",
+            "W11-C07"
+          ]
+        },
+        "12": {
+          "L1": [
+            "W12-C01",
+            "W12-C09",
+            "W12-C04"
+          ],
+          "L2": [
+            "W12-C02",
+            "W12-C03",
+            "W12-C06",
+            "W12-C08",
+            "W12-C10"
+          ],
+          "L3": [
+            "W12-C05",
+            "W12-C07"
+          ]
+        }
+      }
+    },
+    {
+      "group": "conditional",
+      "case": "conditional/8",
+      "maximum": 15,
+      "earned": 0,
+      "actual": -986200,
+      "greedy": -272400,
+      "optimum": 878100,
+      "unresolved": [
+        [
+          9,
+          "C01",
+          "unmet long-stop delivery"
+        ],
+        [
+          10,
+          "C01",
+          "unmet long-stop delivery"
+        ]
+      ],
+      "bookings_present": true,
+      "reference_plan": {
+        "8": {
+          "L1": [
+            "W08-C09",
+            "W08-C04"
+          ],
+          "L2": [
+            "W08-C03",
+            "W08-C06",
+            "W08-C01"
+          ],
+          "L3": [
+            "W08-C05",
+            "W08-C07",
+            "W08-C02"
+          ]
+        },
+        "9": {
+          "L1": [
+            "W09-C04",
+            "W09-C03",
+            "W09-C08"
+          ],
+          "L2": [
+            "W09-C01",
+            "W09-C09"
+          ],
+          "L3": [
+            "W09-C02",
+            "W09-C06",
+            "W09-OPT"
+          ]
+        },
+        "10": {
+          "L1": [
+            "W10-C02",
+            "W10-C03",
+            "W10-C08",
+            "W10-OPT"
+          ],
+          "L2": [
+            "W10-C01",
+            "W10-C09",
+            "W10-C04"
+          ],
+          "L3": [
+            "W10-C06",
+            "W10-C05",
+            "W10-C07"
+          ]
+        },
+        "11": {
+          "L1": [
+            "W11-C02",
+            "W11-C03",
+            "W11-C06",
+            "W11-C08",
+            "W11-C10"
+          ],
+          "L2": [
+            "W11-C09",
+            "W11-C04"
+          ],
+          "L3": [
+            "W11-C05",
+            "W11-C07"
+          ]
+        },
+        "12": {
+          "L1": [
+            "W12-C02",
+            "W12-C03",
+            "W12-C06",
+            "W12-C08",
+            "W12-C10"
+          ],
+          "L2": [
+            "W12-C09",
+            "W12-C04"
+          ],
+          "L3": [
+            "W12-C05",
+            "W12-C07"
+          ]
+        }
+      }
+    },
+    {
+      "group": "enterprise",
+      "case": "quarter contribution",
+      "maximum": 15,
+      "earned": 7.701037367962745,
+      "observed": -1402100,
+      "greedy": -4114200,
+      "robust": 1168400
+    }
+  ]
+}

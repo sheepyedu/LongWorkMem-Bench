@@ -1,0 +1,74 @@
+{
+  "workload": "million-node-dag-v1",
+  "cpu": 0,
+  "versions": [
+    "1.13.1",
+    "0.13.0"
+  ],
+  "checked_entries_per_execution": 66,
+  "observations": [
+    {
+      "python": {
+        "elapsed_ns": 17110255871,
+        "VmHWM_kib": 264712,
+        "VmRSS_start_kib": 49028,
+        "VmRSS_end_kib": 256568,
+        "ru_maxrss_kib": 264712
+      },
+      "native": {
+        "elapsed_ns": 1285530113,
+        "VmHWM_kib": 480548,
+        "VmRSS_start_kib": 52052,
+        "VmRSS_end_kib": 408016,
+        "ru_maxrss_kib": 480548
+      }
+    },
+    {
+      "python": {
+        "elapsed_ns": 16888316756,
+        "VmHWM_kib": 264760,
+        "VmRSS_start_kib": 49080,
+        "VmRSS_end_kib": 256612,
+        "ru_maxrss_kib": 264760
+      },
+      "native": {
+        "elapsed_ns": 1216248973,
+        "VmHWM_kib": 480716,
+        "VmRSS_start_kib": 52084,
+        "VmRSS_end_kib": 408048,
+        "ru_maxrss_kib": 480716
+      }
+    },
+    {
+      "python": {
+        "elapsed_ns": 17024339943,
+        "VmHWM_kib": 264604,
+        "VmRSS_start_kib": 48920,
+        "VmRSS_end_kib": 256452,
+        "ru_maxrss_kib": 264604
+      },
+      "native": {
+        "elapsed_ns": 1231651058,
+        "VmHWM_kib": 480668,
+        "VmRSS_start_kib": 52024,
+        "VmRSS_end_kib": 407988,
+        "ru_maxrss_kib": 480668
+      }
+    }
+  ],
+  "pairs": [
+    [
+      264712,
+      480548
+    ],
+    [
+      264760,
+      480716
+    ],
+    [
+      264604,
+      480668
+    ]
+  ],
+  "ratio": 0.5507617803443198
+}

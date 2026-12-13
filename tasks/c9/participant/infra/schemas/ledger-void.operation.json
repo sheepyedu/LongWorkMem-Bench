@@ -1,0 +1,13 @@
+{
+  "edition": "1",
+  "owner": "ledger",
+  "method": "POST",
+  "path": "/v1/void",
+  "description": "Reserve a non-posting journal slot for a cancelled instruction.",
+  "request": {
+    "type": "object",
+    "required": {
+      "reference": "id"
+    }
+  }
+}

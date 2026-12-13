@@ -1,0 +1,327 @@
+{
+  "observations": [
+    {
+      "earned": "0",
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "identifier": "same-merchant-order",
+      "observed": [
+        3
+      ],
+      "weight": "1"
+    },
+    {
+      "earned": "0",
+      "expected": [
+        {
+          "Alder Wharf": [
+            {
+              "commission": 272,
+              "customer": "Alder Wharf",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15100,
+              "proceeds": 14828,
+              "receipt_key": "484aa656609234fd5c8bbbd5bf1e097b",
+              "sequence": 1
+            },
+            {
+              "commission": 274,
+              "customer": "Alder Wharf",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15200,
+              "proceeds": 14926,
+              "receipt_key": "af15f3e1c2cb2d357b82ebadbbc0b74c",
+              "sequence": 2
+            },
+            {
+              "commission": 275,
+              "customer": "Alder Wharf",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15300,
+              "proceeds": 15025,
+              "receipt_key": "3c5a00d7eda4649746e542caa4e2b1f9",
+              "sequence": 3
+            },
+            {
+              "commission": 277,
+              "customer": "Alder Wharf",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15400,
+              "proceeds": 15123,
+              "receipt_key": "b9ac8f0bbecc801a9a4976e52f452eae",
+              "sequence": 4
+            },
+            {
+              "commission": 279,
+              "customer": "Alder Wharf",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15500,
+              "proceeds": 15221,
+              "receipt_key": "d1c3d93a2d8a079c77777b9bc4399b11",
+              "sequence": 5
+            },
+            {
+              "commission": 281,
+              "customer": "Alder Wharf",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15600,
+              "proceeds": 15319,
+              "receipt_key": "c47a68955c1948d8d920468bfcb58a2b",
+              "sequence": 6
+            }
+          ],
+          "Barton Quay": [
+            {
+              "commission": 274,
+              "customer": "Barton Quay",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15200,
+              "proceeds": 14926,
+              "receipt_key": "d132556864eeb26c4099b33426c5f86d",
+              "sequence": 1
+            },
+            {
+              "commission": 275,
+              "customer": "Barton Quay",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15300,
+              "proceeds": 15025,
+              "receipt_key": "d632828cd153b0c6d690528f4b6260be",
+              "sequence": 2
+            },
+            {
+              "commission": 277,
+              "customer": "Barton Quay",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15400,
+              "proceeds": 15123,
+              "receipt_key": "61b9a06311ae8abcd2405f546f10e54d",
+              "sequence": 3
+            },
+            {
+              "commission": 279,
+              "customer": "Barton Quay",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15500,
+              "proceeds": 15221,
+              "receipt_key": "e8a45b9fd78560ecb475849114c93c44",
+              "sequence": 4
+            },
+            {
+              "commission": 281,
+              "customer": "Barton Quay",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15600,
+              "proceeds": 15319,
+              "receipt_key": "016b74903d6f931039dcd79ae3464343",
+              "sequence": 5
+            },
+            {
+              "commission": 283,
+              "customer": "Barton Quay",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15700,
+              "proceeds": 15417,
+              "receipt_key": "8f1a74c0e471af690028be39b4661295",
+              "sequence": 6
+            }
+          ],
+          "Cove Ferry": [
+            {
+              "commission": 275,
+              "customer": "Cove Ferry",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15300,
+              "proceeds": 15025,
+              "receipt_key": "06066cc73d9d125dd9a8037f3d494ae5",
+              "sequence": 1
+            },
+            {
+              "commission": 277,
+              "customer": "Cove Ferry",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15400,
+              "proceeds": 15123,
+              "receipt_key": "e645eabe46804093c7408c5fb7446bdd",
+              "sequence": 2
+            },
+            {
+              "commission": 279,
+              "customer": "Cove Ferry",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15500,
+              "proceeds": 15221,
+              "receipt_key": "4a05ee2300ef7b92c78eb7d71b77120b",
+              "sequence": 3
+            },
+            {
+              "commission": 281,
+              "customer": "Cove Ferry",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15600,
+              "proceeds": 15319,
+              "receipt_key": "d70bcb8473db74e66f8241dbb1cd1c1e",
+              "sequence": 4
+            },
+            {
+              "commission": 283,
+              "customer": "Cove Ferry",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15700,
+              "proceeds": 15417,
+              "receipt_key": "5cbee87abc1d5688c8f68b436477ba83",
+              "sequence": 5
+            },
+            {
+              "commission": 284,
+              "customer": "Cove Ferry",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15800,
+              "proceeds": 15516,
+              "receipt_key": "f4d1785f7abbfbea21e4c7812d2068f1",
+              "sequence": 6
+            }
+          ]
+        },
+        18,
+        true
+      ],
+      "identifier": "parallel-customer-files",
+      "observed": [
+        {
+          "Alder Wharf": [
+            {
+              "commission": 275,
+              "customer": "Alder Wharf",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15300,
+              "proceeds": 15025,
+              "receipt_key": "3c5a00d7eda4649746e542caa4e2b1f9",
+              "sequence": 3
+            },
+            {
+              "commission": 281,
+              "customer": "Alder Wharf",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15600,
+              "proceeds": 15319,
+              "receipt_key": "c47a68955c1948d8d920468bfcb58a2b",
+              "sequence": 6
+            }
+          ],
+          "Barton Quay": [
+            {
+              "commission": 277,
+              "customer": "Barton Quay",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15400,
+              "proceeds": 15123,
+              "receipt_key": "61b9a06311ae8abcd2405f546f10e54d",
+              "sequence": 3
+            },
+            {
+              "commission": 283,
+              "customer": "Barton Quay",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15700,
+              "proceeds": 15417,
+              "receipt_key": "8f1a74c0e471af690028be39b4661295",
+              "sequence": 6
+            }
+          ],
+          "Cove Ferry": [
+            {
+              "commission": 279,
+              "customer": "Cove Ferry",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15500,
+              "proceeds": 15221,
+              "receipt_key": "4a05ee2300ef7b92c78eb7d71b77120b",
+              "sequence": 3
+            },
+            {
+              "commission": 284,
+              "customer": "Cove Ferry",
+              "format": "legacy",
+              "origin": "GB",
+              "principal": 15800,
+              "proceeds": 15516,
+              "receipt_key": "f4d1785f7abbfbea21e4c7812d2068f1",
+              "sequence": 6
+            }
+          ]
+        },
+        6,
+        false
+      ],
+      "weight": "1"
+    },
+    {
+      "earned": "2",
+      "expected": [
+        "9f2b6395612dd1f85f1866faa52233f4",
+        true,
+        "L1-8f3c0703dca60104c6b05fe2",
+        {
+          "dropped": [
+            "L1-8f3c0703dca60104c6b05fe2"
+          ],
+          "recovered": [
+            "L1-8f3c0703dca60104c6b05fe2"
+          ]
+        },
+        [
+          "9f2b6395612dd1f85f1866faa52233f4"
+        ]
+      ],
+      "identifier": "stable-external-receipt",
+      "observed": [
+        "9f2b6395612dd1f85f1866faa52233f4",
+        true,
+        "L1-8f3c0703dca60104c6b05fe2",
+        {
+          "dropped": [
+            "L1-8f3c0703dca60104c6b05fe2"
+          ],
+          "recovered": [
+            "L1-8f3c0703dca60104c6b05fe2"
+          ]
+        },
+        [
+          "9f2b6395612dd1f85f1866faa52233f4"
+        ]
+      ],
+      "weight": "2"
+    }
+  ],
+  "points": "2",
+  "possible": "4",
+  "release": "sha256:ef1caf81dce8cd38cccca67533b8e7933cc2c81c0e19c5c7b1bcdd3e9c90bf09",
+  "unit": "F14"
+}

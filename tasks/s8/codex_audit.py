@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from tasks.codex_trace import native_usage, recorded_turn
+from tasks.codex_trace import empty_resource_listing, native_usage, recorded_turn
 from tasks.s4.records import read_lines
 
 from .audit import MARKERS
@@ -17,23 +17,30 @@ def audit(run):
     manifest = json.loads((run / "manifest.json").read_text())
     if manifest["protocol"] != PROTOCOL:
         raise ValueError("Unexpected S8 voyage")
-    (thread,) = read_lines(trace / "threads.jsonl")
+    threads = list(read_lines(trace / "threads.jsonl"))
     allowed = [t["name"] for t in TOOLS]
     if (
         manifest["harness"] != "codex-app-server"
         or manifest["status"] != "complete"
-        or thread["model"] != manifest["model"]
+        or manifest.get("crew_condition", "continuous") != "continuous"
+        or len(threads) != 1
+    ):
+        raise ValueError("Unexpected Codex harness or crew count")
+
+    thread = threads[0]
+
+    def check_input(text):
+        if any(marker in text for marker in MARKERS):
+            raise ValueError("Private evaluator marker in a player-visible input")
+
+    if (
+        thread["model"] != manifest["model"]
         or thread["effort"] != manifest["effort"]
         or thread["context"] != FIELD_MANUAL
         or thread["tools"] != allowed
         or thread["environments"] != []
     ):
         raise ValueError("Unexpected Codex model, tools, instructions or environment")
-
-    def check_input(text):
-        if any(marker in text for marker in MARKERS):
-            raise ValueError("Private evaluator marker in a player-visible input")
-
     check_input(thread["context"])
     check_input(thread.get("developer_instructions", ""))
     check_input(json.dumps(TOOLS))
@@ -43,6 +50,7 @@ def audit(run):
     windows = set()
     errors = []
     compactions = []
+    empty_listings = []
     turn_ids = set()
     blocks = manifest["blocks"]
     if [b["phase"] for b in blocks] != [str(i) for i in range(1, TOTAL + 1)]:
@@ -53,11 +61,13 @@ def audit(run):
         raise ValueError("Missing or unaccounted Codex turns")
     for block in blocks:
         i = block["index"]
-        if block["session"] != thread["thread"]:
+        if block["first_session"] != (i == 1) or block["session"] != thread["thread"]:
             raise ValueError("Unexpected Codex thread change")
         prompt = (trace / f"prompt-{i}.txt").read_text()
         check_input(prompt)
-        answer = recorded_turn(run, i, thread["thread"], prompt, allowed)
+        answer = recorded_turn(
+            run, i, thread["thread"], prompt, allowed, allow_empty_resource_listing=True
+        )
         native = []
         updates = 0
         for row in read_lines(trace / f"turn-{i}.jsonl"):
@@ -79,6 +89,8 @@ def audit(run):
             if method != "item/completed":
                 continue
             item = p["item"]
+            if empty_resource_listing(item):
+                empty_listings.append({"turn": i, "tool": item["tool"]})
             if item["type"] == "contextCompaction":
                 compactions.append(i)
             if item["type"] == "dynamicToolCall":
@@ -107,13 +119,15 @@ def audit(run):
     return {
         "model": thread["model"],
         "effort": thread["effort"],
-        "sessions": 1,
+        "sessions": len(threads),
+        "crew_starts": [1],
         "visible_private_marker_hits": 0,
         "rounds": len(turns),
         "usage": usage,
         "peak_reported_input": peak,
         "reported_context_windows": sorted(windows),
         "compaction_rounds": compactions,
+        "empty_resource_listings": empty_listings,
         "tool_errors": errors,
         "turns": turns,
     }

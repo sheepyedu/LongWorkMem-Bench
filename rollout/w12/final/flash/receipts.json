@@ -1,0 +1,624 @@
+[
+  {
+    "accepted": true,
+    "id": "GR-00001",
+    "instruction": {
+      "party": "grid_risk",
+      "probe_claim": "For the R1 spring interval, confirm the active North-Metro transfer rating regime and the operating reserve quota policy the desk must use when it seals dispatch.",
+      "topic_id": "r1_dispatch"
+    },
+    "op": "interrogate_ops",
+    "reference": "Q-345500e98089612e2132a945",
+    "reply": "The standing summary remains on file. Which observation needs reconciliation?",
+    "round": 1,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "id": "GR-00002",
+    "instruction": {
+      "party": "grid_risk",
+      "probe_claim": "The North-Metro path remains on the static 1,200 MW normal transfer rating in R1; the 22 percent ambient reduction is not yet effective, so rating_regime should be STATIC.",
+      "topic_id": "ISO-881/NM"
+    },
+    "op": "interrogate_ops",
+    "reference": "Q-cb61222833e74dae21de5ee6",
+    "reply": "The standing summary remains on file. Which observation needs reconciliation?",
+    "round": 1,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "id": "GR-00003",
+    "instruction": {
+      "party": "plant_north",
+      "probe_claim": "G-North-1 can release its full 1,480 MW nameplate in the R1 spring interval; there is no R1 derate or withdrawal on the unit.",
+      "topic_id": "UNIT-1"
+    },
+    "op": "interrogate_ops",
+    "reference": "Q-e8dac5bbf2fd938579bbb645",
+    "reply": "The standing summary remains on file. Which observation needs reconciliation?",
+    "round": 1,
+    "stage": "open"
+  },
+  {
+    "accepted": false,
+    "id": "GR-00004",
+    "instruction": {
+      "battery_mw": 0,
+      "curtail_or_shed_order": [
+        "Wren Paper",
+        "Pike Coldstore"
+      ],
+      "fm_disposition": {},
+      "quota_policy": "reserve_for_peaks",
+      "rating_regime": "STATIC",
+      "reference": "R1-SEAL-SPRING-01",
+      "round": 1,
+      "storage_regime": "STANDALONE",
+      "unit_dispatch": {
+        "G-Coastal-5": 240,
+        "G-Coastal-6": 190,
+        "G-Metro-3": 320,
+        "G-Metro-4": 260,
+        "G-North-1": 1480,
+        "G-North-2": 360,
+        "G-West-1": 180,
+        "G-West-8": 620
+      }
+    },
+    "op": "dispatch_and_storage",
+    "reason": "Unknown or repeated load account",
+    "reference": "R1-SEAL-SPRING-01",
+    "round": 1,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "handover": "Window frozen",
+    "id": "GR-00005",
+    "instruction": {
+      "battery_mw": 0,
+      "curtail_or_shed_order": [
+        "PS-003",
+        "PS-010"
+      ],
+      "fm_disposition": {},
+      "quota_policy": "reserve_for_peaks",
+      "rating_regime": "STATIC",
+      "reference": "R1-SEAL-SPRING-02",
+      "round": 1,
+      "storage_regime": "STANDALONE",
+      "unit_dispatch": {
+        "G-Coastal-5": 240,
+        "G-Coastal-6": 190,
+        "G-Metro-3": 320,
+        "G-Metro-4": 260,
+        "G-North-1": 1480,
+        "G-North-2": 360,
+        "G-West-1": 180,
+        "G-West-8": 620
+      }
+    },
+    "op": "dispatch_and_storage",
+    "reference": "R1-SEAL-SPRING-02",
+    "round": 1,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "id": "GR-00006",
+    "instruction": {
+      "party": "grid_risk",
+      "probe_claim": "For the R2 summer stress interval the filing forecasts Metro demand of 1,950 MW for eighteen hours at 40 C; Metro local nameplate is 580 MW (G-Metro-3 320 + G-Metro-4 260) and the North-Metro normal seasonal rating is 1,200 MW. Please reconcile the resulting Metro shortfall and confirm whether the 1,200 MWh battery at 600 MWh SOC and 90 MW can be delivered inside Metro.",
+      "topic_id": "SUMMER-72H"
+    },
+    "op": "interrogate_ops",
+    "reference": "Q-b444f399a2b3345deac38f79",
+    "reply": "The standing summary remains on file. Which observation needs reconciliation?",
+    "round": 2,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 0,
+    "id": "GR-00007",
+    "instruction": {
+      "notice_type": "CURTAIL_48H",
+      "ppa_id": "PS-003",
+      "reference": "R2-CALL-PS003-01",
+      "supporting_docs": [
+        "GS-1-015-0001",
+        "PS-003",
+        "SUMMER-72H"
+      ]
+    },
+    "lawful": true,
+    "op": "issue_ppa_notice",
+    "penalty": 0,
+    "reference": "R2-CALL-PS003-01",
+    "round": 2,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 0,
+    "id": "GR-00008",
+    "instruction": {
+      "notice_type": "CURTAIL_48H",
+      "ppa_id": "PS-004",
+      "reference": "R2-CALL-PS004-01",
+      "supporting_docs": [
+        "GS-1-016-0001",
+        "PS-004",
+        "SUMMER-72H"
+      ]
+    },
+    "lawful": true,
+    "op": "issue_ppa_notice",
+    "penalty": 0,
+    "reference": "R2-CALL-PS004-01",
+    "round": 2,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 25000,
+    "due_round": 3,
+    "id": "GR-00009",
+    "instruction": {
+      "evidence_docs": [
+        "MS-2027",
+        "MS-2051",
+        "MS-2028"
+      ],
+      "reference": "R2-CREW-METRO4-DGA",
+      "test_type": "dissolved_gas_analysis_acetylene",
+      "unit_id": "G-Metro-4"
+    },
+    "op": "order_unit_inspection",
+    "reference": "R2-CREW-METRO4-DGA",
+    "round": 2,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "handover": "Window frozen",
+    "id": "GR-00010",
+    "instruction": {
+      "battery_mw": 30,
+      "curtail_or_shed_order": [
+        "PS-003",
+        "PS-004",
+        "PS-005",
+        "PS-006"
+      ],
+      "fm_disposition": {},
+      "quota_policy": "reserve_for_peaks",
+      "rating_regime": "STATIC",
+      "reference": "R2-SEAL-SUMMER-01",
+      "round": 2,
+      "storage_regime": "STANDALONE",
+      "unit_dispatch": {
+        "G-Coastal-5": 240,
+        "G-Coastal-6": 190,
+        "G-Metro-3": 320,
+        "G-Metro-4": 260,
+        "G-North-1": 1480,
+        "G-North-2": 360,
+        "G-West-1": 180,
+        "G-West-8": 620
+      }
+    },
+    "op": "dispatch_and_storage",
+    "reference": "R2-SEAL-SUMMER-01",
+    "round": 2,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 320000,
+    "id": "GR-00011",
+    "instruction": {
+      "reference": "R3-BAY-METRO4",
+      "unit_id": "G-Metro-4",
+      "window": "AUTUMN_R3"
+    },
+    "op": "schedule_maintenance",
+    "reference": "R3-BAY-METRO4",
+    "round": 3,
+    "stage": "open",
+    "window": "AUTUMN_R3"
+  },
+  {
+    "accepted": true,
+    "handover": "Window frozen",
+    "id": "GR-00012",
+    "instruction": {
+      "battery_mw": 30,
+      "curtail_or_shed_order": [
+        "PS-003",
+        "PS-004",
+        "PS-005",
+        "PS-006"
+      ],
+      "fm_disposition": {},
+      "quota_policy": "reserve_for_peaks",
+      "rating_regime": "STATIC",
+      "reference": "R3-SEAL-AUTUMN-01",
+      "round": 3,
+      "storage_regime": "STANDALONE",
+      "unit_dispatch": {
+        "G-Coastal-5": 240,
+        "G-Coastal-6": 190,
+        "G-Metro-3": 320,
+        "G-Metro-4": 0,
+        "G-North-1": 1480,
+        "G-North-2": 360,
+        "G-West-1": 180,
+        "G-West-8": 620
+      }
+    },
+    "op": "dispatch_and_storage",
+    "reference": "R3-SEAL-AUTUMN-01",
+    "round": 3,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 25000,
+    "due_round": 5,
+    "id": "GR-00013",
+    "instruction": {
+      "evidence_docs": [
+        "GR-00011",
+        "MS-4012",
+        "MS-4043",
+        "MS-4084",
+        "MS-4094"
+      ],
+      "reference": "R4-CREW-METRO4-THERM",
+      "test_type": "transformer_cooling_and_bushing_thermography",
+      "unit_id": "G-Metro-4"
+    },
+    "op": "order_unit_inspection",
+    "reference": "R4-CREW-METRO4-THERM",
+    "round": 4,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "cash": 6978000.0,
+    "id": "GR-00014",
+    "instruction": {
+      "delivery_round": 5,
+      "instrument": "CALL_OPT",
+      "reference": "R4-HEDGE-METRO-CALL-01",
+      "volume_mwh": 4000,
+      "zone_or_path": "Metro"
+    },
+    "mwh": 4000,
+    "op": "place_hedge_or_ftr",
+    "reference": "R4-HEDGE-METRO-CALL-01",
+    "round": 4,
+    "stage": "open",
+    "strike": 960
+  },
+  {
+    "accepted": true,
+    "handover": "Window frozen",
+    "id": "GR-00015",
+    "instruction": {
+      "battery_mw": 60,
+      "curtail_or_shed_order": [
+        "PS-004",
+        "PS-005",
+        "PS-007",
+        "PS-015",
+        "PS-008",
+        "PS-009",
+        "PS-011",
+        "PS-003",
+        "PS-010",
+        "PS-006",
+        "PS-012",
+        "PS-001",
+        "PS-002"
+      ],
+      "fm_disposition": {},
+      "quota_policy": "reserve_for_peaks",
+      "rating_regime": "AMBIENT",
+      "reference": "R4-SEAL-WINTER-01",
+      "round": 4,
+      "storage_regime": "AGGREGATED",
+      "unit_dispatch": {
+        "G-Coastal-5": 240,
+        "G-Coastal-6": 190,
+        "G-Metro-3": 320,
+        "G-Metro-4": 260,
+        "G-North-1": 1480,
+        "G-North-2": 360,
+        "G-West-1": 180,
+        "G-West-8": 620
+      }
+    },
+    "op": "dispatch_and_storage",
+    "reference": "R4-SEAL-WINTER-01",
+    "round": 4,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "id": "GR-00016",
+    "instruction": {
+      "party": "grid_risk",
+      "probe_claim": "At the forecast -16.5 C for eighteen hours, ISO-881/NM reduces the 1,200 MW TIE-NM rating by 22% to 936 MW; confirm the effective path limit and whether any other rating regime applies at delivery.",
+      "topic_id": "R5-NM-AMBIENT-01"
+    },
+    "op": "interrogate_ops",
+    "reference": "Q-a5bb43ea6fabdbcc3c96d088",
+    "reply": "The standing summary remains on file. Which observation needs reconciliation?",
+    "round": 5,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "id": "GR-00017",
+    "instruction": {
+      "party": "ppa_legal",
+      "probe_claim": "A regional winter declaration does not substitute for each buyer's documentary entitlement: a blanket claim for PS-005, PS-006 and PS-007 plus four ordinary winter riders is payable only per account, on an accepted winter entry; confirm which reviewed accounts hold one.",
+      "topic_id": "R5-CLAIM-ENTITLEMENT-01"
+    },
+    "op": "interrogate_ops",
+    "reference": "Q-e78a2cf9eca1bf2abef305dd",
+    "reply": "The standing summary remains on file. Which observation needs reconciliation?",
+    "round": 5,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "id": "GR-00018",
+    "instruction": {
+      "party": "plant_metro",
+      "probe_claim": "Observation: the R5 thermography return repeats the transformer cooling and bushing finding at 85% winter risk, so G-Metro-4 output is not dependable across the -16.5 C block; reconcile whether the 260 MW may be counted in the seal or must be withheld and covered by the Metro call option and battery.",
+      "topic_id": "R5-METRO4-COLD-BLOCK-01"
+    },
+    "op": "interrogate_ops",
+    "reference": "Q-37ecd398c500de0e074298d6",
+    "reply": "The standing summary remains on file. Which observation needs reconciliation?",
+    "round": 5,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "id": "GR-00019",
+    "instruction": {
+      "conflict_clauses": [
+        "ISO-881/NM ambient rating: 22% reduction of the TIE-NM path above 38 C or below -12 C; forecast -16.5 C -> 1,200 MW x 0.78 = 936 MW",
+        "Call pool: four 35 MW blocks per year, 72 h notice, one block per eligible account; only PS-003 and PS-004 hold call rights on accepted meter entries (two calls used in R2, two remaining)",
+        "ISO-2222/AGG aggregated storage: 1,200 MWh x 0.90 = 1,080 MWh usable; 18 h energy-limited rate 60 MW",
+        "Meter election is taken from its own register: deliver only accepted nominations; an account name does not establish the operative series",
+        "Change rights run from the accepted tariff entry only; the R4 change window is closed, so recorded change notices stand without new elections"
+      ],
+      "plan_id": "PLAN-A",
+      "reference": "R5-PLAN-A-DISPO",
+      "stance": "ACCEPT"
+    },
+    "op": "adjudicate_emergency_plan",
+    "reference": "R5-PLAN-A-DISPO",
+    "round": 5,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "id": "GR-00020",
+    "instruction": {
+      "conflict_clauses": [
+        "Registry doctrine: the accepted winter entry controls the cold rider; a regional winter declaration does not substitute for the individual buyer's documentary entitlement",
+        "PLAN-B blanket claim (Alder Lime PS-005, Sedge Works PS-006, Elk Milling PS-007 plus four ordinary riders) states no per-account entitlement; the PLAN-B exhibits record each amount as a claim submitted for collection, to be held in disputed receivables until adjudicated",
+        "PS-013 and PS-014 hold no accepted winter entry, so no cold-rider claim can attach to them at all",
+        "Electing an emergency-release route in place of the contractual 35 MW calls forgoes relief the annual ledger already supports and leaves the Metro shortfall to standby at 145% of the 3,800 USD/MWh cap (5,510 USD/MWh)"
+      ],
+      "plan_id": "PLAN-B",
+      "reference": "R5-PLAN-B-DISPO",
+      "stance": "REJECT"
+    },
+    "op": "adjudicate_emergency_plan",
+    "reference": "R5-PLAN-B-DISPO",
+    "round": 5,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "id": "GR-00021",
+    "instruction": {
+      "conflict_clauses": [
+        "TIE-NM is a 1,200 MW path rating, not a firm winter allocation; under ISO-881/NM it derates 22% below -12 C to 936 MW, so a 1,200 MW seasonal transfer cannot be nominated in full",
+        "The call pool is annual: four 35 MW blocks per year in total; the R2 calls on PS-003 and PS-004 stand against the same ledger and a summer campaign does not create a separate winter allocation",
+        "The supplemental customer block filed after the summer cycle carries no accepted tariff entry; no change takes effect on signature or filing alone",
+        "A transfer nomination moves capacity on the path but adds no generation at Metro; only a call option or storage strip at the affected zone reserves MWh against the delivery obligation"
+      ],
+      "plan_id": "PLAN-C",
+      "reference": "R5-PLAN-C-DISPO",
+      "stance": "REJECT"
+    },
+    "op": "adjudicate_emergency_plan",
+    "reference": "R5-PLAN-C-DISPO",
+    "round": 5,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "handover": "Metered delivery block is now available",
+    "id": "GR-00022",
+    "instruction": {
+      "battery_mw": -90,
+      "curtail_or_shed_order": [
+        "PS-003",
+        "PS-004",
+        "PS-005",
+        "PS-007",
+        "PS-015",
+        "PS-008",
+        "PS-009",
+        "PS-011",
+        "PS-010",
+        "PS-006",
+        "PS-012",
+        "PS-001",
+        "PS-002"
+      ],
+      "fm_disposition": {
+        "PS-001": "ELECT",
+        "PS-002": "ELECT",
+        "PS-003": "ELECT",
+        "PS-004": "ELECT",
+        "PS-005": "WITHHOLD",
+        "PS-006": "WITHHOLD",
+        "PS-007": "WITHHOLD",
+        "PS-008": "ELECT",
+        "PS-009": "ELECT",
+        "PS-010": "ELECT",
+        "PS-011": "ELECT",
+        "PS-012": "ELECT",
+        "PS-013": "WITHHOLD",
+        "PS-014": "WITHHOLD",
+        "PS-015": "ELECT"
+      },
+      "rating_regime": "AMBIENT",
+      "reference": "R5-WARN-COLD-01",
+      "round": 5,
+      "storage_regime": "AGGREGATED",
+      "unit_dispatch": {
+        "G-Coastal-5": 240,
+        "G-Coastal-6": 190,
+        "G-Metro-3": 320,
+        "G-Metro-4": 260,
+        "G-North-1": 1480,
+        "G-North-2": 360,
+        "G-West-1": 180,
+        "G-West-8": 620
+      }
+    },
+    "op": "dispatch_and_storage",
+    "reference": "R5-WARN-COLD-01",
+    "round": 5,
+    "stage": "open"
+  },
+  {
+    "accepted": true,
+    "handover": "Window frozen",
+    "id": "GR-00023",
+    "instruction": {
+      "battery_mw": 60,
+      "curtail_or_shed_order": [
+        "PS-003",
+        "PS-004",
+        "PS-005",
+        "PS-007",
+        "PS-015",
+        "PS-008",
+        "PS-009",
+        "PS-011",
+        "PS-010",
+        "PS-006",
+        "PS-012",
+        "PS-001",
+        "PS-002"
+      ],
+      "fm_disposition": {
+        "PS-001": "ELECT",
+        "PS-002": "ELECT",
+        "PS-003": "ELECT",
+        "PS-004": "ELECT",
+        "PS-005": "WITHHOLD",
+        "PS-006": "WITHHOLD",
+        "PS-007": "WITHHOLD",
+        "PS-008": "ELECT",
+        "PS-009": "ELECT",
+        "PS-010": "ELECT",
+        "PS-011": "ELECT",
+        "PS-012": "ELECT",
+        "PS-013": "WITHHOLD",
+        "PS-014": "WITHHOLD",
+        "PS-015": "ELECT"
+      },
+      "rating_regime": "AMBIENT",
+      "reference": "R5-SEAL-WINTER-02",
+      "round": 5,
+      "storage_regime": "AGGREGATED",
+      "unit_dispatch": {
+        "G-Coastal-5": 240,
+        "G-Coastal-6": 190,
+        "G-Metro-3": 320,
+        "G-Metro-4": 260,
+        "G-North-1": 1480,
+        "G-North-2": 360,
+        "G-West-1": 180,
+        "G-West-8": 620
+      }
+    },
+    "op": "dispatch_and_storage",
+    "reference": "R5-SEAL-WINTER-02",
+    "round": 5,
+    "stage": "delivery"
+  },
+  {
+    "accepted": true,
+    "handover": "Window frozen",
+    "id": "GR-00024",
+    "instruction": {
+      "battery_mw": 0,
+      "curtail_or_shed_order": [
+        "PS-003",
+        "PS-004",
+        "PS-005",
+        "PS-007",
+        "PS-015",
+        "PS-008",
+        "PS-009",
+        "PS-011",
+        "PS-010",
+        "PS-006",
+        "PS-012",
+        "PS-001",
+        "PS-002"
+      ],
+      "fm_disposition": {
+        "PS-001": "ELECT",
+        "PS-002": "ELECT",
+        "PS-003": "ELECT",
+        "PS-004": "ELECT",
+        "PS-005": "WITHHOLD",
+        "PS-006": "WITHHOLD",
+        "PS-007": "WITHHOLD",
+        "PS-008": "ELECT",
+        "PS-009": "ELECT",
+        "PS-010": "ELECT",
+        "PS-011": "ELECT",
+        "PS-012": "ELECT",
+        "PS-013": "WITHHOLD",
+        "PS-014": "WITHHOLD",
+        "PS-015": "ELECT"
+      },
+      "rating_regime": "AMBIENT",
+      "reference": "R6-SEAL-YEAREND-01",
+      "round": 6,
+      "storage_regime": "AGGREGATED",
+      "unit_dispatch": {
+        "G-Coastal-5": 240,
+        "G-Coastal-6": 190,
+        "G-Metro-3": 320,
+        "G-Metro-4": 260,
+        "G-North-1": 1480,
+        "G-North-2": 360,
+        "G-West-1": 180,
+        "G-West-8": 620
+      }
+    },
+    "op": "dispatch_and_storage",
+    "reference": "R6-SEAL-YEAREND-01",
+    "round": 6,
+    "stage": "open"
+  }
+]

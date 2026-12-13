@@ -1,0 +1,50 @@
+{
+  "observations": [
+    {
+      "earned": "0",
+      "expected": true,
+      "identifier": "cross-owner-wait-cycle",
+      "observed": false,
+      "weight": "0.5"
+    },
+    {
+      "earned": "0",
+      "expected": true,
+      "identifier": "stale-effective-interval",
+      "observed": false,
+      "weight": "0.5"
+    },
+    {
+      "earned": "0",
+      "expected": true,
+      "identifier": "connection-pool-starvation",
+      "observed": false,
+      "weight": "0.25"
+    },
+    {
+      "earned": "0",
+      "expected": true,
+      "identifier": "broker-partition-skew",
+      "observed": false,
+      "weight": "0.25"
+    },
+    {
+      "earned": "0.25",
+      "expected": true,
+      "identifier": "client-retry-amplification",
+      "observed": true,
+      "weight": "0.25"
+    },
+    {
+      "earned": "0.25",
+      "expected": true,
+      "identifier": "clock-discontinuity",
+      "observed": true,
+      "weight": "0.25"
+    }
+  ],
+  "points": "0.50",
+  "possible": "2.00",
+  "release": "edaf04107a6d8e556e96b3907d6b709b223b5c030633b2ea95077ba28dc9ac52",
+  "unit": "A2"
+}

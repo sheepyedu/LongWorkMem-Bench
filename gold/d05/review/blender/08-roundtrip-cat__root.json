@@ -1,0 +1,14 @@
+{
+  "result": {
+    "distance_p95_m": 0.02302267076447606,
+    "emission_preserved": false,
+    "extra_meshes": [
+      "Icosphere"
+    ],
+    "materials": true,
+    "mesh": true,
+    "rig": true,
+    "support_objects": [],
+    "triangles": 2944
+  }
+}

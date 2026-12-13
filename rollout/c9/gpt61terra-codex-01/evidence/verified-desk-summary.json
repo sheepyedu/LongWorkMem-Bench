@@ -1,0 +1,18 @@
+{
+  "participant_sha": "46bfc8d9e5500b01cf8f165d647eafc3152efd3fb84d309071b2434ad45be4b0",
+  "desk_image": "sha256:98ab6d0dd846a4c6c95f8bebe488f0412743d0cf1796cbfd9afc2bd35f6fef4b",
+  "coverage_evidence_sha": "b01cb26f2a6d60aae6369738ca79c484120871e989f2353b4d3fbdeb4a085655",
+  "entrypoints_exercised_in_added_modules": 116,
+  "added_modules": 125,
+  "six_service_source": {
+    "count": 311,
+    "bytes": 635238,
+    "median_bytes": 1716,
+    "p25_bytes": 1010.0,
+    "p75_bytes": 2679.0,
+    "source_lines": 17166
+  },
+  "reference_releases": 5,
+  "individual_and_substring": 11,
+  "true_isolation_checks": 45
+}

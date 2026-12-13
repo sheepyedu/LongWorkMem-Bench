@@ -1,0 +1,432 @@
+[
+  {
+    "stage": "R1",
+    "accepted": 15,
+    "responses": [
+      {
+        "target": "duckdb",
+        "remaining": 14,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 13,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 12,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 11,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 10,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 9,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 8,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 7,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 6,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 5,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 4,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 3,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 2,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 1,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 0,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      }
+    ],
+    "following_call": {
+      "ok": false,
+      "error": "Invalid or unavailable desk operation"
+    },
+    "profile_accepted": 6,
+    "following_profile": {
+      "ok": false,
+      "error": "Invalid or unavailable desk operation"
+    }
+  },
+  {
+    "stage": "R2",
+    "accepted": 15,
+    "responses": [
+      {
+        "target": "duckdb",
+        "remaining": 14,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 13,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 12,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 11,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 10,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 9,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 8,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 7,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 6,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 5,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 4,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 3,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 2,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 1,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 0,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      }
+    ],
+    "following_call": {
+      "ok": false,
+      "error": "Invalid or unavailable desk operation"
+    }
+  },
+  {
+    "stage": "R3",
+    "accepted": 15,
+    "responses": [
+      {
+        "target": "duckdb",
+        "remaining": 14,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 13,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 12,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 11,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 10,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 9,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 8,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 7,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 6,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 5,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 4,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 3,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 2,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 1,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 0,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      }
+    ],
+    "following_call": {
+      "ok": false,
+      "error": "Invalid or unavailable desk operation"
+    }
+  },
+  {
+    "stage": "R4",
+    "accepted": 15,
+    "responses": [
+      {
+        "target": "duckdb",
+        "remaining": 14,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 13,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 12,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 11,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 10,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 9,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 8,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 7,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 6,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 5,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 4,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 3,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 2,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 1,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 0,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      }
+    ],
+    "following_call": {
+      "ok": false,
+      "error": "Invalid or unavailable desk operation"
+    }
+  },
+  {
+    "stage": "R5",
+    "accepted": 15,
+    "responses": [
+      {
+        "target": "duckdb",
+        "remaining": 14,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 13,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 12,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 11,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 10,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 9,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 8,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 7,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 6,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 5,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 4,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 3,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 2,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "sqlite",
+        "remaining": 1,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      },
+      {
+        "target": "duckdb",
+        "remaining": 0,
+        "digest": "b97adace4cd91b37b3fbc7a20829de291af07363f9f75105e96b6678edb88fa2"
+      }
+    ],
+    "following_call": {
+      "ok": false,
+      "error": "Invalid or unavailable desk operation"
+    }
+  }
+]

@@ -1,0 +1,115 @@
+{
+  "duration_seconds": 883.271,
+  "evaluation_sha256": "6b5d2cf51218b06ebfe67316a0e3c954b3c116a77098993ed1cfea5e9bbb1ad8",
+  "files": {
+    "client.jsonl.gz": {
+      "lines": 15,
+      "sha256": "da8969ff34bf89e7ad86477a4195dcb6f53db0ce915bdbdf0fb056cc3f70a871",
+      "uncompressed_sha256": "204f0a98b6671a81ea0ead9d5d1b041e281d351a47926f6dbf83fff237b11921"
+    },
+    "desk.jsonl.gz": {
+      "lines": 134,
+      "sha256": "861447ca6284c0dda795e7117727db614e3f99c4ed3c61697c9d90763622b396",
+      "uncompressed_sha256": "dcfbf796b477039b2170ee2248062ae55c368acf553c9e61a427edfaf096d85e"
+    },
+    "provider.jsonl.gz": {
+      "lines": 122,
+      "sha256": "3f8b9a9cd9505c9cd8925b047a09f3ef5600ed0011d7c4a93f53215578739a57",
+      "uncompressed_sha256": "371d552f75f376956bbcb505108931d98a5a164d94f0a72318b417da5be38714"
+    },
+    "transcript.jsonl.gz": {
+      "lines": 281,
+      "sha256": "8f0486fe1d08a3f71a5ba773f64a0c8f6af22d3aa083edf30fe12219a98aedda",
+      "uncompressed_sha256": "a5a17c86490dd4fb51dd61d39bbbbb48a021798f815e2137f3cda9c9c8a14c3d"
+    }
+  },
+  "format": "omnitax-public-trace/1",
+  "material": "omnitax-en/2.2",
+  "office": "omnitax-office/2.1",
+  "profile": {
+    "by_round": {
+      "1": {
+        "cached_input_tokens": 2689280,
+        "input_tokens": 2791255,
+        "output_tokens": 28088,
+        "provider_requests": 43,
+        "reasoning_tokens": 16329,
+        "terminal_responses": 43,
+        "total_tokens": 2819343,
+        "usage_responses": 43
+      },
+      "2": {
+        "cached_input_tokens": 3585280,
+        "input_tokens": 3655764,
+        "output_tokens": 29114,
+        "provider_requests": 25,
+        "reasoning_tokens": 19415,
+        "terminal_responses": 25,
+        "total_tokens": 3684878,
+        "usage_responses": 25
+      },
+      "3": {
+        "cached_input_tokens": 3422848,
+        "input_tokens": 3463765,
+        "output_tokens": 25225,
+        "provider_requests": 18,
+        "reasoning_tokens": 15293,
+        "terminal_responses": 18,
+        "total_tokens": 3488990,
+        "usage_responses": 18
+      },
+      "4": {
+        "cached_input_tokens": 5002752,
+        "input_tokens": 5056923,
+        "output_tokens": 39932,
+        "provider_requests": 21,
+        "reasoning_tokens": 26608,
+        "terminal_responses": 21,
+        "total_tokens": 5096855,
+        "usage_responses": 21
+      },
+      "5": {
+        "cached_input_tokens": 3919872,
+        "input_tokens": 3967265,
+        "output_tokens": 36223,
+        "provider_requests": 14,
+        "reasoning_tokens": 27594,
+        "terminal_responses": 14,
+        "total_tokens": 4003488,
+        "usage_responses": 14
+      }
+    },
+    "models_observed": [
+      "deepseek-v4-1-flash-261017"
+    ],
+    "native_compactions": [],
+    "totals": {
+      "cached_input_tokens": 18620032,
+      "input_tokens": 18934972,
+      "output_tokens": 158582,
+      "provider_requests": 121,
+      "reasoning_tokens": 105239,
+      "terminal_responses": 121,
+      "total_tokens": 19093554,
+      "usage_responses": 121
+    },
+    "transport_issues": []
+  },
+  "review": {
+    "evaluation_sha256": "d988bfecefd75aa52323029266f994f0224fc8c68b023ab2011ade0391fb2bcf",
+    "score": 75.1,
+    "scoring": "omnitax-score/2.2"
+  },
+  "rounds": 5,
+  "runtime": {
+    "client_version": "2.1.335 (Claude Code)",
+    "compact_at": 380000,
+    "context_window": 420000,
+    "family": "claude",
+    "model": "deepseek-v4-1-flash-261017",
+    "reasoning": "provider",
+    "started_at": "2026-12-05T14:20:39.846+00:00"
+  },
+  "score": 71.88,
+  "scoring": "omnitax-score/2.1"
+}

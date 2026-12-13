@@ -19,7 +19,7 @@ RUN if ls /packages/*.deb >/dev/null 2>&1; then dpkg -i /packages/*.deb; else ap
  && cp /build/includes/scipy_config.h /work/include/ \
  && printf '#!/bin/sh\nexec python /usr/local/lib/ranklab/compiler.py cc -target "$(uname -m)-linux-gnu.2.36" "$@"\n' >/usr/local/bin/cc \
  && printf '#!/bin/sh\nexec python /usr/local/lib/ranklab/compiler.py c++ -target "$(uname -m)-linux-gnu.2.36" "$@"\n' >/usr/local/bin/c++ \
- && chmod +x /usr/local/bin/cc /usr/local/bin/c++
+ && chmod 0644 /usr/local/lib/ranklab/compiler.py && chmod +x /usr/local/bin/cc /usr/local/bin/c++
 COPY agent-run/starter/ /work/
 COPY public/ORDERS.md public/preview.py /work/
 RUN chown -R 65534:65534 /home/worker /work

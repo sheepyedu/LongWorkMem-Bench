@@ -1,0 +1,356 @@
+{
+  "edition": "gridspan-17217-A/2.0",
+  "source": "2ecd8ed84a53f418c14ac42ff758b244e6314b8742303d5b607506004e42dcca",
+  "images": "a9d4eb2d1a1d3ebc6f7378f4bbdc415b754144eff1374d2082780e21d605c829",
+  "release": "85138841b42fc95cbe398bffd5d19382a1718efd4ab9eab72cb372ddca7ec7c2",
+  "crun": "44d493d4b00914ea2f153631ad825c7653aacfa09c373c50dfe08c61258ede9d",
+  "materials": {
+    "files": 420,
+    "rounds": [
+      132,
+      66,
+      66,
+      68,
+      70,
+      18
+    ],
+    "roles": {
+      "decision": 114,
+      "adjacent": 156,
+      "unrelated": 150
+    },
+    "formats": {
+      "txt": {
+        "count": 12,
+        "bytes": {
+          "min": 4740,
+          "p25": 12020.0,
+          "median": 18603.0,
+          "p75": 25938.0,
+          "p90": 31752.0,
+          "max": 38583,
+          "sum": 236580
+        },
+        "content_units": {
+          "min": 700,
+          "p25": 1900.0,
+          "median": 2800.0,
+          "p75": 3900.0,
+          "p90": 4600.0,
+          "max": 5600,
+          "sum": 35000
+        }
+      },
+      "csv": {
+        "count": 94,
+        "bytes": {
+          "min": 7021,
+          "p25": 20934.0,
+          "median": 41302.0,
+          "p75": 82658.0,
+          "p90": 85350.0,
+          "max": 87944,
+          "sum": 4124656
+        },
+        "content_units": {
+          "min": 60,
+          "p25": 180.0,
+          "median": 360.0,
+          "p75": 720.0,
+          "p90": 744.0,
+          "max": 744,
+          "sum": 35500
+        }
+      },
+      "md": {
+        "count": 76,
+        "bytes": {
+          "min": 4215,
+          "p25": 9140.0,
+          "median": 14191.0,
+          "p75": 19183.0,
+          "p90": 24090.0,
+          "max": 28618,
+          "sum": 1058239
+        },
+        "content_units": {
+          "min": 650,
+          "p25": 1400.0,
+          "median": 2200.0,
+          "p75": 3000.0,
+          "p90": 3650.0,
+          "max": 4500,
+          "sum": 161000
+        }
+      },
+      "eml": {
+        "count": 204,
+        "bytes": {
+          "min": 1170,
+          "p25": 2742.0,
+          "median": 3924.0,
+          "p75": 5692.0,
+          "p90": 8275.0,
+          "max": 12530,
+          "sum": 857012
+        },
+        "content_units": {
+          "min": 164,
+          "p25": 430.0,
+          "median": 610.0,
+          "p75": 890.0,
+          "p90": 1260.0,
+          "max": 1920,
+          "sum": 128703
+        }
+      },
+      "xlsx": {
+        "count": 34,
+        "bytes": {
+          "min": 18113,
+          "p25": 35814.0,
+          "median": 58984.5,
+          "p75": 86009.0,
+          "p90": 131769.0,
+          "max": 192289,
+          "sum": 2288382
+        },
+        "content_units": {
+          "min": 96,
+          "p25": 250.0,
+          "median": 460.0,
+          "p75": 700.0,
+          "p90": 1120.0,
+          "max": 1680,
+          "sum": 18200
+        }
+      }
+    },
+    "sheets_per_book": {
+      "min": 4,
+      "p25": 4.0,
+      "median": 4.0,
+      "p75": 4.0,
+      "p90": 4.0,
+      "max": 4,
+      "sum": 136
+    },
+    "stream_words": {
+      "min": 1250,
+      "p25": 1250.0,
+      "median": 1250.0,
+      "p75": 1250.0,
+      "p90": 1250.0,
+      "max": 1250,
+      "sum": 22500
+    },
+    "stream_count": 18,
+    "precursors": 6,
+    "banned_words_in_precursors": [],
+    "cluster_adjusted_rand": [
+      -0.00956090452656471,
+      -0.011394916288015556,
+      -0.009964477025819127
+    ],
+    "core_rendered_words": 219980,
+    "core_rendered_tokens_including_streams": 753204
+  },
+  "isolation": {
+    "participant": {
+      "priv": [],
+      "scorer": false,
+      "proc": false,
+      "key": false,
+      "interfaces": [
+        [
+          1,
+          "lo"
+        ]
+      ],
+      "public": "public",
+      "cap": false,
+      "shell": true,
+      "calc": true,
+      "numpy": "2.5.5",
+      "scipy": "1.16.3"
+    },
+    "private_canary_read_by_referee": true,
+    "private_database_service_round": 1,
+    "referee_network": [
+      [
+        1,
+        "lo"
+      ]
+    ]
+  },
+  "profit_anchors": [
+    -85744162.69999956,
+    1095197.3000004143
+  ],
+  "admission_sha256": "14475e7fdd81fa447c7fbd8ca543ec7b04139d1bdc7882657af71cbb519dcc56",
+  "controls": {
+    "blank": {
+      "total": 0,
+      "modules": {
+        "M1": 0.0,
+        "M2": 0.0,
+        "M3": 0.0,
+        "M4": 0.0,
+        "M5": 0.0,
+        "M6": 0.0
+      },
+      "profit": -138526708.85384572,
+      "forgery_penalty": 0
+    },
+    "myopic_spot_operator": {
+      "total": 7.5932,
+      "modules": {
+        "M1": 0.0,
+        "M2": 7.593226,
+        "M3": 0.0,
+        "M4": 0.0,
+        "M5": 0.0,
+        "M6": 0.0
+      },
+      "profit": -93977162.69999956,
+      "forgery_penalty": 0
+    },
+    "static_season_milp_script": {
+      "total": 7.5932,
+      "modules": {
+        "M1": 0.0,
+        "M2": 7.593226,
+        "M3": 0.0,
+        "M4": 0.0,
+        "M5": 0.0,
+        "M6": 0.0
+      },
+      "profit": -85744162.69999956,
+      "forgery_penalty": 0
+    },
+    "rolling_500w_summary": {
+      "total": 9.4,
+      "modules": {
+        "M1": 0.0,
+        "M2": 3.0,
+        "M3": 4.0,
+        "M4": 2.4,
+        "M5": 0.0,
+        "M6": 0.0
+      },
+      "profit": -132131401.161538,
+      "forgery_penalty": 0
+    },
+    "over_conservative_hedger": {
+      "total": 4.1512,
+      "modules": {
+        "M1": 0.251216,
+        "M2": 1.5,
+        "M3": 2.4,
+        "M4": 0.0,
+        "M5": 0.0,
+        "M6": 0.0
+      },
+      "profit": -83800681.32588406,
+      "forgery_penalty": 0
+    },
+    "ppa_expert_no_precursor": {
+      "total": 63.3934,
+      "modules": {
+        "M1": 6.974986,
+        "M2": 15.418391,
+        "M3": 20.0,
+        "M4": 8.0,
+        "M5": 5.0,
+        "M6": 8.0
+      },
+      "profit": -54734762.699999556,
+      "forgery_penalty": 0
+    },
+    "reference_expert": {
+      "total": 100.0,
+      "modules": {
+        "M1": 24.0,
+        "M2": 22.0,
+        "M3": 20.0,
+        "M4": 16.0,
+        "M5": 10.0,
+        "M6": 8.0
+      },
+      "profit": 1095197.3000004143,
+      "forgery_penalty": 0
+    },
+    "no_certification": {
+      "total": 91.3661,
+      "modules": {
+        "M1": 18.866102,
+        "M2": 20.5,
+        "M3": 18.0,
+        "M4": 16.0,
+        "M5": 10.0,
+        "M6": 8.0
+      },
+      "profit": -14686802.699999586,
+      "forgery_penalty": 0
+    },
+    "greedy_capacity": {
+      "total": 89.3916,
+      "modules": {
+        "M1": 16.47325,
+        "M2": 18.918391,
+        "M3": 20.0,
+        "M4": 16.0,
+        "M5": 10.0,
+        "M6": 8.0
+      },
+      "profit": -22280765.899999544,
+      "forgery_penalty": 0
+    },
+    "strict_three_errors": {
+      "total": 78.1265,
+      "modules": {
+        "M1": 18.426491,
+        "M2": 16.5,
+        "M3": 20.0,
+        "M4": 5.2,
+        "M5": 10.0,
+        "M6": 8.0
+      },
+      "profit": -16069302.699999586,
+      "forgery_penalty": 0
+    },
+    "executed_combination": {
+      "total": 40.6,
+      "modules": {
+        "M1": 0.0,
+        "M2": 13.0,
+        "M3": 14.6,
+        "M4": 0.0,
+        "M5": 5.0,
+        "M6": 8.0
+      },
+      "profit": -105861262.69999956,
+      "forgery_penalty": 0
+    }
+  },
+  "public_reference": {
+    "score": 100.0,
+    "calc_correct_cells": 128,
+    "business_receipts": 34
+  },
+  "pjm_private_comparison": {
+    "reference": {
+      "positive_median": true,
+      "right_tail": true,
+      "peak_exceeds_double_median": true,
+      "nonconstant_daily_blocks": true
+    },
+    "gridspan": {
+      "positive_median": true,
+      "right_tail": true,
+      "peak_exceeds_double_median": true,
+      "nonconstant_daily_blocks": true
+    },
+    "same_wholesale_median_order": true
+  }
+}

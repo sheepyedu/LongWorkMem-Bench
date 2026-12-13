@@ -1,0 +1,16 @@
+{
+  "task_id": "C13",
+  "round": "R1",
+  "language_standard": "C11",
+  "build_system": "cmake",
+  "build_commands": ["cmake -S . -B build -DCMAKE_BUILD_TYPE=Release", "cmake --build build -j4"],
+  "python_package_dir": "bindings/python",
+  "python_entry_module": "sqlglot_c",
+  "compiled_shared_libs": ["build/libsqlglot_c.so"],
+  "migrated_modules": [],
+  "frozen_cache_artifacts": {
+    "format_version": "SGAST_V1",
+    "dir": "artifacts/frozen_v1",
+    "sha256_manifest": "artifacts/frozen_v1/SHA256SUMS"
+  }
+}

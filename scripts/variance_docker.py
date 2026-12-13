@@ -10,31 +10,45 @@ import re
 import tempfile
 import time
 
-# Every handled flag is an option already used by one of the six task runners.
-VALUES = {"--name", "--cpus", "--cpuset-cpus", "--memory-swap", "--user", "--tmpfs", "-e", "-v", "-w", "--network", "--memory",
-          "--pids-limit", "--cidfile", "--entrypoint", "--cap-drop", "--security-opt"}
+# Value-bearing options used by the managed Docker benchmark runners.
+VALUES = {
+    "--user", "--tmpfs", "-e", "--env", "-v", "--volume", "--mount", "-w", "--workdir",
+    "--cpus", "--cpuset-cpus", "--memory-swap",
+    "--network", "--memory", "--pids-limit", "--cidfile", "--name", "--platform",
+    "--entrypoint", "--cap-drop", "--security-opt", "--log-driver",
+}
+
+RESTRICTIONS = {("--cap-drop", "ALL"), ("--security-opt", "no-new-privileges")}
 
 
-def parse(args):
-    flags = []
-    user = None
-    entry = None
+def parse(args, *, require_pair=False):
+    """Parse only run options. Preserve the image command and original flag spelling."""
+    flags, restrictions = [], set()
+    user = entry = None
     i = 0
     while i < len(args) and args[i].startswith("-"):
-        option = args[i]
+        start = i
+        option, equals, value = args[i].partition("=")
         i += 1
-        value = None
-        if option in VALUES:
+        if option == "--":
+            break
+        if not equals and option in VALUES:
+            if i == len(args):
+                raise ValueError(f"Missing value for {option}")
             value = args[i]
             i += 1
         if option == "--user":
             user = value
         elif option == "--entrypoint":
-            entry = [value]
-        elif (option, value) not in (("--cap-drop", "ALL"), ("--security-opt", "no-new-privileges")):
-            flags.append(option)
-            if value is not None:
-                flags.append(value)
+            entry = [value] if value else []
+        elif (option, value) in RESTRICTIONS:
+            restrictions.add((option, value))
+        else:
+            flags.extend(args[start:i])
+    if i == len(args):
+        raise ValueError("Missing Docker image")
+    if require_pair and restrictions != RESTRICTIONS:
+        return None
     return flags, user, entry, args[i], args[i+1:]
 
 
@@ -75,8 +89,9 @@ def main():
     if args[:1] == ["run"]:
         cache.mkdir(mode=0o700, exist_ok=True)
         docker_slot(cache)
-    if args and args[0] == "run" and "--cap-drop" in args and "--security-opt" in args:
-        flags, user, entry, image, command = parse(args[1:])
+    parsed = parse(args[1:], require_pair=True) if args[:1] == ["run"] else None
+    if parsed is not None:
+        flags, user, entry, image, command = parsed
         config = image_config(docker, image, cache)
         account = user or config.get("User") or "0:0"
         uid, _, gid = account.partition(":")

@@ -1,0 +1,50 @@
+[
+  {
+    "merchant_id": "Arden",
+    "order_ref": "P-81",
+    "merchant_sequence": 1,
+    "x_req_dedup_id": "req-1",
+    "market": "GB",
+    "currency": "EUR",
+    "action": "amend",
+    "gross_minor": 3000,
+    "ingress_ts": 40101,
+    "merchant_tier": "retail"
+  },
+  {
+    "merchant_id": "Arden",
+    "order_ref": "P-81",
+    "merchant_sequence": 1,
+    "x_req_dedup_id": "req-1",
+    "market": "GB",
+    "currency": "EUR",
+    "action": "confirm",
+    "gross_minor": -1,
+    "ingress_ts": 40101,
+    "merchant_tier": "retail"
+  },
+  {
+    "merchant_id": "Arden",
+    "order_ref": "P-81",
+    "merchant_sequence": 0,
+    "x_req_dedup_id": "req-1",
+    "market": "GB",
+    "currency": "EUR",
+    "action": "confirm",
+    "gross_minor": 3000,
+    "ingress_ts": 40101,
+    "merchant_tier": "retail"
+  },
+  {
+    "merchant_id": "",
+    "order_ref": "P-81",
+    "merchant_sequence": 1,
+    "x_req_dedup_id": "req-1",
+    "market": "GB",
+    "currency": "EUR",
+    "action": "confirm",
+    "gross_minor": 3000,
+    "ingress_ts": 40101,
+    "merchant_tier": "retail"
+  }
+]

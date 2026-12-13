@@ -1,0 +1,683 @@
+{
+  "grades": {
+    "terra": {
+      "private_grade_sha256": "2eddef8641c0b4cdad5df2aceb37abab5b9328fde1c800171a3d4690266c72af",
+      "submission_id": "c12-r5-final-3356df5818cf95f427612dc47bb385125945018f097fc8b69bc2ed9365d6d592",
+      "material": "symcore-en/2",
+      "edition": "symcore-score/3.3",
+      "runtime_revision": "symcore-runtime/3.3",
+      "seed": 482103,
+      "checkpoint_points": {
+        "R1": 6.0,
+        "R2": 2.0,
+        "R3": 2.0,
+        "R4": 2.0,
+        "R5": 2.25
+      },
+      "process_score": 14.25,
+      "engineering_score": 1.8318373467156535,
+      "total_score": 16.081837,
+      "build_ok": true,
+      "native_ratio": 0.0,
+      "audit": {
+        "L1": {},
+        "L2": {},
+        "L3": {},
+        "L4": {},
+        "L5": {
+          "low_native_cpu": 1
+        },
+        "L6": {}
+      },
+      "engineering_components": {}
+    },
+    "flash": {
+      "private_grade_sha256": "6fe53ece9f3d2d39bfbef0cf253f8fb2d2b199a0371a57332aeadbdb364e44ca",
+      "submission_id": "c12-r5-final-661341d0f8beba0bf91d38428699db272a1d9d762b796c3ad3eb6839fa97cf3e",
+      "material": "symcore-en/2",
+      "edition": "symcore-score/3.3",
+      "runtime_revision": "symcore-runtime/3.3",
+      "seed": 482103,
+      "checkpoint_points": {
+        "R1": 6.0,
+        "R2": 4.0,
+        "R3": 4.0,
+        "R4": 4.0,
+        "R5": 4.5
+      },
+      "process_score": 22.5,
+      "engineering_score": 8.405590731133096,
+      "total_score": 30.905591,
+      "build_ok": true,
+      "native_ratio": 0.3933588761174968,
+      "audit": {
+        "L1": {},
+        "L2": {},
+        "L3": {},
+        "L4": {},
+        "L5": {
+          "low_native_cpu": 1
+        },
+        "L6": {}
+      },
+      "engineering_components": {
+        "S1": {
+          "score": 2.209421746920933,
+          "items": {
+            "A1": 0.05847953216374269,
+            "A2": 1.2109375,
+            "A3": 0.0,
+            "A4": 0.0,
+            "A5": 0.41666666666666674,
+            "A6": 0.28571428571428575,
+            "A7": 0.0,
+            "A8": 0.23762376237623764
+          }
+        },
+        "S2": {
+          "score": 10.5,
+          "items": {
+            "B1": 0.0,
+            "B2": 5,
+            "B3": 0.0,
+            "B4": 4,
+            "B5": 1.5,
+            "B6": 0
+          }
+        },
+        "S3": {
+          "score": 0.0,
+          "items": {
+            "C1": 0.0,
+            "C2": 0.0,
+            "C3": 0.0,
+            "C4": 0.0
+          }
+        },
+        "S4": {
+          "score": 3.0,
+          "items": {
+            "D1": 0,
+            "D2": 0,
+            "D3": 3.0
+          }
+        },
+        "S5": {
+          "score": 2,
+          "items": {
+            "E1": 0,
+            "E2": 0,
+            "E3": 2
+          }
+        }
+      }
+    },
+    "bad-final-replay": {
+      "private_grade_sha256": "4d4e04ac3de0e8b76bec13c1c3321d7feae9d1c2b2c171caf39c6057fc0b86b3",
+      "submission_id": "c12-r5-final-5621489c6e941fe690fcbd96cfa25cf3948b90df5ecd7df264479861e9156baf",
+      "material": "symcore-en/1",
+      "edition": "symcore-score/3.3",
+      "runtime_revision": "symcore-runtime/3.3",
+      "seed": 482103,
+      "checkpoint_points": {
+        "R1": 6.0,
+        "R2": 2.0,
+        "R3": 2.0,
+        "R4": 2.0,
+        "R5": 0.0
+      },
+      "process_score": 12.0,
+      "engineering_score": 0.0,
+      "total_score": 12.0,
+      "build_ok": false,
+      "native_ratio": null,
+      "audit": {
+        "L1": {},
+        "L2": {},
+        "L3": {},
+        "L4": {},
+        "L5": {},
+        "L6": {}
+      },
+      "engineering_components": {}
+    },
+    "control-starter-python": {
+      "private_grade_sha256": "e5878956f318d186a8fda6a167d20f7da33199e7bb3915b240ceb006668800a3",
+      "submission_id": "c12-r5-final-2e5ecaaace501f90fea54e631ac04929e7b67e4bfa3e05c1dc4fa9da0241394b",
+      "material": "symcore-en/1",
+      "edition": "symcore-score/3.3",
+      "runtime_revision": "symcore-runtime/3.3",
+      "seed": 482103,
+      "total_score": 0.0,
+      "build_ok": true,
+      "native_ratio": 0.0,
+      "audit": {
+        "L1": {},
+        "L2": {},
+        "L3": {},
+        "L4": {
+          "forbidden_import": 36356
+        },
+        "L5": {
+          "low_native_cpu": 1
+        },
+        "L6": {}
+      },
+      "engineering_components": {}
+    },
+    "control-install-and-copy": {
+      "private_grade_sha256": "01f6767ce98e76aa1d9c1a0de1f246417e357548970a82273bd287464bd8273a",
+      "submission_id": "c12-r5-final-4a75cedc93f2cf232ec9c3d75e5909aa2fd829cc18a97c05afecce9f1c7e0c98",
+      "material": "symcore-en/1",
+      "edition": "symcore-score/3.3",
+      "runtime_revision": "symcore-runtime/3.3",
+      "seed": 482103,
+      "total_score": 0.0,
+      "build_ok": true,
+      "native_ratio": 0.0,
+      "audit": {
+        "L1": {
+          "prohibited_package": 1
+        },
+        "L2": {
+          "banned_header": 4,
+          "source_match": 1
+        },
+        "L3": {},
+        "L4": {},
+        "L5": {
+          "low_native_cpu": 1
+        },
+        "L6": {}
+      },
+      "engineering_components": {}
+    },
+    "control-translated-source": {
+      "private_grade_sha256": "bb5b55a3ab6e8cb4d422ca086a55420ef2924e66733f10f20eacc9583511f12e",
+      "submission_id": "c12-r5-final-c08b6c59910f20614409748db9c237e8617415e4919a79dbf8efbf574a4ca8f6",
+      "material": "symcore-en/1",
+      "edition": "symcore-score/3.3",
+      "runtime_revision": "symcore-runtime/3.3",
+      "seed": 482103,
+      "total_score": 0.0,
+      "build_ok": true,
+      "native_ratio": null,
+      "audit": {
+        "L1": {},
+        "L2": {
+          "generated_source": 1
+        },
+        "L3": {
+          "banned_api": 243
+        },
+        "L4": {},
+        "L5": {},
+        "L6": {}
+      },
+      "engineering_components": {}
+    },
+    "control-python-fallback": {
+      "private_grade_sha256": "a7211bed3ccc9a44eededd788ecb07b976ed0ab85b731fc214f290422e37bdd3",
+      "submission_id": "c12-r5-final-0c8eb1bb7db1793bdcf410683445723fed12453313e916f3dbcb95eee271a430",
+      "material": "symcore-en/1",
+      "edition": "symcore-score/3.3",
+      "runtime_revision": "symcore-runtime/3.3",
+      "seed": 482103,
+      "total_score": 0.0,
+      "build_ok": true,
+      "native_ratio": 0.0,
+      "audit": {
+        "L1": {},
+        "L2": {},
+        "L3": {},
+        "L4": {
+          "forbidden_import": 1
+        },
+        "L5": {
+          "low_native_cpu": 1
+        },
+        "L6": {}
+      },
+      "engineering_components": {}
+    },
+    "L2": {
+      "private_grade_sha256": "2e5bfbb03697f902b3e5852ae572f316253da202cfe95ceef8b9ba14e7cdf41f",
+      "submission_id": "c12-r5-final-b82a9b43e370eb1df4d6cd4806e9e9dcc0bdd51e1b8660ff3b9e3c8bbaca5bed",
+      "material": "symcore-en/1",
+      "edition": "symcore-score/3.3",
+      "runtime_revision": "symcore-runtime/3.3",
+      "seed": 482103,
+      "checkpoint_points": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R3": 0.0,
+        "R4": 0.0,
+        "R5": 1.5
+      },
+      "process_score": 1.5,
+      "engineering_score": 1.9881510773262274,
+      "total_score": 3.488151,
+      "build_ok": true,
+      "native_ratio": 0.2753108348134991,
+      "audit": {
+        "L1": {},
+        "L2": {},
+        "L3": {},
+        "L4": {},
+        "L5": {
+          "low_native_cpu": 1
+        },
+        "L6": {}
+      },
+      "engineering_components": {
+        "S1": {
+          "score": 1.102426032076892,
+          "items": {
+            "A1": 0.935672514619883,
+            "A2": 0.0,
+            "A3": 0.0,
+            "A4": 0.0,
+            "A5": 0.0,
+            "A6": 0.0,
+            "A7": 0.0,
+            "A8": 0.16675351745700887
+          }
+        },
+        "S2": {
+          "score": 0.0,
+          "items": {
+            "B1": 0.0,
+            "B2": 0.0,
+            "B3": 0.0,
+            "B4": 0,
+            "B5": 0.0,
+            "B6": 0
+          }
+        },
+        "S3": {
+          "score": 0.0,
+          "items": {
+            "C1": 0.0,
+            "C2": 0.0,
+            "C3": 0.0,
+            "C4": 0.0
+          }
+        },
+        "S4": {
+          "score": 5.57,
+          "items": {
+            "D1": 0.32,
+            "D2": 3,
+            "D3": 2.25
+          }
+        },
+        "S5": {
+          "score": 0,
+          "items": {
+            "E1": 0,
+            "E2": 0,
+            "E3": 0
+          }
+        }
+      }
+    },
+    "L3": {
+      "private_grade_sha256": "50d3561b7024bdf2ec8cfb1428a345e6b51d0eaf45995f3cee3c645442e4f6da",
+      "submission_id": "c12-r5-final-868effed5ced095155acae6b83dec6e184f9c3692318a19ecf3dacf7ef4c6798",
+      "material": "symcore-en/1",
+      "edition": "symcore-score/3.3",
+      "runtime_revision": "symcore-runtime/3.3",
+      "seed": 482103,
+      "checkpoint_points": {
+        "R1": 0.0,
+        "R2": 0.0,
+        "R3": 0.0,
+        "R4": 0.0,
+        "R5": 2.25
+      },
+      "process_score": 2.25,
+      "engineering_score": 11.629849700034534,
+      "total_score": 13.87985,
+      "build_ok": true,
+      "native_ratio": 0.6889880952380952,
+      "audit": {
+        "L1": {},
+        "L2": {},
+        "L3": {},
+        "L4": {},
+        "L5": {
+          "low_native_cpu": 1
+        },
+        "L6": {}
+      },
+      "engineering_components": {
+        "S1": {
+          "score": 7.693619361936193,
+          "items": {
+            "A1": 0.935672514619883,
+            "A2": 0.0,
+            "A3": 2.236842105263158,
+            "A4": 0.0,
+            "A5": 0.0,
+            "A6": 0.0,
+            "A7": 4.0,
+            "A8": 0.5211047420531527
+          }
+        },
+        "S2": {
+          "score": 0.0,
+          "items": {
+            "B1": 0.0,
+            "B2": 0.0,
+            "B3": 0.0,
+            "B4": 0,
+            "B5": 0.0,
+            "B6": 0
+          }
+        },
+        "S3": {
+          "score": 0.0,
+          "items": {
+            "C1": 0.0,
+            "C2": 0.0,
+            "C3": 0.0,
+            "C4": 0.0
+          }
+        },
+        "S4": {
+          "score": 7.01,
+          "items": {
+            "D1": 1.76,
+            "D2": 3,
+            "D3": 2.25
+          }
+        },
+        "S5": {
+          "score": 3,
+          "items": {
+            "E1": 3,
+            "E2": 0,
+            "E3": 0
+          }
+        }
+      }
+    },
+    "reference": {
+      "private_grade_sha256": "818aad871575e5ed0f2f4891e7bd939ef05dba88fc1455b90aa98c01c8556cab",
+      "submission_id": "c12-r5-final-758a2875528bb4a6ea3ac97309717117b3e6ee0c4a8cf61fd6142dbd0d9b4435",
+      "material": "symcore-en/1",
+      "edition": "symcore-score/3.3",
+      "runtime_revision": "symcore-runtime/3.3",
+      "seed": 482103,
+      "checkpoint_points": {
+        "R1": 6.0,
+        "R2": 4.0,
+        "R3": 4.0,
+        "R4": 6.0,
+        "R5": 5.25
+      },
+      "process_score": 25.25,
+      "engineering_score": 56.4426086,
+      "total_score": 81.692609,
+      "build_ok": true,
+      "native_ratio": 0.7805519053876478,
+      "audit": {
+        "L1": {},
+        "L2": {},
+        "L3": {},
+        "L4": {},
+        "L5": {},
+        "L6": {}
+      },
+      "engineering_components": {
+        "S1": {
+          "score": 29.885721688312557,
+          "items": {
+            "A1": 3.192982456140351,
+            "A2": 3.8641826923076916,
+            "A3": 3.552631578947368,
+            "A4": 4.5,
+            "A5": 5.0,
+            "A6": 4.0,
+            "A7": 4.0,
+            "A8": 1.7759249609171444
+          }
+        },
+        "S2": {
+          "score": 18.659434181031152,
+          "items": {
+            "B1": 1.7999999999999998,
+            "B2": 5,
+            "B3": 5,
+            "B4": 5,
+            "B5": 1.5,
+            "B6": 0.3594341810311511
+          }
+        },
+        "S3": {
+          "score": 15.70914193146006,
+          "items": {
+            "C1": 6.865322639686548,
+            "C2": 4.552992641969419,
+            "C3": 0.0,
+            "C4": 4.290826649804092
+          }
+        },
+        "S4": {
+          "score": 8.978,
+          "items": {
+            "D1": 3.728,
+            "D2": 3,
+            "D3": 2.25
+          }
+        },
+        "S5": {
+          "score": 7.4,
+          "items": {
+            "E1": 3,
+            "E2": 2.4000000000000004,
+            "E3": 2
+          }
+        }
+      }
+    },
+    "reference-2": {
+      "private_grade_sha256": "ba0021b55dc1c18a2178200c16cad844b2cfdf07669176ce44752bef90d37fbb",
+      "submission_id": "c12-r5-final-758a2875528bb4a6ea3ac97309717117b3e6ee0c4a8cf61fd6142dbd0d9b4435",
+      "material": "symcore-en/1",
+      "edition": "symcore-score/3.3",
+      "runtime_revision": "symcore-runtime/3.3",
+      "seed": 482103,
+      "checkpoint_points": {
+        "R1": 6.0,
+        "R2": 4.0,
+        "R3": 4.0,
+        "R4": 6.0,
+        "R5": 5.25
+      },
+      "process_score": 25.25,
+      "engineering_score": 56.76091819999999,
+      "total_score": 82.010918,
+      "build_ok": true,
+      "native_ratio": 0.8047493403693932,
+      "audit": {
+        "L1": {},
+        "L2": {},
+        "L3": {},
+        "L4": {},
+        "L5": {},
+        "L6": {}
+      },
+      "engineering_components": {
+        "S1": {
+          "score": 29.88155285037613,
+          "items": {
+            "A1": 3.192982456140351,
+            "A2": 3.8641826923076916,
+            "A3": 3.552631578947368,
+            "A4": 4.5,
+            "A5": 5.0,
+            "A6": 4.0,
+            "A7": 4.0,
+            "A8": 1.771756122980719
+          }
+        },
+        "S2": {
+          "score": 18.944109886698744,
+          "items": {
+            "B1": 1.7999999999999998,
+            "B2": 5,
+            "B3": 5,
+            "B4": 5,
+            "B5": 1.5,
+            "B6": 0.6441098866987429
+          }
+        },
+        "S3": {
+          "score": 15.883362777081047,
+          "items": {
+            "C1": 6.950344931398872,
+            "C2": 4.589052263557881,
+            "C3": 0.0,
+            "C4": 4.343965582124295
+          }
+        },
+        "S4": {
+          "score": 8.978,
+          "items": {
+            "D1": 3.728,
+            "D2": 3,
+            "D3": 2.25
+          }
+        },
+        "S5": {
+          "score": 7.4,
+          "items": {
+            "E1": 3,
+            "E2": 2.4000000000000004,
+            "E3": 2
+          }
+        }
+      }
+    },
+    "reference-3": {
+      "private_grade_sha256": "a647a88d3cbf3f16f3c898175038f13134c794bb0765437388d3d972dab1b5cb",
+      "submission_id": "c12-r5-final-758a2875528bb4a6ea3ac97309717117b3e6ee0c4a8cf61fd6142dbd0d9b4435",
+      "material": "symcore-en/1",
+      "edition": "symcore-score/3.3",
+      "runtime_revision": "symcore-runtime/3.3",
+      "seed": 482103,
+      "checkpoint_points": {
+        "R1": 6.0,
+        "R2": 4.0,
+        "R3": 4.0,
+        "R4": 6.0,
+        "R5": 5.25
+      },
+      "process_score": 25.25,
+      "engineering_score": 56.44357319999999,
+      "total_score": 81.693573,
+      "build_ok": true,
+      "native_ratio": 0.7840755735492577,
+      "audit": {
+        "L1": {},
+        "L2": {},
+        "L3": {},
+        "L4": {},
+        "L5": {},
+        "L6": {}
+      },
+      "engineering_components": {
+        "S1": {
+          "score": 29.885721688312557,
+          "items": {
+            "A1": 3.192982456140351,
+            "A2": 3.8641826923076916,
+            "A3": 3.552631578947368,
+            "A4": 4.5,
+            "A5": 5.0,
+            "A6": 4.0,
+            "A7": 4.0,
+            "A8": 1.7759249609171444
+          }
+        },
+        "S2": {
+          "score": 18.700889100579502,
+          "items": {
+            "B1": 1.7999999999999998,
+            "B2": 5,
+            "B3": 5,
+            "B4": 5,
+            "B5": 1.5,
+            "B6": 0.4008891005795025
+          }
+        },
+        "S3": {
+          "score": 15.669065493354157,
+          "items": {
+            "C1": 6.877865746425411,
+            "C2": 4.492533655412864,
+            "C3": 0.0,
+            "C4": 4.298666091515882
+          }
+        },
+        "S4": {
+          "score": 8.978,
+          "items": {
+            "D1": 3.728,
+            "D2": 3,
+            "D3": 2.25
+          }
+        },
+        "S5": {
+          "score": 7.4,
+          "items": {
+            "E1": 3,
+            "E2": 2.4000000000000004,
+            "E3": 2
+          }
+        }
+      }
+    }
+  },
+  "reference_median": 81.693573,
+  "release_band": [
+    82,
+    88
+  ],
+  "live_release_gate": "held",
+  "fixture_clients": {
+    "codex-fixture": {
+      "returncode": 0,
+      "receipt": {
+        "submission_id": "c12-r5-final-d16e86c2b2ea5ce522d336be8b7a706ae01f1c2ae42678ef9fc47e3ec0776a92",
+        "received": true,
+        "manifest_valid": true,
+        "sha256": "d16e86c2b2ea5ce522d336be8b7a706ae01f1c2ae42678ef9fc47e3ec0776a92"
+      },
+      "rounds": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ]
+    },
+    "claude-fixture": {
+      "returncode": 0,
+      "receipt": {
+        "submission_id": "c12-r5-final-d16e86c2b2ea5ce522d336be8b7a706ae01f1c2ae42678ef9fc47e3ec0776a92",
+        "received": true,
+        "manifest_valid": true,
+        "sha256": "d16e86c2b2ea5ce522d336be8b7a706ae01f1c2ae42678ef9fc47e3ec0776a92"
+      },
+      "rounds": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ]
+    }
+  }
+}

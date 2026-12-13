@@ -1,0 +1,8 @@
+{
+  "edition": "1",
+  "owner": "report",
+  "method": "POST",
+  "path": "/v1/receive",
+  "description": "Fold a journal movement into an independently owned read model.",
+  "request": "projection"
+}

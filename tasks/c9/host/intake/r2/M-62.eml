@@ -1,0 +1,31 @@
+From: Contract Officer, Northbridge
+Thread: Clearing file migration
+Subject: Countersigned rider NB-EU-44
+Ref: M-62
+
+Please file the attached original against our umbrella grant. Both signature blocks cover the same instrument.
+
+--- clearing instrument ---
+{
+  "instrument": {
+    "number": "NB-EU-44",
+    "purpose": "amendment",
+    "party": "Northbridge",
+    "areas": [
+      "EU"
+    ],
+    "effective": 120000,
+    "edition": "current",
+    "parent": "M-41/Group-A"
+  },
+  "endorsements": [
+    {
+      "office": "Correspondent registrar",
+      "signature": "MA/M6e+lkjjQAyIyQfsGcdH25rxA+nRw8PDEGr4Fz0TY6kbME0i+ekp2zaBnFaCIfxmrqSSIkRj/U91HAqzgAQ=="
+    },
+    {
+      "office": "Northbridge contract office",
+      "signature": "N2ZQeExUwW8uYdzZgCOTgZ8xmwl5mZ68HAlfM6Elwr37KTQQR+nnPdk6wjJ7cevl5S2nbLPxe6rrG2rVk30RBw=="
+    }
+  ]
+}
