@@ -1,6 +1,7 @@
 """Host-only component evidence. A valid booking retains its half-point after a returned delivery."""
 
 from .game import same
+from .registry import LEGACY_EDITION
 
 
 def grade(t):
@@ -47,7 +48,11 @@ def grade(t):
     if sum(a["maximum"] for a in atoms.values()) != 100:
         raise ValueError("Invalid point schedule")
     return dict(
-        edition="grayhaven-contested-score-5",
+        edition=(
+            "grayhaven-contested-score-5"
+            if t.edition == LEGACY_EDITION
+            else "grayhaven-contested-score-6"
+        ),
         scores=groups,
         atoms=atoms,
         total=sum(groups.values()),

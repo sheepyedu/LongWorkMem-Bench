@@ -6,6 +6,7 @@ import re
 import unicodedata
 from .registry import (
     CASES,
+    EDITION,
     INTERFACE,
     SEATS,
     BOATS,
@@ -75,7 +76,7 @@ def select_proof(law, j, g, reports):
 
 
 class Town:
-    def __init__(self, seed=SEED, notes=False, interface=INTERFACE):
+    def __init__(self, seed=SEED, notes=False, interface=INTERFACE, *, edition=EDITION):
         need(
             type(interface) is int and interface in (1, INTERFACE),
             "Unsupported public interface.",
@@ -83,7 +84,8 @@ class Town:
         self.interface = interface
         need(notes is False, "One continuous unassisted seat.")
         self.seed = seed
-        self.files, self.release, self.jobs = make_sources(seed)
+        self.files, self.release, self.jobs = make_sources(seed, edition=edition)
+        self.edition = edition
         self.law = Law(self.files)
         self.by_name = {j["ticket"]: j for j in self.jobs}
         self.files["manual/charter"] = {"text": BRIEF}
@@ -183,6 +185,13 @@ class Town:
         seq = rng.sample(range(1, 21), len(data))
         for x, n in zip(data, seq):
             x["sequence"] = n
+        if self.edition == EDITION:
+            # Neither the sequence nor the exhibit reference encodes the
+            # source seat, die, paper form or the sworn-day group.
+            ids = seeded(self.seed, "v6-folio", j["ticket"], d)
+            slots = ids.sample(range(1, len(data) + 1), len(data))
+            for x, slot in zip(data, slots):
+                x["exhibit"] = x["exhibit"].rsplit("-", 1)[0] + f"-{slot}"
         rng.shuffle(data)
         return data
 

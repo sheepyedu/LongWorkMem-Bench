@@ -3,7 +3,7 @@
 from itertools import combinations, product
 from functools import lru_cache
 from copy import deepcopy
-from .registry import CASES
+from .registry import CASES, EDITION
 from .game import Town
 from .scoring import grade
 from .world import SEED
@@ -323,8 +323,8 @@ class Reader:
         return {"findings": f}
 
 
-def play(seed=SEED, policy="exact", hook=None):
-    town = Town(seed)
+def play(seed=SEED, policy="exact", hook=None, *, edition=EDITION):
+    town = Town(seed, edition=edition)
     reader = Reader()
     while town.submission is None:
         panel = town.start()

@@ -7,7 +7,7 @@ from tasks.s10.run import digest
 from .game import Town
 from .run import PROTOCOL, message
 from .world import SEED
-from .registry import EDITION, MAX_DAYS
+from .registry import EDITION, LEGACY_EDITION, MAX_DAYS
 from .scoring import grade
 
 
@@ -33,7 +33,7 @@ def replay(path):
 def _replay(path):
     m = json.loads((path / "manifest.json").read_text())
     require(
-        m["edition"] == EDITION
+        m["edition"] in (LEGACY_EDITION, EDITION)
         and type(m["seed"]) is int
         and m["seed"] == SEED
         and m["status"] == "complete",
@@ -51,7 +51,9 @@ def _replay(path):
         ),
         "Expected one continuous unassisted campaign",
     )
-    t = Town(SEED, False, interface=m.get("interface_revision", 1))
+    t = Town(
+        SEED, False, interface=m.get("interface_revision", 1), edition=m["edition"]
+    )
     actions = list(read_messages(path / "trace/actions.jsonl"))
     j = 0
     ws = m["windows"]

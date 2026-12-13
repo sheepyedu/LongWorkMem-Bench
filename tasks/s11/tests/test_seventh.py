@@ -11,7 +11,8 @@ from tasks.s11.game import Town
 from tasks.s11.world import SEED, PEOPLE
 from tasks.s11.scoring import grade
 from tasks.s11.certify import certify
-from tasks.s11.run import engine, init, IMAGE, digest, PROTOCOL, message
+from tasks.s11.run import engine, init, digest, PROTOCOL, message
+from tasks.s11.tests import TEST_IMAGE
 from tasks.s11.replay import replay
 from tasks.s11.transport import serve
 
@@ -290,7 +291,7 @@ class ContestedTests(unittest.TestCase):
     def test_complete_public_solution_in_docker(self):
         t = Town()
         r = Reader()
-        with engine(IMAGE) as rpc:
+        with engine(TEST_IMAGE) as rpc:
             init(rpc, False)
             while t.submission is None:
                 b = t.start()

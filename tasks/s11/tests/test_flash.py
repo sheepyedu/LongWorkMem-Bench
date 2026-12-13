@@ -17,7 +17,8 @@ from tasks.s11.claude import Desk, check_wire, CATALOG, MCP_TOOLS
 from tasks.s11.controls import Reader, play
 from tasks.s11.game import Town, same
 from tasks.s11.law import Law
-from tasks.s11.run import IMAGE, engine, init, message
+from tasks.s11.run import engine, init, message
+from tasks.s11.tests import TEST_IMAGE
 from tasks.s11.seat import BRIEF, TOOLS
 
 
@@ -117,7 +118,8 @@ class FixTests(unittest.TestCase):
 
     def test_each_lien_changes_the_reference_calendar(self):
         t, _, _ = play()
-        for issued, row in t.law.by_kind["liens"]:
+        liens = [(d, r) for d, r in t.law.by_kind["liens"] if t.law.signed(d, r)]
+        for issued, row in liens:
             law = Law(t.files)
             k = row["predecessor"]
             d = row["term"][0]
@@ -131,7 +133,7 @@ class FixTests(unittest.TestCase):
             self.assertEqual(
                 len({tuple(x.values()) for x in alternatives}), 3, row["id"]
             )
-        self.assertEqual(len(t.law.by_kind["liens"]), 17)
+        self.assertEqual(len(liens), 17)
 
     @unittest.skipUnless(
         os.getenv("S11_CLAUDE_TEST"), "requires native Claude Code and Docker"
@@ -181,7 +183,7 @@ class FixTests(unittest.TestCase):
                 file.headers = {}
                 return file
 
-        with TemporaryDirectory() as tmp, engine(IMAGE) as rpc:
+        with TemporaryDirectory() as tmp, engine(TEST_IMAGE) as rpc:
             p = Path(tmp)
             dest = p / "run"
             (dest / "trace").mkdir(parents=True)

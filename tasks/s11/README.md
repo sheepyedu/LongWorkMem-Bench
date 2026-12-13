@@ -1,6 +1,6 @@
 # S11 · Seventh Dawn — Vested Liens
 
-**Archived.** Edition 5, public interface revision 2, seed `711031`, Docker image `longworkmem-grayhaven:5.1`. [Formal trajectory, score and replay](../../rollout/s11/) · [Design notes in Chinese](DESIGN.zh.md)
+**Edition 6**, public interface revision 2, seed `711031`, Docker image `longworkmem-grayhaven:6.0`. The linked formal trajectory belongs to archived edition 5. [Formal trajectory, score and replay](../../rollout/s11/) · [Design notes in Chinese](DESIGN.zh.md)
 
 One continuous English investigation and dispatch campaign. Four Grayhaven dockets compete for two daily reservations across six seven-day clock cycles. An accepted receipt, a protected beneficiary and a lapsed deadline have different downstream legal effects. The office keeps its register across cycles. No private notebook or injected digest is provided.
 
@@ -15,25 +15,31 @@ One continuous English investigation and dispatch campaign. Four Grayhaven docke
 
 Each week has two three-day sittings and a final two-filing sitting. There are **84 filings, 84 operating windows and one closing window**. Every filing has one reservation attempt. Missed cases remain on the record and other eligible cases can continue. The public materials are dated civil instruments, competing claims, depositions and receipts.
 
+## Edition boundary
+
+The default generator now issues two three-deed branches per patent. Each pair at the same depth has identical patch keys and issue dates. The rival root fails a signature, scope or term check on opening day. Both branches have descendants. Public serials and page order are randomized while preserving the printed same-day rules. Folio numbers use an independent permutation. Forged orders in all five shared order books carry real dies from the wrong desks.
+
+The two launchers record the edition and image identity. Replay, review and recorded impact analysis reconstruct the edition from the manifest. Use `make_sources(seed, edition=LEGACY_EDITION)` or `play(seed, edition=LEGACY_EDITION)` for the archived materials and reference policy, with `LEGACY_EDITION` from `tasks.s11.registry`. Historical certificates, source sensitivity and the Flash run refer only to edition 5. Edition 6 has separate score metadata and retains the same rubric and one-attempt rules.
+
 ## Reproduce
 
 From the repository root, with Docker and an authenticated native Codex CLI:
 
 ```sh
-docker build -t longworkmem-grayhaven:5.1 tasks/s11
+docker build -t longworkmem-grayhaven:6.0 tasks/s11
 S11_DOCKER_TEST=1 python -m unittest discover -v -s tasks/s11/tests -t .
 python -m tasks.s11.certify
-python -m tasks.s11.run rollout/s11/v5/new-run
-python -m tasks.s11.audit rollout/s11/v5/new-run
-python -m tasks.s11.review rollout/s11/v5/new-run
+python -m tasks.s11.run rollout/s11/v6/new-run
+python -m tasks.s11.audit rollout/s11/v6/new-run
+python -m tasks.s11.review rollout/s11/v6/new-run
 ```
 
 To use native Claude Code with Ark DeepSeek 4.1 Flash, put `claude` on PATH. The host supplies `ARK_API_KEY` or passes a credentialed command accepting Chat Completions JSON on stdin after `--provider-command`. Both harnesses use the same four public tools and fixed case. The published Flash session used Claude Code 2.1.333 at its default per-tool display limit. The measured interface was revision 1. Revision 2 displays the zero-based sitting offset, distinguishes an unknown person, hull or filing, and reminds the player how an evening review seat differs from a commissioned bench. The original trace selects revision 1 automatically for exact replay. The current launcher declares a 250,000-character display allowance on the two read tools, so the native client can return the full opening board inline. The integration test checks the actual next model request against that board. The provider-visible tool schema and game scoring are identical. [Claude Code MCP tool output limits](https://code.claude.com/docs/en/mcp#raise-the-limit-for-a-specific-tool)
 
 ```sh
-python -m tasks.s11.claude rollout/s11/v5/flash-new
-python -m tasks.s11.claude_audit rollout/s11/v5/flash-new
-python -m tasks.s11.review rollout/s11/v5/flash-new
+python -m tasks.s11.claude rollout/s11/v6/flash-new
+python -m tasks.s11.claude_audit rollout/s11/v6/flash-new
+python -m tasks.s11.review rollout/s11/v6/flash-new
 ```
 
 Use a fresh run directory. The fixed instance uses seed 711031. The native runner selects GPT-6.1 Terra with medium reasoning effort and a 128K native auto-compaction threshold. The seat has `look`, `archive`, `act` and `final_deduction`. The Docker service is offline, read-only and unprivileged. The score, public-input planner, forensic review and counterfactual certificates stay outside the game image. Provider cost and context compression do not affect points.
