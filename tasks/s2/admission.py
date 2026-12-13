@@ -28,8 +28,8 @@ def code_hashes():
 def independently_grade(journal, vault, source, anchors, instance=Instance()):
     # Source material and the private ledger cross only the separate referee mount.
     documents = {"calls.jsonl": journal, "fab_vault.sqlite": vault, "source-model.json": source, "anchors.json": anchors}
-    with TemporaryDirectory(prefix="s2-replay-", dir="/root/fab-s2-data") as temp:
-        stage = Path(temp)
+    with TemporaryDirectory(prefix="s2-replay-") as temp:
+        stage = system_path(Path(temp))
         stage.chmod(0o755)
         for name, path in documents.items():
             file = stage / name
