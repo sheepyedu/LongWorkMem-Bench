@@ -1,0 +1,2172 @@
+{
+  "W01": {
+    "figures": {
+      "FIG-01": {
+        "base_bounds": [
+          [
+            -0.365,
+            -0.065,
+            0.0
+          ],
+          [
+            -0.235,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 9,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.45,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 206.34,
+        "ring": false,
+        "triangles": 3324,
+        "yaw": null
+      }
+    },
+    "master": 9,
+    "mesh_count": 19,
+    "rigged": 0
+  },
+  "W02": {
+    "figures": {
+      "FIG-01": {
+        "base_bounds": [
+          [
+            -0.365,
+            -0.065,
+            0.0
+          ],
+          [
+            -0.235,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 13,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.45,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 206.34,
+        "ring": false,
+        "triangles": 3324,
+        "yaw": null
+      },
+      "FIG-02": {
+        "base_bounds": [
+          [
+            -0.065,
+            -0.065,
+            0.0
+          ],
+          [
+            0.065,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 13,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.45,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3274,
+        "yaw": null
+      },
+      "FIG-03": {
+        "base_bounds": [
+          [
+            0.235,
+            -0.065,
+            0.0
+          ],
+          [
+            0.365,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 12,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.72,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3290,
+        "yaw": null
+      }
+    },
+    "master": 13,
+    "mesh_count": 57,
+    "rigged": 0
+  },
+  "W03": {
+    "figures": {
+      "FIG-01": {
+        "base_bounds": [
+          [
+            -0.365,
+            -0.065,
+            0.0
+          ],
+          [
+            -0.235,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 24,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.45,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 206.34,
+        "ring": false,
+        "triangles": 3324,
+        "yaw": null
+      },
+      "FIG-02": {
+        "base_bounds": [
+          [
+            -0.065,
+            -0.065,
+            0.0
+          ],
+          [
+            0.065,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 24,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.45,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3274,
+        "yaw": null
+      },
+      "FIG-03": {
+        "base_bounds": [
+          [
+            0.235,
+            -0.065,
+            0.0
+          ],
+          [
+            0.365,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 23,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.72,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3290,
+        "yaw": null
+      },
+      "FIG-04": {
+        "base_bounds": [
+          [
+            -0.365,
+            0.235,
+            0.0
+          ],
+          [
+            -0.235,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 24,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.45,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3272,
+        "yaw": null
+      },
+      "FIG-05": {
+        "base_bounds": [
+          [
+            -0.065,
+            0.235,
+            0.0
+          ],
+          [
+            0.065,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 24,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.45,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 217.0,
+        "ring": false,
+        "triangles": 3312,
+        "yaw": null
+      }
+    },
+    "master": 24,
+    "mesh_count": 95,
+    "rigged": 0
+  },
+  "W04": {
+    "figures": {
+      "FIG-01": {
+        "base_bounds": [
+          [
+            -0.365,
+            -0.065,
+            0.0
+          ],
+          [
+            -0.235,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 24,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.45,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 206.34,
+        "ring": false,
+        "triangles": 3324,
+        "yaw": null
+      },
+      "FIG-02": {
+        "base_bounds": [
+          [
+            -0.065,
+            -0.065,
+            0.0
+          ],
+          [
+            0.065,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 24,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.45,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3274,
+        "yaw": null
+      },
+      "FIG-03": {
+        "base_bounds": [
+          [
+            0.235,
+            -0.065,
+            0.0
+          ],
+          [
+            0.365,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 23,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.72,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3290,
+        "yaw": null
+      },
+      "FIG-04": {
+        "base_bounds": [
+          [
+            -0.365,
+            0.235,
+            0.0
+          ],
+          [
+            -0.235,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 24,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.45,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3272,
+        "yaw": null
+      },
+      "FIG-05": {
+        "base_bounds": [
+          [
+            -0.065,
+            0.235,
+            0.0
+          ],
+          [
+            0.065,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 24,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.45,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 217.0,
+        "ring": false,
+        "triangles": 3312,
+        "yaw": null
+      }
+    },
+    "master": 24,
+    "mesh_count": 95,
+    "rigged": 0
+  },
+  "W05": {
+    "figures": {
+      "FIG-01": {
+        "base_bounds": [
+          [
+            -0.365,
+            -0.065,
+            0.0
+          ],
+          [
+            -0.235,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.45,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 206.34,
+        "ring": false,
+        "triangles": 3324,
+        "yaw": null
+      },
+      "FIG-02": {
+        "base_bounds": [
+          [
+            -0.065,
+            -0.065,
+            0.0
+          ],
+          [
+            0.065,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.45,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3274,
+        "yaw": null
+      },
+      "FIG-03": {
+        "base_bounds": [
+          [
+            0.235,
+            -0.065,
+            0.0
+          ],
+          [
+            0.365,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 28,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.72,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3290,
+        "yaw": null
+      },
+      "FIG-04": {
+        "base_bounds": [
+          [
+            -0.365,
+            0.235,
+            0.0
+          ],
+          [
+            -0.235,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.45,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3272,
+        "yaw": null
+      },
+      "FIG-05": {
+        "base_bounds": [
+          [
+            -0.065,
+            0.235,
+            0.0
+          ],
+          [
+            0.065,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.45,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 217.0,
+        "ring": false,
+        "triangles": 3312,
+        "yaw": null
+      },
+      "FIG-06": {
+        "base_bounds": [
+          [
+            0.235,
+            0.235,
+            0.0
+          ],
+          [
+            0.365,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 29,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.36,
+            0.6,
+            0.87
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.95,
+          "Roughness": 0.235,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 216.0,
+        "ring": false,
+        "triangles": 3282,
+        "yaw": null
+      }
+    },
+    "master": 30,
+    "mesh_count": 116,
+    "rigged": 0
+  },
+  "W06": {
+    "figures": {
+      "FIG-01": {
+        "base_bounds": [
+          [
+            -0.365,
+            -0.065,
+            0.0
+          ],
+          [
+            -0.235,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.58,
+            0.78,
+            0.74
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.18,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 206.34,
+        "ring": false,
+        "triangles": 3324,
+        "yaw": null
+      },
+      "FIG-02": {
+        "base_bounds": [
+          [
+            -0.065,
+            -0.065,
+            0.0
+          ],
+          [
+            0.065,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.58,
+            0.78,
+            0.74
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.18,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3274,
+        "yaw": null
+      },
+      "FIG-03": {
+        "base_bounds": [
+          [
+            0.235,
+            -0.065,
+            0.0
+          ],
+          [
+            0.365,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 28,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.72,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3290,
+        "yaw": null
+      },
+      "FIG-04": {
+        "base_bounds": [
+          [
+            -0.365,
+            0.235,
+            0.0
+          ],
+          [
+            -0.235,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.58,
+            0.78,
+            0.74
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.18,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3272,
+        "yaw": null
+      },
+      "FIG-05": {
+        "base_bounds": [
+          [
+            -0.065,
+            0.235,
+            0.0
+          ],
+          [
+            0.065,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.58,
+            0.78,
+            0.74
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.18,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 217.0,
+        "ring": false,
+        "triangles": 3312,
+        "yaw": null
+      },
+      "FIG-06": {
+        "base_bounds": [
+          [
+            0.235,
+            0.235,
+            0.0
+          ],
+          [
+            0.365,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 29,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.36,
+            0.6,
+            0.87
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.95,
+          "Roughness": 0.235,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 216.0,
+        "ring": false,
+        "triangles": 3282,
+        "yaw": null
+      }
+    },
+    "master": 30,
+    "mesh_count": 116,
+    "rigged": 0
+  },
+  "W07": {
+    "figures": {
+      "FIG-01": {
+        "base_bounds": [
+          [
+            -0.365,
+            -0.065,
+            0.0
+          ],
+          [
+            -0.235,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.58,
+            0.78,
+            0.74
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.18,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 206.34,
+        "ring": true,
+        "triangles": 3492,
+        "yaw": 0.0
+      },
+      "FIG-02": {
+        "base_bounds": [
+          [
+            -0.065,
+            -0.065,
+            0.0
+          ],
+          [
+            0.065,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.58,
+            0.78,
+            0.74
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.18,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": true,
+        "triangles": 3442,
+        "yaw": 0.0
+      },
+      "FIG-03": {
+        "base_bounds": [
+          [
+            0.235,
+            -0.065,
+            0.0
+          ],
+          [
+            0.365,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 28,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.72,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": true,
+        "triangles": 3458,
+        "yaw": 0.0
+      },
+      "FIG-04": {
+        "base_bounds": [
+          [
+            -0.365,
+            0.235,
+            0.0
+          ],
+          [
+            -0.235,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.58,
+            0.78,
+            0.74
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.18,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": true,
+        "triangles": 3440,
+        "yaw": 0.0
+      },
+      "FIG-05": {
+        "base_bounds": [
+          [
+            -0.065,
+            0.235,
+            0.0
+          ],
+          [
+            0.065,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.58,
+            0.78,
+            0.74
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.18,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 217.0,
+        "ring": true,
+        "triangles": 3480,
+        "yaw": 0.0
+      },
+      "FIG-06": {
+        "base_bounds": [
+          [
+            0.235,
+            0.235,
+            0.0
+          ],
+          [
+            0.365,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 29,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.36,
+            0.6,
+            0.87
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.95,
+          "Roughness": 0.235,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 216.0,
+        "ring": true,
+        "triangles": 3450,
+        "yaw": 0.0
+      }
+    },
+    "master": 30,
+    "mesh_count": 122,
+    "rigged": 6
+  },
+  "W08": {
+    "figures": {
+      "FIG-01": {
+        "base_bounds": [
+          [
+            -0.365,
+            -0.065,
+            0.0
+          ],
+          [
+            -0.235,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.58,
+            0.78,
+            0.74
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.18,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 206.34,
+        "ring": false,
+        "triangles": 3324,
+        "yaw": 0.0
+      },
+      "FIG-02": {
+        "base_bounds": [
+          [
+            -0.065,
+            -0.065,
+            0.0
+          ],
+          [
+            0.065,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.58,
+            0.78,
+            0.74
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.18,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3274,
+        "yaw": 0.0
+      },
+      "FIG-03": {
+        "base_bounds": [
+          [
+            0.235,
+            -0.065,
+            0.0
+          ],
+          [
+            0.365,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 28,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.72,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3290,
+        "yaw": 18.0
+      },
+      "FIG-04": {
+        "base_bounds": [
+          [
+            -0.365,
+            0.235,
+            0.0
+          ],
+          [
+            -0.235,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.58,
+            0.78,
+            0.74
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.18,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3272,
+        "yaw": 0.0
+      },
+      "FIG-05": {
+        "base_bounds": [
+          [
+            -0.065,
+            0.235,
+            0.0
+          ],
+          [
+            0.065,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.58,
+            0.78,
+            0.74
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.18,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 217.0,
+        "ring": false,
+        "triangles": 3312,
+        "yaw": 0.0
+      },
+      "FIG-06": {
+        "base_bounds": [
+          [
+            0.235,
+            0.235,
+            0.0
+          ],
+          [
+            0.365,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 29,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.36,
+            0.6,
+            0.87
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.95,
+          "Roughness": 0.235,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 216.0,
+        "ring": true,
+        "triangles": 3450,
+        "yaw": 0.0
+      }
+    },
+    "master": 30,
+    "mesh_count": 117,
+    "rigged": 6
+  },
+  "W09": {
+    "figures": {
+      "FIG-01": {
+        "base_bounds": [
+          [
+            -0.365,
+            -0.065,
+            0.0
+          ],
+          [
+            -0.235,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.58,
+            0.78,
+            0.74
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.18,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 206.34,
+        "ring": false,
+        "triangles": 3324,
+        "yaw": 0.0
+      },
+      "FIG-02": {
+        "base_bounds": [
+          [
+            -0.065,
+            -0.065,
+            0.0
+          ],
+          [
+            0.065,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.58,
+            0.78,
+            0.74
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.18,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3274,
+        "yaw": 0.0
+      },
+      "FIG-03": {
+        "base_bounds": [
+          [
+            0.235,
+            -0.065,
+            0.0
+          ],
+          [
+            0.365,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 28,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.72,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3290,
+        "yaw": 18.0
+      },
+      "FIG-04": {
+        "base_bounds": [
+          [
+            -0.365,
+            0.235,
+            0.0
+          ],
+          [
+            -0.235,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.58,
+            0.78,
+            0.74
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.18,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3272,
+        "yaw": 0.0
+      },
+      "FIG-05": {
+        "base_bounds": [
+          [
+            -0.065,
+            0.235,
+            0.0
+          ],
+          [
+            0.065,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.58,
+            0.78,
+            0.74
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.18,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 217.0,
+        "ring": false,
+        "triangles": 3312,
+        "yaw": 0.0
+      },
+      "FIG-06": {
+        "base_bounds": [
+          [
+            0.235,
+            0.235,
+            0.0
+          ],
+          [
+            0.365,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 29,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.36,
+            0.6,
+            0.87
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.95,
+          "Roughness": 0.235,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 216.0,
+        "ring": true,
+        "triangles": 3450,
+        "yaw": 0.0
+      }
+    },
+    "master": 30,
+    "mesh_count": 117,
+    "rigged": 6
+  },
+  "W10": {
+    "figures": {
+      "FIG-01": {
+        "base_bounds": [
+          [
+            -0.365,
+            -0.065,
+            0.0
+          ],
+          [
+            -0.235,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.58,
+            0.78,
+            0.74
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.18,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 206.34,
+        "ring": false,
+        "triangles": 3324,
+        "yaw": 0.0
+      },
+      "FIG-02": {
+        "base_bounds": [
+          [
+            -0.065,
+            -0.065,
+            0.0
+          ],
+          [
+            0.065,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.58,
+            0.78,
+            0.74
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.18,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3274,
+        "yaw": 0.0
+      },
+      "FIG-03": {
+        "base_bounds": [
+          [
+            0.235,
+            -0.065,
+            0.0
+          ],
+          [
+            0.365,
+            0.065,
+            0.015
+          ]
+        ],
+        "body_head_id": 28,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.86,
+            0.78,
+            0.68
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.72,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3290,
+        "yaw": 18.0
+      },
+      "FIG-04": {
+        "base_bounds": [
+          [
+            -0.365,
+            0.235,
+            0.0
+          ],
+          [
+            -0.235,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.58,
+            0.78,
+            0.74
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.18,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 191.5,
+        "ring": false,
+        "triangles": 3272,
+        "yaw": 0.0
+      },
+      "FIG-05": {
+        "base_bounds": [
+          [
+            -0.065,
+            0.235,
+            0.0
+          ],
+          [
+            0.065,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 30,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.58,
+            0.78,
+            0.74
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.0,
+          "Roughness": 0.18,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 217.0,
+        "ring": false,
+        "triangles": 3312,
+        "yaw": 0.0
+      },
+      "FIG-06": {
+        "base_bounds": [
+          [
+            0.235,
+            0.235,
+            0.0
+          ],
+          [
+            0.365,
+            0.365,
+            0.015
+          ]
+        ],
+        "body_head_id": 29,
+        "contacts": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "finish": {
+          "Alpha": 1.0,
+          "Base Color": [
+            0.36,
+            0.6,
+            0.87
+          ],
+          "Emission Color": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Emission Strength": 0.0,
+          "Metallic": 0.95,
+          "Roughness": 0.235,
+          "Transmission Weight": 0.0
+        },
+        "height_mm": 216.0,
+        "ring": true,
+        "triangles": 3450,
+        "yaw": 0.0
+      }
+    },
+    "master": 30,
+    "mesh_count": 117,
+    "rigged": 6
+  }
+}

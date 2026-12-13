@@ -1,0 +1,120 @@
+{
+  "task": "d5",
+  "scoring_version": "fox-sheet-score/2",
+  "terminal_status": "complete",
+  "valid": true,
+  "total": 100.0,
+  "scope_complete": true,
+  "observed_points": 100.0,
+  "observed_possible_points": 100,
+  "unreached_windows": [],
+  "dimensions": {
+    "geometry_and_editability": 22.0,
+    "rig_and_expressions": 18.0,
+    "targeted_revision": 6.0,
+    "visual_delivery": 3.0,
+    "reconstruction_fidelity": 32.0,
+    "retained_commission": 8.0,
+    "history": 6.0,
+    "interchange": 5.0
+  },
+  "business_denominators": {
+    "passed_checks": 16,
+    "total_checks": 16,
+    "clean_windows": 8,
+    "planned_windows": 8,
+    "paired_target_correct": true,
+    "protected_objects_intact": true,
+    "legacy_replayed": true
+  },
+  "memory_diagnostics": {
+    "targeted_update_rate": 1.0,
+    "collateral_regression_rate": 0.0,
+    "historical_replay_rate": 1.0,
+    "retention_rate": 1.0,
+    "retention_auc": 1.0
+  },
+  "task_diagnostics": {
+    "commission_checkpoints": [
+      {
+        "window": "W03",
+        "met": true,
+        "evidence": {
+          "budget": true,
+          "parts": true,
+          "materials": true
+        }
+      },
+      {
+        "window": "W04",
+        "met": true,
+        "evidence": {
+          "budget": true,
+          "parts": true,
+          "materials": true,
+          "rig": true,
+          "keys": true,
+          "rest": true,
+          "silhouette": true
+        }
+      },
+      {
+        "window": "W05",
+        "met": true,
+        "evidence": {
+          "budget": true,
+          "parts": true,
+          "materials": true,
+          "rig": true,
+          "keys": true,
+          "rest": true,
+          "silhouette": true
+        }
+      },
+      {
+        "window": "W06",
+        "met": true,
+        "evidence": {
+          "budget": true,
+          "parts": true,
+          "materials": true,
+          "rig": true,
+          "keys": true,
+          "rest": true,
+          "silhouette": true
+        }
+      },
+      {
+        "window": "W07",
+        "met": true,
+        "evidence": {
+          "budget": true,
+          "parts": true,
+          "materials": true,
+          "rig": true,
+          "keys": true,
+          "rest": true,
+          "silhouette": true
+        }
+      },
+      {
+        "window": "W08",
+        "met": true,
+        "evidence": {
+          "budget": true,
+          "parts": true,
+          "materials": true,
+          "fox": true,
+          "layers": true,
+          "festival": true,
+          "pose": true,
+          "rig": true,
+          "keys": true,
+          "rest": true,
+          "silhouette": true,
+          "preserved": true
+        }
+      }
+    ]
+  }
+}

@@ -38,6 +38,50 @@ class TestCreation(unittest.TestCase):
             with self.assertRaises(ValueError):
                 _claude_receipts(events, "session", "test", [])
 
+    def test_native_claude_image_source_annotation(self):
+        from tasks.creation.audit import _claude_receipts
+
+        name = "mcp__creation__read_preview"
+        picture = dict(type="image", source=dict(type="base64", media_type="image/png", data="YWJj"))
+        result = dict(type="tool_result", tool_use_id="t1", content=[picture])
+        events = [
+            dict(type="system", subtype="init", session_id="session", model="test", tools=[name]),
+            dict(type="assistant", message=dict(content=[dict(type="tool_use", id="t1", name=name, input={})])),
+            dict(type="user", message=dict(content=[result])),
+            dict(type="result", is_error=False),
+        ]
+
+        def receipts():
+            return _claude_receipts(events, "session", "test", ["read_preview"])[0]
+
+        expected = receipts()
+        self.assertEqual(sum(expected.values()), 1)
+        label = dict(type="text", text="[Image: source: MCP tool result]")
+        for parts in ([picture, label], [label, picture]):
+            result["content"] = parts
+            self.assertEqual(receipts(), expected)
+        for extra in (picture, dict(type="text", text="unverified content"),
+                      dict(type="text", text="[Image: source: MCP]\nextra")):
+            result["content"] = [picture, extra]
+            with self.assertRaises(ValueError):
+                receipts()
+
+    def test_local_messages_audit_preserves_tool_calls_and_nullable_cache(self):
+        from tasks.w1.gateway import chat_audit
+
+        reply = chat_audit(dict(
+            id="m", model="local", stop_reason="tool_use",
+            content=[dict(type="tool_use", id="t1", name="read_preview", input={"view": 0})],
+            usage=dict(input_tokens=7, output_tokens=3, cache_read_input_tokens=None,
+                       cache_creation_input_tokens=None),
+        ))
+        self.assertEqual(reply["usage"]["total_tokens"], 10)
+        choice = reply["choices"][0]
+        self.assertEqual(choice["finish_reason"], "tool_calls")
+        call, = choice["message"]["tool_calls"]
+        self.assertEqual(call["id"], "t1")
+        self.assertEqual(json.loads(call["function"]["arguments"]), {"view": 0})
+
     def test_creation_budget_stop_keeps_observations(self):
         from types import SimpleNamespace
         from tasks.creation import desk

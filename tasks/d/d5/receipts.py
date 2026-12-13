@@ -3,7 +3,7 @@
 from base64 import b64decode
 from io import BytesIO
 import numpy as np
-from PIL import Image
+from PIL import Image, JpegImagePlugin
 
 
 def jpeg_equivalent(source, received):
@@ -30,6 +30,15 @@ def jpeg_equivalent(source, received):
         # the same quantization tables, checking local blocks as well as global error.
         out = BytesIO()
         rgb = first.convert("RGB")
+        # Claude Code can use 4:2:0 for large tool images. Reproduce that
+        # encoder layout and require exact decoded pixels on this path.
+        if JpegImagePlugin.get_sampling(second) == 2 and second.mode == "RGB":
+            rgb.save(out, format="JPEG", qtables=second.quantization, subsampling=2)
+            with Image.open(BytesIO(out.getvalue())) as replay:
+                values = np.asarray(second, dtype=np.int16)
+                if np.array_equal(values, np.asarray(replay)):
+                    return bool(np.abs(values - np.asarray(rgb)).mean() < 4)
+            out = BytesIO()
         rgb.save(out, format="JPEG", qtables=second.quantization, subsampling=0)
         with Image.open(BytesIO(out.getvalue())) as replay:
             values = np.asarray(second.convert("RGB"), dtype=np.int16)

@@ -54,7 +54,7 @@ The fixed host relay reads the appropriate provider key from the runtime environ
 
 ## Operator scoring
 
-The released scorer is `metroflow-score/1.2`. The simulator and sealed material are `metroflow-en/1.1`. The additive preview is `metroflow-tools/1.2`. Replay reproduces every original tool reply. The public archives contain both recorded and reviewed grades.
+The released scorer is `metroflow-score/1.2`. The simulator and sealed material are `metroflow-en/1.1`. New journals record `metroflow-tools/1.3` in the first hashed row. An access preview now considers the train position, empty staging move and open track on each assigned pattern. A disconnected section without a train cannot contribute passenger connections. This is a connectivity check and makes no promise about dwell time or capacity. The simulation, scoring and historical journals are unchanged. Journals without the opening version marker retain the 1.2 preview. Regenerate the host admission before starting new trials. Replay reproduces every original tool reply. The public archives contain both recorded and reviewed grades.
 
 Journey delivery, the time of arrival and transfer demand use conserved cohorts. Asset credit uses measured passenger traffic. The raw fields `overload_half_person_minutes` and `outside_half_person_minutes` count half-person-minute units. Divide them by two when reporting person-minutes. A slice's arrivals can include journeys carried across its opening boundary.
 

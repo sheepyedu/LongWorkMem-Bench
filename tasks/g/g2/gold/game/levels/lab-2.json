@@ -1,0 +1,221 @@
+{
+  "id": "lab-2",
+  "grid": [
+    "...#####...",
+    "...########",
+    "#...##....#",
+    "#.##.##.###",
+    "#....##...#",
+    "#..###..###",
+    "##..##..###",
+    ".....######",
+    "#####.....#"
+  ],
+  "entities": [
+    {
+      "id": "pool-2-3",
+      "kind": "pool",
+      "isText": false,
+      "row": 2,
+      "col": 3,
+      "dir": "right"
+    },
+    {
+      "id": "banner-2-8",
+      "kind": "banner",
+      "isText": false,
+      "row": 2,
+      "col": 8,
+      "dir": "right"
+    },
+    {
+      "id": "momo-4-4",
+      "kind": "momo",
+      "isText": false,
+      "row": 4,
+      "col": 4,
+      "dir": "right"
+    },
+    {
+      "id": "gate-4-7",
+      "kind": "gate",
+      "isText": false,
+      "row": 4,
+      "col": 7,
+      "dir": "right"
+    },
+    {
+      "id": "key-4-8",
+      "kind": "key",
+      "isText": false,
+      "row": 4,
+      "col": 8,
+      "dir": "right"
+    },
+    {
+      "id": "pool-6-6",
+      "kind": "pool",
+      "isText": false,
+      "row": 6,
+      "col": 6,
+      "dir": "right"
+    },
+    {
+      "id": "word-0-0",
+      "kind": "momo",
+      "isText": true,
+      "row": 0,
+      "col": 0,
+      "dir": "right"
+    },
+    {
+      "id": "word-0-1",
+      "kind": "is",
+      "isText": true,
+      "row": 0,
+      "col": 1,
+      "dir": "right"
+    },
+    {
+      "id": "word-0-2",
+      "kind": "you",
+      "isText": true,
+      "row": 0,
+      "col": 2,
+      "dir": "right"
+    },
+    {
+      "id": "word-0-8",
+      "kind": "banner",
+      "isText": true,
+      "row": 0,
+      "col": 8,
+      "dir": "right"
+    },
+    {
+      "id": "word-0-9",
+      "kind": "is",
+      "isText": true,
+      "row": 0,
+      "col": 9,
+      "dir": "right"
+    },
+    {
+      "id": "word-0-10",
+      "kind": "win",
+      "isText": true,
+      "row": 0,
+      "col": 10,
+      "dir": "right"
+    },
+    {
+      "id": "word-1-0",
+      "kind": "pool",
+      "isText": true,
+      "row": 1,
+      "col": 0,
+      "dir": "right"
+    },
+    {
+      "id": "word-1-1",
+      "kind": "is",
+      "isText": true,
+      "row": 1,
+      "col": 1,
+      "dir": "right"
+    },
+    {
+      "id": "word-1-2",
+      "kind": "tele",
+      "isText": true,
+      "row": 1,
+      "col": 2,
+      "dir": "right"
+    },
+    {
+      "id": "word-7-0",
+      "kind": "gate",
+      "isText": true,
+      "row": 7,
+      "col": 0,
+      "dir": "right"
+    },
+    {
+      "id": "word-7-1",
+      "kind": "is",
+      "isText": true,
+      "row": 7,
+      "col": 1,
+      "dir": "right"
+    },
+    {
+      "id": "word-7-2",
+      "kind": "shut",
+      "isText": true,
+      "row": 7,
+      "col": 2,
+      "dir": "right"
+    },
+    {
+      "id": "word-7-3",
+      "kind": "and",
+      "isText": true,
+      "row": 7,
+      "col": 3,
+      "dir": "right"
+    },
+    {
+      "id": "word-7-4",
+      "kind": "stop",
+      "isText": true,
+      "row": 7,
+      "col": 4,
+      "dir": "right"
+    },
+    {
+      "id": "word-8-5",
+      "kind": "key",
+      "isText": true,
+      "row": 8,
+      "col": 5,
+      "dir": "right"
+    },
+    {
+      "id": "word-8-6",
+      "kind": "is",
+      "isText": true,
+      "row": 8,
+      "col": 6,
+      "dir": "right"
+    },
+    {
+      "id": "word-8-7",
+      "kind": "move",
+      "isText": true,
+      "row": 8,
+      "col": 7,
+      "dir": "right"
+    },
+    {
+      "id": "word-8-8",
+      "kind": "and",
+      "isText": true,
+      "row": 8,
+      "col": 8,
+      "dir": "right"
+    },
+    {
+      "id": "word-8-9",
+      "kind": "open",
+      "isText": true,
+      "row": 8,
+      "col": 9,
+      "dir": "right"
+    }
+  ],
+  "ruleset": "classic",
+  "meta": {
+    "title": "Clockwork Lock",
+    "hint": "The key moves on its own. Cross the pools and let the key open your way."
+  }
+}

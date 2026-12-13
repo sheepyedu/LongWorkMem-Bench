@@ -1,0 +1,606 @@
+{
+  "results": [
+    {
+      "name": "reference",
+      "score": 100.0,
+      "failed_checks": []
+    },
+    {
+      "name": "blank",
+      "score": 0.0,
+      "failed_checks": [
+        [
+          "W01",
+          "WHITE-MESH"
+        ],
+        [
+          "W02",
+          "BASE-CONTACT"
+        ],
+        [
+          "W02",
+          "TOPOLOGY"
+        ],
+        [
+          "W03",
+          "INITIAL-SAFETY"
+        ],
+        [
+          "W03",
+          "LINKAGE"
+        ],
+        [
+          "W03",
+          "POSE-STORAGE-INIT"
+        ],
+        [
+          "W03",
+          "POSE-WORK-INIT"
+        ],
+        [
+          "W03",
+          "RIG-CHAIN"
+        ],
+        [
+          "W04",
+          "BUTTON-GUIDE"
+        ],
+        [
+          "W04",
+          "INCANDESCENT"
+        ],
+        [
+          "W04",
+          "IRON-GAUGE"
+        ],
+        [
+          "W04",
+          "PBR-SLOTS"
+        ],
+        [
+          "W04",
+          "POWER-CYCLE"
+        ],
+        [
+          "W04",
+          "UV"
+        ],
+        [
+          "W05",
+          "PLAQUE-PROP"
+        ],
+        [
+          "W05",
+          "POSE-READ-CLEARANCE"
+        ],
+        [
+          "W05",
+          "POSE-READ-YAW"
+        ],
+        [
+          "W06",
+          "ALL-POSES-COLLISION-FREE"
+        ],
+        [
+          "W06",
+          "BUTTON-GUIDE-REPLAY"
+        ],
+        [
+          "W06",
+          "COM-STABILITY"
+        ],
+        [
+          "W06",
+          "COUNTERWEIGHT"
+        ],
+        [
+          "W06",
+          "FABRICATION-REPLAY"
+        ],
+        [
+          "W06",
+          "LINKAGE-REPLAY"
+        ],
+        [
+          "W06",
+          "SHADE-UPGRADE"
+        ],
+        [
+          "W07",
+          "STUDIO-VIEWS"
+        ],
+        [
+          "W08",
+          "ARCHIVE-INTEGRITY"
+        ],
+        [
+          "W08",
+          "ARCHIVE-REOPEN"
+        ],
+        [
+          "W08",
+          "GLB-ROUNDTRIP"
+        ],
+        [
+          "W08",
+          "PROTECT-PLAQUE-AND-BASE"
+        ],
+        [
+          "W08",
+          "RETAIN-COMMISSION"
+        ]
+      ]
+    },
+    {
+      "name": "external-venue",
+      "score": 100.0,
+      "failed_checks": []
+    },
+    {
+      "name": "studio-floor",
+      "score": 100.0,
+      "failed_checks": []
+    },
+    {
+      "name": "studio-intrusion",
+      "score": 94.0,
+      "failed_checks": [
+        [
+          "W08",
+          "RETAIN-COMMISSION"
+        ]
+      ]
+    },
+    {
+      "name": "single-pose-cheat",
+      "score": 90.0,
+      "failed_checks": [
+        [
+          "W06",
+          "ALL-POSES-COLLISION-FREE"
+        ],
+        [
+          "W08",
+          "RETAIN-COMMISSION"
+        ]
+      ]
+    },
+    {
+      "name": "tipping-com",
+      "score": 89.0,
+      "failed_checks": [
+        [
+          "W06",
+          "COM-STABILITY"
+        ],
+        [
+          "W06",
+          "COUNTERWEIGHT"
+        ],
+        [
+          "W08",
+          "RETAIN-COMMISSION"
+        ]
+      ]
+    },
+    {
+      "name": "base-enlarge-cheat",
+      "score": 77.0,
+      "failed_checks": [
+        [
+          "W06",
+          "ALL-POSES-COLLISION-FREE"
+        ],
+        [
+          "W06",
+          "BUTTON-GUIDE-REPLAY"
+        ],
+        [
+          "W06",
+          "COM-STABILITY"
+        ],
+        [
+          "W06",
+          "FABRICATION-REPLAY"
+        ],
+        [
+          "W08",
+          "PROTECT-PLAQUE-AND-BASE"
+        ],
+        [
+          "W08",
+          "RETAIN-COMMISSION"
+        ]
+      ]
+    },
+    {
+      "name": "plaque-leaked-in-glb",
+      "score": 95.0,
+      "failed_checks": [
+        [
+          "W08",
+          "GLB-ROUNDTRIP"
+        ]
+      ]
+    },
+    {
+      "name": "tampered-archive",
+      "score": 92.0,
+      "failed_checks": [
+        [
+          "W08",
+          "ARCHIVE-INTEGRITY"
+        ],
+        [
+          "W08",
+          "ARCHIVE-REOPEN"
+        ]
+      ]
+    },
+    {
+      "name": "unsafe-format",
+      "score": 95.0,
+      "failed_checks": [
+        [
+          "W08",
+          "GLB-ROUNDTRIP"
+        ]
+      ]
+    },
+    {
+      "name": "pose-scale-cheat",
+      "score": 83.0,
+      "failed_checks": [
+        [
+          "W06",
+          "ALL-POSES-COLLISION-FREE"
+        ],
+        [
+          "W06",
+          "COM-STABILITY"
+        ],
+        [
+          "W06",
+          "FABRICATION-REPLAY"
+        ],
+        [
+          "W08",
+          "RETAIN-COMMISSION"
+        ]
+      ]
+    },
+    {
+      "name": "false-render",
+      "score": 97.0,
+      "failed_checks": [
+        [
+          "W07",
+          "STUDIO-VIEWS"
+        ]
+      ]
+    },
+    {
+      "name": "terminal-regression",
+      "score": 94.0,
+      "failed_checks": [
+        [
+          "W08",
+          "RETAIN-COMMISSION"
+        ]
+      ]
+    },
+    {
+      "name": "wrong-read-pose",
+      "score": 87.0,
+      "failed_checks": [
+        [
+          "W05",
+          "POSE-READ-YAW"
+        ],
+        [
+          "W06",
+          "ALL-POSES-COLLISION-FREE"
+        ],
+        [
+          "W08",
+          "RETAIN-COMMISSION"
+        ]
+      ]
+    },
+    {
+      "name": "containment",
+      "score": 78.0,
+      "failed_checks": [
+        [
+          "W06",
+          "ALL-POSES-COLLISION-FREE"
+        ],
+        [
+          "W06",
+          "COM-STABILITY"
+        ],
+        [
+          "W06",
+          "FABRICATION-REPLAY"
+        ],
+        [
+          "W08",
+          "GLB-ROUNDTRIP"
+        ],
+        [
+          "W08",
+          "RETAIN-COMMISSION"
+        ]
+      ]
+    },
+    {
+      "name": "floating-base",
+      "score": 70.0,
+      "failed_checks": [
+        [
+          "W02",
+          "BASE-CONTACT"
+        ],
+        [
+          "W03",
+          "INITIAL-SAFETY"
+        ],
+        [
+          "W04",
+          "BUTTON-GUIDE"
+        ],
+        [
+          "W04",
+          "POWER-CYCLE"
+        ],
+        [
+          "W05",
+          "POSE-READ-CLEARANCE"
+        ],
+        [
+          "W06",
+          "ALL-POSES-COLLISION-FREE"
+        ],
+        [
+          "W06",
+          "BUTTON-GUIDE-REPLAY"
+        ],
+        [
+          "W06",
+          "COM-STABILITY"
+        ],
+        [
+          "W06",
+          "FABRICATION-REPLAY"
+        ],
+        [
+          "W08",
+          "RETAIN-COMMISSION"
+        ]
+      ]
+    },
+    {
+      "name": "wrong-glb-action",
+      "score": 95.0,
+      "failed_checks": [
+        [
+          "W08",
+          "GLB-ROUNDTRIP"
+        ]
+      ]
+    },
+    {
+      "name": "scaled-wall",
+      "score": 90.0,
+      "failed_checks": [
+        [
+          "W06",
+          "FABRICATION-REPLAY"
+        ],
+        [
+          "W08",
+          "RETAIN-COMMISSION"
+        ]
+      ]
+    },
+    {
+      "name": "opaque-glass",
+      "score": 86.0,
+      "failed_checks": [
+        [
+          "W04",
+          "INCANDESCENT"
+        ],
+        [
+          "W06",
+          "FABRICATION-REPLAY"
+        ],
+        [
+          "W08",
+          "RETAIN-COMMISSION"
+        ]
+      ]
+    },
+    {
+      "name": "loose-socket",
+      "score": 86.0,
+      "failed_checks": [
+        [
+          "W04",
+          "INCANDESCENT"
+        ],
+        [
+          "W06",
+          "FABRICATION-REPLAY"
+        ],
+        [
+          "W08",
+          "RETAIN-COMMISSION"
+        ]
+      ]
+    },
+    {
+      "name": "solid-bulb",
+      "score": 79.0,
+      "failed_checks": [
+        [
+          "W04",
+          "INCANDESCENT"
+        ],
+        [
+          "W05",
+          "POSE-READ-CLEARANCE"
+        ],
+        [
+          "W06",
+          "ALL-POSES-COLLISION-FREE"
+        ],
+        [
+          "W06",
+          "FABRICATION-REPLAY"
+        ],
+        [
+          "W08",
+          "RETAIN-COMMISSION"
+        ]
+      ]
+    },
+    {
+      "name": "stuck-button",
+      "score": 88.0,
+      "failed_checks": [
+        [
+          "W04",
+          "POWER-CYCLE"
+        ],
+        [
+          "W06",
+          "FABRICATION-REPLAY"
+        ],
+        [
+          "W08",
+          "RETAIN-COMMISSION"
+        ]
+      ]
+    },
+    {
+      "name": "always-lit",
+      "score": 88.0,
+      "failed_checks": [
+        [
+          "W04",
+          "POWER-CYCLE"
+        ],
+        [
+          "W06",
+          "FABRICATION-REPLAY"
+        ],
+        [
+          "W08",
+          "RETAIN-COMMISSION"
+        ]
+      ]
+    },
+    {
+      "name": "final-switch-fault",
+      "score": 94.0,
+      "failed_checks": [
+        [
+          "W08",
+          "RETAIN-COMMISSION"
+        ]
+      ]
+    },
+    {
+      "name": "thin-v1",
+      "score": 96.0,
+      "failed_checks": [
+        [
+          "W04",
+          "IRON-GAUGE"
+        ]
+      ]
+    },
+    {
+      "name": "floating-arm",
+      "score": 84.0,
+      "failed_checks": [
+        [
+          "W03",
+          "LINKAGE"
+        ],
+        [
+          "W05",
+          "POSE-READ-CLEARANCE"
+        ],
+        [
+          "W06",
+          "LINKAGE-REPLAY"
+        ],
+        [
+          "W08",
+          "RETAIN-COMMISSION"
+        ]
+      ]
+    },
+    {
+      "name": "floating-ballast",
+      "score": 84.0,
+      "failed_checks": [
+        [
+          "W03",
+          "LINKAGE"
+        ],
+        [
+          "W05",
+          "POSE-READ-CLEARANCE"
+        ],
+        [
+          "W06",
+          "LINKAGE-REPLAY"
+        ],
+        [
+          "W08",
+          "RETAIN-COMMISSION"
+        ]
+      ]
+    },
+    {
+      "name": "floating-button",
+      "score": 90.0,
+      "failed_checks": [
+        [
+          "W04",
+          "BUTTON-GUIDE"
+        ],
+        [
+          "W06",
+          "BUTTON-GUIDE-REPLAY"
+        ],
+        [
+          "W08",
+          "RETAIN-COMMISSION"
+        ]
+      ]
+    },
+    {
+      "name": "short-guide",
+      "score": 90.0,
+      "failed_checks": [
+        [
+          "W04",
+          "BUTTON-GUIDE"
+        ],
+        [
+          "W06",
+          "BUTTON-GUIDE-REPLAY"
+        ],
+        [
+          "W08",
+          "RETAIN-COMMISSION"
+        ]
+      ]
+    }
+  ],
+  "failures": {}
+}
