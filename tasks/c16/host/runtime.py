@@ -280,7 +280,10 @@ class Runtime:
             proc=subprocess.run(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                                 timeout=budget+20,text=True)
         except subprocess.TimeoutExpired:
-            subprocess.run([self.docker,"rm","-f",name],check=False,capture_output=True,timeout=15)
+            try:
+                subprocess.run([self.docker,"rm","-f",name],check=False,capture_output=True,timeout=15)
+            except subprocess.TimeoutExpired:
+                return Result("infrastructure",70,"Docker cleanup timed out after the container deadline")
             return Result("resource_limit",124,"container deadline reached",wall=budget)
         errors=proc.stderr[-4500:]
         if proc.returncode in (124,137) and not proc.stdout.strip():

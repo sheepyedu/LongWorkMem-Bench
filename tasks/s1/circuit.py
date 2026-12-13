@@ -17,7 +17,7 @@ from tasks.protocol import PUBLIC_SEED, PUBLIC_VARIANT, PROTOCOL
 from . import english
 from .engine import exchange, open_engine
 from tasks.w1.claude import run_claude
-from tasks.w1.gateway import LOCAL_QWEN, Gateway, MODEL, URL
+from tasks.w1.gateway import LOCAL_QWEN, QWEN4, QWEN_DIRECT_MODELS, Gateway, MODEL, URL
 from .relay import Season, WEIGHTS, decode, grade, submit, unique_fields
 
 def write(path, value):
@@ -343,7 +343,7 @@ def audit(run):
                 direct = (
                     req.get("thinking") == {"type": "disabled"}
                     if req["model"] == MODEL
-                    else req["model"] in ("qwen3.8-flash", LOCAL_QWEN)
+                    else req["model"] in QWEN_DIRECT_MODELS
                     and req.get("enable_thinking") is False
                     and req.get("chat_template_kwargs", {}).get("enable_thinking")
                     is False
@@ -425,7 +425,7 @@ def run_one(
     else:
         gpt = model == "gpt-6.1-sol"
         prefix = "OPENAI" if gpt else "DEEPSEEK"
-        name = model if gpt or model == LOCAL_QWEN else "qwen3.8-flash"
+        name = model if gpt or model in QWEN_DIRECT_MODELS else "qwen3.8-flash"
         key = os.environ[f"{prefix}_API_KEY"]
         url = os.environ[f"{prefix}_BASE_URL"].rstrip("/") + "/chat/completions"
     session = str(uuid.uuid4())
@@ -539,7 +539,7 @@ def main():
     parser.add_argument(
         "--models",
         nargs="+",
-        choices=["deepseek", "qwen", "gpt-6.1-sol"],
+        choices=["deepseek", "qwen", QWEN4, "gpt-6.1-sol"],
         default=["deepseek"],
     )
     parser.add_argument("--desks", type=int, default=10)

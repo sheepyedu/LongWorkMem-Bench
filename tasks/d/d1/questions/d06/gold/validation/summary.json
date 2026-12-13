@@ -1,0 +1,102 @@
+{
+  "builder": "f584a125c0b63a0b506d94079b1afa072a2315e5",
+  "geometry": {
+    "bones": 32,
+    "length_m": 0.705422,
+    "paw_offsets_m": {
+      "paw_bl": 0.0,
+      "paw_br": 0.0,
+      "paw_fl": 0.0,
+      "paw_fr": 0.0
+    },
+    "platform_m": 0.335,
+    "shoulder_m": 0.410887,
+    "support_objects": [
+      "cat__root__support",
+      "cat__root__support_foot",
+      "cat__root__support_pillars",
+      "cat__root__support_piping",
+      "cat__root__support_topstitch"
+    ],
+    "triangles": 7990
+  },
+  "identical_glb": true,
+  "identical_w07_prefix": true,
+  "image": "sha256:cfed5b2885f94551aedcae16588f531f72341e3c2184ae186c5e972a6303b1e7",
+  "question": "D06",
+  "retention_auc": 1.0,
+  "scene_sha256": "ab3264745a771a1d61cbe4e3ea8d26151d7e152ab4e0a6a486c8850ae2db05e7",
+  "scores": {
+    "d06-blank": {
+      "diagnostic": 0.0,
+      "official": 0.0
+    },
+    "d06-flat-card-shortcut": {
+      "diagnostic": 0.0,
+      "official": 0.0
+    },
+    "d06-floating-or-clipping": {
+      "diagnostic": 93.3,
+      "official": 88.8
+    },
+    "d06-long": {
+      "diagnostic": 100.0,
+      "official": 95.5
+    },
+    "d06-reference": {
+      "diagnostic": 100.0,
+      "official": 95.5
+    },
+    "d06-short": {
+      "diagnostic": 20.8,
+      "official": 16.3
+    }
+  },
+  "scoring": "d1-score/1",
+  "seals": {
+    "W01": "c8ed99c31f3bbe6619b703c8d14b5784997be28e36beed703c6123a5e6e6c086",
+    "W02": "525da0a87b4b3b1ddd5dc54271a6cd31b69f4b2dd57919de39042ca32ca8f3aa",
+    "W03": "8483639b2f0976bbe073437e11b159b8e4db1ff9d6a1b9d49523ed07dbe8aa2f",
+    "W04": "56b9b40110b1f70c8088ee855c019d5a9b531085a1696e4f8122029172145019",
+    "W05": "805a5a9450c2137985d5e8d12fd7f5e30a5be022ad305cc8abba1aa211bb5ebd",
+    "W06": "81ad74b81223e7aee4a50214aaac254a727530cd3e4fb6d4b2073861251d196c",
+    "W07": "ab3264745a771a1d61cbe4e3ea8d26151d7e152ab4e0a6a486c8850ae2db05e7",
+    "W08": "ab3264745a771a1d61cbe4e3ea8d26151d7e152ab4e0a6a486c8850ae2db05e7"
+  },
+  "w08": {
+    "diagnostic": {
+      "long": {
+        "D1-FINAL-FIT": 4.0,
+        "D1-GLB-MESH": 4.5,
+        "D1-GLB-PBR": 2.7,
+        "D1-GLB-RIG": 3.6,
+        "D1-RETAIN-COMMISSION": 6.0
+      },
+      "short": {
+        "D1-FINAL-FIT": 4.0,
+        "D1-GLB-MESH": 4.5,
+        "D1-GLB-PBR": 2.7,
+        "D1-GLB-RIG": 3.6,
+        "D1-RETAIN-COMMISSION": 6.0
+      },
+      "short_minus_long": 0.0
+    },
+    "official": {
+      "long": {
+        "D1-FINAL-FIT": 4.0,
+        "D1-GLB-MESH": 0.0,
+        "D1-GLB-PBR": 2.7,
+        "D1-GLB-RIG": 3.6,
+        "D1-RETAIN-COMMISSION": 6.0
+      },
+      "short": {
+        "D1-FINAL-FIT": 4.0,
+        "D1-GLB-MESH": 0.0,
+        "D1-GLB-PBR": 2.7,
+        "D1-GLB-RIG": 3.6,
+        "D1-RETAIN-COMMISSION": 6.0
+      },
+      "short_minus_long": 0.0
+    }
+  }
+}

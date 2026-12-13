@@ -2,6 +2,8 @@
 
 D12 is a single English ten-window commission for five standard collectibles and one hidden chase. The current release uses `blindbox-family-en/2` and `blindbox-family-score/3`. The [participant brief](../d1/questions/d12/) describes the names and catalog. All scoring, reference code and receipts remain outside the participant mounts.
 
+The [Petit Four gold standard](gold/) includes the editable six-cat lineup, a separate shop display, the signed opening edition, six standalone GLBs, Cycles renders and replay evidence. Keep the gold files outside participant mounts.
+
 ## Reproduce
 
 Use Python 3.11 with Pillow, an AMD64 Docker daemon and the preloaded SHA-256-verified [D1 image](../d1/README.md). The extension has no downloads. On managed PAI, use the existing scripts/variance_docker.py wrapper as docker with LWM_DOCKER_CLI pointing at the original executable. Put all scratch files in a private D12 TMPDIR. Run from the repository root.

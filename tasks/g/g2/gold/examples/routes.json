@@ -1,0 +1,187 @@
+[
+  {
+    "id": "lesson-1",
+    "title": "First Light",
+    "actions": [
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "up",
+      "right"
+    ],
+    "depth": 7,
+    "finalHash": "f8b9e1d88d3101f16ace69a326875f20694ac46ce30dd1579328db9b368552d0"
+  },
+  {
+    "id": "lesson-2",
+    "title": "Loose Letters",
+    "actions": [
+      "right",
+      "right",
+      "right",
+      "right",
+      "down",
+      "right"
+    ],
+    "depth": 6,
+    "finalHash": "e4930d2ebd1414e96de0b6c4b61e2acafd0038ffae809e31dbf27049106f5e03"
+  },
+  {
+    "id": "lesson-3",
+    "title": "Turn the Key",
+    "actions": [
+      "up",
+      "up",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "right",
+      "up",
+      "up"
+    ],
+    "depth": 10,
+    "finalHash": "06d9196f6f6c48787b368b98f3df880b08480db73655906a5f849c994cd0a6ed"
+  },
+  {
+    "id": "lab-1",
+    "title": "The Deep Well",
+    "actions": [
+      "up",
+      "up",
+      "right",
+      "right",
+      "right",
+      "right"
+    ],
+    "depth": 6,
+    "finalHash": "475dca05a15c7318ee32acf5d5fa7299541db3e70227a3c06106d684d7b22a9c"
+  },
+  {
+    "id": "lab-2",
+    "title": "Clockwork Lock",
+    "actions": [
+      "left",
+      "left",
+      "left",
+      "up",
+      "up",
+      "right",
+      "right",
+      "right",
+      "up",
+      "up",
+      "up",
+      "up",
+      "right"
+    ],
+    "depth": 13,
+    "finalHash": "d7bfeff00c413fd2768ec3e92f255000d08729d0a9ec9a90ed2ecee678448f97"
+  },
+  {
+    "id": "season_1",
+    "title": "Ember Foundry",
+    "actions": [
+      "right",
+      "down",
+      "down",
+      "right",
+      "right",
+      "right",
+      "down",
+      "right",
+      "up",
+      "up",
+      "up",
+      "right",
+      "right",
+      "right",
+      "right",
+      "up",
+      "down",
+      "left",
+      "down",
+      "down",
+      "down",
+      "down"
+    ],
+    "depth": 22,
+    "finalHash": "0ff7e1cb50cb349de294b7c7984bccd32010aeb6601009147ec4dba4e4705a87",
+    "essential": [
+      [
+        "hot",
+        "melt",
+        "open",
+        "shut"
+      ],
+      [
+        "has"
+      ],
+      [
+        "on"
+      ]
+    ],
+    "branches": 432,
+    "ablation": {
+      "hot": "exhausted",
+      "melt": "exhausted",
+      "open": "exhausted",
+      "shut": "exhausted",
+      "has": "exhausted",
+      "on": "exhausted"
+    }
+  },
+  {
+    "id": "season_2",
+    "title": "The Sky Ferry",
+    "actions": [
+      "down",
+      "down",
+      "right",
+      "down",
+      "right",
+      "up",
+      "up",
+      "up",
+      "right",
+      "up",
+      "up",
+      "up",
+      "up",
+      "right",
+      "up",
+      "right",
+      "right",
+      "right",
+      "down",
+      "down",
+      "down",
+      "down"
+    ],
+    "depth": 22,
+    "finalHash": "55e9692b948e42aba6110a7e8b56a5a169c18162488fd8142212b60a7971505c",
+    "essential": [
+      [
+        "float"
+      ],
+      [
+        "tele"
+      ],
+      [
+        "on",
+        "not"
+      ]
+    ],
+    "branches": 252,
+    "ablation": {
+      "float": "exhausted",
+      "defeat": "solved",
+      "tele": "exhausted",
+      "on": "exhausted",
+      "not": "exhausted"
+    }
+  }
+]
