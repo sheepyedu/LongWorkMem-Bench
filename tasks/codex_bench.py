@@ -1,6 +1,7 @@
 """Run a fixed public LongWorkMem task using native Codex threads and Docker."""
 
 import argparse
+from contextlib import nullcontext
 import json
 from pathlib import Path
 import subprocess
@@ -13,6 +14,7 @@ from .c1 import pilot, sandbox, settlement_grade
 from .c1.runstate import freeze as freeze_desk
 from .s1.english import retry_message
 from .s1.circuit import Circuit, read_command
+from .s1.engine import exchange, open_engine
 from .w1 import advanced, office
 from .w1.pilot import CONTEXT, docker_image, isolation_check
 from .w1.runstate import freeze, prepare
@@ -20,8 +22,7 @@ from .w1.runstate import freeze, prepare
 
 def specs_for(task):
     if task == "s1":
-        from .s1v2.tools import SPECS
-        return SPECS
+        return []
     prefix, tools = (
         ("office", office.TOOLS) if task == "w1" else ("workshop", [sandbox.TOOL])
     )
@@ -33,9 +34,7 @@ def verify_threads(run, meta, task, shifts):
         json.loads(line)
         for line in (run / "trace/threads.jsonl").read_text().splitlines()
     ]
-    # Only archived two-session S1 runs use this verifier. Current S1
-    # sessions and their tool journals are checked by s1v2.eval_runner.
-    allowed = [] if task == "s1" else [s["name"] for s in specs_for(task)]
+    allowed = [s["name"] for s in specs_for(task)]
     if len(threads) != len(shifts) or len({x["thread"] for x in threads}) != len(
         shifts
     ):
@@ -50,18 +49,9 @@ def verify_threads(run, meta, task, shifts):
     return dict(zip(shifts, (x["thread"] for x in threads))), allowed
 
 
-def replay(run, *, selected_task=None):
+def replay(run):
     meta = json.loads((run / "manifest.json").read_text())
-    current_s1 = meta.get("task") == "s1v2"
-    if current_s1 and "task_id" in meta:
-        raise ValueError("Conflicting S1 manifest identifiers")
-    task = "s1" if current_s1 else meta.get("task_id")
-    if task not in ("s1", "c1", "w1") or selected_task not in (None, task):
-        raise ValueError("Selected task differs from run manifest")
-    if current_s1:
-        from .s1v2.eval_runner import replay as replay_s1
-        return replay_s1(run)
-
+    task = meta["task_id"]
     expected = dict(
         harness="codex-app-server",
         seed=PUBLIC_SEED,
@@ -155,15 +145,7 @@ def replay(run, *, selected_task=None):
     return result
 
 
-def run_task(task, run, model=None, effort=None):
-    if task == "s1":
-        from .s1v2.eval_runner import run_task as run_s1
-        options = {"model": model, "effort": effort}
-        return run_s1(run, **{k: v for k, v in options.items() if v is not None})
-    if task not in ("w1", "c1"):
-        raise ValueError(f"Unknown task: {task}")
-    model = MODEL if model is None else model
-    effort = "low" if effort is None else effort
+def run_task(task, run, model, effort):
     seed, v = PUBLIC_SEED, PUBLIC_VARIANT
     if task == "w1":
         work = prepare(run)
@@ -171,8 +153,9 @@ def run_task(task, run, model=None, effort=None):
         run.mkdir(parents=True, mode=0o700, exist_ok=False)
         (run / "trace").mkdir()
         work = run / "work"
-        for name in ("input", *sandbox.WRITABLE):
-            (work / name).mkdir(parents=True)
+        if task == "c1":
+            for name in ("input", *sandbox.WRITABLE):
+                (work / name).mkdir(parents=True)
 
     def save(obj):
         pilot.write_json(run / "manifest.json", obj)
@@ -200,6 +183,7 @@ def run_task(task, run, model=None, effort=None):
     )
     save(meta)
     try:
+        engine_context = nullcontext((None, None))
         if task == "w1":
             meta.update(
                 task="W1-advanced",
@@ -212,7 +196,7 @@ def run_task(task, run, model=None, effort=None):
                 CONTEXT + " You may use soffice --headless to recalculate a copy of the workbook."
             )
             turns, shifts = 9, (1,)
-        else:
+        elif task == "c1":
             meta.update(
                 mode="settlement",
                 level=3,
@@ -224,7 +208,22 @@ def run_task(task, run, model=None, effort=None):
             )
             context = pilot.CONTEXT
             turns, shifts = 7, (1, 5, 7)
-        with Client(run, model, effort) as client:
+        else:
+            engine_context = open_engine(seed, v, 10, 2, 2)
+            meta.update(
+                level=2,
+                desks=10,
+                qualifiers=2,
+                score_version=3,
+                parser_version=4,
+                history="handover",
+            )
+            context = Circuit(seed, v, 10, 2, 2, version=3, language="en").rules
+            turns, shifts = 80, (1, 41)
+        with engine_context as (engine, image), Client(run, model, effort) as client:
+            if image:
+                meta["engine_image"] = image
+            memo = ""
             for t in range(1, turns + 1):
                 if t in shifts:
                     client.start(context, specs_for(task), language="en")
@@ -232,8 +231,10 @@ def run_task(task, run, model=None, effort=None):
                 if task == "w1":
                     prompt = advanced.release_english(work, t, v, 8, seed, erp_window=False)
                     entry["public_digest"] = advanced.public_digest(work, prompt)
-                else:
+                elif task == "c1":
                     prompt = pilot.release_turn(work, t, v, seed, 3, None, True)
+                else:
+                    prompt = exchange(engine, "prompt", t, "handover", memo)
                 (run / "trace" / f"prompt-{t}.txt").write_text(prompt)
 
                 def tool(name, args):
@@ -251,11 +252,30 @@ def run_task(task, run, model=None, effort=None):
                         )
                     }
 
-                _, usage = client.turn(t, prompt, tool)
+                answer, usage = client.turn(t, prompt, tool if task != "s1" else None)
                 if task == "w1":
                     freeze(run, t)
-                else:
+                elif task == "c1":
                     entry["omissions"] = freeze_desk(work, run / "snapshots" / str(t))
+                else:
+                    try:
+                        receipt = exchange(
+                            engine, "submit", t, read_command(answer, 4), "handover"
+                        )
+                    except ValueError as exc:
+                        idx = t + turns
+                        entry["attempts"].append(idx)
+                        answer, usage = client.turn(
+                            idx, retry_message(exc,"en")
+                        )
+                        try:
+                            receipt = exchange(
+                                engine, "submit", t, read_command(answer, 4), "handover"
+                            )
+                        except ValueError:
+                            receipt = exchange(engine, "empty", t, "handover")
+                    pilot.write_json(run / f"receipt-{t}.json", receipt)
+                    memo = receipt.get("memo", memo)
                 entry["session_usage_total"] = usage
                 meta["turns"].append(entry)
                 save(meta)
@@ -271,21 +291,21 @@ def run_task(task, run, model=None, effort=None):
     return grade
 
 
-def main(argv=None):
+if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("task", choices=["w1", "c1", "s1"],
-                   help="s1 runs S1v2 3.4 (formal calibration pending). Replay also accepts archived S1.")
+    p.add_argument("task", choices=["w1", "c1", "s1"])
     p.add_argument("run", type=Path)
-    p.add_argument("--model")
-    p.add_argument("--effort", choices=["low", "medium", "high"])
+    p.add_argument("--model", default=MODEL)
+    p.add_argument("--effort", choices=["low", "medium", "high"], default="low")
     p.add_argument("--replay", action="store_true")
-    args = p.parse_args(argv)
+    args = p.parse_args()
     if args.replay:
-        grade = replay(args.run.resolve(), selected_task=args.task)
+        if (
+            json.loads((args.run / "manifest.json").read_text()).get("task_id")
+            != args.task
+        ):
+            p.error("Selected task differs from run manifest")
+        grade = replay(args.run.resolve())
     else:
         grade = run_task(args.task, args.run.resolve(), args.model, args.effort)
     print(json.dumps(grade, ensure_ascii=False))
-
-
-if __name__ == "__main__":
-    main()

@@ -34,8 +34,7 @@
 | [C15](c15/) | ThermalTwin · Three six-release native trials. Final scores are 78.88 for continuous Terra, 85.27 for continuous DeepSeek Flash and 81.99 for reset Terra. [Scores, native trajectories and provider exchanges](c15/README.md) |
 | [C16](c16/) | AeroCore-3D 1.2. Six releases in one session per harness, archived native Codex and Claude Code trajectories, and clean CPU regrades of 35.60 and 45.36. |
 | [C17](c17/) | FaultForge 1.4. Latest case, two original six-release native trajectories, and independent clean-room regrades of both sealed submissions. |
-| [S1 (legacy, 80 windows)](s1/) | DeepSeek 4.1 Flash · 59.712/100 |
-| [S1v2 (default, calibration pending)](s1v2/) | Closed-loop six-district league desk (`s1v2-closedloop-en/3.4`, 48 continuous windows, 4 pull tools, 312 zero-truth-audited messages, native context `compact_at=None`, `note_budget=free`). Codex / GPT-6.1 Terra medium (`n=2` on `3.4` Cycle 1): **88.067 ± 1.992** (`86.658730` and `89.476190`, `0` compactions, `0` forfeits; dual post-cycle audit `6.5/10` and `5.0/10`, mean `5.75/10`). Archived `3.3/3.3.1` (**63.626 ± 19.954** / `3.3.1` regrades `77.734921` and `44.430159`), `3.2` (`squeeze` **44.165 ± 12.877**), `2.0` (**96.622**) and `1.0` also indexed. |
+| [S1](s1/) | DeepSeek 4.1 Flash · 59.712/100 |
 | [S2](s2/) | Fab Yield Lab. Two original 80-window native trials, audited trajectories and independent edition 2 replays. |
 | [S3](s3/) | Iron Bastion 3. Both native trajectories, reviewed replays and 120 independently verified controls in a reactive logistics defense. |
 | [S4](s4/) | DeepSeek 4.1 Flash · 66/100 and GPT-6.1-terra · 76.5/100 |

@@ -17,16 +17,13 @@ MODEL = "gpt-6.1-sol"
 
 
 class Client:
-    def __init__(self, run, model=MODEL, effort="low", *, provider_url=None, single_agent=False, compact_at=None, allow_empty_resource_listing=False, mcp_command=None,
-                 extra_disabled_features=(), strict_direct_tools=False):
+    def __init__(self, run, model=MODEL, effort="low", *, provider_url=None, single_agent=False, compact_at=None, allow_empty_resource_listing=False, mcp_command=None):
         self.mcp_command = mcp_command
         self.run = run
         self.model = model
         self.effort = effort
         self.allow_empty_resource_listing = allow_empty_resource_listing
         self.single_agent = single_agent
-        self.extra_disabled_features = tuple(extra_disabled_features)
-        self.strict_direct_tools = strict_direct_tools
         self.provider_url = provider_url
         self.request_journal_url = None
         if compact_at is not None and (type(compact_at) is not int or compact_at <= 0):
@@ -86,37 +83,6 @@ class Client:
                     "\ntool_timeout_sec = 240\ndefault_tools_approval_mode = \"approve\"\nrequired = true\n[mcp_servers.creation.env]\n"+
                     "PYTHONPATH = "+json.dumps(repo)+"\nPATH = "+json.dumps(env["PATH"])+
                     "\nTMPDIR = "+json.dumps(str(root))+"\n")
-
-            if self.strict_direct_tools:
-                cache_path = source / "models_cache.json"
-                cards = json.loads(cache_path.read_text()).get("models", []) if cache_path.is_file() else []
-                card = next((c for c in cards if c.get("slug") == self.model), None)
-                if card is None:
-                    # Standalone fallback: no other task's instructions or catalog.
-                    card = dict(slug=self.model, display_name=self.model, description="",
-                        default_reasoning_level="medium", supported_reasoning_levels=[],
-                        shell_type="shell_command", visibility="list", supported_in_api=True,
-                        priority=0, base_instructions=None,
-                        model_messages=dict(instructions_template=""),
-                        support_verbosity=False, truncation_policy=dict(mode="tokens", limit=10000),
-                        input_modalities=["text"])
-                # Model capabilities can override disabled CLI features. Keep
-                # native helpers out and expose tools in standard Responses JSON.
-                card = {**card, "tool_mode": "direct", "node_repl_disabled": True,
-                        "supports_search_tool": False, "use_responses_lite": False,
-                        "apply_patch_tool_type": None, "experimental_supported_tools": [],
-                        "multi_agent_version": None}
-                catalog_path = home / "direct_model_catalog.json"
-                catalog_path.write_text(json.dumps({"models": [card]}))
-                argv.extend(["-c", f"model_catalog_json={json.dumps(str(catalog_path))}"])
-                argv.extend(["-c", "tools.experimental_request_user_input.enabled=false"])
-            if self.extra_disabled_features:
-                listing = subprocess.check_output([argv[0], "features", "list"], env=env, text=True)
-                known = {line.split()[0] for line in listing.splitlines()
-                         if len(line.split()) >= 3 and line.split()[1] != "removed"}
-                for feature in self.extra_disabled_features:
-                    if feature in known:
-                        argv.extend(["--disable", feature])
             if self.compact_at is not None:
                 argv.extend(["-c", f"model_auto_compact_token_limit={self.compact_at}"])
             if self.single_agent:
@@ -367,10 +333,6 @@ class Client:
                     continue
                 if method == "item/tool/call":
                     name = p["tool"]
-                    if self.strict_direct_tools and (str(p.get("callId", "")).startswith("exec-") or name not in self.specs):
-                        record("send", dict(id=msg["id"], result=dict(success=False,
-                            contentItems=[dict(type="inputText", text="Direct tool calls only")])))
-                        continue
                     if tool is None or name not in self.specs:
                         raise RuntimeError("Unexpected tool " + name)
                     try:

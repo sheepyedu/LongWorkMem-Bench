@@ -118,7 +118,7 @@ def run(args):
                 fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
             if any(
                 b.read(statefile(root, j), {}).get("status") == "running"
-                for j in b.jobs(b.HISTORICAL_TASKS)
+                for j in b.jobs()
             ):
                 raise RuntimeError("Existing sessions need an explicit handoff")
         gate.mkdir(mode=0o700, exist_ok=False)
@@ -139,7 +139,7 @@ def run(args):
                 old = children(pid)
                 current = {
                     j
-                    for j in b.jobs(b.HISTORICAL_TASKS)
+                    for j in b.jobs()
                     if b.read(statefile(root, j), {}).get("status") == "running"
                 }
                 if set(old) != current or len(old) > LIMIT:
@@ -191,10 +191,9 @@ def run(args):
             path.parent.mkdir(exist_ok=True)
             if not path.exists():
                 b.save(path, {"status": "queued"})
+        pending = [j for j in jobs if b.read(statefile(root, j))["status"] == "queued"]
         # Round robin across tasks; break ties with the first unstarted repeat.
-        # The C7 extension has its own admission checks in queue_extension.
-        order = ["s7", "w6", "w5", "w2", "s6", "w4", "c1", "w1", "c3", "s4", "c2", "s5"]
-        pending = [j for j in jobs if j[0] in order and b.read(statefile(root, j))["status"] == "queued"]
+        order = ["s7", "w6", "w5", "w2", "s6", "w4", "c1", "w1", "c3", "s4", "c2", "s1", "s5"]
         publication = batch / "extended-status.json"
         previous_locks = not pid
         while True:

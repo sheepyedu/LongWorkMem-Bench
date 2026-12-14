@@ -93,12 +93,6 @@ class WindowIncident(unittest.TestCase):
                 return dict(total=0, complete=True, completed=38)
             with patch.object(gate, "incident", return_value=failures), patch.object(gate, "replay", grade):
                 self.assertTrue(gate.accept(data, root)["accepted"])
-                # Equal totals cannot substitute a 3.4 grade for an archived S1 result.
-                old = root / "recovery/s1/01/grade.json"
-                grade = batch.read(old)
-                batch.save(old, dict(grade, scoring="s1v2-closedloop-score/3.4"))
-                self.assertFalse(gate.accept(data, root)["accepted"])
-                batch.save(old, grade)
                 (root/"w1/01.log").write_text("different")
                 self.assertFalse(gate.accept(data, root)["accepted"])
                 batch.save(root/"recovery/w1/01/grade.json", dict(total=91))
