@@ -163,16 +163,67 @@ def sequence(root):
 
 
 def interventions(root):
+    index = load()
+    history = {}
+    visits = {}
+    processed = set()
     rows = []
     for w in WINDOWS:
         stage = root / w
         main = read_json(stage / "main.json")
         frozen = read_json(stage / "sealed.json")
-        for row in frozen["rows"]:
+        tree, _ = build(index, history)
+        docs = {k: n for k, n in tree["nodes"].items() if "doc_id" in n}
+        for meta in main["audit"]:
+            payload = request(stage / "B", meta)
+            present = observe(
+                payload,
+                docs,
+                w + "." + meta["id"],
+                w,
+                visits,
+                processed,
+                final=meta == main["audit"][-1],
+            )
+        history = frozen["history"]
+        for original in frozen["rows"]:
+            p = {
+                k: original[k]
+                for k in (
+                    "point_id",
+                    "round",
+                    "object",
+                    "root",
+                    "kind",
+                    "expected",
+                    "weight",
+                )
+            }
+            row = pair(
+                tree,
+                p,
+                root.name,
+                original["decision_id"],
+                original["answer"],
+                original["submission"],
+                visits,
+                present,
+            )
+            require(
+                row["C"] == original["C"]
+                and original["B1"] in (row["B1"], row["B1_literal"])
+                and original["A"] in (row["A"], row["A_literal"]),
+                "frozen scores",
+            )
             key = row["object"]
             base = stage / ("CF-" + key.replace("/", "_"))
 
             def branch(mode, prompt):
+                nonlocal base
+                if (base / "result.json").exists():
+                    file = base / mode / "prompt.txt"
+                    if not file.exists() or not file.read_text().endswith(prompt):
+                        base = base.with_name(base.name + "-" + mode)
                 output = base / "result.json"
                 if not output.exists():
                     home = base / "home"
@@ -210,11 +261,13 @@ def interventions(root):
                 return res.get(key, res)
 
             intervene(
-                {**frozen, "catalog": read_json(stage / "catalog.json")},
+                tree,
                 row,
                 lambda path: (stage / "desk" / path).read_bytes(),
                 branch,
             )
+            if "intervention" in row:
+                row["intervention"]["archive"] = base.name
             rows.append(row)
             if row["attribution"]:
                 print(w, key, row["attribution"], flush=True)

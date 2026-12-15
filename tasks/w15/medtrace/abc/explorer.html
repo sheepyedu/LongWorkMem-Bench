@@ -109,7 +109,7 @@ function draw(){
  const n=nodes[p.id],doc=n?.doc_id;
  $('detail').innerHTML='<h3>'+esc(p.label)+'</h3>'+axes.map((k,i)=>tag(k+' '+Number(p.state[i]))).join('')+
  (doc?fold('原始判别片段与文件摘要',n,true)+fold('A 引用',r.answer?.quotes?.[doc]||'未引证',true)+fold('B1 访问记录',r.accesses[p.id]||[],true)+fold('B2 请求命中',r.context[p.id]||'未命中',true):n?fold('逻辑门',n,true):'')+
- fold('C 判分',{expected:r.expected,action_ok:r.action_ok,proof_ok:r.proof_ok,valid_ids:r.valid_ids,weight:r.weight,score:r.score},!doc)+fold('实际提交',r.submission,!doc)+fold('A 问题',W.questions[r.object])+fold('A 回答',r.answer)+fold('CF 对照',r.intervention?{...r.intervention,trace:W.cf[r.object]}:'不适用',!!r.intervention&&!doc);
+ fold('逐字匹配对照',{A:r.A_literal,B1:r.B1_literal,B2:r.B2_literal})+fold('C 判分',{expected:r.expected,action_ok:r.action_ok,proof_ok:r.proof_ok,valid_ids:r.valid_ids,weight:r.weight,score:r.score},!doc)+fold('实际提交',r.submission,!doc)+fold('A 问题',W.questions[r.object])+fold('A 回答',r.answer)+fold('CF 对照',r.intervention?{...r.intervention,trace:W.cf[r.object]}:'不适用',!!r.intervention&&!doc);
  $('detail').scrollTop=0;
  }
  $('graph').querySelectorAll('g').forEach(g=>{g.onclick=()=>inspect(parts[+g.dataset.index]);g.onkeydown=e=>{if(e.key==='Enter')g.click()}});

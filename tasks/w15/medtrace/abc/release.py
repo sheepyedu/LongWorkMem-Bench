@@ -109,21 +109,20 @@ def release(root, target):
     tree = read_json(OUT / "evidence_tree.json")
     docs = {k: n for k, n in tree["nodes"].items() if "doc_id" in n}
     qa = read_json(OUT / "qa.json")
+    from .tree import load, build
+
+    index = load()
+    history = {}
     for w in WINDOWS:
         path = root / w
         main = read_json(path / "main.json")
         branch = read_json(path / "answers.json")
         frozen = read_json(path / "sealed.json")
         require(branch["before"] == branch["after"], w)
-        docs.update({k: n for k, n in frozen["nodes"].items() if "doc_id" in n})
-        visible = {
-            k: n
-            for k, n in docs.items()
-            if not n["doc_id"].startswith("ACK-")
-            or (path / "desk" / n["path"]).exists()
-            and digest((path / "desk" / n["path"]).read_bytes()) == n["sha256"]
-        }
-        b, hits = verify(path / "B", main, visits, processed, visible, w)
+        tree, _ = build(index, history)
+        docs = {k: n for k, n in tree["nodes"].items() if "doc_id" in n}
+        history = frozen["history"]
+        b, hits = verify(path / "B", main, visits, processed, docs, w)
         a, _ = verify(path / "A", branch)
         cf = {}
         for r in (r for r in rows if r["round"] == w):
@@ -142,7 +141,7 @@ def release(root, target):
                     )
             if "intervention" in r:
                 mode = r["intervention"]["mode"]
-                base = path / ("CF-" + key.replace("/", "_"))
+                base = path / r["intervention"]["archive"]
                 output = read_json(base / "result.json")
                 cf[key], _ = verify(base / mode, output)
                 answer = parse(output["result"])

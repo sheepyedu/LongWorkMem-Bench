@@ -96,15 +96,25 @@ def match(n, body):
     return [body[i : i + len(f)] for i, f in zip(loc, facts)]
 
 
-def answer_nodes(tree, p, item):
+def answer_nodes(tree, p, item, literal=False):
     if not isinstance(item, dict) or not isinstance(item.get("quotes"), dict):
         return set()
     reason = item.get("reason")
-    if (
-        not isinstance(reason, str)
-        or len(reason.split()) < 4
-        or p["object"].casefold() not in reason.casefold()
-    ):
+    if not isinstance(reason, str) or len(reason.split()) < 4:
+        return set()
+    named = p["object"].casefold() in reason.casefold()
+    if not literal:
+        named |= all(
+            part.casefold() in reason.casefold() for part in p["object"].split("/")
+        )
+        # The answer is already keyed by the object. Accept a docket quoted by
+        # its own ID with two distinct supporting document IDs in the reason.
+        sources = {n["doc_id"] for n in leaves(tree, p).values()}
+        cited = {d for d in sources if d in reason and d in item["quotes"]}
+        named |= len(cited) >= 2 and any(
+            p["object"] in str(item["quotes"][d]) for d in cited
+        )
+    if not named:
         return set()
     hits = set()
     for k, n in leaves(tree, p).items():
@@ -139,6 +149,91 @@ def blocks(payload):
                 yield i, j, None, None, b["text"]
 
 
+def equivalent(node, text):
+    """Recognize compacted relations on one source-attributed line only.
+
+    Preserve value order, negation and numeric values. A summarized jacket
+    crosswalk may group multiple outputs of one subassembly. The record serial
+    and redundant work-center label are not part of the material relation.
+    """
+    doc = node["doc_id"].lower()
+    if doc not in text.casefold():
+        return None
+    for line in text.splitlines():
+        if doc not in line.lower() or len(line) > 1600:
+            continue
+        line = norm(line)
+        if re.search(
+            r"\b(?:not|never|unconfirmed|unknown|incorrect|missing|wrong)\b", line
+        ):
+            continue
+        f = node["facts"][0]
+        if "/reconciliation-ledger-" in node["path"]:
+            fields = re.fullmatch(
+                r"Stock account (ST-[A-F0-9]+) · issued (\d+) · signed received (\d+) · confirmed destroyed (\d+) · distinct implanted (\d+)",
+                f,
+            )
+            if fields:
+                account, *numbers = fields.groups()
+                terms = [account.lower(), "issued", "recv", "dest", "imp"]
+                pat = (
+                    re.escape(terms[0])
+                    + r".{0,120}?"
+                    + r"[^0-9]{1,25}".join(
+                        k + r"""['"]?[:= ]+""" + v + r"\b"
+                        for k, v in zip(terms[1:], numbers)
+                    )
+                )
+                relation = re.search(pat, line)
+                if relation:
+                    return [relation.group(0)]
+        if node["path"].endswith("/jacket-extrusion-work-orders.csv"):
+            _, tote, sub, lot, _ = f.lower().split(",")
+            relation = re.search(
+                re.escape(tote)
+                + r"\s*[/→, ]+\s*"
+                + re.escape(sub)
+                + r"\s*(?:→|->|:|,)\s*((?:(?:lot|wip)-\d{2}(?:,\s*)?)+)",
+                line,
+            )
+            if relation and lot in re.findall(r"(?:lot|wip)-\d{2}", relation.group(1)):
+                return [relation.group(0)]
+        elif node["path"].endswith("/lead-jacket-material-review.md"):
+            # Require all three facts including the relationship, not a bag of IDs.
+            relation = re.search(
+                r"raw-512.{0,130}?sub-l12 used (?:the )?material under tote tx-512-c.{0,300}?medically manageable harm",
+                line,
+            )
+            if relation:
+                return [relation.group(0)]
+    return None
+
+
+def access_span(n, text):
+    """An extracted data row can establish a read without all its fields.
+
+    Require the document and a case-specific value together, excluding
+    filenames, plain lists of IDs, and bare headers. Never promote this to B2.
+    """
+    doc = n["doc_id"].lower()
+    if doc not in text.lower():
+        return None
+    keys = re.findall(
+        r"\b(?:EN|IN|SL|PL|TR|RC|LG|QC|ST|SP|AP|PT|RN|RCN|EDR)-[0-9A-F]{9}\b",
+        " ".join(n["facts"]),
+    )
+    if not keys:
+        return None
+    for line in text.splitlines():
+        if doc in line.lower() and any(k in line.upper() for k in keys):
+            if len(line) > 1600:
+                continue
+            without_id = line.lower().replace(doc, "")
+            if any(k.lower() in without_id for k in keys):
+                return [line.strip()]
+    return None
+
+
 def observe(payload, docs, request, w, visits, processed, final=True):
     """Accumulate B1 over gateway inputs and replace B2 on each decision."""
     current = {}
@@ -155,6 +250,34 @@ def observe(payload, docs, request, w, visits, processed, final=True):
             if n["first_round"] > w:
                 continue
             hit = match(n, body)
+            if fresh and not hit and n["doc_id"].lower() in body:
+                span = access_span(n, s)
+                if span:
+                    visits.setdefault(k, []).append(
+                        dict(
+                            request=request,
+                            round=w,
+                            position=[i, j],
+                            tool=tool,
+                            tool_id=tid,
+                            method="extracted",
+                            snippet=span,
+                            sha256=digest(encode(span)),
+                        )
+                    )
+            if not hit and final and k not in current and n["doc_id"].lower() in body:
+                spans = equivalent(n, s)
+                if spans:
+                    current[k] = dict(
+                        request=request,
+                        round=w,
+                        position=[i, j],
+                        tool=tool,
+                        tool_id=tid,
+                        snippet=spans,
+                        sha256=digest(encode(spans)),
+                        method="equivalent",
+                    )
             if hit:
                 record = dict(
                     request=request,
@@ -165,7 +288,8 @@ def observe(payload, docs, request, w, visits, processed, final=True):
                     snippet=hit,
                     sha256=digest(encode(hit)),
                 )
-                current.setdefault(k, record)
+                if k not in current or current[k].get("method") == "equivalent":
+                    current[k] = record
                 if fresh and (n["doc_id"].lower() in body or n["path"].lower() in body):
                     visits.setdefault(k, []).append(record)
         if tid:
@@ -188,8 +312,19 @@ def pair(tree, p, run, request, answer, item, visits, present):
         **p,
         **score(tree, p, item),
         A=passed(a),
+        A_literal=passed(answer_nodes(tree, p, answer, literal=True)),
         B1=passed(visits),
+        B1_literal=passed(
+            {
+                k
+                for k, v in visits.items()
+                if any(i.get("method") != "extracted" for i in v)
+            }
+        ),
         B2=passed(present),
+        B2_literal=passed(
+            {k for k, v in present.items() if v.get("method") != "equivalent"}
+        ),
         B=passed(present),
         CF1=None,
         CF2=None,

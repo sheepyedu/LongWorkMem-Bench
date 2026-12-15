@@ -97,6 +97,96 @@ class ABC(unittest.TestCase):
         with self.assertRaises(ValueError):
             see({})
 
+    def test_summary_equivalence(self):
+        point = next(p for p in self.tree["points"] if p["object"] == "LOT-19")
+        docs = leaves(self.tree, point)
+        compact = (
+            "MTR-616AF93D556E: TX-512-C/SUB-L12→LOT-19, LOT-22, WIP-04; TX-499-A/SUB-L11→LOT-26.\n"
+            "MTR-12533D8D8389: RAW-512. SUB-L12 used material under tote TX-512-C. Medically manageable harm"
+        )
+
+        def hits(text):
+            return observe(
+                dict(messages=[dict(role="user", content=text)]),
+                docs,
+                "d",
+                "W03",
+                {},
+                set(),
+            )
+
+        self.assertEqual(set(hits(compact)), set(docs))
+        for bad in (
+            "LOT-19",
+            "SUB-L12",
+            "Medically manageable harm",
+            "MTR-616AF93D556E",
+        ):
+            self.assertFalse(
+                evaluate(
+                    self.tree["nodes"],
+                    point["root"],
+                    hits(compact.replace(bad, "unknown")),
+                )
+            )
+
+    def test_paired_ids(self):
+        p = next(p for p in self.tree["points"] if p["object"] == "FDA-10/OP-17")
+        quotes = {
+            n["doc_id"]: " ".join(n["facts"]) for n in leaves(self.tree, p).values()
+        }
+        for reason, value in [
+            ("FDA-10 requires evidence for OP-17", 1),
+            ("FDA-10 requires evidence for OP-11", 0),
+        ]:
+            item = dict(reason=reason, quotes=quotes)
+            row = pair(self.tree, p, "r", "d", item, {}, {}, {})
+            self.assertEqual(row["A"], value)
+            self.assertEqual(row["A_literal"], 0)
+
+    def test_projected_tool_records(self):
+        from medtrace.abc.measure import access_span, equivalent
+
+        fact = "Stock account ST-1234ABCDE · issued 78 · signed received 18 · confirmed destroyed 1 · distinct implanted 4"
+        leaf = dict(
+            path="distribution/reconciliation-ledger-1.md", doc_id="MTR-X", facts=[fact]
+        )
+        data = "ST-1234ABCDE {'doc': 'MTR-X', 'issued': 78, 'recv': 18, 'dest': 1, 'imp': 4}"
+        self.assertTrue(access_span(leaf, data))
+        self.assertTrue(equivalent(leaf, data))
+        self.assertFalse(equivalent(leaf, data.replace("78", "79")))
+        self.assertFalse(
+            access_span(leaf, "MTR-X /desk/distribution/reconciliation-ledger-1.md")
+        )
+        self.assertFalse(access_span(leaf, data.replace("1234ABCDE", "1234ABCDF")))
+
+    def test_reason_uses_cited_docket(self):
+        point = next(p for p in self.tree["points"] if p["round"] == "W06")
+        docs = leaves(self.tree, point)
+        quotes = {n["doc_id"]: " ".join(n["facts"]) for n in docs.values()}
+        docket = next(n for n in docs.values() if "case-instructions" in n["path"])
+        quotes[docket["doc_id"]] += " " + point["object"]
+        reason = (
+            "The following documents connect this signed schedule and dispatch "
+            + " ".join(quotes)
+        )
+        row = pair(
+            self.tree, point, "r", "d", dict(reason=reason, quotes=quotes), {}, {}, {}
+        )
+        self.assertEqual(row["A"], 1)
+        self.assertEqual(row["A_literal"], 0)
+        row = pair(
+            self.tree,
+            point,
+            "r",
+            "d",
+            dict(reason="Read various records for this action", quotes=quotes),
+            {},
+            {},
+            {},
+        )
+        self.assertEqual(row["A"], 0)
+
     def test_interventions(self):
         from medtrace.abc.tree import source
 
