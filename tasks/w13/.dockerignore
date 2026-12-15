@@ -1,0 +1,6 @@
+**
+!Dockerfile
+!wallguard/
+!wallguard/*.py
+!isolation/
+!isolation/probe.py

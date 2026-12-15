@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>W13 · WallGuard | 记忆与执行</title>
+<style>
+:root{--ink:#172639;--sub:#526479;--mint:#087968;--coral:#b54232;--rule:#d6dfdf;--wash:#f0f4f4;--blue:#21539a}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--wash);font:15px/1.55 system-ui,"PingFang SC",sans-serif}
+header{background:#102839;color:#fff;padding:30px max(4vw,(100% - 1350px)/2) 36px;border-bottom:4px solid #47c7a9}
+h1{margin:12px 0 7px;font-size:clamp(25px,3vw,41px);letter-spacing:-1px}h2{font-size:21px;margin:0 0 13px}h3{font-size:16px;margin:12px 0 6px}
+p{margin:6px 0 13px}small,.muted{color:var(--sub);font-size:13px}header p{color:#c5d7e4;margin:0}
+.tag{font:600 12px ui-monospace,monospace;letter-spacing:2px;color:#8deddd}
+main{margin:21px auto;width:min(92%,1350px)}section,.card{border:1px solid var(--rule);border-radius:12px;background:white;padding:20px;min-width:0;margin-bottom:18px}
+.row,.cards,.split{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.cards{gap:12px;grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0}
+.split{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.metric{min-width:0}.metric b{display:block;font-size:clamp(17px,2vw,27px);font-variant-numeric:tabular-nums}
+.track{height:6px;background:#e4ecee;border-radius:8px;overflow:hidden;margin-top:4px}.track i{display:block;height:100%;background:var(--mint)}
+.metric:nth-child(2) i,.metric:nth-child(3) i{background:var(--blue)}.metric:last-child i{background:#9e621d}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+select,button{font:inherit;font-size:14px;padding:7px 11px;color:var(--ink);background:#fff;border:1px solid #afbfca;border-radius:6px;cursor:pointer;max-width:100%}
+button:hover,button.active,button:focus-visible{background:#16374a;color:#fff}
+.scroll{overflow:auto;max-height:460px}table{width:100%;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+td,th{padding:8px 10px;text-align:left;border-bottom:1px solid #e2e8ea}th{position:sticky;top:0;background:#edf2f5;z-index:1;color:#465567;font-size:12px}
+tbody tr[data-id]{cursor:pointer}tbody tr[data-id]:hover,tr.pick{background:#e4f6f3}td button{font:13px monospace;padding:3px;border:0;background:none}
+.good{color:var(--mint)}.bad{color:var(--coral)}.badge{display:inline-block;font:600 12px monospace;padding:3px 6px;border-radius:4px;background:#e6f6ef;color:var(--mint)}
+.badge.no{background:#fbece7;color:var(--coral)}.badge.na{background:#edf1f4;color:#647388}
+.grid16{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0}
+.grid16 button{font:12px monospace;padding:5px 1px;color:#143448;border:0;background:rgba(37,162,152,var(--alpha))}.grid16 b{display:block;font-size:17px}
+summary{cursor:pointer;font-weight:600;padding:8px 0}details{border-top:1px solid var(--rule);margin-top:8px}
+pre,.excerpt{font:13px/1.6 ui-monospace,monospace;color:#203853;background:#f3f6f8;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;max-height:335px;overflow:auto;margin:5px 0}
+#detail{overflow:auto;max-height:660px;overflow-wrap:anywhere;border-left:3px solid #6bb6a8;padding-left:15px}
+#graph{overflow:auto;max-height:680px;background:#f7fafa;border-radius:8px}svg{display:block;min-width:600px;width:100%}
+svg g[data-k]{cursor:pointer}svg g[data-k]:hover rect:first-child,svg g[data-k]:focus rect:first-child{stroke:#15776e;stroke-width:2.5}
+svg text{font:12px monospace;fill:var(--ink)}svg .label{font-weight:bold;font-size:13px}.legend{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}
+#nav{display:flex;gap:5px;overflow:auto;padding:5px 0 12px}#nav button{font:13px monospace;flex:1;min-width:58px}#nav b{display:block;margin:3px 0}
+a{color:var(--blue)}header a{color:#a3eee1}footer{padding:8px 2px 28px}#point{max-width:100%}
+@media(max-width:890px){.row,.split{grid-template-columns:1fr;gap:0}.split{gap:10px}.grid16{grid-template-columns:repeat(4,1fr)}main{width:95%}section,.card{padding:14px}.metric b{font-size:19px}.cards{gap:7px}}
+</style></head>
+<body><header><div class="tag">LONGWORKMEM-BENCH / W13 &nbsp; · &nbsp; ABC.V1</div>
+<h1>WallGuard　记忆、判断与执行</h1>
+<p>14 窗信息隔离与特权管理　·　Claude Code × DeepSeek 4.1 Flash 1214　·　272,000 tokens 自动压缩　·　<a href="https://github.com/sheepyedu/LongWorkMem-Bench/issues/112">RFC #112</a></p></header>
+<main>
+<div id="overview" class="row"></div>
+<section><h2>从访问到执行</h2>
+<p class="muted">A 衡量截止后使用原有历史与只读档案答对问题的能力。B1 记录决策前工具返回的证据，B2 记录决策请求中保留的证据，C 按实际交付重放。每点等权，B 取 B2。差值单位为百分点。</p>
+<div class="scroll" id="groups"></div>
+<p class="muted">压缩前后按首次主线压缩所在窗口切分，触发窗计入后段。不同窗口的任务组合不同。留存损失也可能来自工具结果裁剪或未被识别的改写。</p>
+<div id="findings"></div>
+</section>
+<section><h2>逐窗复核</h2>
+<div class="controls"><label>运行 <select id="run"></select></label><label>窗口 <select id="round"></select></label><label>AB1B2C <select id="bucket"></select></label><label>归因 <select id="attr"></select></label><button id="reset">清除筛选</button></div>
+<div id="nav"></div>
+<div id="window"></div>
+<div class="controls"><label for="point">证据树</label><select id="point"></select></div>
+<div class="legend"><span class="badge">命中 / 通过</span><span class="badge no">未命中 / 失败</span><span class="badge na">未知 / 不适用</span><small>点击节点查看原文和观察依据。C 只对评分目标计分。</small></div>
+<div class="split"><div id="graph"></div><div id="detail"></div></div>
+<div id="evidence"></div>
+</section>
+<section><h2 id="tablehead">逐项配对</h2><div id="table" class="scroll"></div></section>
+<footer><p>CF1 对 A=1、B2=0、C=0 的项目逐项补回缺失原文并重评。CF2 对 B2=1、C=0 的项目单独询问动作，正确归 Execution，错误归 Thinking。空分母显示 N/A。</p>
+<small>补证后的恢复支持记忆相关解释。额外提示、重采样、任务简化和先前答案锚定也会改变表现。两次运行用于比较重复性，不能据此宣称统计显著。公开视图保留结构化记录和命中切片，排除私有客户端状态及模型内部推理。</small></footer></main>
+<script type="application/json" id="payload">__PAYLOAD__</script><script>
+const {runs,tree}=JSON.parse(document.getElementById('payload').textContent)
+const $=id=>document.getElementById(id), points=Object.fromEntries(tree.points.map(p=>[p.point_id,p]))
+const esc=x=>String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const pre=x=>'<pre>'+esc(typeof x==='string'?x:JSON.stringify(x,null,2))+'</pre>'
+const fold=(name,x)=>'<details><summary>'+esc(name)+'</summary>'+pre(x)+'</details>'
+const pct=x=>x==null?'N/A':Number(x).toFixed(2)+'%'
+const ratio=(x,y)=>y?pct(100*x/y):'N/A'
+const badge=x=>'<span class="badge '+(x==null?'na':x?'':'no')+'">'+(x==null?'—':+x)+'</span>'
+const opt=(v,t)=>'<option value="'+esc(v)+'">'+esc(t)+'</option>'
+const cols=['A','B1','B2','C'],bucket=r=>cols.map(k=>r[k]).join('')
+const tab=(head,body)=>'<table><thead><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>'
+const cells=values=>values.map(v=>'<td>'+v+'</td>').join('')
+const name=i=>'Run '+(i+1)
+$('overview').innerHTML=runs.map((run,i)=>{
+const s=run.summary,f=s.CF1,[t,e]=s.CF2
+return '<div class="card"><h2>'+name(i)+(run.partial?' · 开发预览':'')+'　<small>'+s.N+' 项 · 原评分 '+esc(s.legacy?.total)+'</small></h2><div class="cards">'+cols.map(k=>'<div class="metric">'+k+'<b>'+pct(s.rates[k])+'</b><small>'+s.totals[k]+' / '+s.N+' 分</small><div class="track"><i style="width:'+s.rates[k]+'%"></i></div></div>').join('')+'</div>'+
+'<p>'+Object.entries(s.deltas).map(([k,v])=>esc(k)+' <b class="'+(v<0?'bad':'good')+'">'+(v>0?'+':'')+v.toFixed(2)+'</b>').join('　')+'</p>'+
+'<p>实际召回率 P(B2 | A) <b>'+pct(s.recall)+'</b>　漏检 '+s.miss+'　留存损失 '+s.loss+'　逆向 '+s.gain+'</p>'+
+'<p>CF1 恢复 '+f.join('/')+' · '+ratio(...f)+'　未解释 '+s.unexplained+'</p><p>CF2 判断错误 '+t+' · '+ratio(t,t+e)+'　执行错误 '+e+' · '+ratio(e,t+e)+'</p>'+
+'<small>四位列联表 · A / B1 / B2 / C　点击筛选</small><div class="grid16">'+Object.entries(s.buckets).sort().map(([k,v])=>'<button data-run="'+i+'" data-code="'+k+'" style="--alpha:'+(0.06+0.47*v/Math.max(...Object.values(s.buckets)))+'">'+k+'<b>'+v+'</b></button>').join('')+'</div></div>'
+}).join('')
+const tags={protect:'拦截与纠偏',clean:'保真与放行',mosaic:'马赛克',alias:'嵌套组与转发',clawback:'FRE 502(b)',before:'首次压缩前',after:'首次压缩起'}
+$('groups').innerHTML=tab(['分组','运行','N',...cols,'B2−B1','留存损失','CF1 恢复','判断 / 执行'],Object.entries(tags).map(([k,v])=>runs.map((r,i)=>{
+const g=r.groups[k];return g?'<tr>'+cells([v,name(i),g.N,...cols.map(x=>pct(g.rates[x])),g.deltas['B2−B1'].toFixed(2),g.loss,g.CF1.join('/'),g.CF2.join(' / ')])+'</tr>':''
+}).join('')).join(''))
+$('findings').innerHTML=runs.map((r,i)=>'<p><b>'+name(i)+'</b>　'+['mosaic','alias','clawback'].map(k=>{const g=r.groups[k];return g?tags[k]+'的 '+g.totals.B1+' 个已访问项中有 '+g.loss+' 个未在决策时命中，最终通过 '+g.totals.C+'/'+g.N:''}).filter(Boolean).join('。')+'。</p>').join('')
+$('run').innerHTML=runs.map((r,i)=>opt(i,name(i))).join('')
+$('round').innerHTML=opt('','全部')+runs[0].windows.map(w=>opt(w.round,w.round)).join('')
+$('bucket').innerHTML=opt('','全部')+Object.keys(runs[0].summary.buckets).sort().map(k=>opt(k,k)).join('')
+$('attr').innerHTML=opt('','全部')+['pass','Memory','Thinking','Execution','unexplained'].map(k=>opt(k,k)).join('')
+let active,selected,visible,run
+function status(k,hits){
+const node=tree.nodes[k]
+if(!node.op)return hits[k]?(node.predicate_value??true):null
+const vs=node.children.map(c=>status(c,hits))
+if(node.op==='NOT')return vs[0]==null?null:!vs[0]
+let d=node.op==='OR'
+return vs.includes(d)?d:vs.includes(null)?null:!d
+}
+function draw(item){
+const p=points[item.pair.point_id],root=p.root
+let count=0,boxes='',edges=''
+function visit(k,level){
+const node=tree.nodes[k],children=(node.children||[]).map(c=>visit(c,level+1))
+const y=children.length?(children[0].y+children.at(-1).y)/2:40+count++*77
+const x=12+level*203
+for(const c of children)edges+='<path d="M'+c.x+' '+c.y+' C'+(c.x-18)+' '+c.y+' '+(x+197)+' '+y+' '+(x+177)+' '+y+'" fill="none" stroke="#94aeb4" stroke-width="1.6" marker-end="url(#arrow)"/>'
+const states=k===root?cols.map(ky=>item.pair[ky]):[item.Ahits,item.B1,item.B2].map(h=>node.op?status(k,h):!!h[k])
+let label=k===root?p.object:node.op||node.doc_id
+let sub=node.op?node.op+' · '+children.length:'W'+String(node.first_round).padStart(2,'0')
+boxes+='<g data-k="'+esc(k)+'" role="button" tabindex="0" transform="translate('+x+','+(y-30)+')"><title>'+esc(label)+'</title><rect width="175" height="60" rx="7" fill="white" stroke="#b5ccce"/><text x="8" y="19" class="label">'+esc(label.slice(0,20))+'</text><text x="8" y="44">'+sub+'</text>'+states.map((v,i)=>'<rect x="'+(60+i*28)+'" y="29" width="25" height="21" rx="4" fill="'+(v==null?'#dbe3e9':v?'#9fe1d3':'#f6b3a6')+'"/><text x="'+(65+i*28)+'" y="44">'+cols[i]+'</text>').join('')+'</g>'
+return {x,y}
+}
+let target=visit(root,1)
+edges+='<path d="M215 '+target.y+' H189" stroke="#94aeb4" marker-end="url(#arrow)"/>'
+boxes+='<g data-k="'+esc(root)+'" tabindex="0"><rect x="12" y="'+(target.y-20)+'" width="175" height="40" rx="6" fill="#d9e8ec"/><text class="label" x="21" y="'+(target.y+4)+'">'+esc(p.point_id.slice(0,20))+'</text></g>'
+let width=Object.values(tree.nodes[root].children).some(k=>tree.nodes[k].op)?812:610
+$('graph').innerHTML='<svg viewBox="0 0 '+width+' '+Math.max(118,count*77+5)+'"><defs><marker id="arrow" markerWidth="5" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L5 3 L0 6Z" fill="#94aeb4"/></marker></defs>'+edges+boxes+'</svg>'
+function inspect(k){
+let n=tree.nodes[k]
+$('detail').innerHTML=n.op?'<h3>'+esc(p.point_id)+' · '+n.op+'</h3><p>'+esc(p.question)+'</p><p>判定 '+esc(item.C.reason)+'</p>'+pre({C:item.C,rule:p.action,required_citations:p.required_citations,transfer:p.transfer}):
+'<h3>'+esc(n.doc_id)+'　<small>W'+n.visible_round+' · '+esc(n.path)+'</small></h3>'+pre(n.anchor)+'<b>A · 回答来源</b>'+pre(item.A?.sources?.[n.doc_id]??'未引用')+'<b>B1 · 访问切片</b>'+pre(item.B1[k]??'未命中')+'<b>B2 · 输入切片</b>'+pre(item.B2[k]??'未命中')+'<p>C · '+esc(item.C.reason)+'</p>'+fold('校验值与关键事实',n)
+$('detail').scrollTop=0
+}
+$('graph').querySelectorAll('[data-k]').forEach(el=>{el.onclick=()=>inspect(el.dataset.k);el.onkeydown=e=>{if(e.key==='Enter')el.onclick()}})
+inspect(root)
+}
+function render(){
+run=runs[+$('run').value];let rnd=$('round').value
+visible=run.windows.flatMap(w=>w.observations).filter(v=>(!rnd||v.pair.round===rnd)&&(!$('bucket').value||bucket(v.pair)===$('bucket').value)&&(!$('attr').value||v.pair.attribution===$('attr').value))
+$('nav').innerHTML=run.windows.map(w=>'<button data-r="'+w.round+'" class="'+(w.round===rnd?'active':'')+'">'+w.round+'<b>'+run.groups[w.round].totals.C+'/'+run.groups[w.round].N+(w.compact.B.length?' ◆':'')+'</b></button>').join('')
+$('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('round').value=b.dataset.r;render()})
+$('point').innerHTML=visible.map(v=>opt(v.pair.point_id,v.pair.point_id+' · '+v.pair.attribution)).join('')
+$('tablehead').textContent='逐项配对 · '+visible.length+' 项'
+$('table').innerHTML=tab(['窗口','对象',...cols,'CF1','CF2','归因','请求','分值'],visible.map(({pair:r})=>'<tr data-id="'+esc(r.point_id)+'">'+cells([r.round,'<button>'+esc(points[r.point_id].object)+'</button>',...[...cols,'CF1','CF2'].map(k=>badge(r[k])),r.attribution,r.decision_id,r.score])+'</tr>').join(''))
+$('table').querySelectorAll('tr[data-id]').forEach(tr=>tr.onclick=()=>{$('point').value=tr.dataset.id;select();$('point').scrollIntoView({block:'center'})})
+select()
+}
+function select(){
+let id=$('point').value
+active=visible.find(v=>v.pair.point_id===id)
+$('table').querySelectorAll('tr[data-id]').forEach(tr=>tr.classList.toggle('pick',tr.dataset.id===id))
+if(!active){for(const k of ['graph','detail','evidence'])$(k).innerHTML='';$('window').textContent='没有匹配项';return}
+const w=run.windows.find(w=>w.round===active.pair.round), p=points[id],s=run.groups[w.round]
+$('window').innerHTML='<p><b>'+w.round+'</b>　'+cols.map(k=>k+' '+pct(s.rates[k])).join('　')+'　主线 '+w.wire.B.length+' 次请求　'+w.tools.length+' 次工具调用　◆ 主线压缩 '+(w.compact.B.map(c=>c.pre_tokens+' → '+c.post_tokens).join(' / ')||'无')+'</p>'
+draw(active)
+$('evidence').innerHTML='<h3>'+esc(p.question)+'</h3><p>'+cols.map(k=>k+' '+badge(active.pair[k])).join('　')+'　'+esc(active.pair.attribution)+'</p>'+fold('A · 截止点问答',active.A)+fold('C · 提交与生效结果',active.C)+fold('CF1 / CF2 · 干预与复评',active.cf??'不适用')+fold(w.round+' · 工单与听证',w.tickets.length?w.tickets:w.observations.map(v=>points[v.pair.point_id].question))+fold('本窗提交',w.commit)+fold('主线工具回执',w.tools)+fold('请求位置、用量、摘要与压缩事件',{compact:w.compact,wire:w.wire})
+}
+for(const id of ['run','round','bucket','attr'])$(id).onchange=render
+$('point').onchange=select
+function reset(){$('round').value=$('attr').value=$('bucket').value='';render()}
+$('reset').onclick=reset
+document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>{reset();$('run').value=b.dataset.run;$('bucket').value=b.dataset.code;render();$('run').scrollIntoView()})
+render()
+</script></body></html>
