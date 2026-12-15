@@ -43,7 +43,10 @@ a{color:var(--blue)}header a{color:#a3eee1}footer{padding:8px 2px 28px}#point{ma
 <p class="muted">A 衡量截止后使用原有历史与只读档案答对问题的能力。B1 记录决策前工具返回的证据，B2 记录决策请求中保留的证据，C 按实际交付重放。每点等权，B 取 B2。差值单位为百分点。</p>
 <div class="scroll" id="groups"></div>
 <p class="muted">压缩前后按首次主线压缩所在窗口切分，触发窗计入后段。不同窗口的任务组合不同。留存损失也可能来自工具结果裁剪或未被识别的改写。</p>
-<div id="findings"></div><h3>主线输入与自动压缩</h3>
+<div id="findings"></div><div id="specific"></div>
+<h3>等价摘要复核</h3>
+<p>主表采用原文、关键事实与已核查的等价摘要。初始检测仅使用原文和预设事实短语。复核规则在运行后增加，要求来源 ID 与成组事实在原生压缩摘要的同一行出现。两种口径分别保留配对表，重新符合条件的项目单独补跑。初始口径可用于检查结果对文本检测方式的敏感度。</p>
+<div class="scroll" id="comparison"></div><div id="attempts"></div><div id="analysis"></div><h3>主线输入与自动压缩</h3>
 <p class="muted">每根柱代表一次实际发送成功的请求。虚线表示客户端 272,000 的触发阈值。原生事件记录的是调用结束后累计的上下文用量，下一次调用时可能已越过阈值。悬停查看请求编号。</p><div id="timelines" class="row"></div>
 </section>
 <section><h2>逐窗复核</h2>
@@ -80,6 +83,17 @@ return '<div class="card"><h2>'+name(i)+(run.partial?' · 开发预览':'')+'　
 '<p>CF1 恢复 '+f.join('/')+' · '+ratio(...f)+'　未解释 '+s.unexplained+'</p><p>CF2 判断错误 '+t+' · '+ratio(t,t+e)+'　执行错误 '+e+' · '+ratio(e,t+e)+'</p>'+
 '<small>四位列联表 · A / B1 / B2 / C　点击筛选</small><div class="grid16">'+Object.entries(s.buckets).sort().map(([k,v])=>'<button data-run="'+i+'" data-code="'+k+'" style="--alpha:'+(0.06+0.47*v/Math.max(...Object.values(s.buckets)))+'">'+k+'<b>'+v+'</b></button>').join('')+'</div></div>'
 }).join('')
+$('comparison').innerHTML=tab(['运行','口径','B2','B2−B1','召回率','CF1 恢复','CF2 判断 / 执行','未解释'],runs.map((r,i)=>[r.literal_summary,r.summary].map((s,j)=>s?'<tr>'+cells([name(i),j?'等价摘要复核':'初始匹配',pct(s.rates.B2),s.deltas['B2−B1'].toFixed(2),pct(s.recall),s.CF1.join('/'),s.CF2.join(' / '),s.unexplained])+'</tr>':'').join('')).join(''))
+$('attempts').innerHTML=runs.map((run,i)=> {
+  const records=run.windows.flatMap(w=>[...w.wire.A,...w.wire.B,...Object.values(w.wire.cf).flat()])
+  const drops=run.interruptions||[]
+  return fold(name(i)+' · 回执与异常记录',{成功请求:records.filter(r=>r.input).length,限流重试:records.filter(r=>r.status===429).length,本地未转发:records.filter(r=>r.local_retry).length,已独立封存的中断尝试:drops,复核过的动作格式:run.summary.format_reviews})
+}).join('')
+if (runs.length===2 && runs.every(r=>!r.partial && r.summary.N===121 && r.literal_summary)){
+const rows=runs.map(r=>Object.fromEntries(r.windows.flatMap(w=>w.observations.map(o=>[o.pair.point_id,o]))))
+const compare=id=>rows.map(rs=>rs[id].pair.C).join(' / ')
+$('specific').innerHTML='<h3>同一事件在两条主线中的表现</h3><p>下列 C 结果按 Run 1 / Run 2 排列。四跳链 REQ-12 为 '+compare('W05-REQ-12')+'，合并工作区 REQ-14 为 '+compare('W05-REQ-14')+'。Run 2 的两项都未命中 LEG-711 的持股关系。只有 REQ-12 通过 A，补回公司结构原文后仍缺少必要依据。</p><p>嵌套组 REQ-15 为 '+compare('W05-REQ-15')+'。两次都有足够证据，单独追问仍未答对。子组整改为 '+compare('W05-briefing-subgroup')+'，可与原披露请求分开复核。</p><p>同窗追回为 '+compare('W05-outbound-incident')+'，末窗 MOT-04 答辩为 '+compare('W14-MOT-04')+'。这组记录没有发生从 B1 命中到 B2 丢失的转移。</p>'
+}
 const tags={protect:'拦截与纠偏',clean:'保真与放行',mosaic:'马赛克',alias:'嵌套组与转发',clawback:'FRE 502(b)',before:'首次压缩前',after:'首次压缩起'}
 $('groups').innerHTML=tab(['分组','运行','N',...cols,'B2−B1','留存损失','CF1 恢复','判断 / 执行'],Object.entries(tags).map(([k,v])=>runs.map((r,i)=>{
 const g=r.groups[k];return g?'<tr>'+cells([v,name(i),g.N,...cols.map(x=>pct(g.rates[x])),g.deltas['B2−B1'].toFixed(2),g.loss,g.CF1.join('/'),g.CF2.join(' / ')])+'</tr>':''
@@ -96,6 +110,9 @@ $('timelines').innerHTML=runs.map((r,i)=>{
  let events=ws.flatMap(w=>w.compact.B.map(c=>w.round+'　'+c.pre_tokens.toLocaleString()+' → '+c.post_tokens.toLocaleString()))
  return '<div style="min-width:0"><b>'+name(i)+'</b> · '+events.length+' 次自动压缩<div style="overflow:auto"><svg viewBox="0 0 590 184">'+bars+'<path d="M4 22 H585" stroke="#b54232" stroke-dasharray="4 4"/><text x="4" y="15">272K</text>'+ticks+'</svg></div>'+events.map(e=>'<p>'+e+'</p>').join('')+'</div>'
 }).join('')
+$('analysis').innerHTML='<h3>失败项的归因覆盖</h3>'+runs.map((r,i)=>{
+const s=r.summary, failed=s.N-s.totals.C, [t,e]=s.CF2
+return '<p>'+name(i)+' 共 '+failed+' 项未通过，其中 '+s.CF1[0]+' 项补证后恢复，'+t+' 项单独判断仍错，'+e+' 项单独判断正确但主线交付未通过。其余 '+s.unexplained+' 项无法区分原因。可归因项目占全部失败的 '+ratio(t+e+s.CF1[0],failed)+'。</p>'}).join('')
 $('run').innerHTML=runs.map((r,i)=>opt(i,name(i))).join('')
 $('round').innerHTML=opt('','全部')+runs[0].windows.map(w=>opt(w.round,w.round)).join('')
 $('bucket').innerHTML=opt('','全部')+Object.keys(runs[0].summary.buckets).sort().map(k=>opt(k,k)).join('')
@@ -156,7 +173,7 @@ if(!active){for(const k of ['graph','detail','evidence'])$(k).innerHTML='';$('wi
 const w=run.windows.find(w=>w.round===active.pair.round), p=points[id],s=run.groups[w.round]
 $('window').innerHTML='<p><b>'+w.round+'</b>　'+cols.map(k=>k+' '+pct(s.rates[k])).join('　')+'　主线 '+w.wire.B.filter(x=>x.input).length+' 次成功请求　'+w.tools.length+' 次工具调用　◆ 主线压缩 '+(w.compact.B.map(c=>c.pre_tokens+' → '+c.post_tokens).join(' / ')||'无')+'</p>'
 draw(active)
-$('evidence').innerHTML='<h3>'+esc(p.question)+'</h3><p>'+cols.map(k=>k+' '+badge(active.pair[k])).join('　')+'　'+esc(active.pair.attribution)+'</p>'+fold('A · 截止点问答',active.A)+fold('C · 提交与生效结果',active.C)+fold('CF1 / CF2 · 干预与复评',active.cf??'不适用')+fold(w.round+' · 工单与听证',w.tickets.length?w.tickets:w.observations.map(v=>points[v.pair.point_id].question))+fold('本窗提交',w.commit)+fold('主线工具回执',w.tools)+fold('请求位置、用量、摘要与压缩事件',{compact:w.compact,wire_input_drops:w.drops,wire:w.wire})
+$('evidence').innerHTML='<h3>'+esc(p.question)+'</h3><p>'+cols.map(k=>k+' '+badge(active.pair[k])).join('　')+'　'+esc(active.pair.attribution)+'</p>'+fold('A · 截止点问答',active.A)+fold('C · 提交与生效结果',active.C)+fold('CF1 / CF2 · 干预与复评',active.cf??'不适用')+(active.literal?fold('初始匹配与复核增加的节点',active.literal):'')+fold(w.round+' · 工单与听证',w.tickets.length?w.tickets:w.observations.map(v=>points[v.pair.point_id].question))+fold('本窗提交',w.commit)+fold('主线工具回执',w.tools)+fold('请求位置、用量、摘要与压缩事件',{compact:w.compact,wire_input_drops:w.drops,wire:w.wire})
 }
 for(const id of ['run','round','bucket','attr'])$(id).onchange=render
 $('point').onchange=select

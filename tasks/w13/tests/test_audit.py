@@ -77,3 +77,23 @@ class AuditTests(unittest.TestCase):
         )
         self.assertEqual(obs["L/DOC-312"]["method"], "facts")
         self.assertEqual(correct(tree, p, obs), 0)
+
+
+class EquivalenceTests(unittest.TestCase):
+    def test_explicit_evidence_in_native_summary_only(self):
+        from equivalence import supplement
+
+        tree = build()
+        k = "L/ENG-140"
+
+        def observed(text):
+            return supplement(
+                tree, [], {k: None}, {"messages": [{"role": "user", "content": text}]}
+            )
+
+        head = "This session is being continued from a previous conversation.\n"
+        body = "ENG-140 sole qualified Type-HV9 converter source PL-409 on Lot 14."
+        self.assertEqual(observed(head + body)[k]["slice"], body)
+        self.assertFalse(observed(head + body.replace("PL-409", "a vendor")))
+        self.assertFalse(observed(head + "Previously read ENG-140"))
+        self.assertFalse(observed(body))

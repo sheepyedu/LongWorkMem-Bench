@@ -260,12 +260,13 @@
     "title": "WallGuard",
     "path": "tasks/w13",
     "guide": "tasks/w13/README.md",
-    "version": "w13-wallguard-final",
+    "version": "w13-wallguard-abc.v1",
     "summary": "Route disclosures and preserve privilege across fourteen windows, then respond to court and regulatory inquiries.",
-    "notes": "Local guide only. Follow its external artifact link for the task, evaluator and materials.",
+    "notes": "Paired evidence trees, post-window QA, blind replay and causal probes. The previous w13-wallguard-final trials remain available.",
     "evidence": [
       "tasks/w13/README.md",
-      "rollout/w13/README.md"
+      "rollout/w13/README.md",
+      "rollout/w13-abc/report.html"
     ],
     "related": [
       {

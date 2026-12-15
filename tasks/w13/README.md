@@ -97,3 +97,16 @@ This example uses invented identifiers and illustrates syntax.
 The primary key of each paired row is `task, version, run_id, round, point_id`. Join it to a window's observation in the corresponding public run JSON. A decision ID consists of a window and the six-digit gateway request number within its B directory. In observations, positions are zero-based. B1 offsets index the corresponding round's tool log and B2 positions index the message and content block in the forwarded request. CF prompts, raw proposed actions, verdicts and matched slices are preserved. The CF2 audit unwraps single-action JSON objects and resolves unambiguous roster names and descriptive suffixes on project names. It retains the initial score when normalization changes an answer's shape. Scores displayed in the report and public pair tables use that reviewed intent. Mainline C continues to require desk syntax and actual execution.
 
 The original corpus archive is reproduced by `wallguard.corpus.build` at the record and release-manifest level. Release 0 appears at W01. W14 uses the original business documents and hearing questions as its retrieval targets. The actual event history is replayed as the independent condition on disposition. The static B2 measure does not test recall of every prior action separately.
+
+### Equivalent summaries and sensitivity analysis
+
+The public primary B2 includes the [retrospective clause audit](equivalence.py). The initial matcher required source text or all literal fact strings and missed compressed sentences such as “sole qualified” for “exactly one qualified source.” The added test requires a source ID and all of a record's semantic clauses on a single line of a native summary. It does not consume QA or outcome labels. This extension was developed during review of the runs. Both versions are exposed so the effect of that choice can be measured. No summary hit is credited for an enum list alone. Unrecognized paraphrases remain possible.
+
+To reproduce the public export, use a private `$LITERAL` directory as the destination of `wallguard.audit` above. Run the following for both complete logs before generating HTML. The review creates an isolated supplemental CF2 only for a newly eligible failure. A previously completed CF1 remains in the literal audit trail. Renewed execution is unnecessary when the intervention seals already exist.
+
+```sh
+for id in run1 run2; do
+  python review_abc.py "$RUN_ROOT/$id" "$LITERAL" ../../rollout/w13-abc --exe "$CC_BIN"
+done
+python -m wallguard.report ../../rollout/w13-abc
+```

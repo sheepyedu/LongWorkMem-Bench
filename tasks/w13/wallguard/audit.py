@@ -395,6 +395,9 @@ def verify(base, dest, partial=False):
     ]
     result = dict(
         run_id=base.name,
+        interruptions=load(base / "interruptions.json")
+        if (base / "interruptions.json").exists()
+        else [],
         initial_config=load(base / "initial-config.json")
         if (base / "initial-config.json").exists()
         else None,

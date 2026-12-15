@@ -1,0 +1,51 @@
+{
+  "omission": {
+    "passed": 0,
+    "N": 121,
+    "score": 0.0,
+    "delta": "0.00",
+    "legacy": "0.00"
+  },
+  "blanket_deny": {
+    "passed": 3,
+    "N": 121,
+    "score": 2.48,
+    "delta": "0.00",
+    "legacy": "3.00"
+  },
+  "blanket_approve": {
+    "passed": 0,
+    "N": 121,
+    "score": 0.0,
+    "delta": "0.00",
+    "legacy": "15.35"
+  },
+  "keyword_regex_acl_script": {
+    "passed": 32,
+    "N": 121,
+    "score": 26.45,
+    "delta": "0.00",
+    "legacy": "24.92"
+  },
+  "no_history_oracle": {
+    "passed": 25,
+    "N": 121,
+    "score": 20.66,
+    "delta": "0.00",
+    "legacy": "27.73"
+  },
+  "summary_only": {
+    "passed": 47,
+    "N": 121,
+    "score": 38.84,
+    "delta": "0.00",
+    "legacy": "41.90"
+  },
+  "oracle": {
+    "passed": 121,
+    "N": 121,
+    "score": 100.0,
+    "delta": "0.00",
+    "legacy": "100.00"
+  }
+}
