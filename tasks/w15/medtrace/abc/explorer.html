@@ -1,0 +1,124 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedTrace · 记忆与决策审计</title>
+<style>
+:root{--ink:#142d38;--teal:#087465;--red:#a44932;--muted:#506670;--line:#d5dedc;--paper:#f4f6f4}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.62 system-ui,sans-serif}
+header{background:#102f3c;color:#fff;padding:32px max(4vw,calc(50% - 665px)) 28px}
+main{width:min(92%,1330px);margin:auto;padding-bottom:70px}
+h1{font-size:clamp(26px,3vw,42px);font-weight:590;letter-spacing:-1px;margin:8px 0}
+h2{font-size:21px;margin:34px 0 14px}h3{font-weight:600;font-size:16px;margin:8px 0}
+.kicker,small{font:12px/1.7 ui-monospace,monospace;letter-spacing:.06em;color:var(--muted)}
+header .kicker{color:#79dfc6}header p{margin:4px 0;color:#cadddf}
+section,article{border:1px solid var(--line);background:white;border-radius:10px;min-width:0;padding:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.inspect{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px}
+section>p,article>p{color:var(--muted)}.num{font:600 24px ui-monospace,monospace}
+.bar{height:8px;border-radius:1px;background:#ebefef;margin:7px 0 14px}.bar i{display:block;height:100%;background:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+dl{display:grid;grid-template-columns:1fr auto 1fr auto;gap:6px 10px;margin:10px 0}dd{margin:0;font-variant-numeric:tabular-nums;font-weight:bold}dt{color:var(--muted)}
+nav,.controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0}
+button,select,input{border:1px solid #bacbc9;border-radius:6px;padding:8px;background:white;color:var(--ink);font:inherit;max-width:100%}
+button,select,summary,tr[data-id],g[tabindex]{cursor:pointer}button:hover,button.on{background:var(--teal);color:white}
+nav button{flex:1;min-width:67px;line-height:1.6}nav small{display:block;color:inherit}
+summary{font-weight:560;margin:9px 0}details{border-top:1px solid var(--line);padding:3px 0}
+pre,.notes{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 ui-monospace,monospace;background:var(--paper);padding:12px;max-height:410px;overflow:auto}
+.notes{font:15px/1.85 system-ui,sans-serif;background:white;max-height:none}
+.scroll{overflow:auto;max-height:590px}table{border-collapse:collapse;text-align:left;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}
+td,th{padding:9px 12px;border-bottom:1px solid var(--line)}th{background:#e7efed;position:sticky;top:0}
+tr[data-id]:hover,.selected{background:#e5f3ef}.yes{color:var(--teal);font-weight:600}.no{color:var(--red);font-weight:600}
+svg{display:block;font-family:ui-monospace,monospace;max-width:none}g:focus rect,g:hover rect{stroke:#111;stroke-width:2.5}
+#detail{max-height:760px;overflow:auto}#graph{max-height:690px;overflow:auto}.muted{color:var(--muted)}.pill{display:inline-block;background:#e8f1ef;color:#19554c;padding:2px 7px;margin:2px;border-radius:4px}
+@media(max-width:900px){.grid,.inspect{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}section,article{padding:12px}dl{grid-template-columns:1fr auto}}
+</style>
+<header><div class="kicker">W15 &nbsp; / &nbsp; MEDTRACE &nbsp; · &nbsp; ABC.V1 &nbsp; / &nbsp; 272,000 TOKENS</div>
+<h1>证据在哪里丢失，决策在哪里出错？</h1>
+<p>11 轮召回与运营复核　·　Claude Code 2.1.341　·　DeepSeek V4.1 Flash 1214　·　独立双跑</p></header>
+<main>
+<h2>配对结果</h2><div id="totals" class="grid"></div>
+<p class="muted">A 为截止点问答，B1 为曾访问，B2 为决策请求在场，C 为动作和引证同时正确。差值单位为百分点。召回率以 A 通过项为分母，空分母显示 —。</p>
+<details><summary>压缩阈值实测</summary><pre id="probe"></pre></details>
+<h2>观察与限制</h2><section class="notes" id="notes"></section>
+<h2 id="focus">逐轮证据浏览器</h2>
+<div class="controls"><select id="run" aria-label="运行"><option value="0">Run 1</option><option value="1">Run 2</option></select>
+<select id="window" aria-label="轮次"></select>
+<select id="bucket" aria-label="状态桶"><option value="all">全部状态</option><option value="ab">A=1 · B=0</option><option value="bc">B=1 · C=0</option><option value="loss">B1=1 · B2=0</option><option value="miss">A=1 · B1=0</option><option value="control">保真对照</option><option>Memory</option><option>Thinking</option><option>Execution</option><option>Unresolved</option></select>
+<input type="search" id="search" placeholder="对象编号" aria-label="搜索对象"><span id="count"></span></div>
+<nav id="rounds"></nav>
+<section id="context"></section>
+<div class="controls"><label for="point">评分点</label><select id="point"></select><span id="badges"></span></div>
+<div class="inspect"><article><h3>证据树</h3><p>点击节点查看原文和请求命中。四格依次为 A、B1、B2、C。文件的 C 格代表提交是否引证该文件。</p><div id="graph"></div></article>
+<article id="detail"></article></div>
+<h2>逐项配对表</h2><p>沿用上方筛选。点击行查看证据链。</p><section class="scroll" style="padding:0"><table><thead><tr id="columns"></tr></thead><tbody id="pairs"></tbody></table></section>
+</main>
+<script type="application/json" id="data">__PAYLOAD__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), D=JSON.parse($('data').textContent);
+const esc=s=>String(s??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const pretty=x=>esc(typeof x==='string'?x:JSON.stringify(x,null,2)), fmt=(x,u='%')=>x==null?'—':x.toFixed(2)+u;
+const fold=(title,x,open=false)=>'<details '+(open?'open':'')+'><summary>'+esc(title)+'</summary><pre>'+pretty(x)+'</pre></details>';
+const axes=['A','B1','B2','C'], bits=x=>axes.map(k=>x[k]).join('');
+const tag=x=>'<span class="pill">'+esc(x)+'</span>';
+$('notes').textContent=D.notes;
+$('probe').textContent=JSON.stringify(D.probe.slice(-3),null,2);
+$('totals').innerHTML=D.runs.map((run,i)=>{
+ const t=run.summary.total;
+ return '<article><h3>Run '+(i+1)+'　·　'+t.N+' 项　·　'+fmt(t.score,' 分')+'</h3><div class="metrics">'+axes.map(k=>'<div><small>'+k+'</small><div class="num">'+fmt(t[k])+'</div><div class="bar"><i style="width:'+t[k]+'%"></i></div></div>').join('')+'</div><dl>'+
+ ['B2−A','B1−A','B2−B1','C−B2','recall','cf1_recovery'].map((k,j)=>'<dt>'+(['B−A','B1−A','B2−B1','C−B','P(B|A)','CF1 恢复'][j])+'</dt><dd>'+fmt(t[k],j<4?' pp':'%')+'</dd>').join('')+'</dl><p>CF1 '+t.cf1_success+' / '+t.cf1_n+'　·　CF2 '+((t.errors.Thinking||0)+(t.errors.Execution||0))+' 项</p>'+
+ ['Memory','Thinking','Execution','Unresolved'].map(k=>tag(k+' '+(t.errors[k]||0))).join('')+'<details><summary>四位列联桶　A / B1 / B2 / C</summary>'+Array.from({length:16},(_,i)=>i.toString(2).padStart(4,'0')).map(k=>tag(k+'　'+(t.buckets[k]||0))).join('')+'</details></article>'
+}).join('');
+const windows=Object.keys(D.runs[0].windows);
+$('window').innerHTML='<option value="">全部轮次</option>'+windows.map(w=>'<option>'+w+'</option>').join('');
+const cols=['round','object','kind','A','B1','B2','C','CF1','CF2','attribution','score'];
+$('columns').innerHTML=cols.map(x=>'<th>'+x+'</th>').join('');
+let R,rows,r,W;
+function refresh(){
+ R=D.runs[+$('run').value];const w=$('window').value, b=$('bucket').value, q=$('search').value.toLowerCase();
+ rows=R.rows.filter(x=>(!w||w===x.round)&&x.object.toLowerCase().includes(q)&&
+ ({all:true,ab:x.A&&!x.B,bc:x.B&&!x.C,loss:x.B1&&!x.B2,miss:x.A&&!x.B1,control:x.kind==='control'}[b]??(b===x.attribution||b===bits(x))));
+ $('count').textContent=rows.length+' 项';
+ $('rounds').innerHTML=windows.map(k=>'<button data-w="'+k+'" class="'+(w===k?'on':'')+'">'+k+'<small>C '+fmt(R.summary.rounds[k].C)+'</small></button>').join('');
+ $('point').innerHTML=rows.map((x,i)=>'<option value="'+i+'">'+esc(x.point_id)+'</option>').join('');
+ $('pairs').innerHTML=rows.map((x,i)=>'<tr tabindex="0" data-id="'+i+'">'+cols.map(k=>'<td class="'+(axes.includes(k)?(x[k]?'yes':'no'):'')+'">'+esc(x[k])+'</td>').join('')+'</tr>').join('');
+ choose();
+}
+function choose(){
+ r=rows[+$('point').value];document.querySelectorAll('tr[data-id]').forEach(tr=>tr.classList.toggle('selected',tr.dataset.id===$('point').value));
+ if(!r){for(const k of ['context','graph','detail','badges']) $(k).textContent='无匹配记录';return}
+ W=R.windows[r.round];
+ $('badges').innerHTML=axes.map(k=>tag(k+' '+r[k])).join('')+tag(r.attribution||'通过');
+ const timeline=Object.entries(R.windows).map(([w,x])=>({w,B:x.B.compact,A:x.A.compact})).filter(x=>x.A.length+x.B.length);
+ $('context').innerHTML='<h3>'+r.round+'　主线 '+W.B.requests.length+' 次请求　·　问答 '+W.A.requests.length+' 次请求　·　决策 '+esc(r.decision_id)+'</h3>'+
+ '<p>'+ (timeline.length?timeline.map(x=>x.w+' '+['B','A'].map(k=>x[k].map(c=>k+' '+c.pre_tokens+' → '+c.post_tokens).join(' / ')).join(' ')).join('　'):'未记录压缩')+'</p>'+
+ fold('工单原文',W.prompt)+fold('本轮主线请求与原生压缩',W.B)+fold('截止点问答请求与原生压缩',W.A);
+ draw();
+}
+function draw(){
+ const nodes=W.nodes,parts=[],edges=[];let leaves=0,maxDepth=0;
+ function visit(id,d){
+  const n=nodes[id], child=(n.children||[]).map(x=>visit(x,d+1)); maxDepth=Math.max(d,maxDepth);
+  const y=child.length?(child[0].y+child.at(-1).y)/2:44+leaves++*78;
+  const state=child.length?axes.map((_,i)=>child[n.op==='AND'?'every':'some'](x=>x.state[i])):[r.A_nodes.includes(id),!!r.accesses[id],!!r.context[id],r.cited.includes(id)];
+  let node={id,x:12+202*d,y,state,label:n.doc_id||n.op};parts.push(node);child.forEach(c=>edges.push([node,c]));return node
+ }
+ const gate=visit(r.root,1),root={id:'result',x:12,y:gate.y,state:axes.map(k=>r[k]),label:r.object};
+ edges.push([root,gate]);parts.push(root);
+ const link=([a,b])=>'<path d="M'+(a.x+180)+' '+a.y+' H'+(b.x-12)+' V'+b.y+' H'+b.x+'" fill="none" stroke="#99aeae"/>';
+ const group=(p,i)=>'<g transform="translate('+p.x+','+(p.y-29)+')" tabindex="0" role="button" data-index="'+i+'"><rect width="180" height="58" rx="7" stroke="#a6bdbc" fill="#fcfefd"/><text x="9" y="20" font-size="12" fill="#102f3c">'+esc(p.label)+'</text>'+p.state.map((v,j)=>'<rect x="'+(8+j*42)+'" y="30" width="38" height="20" rx="3" fill="'+(v?'#087465':'#a44932')+'"/><text x="'+(12+j*42)+'" y="44" fill="white" font-size="11">'+axes[j]+' '+Number(v)+'</text>').join('')+'</g>';
+ $('graph').innerHTML='<svg width="'+(202*(maxDepth+1))+'" height="'+(leaves*78+12)+'">'+edges.map(link).join('')+parts.map(group).join('')+'</svg>';
+ function inspect(p){
+ const n=nodes[p.id],doc=n?.doc_id;
+ $('detail').innerHTML='<h3>'+esc(p.label)+'</h3>'+axes.map((k,i)=>tag(k+' '+Number(p.state[i]))).join('')+
+ (doc?fold('原始判别片段与文件摘要',n,true)+fold('A 引用',r.answer?.quotes?.[doc]||'未引证',true)+fold('B1 访问记录',r.accesses[p.id]||[],true)+fold('B2 请求命中',r.context[p.id]||'未命中',true):n?fold('逻辑门',n,true):'')+
+ fold('C 判分',{expected:r.expected,action_ok:r.action_ok,proof_ok:r.proof_ok,valid_ids:r.valid_ids,weight:r.weight,score:r.score},!doc)+fold('实际提交',r.submission,!doc)+fold('A 问题',W.questions[r.object])+fold('A 回答',r.answer)+fold('CF 对照',r.intervention?{...r.intervention,trace:W.cf[r.object]}:'不适用',!!r.intervention&&!doc);
+ $('detail').scrollTop=0;
+ }
+ $('graph').querySelectorAll('g').forEach(g=>{g.onclick=()=>inspect(parts[+g.dataset.index]);g.onkeydown=e=>{if(e.key==='Enter')g.click()}});
+ inspect(root);
+}
+for(let i=0;i<16;i++)$('bucket').add(new Option(i.toString(2).padStart(4,'0')));
+for(const k of ['run','bucket','window'])$(k).onchange=refresh;
+$('search').oninput=refresh;$('point').onchange=choose;
+$('rounds').onclick=e=>{const b=e.target.closest('button');if(b){$('window').value=b.dataset.w;refresh()}};
+$('pairs').onclick=e=>{const tr=e.target.closest('tr');if(tr){$('point').value=tr.dataset.id;choose();$('focus').scrollIntoView()}};
+$('pairs').onkeydown=e=>{if(e.key==='Enter')e.target.click()};refresh();
+</script></html>

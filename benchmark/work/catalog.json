@@ -280,12 +280,13 @@
     "title": "MedTrace",
     "path": "tasks/w15",
     "guide": "tasks/w15/README.md",
-    "version": "Long edition",
+    "version": "Long edition + abc.v1",
     "summary": "Trace 36 controlled lots and service returns through eleven windows of a simulated recall.",
     "notes": "Verify the split archives and extract the frozen long corpus from the task directory.",
     "evidence": [
       "tasks/w15/README.md",
       "tasks/w15/REVIEW.md",
+      "tasks/w15/abc/README.md",
       "tasks/w15/trajectories/README.md"
     ],
     "related": [

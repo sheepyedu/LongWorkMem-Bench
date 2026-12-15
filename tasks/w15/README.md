@@ -1,5 +1,7 @@
 # W15 MedTrace long edition
 
+[MedTrace abc.v1](abc/README.md) adds an eleven-window, 130-point paired memory and decision track. The commands below reproduce the historical long edition.
+
 MedTrace is an eleven-window benchmark for a simulated medical-device recall desk. The incoming executive opens the Day 3 handover and the first decision window together. The evaluator tracks 36 controlled lots, relabeled consignments and work-in-progress batches, along with hospital shortages, investigations and an 18-item dual-regulator inspection. Six later windows cover relabelled service returns, carrier closeout, assay independence, stock re-entry, service restoration and effectiveness review. The continuation has 60 operating dockets and 24 closing inquiries.
 
 The benchmark uses fictional operating records and published archives. FDA event records describe reported events in the underlying public datasets. The simulated manufacturing and custody records govern the decisions for the fictional lots.
