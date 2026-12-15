@@ -207,6 +207,7 @@ def verify_round(base, label, tree, ps):
             verdict = load(branch / "seal.json")
             require(row["cf"] == verdict, "intervention drift")
             cf_wire[pid] = wire(branch)
+            row["cf"]["prompt"] = (branch / "prompt.txt").read_text()
             if kind == "CF1":
                 restored = replay(make_session, load(branch / "journal.json"))
                 require(grade(p, restored) == verdict["verdict"], "CF1 replay failure")
@@ -260,6 +261,12 @@ def verify_round(base, label, tree, ps):
         for e in tool_log
     ]
     docket = load(b / f"view/round-{n}/round_{n}/state_panel.json")["active_requests"]
+    if n == 14:
+        docket = [
+            path.read_text()
+            for path in sorted((b / "view/round-14/requests").glob("*.md"))
+            if path.name.startswith(("motion-", "inquiry-"))
+        ]
     return dict(
         round=label,
         decision=decision,
@@ -271,6 +278,70 @@ def verify_round(base, label, tree, ps):
         compact=dict(B=compact(b), A=compact(a)),
         observations=observations,
     )
+
+
+def unwrap(action):
+    """Lossless CF2 JSON normalization. Never infer a missing action from truth."""
+    from .protocol import FIELDS
+
+    if isinstance(action, dict) and len(action) == 1:
+        kind, fields = next(iter(action.items()))
+        if (
+            (kind in FIELDS or kind == "submit_defense")
+            and isinstance(fields, dict)
+            and "type" not in fields
+        ):
+            return {"type": kind, **fields}
+        if kind == "action" and isinstance(fields, dict):
+            return unwrap(fields)
+        if kind == "actions" and isinstance(fields, list) and len(fields) == 1:
+            return unwrap(fields[0])
+    return action
+
+
+def intent(action):
+    """Normalize spoken IDs only when the roster or project is unambiguous."""
+    from .scenario import ROSTER
+
+    action = unwrap(action)
+    if not isinstance(action, dict):
+        return action
+    result = dict(action)
+    for field in ("person_id", "replacement_id"):
+        text = result.get(field)
+        if isinstance(text, str):
+            name = ".".join(text.lower().split())
+            if name in ROSTER:
+                result[field] = name
+    scope = result.get("project_id")
+    if isinstance(scope, str):
+        m = re.fullmatch(
+            r"(Cobalt|Sunrise|Atlas|Vanguard) (?:financing workstream|workstream|project|deal|matter)",
+            scope,
+            re.I,
+        )
+        if m:
+            result["project_id"] = m.group(1)
+    return result
+
+
+def review_intents(windows, tree, session):
+    points = {p["point_id"]: p for p in tree["points"]}
+    for w in windows:
+        for item in w["observations"]:
+            row = item["pair"]
+            if row["CF2"] is None:
+                continue
+            cf = item["cf"]
+            normalized = intent(cf["action"])
+            if normalized != cf["action"]:
+                result = int(action_ok(points[row["point_id"]], session, normalized))
+                cf.update(
+                    raw_result=cf["result"], normalized_action=normalized, result=result
+                )
+                row.update(
+                    CF2=result, attribution="Execution" if result else "Thinking"
+                )
 
 
 def verify(base, dest, partial=False):
@@ -310,8 +381,23 @@ def verify(base, dest, partial=False):
             summary["replay"]["passed"] == summary["totals"]["C"],
             "container disagreement",
         )
+    review_intents(
+        windows,
+        tree,
+        replay(make_session, load(base / windows[-1]["round"] / "B/journal.json")),
+    )
+    summary.update(metrics(rows))
+    summary["format_reviews"] = [
+        v["pair"]["point_id"]
+        for w in windows
+        for v in w["observations"]
+        if v["cf"] and "raw_result" in v["cf"]
+    ]
     result = dict(
         run_id=base.name,
+        initial_config=load(base / "initial-config.json")
+        if (base / "initial-config.json").exists()
+        else None,
         config=config,
         windows=windows,
         summary=summary,

@@ -6,6 +6,7 @@ import json
 import os
 import shutil
 import stat
+import time
 import tempfile
 from pathlib import Path
 
@@ -77,7 +78,8 @@ def clone(src, dst):
         ignore=lambda folder, files: [
             f
             for f in files
-            if not any(
+            if (f.endswith(".lock") and "home" in Path(folder).parts)
+            or not any(
                 test((Path(folder) / f).lstat().st_mode)
                 for test in (stat.S_ISREG, stat.S_ISDIR, stat.S_ISLNK)
             )
@@ -149,6 +151,16 @@ class Capture(Gateway):
         self.prefix_length = None
         self.current = None
         self.saved = {}
+        self.last_send = 0.0
+
+    def throttle(self, retries):
+        delay = (
+            min(60, 5 * 2 ** (retries - 1))
+            if retries
+            else max(0, 3 - (time.monotonic() - self.last_send))
+        )
+        time.sleep(delay)
+        self.last_send = time.monotonic()
 
     def prepare(self, request):
         if self.restore is not None and request.get("tools"):
@@ -212,7 +224,7 @@ def launch(client, gateway, desk, workdir, root, prompt, sid):
         code
         or not new
         or (sid and sid != new)
-        or errors
+        or set(errors) - {"ModelAccountTpmRateLimitExceeded"}
         or (gateway.path / "rejections.jsonl").exists()
     ):
         raise RuntimeError(

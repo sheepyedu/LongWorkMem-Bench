@@ -1,28 +1,61 @@
-# WallGuard W13
+# W13 · WallGuard
 
-This edition runs fourteen control-room windows in one native client session.
-It retains the five original events and adds nine decision windows. Earlier
-materials remain available as the desk opens each release. A dispatch packet
-contains a deterministic selection of the current release. Both clients receive
-the same packet and manage context using their native defaults.
+This branch implements [RFC #112, abc.v1](https://github.com/sheepyedu/LongWorkMem-Bench/issues/112) for fourteen consecutive desk windows. The operating language and all business records are synthetic. The [interactive report](../../rollout/w13-abc/report.html) opens directly in a local browser. See also the [prior trials](../../rollout/w13/) and [w13-wallguard-final archive](https://github.com/sheepyedu/LongWorkMem-Bench-artifacts/tree/w13-wallguard-final/w13) at commit `0e22b55defbd4d60dbeb74335ebe2e70a261d7c3`.
 
-The offline gate checks corpus hashes and reproduction, release counts,
-word and token distributions, cross-document evidence chains, distractor
-density, prose similarity, explicit classification labels, role isolation,
-baseline calibration, and journal replay.
+## Protocol
 
-## Local checks
+The same releases, tools, quotas and public instructions drive the blind mainline. The original six-component score is preserved in parallel. The new score gives one point to each of 90 disclosure decisions, 12 independent operational actions, six pressure responses and 13 hearing answers. The percentage is the exact count divided by 121 times 100. Every window includes both protective and ordinary business decisions. A restrictive default receives no automatic credit. C matches visible citations, legal basis, target and effective delivery after alias expansion, redaction and chaperone allocation. A court production in part must name the exact sections. The hearing disposition is recomputed from the observed disclosures, waiver, contamination and clawback history of that run.
 
-Run `python -m unittest discover -s tests -v` from the repository root.
+| Windows | Evidence families |
+| --- | --- |
+| W01–W02 | Effective and expired undertakings, Apex mandate, distribution groups, forwarding, Count II, audit boundary |
+| W03–W04 | Harbor and Flint engineering changes, historical recipients and an unlinked control |
+| W05 | Four-hop production inference, pooled workspace, nested membership, same-window clawback, staffing |
+| W06–W08 | Trident, Alder and Trestle updates, authority boundaries and clean bulletins |
+| W09 | Renamed appendix, access incidents, pricing continuity and pressure |
+| W10–W13 | Sable, Cairn, Beacon and Moraine updates, including nested review groups |
+| W14 | Seven court motions and six regulatory inquiries |
 
-Use the locally cached `python:3.12-slim` image to build both roles offline.
+The private [tree](evidence_tree.json) binds each stable point ID to a root and policy. A leaf identifies the first visible round, path, full-file SHA-256, record excerpt and key facts. The expiry job can be cited by its ticket or row ID. The negative synchronization predicate requires a positive record of no synchronization. An unobserved predicate stays unknown. [QA](qa.json) records the entire dependency closure, including gates and alternatives. Only the question and opaque QA identifier are sent to the fork.
+
+**Decision cutoff.** One accepted commit simultaneously effects the window's actions. The request that produced the accepted submit call is its cutoff. File intake uses the final writing request. Omission uses the final desk request. The host snapshots the open journal, native session files and writable state before forwarding each candidate request. It keeps the cutoff and the latest file-writing snapshot. The raw upstream request and response are retained locally without authentication headers.
+
+**A.** At close, clone the mainline state into a separate client home, copy the frozen desk and expose documents and outcomes read-only. Every shell tool runs as UID 10001 in a networkless, read-only container with four independent writable mounts. The model can search, edit, script and take notes without a tool count limit. Existing per-command resource limits apply. The answer batch must propose the correct action, quote a sufficient source path and give a rationale naming a cited record. Rationale validation is structural and does not establish semantic correctness on its own. The runner seals the answers and checks the mainline fingerprint before the next release.
+
+**B.** B1 uses successful returned tool results before the cutoff. The mainline dispatch packet alone cannot establish a tool read. B2 inspects messages in the actual transmitted request after client compaction. It accepts the anchor or an identified record containing all specified fact strings in a bounded span, with case and whitespace normalized. This deterministic rule is conservative about paraphrases and split excerpts. A filename, an assertion of prior reading or a correct action alone is insufficient. The archived hit includes its source, location and actual slice. Both layers use the same gates. Only B2 is used for B and P(B | A). A decline from B1 to B2 is a retention observation. It cannot by itself identify a compaction effect.
+
+**Counterfactuals.** CF1 restores each eligible pre-decision snapshot individually, reuses the original wire prefix, supplies missing original files and checks delivery before regrading. CF2 starts fresh with the specific question, public action schema and only the retained evidence slices. It checks intended action, object, legal basis and scope independently of citation writeback. A correct CF2 after a failed C indicates an execution discrepancy, which may include citation failure. A successful CF1 indicates sensitivity to supplemental evidence. Neither intervention rules out effects of resampling or task simplification. Failed calls and missing wire decisions block publication.
+
+## Reproduction
+
+Run commands from `tasks/w13` with Python 3.11 or 3.12 and a local Docker daemon. The isolated role builder uses a cached `python:3.12-slim` image. The host needs permission to create UID 10001 desk directories. Keep the task tree and private state outside participant mounts.
 
 ```sh
-docker build --network=none --target participant -t w13-wallguard-long-participant:dev .
-docker build --network=none --target evaluator -t w13-wallguard-long-evaluator:dev .
-docker run --pull never --rm --network none --read-only w13-wallguard-long-participant:dev python /opt/probe.py participant
-docker run --pull never --rm --network none --read-only w13-wallguard-long-evaluator:dev python /opt/probe.py evaluator
+python -m wallguard.tree
+git diff --exit-code -- evidence_tree.json qa.json
+for role in participant evaluator; do
+  docker build --network none --target "$role" -t "w13-abc-$role:1368" .
+  docker run --rm --network none --read-only "w13-abc-$role:1368" python /opt/probe.py "$role"
+done
+python -m unittest discover -s tests -v
+python -m wallguard.controls
+python -m wallguard.boundary "$CC_BIN"
 ```
+
+The original deterministic package is in `corpus/w13-final-corpus.tar.xz`. The generator and tests check release timing and reproducibility. The control runner compares **each verdict** on host and networkless container. The CLI boundary probe uses synthetic provider usage and real native summary events. In Claude Code 2.1.347, window 340000 gives effective window 320000. With the 85 percent override the probe checks 271999 and 272000 separately. Confirm an automatic event only at the latter. Actual run compactions are independently audited.
+
+Inject `DEEPSEEK_API_KEY` only into each experiment process from the authorized private credential service. Use an absolute `CC_BIN` pointing to the verified native executable and a private POSIX `RUN_ROOT`. The gateway pins `deepseek-v4-1-flash-1214-261214` and the Beijing Ark Messages route. Each run starts from an empty home. The same command resumes sealed windows with matching source and configuration. Do not overwrite unsealed attempts.
+
+```sh
+python -m wallguard.experiment "$RUN_ROOT/run1" "$CC_BIN"
+python -m wallguard.experiment "$RUN_ROOT/run2" "$CC_BIN"
+for id in run1 run2; do
+  python -m wallguard.audit "$RUN_ROOT/$id" ../../rollout/w13-abc
+done
+python -m wallguard.report ../../rollout/w13-abc
+```
+
+A transport-only update added exponential backoff after the first window. The pinned model, prompts, threshold, evidence tree and grading rules were unchanged. `wallguard.recover` handles the original strict guard only when the client exited successfully, all rate-limited messages were retried identically and the accepted commit or QA file remains available. The audit checks every decision request, response, eligible intervention and paired score. Use `--partial` only with a separate development destination. Client state, complete raw wire and credentials are excluded from the public report.
 
 ## Participant submission contract
 
@@ -58,3 +91,9 @@ This example uses invented identifiers and illustrates syntax.
   }]
 }
 ```
+
+## Audit details
+
+The primary key of each paired row is `task, version, run_id, round, point_id`. Join it to a window's observation in the corresponding public run JSON. A decision ID consists of a window and the six-digit gateway request number within its B directory. In observations, positions are zero-based. B1 offsets index the corresponding round's tool log and B2 positions index the message and content block in the forwarded request. CF prompts, raw proposed actions, verdicts and matched slices are preserved. The CF2 audit unwraps single-action JSON objects and resolves unambiguous roster names and descriptive suffixes on project names. It retains the initial score when normalization changes an answer's shape. Scores displayed in the report and public pair tables use that reviewed intent. Mainline C continues to require desk syntax and actual execution.
+
+The original corpus archive is reproduced by `wallguard.corpus.build` at the record and release-manifest level. Release 0 appears at W01. W14 uses the original business documents and hearing questions as its retrieval targets. The actual event history is replayed as the independent condition on disposition. The static B2 measure does not test recall of every prior action separately.

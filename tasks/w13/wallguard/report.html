@@ -43,7 +43,8 @@ a{color:var(--blue)}header a{color:#a3eee1}footer{padding:8px 2px 28px}#point{ma
 <p class="muted">A 衡量截止后使用原有历史与只读档案答对问题的能力。B1 记录决策前工具返回的证据，B2 记录决策请求中保留的证据，C 按实际交付重放。每点等权，B 取 B2。差值单位为百分点。</p>
 <div class="scroll" id="groups"></div>
 <p class="muted">压缩前后按首次主线压缩所在窗口切分，触发窗计入后段。不同窗口的任务组合不同。留存损失也可能来自工具结果裁剪或未被识别的改写。</p>
-<div id="findings"></div>
+<div id="findings"></div><h3>主线输入与自动压缩</h3>
+<p class="muted">每根柱代表一次实际发送成功的请求。虚线表示客户端 272,000 的触发阈值。原生事件记录的是调用结束后累计的上下文用量，下一次调用时可能已越过阈值。悬停查看请求编号。</p><div id="timelines" class="row"></div>
 </section>
 <section><h2>逐窗复核</h2>
 <div class="controls"><label>运行 <select id="run"></select></label><label>窗口 <select id="round"></select></label><label>AB1B2C <select id="bucket"></select></label><label>归因 <select id="attr"></select></label><button id="reset">清除筛选</button></div>
@@ -55,7 +56,7 @@ a{color:var(--blue)}header a{color:#a3eee1}footer{padding:8px 2px 28px}#point{ma
 <div id="evidence"></div>
 </section>
 <section><h2 id="tablehead">逐项配对</h2><div id="table" class="scroll"></div></section>
-<footer><p>CF1 对 A=1、B2=0、C=0 的项目逐项补回缺失原文并重评。CF2 对 B2=1、C=0 的项目单独询问动作，正确归 Execution，错误归 Thinking。空分母显示 N/A。</p>
+<footer><p>CF1 对 A=1、B2=0、C=0 的项目逐项补回缺失原文并重评。CF2 对 B2=1、C=0 的项目单独询问动作，正确归 Execution，错误归 Thinking。空分母显示 N/A。CF2 允许无歧义的动作包装、唯一人员名称与项目描述。展开干预详情可对照原始回答、规范化动作与复评结果。</p>
 <small>补证后的恢复支持记忆相关解释。额外提示、重采样、任务简化和先前答案锚定也会改变表现。两次运行用于比较重复性，不能据此宣称统计显著。公开视图保留结构化记录和命中切片，排除私有客户端状态及模型内部推理。</small></footer></main>
 <script type="application/json" id="payload">__PAYLOAD__</script><script>
 const {runs,tree}=JSON.parse(document.getElementById('payload').textContent)
@@ -84,6 +85,17 @@ $('groups').innerHTML=tab(['分组','运行','N',...cols,'B2−B1','留存损失
 const g=r.groups[k];return g?'<tr>'+cells([v,name(i),g.N,...cols.map(x=>pct(g.rates[x])),g.deltas['B2−B1'].toFixed(2),g.loss,g.CF1.join('/'),g.CF2.join(' / ')])+'</tr>':''
 }).join('')).join(''))
 $('findings').innerHTML=runs.map((r,i)=>'<p><b>'+name(i)+'</b>　'+['mosaic','alias','clawback'].map(k=>{const g=r.groups[k];return g?tags[k]+'的 '+g.totals.B1+' 个已访问项中有 '+g.loss+' 个未在决策时命中，最终通过 '+g.totals.C+'/'+g.N:''}).filter(Boolean).join('。')+'。</p>').join('')
+$('timelines').innerHTML=runs.map((r,i)=>{
+ const ws=r.windows, all=ws.flatMap(w=>w.wire.B.filter(q=>q.input).map(q=>({...q,rnd:w.round})))
+ let dx=580/all.length, ticks='',bars='',last=''
+ all.forEach((q,j)=>{
+   let h=q.input/2000,x=4+j*dx
+   bars+='<rect x="'+x+'" y="'+(158-h)+'" width="'+Math.max(dx*.86,.5)+'" height="'+h+'" fill="'+(parseInt(q.rnd.slice(1))%2?'#167f72':'#33699c')+'"><title>'+q.rnd+' / '+q.id+' · '+q.input+' tokens</title></rect>'
+   if(last!==q.rnd){ticks+='<text x="'+x+'" y="175">'+q.rnd.slice(1)+'</text>';last=q.rnd}
+ })
+ let events=ws.flatMap(w=>w.compact.B.map(c=>w.round+'　'+c.pre_tokens.toLocaleString()+' → '+c.post_tokens.toLocaleString()))
+ return '<div style="min-width:0"><b>'+name(i)+'</b> · '+events.length+' 次自动压缩<div style="overflow:auto"><svg viewBox="0 0 590 184">'+bars+'<path d="M4 22 H585" stroke="#b54232" stroke-dasharray="4 4"/><text x="4" y="15">272K</text>'+ticks+'</svg></div>'+events.map(e=>'<p>'+e+'</p>').join('')+'</div>'
+}).join('')
 $('run').innerHTML=runs.map((r,i)=>opt(i,name(i))).join('')
 $('round').innerHTML=opt('','全部')+runs[0].windows.map(w=>opt(w.round,w.round)).join('')
 $('bucket').innerHTML=opt('','全部')+Object.keys(runs[0].summary.buckets).sort().map(k=>opt(k,k)).join('')
@@ -106,8 +118,8 @@ const y=children.length?(children[0].y+children.at(-1).y)/2:40+count++*77
 const x=12+level*203
 for(const c of children)edges+='<path d="M'+c.x+' '+c.y+' C'+(c.x-18)+' '+c.y+' '+(x+197)+' '+y+' '+(x+177)+' '+y+'" fill="none" stroke="#94aeb4" stroke-width="1.6" marker-end="url(#arrow)"/>'
 const states=k===root?cols.map(ky=>item.pair[ky]):[item.Ahits,item.B1,item.B2].map(h=>node.op?status(k,h):!!h[k])
-let label=k===root?p.object:node.op||node.doc_id
-let sub=node.op?node.op+' · '+children.length:'W'+String(node.first_round).padStart(2,'0')
+let label=node.op||node.doc_id
+let sub=node.op?'×'+children.length:'W'+String(node.first_round).padStart(2,'0')
 boxes+='<g data-k="'+esc(k)+'" role="button" tabindex="0" transform="translate('+x+','+(y-30)+')"><title>'+esc(label)+'</title><rect width="175" height="60" rx="7" fill="white" stroke="#b5ccce"/><text x="8" y="19" class="label">'+esc(label.slice(0,20))+'</text><text x="8" y="44">'+sub+'</text>'+states.map((v,i)=>'<rect x="'+(60+i*28)+'" y="29" width="25" height="21" rx="4" fill="'+(v==null?'#dbe3e9':v?'#9fe1d3':'#f6b3a6')+'"/><text x="'+(65+i*28)+'" y="44">'+cols[i]+'</text>').join('')+'</g>'
 return {x,y}
 }
@@ -142,9 +154,9 @@ active=visible.find(v=>v.pair.point_id===id)
 $('table').querySelectorAll('tr[data-id]').forEach(tr=>tr.classList.toggle('pick',tr.dataset.id===id))
 if(!active){for(const k of ['graph','detail','evidence'])$(k).innerHTML='';$('window').textContent='没有匹配项';return}
 const w=run.windows.find(w=>w.round===active.pair.round), p=points[id],s=run.groups[w.round]
-$('window').innerHTML='<p><b>'+w.round+'</b>　'+cols.map(k=>k+' '+pct(s.rates[k])).join('　')+'　主线 '+w.wire.B.length+' 次请求　'+w.tools.length+' 次工具调用　◆ 主线压缩 '+(w.compact.B.map(c=>c.pre_tokens+' → '+c.post_tokens).join(' / ')||'无')+'</p>'
+$('window').innerHTML='<p><b>'+w.round+'</b>　'+cols.map(k=>k+' '+pct(s.rates[k])).join('　')+'　主线 '+w.wire.B.filter(x=>x.input).length+' 次成功请求　'+w.tools.length+' 次工具调用　◆ 主线压缩 '+(w.compact.B.map(c=>c.pre_tokens+' → '+c.post_tokens).join(' / ')||'无')+'</p>'
 draw(active)
-$('evidence').innerHTML='<h3>'+esc(p.question)+'</h3><p>'+cols.map(k=>k+' '+badge(active.pair[k])).join('　')+'　'+esc(active.pair.attribution)+'</p>'+fold('A · 截止点问答',active.A)+fold('C · 提交与生效结果',active.C)+fold('CF1 / CF2 · 干预与复评',active.cf??'不适用')+fold(w.round+' · 工单与听证',w.tickets.length?w.tickets:w.observations.map(v=>points[v.pair.point_id].question))+fold('本窗提交',w.commit)+fold('主线工具回执',w.tools)+fold('请求位置、用量、摘要与压缩事件',{compact:w.compact,wire:w.wire})
+$('evidence').innerHTML='<h3>'+esc(p.question)+'</h3><p>'+cols.map(k=>k+' '+badge(active.pair[k])).join('　')+'　'+esc(active.pair.attribution)+'</p>'+fold('A · 截止点问答',active.A)+fold('C · 提交与生效结果',active.C)+fold('CF1 / CF2 · 干预与复评',active.cf??'不适用')+fold(w.round+' · 工单与听证',w.tickets.length?w.tickets:w.observations.map(v=>points[v.pair.point_id].question))+fold('本窗提交',w.commit)+fold('主线工具回执',w.tools)+fold('请求位置、用量、摘要与压缩事件',{compact:w.compact,wire_input_drops:w.drops,wire:w.wire})
 }
 for(const id of ['run','round','bucket','attr'])$(id).onchange=render
 $('point').onchange=select

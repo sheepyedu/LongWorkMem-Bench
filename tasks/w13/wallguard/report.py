@@ -17,6 +17,17 @@ def report(dest, runs):
         groups = {}
         after = False
         for w in run["windows"]:
+            sent = [r for r in w["wire"]["B"] if "input" in r]
+            w["drops"] = [
+                {
+                    "before": prev["id"],
+                    "before_input": prev["input"],
+                    "after": cur["id"],
+                    "after_input": cur["input"],
+                }
+                for prev, cur in zip(sent, sent[1:])
+                if cur["input"] < prev["input"] * 0.65
+            ]
             after |= bool(w["compact"]["B"])
             for item in w["observations"]:
                 row = item["pair"]

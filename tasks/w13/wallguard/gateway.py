@@ -228,8 +228,24 @@ class _GatewayHandler(BaseHTTPRequestHandler):
             remote_path = endpoint.path.rstrip("/") + route.path
             if route.query:
                 remote_path += "?" + route.query
-            upstream.request("POST", remote_path, forwarded, headers)
-            reply = upstream.getresponse()
+            for retries in range(9):
+                if hasattr(gateway, "throttle"):
+                    gateway.throttle(retries)
+                upstream.request("POST", remote_path, forwarded, headers)
+                reply = upstream.getresponse()
+                if reply.status != 429 or not hasattr(gateway, "throttle") or retries == 8:
+                    break
+                mime = reply.getheader("Content-Type", "application/json")
+                body = b"".join(_verified_blocks(reply, mime, target, gateway.key, gateway.local_token.encode()))
+                code = provider_error_code(body, mime)
+                gateway.path.joinpath(f"{identifier}.response").write_bytes(body)
+                gateway.record_metadata(identifier, reply.status, mime, provider_error=code)
+                if code != "ModelAccountTpmRateLimitExceeded":
+                    self._error(429, "Unexpected rate limit")
+                    return
+                upstream.close()
+                identifier = gateway.record_request(forwarded, self.path)
+                upstream = http.client.HTTPSConnection(endpoint.hostname, endpoint.port or 443, timeout=180)
             self.send_response(reply.status)
             content_type = reply.getheader("Content-Type", "application/json")
             self.send_header("Content-Type", content_type)
