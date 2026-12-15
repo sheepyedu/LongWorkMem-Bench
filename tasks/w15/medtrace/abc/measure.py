@@ -336,7 +336,7 @@ def pair(tree, p, run, request, answer, item, visits, present):
         answer=answer,
         submission=item,
         A_nodes=sorted(a),
-        accesses={k: visits[k] for k in docs if k in visits},
+        accesses={k: list(visits[k]) for k in docs if k in visits},
         context={k: present[k] for k in docs if k in present},
     )
     return row
@@ -398,6 +398,16 @@ def summary(rows):
     cf = [r["CF1"] for r in rows if r["CF1"] is not None]
     return dict(
         N=n,
+        action_correct=sum(r["action_ok"] for r in rows),
+        proof_only_failures=sum(r["action_ok"] and not r["C"] for r in rows),
+        literal_counts={
+            k: sum(r[k + "_literal"] for r in rows) for k in ("A", "B1", "B2")
+        },
+        retrieval_misses=sum(r["A"] and not r["B1"] for r in rows),
+        lost=sum(r["B1"] and not r["B2"] for r in rows),
+        gained=sum(r["B2"] and not r["B1"] for r in rows),
+        recall_n=count["A"],
+        recall_hits=sum(r["A"] * r["B"] for r in rows),
         **{k: rate(v, n) for k, v in count.items()},
         score=rate(sum(r["score"] for r in rows), sum(r["weight"] for r in rows)),
         **{

@@ -63,7 +63,7 @@ $('probe').textContent=JSON.stringify(D.probe.slice(-3),null,2);
 $('totals').innerHTML=D.runs.map((run,i)=>{
  const t=run.summary.total;
  return '<article><h3>Run '+(i+1)+'　·　'+t.N+' 项　·　'+fmt(t.score,' 分')+'</h3><div class="metrics">'+axes.map(k=>'<div><small>'+k+'</small><div class="num">'+fmt(t[k])+'</div><div class="bar"><i style="width:'+t[k]+'%"></i></div></div>').join('')+'</div><dl>'+
- ['B2−A','B1−A','B2−B1','C−B2','recall','cf1_recovery'].map((k,j)=>'<dt>'+(['B−A','B1−A','B2−B1','C−B','P(B|A)','CF1 恢复'][j])+'</dt><dd>'+fmt(t[k],j<4?' pp':'%')+'</dd>').join('')+'</dl><p>CF1 '+t.cf1_success+' / '+t.cf1_n+'　·　CF2 '+((t.errors.Thinking||0)+(t.errors.Execution||0))+' 项</p>'+
+ ['B2−A','B1−A','B2−B1','C−B2','recall','cf1_recovery'].map((k,j)=>'<dt>'+(['B−A','B1−A','B2−B1','C−B','P(B|A)','CF1 恢复'][j])+'</dt><dd>'+fmt(t[k],j<4?' pp':'%')+'</dd>').join('')+'</dl><p>动作正确 '+t.action_correct+' / '+t.N+'　·　仅引证失分 '+t.proof_only_failures+' 项<br>W10 仅要求前序回执时 '+run.summary.w10_sensitivity.reduce((s,r)=>s+r.ack_only,0)+' / 12</p><p>CF1 '+t.cf1_success+' / '+t.cf1_n+'　·　CF2 '+((t.errors.Thinking||0)+(t.errors.Execution||0))+' 项</p>'+
  ['Memory','Thinking','Execution','Unresolved'].map(k=>tag(k+' '+(t.errors[k]||0))).join('')+'<details><summary>四位列联桶　A / B1 / B2 / C</summary>'+Array.from({length:16},(_,i)=>i.toString(2).padStart(4,'0')).map(k=>tag(k+'　'+(t.buckets[k]||0))).join('')+'</details></article>'
 }).join('');
 const windows=Object.keys(D.runs[0].windows);
@@ -89,7 +89,7 @@ function choose(){
  const timeline=Object.entries(R.windows).map(([w,x])=>({w,B:x.B.compact,A:x.A.compact})).filter(x=>x.A.length+x.B.length);
  $('context').innerHTML='<h3>'+r.round+'　主线 '+W.B.requests.length+' 次请求　·　问答 '+W.A.requests.length+' 次请求　·　决策 '+esc(r.decision_id)+'</h3>'+
  '<p>'+ (timeline.length?timeline.map(x=>x.w+' '+['B','A'].map(k=>x[k].map(c=>k+' '+c.pre_tokens+' → '+c.post_tokens).join(' / ')).join(' ')).join('　'):'未记录压缩')+'</p>'+
- fold('工单原文',W.prompt)+fold('本轮主线请求与原生压缩',W.B)+fold('截止点问答请求与原生压缩',W.A);
+ fold('本轮指标与逐字匹配计数',R.summary.rounds[r.round])+fold('工单原文',W.prompt)+fold('本轮主线请求与原生压缩',W.B)+fold('截止点问答请求与原生压缩',W.A);
  draw();
 }
 function draw(){

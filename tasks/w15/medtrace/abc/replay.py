@@ -4,7 +4,7 @@ from collections import Counter
 import json
 import sys
 from pathlib import Path
-from .tree import load, build, questions, validate, WINDOWS, require
+from .tree import load, build, questions, validate, WINDOWS, require, evaluate
 from .measure import pair, history_entry, summary, score, action, leaves
 from ..common import digest, encode
 
@@ -12,6 +12,9 @@ from ..common import digest, encode
 def replay(rows):
     index = load()
     history = {}
+    sensitivity = []
+    cases = {c["case_id"]: c for c in index["long"]["cases"]}
+    ids = {r["case_key"]: r["document_id"] for r in index["records"] if r["case_key"]}
     require(len({r["run_id"] for r in rows}) == 1, "mixed runs")
     for w in WINDOWS:
         tree, extra = build(index, history)
@@ -51,6 +54,30 @@ def replay(rows):
                 r["accesses"],
                 r["context"],
             )
+            if w == "W10":
+                # Counter-score with the W08 ACK alone as the historical link.
+                # Do not alter the primary gate, assignment or intervention.
+                prior = cases[cases[p["object"]]["prior_case"]]
+                keys = [prior["queue_key"]]
+                for role in ("authority", "intake", "transport", "plant"):
+                    keys.extend(prior["roles"][role])
+                waived = {
+                    k for k, n in docs.items() if n["doc_id"] in {ids[x] for x in keys}
+                }
+                require(len(waived) == 5, "identity link")
+                supported = evaluate(
+                    tree["nodes"], p["root"], set(row["cited"]) | waived
+                )
+                sensitivity.append(
+                    dict(
+                        point_id=p["point_id"],
+                        strict=row["C"],
+                        ack_only=int(
+                            row["action_ok"] and row["valid_ids"] and supported
+                        ),
+                        waived=sorted(waived),
+                    )
+                )
             if not row["C"]:
                 row["attribution"] = "Unresolved"
                 if row["B"] or row["A"]:
@@ -71,6 +98,11 @@ def replay(rows):
     require(all(r["round"] in WINDOWS for r in rows), "invalid round")
     return dict(
         total=summary(rows),
+        by_kind={
+            k: summary([r for r in rows if r["kind"] == k])
+            for k in ("action", "control")
+        },
+        w10_sensitivity=sensitivity,
         rounds={w: summary([r for r in rows if r["round"] == w]) for w in WINDOWS},
     )
 

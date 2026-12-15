@@ -187,6 +187,13 @@ class ABC(unittest.TestCase):
         )
         self.assertEqual(row["A"], 0)
 
+    def test_future_visits_do_not_mutate_decisions(self):
+        hits = {k: [{"request": "W01.0001"}] for k in self.docs}
+        row = pair(self.tree, self.p, "test", "d", {}, {}, hits, {})
+        key = next(iter(hits))
+        hits[key].append({"request": "W02.0001"})
+        self.assertEqual(len(row["accesses"][key]), 1)
+
     def test_interventions(self):
         from medtrace.abc.tree import source
 

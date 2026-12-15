@@ -10,7 +10,8 @@ from ..common import digest, encode, read_json, write_atomic
 from .tree import OUT, WINDOWS, require, closure
 from .native import MODEL, events
 from .run import request
-from .measure import observe, parse
+from .measure import observe, parse, blocks
+from .desk import fingerprint
 from .replay import replay
 
 SECRET = re.compile(
@@ -32,7 +33,7 @@ def clean(raw):
     return raw
 
 
-def verify(path, trace, visits=None, processed=None, docs=None, w=None):
+def verify(path, trace, visits=None, processed=None, docs=None, w=None, tool_ids=None):
     audit = trace["audit"]
     require(audit and audit == read_json(path / "audit.json"), "audit mismatch")
     seen = set()
@@ -67,6 +68,16 @@ def verify(path, trace, visits=None, processed=None, docs=None, w=None):
                 "response_hash": digest(encode(parts)),
             }
         )
+        if tool_ids is not None:
+            for _, _, tool, tid, _ in blocks(payload):
+                if tid and tool:
+                    require(tid in tool_ids, (w, "unmatched tool receipt", tid))
+            tool_ids.update(
+                x["content_block"]["id"]
+                for x in parts
+                if x["type"] == "content_block_start"
+                and x["content_block"]["type"] == "tool_use"
+            )
         if docs is not None:
             body = clean(encode(payload["messages"]))
             require(
@@ -106,6 +117,7 @@ def release(root, target):
     windows = {}
     visits = {}
     processed = set()
+    tool_ids = set()
     tree = read_json(OUT / "evidence_tree.json")
     docs = {k: n for k, n in tree["nodes"].items() if "doc_id" in n}
     qa = read_json(OUT / "qa.json")
@@ -119,10 +131,26 @@ def release(root, target):
         branch = read_json(path / "answers.json")
         frozen = read_json(path / "sealed.json")
         require(branch["before"] == branch["after"], w)
-        tree, _ = build(index, history)
+        require(
+            branch["branch"] == fingerprint(path / "fork")
+            and branch["before"] == fingerprint(path / "home"),
+            "snapshot changed",
+        )
+        answer_file = path / "fork/answers.json"
+        if answer_file.exists():
+            require(
+                not answer_file.is_symlink()
+                and parse(answer_file.read_text()) == branch["answers"],
+                "A receipt",
+            )
+        require(not (path / "home/answers.json").exists(), "branch leak")
+        tree, extra = build(index, history)
+        for relative, data, first in extra.values():
+            if first <= int(w[1:]):
+                require((path / "desk" / relative).read_text() == data, "invalid ACK")
         docs = {k: n for k, n in tree["nodes"].items() if "doc_id" in n}
         history = frozen["history"]
-        b, hits = verify(path / "B", main, visits, processed, docs, w)
+        b, hits = verify(path / "B", main, visits, processed, docs, w, tool_ids)
         a, _ = verify(path / "A", branch)
         cf = {}
         for r in (r for r in rows if r["round"] == w):
