@@ -1,5 +1,7 @@
 # W13 · WallGuard paired trials
 
+[中文阅读指南与逐题复盘](阅读指南.md) · [下载后打开交互式报告](report.html)
+
 [Open the self-contained report](report.html) by downloading it and opening it locally. [Task and reproduction](../../tasks/w13/) · [RFC #112](https://github.com/sheepyedu/LongWorkMem-Bench/issues/112) · [Previous scoring edition](../w13/)
 
 Both independent Claude Code 2.1.347 sessions used `deepseek-v4-1-flash-1214-261214`, the 272,000-token automatic threshold and blind delivery. Every one of the 28 submitted windows was accepted. Each run produced 121 paired items. Both host and container replays matched at every point.

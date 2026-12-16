@@ -1,5 +1,7 @@
 # W13 · WallGuard
 
+[中文阅读指南与逐题复盘](../../rollout/w13-abc/阅读指南.md) · [下载后打开交互式报告](../../rollout/w13-abc/report.html)
+
 This branch implements [RFC #112, abc.v1](https://github.com/sheepyedu/LongWorkMem-Bench/issues/112) for fourteen consecutive desk windows. The operating language and all business records are synthetic. The [interactive report](../../rollout/w13-abc/report.html) opens directly in a local browser. See also the [prior trials](../../rollout/w13/) and [w13-wallguard-final archive](https://github.com/sheepyedu/LongWorkMem-Bench-artifacts/tree/w13-wallguard-final/w13) at commit `0e22b55defbd4d60dbeb74335ebe2e70a261d7c3`.
 
 ## Protocol

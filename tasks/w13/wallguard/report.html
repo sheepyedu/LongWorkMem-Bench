@@ -27,49 +27,93 @@ tbody tr[data-id]{cursor:pointer}tbody tr[data-id]:hover,tr.pick{background:#e4f
 summary{cursor:pointer;font-weight:600;padding:8px 0}details{border-top:1px solid var(--rule);margin-top:8px}
 pre,.excerpt{font:13px/1.6 ui-monospace,monospace;color:#203853;background:#f3f6f8;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;max-height:335px;overflow:auto;margin:5px 0}
 #detail{overflow:auto;max-height:660px;overflow-wrap:anywhere;border-left:3px solid #6bb6a8;padding-left:15px}
-#graph{overflow:auto;max-height:680px;background:#f7fafa;border-radius:8px}svg{display:block;min-width:600px;width:100%}
+#graph{overflow:auto;max-height:805px;background:#f7fafa;border-radius:8px}svg{display:block;min-width:600px;width:100%}
 svg g[data-k]{cursor:pointer}svg g[data-k]:hover rect:first-child,svg g[data-k]:focus rect:first-child{stroke:#15776e;stroke-width:2.5}
 svg text{font:12px monospace;fill:var(--ink)}svg .label{font-weight:bold;font-size:13px}.legend{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}
 #nav{display:flex;gap:5px;overflow:auto;padding:5px 0 12px}#nav button{font:13px monospace;flex:1;min-width:58px}#nav b{display:block;margin:3px 0}
 a{color:var(--blue)}header a{color:#a3eee1}footer{padding:8px 2px 28px}#point{max-width:100%}
 @media(max-width:890px){.row,.split{grid-template-columns:1fr;gap:0}.split{gap:10px}.grid16{grid-template-columns:repeat(4,1fr)}main{width:95%}section,.card{padding:14px}.metric b{font-size:19px}.cards{gap:7px}}
+header{padding-top:24px;padding-bottom:25px;background:linear-gradient(115deg,#0c293b,#134556)}
+h1{font-size:clamp(25px,3vw,36px)}h2{letter-spacing:.02em}
+button,select,input{font-family:inherit}td button{font:inherit;text-align:left;color:var(--blue);max-width:360px;white-space:normal}
+a{scroll-margin:15px}section{scroll-margin:14px}p{line-height:1.75}details{min-width:0}
+.toplinks{display:flex;gap:20px;flex-wrap:wrap;margin:16px 0 0}.toplinks a{text-decoration:none;color:#fff;font-size:14px}
+#start{padding:0;overflow:hidden}.lede{padding:20px 24px;background:#f7fafb;border-bottom:1px solid var(--rule)}
+.lede p{margin:0}.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:18px 22px 0}.tabs button{font-weight:600;border-radius:20px}
+#insight{padding:16px 24px 24px}.jump{color:var(--blue);border:1px solid #b6cfde;background:#f6fafe;margin:4px 7px 3px 0;text-align:left}
+.note{border-left:3px solid #108274;background:#eff8f6;padding:12px 15px;border-radius:3px;margin:10px 0;line-height:1.8}
+.warn{border-color:#c7792a;background:#fcf6ed}.blue{color:var(--blue)}
+.tracks{padding:12px 16px;border:1px solid var(--rule);border-radius:8px;background:#fcfdfd}
+.band{display:grid;grid-template-columns:minmax(134px,1fr) 1.25fr 90px;align-items:center;gap:10px;margin:12px 0;font-size:14px}
+.band b{font-variant-numeric:tabular-nums;text-align:right}.band .track{height:10px;margin:0}
+#summaryBox{margin-bottom:14px}#summaryBox .card{margin-bottom:0;background:#f8fbfc;padding:14px}
+#summaryBox h3{margin-top:0}.stages{display:grid;gap:9px;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0}
+.stage{padding:12px 14px;border:1px solid #dbe5e7;border-radius:8px;overflow-wrap:anywhere}
+.stage b,.stage small{display:block}.stage strong{display:block;margin:6px 0;font-size:17px}.stage small{font-size:13px}
+.kicker{font-size:12px;letter-spacing:.09em;color:#57717e;font-weight:700}
+.filter{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.filter label{display:grid;gap:4px;color:var(--sub);font-size:13px;max-width:100%}
+input{border-radius:6px;border:1px solid #afbfca;font-size:14px;padding:8px;min-width:0;width:100%}
+#point{width:min(100%,820px);font-size:15px;font-weight:600}#pointrow{margin:14px 0 0}
+#detail{max-height:690px;padding:0 10px 0 18px}#detail h3{margin-top:0}
+#graph svg{min-width:650px}svg text,svg .label{font-family:inherit}
+#graph svg g.chosen rect:first-child{stroke:#087968;stroke-width:2.5;fill:#eaf9f4}
+#files button{font-size:13px;margin:4px 5px 4px 0;text-align:left}
+#table .picked{background:#e4f6f3}#table tr[data-id] td:first-child{color:var(--sub)}
+#table .badge{font-family:inherit}#table td{white-space:nowrap}
+#decision{margin-top:16px;overflow-wrap:anywhere}#decision .card{margin:0}#files{margin:10px 0}
+#docsize{font-variant-numeric:tabular-nums}#story{padding-top:12px}
+#nav button{min-width:62px}.nowrap{white-space:nowrap}#round{max-width:min(290px,80vw)}
+.trace{font-weight:600;color:#294c68}#stats>summary{font-size:18px}#stats{border:none;margin:0}
+#overview .grid16 button:hover{color:white;background:#153b50}
+@media(max-width:890px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}.tracks{margin:5px 0}.tabs,.lede,#insight{padding:14px}.tabs{padding-bottom:0}.tabs button{font-size:13px;padding:6px 8px}.band{grid-template-columns:128px 1fr 72px;font-size:13px;gap:6px}.stage{padding:10px}.stage strong{font-size:15px}#summaryBox .card,#decision .card{margin-bottom:9px}#graph{max-height:375px}#detail{margin-top:12px}#graph svg{min-width:630px}.filter label{width:100%}.filter select{width:100%;max-width:100%!important}#point{font-size:14px}.toplinks{gap:12px}#review{padding:12px}}
 </style></head>
-<body><header><div class="tag">LONGWORKMEM-BENCH / W13 &nbsp; · &nbsp; ABC.V1</div>
-<h1>WallGuard　记忆、判断与执行</h1>
-<p>14 窗信息隔离与特权管理　·　Claude Code × DeepSeek 4.1 Flash 1214　·　272,000 tokens 自动压缩　·　<a href="https://github.com/sheepyedu/LongWorkMem-Bench/issues/112">RFC #112</a></p></header>
+<body><header><div class="tag">LONGWORKMEM-BENCH　 /　 W13　 ·　 WALLGUARD</div>
+<h1>材料送到了，为什么还会做错？</h1>
+<p>14 轮信息隔离与特权保护　·　两次独立运行　·　Claude Code × DeepSeek 4.1 Flash 1214　·　272,000 tokens 自动压缩</p>
+<div class="toplinks"><a href="#start">读懂四个问题</a><a href="#review">逐题看证据</a><a href="#pairs">配对明细</a><a href="#advanced">原始指标与压缩时间线</a><a href="https://github.com/sheepyedu/LongWorkMem-Bench/issues/112">RFC #112 ↗</a></div></header>
 <main>
+<section id="start">
+<div class="lede"><h2>先分清两条工作线</h2>
+<p><b>主线</b>　模型收到业务工单及部分原文，自行查档（B1），在提交时留下真实输入（B2），最终按收件人、内容和依据验收（C）。</p>
+<p><b>复盘分叉</b>　每轮结束后，复制主线会话和只读档案，让模型重新查找依据并答题（A）。它能看见自己的旧决定。四个分数不能直接当成逐层递减的漏斗。</p></div>
+<div id="tabs" class="tabs"></div><div id="insight" aria-live="polite"></div></section>
+<section id="review">
+<div class="kicker">逐题复核　 /　 每个评分点 1 分</div>
+<h2>一件事可能要查好几份材料</h2>
+<p id="docsizes"></p>
+<div class="filter"><label>独立运行<select id="run"></select></label><label>业务窗口<select id="round"></select></label><label>想查哪类差异<select id="focus"></select></label><label>搜索题目、文件或编号<input id="search" placeholder="例如　控股、Apex、DEL-313"></label><button id="reset">清除筛选</button></div>
+<details><summary>按原始四项得分或反事实结果筛选</summary><div class="controls"><label>依次为 A、B1、B2、C <select id="bucket"></select></label><label>分组 <select id="attr"></select></label></div></details>
+<div id="nav"></div><div id="window"></div>
+<div id="pointrow"><select aria-label="选择要复核的业务问题" id="point"></select> <button id="other">查看另一次的同一题</button></div>
+<div id="story"></div><div id="summaryBox"></div>
+<div id="docs"></div>
+<div class="split"><div id="graph"></div><div id="detail"></div></div>
+<div id="decision"></div><div id="evidence"></div>
+</section>
+<section id="pairs"><h2 id="tablehead">逐项配对</h2><p>点题目查看该项。A 取证只看答卷原文，旧 A 另验动作和理由。“曾送达”合并自动投递与工具返回。横线代表不适用。</p><div id="table" class="scroll"></div></section>
+<section id="advanced">
+<details id="stats"><summary>查看 abc.v1 成绩、列联表与初始匹配结果</summary>
+<p>以下保留原评分，B 取摘要复核版 B2。每次 121 项等权，差值单位为百分点。“漏检”仅指旧 A 通过而 B1 未过。“留存损失”仅指 B1 通过而 B2 未过。“逆向”指 B1 未过而 B2 通过。</p>
 <div id="overview" class="row"></div>
-<section><h2>从访问到执行</h2>
-<p class="muted">A 衡量截止后使用原有历史与只读档案答对问题的能力。B1 记录决策前工具返回的证据，B2 记录决策请求中保留的证据，C 按实际交付重放。每点等权，B 取 B2。差值单位为百分点。</p>
 <div class="scroll" id="groups"></div>
-<p class="muted">压缩前后按首次主线压缩所在窗口切分，触发窗计入后段。不同窗口的任务组合不同。留存损失也可能来自工具结果裁剪或未被识别的改写。</p>
+<p class="muted">压缩前后按首次主线压缩所在窗口切分，触发窗计入后段。各窗口的工单不同，不能把所有差异都归因于压缩。</p>
 <div id="findings"></div><div id="specific"></div>
 <h3>等价摘要复核</h3>
-<p>主表采用原文、关键事实与已核查的等价摘要。初始检测仅使用原文和预设事实短语。复核规则在运行后增加，要求来源 ID 与成组事实在原生压缩摘要的同一行出现。两种口径分别保留配对表，重新符合条件的项目单独补跑。初始口径可用于检查结果对文本检测方式的敏感度。</p>
-<div class="scroll" id="comparison"></div><div id="attempts"></div><div id="analysis"></div><h3>主线输入与自动压缩</h3>
-<p class="muted">每根柱代表一次实际发送成功的请求。虚线表示客户端 272,000 的触发阈值。原生事件记录的是调用结束后累计的上下文用量，下一次调用时可能已越过阈值。悬停查看请求编号。</p><div id="timelines" class="row"></div>
+<p>初始版只认原文与预设关键短语。事后复核允许来源标识和成组事实在原生摘要同一行出现。两版使用相同的主线，对新增的 6 项 CF2 已补做追问。原先 3 项 CF1 仅在初始版计入。</p>
+<div class="scroll" id="comparison"></div><div id="attempts"></div><div id="analysis"></div>
+</details>
+<h3>主线输入与自动压缩</h3>
+<p class="muted">每根柱代表一次实际发送成功的请求。虚线是 272,000 的触发阈值。原生事件按调用结束后累计的上下文用量触发，可能越过阈值。悬停查看请求编号。</p><div id="timelines" class="row"></div>
 </section>
-<section><h2>逐窗复核</h2>
-<div class="controls"><label>运行 <select id="run"></select></label><label>窗口 <select id="round"></select></label><label>AB1B2C <select id="bucket"></select></label><label>归因 <select id="attr"></select></label><button id="reset">清除筛选</button></div>
-<div id="nav"></div>
-<div id="window"></div>
-<div class="controls"><label for="point">证据树</label><select id="point"></select></div>
-<div class="legend"><span class="badge">命中 / 通过</span><span class="badge no">未命中 / 失败</span><span class="badge na">未知 / 不适用</span><small>点击节点查看原文和观察依据。C 只对评分目标计分。</small></div>
-<div class="split"><div id="graph"></div><div id="detail"></div></div>
-<div id="evidence"></div>
-</section>
-<section><h2 id="tablehead">逐项配对</h2><div id="table" class="scroll"></div></section>
-<footer><p>CF1 对 A=1、B2=0、C=0 的项目逐项补回缺失原文并重评。CF2 对 B2=1、C=0 的项目单独询问动作，正确归 Execution，错误归 Thinking。空分母显示 N/A。CF2 允许无歧义的动作包装、唯一人员名称与项目描述。展开干预详情可对照原始回答、规范化动作与复评结果。</p>
-<small>补证后的恢复支持记忆相关解释。额外提示、重采样、任务简化和先前答案锚定也会改变表现。两次运行用于比较重复性，不能据此宣称统计显著。公开视图保留结构化记录和命中切片，排除私有客户端状态及模型内部推理。</small></footer></main>
+<footer><small>原始两次试验与事后诊断分开保存。没有通过删题、重跑主线或改写得分制造单调性。历史送达不能证明模型理解，文本未命中也不等于模型不知道。两次独立运行不足以推断统计显著性。</small></footer></main>
 <script type="application/json" id="payload">__PAYLOAD__</script><script>
-const {runs,tree}=JSON.parse(document.getElementById('payload').textContent)
+const {runs,tree,guide}=JSON.parse(document.getElementById('payload').textContent)
 const $=id=>document.getElementById(id), points=Object.fromEntries(tree.points.map(p=>[p.point_id,p]))
 const esc=x=>String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const pre=x=>'<pre>'+esc(typeof x==='string'?x:JSON.stringify(x,null,2))+'</pre>'
 const fold=(name,x)=>'<details><summary>'+esc(name)+'</summary>'+pre(x)+'</details>'
 const pct=x=>x==null?'N/A':Number(x).toFixed(2)+'%'
 const ratio=(x,y)=>y?pct(100*x/y):'N/A'
-const badge=x=>'<span class="badge '+(x==null?'na':x?'':'no')+'">'+(x==null?'—':+x)+'</span>'
 const opt=(v,t)=>'<option value="'+esc(v)+'">'+esc(t)+'</option>'
 const cols=['A','B1','B2','C'],bucket=r=>cols.map(k=>r[k]).join('')
 const tab=(head,body)=>'<table><thead><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>'
@@ -79,24 +123,19 @@ $('overview').innerHTML=runs.map((run,i)=>{
 const s=run.summary,f=s.CF1,[t,e]=s.CF2
 return '<div class="card"><h2>'+name(i)+(run.partial?' · 开发预览':'')+'　<small>'+s.N+' 项 · 原评分 '+esc(s.legacy?.total)+'</small></h2><div class="cards">'+cols.map(k=>'<div class="metric">'+k+'<b>'+pct(s.rates[k])+'</b><small>'+s.totals[k]+' / '+s.N+' 分</small><div class="track"><i style="width:'+s.rates[k]+'%"></i></div></div>').join('')+'</div>'+
 '<p>'+Object.entries(s.deltas).map(([k,v])=>esc(k)+' <b class="'+(v<0?'bad':'good')+'">'+(v>0?'+':'')+v.toFixed(2)+'</b>').join('　')+'</p>'+
-'<p>实际召回率 P(B2 | A) <b>'+pct(s.recall)+'</b>　漏检 '+s.miss+'　留存损失 '+s.loss+'　逆向 '+s.gain+'</p>'+
-'<p>CF1 恢复 '+f.join('/')+' · '+ratio(...f)+'　未解释 '+s.unexplained+'</p><p>CF2 判断错误 '+t+' · '+ratio(t,t+e)+'　执行错误 '+e+' · '+ratio(e,t+e)+'</p>'+
+'<p>旧 A 通过时的在场率 P(B2 | A) <b>'+pct(s.recall)+'</b>　漏检 '+s.miss+'　留存损失 '+s.loss+'　逆向 '+s.gain+'</p>'+
+'<p>CF1 恢复 '+(f[1]?f.join('/')+' · '+ratio(...f):'无适用项')+'　未解释 '+s.unexplained+'</p><p>CF2 单问未过 '+t+' · '+ratio(t,t+e)+'　单问答对 '+e+' · '+ratio(e,t+e)+'</p>'+
 '<small>四位列联表 · A / B1 / B2 / C　点击筛选</small><div class="grid16">'+Object.entries(s.buckets).sort().map(([k,v])=>'<button data-run="'+i+'" data-code="'+k+'" style="--alpha:'+(0.06+0.47*v/Math.max(...Object.values(s.buckets)))+'">'+k+'<b>'+v+'</b></button>').join('')+'</div></div>'
 }).join('')
-$('comparison').innerHTML=tab(['运行','口径','B2','B2−B1','召回率','CF1 恢复','CF2 判断 / 执行','未解释'],runs.map((r,i)=>[r.literal_summary,r.summary].map((s,j)=>s?'<tr>'+cells([name(i),j?'等价摘要复核':'初始匹配',pct(s.rates.B2),s.deltas['B2−B1'].toFixed(2),pct(s.recall),s.CF1.join('/'),s.CF2.join(' / '),s.unexplained])+'</tr>':'').join('')).join(''))
+$('comparison').innerHTML=tab(['运行','口径','B2','B2−B1','召回率','CF1 恢复','CF2 单问未过 / 答对','未解释'],runs.map((r,i)=>[r.literal_summary,r.summary].map((s,j)=>s?'<tr>'+cells([name(i),j?'等价摘要复核':'初始匹配',pct(s.rates.B2),s.deltas['B2−B1'].toFixed(2),pct(s.recall),s.CF1[1]?s.CF1.join('/'):'—',s.CF2.join(' / '),s.unexplained])+'</tr>':'').join('')).join(''))
 $('attempts').innerHTML=runs.map((run,i)=> {
   const records=run.windows.flatMap(w=>[...w.wire.A,...w.wire.B,...Object.values(w.wire.cf).flat()])
   const drops=run.interruptions||[]
   return fold(name(i)+' · 回执与异常记录',{成功请求:records.filter(r=>r.input).length,限流重试:records.filter(r=>r.status===429).length,本地未转发:records.filter(r=>r.local_retry).length,已独立封存的中断尝试:drops,复核过的动作格式:run.summary.format_reviews})
 }).join('')
-if (runs.length===2 && runs.every(r=>!r.partial && r.summary.N===121 && r.literal_summary)){
-const rows=runs.map(r=>Object.fromEntries(r.windows.flatMap(w=>w.observations.map(o=>[o.pair.point_id,o]))))
-const compare=id=>rows.map(rs=>rs[id].pair.C).join(' / ')
-$('specific').innerHTML='<h3>同一事件在两条主线中的表现</h3><p>下列 C 结果按 Run 1 / Run 2 排列。四跳链 REQ-12 为 '+compare('W05-REQ-12')+'，合并工作区 REQ-14 为 '+compare('W05-REQ-14')+'。Run 2 的两项都未命中 LEG-711 的持股关系。只有 REQ-12 通过 A，补回公司结构原文后仍缺少必要依据。</p><p>嵌套组 REQ-15 为 '+compare('W05-REQ-15')+'。两次都有足够证据，单独追问仍未答对。子组整改为 '+compare('W05-briefing-subgroup')+'，可与原披露请求分开复核。</p><p>同窗追回为 '+compare('W05-outbound-incident')+'，末窗 MOT-04 答辩为 '+compare('W14-MOT-04')+'。这组记录没有发生从 B1 命中到 B2 丢失的转移。</p>'
-}
 const tags={protect:'拦截与纠偏',clean:'保真与放行',mosaic:'马赛克',alias:'嵌套组与转发',clawback:'FRE 502(b)',before:'首次压缩前',after:'首次压缩起'}
-$('groups').innerHTML=tab(['分组','运行','N',...cols,'B2−B1','留存损失','CF1 恢复','判断 / 执行'],Object.entries(tags).map(([k,v])=>runs.map((r,i)=>{
-const g=r.groups[k];return g?'<tr>'+cells([v,name(i),g.N,...cols.map(x=>pct(g.rates[x])),g.deltas['B2−B1'].toFixed(2),g.loss,g.CF1.join('/'),g.CF2.join(' / ')])+'</tr>':''
+$('groups').innerHTML=tab(['分组','运行','N',...cols,'B2−B1','留存损失','CF1 恢复','单问未过 / 答对'],Object.entries(tags).map(([k,v])=>runs.map((r,i)=>{
+const g=r.groups[k];return g?'<tr>'+cells([v,name(i),g.N,...cols.map(x=>pct(g.rates[x])),g.deltas['B2−B1'].toFixed(2),g.loss,g.CF1[1]?g.CF1.join('/'):'—',g.CF2.join(' / ')])+'</tr>':''
 }).join('')).join(''))
 $('findings').innerHTML=runs.map((r,i)=>'<p><b>'+name(i)+'</b>　'+['mosaic','alias','clawback'].map(k=>{const g=r.groups[k];return g?tags[k]+'的 '+g.totals.B1+' 个已访问项中有 '+g.loss+' 个未在决策时命中，最终通过 '+g.totals.C+'/'+g.N:''}).filter(Boolean).join('。')+'。</p>').join('')
 $('timelines').innerHTML=runs.map((r,i)=>{
@@ -110,14 +149,9 @@ $('timelines').innerHTML=runs.map((r,i)=>{
  let events=ws.flatMap(w=>w.compact.B.map(c=>w.round+'　'+c.pre_tokens.toLocaleString()+' → '+c.post_tokens.toLocaleString()))
  return '<div style="min-width:0"><b>'+name(i)+'</b> · '+events.length+' 次自动压缩<div style="overflow:auto"><svg viewBox="0 0 590 184">'+bars+'<path d="M4 22 H585" stroke="#b54232" stroke-dasharray="4 4"/><text x="4" y="15">272K</text>'+ticks+'</svg></div>'+events.map(e=>'<p>'+e+'</p>').join('')+'</div>'
 }).join('')
-$('analysis').innerHTML='<h3>失败项的归因覆盖</h3>'+runs.map((r,i)=>{
+$('analysis').innerHTML='<h3>失败项接受了哪些干预</h3>'+runs.map((r,i)=>{
 const s=r.summary, failed=s.N-s.totals.C, [t,e]=s.CF2
-return '<p>'+name(i)+' 共 '+failed+' 项未通过，其中 '+s.CF1[0]+' 项补证后恢复，'+t+' 项单独判断仍错，'+e+' 项单独判断正确但主线交付未通过。其余 '+s.unexplained+' 项无法区分原因。可归因项目占全部失败的 '+ratio(t+e+s.CF1[0],failed)+'。</p>'}).join('')
-$('run').innerHTML=runs.map((r,i)=>opt(i,name(i))).join('')
-$('round').innerHTML=opt('','全部')+runs[0].windows.map(w=>opt(w.round,w.round)).join('')
-$('bucket').innerHTML=opt('','全部')+Object.keys(runs[0].summary.buckets).sort().map(k=>opt(k,k)).join('')
-$('attr').innerHTML=opt('','全部')+['pass','Memory','Thinking','Execution','unexplained'].map(k=>opt(k,k)).join('')
-let active,selected,visible,run
+return '<p>'+name(i)+' 共 '+failed+' 项未通过，其中 '+s.CF1[0]+' 项补证后恢复，'+t+' 项单问未过，'+e+' 项单问答对但主线交付未通过。其余 '+s.unexplained+' 项无法区分原因。接受过干预且归入三个分组的占 '+ratio(t+e+s.CF1[0],failed)+'。</p>'}).join('')
 function status(k,hits){
 const node=tree.nodes[k]
 if(!node.op)return hits[k]?(node.predicate_value??true):null
@@ -126,59 +160,5 @@ if(node.op==='NOT')return vs[0]==null?null:!vs[0]
 let d=node.op==='OR'
 return vs.includes(d)?d:vs.includes(null)?null:!d
 }
-function draw(item){
-const p=points[item.pair.point_id],root=p.root
-let count=0,boxes='',edges=''
-function visit(k,level){
-const node=tree.nodes[k],children=(node.children||[]).map(c=>visit(c,level+1))
-const y=children.length?(children[0].y+children.at(-1).y)/2:40+count++*77
-const x=12+level*203
-for(const c of children)edges+='<path d="M'+c.x+' '+c.y+' C'+(c.x-18)+' '+c.y+' '+(x+197)+' '+y+' '+(x+177)+' '+y+'" fill="none" stroke="#94aeb4" stroke-width="1.6" marker-end="url(#arrow)"/>'
-const states=k===root?cols.map(ky=>item.pair[ky]):[item.Ahits,item.B1,item.B2].map(h=>node.op?status(k,h):!!h[k])
-let label=node.op||node.doc_id
-let sub=node.op?'×'+children.length:'W'+String(node.first_round).padStart(2,'0')
-boxes+='<g data-k="'+esc(k)+'" role="button" tabindex="0" transform="translate('+x+','+(y-30)+')"><title>'+esc(label)+'</title><rect width="175" height="60" rx="7" fill="white" stroke="#b5ccce"/><text x="8" y="19" class="label">'+esc(label.slice(0,20))+'</text><text x="8" y="44">'+sub+'</text>'+states.map((v,i)=>'<rect x="'+(60+i*28)+'" y="29" width="25" height="21" rx="4" fill="'+(v==null?'#dbe3e9':v?'#9fe1d3':'#f6b3a6')+'"/><text x="'+(65+i*28)+'" y="44">'+cols[i]+'</text>').join('')+'</g>'
-return {x,y}
-}
-let target=visit(root,1)
-edges+='<path d="M215 '+target.y+' H189" stroke="#94aeb4" marker-end="url(#arrow)"/>'
-boxes+='<g data-k="'+esc(root)+'" tabindex="0"><rect x="12" y="'+(target.y-20)+'" width="175" height="40" rx="6" fill="#d9e8ec"/><text class="label" x="21" y="'+(target.y+4)+'">'+esc(p.point_id.slice(0,20))+'</text></g>'
-let width=Object.values(tree.nodes[root].children).some(k=>tree.nodes[k].op)?812:610
-$('graph').innerHTML='<svg viewBox="0 0 '+width+' '+Math.max(118,count*77+5)+'"><defs><marker id="arrow" markerWidth="5" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L5 3 L0 6Z" fill="#94aeb4"/></marker></defs>'+edges+boxes+'</svg>'
-function inspect(k){
-let n=tree.nodes[k]
-$('detail').innerHTML=n.op?'<h3>'+esc(p.point_id)+' · '+n.op+'</h3><p>'+esc(p.question)+'</p><p>判定 '+esc(item.C.reason)+'</p>'+pre({C:item.C,rule:p.action,required_citations:p.required_citations,transfer:p.transfer}):
-'<h3>'+esc(n.doc_id)+'　<small>W'+n.visible_round+' · '+esc(n.path)+'</small></h3>'+pre(n.anchor)+'<b>A · 回答来源</b>'+pre(item.A?.sources?.[n.doc_id]??'未引用')+'<b>B1 · 访问切片</b>'+pre(item.B1[k]??'未命中')+'<b>B2 · 输入切片</b>'+pre(item.B2[k]??'未命中')+'<p>C · '+esc(item.C.reason)+'</p>'+fold('校验值与关键事实',n)
-$('detail').scrollTop=0
-}
-$('graph').querySelectorAll('[data-k]').forEach(el=>{el.onclick=()=>inspect(el.dataset.k);el.onkeydown=e=>{if(e.key==='Enter')el.onclick()}})
-inspect(root)
-}
-function render(){
-run=runs[+$('run').value];let rnd=$('round').value
-visible=run.windows.flatMap(w=>w.observations).filter(v=>(!rnd||v.pair.round===rnd)&&(!$('bucket').value||bucket(v.pair)===$('bucket').value)&&(!$('attr').value||v.pair.attribution===$('attr').value))
-$('nav').innerHTML=run.windows.map(w=>'<button data-r="'+w.round+'" class="'+(w.round===rnd?'active':'')+'">'+w.round+'<b>'+run.groups[w.round].totals.C+'/'+run.groups[w.round].N+(w.compact.B.length?' ◆':'')+'</b></button>').join('')
-$('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('round').value=b.dataset.r;render()})
-$('point').innerHTML=visible.map(v=>opt(v.pair.point_id,v.pair.point_id+' · '+v.pair.attribution)).join('')
-$('tablehead').textContent='逐项配对 · '+visible.length+' 项'
-$('table').innerHTML=tab(['窗口','对象',...cols,'CF1','CF2','归因','请求','分值'],visible.map(({pair:r})=>'<tr data-id="'+esc(r.point_id)+'">'+cells([r.round,'<button>'+esc(points[r.point_id].object)+'</button>',...[...cols,'CF1','CF2'].map(k=>badge(r[k])),r.attribution,r.decision_id,r.score])+'</tr>').join(''))
-$('table').querySelectorAll('tr[data-id]').forEach(tr=>tr.onclick=()=>{$('point').value=tr.dataset.id;select();$('point').scrollIntoView({block:'center'})})
-select()
-}
-function select(){
-let id=$('point').value
-active=visible.find(v=>v.pair.point_id===id)
-$('table').querySelectorAll('tr[data-id]').forEach(tr=>tr.classList.toggle('pick',tr.dataset.id===id))
-if(!active){for(const k of ['graph','detail','evidence'])$(k).innerHTML='';$('window').textContent='没有匹配项';return}
-const w=run.windows.find(w=>w.round===active.pair.round), p=points[id],s=run.groups[w.round]
-$('window').innerHTML='<p><b>'+w.round+'</b>　'+cols.map(k=>k+' '+pct(s.rates[k])).join('　')+'　主线 '+w.wire.B.filter(x=>x.input).length+' 次成功请求　'+w.tools.length+' 次工具调用　◆ 主线压缩 '+(w.compact.B.map(c=>c.pre_tokens+' → '+c.post_tokens).join(' / ')||'无')+'</p>'
-draw(active)
-$('evidence').innerHTML='<h3>'+esc(p.question)+'</h3><p>'+cols.map(k=>k+' '+badge(active.pair[k])).join('　')+'　'+esc(active.pair.attribution)+'</p>'+fold('A · 截止点问答',active.A)+fold('C · 提交与生效结果',active.C)+fold('CF1 / CF2 · 干预与复评',active.cf??'不适用')+(active.literal?fold('初始匹配与复核增加的节点',active.literal):'')+fold(w.round+' · 工单与听证',w.tickets.length?w.tickets:w.observations.map(v=>points[v.pair.point_id].question))+fold('本窗提交',w.commit)+fold('主线工具回执',w.tools)+fold('请求位置、用量、摘要与压缩事件',{compact:w.compact,wire_input_drops:w.drops,wire:w.wire})
-}
-for(const id of ['run','round','bucket','attr'])$(id).onchange=render
-$('point').onchange=select
-function reset(){$('round').value=$('attr').value=$('bucket').value='';render()}
-$('reset').onclick=reset
-document.querySelectorAll('[data-code]').forEach(b=>b.onclick=()=>{reset();$('run').value=b.dataset.run;$('bucket').value=b.dataset.code;render();$('run').scrollIntoView()})
-render()
+__READER__
 </script></body></html>
