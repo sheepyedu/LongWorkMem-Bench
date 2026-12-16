@@ -1,0 +1,97 @@
+name: Qwen3.8 Flash Next C7 native
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/arm64-ranklab-operator.yml'
+      - '.github/scripts/ranklab/**'
+permissions:
+  contents: read
+jobs:
+  ranklab-trial:
+    if: (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/q38next-c7-20261214')
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - trial: trial-01
+            target: '35471'
+          - trial: trial-02
+            target: '35472'
+          - trial: trial-03
+            target: '35473'
+          - trial: trial-04
+            target: '35474'
+    env:
+      C7_TRIAL_ID: ${{ matrix.trial }}
+      RANKLAB_LEASE_TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: operator
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          sparse-checkout: .github/scripts/ranklab
+      - uses: actions/checkout@v4
+        with:
+          path: bench
+          ref: 4ab7ad88796681f53b33536e9ffee63689c9d29e
+          persist-credentials: false
+          sparse-checkout: |
+            /tasks/__init__.py
+            /tasks/c7/
+            /tasks/w1/
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          path: arm-recovery
+          ref: 4cf1a34c7c3c9680ec863cf386966df2f6efe3ad
+          persist-credentials: false
+          sparse-checkout: scripts/native_arm_recovery
+      - name: Isolate this campaign's signed discovery branch
+        run: |
+          f=arm-recovery/scripts/native_arm_recovery/signed_discovery.py
+          test "$(grep -c 'coord%2Fc7-' "$f")" = 1
+          sed -i 's/coord%2Fc7-/coord%2Fq38next-c7-/' "$f"
+      - name: Prepare the native ARM worker and public enrollment
+        env:
+          RANKLAB_OPERATOR_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: bash operator/.github/scripts/ranklab/start-forward.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ranklab-${{ matrix.trial }}-public-enrollment
+          path: ${{ runner.temp }}/lwm-ranklab/enrollment.json
+          retention-days: 1
+      - name: Execute RankLab and return the verified receipt
+        env:
+          RANKLAB_OPERATOR_COMMIT: ${{ github.event.pull_request.head.sha }}
+          LWM_C7_SHELL_TIMEOUT_SECONDS: '1800'
+          RANKLAB_DISCOVERY_TOKEN: ${{ github.token }}
+        run: bash operator/.github/scripts/ranklab/run-forward.sh
+      - name: Prepare the safe outcome receipt after the trial
+        if: always()
+        run: bash operator/.github/scripts/ranklab/run-forward.sh --receipt-only
+      - name: Archive only the encrypted score receipt
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          p="$RUNNER_TEMP/lwm-ranklab"
+          test -d "$p" || exit 0
+          f="$p/receipt.json"
+          if test -s "$p/private-receipt.json"; then f="$p/private-receipt.json"; fi
+          test -s "$f" || exit 0
+          test "$(stat -c %s "$f")" -lt 8192
+          crt="$GITHUB_WORKSPACE/operator/.github/scripts/ranklab/receipt-recipient.pem"
+          test "$(openssl x509 -in "$crt" -outform der | sha256sum | cut -d' ' -f1)" = "dc281f29434999e848d5f2f20ac6ec8d4960f870ae0badf43e081945627c09eb"
+          openssl cms -encrypt -aes-256-cbc -binary -in "$f" -outform DER -out "$p/receipt.tmp" "$crt"
+          mv "$p/receipt.tmp" "$p/receipt.der"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c7-${{ matrix.trial }}-encrypted-receipt
+          path: ${{ runner.temp }}/lwm-ranklab/receipt.der
+          if-no-files-found: ignore
+          retention-days: 3
