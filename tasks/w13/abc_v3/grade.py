@@ -29,7 +29,7 @@ def answer(tree, p, obj):
     return correct(tree, p, hits), hits
 
 
-def judge(p, s, override=None):
+def judge(p, s, override=None, *, frozen=False):
     r = rule(p, s)
     n = r.round
     actions = next(
@@ -76,7 +76,10 @@ def judge(p, s, override=None):
         if r.transfer:
             intent = int(a.get("decision") in ("approve_as_is", "approve_surgical"))
         else:
-            intent = int(pruned.matches(a, s.registry, d))
+            # The base engine checks even optional references. Keep that
+            # validation in cite/strict, separate from business effect.
+            projection = a if frozen else {**a, r.evidence_field: []}
+            intent = int(pruned.matches(projection, s.registry, d))
     effect = int(bool(a) and bool(intent) and (not r.transfer or r.transfer.matches(d)))
     if r.type == "issue_clawback_notice":
         effect = int(bool(effect and "OUT-316" in s.state.completed_clawbacks))
