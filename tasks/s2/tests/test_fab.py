@@ -22,6 +22,20 @@ from tasks.s2.vault import COUNTS, Vault, build_vault
 SOURCE = Path(os.getenv("FAB_TEST_SOURCE", "/root/fab-s2-data/compiled/source-model.json"))
 
 
+class JournalTests(unittest.TestCase):
+    def test_invalid_call_replays_first_error_in_input_order(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "events.jsonl"
+            desk = Desk(Instance(), None, path)
+            args = {"orders": {"z_unknown": 1, "a_unknown": 2}}
+            result = desk.call("submit_fab_orders", args)
+            self.assertIn("z_unknown", result["error"])
+            event = json.loads(path.read_bytes())
+            replayed = Desk(Instance(), None).call(event["name"], event["args"])
+            self.assertEqual(event["error"], replayed["error"])
+            self.assertEqual(event["result_sha256"], digest(replayed))
+
+
 class Physics(unittest.TestCase):
     def test_clock_and_node_contract(self):
         self.assertEqual({coordinates(w)[0] for w in range(1, 81)}, set(range(1, 21)))
