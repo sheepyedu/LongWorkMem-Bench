@@ -54,7 +54,18 @@ jobs:
         run: |
           f=arm-recovery/scripts/native_arm_recovery/signed_discovery.py
           test "$(grep -c 'coord%2Fc7-' "$f")" = 1
-          sed -i 's/coord%2Fc7-/coord%2Fq38next-c7-/' "$f"
+          sed -i 's/coord%2Fc7-/coord%2Fq38next-c7-b-/' "$f"
+      - name: Cache the frozen public runtime before enrollment
+        working-directory: bench/tasks/c7
+        run: |
+          set -euo pipefail
+          mkdir -p dependencies
+          docker pull python:3.12-slim || {
+            docker pull mirror.gcr.io/library/python:3.12-slim
+            docker tag mirror.gcr.io/library/python:3.12-slim python:3.12-slim
+          }
+          docker build --platform linux/arm64 --target runtime -t ranklab:runtime .
+          docker build --platform linux/arm64 --target participant -t ranklab-participant:2 .
       - name: Prepare the native ARM worker and public enrollment
         env:
           RANKLAB_OPERATOR_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
