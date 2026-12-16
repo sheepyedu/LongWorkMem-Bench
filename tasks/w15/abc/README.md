@@ -50,6 +50,7 @@ The runner seals the mainline, A and paired observations for each window before 
 ```sh
 public=../../rollout/w15-abc
 python -m medtrace.abc.release "$public" "$RUNROOT/run1" "$RUNROOT/run2"
+python -m medtrace.abc.diagnosis "$RUNROOT" "$public"
 python -m medtrace.abc.replay "$public"/*-paired.jsonl
 python -m medtrace.abc.report "$public"
 ```

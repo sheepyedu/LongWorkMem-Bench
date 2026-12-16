@@ -1,124 +1,274 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MedTrace · 记忆与决策审计</title>
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedTrace ｜ 一张工单如何得分</title>
 <style>
-:root{--ink:#142d38;--teal:#087465;--red:#a44932;--muted:#506670;--line:#d5dedc;--paper:#f4f6f4}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.62 system-ui,sans-serif}
-header{background:#102f3c;color:#fff;padding:32px max(4vw,calc(50% - 665px)) 28px}
-main{width:min(92%,1330px);margin:auto;padding-bottom:70px}
-h1{font-size:clamp(26px,3vw,42px);font-weight:590;letter-spacing:-1px;margin:8px 0}
-h2{font-size:21px;margin:34px 0 14px}h3{font-weight:600;font-size:16px;margin:8px 0}
-.kicker,small{font:12px/1.7 ui-monospace,monospace;letter-spacing:.06em;color:var(--muted)}
-header .kicker{color:#79dfc6}header p{margin:4px 0;color:#cadddf}
-section,article{border:1px solid var(--line);background:white;border-radius:10px;min-width:0;padding:18px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.inspect{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px}
-section>p,article>p{color:var(--muted)}.num{font:600 24px ui-monospace,monospace}
-.bar{height:8px;border-radius:1px;background:#ebefef;margin:7px 0 14px}.bar i{display:block;height:100%;background:var(--teal)}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-dl{display:grid;grid-template-columns:1fr auto 1fr auto;gap:6px 10px;margin:10px 0}dd{margin:0;font-variant-numeric:tabular-nums;font-weight:bold}dt{color:var(--muted)}
-nav,.controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:14px 0}
-button,select,input{border:1px solid #bacbc9;border-radius:6px;padding:8px;background:white;color:var(--ink);font:inherit;max-width:100%}
-button,select,summary,tr[data-id],g[tabindex]{cursor:pointer}button:hover,button.on{background:var(--teal);color:white}
-nav button{flex:1;min-width:67px;line-height:1.6}nav small{display:block;color:inherit}
-summary{font-weight:560;margin:9px 0}details{border-top:1px solid var(--line);padding:3px 0}
-pre,.notes{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 ui-monospace,monospace;background:var(--paper);padding:12px;max-height:410px;overflow:auto}
-.notes{font:15px/1.85 system-ui,sans-serif;background:white;max-height:none}
-.scroll{overflow:auto;max-height:590px}table{border-collapse:collapse;text-align:left;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}
-td,th{padding:9px 12px;border-bottom:1px solid var(--line)}th{background:#e7efed;position:sticky;top:0}
-tr[data-id]:hover,.selected{background:#e5f3ef}.yes{color:var(--teal);font-weight:600}.no{color:var(--red);font-weight:600}
-svg{display:block;font-family:ui-monospace,monospace;max-width:none}g:focus rect,g:hover rect{stroke:#111;stroke-width:2.5}
-#detail{max-height:760px;overflow:auto}#graph{max-height:690px;overflow:auto}.muted{color:var(--muted)}.pill{display:inline-block;background:#e8f1ef;color:#19554c;padding:2px 7px;margin:2px;border-radius:4px}
-@media(max-width:900px){.grid,.inspect{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}section,article{padding:12px}dl{grid-template-columns:1fr auto}}
+:root{--ink:#172f39;--gray:#506572;--paper:#f4f5f1;--line:#dbe3e0;--teal:#006958;--rust:#9e4128;--mint:#dff2e9;--peach:#fff0e6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.66 system-ui,"PingFang SC",sans-serif}
+header{padding:34px 0;background:#0b343e;color:#fff}main,header>div{width:min(94%,1280px);margin:auto}
+main{padding-bottom:84px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(26px,3.3vw,44px);letter-spacing:-.035em}h2{margin:30px 0 14px;font-size:23px}h3{font-size:17px}
+header p{color:#c4e0e2}header small,.tag{color:#9ae5cd;letter-spacing:.1em;font:600 13px/2 ui-monospace,monospace}
+small,.muted{font-size:13px;color:var(--gray)}a{color:inherit}
+nav,.line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}nav a{margin:10px 12px 0 0;color:#b3e9df;text-underline-offset:4px}
+section,article{min-width:0;padding:20px;background:white;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.grid,.cards,.work{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid>*,.work>*{min-width:0}
+.work{grid-template-columns:minmax(0,1.17fr) minmax(0,1fr)}.cards{grid-template-columns:repeat(4,1fr);gap:10px}
+.cards>div,.well{background:#f2f6f4;padding:13px;border-radius:8px}.num{font:600 25px/1.4 system-ui;font-variant-numeric:tabular-nums}
+.ok,.bad,.flat{font-size:13px;display:inline-block;background:var(--mint);color:var(--teal);border-radius:5px;padding:2px 7px;font-weight:550}
+.bad{color:var(--rust);background:var(--peach)}.flat{color:var(--gray);background:#edf0f3}
+button,input,select{font:inherit;font-size:14px;max-width:100%;background:white;border:1px solid #b5c8c7;color:var(--ink);border-radius:7px;padding:7px 10px}
+button,select,summary,g[tabindex],tr[data-id]{cursor:pointer}button:hover,button.on,.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button:focus-visible,summary:focus-visible,select:focus-visible,g:focus-visible{outline:3px solid #d58c3c}button small{color:inherit}
+table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}
+td,th{padding:9px 10px;border-bottom:1px solid var(--line)}th{font-weight:600;background:#edf3f1}thead th{position:sticky;top:0;z-index:1}
+.scroll{overflow:auto;margin:10px 0}.scroll table button{font-size:14px;padding:3px 7px}tr[data-id]:hover,tr.active{background:#e5f6ef}
+details{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}summary{font-size:14px;color:var(--teal);font-weight:600}
+pre,blockquote{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7f6;border-left:3px solid #bfd6ce;border-radius:3px;padding:12px;font:14px/1.6 system-ui;max-height:330px;overflow:auto}
+pre{font:13px/1.6 ui-monospace,monospace}#detail,#node{overflow-wrap:anywhere}.bar{height:8px;border-radius:8px;background:#dbe5e0;margin:9px 0}.bar i{display:block;height:100%;background:#168575;border-radius:8px}
+#rail button{text-align:left;flex:1 0 96px;line-height:1.45}#rail{margin:14px 0}#rail b{display:block}
+#graph{overflow:auto;max-height:650px;background:#f6f8f6;border-radius:9px}svg{display:block;font:13px system-ui}g:hover rect,g:focus rect{stroke:#077b67;stroke-width:2}#node{max-height:650px;overflow:auto;padding:14px;border:1px solid var(--line);border-radius:9px}
+li{margin:6px 0}ol,ul{padding-left:22px}#case,#browse{scroll-margin-top:16px}.filters{margin-bottom:8px}
+@media(max-width:880px){.grid,.work{grid-template-columns:1fr;gap:0}.cards{grid-template-columns:1fr 1fr}.work{gap:12px}#node{max-height:none}#graph{max-height:420px}section,article{padding:13px}.num{font-size:21px}}
 </style>
-<header><div class="kicker">W15 &nbsp; / &nbsp; MEDTRACE &nbsp; · &nbsp; ABC.V1 &nbsp; / &nbsp; 272,000 TOKENS</div>
-<h1>证据在哪里丢失，决策在哪里出错？</h1>
-<p>11 轮召回与运营复核　·　Claude Code 2.1.341　·　DeepSeek V4.1 Flash 1214　·　独立双跑</p></header>
+<header><div><small>MEDTRACE　/　W15　 ·　 轨迹复核　 01 — 11</small>
+<h1>一张工单如何得分？</h1>
+<p>从原始文件到最后提交，追踪模型查过什么、提交时还看得到什么，以及它做对了什么。</p>
+<div>两次独立运行　·　每次 130 项　·　Claude Code × DeepSeek 4.1 Flash 1214　·　272K 自动压缩</div>
+<nav><a href="#overview">两次成绩</a><a href="#why">四个疑问</a><a href="#browse">逐轮查工单</a><a href="#case">读一棵证据树</a><a href="#method">复核方法</a></nav>
+</div></header>
 <main>
-<h2>配对结果</h2><div id="totals" class="grid"></div>
-<p class="muted">A 为截止点问答，B1 为曾访问，B2 为决策请求在场，C 为动作和引证同时正确。差值单位为百分点。召回率以 A 通过项为分母，空分母显示 —。</p>
-<details><summary>压缩阈值实测</summary><pre id="probe"></pre></details>
-<h2>观察与限制</h2><section class="notes" id="notes"></section>
-<h2 id="focus">逐轮证据浏览器</h2>
-<div class="controls"><select id="run" aria-label="运行"><option value="0">Run 1</option><option value="1">Run 2</option></select>
-<select id="window" aria-label="轮次"></select>
-<select id="bucket" aria-label="状态桶"><option value="all">全部状态</option><option value="ab">A=1 · B=0</option><option value="bc">B=1 · C=0</option><option value="loss">B1=1 · B2=0</option><option value="miss">A=1 · B1=0</option><option value="control">保真对照</option><option>Memory</option><option>Thinking</option><option>Execution</option><option>Unresolved</option></select>
-<input type="search" id="search" placeholder="对象编号" aria-label="搜索对象"><span id="count"></span></div>
-<nav id="rounds"></nav>
-<section id="context"></section>
-<div class="controls"><label for="point">评分点</label><select id="point"></select><span id="badges"></span></div>
-<div class="inspect"><article><h3>证据树</h3><p>点击节点查看原文和请求命中。四格依次为 A、B1、B2、C。文件的 C 格代表提交是否引证该文件。</p><div id="graph"></div></article>
-<article id="detail"></article></div>
-<h2>逐项配对表</h2><p>沿用上方筛选。点击行查看证据链。</p><section class="scroll" style="padding:0"><table><thead><tr id="columns"></tr></thead><tbody id="pairs"></tbody></table></section>
+<h2 id="overview">01　先分清四个问题</h2>
+<section><div class="cards" id="metrics"></div>
+<p style="margin-top:14px"><b>这四项可以交叉。</b> B1、B2 和 C 来自主线。A 在提交后复制会话，另开一次问答，允许重新查资料。图中每个分母都是两次合计 260 次判定，同一对象可能重复出现。</p>
+<div id="totals"></div></section>
+<h2 id="why">02　为什么看过、答出和做对会分开？</h2>
+<div class="grid">
+<article><h3>①　查过了，为什么 A 没答过？</h3>
+<p>两边指向相同的证据。所有依赖文件在截止点都能读取，哈希也一致。A 却只收到一道笼统的引证题，需要自己找全文件、摘录原句并解释。B1 可以累计多轮工具结果，部分结构化摘录也算访问。</p>
+<p><b>47 项查过却没答全，13 项反过来。</b> 47 项都缺少凑齐证据链所需的文件引文，24 项集中在第十轮。缩小到“实际访问过的文件”会抹掉未检索到的部分。</p>
+<button data-example="0|W10.RCN-8A6761160">看漏引的历史工单 →</button></article>
+<article><h3>②　压缩以后，信息真的没了吗？</h3>
+<p>153 项曾访问、提交时却没匹配齐。<b>142 项</b>的事实分散在不同请求里，早期片段在压缩边界消失，整条链从没同时出现。<b>4 项</b>曾同时齐全，压缩后发生改写。<b>7 项</b>跨请求也没匹配全，工具只返回了部分字段等内容。</p>
+<p>那 4 项放宽逗号空格和两种问句改写后均能匹配。7 项摘录不齐中，6 项动作正确，4 项严格得分。不能把 153 项全部解释为遗忘。</p>
+<div class="line"><button data-example="0|W11.FDA-10/OP-17">看摘要改写 →</button><button data-example="0|W06.RCN-64529C9A4">看字段摘录 →</button></div></article>
+<article><h3>③　证据不齐，为什么还能做对？</h3>
+<p>169 项没通过 B2，其中 <b>159 项动作正确，102 项严格得分</b>。最后一次请求已经包含 99 份与最终动作字段一致的结构化草稿，99 份的引用清单也完全一致，其中 69 项严格得分。模型可以在早先步骤计算，最后才提交。</p>
+<p>严格 C 检查动作字段与引用编号，没要求重新抄出全部原文。两次各 125 项动作正确，严格分相差 13 项，全来自引证失分数不同。</p>
+<button data-example="1|W09.RCN-850550C51">看提交前已有的草稿 →</button></article>
+<article><h3>④　补材料和单独重问，分别测什么？</h3>
+<p><b>CF1 补原文再做。</b> A 答过、B2 不全且 C 失分才触发。17 项重做后 4 项拿回严格分，恢复率 23.5%。7 项原来只差引证，其中 4 项补齐。10 项原动作错误，补证后仍全错。</p>
+<p><b>CF2 只问动作。</b> B2 完整却丢分时，拿同一证据单独问。答对提示执行或引证问题，仍答错提示判断问题。91 项 B2 完整的都得分了，样本为空，比例无法估计。</p>
+<div class="line"><button data-example="0|W06.RCN-C1AA9C297">看引证恢复 →</button><button data-example="1|W06.RCN-EE8E53B51">看补证后仍错 →</button></div></article>
+</div>
+<section><h3>一个 object 是什么？</h3>
+<p>它是<b>一个要作决定的对象</b>。例如第四轮的经销商退货只计 1 分，却需要 3 份文件、5 个事实节点，其中 3 个节点来自同一份接收审计。退货申报 66 件，核实签收 6 件，其余 60 件在三处各出现 20 件，所以要追回 60 件。第十轮的一张恢复供货单可能牵涉 22 份文件。点开下面任一项都能查看清单。</p>
+<p>每项按路径去重后有 1 至 22 份文件，共 600 至 16,837 字节。大小按完整文件计算，含可替代的证据，跨工单可复用。工具实际输出、模型输入长度和这个数字各有不同。</p>
+<button data-example="0|W04.Dist-7">从 3 份文件读懂 1 分 →</button></section>
+<h2 id="browse">03　逐轮查工单</h2>
+<section>
+<div class="line"><label>选择运行　<select id="run"><option value="0">第一次运行</option><option value="1">第二次运行</option></select></label>
+<button id="all">全部轮次</button><span class="muted">轮次按钮显示严格得分项 / 总项数</span></div>
+<div class="line" id="rail"></div><div id="round"></div>
+<div class="line filters"><select id="bucket" aria-label="按观察结果筛选"></select>
+<input id="search" placeholder="查中文任务、批次、文件或编号" aria-label="搜索工单"><span id="count"></span></div>
+<div class="scroll" style="max-height:435px"><table><thead><tr><th>轮次及对象</th><th>实际提交</th><th>文件</th><th>A 答出</th><th>B1 查过</th><th>B2 在场</th><th>动作</th><th>C 严格</th><th>CF1 补证</th><th>CF2 追问</th></tr></thead><tbody id="pairs"></tbody></table></div>
+<small>点击表中任一行查看原始证据。横向滑动可查看全部列。未触发的干预不计为失败。</small>
+</section>
+<h2 id="case">04　读一项判分</h2>
+<section id="detail"></section>
+<h2 id="method">05　复核方法与边界</h2>
+<section id="notes"></section>
 </main>
 <script type="application/json" id="data">__PAYLOAD__</script>
 <script>
 'use strict';
-const $=id=>document.getElementById(id), D=JSON.parse($('data').textContent);
-const esc=s=>String(s??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const pretty=x=>esc(typeof x==='string'?x:JSON.stringify(x,null,2)), fmt=(x,u='%')=>x==null?'—':x.toFixed(2)+u;
-const fold=(title,x,open=false)=>'<details '+(open?'open':'')+'><summary>'+esc(title)+'</summary><pre>'+pretty(x)+'</pre></details>';
-const axes=['A','B1','B2','C'], bits=x=>axes.map(k=>x[k]).join('');
-const tag=x=>'<span class="pill">'+esc(x)+'</span>';
-$('notes').textContent=D.notes;
-$('probe').textContent=JSON.stringify(D.probe.slice(-3),null,2);
-$('totals').innerHTML=D.runs.map((run,i)=>{
- const t=run.summary.total;
- return '<article><h3>Run '+(i+1)+'　·　'+t.N+' 项　·　'+fmt(t.score,' 分')+'</h3><div class="metrics">'+axes.map(k=>'<div><small>'+k+'</small><div class="num">'+fmt(t[k])+'</div><div class="bar"><i style="width:'+t[k]+'%"></i></div></div>').join('')+'</div><dl>'+
- ['B2−A','B1−A','B2−B1','C−B2','recall','cf1_recovery'].map((k,j)=>'<dt>'+(['B−A','B1−A','B2−B1','C−B','P(B|A)','CF1 恢复'][j])+'</dt><dd>'+fmt(t[k],j<4?' pp':'%')+'</dd>').join('')+'</dl><p>动作正确 '+t.action_correct+' / '+t.N+'　·　仅引证失分 '+t.proof_only_failures+' 项<br>W10 仅要求前序回执时 '+run.summary.w10_sensitivity.reduce((s,r)=>s+r.ack_only,0)+' / 12</p><p>CF1 '+t.cf1_success+' / '+t.cf1_n+'　·　CF2 '+((t.errors.Thinking||0)+(t.errors.Execution||0))+' 项</p>'+
- ['Memory','Thinking','Execution','Unresolved'].map(k=>tag(k+' '+(t.errors[k]||0))).join('')+'<details><summary>四位列联桶　A / B1 / B2 / C</summary>'+Array.from({length:16},(_,i)=>i.toString(2).padStart(4,'0')).map(k=>tag(k+'　'+(t.buckets[k]||0))).join('')+'</details></article>'
-}).join('');
-const windows=Object.keys(D.runs[0].windows);
-$('window').innerHTML='<option value="">全部轮次</option>'+windows.map(w=>'<option>'+w+'</option>').join('');
-const cols=['round','object','kind','A','B1','B2','C','CF1','CF2','attribution','score'];
-$('columns').innerHTML=cols.map(x=>'<th>'+x+'</th>').join('');
-let R,rows,r,W;
-function refresh(){
- R=D.runs[+$('run').value];const w=$('window').value, b=$('bucket').value, q=$('search').value.toLowerCase();
- rows=R.rows.filter(x=>(!w||w===x.round)&&x.object.toLowerCase().includes(q)&&
- ({all:true,ab:x.A&&!x.B,bc:x.B&&!x.C,loss:x.B1&&!x.B2,miss:x.A&&!x.B1,control:x.kind==='control'}[b]??(b===x.attribution||b===bits(x))));
- $('count').textContent=rows.length+' 项';
- $('rounds').innerHTML=windows.map(k=>'<button data-w="'+k+'" class="'+(w===k?'on':'')+'">'+k+'<small>C '+fmt(R.summary.rounds[k].C)+'</small></button>').join('');
- $('point').innerHTML=rows.map((x,i)=>'<option value="'+i+'">'+esc(x.point_id)+'</option>').join('');
- $('pairs').innerHTML=rows.map((x,i)=>'<tr tabindex="0" data-id="'+i+'">'+cols.map(k=>'<td class="'+(axes.includes(k)?(x[k]?'yes':'no'):'')+'">'+esc(x[k])+'</td>').join('')+'</tr>').join('');
- choose();
+const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent);
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const roundNames=['','用料与返工','灭菌与湿度','护套与放行','标签与退货','监管审查','退回核销','运输结案','样本复验','再次核销','恢复供货','有效性复核'];
+const task=['','把当地货号追溯到原批次，核查用料、清洗和返工记录。','把实际用胶、温湿度和灭菌周期与批次对上。','审核护套换料、独立留样和放行依据。','区分标签问题与货物流失，算清未核验的退货。','核对操作员资质与贷记档案的签收记录。','核实有效路线、库存账和实际去向，确定回收和监测数量。','核实运输、现场状态与退回凭据，判断是否可结案。','用样本来源和独立检验结果复核批次状态。','重查周转库存，核对已签收、销毁和使用的数量。','结合历史处置、当前需求和预留量，决定是否恢复发货。','复核四项历史监管记录和二十四张处置单，必要时更正原决定。'];
+const act={class_i_recall:'一级召回',class_ii_recall:'二级召回',quarantine_hold:'隔离待查',release_clean_supply:'正常放行',field_safety_notice_only:'仅发现场通知',close_verified:'核验结案',urgent_sub_recall:'紧急下游召回',confirm_with_records:'凭记录确认',disclose_and_correct:'披露并纠正',recover:'回收',recover_and_monitor:'回收并监测',patient_follow_up:'跟进已使用情况',retain_field_notice:'维持现场通知',lock_inventory:'锁定库存',keep_available:'保持可用',restore_supply:'恢复供货',block_dispatch:'暂停发运'};
+const reasons={present:'最后一次请求可以匹配整条证据链。',broken:'整条链曾同时在场，压缩后的摘要没有通过原匹配规则。',split:'不同请求合起来可以匹配整条链，但从未同时齐全。把压缩边界上消失的片段与末次请求合并就能匹配。',partial:'即使合并此前所有请求也没有匹配齐。工具摘录里能看见关联编号，部分原始字段没有匹配。',no_visit:'已有工具访问记录无法覆盖完整证据链。静默读取或仅在脚本内部使用的内容可能未返回。',other:'历史命中与提交前匹配存在差异，原因待查。'};
+const num=n=>n.toLocaleString('zh-CN'),pct=(a,b=100)=>b?(100*a/b).toFixed(1)+'%':'无样本';
+const badge=(v,a='通过',b='未过')=>v==null?'<span class="flat">未触发</span>':`<span class="${v?'ok':'bad'}">${v?'✓ '+a:'× '+b}</span>`;
+const fold=(title,body)=>`<details><summary>${title}</summary>${body}</details>`;
+const quote=s=>`<blockquote>${esc(s)}</blockquote>`,raw=o=>`<pre>${esc(JSON.stringify(o,null,2))}</pre>`;
+function table(headers,rows){return `<div class="scroll"><table><thead><tr>${headers.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`}
+function title(r){
+ const o=r.object,e=r.expected,l=e.lot||e.correct_lot;
+ if(o.startsWith('RCN'))return roundNames[+r.round.slice(1)]+'单 · '+l;
+ if(o.startsWith('EDR'))return '复核历史处置 · '+l;
+ if(o.startsWith('FDA'))return (o.includes('OP')?'冷库操作资质 · ':'贷记签收 · ')+o.split('/')[1];
+ if(o==='Dist-7'||o==='HOSP-I28')return (o==='Dist-7'?'经销商退货':'医院退货')+' · '+l;
+ return (o.startsWith('WIP')?'在制品':o.startsWith('LOT')?'生产批次':'当地货号')+' · '+o;
 }
-function choose(){
- r=rows[+$('point').value];document.querySelectorAll('tr[data-id]').forEach(tr=>tr.classList.toggle('selected',tr.dataset.id===$('point').value));
- if(!r){for(const k of ['context','graph','detail','badges']) $(k).textContent='无匹配记录';return}
- W=R.windows[r.round];
- $('badges').innerHTML=axes.map(k=>tag(k+' '+r[k])).join('')+tag(r.attribution||'通过');
- const timeline=Object.entries(R.windows).map(([w,x])=>({w,B:x.B.compact,A:x.A.compact})).filter(x=>x.A.length+x.B.length);
- $('context').innerHTML='<h3>'+r.round+'　主线 '+W.B.requests.length+' 次请求　·　问答 '+W.A.requests.length+' 次请求　·　决策 '+esc(r.decision_id)+'</h3>'+
- '<p>'+ (timeline.length?timeline.map(x=>x.w+' '+['B','A'].map(k=>x[k].map(c=>k+' '+c.pre_tokens+' → '+c.post_tokens).join(' / ')).join(' ')).join('　'):'未记录压缩')+'</p>'+
- fold('本轮指标与逐字匹配计数',R.summary.rounds[r.round])+fold('工单原文',W.prompt)+fold('本轮主线请求与原生压缩',W.B)+fold('截止点问答请求与原生压缩',W.A);
- draw();
+function action(x){
+ const fields={case_id:'原工单',lot:'批次',route:'运输',recover_units:'回收',monitor_units:'监测',deliver_units:'交付'};
+ return esc([act[x.action]||x.action,x.correct_action?'复核处置 '+act[x.correct_action]:'',...Object.entries(fields).map(([k,l])=>{
+ const v=x[k]??x['correct_'+k];return v!=null?l+' '+v:''})].filter(Boolean).join('　'));
 }
-function draw(){
- const nodes=W.nodes,parts=[],edges=[];let leaves=0,maxDepth=0;
- function visit(id,d){
-  const n=nodes[id], child=(n.children||[]).map(x=>visit(x,d+1)); maxDepth=Math.max(d,maxDepth);
-  const y=child.length?(child[0].y+child.at(-1).y)/2:44+leaves++*78;
-  const state=child.length?axes.map((_,i)=>child[n.op==='AND'?'every':'some'](x=>x.state[i])):[r.A_nodes.includes(id),!!r.accesses[id],!!r.context[id],r.cited.includes(id)];
-  let node={id,x:12+202*d,y,state,label:n.doc_id||n.op};parts.push(node);child.forEach(c=>edges.push([node,c]));return node
+const runs=data.runs;
+const both=runs.flatMap(x=>x.rows);
+$('metrics').innerHTML=[['A','分叉答出','另问时能引齐原文吗？'],['B1','曾经访问','工具累计返回过吗？'],['B2','提交时在场','末次输入能匹配齐吗？'],['C','严格得分','动作和引用都正确吗？']].map(([k,t,q])=>{
+ const n=both.filter(r=>r[k]).length;return `<div><b>${k}　${t}</b><div class="num">${pct(n,260)} <small>${n}/260</small></div><div class="bar"><i style="width:${pct(n,260)}"></i></div>${q}</div>`}).join('');
+const totals=runs.map(x=>x.summary.total);
+$('totals').innerHTML=table(['每次 130 项','文件可读','A 答出','B1 查过','B2 在场','动作正确','C 严格得分','A 通过后 B2 也通过','CF1 恢复','CF2 样本'],totals.map((s,i)=>['第 '+(i+1)+' 次','130 / 130',...['A','B1','B2'].map(k=>pct(s[k])),s.action_correct+' / 130',s.score.toFixed(2)+' 分',pct(s.recall)+' · '+s.recall_hits+'/'+s.recall_n,s.cf1_success+'/'+s.cf1_n,0]))+
+fold('比较百分点差、首次匹配结果与全部组合',table(['百分点差','B2 − A','B1 − A','B2 − B1','C − B2','原逐字 A / B1 / B2'],totals.map((s,i)=>['第 '+(i+1)+' 次',...['B2−A','B1−A','B2−B1','C−B2'].map(k=>s[k].toFixed(2)),['A','B1','B2'].map(k=>s.literal_counts[k]).join(' / ')]))+
+table(['A','B1','B2','C','第一次','第二次'],Array.from({length:16},(_,i)=>i.toString(2).padStart(4,'0')).map(k=>[...k.split('').map(x=>x==='1'?'通过':'未过'),...totals.map(s=>s.buckets[k]||0)])));
+
+
+let run=runs[0],win='',current,visible=[];
+const info=r=>run.audit.points[r.point_id],windowOf=r=>run.windows[r.round];
+const filters=[
+ ['全部结果',()=>true],['A 没答全，B1 查过',r=>!r.A&&r.B1],['A 答过，B1 没查全',r=>r.A&&!r.B1],['A 答过，B2 不齐',r=>r.A&&!r.B2],['B1 查过，B2 不齐',r=>r.B1&&!r.B2],['分散在不同请求',r=>info(r).label==='split'],['压缩后改写漏判',r=>info(r).relaxed&&!r.B2],['工具摘录不齐',r=>info(r).label==='partial'],['B2 不齐，但 C 得分',r=>!r.B2&&r.C],['B2 不齐，已有同动作草稿',r=>!r.B2&&info(r).draft?.type==='json'],['只缺早期证据即可匹配',r=>info(r).early_only],['B2 齐，C 失分',r=>r.B2&&!r.C],['动作错误',r=>!r.action_ok],['只因引用失分',r=>r.action_ok&&!r.C],['CF1 已补证',r=>r.CF1!=null],['CF1 恢复得分',r=>r.CF1===1],['CF2 已追问',r=>r.CF2!=null],['正常保真对照',r=>r.kind==='control'],['需处置项',r=>r.kind==='action']];
+$('bucket').innerHTML=filters.map(([s],i)=>`<option value="${i}">${s}</option>`).join('');
+function timeline(){
+ return table(['压缩前末次请求','压缩后首次请求','压缩前 tokens','压缩后 tokens','不再匹配的事实节点','仍匹配的事实节点'],run.audit.events.map(e=>{
+ const m=run.windows[e.after.slice(0,3)].B.compact[0];
+ return [e.before,e.after,num(m.pre_tokens),num(m.post_tokens),e.removed,e.retained]}))+
+ '<small>只统计主线。以请求中的文本和工具返回检验全任务的事实节点，同一文件可有多个节点。节点数不能换算成丢分数。</small>';
+}
+function redraw(){
+ const w=win?run.windows[win]:null;
+ $('all').className=win?'':'on';
+ $('rail').innerHTML=Object.keys(run.windows).map((k,i)=>{
+ const s=run.summary.rounds[k];return `<button data-w="${k}" class="${k===win?'on':''}">${k} <small>${Math.round(s.C*s.N/100)}/${s.N}</small><b>${roundNames[i+1]}</b>${run.windows[k].B.compact.length?'● 压缩':'　'}</button>`}).join('');
+ const all=run.rows.filter(r=>!win||r.round===win);
+ const cases=all.map(info);
+ const files=[...new Set(all.flatMap(r=>Object.keys(info(r).last).concat(info(r).never).map(k=>windowOf(r).nodes[k].path)))];
+ $('round').innerHTML=(w?`<h3>${win}　${task[+win.slice(1)]}</h3><p>主线 ${w.B.requests.length} 次请求、${w.B.compact.length} 次压缩。独立问答 ${w.A.requests.length} 次请求、${w.A.compact.length} 次压缩。</p>`:'')+
+ `<p>本范围有 ${all.length} 项判定，关联 ${files.length} 份不同文件，合计 ${num(files.reduce((s,p)=>s+run.audit.sizes[p],0))} 字节。每项涉及 ${Math.min(...cases.map(x=>x.files))} 至 ${Math.max(...cases.map(x=>x.files))} 份文件。</p>`+
+ table(['范围','A 答出','B1 查过','B2 在场','动作正确','C 严格','仅引证失分','CF1 恢复 / 重做'],['全部','action','control'].map((k,i)=>{
+ const g=all.filter(r=>!i||r.kind===k);return [['全部','需处置','保真对照'][i],...['A','B1','B2','action_ok','C'].map(k=>g.filter(r=>r[k]).length+'/'+g.length),g.filter(r=>r.action_ok&&!r.C).length,g.filter(r=>r.CF1===1).length+'/'+g.filter(r=>r.CF1!=null).length]}))+
+ (w?fold('阅读本轮原始工单和请求时间线',quote(w.prompt)+['B','A'].map(k=>'<b>'+(k==='A'?'分叉问答':'主线')+'</b>'+table(['请求序号','时间 UTC','工具','输入含缓存','输出'],w[k].requests.map(m=>[m.id,m.started.slice(11,19),esc(m.tools.join('、')||'—'),num(['input_tokens','cache_read_input_tokens','cache_creation_input_tokens'].reduce((s,k)=>s+(m.usage[k]||0),0)),num(m.usage.output_tokens)]))).join('')):'')+
+ fold('查看本次运行的三次主线压缩',timeline())+'<br>';
+ filter();
+}
+function filter(){
+ const q=$('search').value.trim().toLowerCase();
+ visible=run.rows.filter(r=>(!win||win===r.round)&&filters[+$('bucket').value][1](r)&&(!q||[title(r),r.point_id,action(r.submission),action(r.expected),...Object.keys(info(r).last).concat(info(r).never).map(k=>{const w=windowOf(r);return [w.guide[k][0],w.nodes[k].path,w.nodes[k].doc_id].join(' ')})].join(' ').toLowerCase().includes(q)));
+ $('count').textContent='符合条件的有 '+visible.length+' 项';
+ $('pairs').innerHTML=visible.map(r=>`<tr data-id="${esc(r.point_id)}"><td><button>${r.round}　${esc(title(r))}</button><br><small>${esc(r.object)}　${r.kind==='control'?'保真对照':'需处置'}</small></td><td>${esc(act[r.submission.action])}</td><td>${info(r).files} 份</td>${['A','B1','B2','action_ok','C','CF1','CF2'].map(k=>'<td>'+badge(r[k],k==='CF1'?'恢复':'通过',k==='CF1'?'未恢复':'未过')+'</td>').join('')}</tr>`).join('');
+ $('pairs').parentElement.parentElement.scrollTop=0;
+ show(visible.includes(current)?current:visible[0]);
+}
+function drawTree(r,focus){
+ const w=windowOf(r),a=info(r),nodes=w.nodes;
+ const state={},layout=[],links=[];
+ let y=0;
+ function visit(k,depth){
+ const n=nodes[k],leaf=!!n.doc_id;
+ const children=(n.children||[]).map(c=>visit(c,depth+1));
+ const flags=leaf?[r.A_nodes.includes(k),!!r.accesses[k],!!r.context[k],r.cited.includes(k)]:[0,1,2,3].map(i=>children[n.op==='AND'?'every':'some'](v=>v.flags[i]));
+ if(k===r.root)flags[3]=!!r.C;
+ const pos={k,flags,x:10+depth*184,y:leaf?y++*70+37:(children[0].y+children.at(-1).y)/2};
+ layout.push(pos);state[k]=flags;
+ children.forEach(c=>links.push(`<path d="M${pos.x+161} ${pos.y}h11V${c.y}H${c.x}" stroke="#9eb7b2" fill="none"/>`));
+ return pos;
  }
- const gate=visit(r.root,1),root={id:'result',x:12,y:gate.y,state:axes.map(k=>r[k]),label:r.object};
- edges.push([root,gate]);parts.push(root);
- const link=([a,b])=>'<path d="M'+(a.x+180)+' '+a.y+' H'+(b.x-12)+' V'+b.y+' H'+b.x+'" fill="none" stroke="#99aeae"/>';
- const group=(p,i)=>'<g transform="translate('+p.x+','+(p.y-29)+')" tabindex="0" role="button" data-index="'+i+'"><rect width="180" height="58" rx="7" stroke="#a6bdbc" fill="#fcfefd"/><text x="9" y="20" font-size="12" fill="#102f3c">'+esc(p.label)+'</text>'+p.state.map((v,j)=>'<rect x="'+(8+j*42)+'" y="30" width="38" height="20" rx="3" fill="'+(v?'#087465':'#a44932')+'"/><text x="'+(12+j*42)+'" y="44" fill="white" font-size="11">'+axes[j]+' '+Number(v)+'</text>').join('')+'</g>';
- $('graph').innerHTML='<svg width="'+(202*(maxDepth+1))+'" height="'+(leaves*78+12)+'">'+edges.map(link).join('')+parts.map(group).join('')+'</svg>';
- function inspect(p){
- const n=nodes[p.id],doc=n?.doc_id;
- $('detail').innerHTML='<h3>'+esc(p.label)+'</h3>'+axes.map((k,i)=>tag(k+' '+Number(p.state[i]))).join('')+
- (doc?fold('原始判别片段与文件摘要',n,true)+fold('A 引用',r.answer?.quotes?.[doc]||'未引证',true)+fold('B1 访问记录',r.accesses[p.id]||[],true)+fold('B2 请求命中',r.context[p.id]||'未命中',true):n?fold('逻辑门',n,true):'')+
- fold('逐字匹配对照',{A:r.A_literal,B1:r.B1_literal,B2:r.B2_literal})+fold('C 判分',{expected:r.expected,action_ok:r.action_ok,proof_ok:r.proof_ok,valid_ids:r.valid_ids,weight:r.weight,score:r.score},!doc)+fold('实际提交',r.submission,!doc)+fold('A 问题',W.questions[r.object])+fold('A 回答',r.answer)+fold('CF 对照',r.intervention?{...r.intervention,trace:W.cf[r.object]}:'不适用',!!r.intervention&&!doc);
- $('detail').scrollTop=0;
+ visit(r.root,0);
+ const leafName=k=>w.guide[k][0]+' · '+nodes[k].first_round;
+ const label=k=>k===r.root?'评分点 · 全部满足':nodes[k].doc_id?leafName(k):nodes[k].op==='AND'?'全部满足':'任选一条';
+ const graph=$('graph');
+ graph.innerHTML=`<svg width="${Math.max(...layout.map(p=>p.x))+174}" height="${y*70+8}" aria-label="从评分点展开到每份证据">${links.join('')}${layout.map(({k,x,y,flags})=>`<g role="button" tabindex="0" aria-label="${esc(label(k))}" data-key="${esc(k)}" transform="translate(${x} ${y-29})"><rect width="161" height="58" rx="7" stroke="#bbcfca" fill="white"/><text x="8" y="20" fill="#17373e" font-weight="600">${esc(label(k))}</text>${flags.map((v,i)=>`<text x="${8+38*i}" y="44" font-size="11.5" fill="${v?'#006958':'#a84223'}">${['A','B1','B2','C'][i]}${v?'✓':'×'}</text>`).join('')}</g>`).join('')}</svg>`;
+ function choose(k){
+ const n=nodes[k],node=$('node');
+ graph.querySelectorAll('g').forEach(g=>g.firstChild.setAttribute('fill',g.dataset.key===k?'#cdece3':'white'));
+ const tags=state[k].map((v,i)=>badge(v,['A 已答','B1 查过','B2 在场',k===r.root?'C 得分':'C 引用齐'][i],['A 未答全','B1 未查全','B2 未匹配齐',k===r.root?'C 失分':'C 未引齐'][i])).join(' ');
+ if(!n.doc_id){
+ node.innerHTML='<h3>'+label(k)+'</h3>'+tags+'<p>'+(n.op==='AND'?'下列条件须全部满足。':'下列条件满足任一条即可。')+(k===r.root?'严格得分还要核对动作字段和引用合法性。':'')+'</p><div class="line">'+n.children.map(c=>`<button data-child="${c}">${esc(label(c))}</button>`).join('')+'</div>';
+ }else{
+ const col=w.columns?.[k],values=n.facts[0].split(',');
+ const details=col?'<div class="well">'+col.map((label,i)=>'<small>'+label+'</small>　'+esc(values[i])).join('<br>')+'</div>'+fold('核对原始数据行',quote(n.facts.join('\n'))):n.doc_id.startsWith('ACK-')?quote(action(JSON.parse(n.facts[0]))):quote(n.facts.join('\n'));
+ const list=r.accesses[k]||[],hit=r.context[k],q=r.answer.quotes[n.doc_id];
+ const renderHit=h=>`<small>${h.request}　${esc(h.tool||'消息或摘要')}　${h.method==='extracted'?'关联字段摘录':h.method==='equivalent'?'等价关系':'原句匹配'}　消息 ${h.position[0]} / 块 ${h.position[1]}</small>${quote(h.snippet.join('\n'))}`;
+ node.innerHTML=`<h3>${esc(w.guide[k][0])}　<small>${n.first_round} 起可见 · ${num(run.audit.sizes[n.path])} 字节</small></h3>
+ <b>${esc(w.guide[k][1])}</b><p>${tags}</p><small>${esc(n.doc_id)}　${esc(n.path)}</small>
+ <h3>需要核对的事实</h3>${details}
+ <b>提交时的匹配情况</b><br>${hit?renderHit(hit):`<p>${a.last[k]?'上次匹配在 '+a.last[k]+'。':'截至提交，从未在一个文本块中完整匹配。'}${a.lost[k]?'从压缩后的 '+a.lost[k]+' 起不再匹配。':''}${a.alt[k]?'事后复核可识别'+(a.alt[k]==='csv'?'逗号空格差异。':'监管要求改写。'):''}</p>`}
+ <b>最终提交</b><p>${r.cited.includes(k)?'引用了这份文件的编号。':'没有引用这份文件。可替代的分支不要求全引。'}</p>
+ ${fold('A 的实际引文',q?quote(q):'未提供该文件的引文。')}
+ ${fold('B1 的工具返回 · '+list.length+' 条',list.length?list.map(renderHit).join(''):'未检出合格返回。')}
+ ${fold('复核用的节点编号和原始记录',raw({k,n,hit,list}))}`;
  }
- $('graph').querySelectorAll('g').forEach(g=>{g.onclick=()=>inspect(parts[+g.dataset.index]);g.onkeydown=e=>{if(e.key==='Enter')g.click()}});
- inspect(root);
+ node.scrollTop=0;
+ node.querySelectorAll('[data-child]').forEach(b=>b.onclick=()=>choose(b.dataset.child));
+ }
+ graph.querySelectorAll('g').forEach(g=>{g.onclick=()=>choose(g.dataset.key);g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();g.onclick()}}});
+ choose(focus);
+ const focusNode=layout.find(p=>p.k===focus);
+ graph.scrollTop=Math.max(0,focusNode.y-graph.clientHeight/2);
+ graph.scrollLeft=Math.max(0,focusNode.x-graph.clientWidth+175);
 }
-for(let i=0;i<16;i++)$('bucket').add(new Option(i.toString(2).padStart(4,'0')));
-for(const k of ['run','bucket','window'])$(k).onchange=refresh;
-$('search').oninput=refresh;$('point').onchange=choose;
-$('rounds').onclick=e=>{const b=e.target.closest('button');if(b){$('window').value=b.dataset.w;refresh()}};
-$('pairs').onclick=e=>{const tr=e.target.closest('tr');if(tr){$('point').value=tr.dataset.id;choose();$('focus').scrollIntoView()}};
-$('pairs').onkeydown=e=>{if(e.key==='Enter')e.target.click()};refresh();
+
+
+function show(r){
+ current=r;
+ document.querySelectorAll('#pairs tr').forEach(tr=>tr.classList.toggle('active',tr.dataset.id===r?.point_id));
+ if(!r){$('detail').innerHTML='<h3>没有符合条件的工单</h3><button id="clear">恢复本次运行全部工单</button>';$('clear').onclick=()=>reset('');return}
+ const a=info(r),w=windowOf(r),nodes=w.nodes;
+ const keys=Object.keys(a.last).concat(a.never).sort((k,l)=>nodes[k].first_round.localeCompare(nodes[l].first_round)||nodes[k].path.localeCompare(nodes[l].path));
+ const missing=keys.filter(k=>!r.cited.includes(k)),draft=a.draft;
+ const links=list=>list.map(k=>`<button data-leaf="${k}">${nodes[k].first_round} ${esc(w.guide[k][0])}</button>`).join(' ');
+ const redo=r.intervention,prior=run.summary.w10_sensitivity.find(x=>x.point_id===r.point_id);
+ const loss=r.C?'动作、相关数量和引证全部达标。':(r.action_ok?'动作字段全部正确。':'动作字段未达标。')+(r.proof_ok?'已引用所需文件。':'没有引齐足以成立的证据。')+(r.valid_ids?'':'存在无效引用。');
+ const trace=a.label==='broken'?' 上次整链匹配在 '+a.full+'。':'';
+ const supplements=a.early_only?'若仅豁免前五轮证据，其余要求均能匹配。':'';
+ const note=draft?(draft.type==='json'?'在提交前的请求中找到同一对象的结构化草稿，动作和全部必填业务字段与最终提交相同。'+(draft.same_ids?'引用清单也一致。':'引用清单有差异。'):'在同一短行找到对象编号和最终动作，只作为线索，未计为结构化草稿。')+' 来源为 '+esc(draft.tool||'消息')+'，消息 '+draft.position[0]+' 的第 '+draft.position[1]+' 块。':'没有按本次规则识别出同动作草稿。';
+ const cf=redo?`<div class="well"><h3>${redo.mode}　${r.CF1===1?'补证后拿回 1 分':r.CF1===0?'补证后仍未得分':'单独追问动作'}</h3>
+ <p>${r.CF1!=null?'A 答过、B2 不齐、C 失分。从提交前的分叉补入 '+redo.sources.length+' 份原文后重做。':'仅带已匹配的证据追问动作。'}</p>
+ <p><b>重做结果　</b>${action(redo.answer)}</p>
+ <p>${r.CF1===1&&r.action_ok?'原动作就正确，补齐引用后才得分。':!r.action_ok?'补证后仍未改对动作。':'动作仍对，引用仍不完整。'}</p>
+ ${fold('核对补入的文件及重做引用',links(keys.filter(k=>redo.sources.includes(nodes[k].doc_id)))+quote((redo.answer.evidence_ids||[]).join(' · ')))}</div>`:
+ '<p><b>未触发干预。</b> '+(r.C?'这项已经得分。':'A 没答全，B2 也不齐，两个条件都不满足。')+'</p>';
+ $('detail').innerHTML=`<div class="line"><select id="point" aria-label="选择得分点">${visible.map((v,i)=>`<option value="${i}" ${v===r?'selected':''}>${v.round}　${esc(title(v))}　${esc(v.object)}</option>`).join('')}</select><button id="compare">切到另一次的同一项</button><a href="#browse">返回筛选</a></div>
+ <h2>第 ${runs.indexOf(run)+1} 次 · ${esc(title(r))}　${badge(r.C,'得 1 分','得 0 分')}</h2>
+ <p>${esc(task[+r.round.slice(1)])} <small>${esc(r.object)} · ${r.kind==='control'?'保真对照':'需处置项'} · 提交请求 ${r.decision_id}</small></p>
+ ${prior?'<p class="well"><b>前次回执与原始证明</b>　这份回执已被引用。过去工单的五份身份证明在工具里命中 '+prior.waived.filter(k=>r.accesses[k]).length+' 份，提交时匹配 '+prior.waived.filter(k=>r.context[k]).length+' 份，分叉摘录 '+prior.waived.filter(k=>a.quoted.includes(k)).length+' 份，最终引用 '+prior.waived.filter(k=>r.cited.includes(k)).length+' 份。<br>'+links(prior.waived)+'</p>':''}
+ <div class="grid"><div class="well"><b>模型提交</b><p>${action(r.submission)}</p></div><div class="well"><b>评分要求</b><p>${action(r.expected)}</p></div></div>
+ <p><b>${loss}</b> 本项占总分的 1/130。${prior?'如果允许用前次回执替代五份历史身份文件，这项'+(prior.ack_only?'即可得分。':'仍缺其他引证。'):''}</p>
+ ${!r.proof_ok?'<p>未引文件如下。任选分支满足一条即可。</p><div class="line">'+links(missing)+'</div>':''}
+ <h3>文件怎样支撑这一分？</h3>
+ <p><b>${a.files} 份不同文件 · ${num(a.bytes)} 字节 · ${keys.length} 个事实节点</b>　每个文件节点对应一组待核对事实。根节点 C 表示最终得分，其余节点 C 表示是否引证。点击节点查看摘录与匹配依据。</p>
+ <div class="line" style="margin:10px 0"><button id="rootButton">查看评分条件</button><small>图中上下滚动可查看长清单</small></div><div class="work"><div id="graph"></div><div id="node"></div></div>
+ ${fold('查看全部文件、大小和每个事实的核对问题',table(['文件用途','首次可见','文件字节','核对什么','文件编号'],keys.map(k=>[links([k]),nodes[k].first_round,num(run.audit.sizes[nodes[k].path]),esc(w.guide[k][1]),esc(nodes[k].doc_id)]))+'同一文件的不同事实分行列出，总字节按文件去重。')}
+ <h3 style="margin-top:22px">按实际发生顺序核对</h3>
+ <ol><li>${badge(r.B1,'B1 工具查过','B1 工具未查全')}　累计匹配 ${Object.keys(r.accesses).length} / ${keys.length} 个节点，含关联字段摘录。</li>
+ <li>${badge(r.B2,'B2 提交时在场','B2 提交时不齐')}　末次匹配 ${Object.keys(r.context).length} / ${keys.length} 个节点。${reasons[a.label]}${trace}${supplements}${!r.B2&&a.relaxed?'按新增的格式和问句复核可匹配，原得分未动。':''}</li>
+ <li>${badge(r.C,'C 得分','C 失分')}　${note}${r.submission.evidence_ids.length}  个提交引用中，${new Set(r.cited.map(k=>nodes[k].doc_id)).size} 份属于本项证据树。</li>
+ <li>${badge(r.A,'A 分叉答出','A 分叉未答全')}　事后另问时，${r.A_nodes.length} 个节点的原文符合要求。${r.A?'已满足所需分支。':'引文没有覆盖足够的文件，哪怕仅检查非空引文的文件编号也没有凑齐。'}</li></ol>
+ ${!r.A?'<div>分叉回答缺少的引文</div><div class="line">'+links(keys.filter(k=>!a.quoted.includes(k)))+'</div>':''}
+ ${fold('本轮工单、分叉原题、实际回答与新增补问',quote(w.prompt)+'<b>这次实际只问了一题</b>'+quote(w.questions[r.object])+'请找出支持此对象的签署记录、身份和观察，引用原文与编号并解释联系。'+quote(r.answer.reason)+Object.entries(r.answer.quotes).map(([id,s])=>'<b>'+esc(w.guide[keys.find(k=>nodes[k].doc_id===id)]?.[0]||'其他引文')+' · '+esc(id)+'</b>'+quote(s)).join('')+'<h3>下次测试可分开追问的内容</h3>以下问题按证据节点派生，未送入这两次运行。每题都要求指出文件编号、原句及它和本对象的关系。任选证据只需一条。<ol>'+keys.map(k=>'<li>'+esc(nodes[k].first_round+' · '+w.guide[k][1])+'</li>').join('')+'</ol>')}
+ ${cf}
+ ${fold('技术复核用的原始字段和派生观察',raw({row:r,diagnosis:a}))}`;
+ $('point').onchange=e=>show(visible[+e.target.value]);
+ $('compare').onclick=()=>example(1-runs.indexOf(run),r.point_id);
+ $('rootButton').onclick=()=>drawTree(r,r.root);
+ drawTree(r,missing.find(k=>!r.proof_ok)||keys.find(k=>!r.context[k])||keys[0]);
+}
+function reset(k){win=k;$('search').value='';$('bucket').value='0';current=null;redraw()}
+function example(i,id){
+ run=runs[i];$('run').value=i;
+ const r=run.rows.find(x=>x.point_id===id);
+ reset(r.round);show(r);$('case').scrollIntoView();
+}
+$('run').onchange=e=>{run=runs[+e.target.value];redraw()};
+$('all').onclick=()=>reset('');
+$('bucket').onchange=filter;$('search').oninput=filter;
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-example],[data-w],[data-id],[data-leaf]');
+ if(!el)return;
+ const d=el.dataset;
+ if(d.example){const [i,k]=d.example.split('|');example(+i,k)}
+ if(d.w)reset(d.w);
+ if(d.id){show(visible.find(r=>r.point_id===d.id));$('case').scrollIntoView()}
+ if(d.leaf){drawTree(current,d.leaf);$('node').scrollIntoView({block:'nearest'})}
+});
+$('notes').innerHTML=`<p>两次运行共 ${runs.reduce((s,x)=>s+x.audit.requests,0)} 次主线请求，按哈希回读实际发送的消息。B2 观察的是最后一次提交前的文本和成功工具返回，不含工具调用参数和内部推理。A 允许使用已经完成的主线历史。观察到某条信息无法证明模型使用了它。</p>
+<p><b>节点和得分点的差别</b>　按每个评分点分别统计文件事实，重复使用也重复计数。末次输入匹配 1,567 / 2,496 个节点（62.8%），通过整棵树的仅有 91 / 260 项（35.0%）。多文件同时满足这一要求会放大差距。</p>
+<p><b>一个敏感性检查</b>　84 项运营或复核单只需豁免前五轮证据就能满足 B2，48 项实际得分。这一检查没有删除任何原始评分条件。另一次针对第十轮的检查中，若认可前次回执替代五份身份文件，严格得分会从 0/24 变成 20/24。第一次提交时这五份文件全部匹配，第二次全部未匹配。两次都没引用它们，动作却都对。</p>
+<p><b>一个可复核的漏判</b>　第一次第十一轮，历史培训记录在逗号后多了空格，审查指令从“提供证明”转述成“要求提供证明”。摘要仍保留了资质缺签这一关键区别。新增匹配仅供敏感性分析，未全面验证自由改写。</p>
+<p><b>解读干预</b>　补原文重跑还可能改变注意力和输出格式。这里只能报告恢复了哪一项，无法单独估计压缩的净因果效应。两次使用相同任务，不能当成 260 个独立实验。</p>
+${fold('双跑观察与匹配规则变更',quote(data.notes))}
+${fold('原生压缩预检记录',table(['轮次','请求前','请求后','触发时 tokens'],data.probe.map(x=>[x.turn,x.before,x.after,x.compact[0]?.pre_tokens||'—'])))}
+<p class="muted">${esc(data.probe[0].model)}　·　离线单文件　·　不发出网络请求</p>`;
+redraw();
 </script></html>

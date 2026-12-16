@@ -1,5 +1,7 @@
 # MedTrace abc.v1 · 272K
 
+[中文读图指南与四个疑问](reading-guide.md) · [下载离线交互报告](https://raw.githubusercontent.com/sheepyedu/LongWorkMem-Bench/w15-medtrace-abc-ablation/rollout/w15-abc/report.html)
+
 [Offline explorer](report.html) · [Findings](findings.md) · [Protocol](../../docs/design/abc-memory-thinking-ablation.md) · [Runbook](../../tasks/w15/abc/README.md) · [Issue #112](https://github.com/sheepyedu/LongWorkMem-Bench/issues/112)
 
 Download report.html and open it locally. It embeds both run summaries, 260 paired observations, per-window evidence DAGs and the decision, question and intervention records. No network or development machine is needed. Each strict point is worth 1/130 of the total. The order of the bucket bits is A, B1, B2, C.
