@@ -1,6 +1,8 @@
 # W13 × W15 联合设计稿 · abc.v2
 
-两题负责人已确认构题、评测、消融、离线报告和试测顺序。本文定义下一次试点。现有 [abc.v1 协议](abc-memory-thinking-ablation.md) 和 [RFC #112](https://github.com/sheepyedu/LongWorkMem-Bench/issues/112) 的成绩保持冻结。尚未运行 v2。
+两题负责人已确认构题、评测、消融、离线报告和试测顺序。下文保留试验前的约定。现有 [abc.v1 协议](abc-memory-thinking-ablation.md) 和 [RFC #112](https://github.com/sheepyedu/LongWorkMem-Bench/issues/112) 的成绩保持冻结。
+
+**第二轮复盘已完成。** [联合报告](../../rollout/w15-v2/joint.html) · [W15 逐项复盘](../../rollout/w15-v2/README.md) · [W13 逐项复盘](https://github.com/sheepyedu/LongWorkMem-Bench/tree/6c3958994b552690bbe04fbcea69fd5b8af9374d/rollout/w13-abc-v2)。主表只列 A 自由取证、B 首次可观察动作请求的证据充分性、C 业务生效。各题六对当前只用于校准。
 
 **要回答的问题**是同一项工作的事实变了，模型会不会跟着改决定。当决定出错，能否定位到查找、留存、判断、执行或引证中的某一步。证据不足以区分时，保留未知。
 

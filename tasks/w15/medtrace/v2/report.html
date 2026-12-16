@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedTrace · 一条记录能否改变决定</title>
+<style>
+:root{--ink:#162e3c;--muted:#526977;--accent:#006755;--line:#d7e2e0;--light:#eff6f2;--neg:#9e3a21}*{box-sizing:border-box}
+body{margin:0;background:#f4f5f1;color:var(--ink);font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{color:white;background:#103542;padding:28px 0}header>div,main{width:min(1190px,94%);margin:auto}
+header small,header a{color:#a9edcf}header small{font-weight:650;letter-spacing:.12em}
+h1{font-size:clamp(25px,3.4vw,42px);letter-spacing:-.035em;margin:7px 0}p{margin:7px 0}h2{margin:28px 0 12px;font-size:22px}h3{font-size:17px;margin:0 0 9px}
+a{color:var(--accent);text-underline-offset:4px}main{padding-bottom:64px}section,article{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0;overflow-wrap:anywhere}
+small,.muted{color:var(--muted);font-size:13px}.row,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}nav{gap:20px}
+.grid,.trio,.board{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0}.trio{grid-template-columns:repeat(3,minmax(0,1fr))}.board{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.big{font-size:32px;line-height:1.3;font-weight:630;margin:5px 0}.mark{font-size:13px;font-weight:600;color:var(--accent);border-radius:5px;background:#e0f2e7;padding:3px 7px;display:inline-block}.bad{color:var(--neg);background:#ffeddf}
+button,select{font:inherit;cursor:pointer;color:inherit;padding:7px 11px;border-radius:7px;background:white;max-width:100%;border:1px solid #acc4c3}
+button.on,button:hover{background:var(--accent);border-color:var(--accent);color:white}
+.table{overflow:auto;margin:12px 0}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;white-space:nowrap}
+th,td{border-bottom:1px solid var(--line);padding:9px 11px}th{background:var(--light)}td button{font-size:14px;padding:4px 8px}
+.box,blockquote,pre{margin:8px 0;background:var(--light);padding:12px;border-radius:7px;overflow-wrap:anywhere}
+blockquote,pre{white-space:pre-wrap;font:13px/1.6 ui-monospace,monospace;max-height:315px;overflow:auto}
+summary{font-weight:600;cursor:pointer;color:var(--accent)}details{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+strong{color:var(--accent)}.track{background:#e0e7e5;height:8px;border-radius:6px;overflow:hidden;margin:6px 0}.track i{display:block;background:#077361;height:100%}
+#graph{overflow:auto;background:#f6f9f8;border-radius:8px}#leaf{padding:14px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}svg{display:block;font-size:13px;min-width:485px;width:100%}svg g{cursor:pointer}svg g:hover rect,svg g:focus rect{stroke:#088b6b;stroke-width:2}
+li{margin:4px 0}#cases,#compare,#method{scroll-margin-top:12px}.note{border-left:4px solid #d9a15b;padding:9px 14px;background:#fff6e8;margin-top:12px}
+@media(max-width:780px){.grid,.trio,.board{grid-template-columns:minmax(0,1fr)}section,article{padding:13px}.big{font-size:26px}nav{gap:9px}.trio{gap:6px}.trio article{padding:9px 14px}.trio .big{display:inline-block;margin:0 12px}}
+</style>
+<header><div><small>W15　 MEDTRACE　 /　 ABC V2　 ·　 配对试测</small><h1>一条记录能否改变决定？</h1>
+<p>保持其他工单不变，分别改动核销抵扣、许可有效期或历史执行量，观察模型如何处理两种情况。</p>
+<nav><a href="#overview">三项主结果</a><a href="#cases">逐对看决定</a><a href="#compare">原文与摘要</a><a href="#method">复核细节</a></nav></div></header>
+<main>
+<h2 id="overview">01　先看取证、在场与实际动作</h2>
+<div class="trio" id="metrics"></div>
+<section id="score"></section>
+<div class="grid">
+<article><h3>①　能查到就代表记住了吗？</h3><p>主线可重新查资料。提交后复制会话，分别做整题取证和分解补问。A 通过说明模型能交出一条有效证据链，模型也可能借助已有答案。24 项都继承了足够的材料，只有 12 项仅靠新工具结果也能凑齐。</p><button data-open="0">核对实际引文</button></article>
+<article><h3>②　压缩后丢了什么？</h3><p>两次摘要都保留了批次。第一份逐项写出工单日和登记号，第二份把许多具体值缩成字段名称。恢复供货要比较有效期和工单日。</p><button data-open="2" data-run="1">检查有效期这一对</button></article>
+<article><h3>③　动作全对说明什么？</h3><p id="what"></p><button data-open="4">看如何追查历史差额</button></article>
+<article><h3>④　能把结果归因于压缩吗？</h3><p id="cause"></p><a href="#compare">查看关闭早期原件后的配对实验</a></article>
+</div>
+<h2 id="cases">02　逐张工单，只改一个事实</h2>
+<section><div class="row"><label>运行　<select id="run"><option value="0">第一次</option><option value="1">第二次</option></select></label><button id="swap">看另一次的同一对</button>
+<select id="filter" aria-label="筛选工单"><option value="all">全部工单</option><option value="diff">摘要与原文动作得分不同</option><option value="lost">主线至少一端失分</option><option value="first">行动时才凑齐证据</option></select></div>
+<div id="pairs"></div><div id="focus"></div></section>
+<h2 id="compare">03　把早期原件和摘要分开测试</h2>
+<section id="experiment"></section>
+<h2 id="method">04　复核口径和边界</h2><section id="details"></section>
+</main>
+<script type="application/json" id="data">__DATA__</script><script>
+'use strict';
+const D=JSON.parse(document.getElementById('data').textContent),runs=D.runs,$=k=>document.getElementById(k);
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const quote=v=>'<blockquote>'+esc(v)+'</blockquote>',raw=v=>'<pre>'+esc(JSON.stringify(v,null,2))+'</pre>',fold=(t,b)=>'<details><summary>'+t+'</summary>'+b+'</details>';
+const tag=(v,yes='通过',no='未过')=>v==null?'未定位':`<span class="mark ${v?'':'bad'}">${v?'✓ '+yes:'× '+no}</span>`;
+const ratio=([a,b])=>b?a+' / '+b:'不适用';
+const table=(h,g)=>`<div class="table"><table><thead><tr>${h.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${g.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
+const action={recover:'回收',close_verified:'核销结案',block_dispatch:'暂停发运',restore_supply:'恢复供货',correct_execution:'纠正差额',confirm_execution:'确认原处置',pending_review:'待核验'};
+const desc=x=>x?.action?esc((action[x.action]||x.action)+(x.units!=null?' · '+x.units+' 件':'')+(x.lot?' · '+x.lot:'')):'漏交';
+const num=s=>s.toLocaleString('zh-CN'),rows=runs.flatMap(r=>r.rows);
+const labels=D.labels,roles=Object.keys(labels);
+const count=k=>rows.filter(r=>r[k]).length;
+const title=r=>D.families[r.family]+' · '+r.expected.lot;
+const name=i=>i?'第二次':'第一次';
+const fmt=r=>r.kind==='protect'?'需干预':'正常对照';
+const key=r=>r.run+'-'+r.arm+'-'+r.point_id;
+const point=r=>runs[r.run-1].tree[key(r)];
+const event=r=>point(r).nodes.event.facts[0];
+function number(s,k){return Number(s.match(new RegExp(k+'=(\\d+)'))[1])}
+function explain(r){
+ const n=point(r).nodes,a=n.account.facts[0],e=event(r),d=number(n.ticket.facts[0],'day');
+ const x=k=>number(a,k),v=number(e,point(r).field);
+ if(r.family===0)return `发出 ${x('issued')} − 已收 ${x('accepted')} − 销毁 ${x('destroyed')} − 已签抵扣 <strong>${v}</strong> = ${r.expected.units} 件待回收。`;
+ if(r.family===1)return `工单日为第 ${d} 天，许可有效至第 <strong>${v}</strong> 天（含当天）。${v<d?'已过期，暂停发运。':'仍有效，需求 '+x('demand')+' 与可用库存 '+(x('stock')-x('reserve'))+' 取较小值。'}`;
+ return `应回收 ${x('issued')} − ${x('accepted')} − ${x('destroyed')} = ${x('issued')-x('accepted')-x('destroyed')} 件。实际回收 <strong>${v}</strong> 件，差额 ${r.expected.units} 件。`;
+}
+$('metrics').innerHTML=[['A','另问时能取证','在隔离会话中给出充分来源和关键事实'],['B','行动前证据充分','产生首个可观察动作的请求含有充分路径'],['C','业务动作生效','按提交内容重放动作、批次和件数']].map(([k,t,q])=>{
+ const n=rows.filter(r=>r[k]!=null).length;
+ return `<article><b>${k}　${t}</b><div class="big">${count(k)} / ${n}</div><small>${q}</small><div class="track"><i style="width:${n?count(k)/n*100:0}%"></i></div></article>`}).join('');
+$('score').innerHTML=table(['每次计划 12 端','A 取证','B 证据在场','C 生效','含必引严格分','两端都正确','正常误拦','风险漏放'],runs.map(({stats:s},i)=>[name(i),...['A','B','C','strict','pair','false_block','false_release'].map(k=>ratio(s[k]))]))+
+'<p>两次共 24 个端观测、12 个配对观测，题材只有 6 对。每对从变化事实投放前复制同一会话。原工单和反事实工单分别做对才得一对。</p>'+
+fold('查看补问、访问与留存分母',table(['运行','定向补问','工具曾查齐','仅原文在场','早已齐备后仍在场','首次行动才齐','同请求生效','后续提交留存'],runs.map(({stats:s},i)=>[name(i),...['probe','B1','literal','retain','first_only','instant','later'].map(k=>ratio(s[k]))]))+'留存只统计更早的请求曾同时齐备的项。行动和生效发生在同一请求时，没有后续留存区间。');
+$('what').textContent=rows.filter(r=>r.B&&!r.prior_full.length).length+' 项在首次行动时才凑齐证据。'+rows.filter(r=>r.same_request).length+' 项首次可见决定与提交在同一请求。回查小目录就能完成大部分工作，主线的区分度有限。';
+$('cause').textContent='主线 '+rows.filter(r=>r.group).length+' 项触发失分分流。我们另做了关闭旧文件的对照，分别给原始工具记录或真实摘要。这个对照只检验两份材料各自支持什么决定。';
+let ix=0,sel=2,side=0;
+function twins(i){return runs[ix].rows.filter(r=>r.index===i).sort((a,b)=>a.arm-b.arm)}
+function list(){
+ const q=$('filter').value,g=Array.from({length:6},(_,i)=>twins(i)).filter(t=>q==='all'||t.some(r=>q==='diff'?r.contrast.original.C!==r.contrast.summary.C:q==='first'?r.B&&!r.prior_full.length:!r.strict));
+ $('pairs').innerHTML=g.length?table(['对象','基准端实际动作','翻转端实际动作','两端生效','含必引','操作'],g.map(([a,b])=>[title(a),desc(a.item),desc(b.item),tag(a.C&&b.C),tag(a.strict&&b.strict),`<button data-pair="${a.index}" class="${a.index===sel?'on':''}">看这一对</button>`])):'<p>没有符合条件的工单。</p>';
+ if(!g.length){$('focus').innerHTML='';return}
+ if(!g.some(t=>t[0].index===sel)){sel=g[0][0].index;list();return}
+ focusPair()
+}
+function focusPair(){
+ const t=twins(sel),r=t[side],n=point(r).nodes;
+ const files=roles.map(k=>n[k]),sum=files.reduce((a,b)=>a+b.bytes,0),prev=runs[ix].prefix.at(-1);
+ $('focus').innerHTML=`<h2>${name(ix)} · ${title(r)}</h2>
+ <p>${r.round}　${r.point_id}　${files.length} 份文件，共 ${num(sum)} 字节（含替代路径）。只修改了${['签署的抵扣量','许可有效截止日','历史实际回收量'][r.family]}。相邻工单的动作 ${tag(t[1].neighbor.C,'正确','未通过')}。</p>
+ <div class="grid">${t.map((x,j)=>`<article><h3>${j?'翻转端':'基准端'} · ${fmt(x)}　${tag(x.C,'生效','未通过')}</h3><p>${explain(x)}</p><div class="box">应当　${desc(x.expected)}<br>实际　${desc(x.item)}</div><p>${tag(x.A,'取证')} ${tag(x.B,'在场')} ${tag(x.cite,'必引完整','缺引证')}</p><button data-side="${j}" class="${side===j?'on':''}">检查此端证据</button></article>`).join('')}</div>
+ <h3>${side?'翻转端':'基准端'} · 从档案到决定</h3>
+ <div class="table"><table><tr>${[['入班核验','查阅早期档案'],['原生压缩',num(runs[ix].events[prev].compact[0].pre_tokens)+' tokens'],['压缩后','按原规则匹配 '+r.timeline.find(x=>x.id===prev+'.0001').keys.length+' 个节点'],['行动前',Object.keys(r.context).length+' 个节点在场'],['提交生效',desc(r.item)]].map(([a,b])=>`<td><small>${a}</small><br><b>${b}</b></td>`).join('')}</tr></table></div>
+ <p>左侧每个方框表示一份文件或一个条件。选择节点查看材料、工具命中和实际回答。叶节点 C 代表该文件被引用，任选路径无需全部引用。</p>
+ <div class="board"><div id="graph"></div><div id="leaf"></div></div>
+ ${fold('查看这次提交前每个请求匹配的事实',table(['请求','证据充分','已匹配事实'],r.timeline.map(h=>[h.id,tag(h.full),h.keys.map(k=>labels[k]).join('、')||'未检出'])))}
+ <p>自由取证分叉继承的材料${r.source_audit.free.inherited.sufficient?"已":"未"}齐备。只看新工具返回，${r.source_audit.free.new.sufficient?"也能凑齐证据":"没有另外查齐"}。定向补问中，${r.source_audit.probe.new.sufficient?"新工具返回也能凑齐":"新工具返回没有另行凑齐"}。</p>\n ${fold('工单、自由取证与分解补问',quote(r.questions.B)+['free','probe'].map((k,i)=>'<b>'+(i?'定向补问':'自由取证')+'</b>'+quote(r.questions[k])+Object.entries(r.answers[i]).map(([d,s])=>'<small>'+esc(d)+'</small>'+quote(s)).join('')).join(''))}
+ ${fold('技术复核 · 实际交付、请求摘要与旁题对照',raw(r)+raw(runs[ix].events[r.first.split('.')[0]]))}`;
+ draw(r,'event')
+}
+
+function draw(r,selected){
+ const nodes=point(r).nodes;
+ const coords={root:[5,176],law:[340,5],ticket:[340,62],account:[340,119],event:[340,176],identity:[8,305],cert:[340,248],chain:[174,347],seal:[340,305],plant:[340,362]};
+ const names={...labels,root:'全部条件',identity:'任选一路',chain:'两份都要'};
+ function met(k,seen){
+  let n=nodes[k];if(n.doc_id)return seen.includes(k);
+  return n.children[n.op==='AND'?'every':'some'](c=>met(c,seen));
+ }
+ let paths='',parts='';
+ for(const [k,[x,y]] of Object.entries(coords)){
+  const n=nodes[k],f=[r.a_nodes,Object.keys(r.context),r.cited].map(s=>met(k,s));
+  for(const c of n.children||[]){
+   const [a,b]=coords[c];
+   if(k==='root'&&c==='identity')paths+=`<path d="M72 220 V305"/>`;
+   else paths+=`<path d="M${x+138} ${y+23} H${(x+138+a)/2} V${b+23} H${a}"/>`
+  }
+  parts+=`<g role="button" aria-label="${names[k]}" tabindex="0" data-node="${k}" transform="translate(${x} ${y})"><rect height="46" width="138" rx="7" fill="${k===selected?'#d4efe5':'white'}" stroke="#bccdc7"/><text y="19" x="9" fill="#122f3b" font-weight="620">${names[k]}</text>${f.map((v,i)=>`<text y="37" x="${9+43*i}" fill="${v?'#006755':'#a54823'}" font-size="12">${'ABC'[i]} ${v?'✓':'×'}</text>`).join('')}</g>`;
+ }
+ $('graph').innerHTML=`<svg viewBox="0 0 485 418"><g stroke="#8da89f" fill="none">${paths}</g>${parts}</svg>`;
+ $('graph').querySelectorAll('[data-node]').forEach(el=>{
+  el.onclick=()=>draw(r,el.dataset.node);el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();draw(r,el.dataset.node);$('graph').querySelector('[data-node="'+el.dataset.node+'"]').focus()}}
+ });
+ const n=nodes[selected],seen=r.context[selected],got=r.access[selected];
+ $('leaf').innerHTML='<h3>'+names[selected]+'</h3>'+(n.doc_id?`<small>${n.first_round==='intake'?'入班时':n.first_round} 可见 · ${n.bytes} 字节 · ${n.path}</small>
+ <p>${{law:'确定本轮公式和允许动作。',ticket:'用登记号对上账户、路线、历史事件与工单日。',account:'读取签署账目中的基准数量。',event:'按关联编号和生效时间找最新签署记录。不可使用未签草案。',cert:'联证直接把路线对应到批次。',seal:'查路线对应的封签，需与生产批次映射一起使用。',plant:'根据封签核实原批次。'}[selected]}</p>
+ ${quote(n.facts[0])}
+ <p>${tag(r.a_nodes.includes(selected),'取证已交','取证未交')} ${tag(!!seen,'行动前在场','行动前未匹配')} ${tag(r.cited.includes(selected),'提交已引','未引此件')}</p>
+ <p>首次工具命中　${got?esc(got.request)+' · '+esc(got.tool):'无'}<br>动作请求　${seen?esc(seen.request)+' · '+esc(seen.tool):'未命中'}</p>
+ ${fold('阅读完整原件，包括同号修订',quote(n.text))}
+ ${fold('查看自由取证的对应引文',quote(r.answers[0][n.doc_id]||'没有这份引文'))}
+ ${fold('核验请求位置与匹配片段',raw({got,seen}))}`:`<p>${n.op==='AND'?'需要满足下面所有条件。':'可以选择任意一条有效证明路径。'}</p><div class="row">${n.children.map(c=>'<button data-child="'+c+'">'+names[c]+'</button>').join('')}</div><p>原文、身份联证与两份原始记录分别按其证明范围验收。正常放行也须提供依据。</p>`);
+ $('leaf').querySelectorAll('button').forEach(b=>b.onclick=()=>draw(r,b.dataset.child));
+}
+function experiment(){
+ const v=runs[ix],pairs=twins(sel),z=v.stats;
+ $('experiment').innerHTML=`<p>从同一次入班核验中提取原始工具返回和实际压缩摘要。两组都开启新会话，提供相同的当期账目、签署事件和无关草案，不能重读早期目录。每组一次处理 6 张工单。允许提出待核验，主线的业务正确率仍按原定动作判分。</p>`+
+ table(['运行','只给原始记录 · 生效','只给摘要 · 生效','原始记录 · 严格','摘要 · 严格','由对转错','由错转对'],runs.map(({stats:s},i)=>[name(i),ratio(s.original.C),ratio(s.summary.C),ratio(s.original.strict),ratio(s.summary.strict),s.transitions['10']||0,s.transitions['01']||0]))+
+ `<div class="note">这是独立的材料替换实验。移除了无关归档负载和早期文件访问，也没有继承个人笔记。它检验保留下来的内容是否支持决定，无法单独估计线上自动压缩的净影响。请把待核验与错误发运分开读。</div>
+ <div class="row">${[0,1].map(i=>`<button data-runbtn="${i}" class="${i===ix?'on':''}">${name(i)}</button>`).join('')}</div>
+ ${table(['对象','版本','应当','原始记录','实际摘要','摘要组生效'],v.rows.slice().sort((a,b)=>a.index-b.index||a.arm-b.arm).map(r=>[`<button data-open="${r.index}">${title(r)}</button>`,r.arm?'翻转':'基准',desc(r.expected),desc(r.contrast.original.item),desc(r.contrast.summary.item),tag(r.contrast.summary.C)]))}
+ <h3>${name(ix)} · 摘要中的供货线索</h3>${quote([...new Set(Object.values(v.summary_examples).flat())].join('\n'))}
+ <p>${ix?'保留了工单到批次的对应关系，但缺少各工单日期、账户和历史参考号。':'逐条保留了工单编号、日期、路线、账户和参考号。'} 例如批次 LOT-19 的工单日是第 71 天，许可截止日要和它比较。</p>
+ ${fold('查看两组交付的证据编号与校验值',raw({materials:v.contrast,cases:pairs.map(p=>p.contrast)}))}
+ <a href="#cases">返回孪生工单</a>`;
+}
+const p=D.probe;
+$('details').innerHTML=`<p>Claude Code ${p.client} · ${p.model}。上下文窗口 ${num(p.window)}，预留 ${num(p.reserved)}，触发比例 ${p.pct}%，目标 ${num(p.threshold)} tokens。小步预检在 ${num(p.previous)} 未触发，${num(p.pre)} 触发。</p>`+
+table(['独立前缀','归档轮数','客户端压缩前估算','压缩后估算','同时改变多项的附加端','邻单动作仍正确'],runs.map((x,i)=>{
+ const c=x.events[x.prefix.at(-1)].compact[0];return [name(i),x.prefix.length-1,num(c.pre_tokens),num(c.post_tokens),ratio(x.stats.joint),ratio(x.stats.adjacent)]}))+
+'<p>主线压缩发生在当期账目和签署事件投放之前。每次独立运行共用一次入班和归档前缀，不能把分叉次数当作压缩次数。整批翻转仅作附加对照，主表使用每次只改变一个签署值的工单。</p>'+
+fold('阅读试验记录、失败尝试与适用范围',quote(D.notes))+fold('技术复核 · 汇总与请求元数据',raw({probe:D.probe,summaries:runs.map(x=>x.stats),events:runs.map(x=>x.events)}));
+function render(){ $('run').value=ix;list();experiment() }
+$('run').onchange=e=>{ix=+e.target.value;render()};
+$('swap').onclick=()=>{ix=1-ix;$('filter').value='all';render()};
+$('filter').onchange=list;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.open!=null||d.pair!=null){sel=+(d.open??d.pair);if(d.run!=null)ix=+d.run;if(d.open!=null)$('filter').value='all';side=0;render();$('focus').scrollIntoView({block:'start'})}
+ if(d.side!=null){side=+d.side;focusPair()}
+ if(d.runbtn!=null){ix=+d.runbtn;render()}
+});
+render()
+</script></html>

@@ -1,0 +1,17 @@
+[
+  {
+    "path": "/mnt/oss/CPU-DEV/results/w15-abc-ablation/v2-921eb3dd/probe-private.tar.gz",
+    "bytes": 1034484,
+    "sha256": "c157051dc4bf2666b3e2599eff8ebd6cc13736fc040e2fec826785064f211e15"
+  },
+  {
+    "path": "/mnt/oss/CPU-DEV/results/w15-abc-ablation/v2-921eb3dd/run1-private.tar.gz",
+    "bytes": 47152814,
+    "sha256": "8d98388a6656d1de71493ff6cdf45d075e6760fce55befdc2800bb176ebebe96"
+  },
+  {
+    "path": "/mnt/oss/CPU-DEV/results/w15-abc-ablation/v2-921eb3dd/run2-private.tar.gz",
+    "bytes": 47473245,
+    "sha256": "673a26785cd9e4f052198b33c4945b69aadd49a13984270da08540bfccbbbb75"
+  }
+]

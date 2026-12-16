@@ -97,6 +97,7 @@ def turn(
     snapshot=False,
     replay=None,
     transport=upstream,
+    exact_replay=False,
 ):
     out.mkdir(parents=True)
     gate = out / "socket"
@@ -125,7 +126,10 @@ def turn(
                 if replay:
                     if prefix is None:
                         prefix = json.loads(encode(replay))
-                        prefix["messages"].append({"role": "user", "content": prompt})
+                        if not exact_replay:
+                            prefix["messages"].append(
+                                {"role": "user", "content": prompt}
+                            )
                         offset = len(payload["messages"])
                     payload = {
                         **prefix,
