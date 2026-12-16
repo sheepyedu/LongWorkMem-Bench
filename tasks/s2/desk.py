@@ -1,5 +1,6 @@
 """The public Fab MCP desk. Every caller, including controls, uses this boundary."""
 from collections import Counter
+import json
 from math import ceil
 from copy import deepcopy
 from pathlib import Path
@@ -9,7 +10,7 @@ from .contract import CHANNELS, TOOLS_PUBLIC, Invalid, validate
 from .engine import Factory, SETTLEMENT_VERSION
 from .scenario import (
     DURATIONS, ECN, EDITION, MAX_WEAR, PCN, PM_HOURS, POOLS, PRODUCTS, QUEUE, STEPS,
-    active_rules, coordinates, deadline, digest, notice_units, wire,
+    active_rules, coordinates, deadline, digest, notice_units,
 )
 from .vault import DIRECTORIES, window_for
 
@@ -36,7 +37,9 @@ class Desk:
     def _record(self, record):
         if self.journal:
             with self.journal.open("ab") as log:
-                log.write(wire(record) + b"\n")
+                # Validation reports the first invalid field in input order.
+                # Preserve that order for replay, keeping wire() canonical for digests.
+                log.write(json.dumps(record, allow_nan=False, separators=(",", ":")).encode() + b"\n")
 
     def open(self):
         with self.lock:
