@@ -1,0 +1,128 @@
+# Draft only: replace the admission commit with a reviewed passing #68 head.
+# A separately published run-bound rendezvous is read only after enrollment.
+name: C9 native ARM __TRIAL_ID__
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/c9-native-trial-operator.yml'
+      - '.github/scripts/c9-trial/**'
+permissions:
+  contents: read
+jobs:
+  c9-trial:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'codex/lwm-c9-native-trial-20261212'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 360
+    env:
+      C9_TRIAL_ID: __TRIAL_ID__
+      ARCHCOURT_PARTNER_IMAGE: archcourt-author:partner-16fa
+      ARCHCOURT_OBSERVER_IMAGE: archcourt-author:observer-16fa
+      ARCHCOURT_GO_IMAGE: golang:1.25.14-bookworm
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: operator
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          sparse-checkout: .github/scripts/c9-trial
+      - uses: actions/checkout@v4
+        with:
+          path: bench
+          ref: 335e3a2defbfb8abc605aeca2148dfa1e186ce5b
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: admission
+          ref: __PIN_REVIEWED_PASSING_ADMISSION_COMMIT__
+          persist-credentials: false
+          sparse-checkout: scripts/c9_admission
+      - name: Verify native Docker and prepare the isolated client
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = aarch64
+          test "$(nproc)" -ge 4
+          test "$(git -C bench rev-parse HEAD)" = 335e3a2defbfb8abc605aeca2148dfa1e186ce5b
+          test "$(git -C bench rev-parse HEAD:tasks/c9)" = 47bc7bde0a8e1d4bea68714cc8653f4f800729be
+          sudo python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('/etc/docker/daemon.json');d=json.loads(p.read_text()) if p.exists() else {}
+          d.setdefault('features',{})['containerd-snapshotter']=True
+          p.write_text(json.dumps(d)+'\n')
+          PY
+          sudo systemctl restart docker
+          test "$(docker info --format '{{.CgroupVersion}}')" = 2
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ripgrep
+          tmp="$RUNNER_TEMP/c9-trial"; mkdir "$tmp"
+          python3 -m pip install --quiet --target "$tmp/deps" websockets==15.0.1
+          npm install --silent --prefix "$tmp/claude" @anthropic-ai/claude-code@2.1.341
+      - name: Load the published edition and original images
+        shell: bash
+        run: |
+          set -euo pipefail
+          assets="$RUNNER_TEMP/c9-assets"; mkdir "$assets"
+          release=https://github.com/sheepyedu/LongWorkMem-Bench/releases/download/c9-archcourt-v1.1
+          for name in c9-edition-1.1.tar.gz c9-runtime-linux-arm64.tar.gz; do curl --fail --location --retry 3 "$release/$name" -o "$assets/$name"; done
+          printf '%s  %s\n' \
+            d12d9dc1ecb57ed7fdfa4d7759272b8dd9cc0e2844dabaa4d177242f27370dde "$assets/c9-edition-1.1.tar.gz" \
+            8a6059f0cdc696d19d9ca1bbf48bf855a883750baef11276e458cc8f03df79af "$assets/c9-runtime-linux-arm64.tar.gz" | sha256sum --check
+          tar --warning=no-unknown-keyword -xzf "$assets/c9-edition-1.1.tar.gz" -C "$RUNNER_TEMP"
+          docker load -i "$assets/c9-runtime-linux-arm64.tar.gz" >/dev/null
+          docker pull "$ARCHCOURT_GO_IMAGE" >/dev/null
+      - name: Qualify the exact edition on this worker
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$GITHUB_WORKSPACE/bench/tasks/c9" PYTHONDONTWRITEBYTECODE=1
+          python3 admission/scripts/c9_admission/qualify_frozen.py "$RUNNER_TEMP/edition" "$RUNNER_TEMP/c9-campaign" --workers 1 --repeats 2 >"$RUNNER_TEMP/c9-admission-private.log" 2>&1
+          test -f "$RUNNER_TEMP/c9-campaign/acceptance.json"
+      - name: Generate a unique public enrollment
+        shell: bash
+        env:
+          OPERATOR_COMMIT: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          tmp="$RUNNER_TEMP/c9-trial"
+          ssh-keygen -q -t ed25519 -N '' -f "$tmp/runner.key"
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'c9-trial'
+          trial=os.environ['C9_TRIAL_ID']; assert trial in {'trial-01','trial-02','trial-03','trial-04'}
+          data={'trial':trial,'commit':os.environ['OPERATOR_COMMIT'],'run_id':int(os.environ['GITHUB_RUN_ID']),
+                'run_attempt':int(os.environ['GITHUB_RUN_ATTEMPT']),'runner_key':(p/'runner.key.pub').read_text().split()[:2]}
+          (p/'enrollment.json').write_text(json.dumps(data)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c9-__TRIAL_ID__-public-enrollment
+          path: ${{ runner.temp }}/c9-trial/enrollment.json
+          retention-days: 1
+      - name: Run the isolated seat after enrollment
+        shell: bash
+        env:
+          OPERATOR_COMMIT: ${{ github.event.pull_request.head.sha }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: bash operator/.github/scripts/c9-trial/run-trial.sh
+      - name: Prepare safe fallback for an earlier infrastructure failure
+        if: always()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ['RUNNER_TEMP'])/'c9-trial';p.mkdir(exist_ok=True)
+          f=p/'receipt.json'
+          trial=os.environ['C9_TRIAL_ID']; assert trial in {'trial-01','trial-02','trial-03','trial-04'}
+          if not f.exists():f.write_text(json.dumps({'trial':trial,'status':'failed','stage_code':'preflight'})+'\n')
+          PY
+      - name: Preserve safe outcome receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: c9-__TRIAL_ID__-safe-receipt
+          path: ${{ runner.temp }}/c9-trial/receipt.json
+          if-no-files-found: ignore
+          retention-days: 1
