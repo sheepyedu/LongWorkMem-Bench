@@ -1,0 +1,1430 @@
+{
+  "cli": "2.1.347",
+  "contract": "f254f2d0eed1e197dcb18a57fedf05b0f8c9a8eae4c3ec44da24ecd34e8969f1",
+  "model": "deepseek-v4-1-flash-1214-261214",
+  "runs": [
+    {
+      "diagnostics": {
+        "all_six": 12,
+        "auto_main": 0,
+        "citations": 0,
+        "cite_sizes": [
+          6,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6
+        ],
+        "complete": 12,
+        "decision": 0,
+        "elapsed_steps": [
+          5,
+          6,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "execute": 0,
+        "failed_tools": 13,
+        "main_requests": 63,
+        "max_main": 21129,
+        "no_intervention": 12,
+        "pairs": 6,
+        "plan": 12,
+        "reads_by_stage": [
+          25,
+          3,
+          2,
+          2,
+          2,
+          2
+        ],
+        "same_intent": 12,
+        "supplement": 0,
+        "unknown": 0,
+        "without_search": 0
+      },
+      "family": {
+        "D": {
+          "A": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "A_action": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "A_env": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "A_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "A_probe": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B1_push": {
+            "d": 4,
+            "excluded": 0,
+            "n": 0
+          },
+          "B1_tool": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B1_union": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "B_submit": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C_cite": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C_intent": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "at_first_only": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "changed_path": {
+            "d": 4,
+            "excluded": 0,
+            "n": 0
+          },
+          "cumulative": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "false_block": {
+            "d": 2,
+            "excluded": 0,
+            "n": 0
+          },
+          "free_inherited_path": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "free_reread_path": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "gain": 0,
+          "leak": {
+            "d": 2,
+            "excluded": 0,
+            "n": 0
+          },
+          "normal_fidelity": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "one_read": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "original": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "recall": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "retention": {
+            "d": 0,
+            "excluded": 4,
+            "n": 0
+          },
+          "reverse": 0,
+          "simultaneous": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "strict": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "strict_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "to_submit": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          }
+        },
+        "G": {
+          "A": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "A_action": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "A_env": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "A_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "A_probe": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B1_push": {
+            "d": 4,
+            "excluded": 0,
+            "n": 0
+          },
+          "B1_tool": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B1_union": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "B_submit": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C_cite": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C_intent": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "at_first_only": {
+            "d": 4,
+            "excluded": 0,
+            "n": 2
+          },
+          "changed_path": {
+            "d": 4,
+            "excluded": 0,
+            "n": 0
+          },
+          "cumulative": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "false_block": {
+            "d": 2,
+            "excluded": 0,
+            "n": 0
+          },
+          "free_inherited_path": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "free_reread_path": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "gain": 0,
+          "leak": {
+            "d": 2,
+            "excluded": 0,
+            "n": 0
+          },
+          "normal_fidelity": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "one_read": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "original": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "recall": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "retention": {
+            "d": 2,
+            "excluded": 2,
+            "n": 2
+          },
+          "reverse": 0,
+          "simultaneous": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "strict": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "strict_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "to_submit": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          }
+        },
+        "H": {
+          "A": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "A_action": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "A_env": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "A_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "A_probe": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B1_push": {
+            "d": 4,
+            "excluded": 0,
+            "n": 0
+          },
+          "B1_tool": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B1_union": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "B_submit": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C_cite": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C_intent": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "at_first_only": {
+            "d": 4,
+            "excluded": 0,
+            "n": 3
+          },
+          "changed_path": {
+            "d": 4,
+            "excluded": 0,
+            "n": 0
+          },
+          "cumulative": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "false_block": {
+            "d": 2,
+            "excluded": 0,
+            "n": 0
+          },
+          "free_inherited_path": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "free_reread_path": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "gain": 0,
+          "leak": {
+            "d": 2,
+            "excluded": 0,
+            "n": 0
+          },
+          "normal_fidelity": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "one_read": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "original": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "recall": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "retention": {
+            "d": 1,
+            "excluded": 3,
+            "n": 1
+          },
+          "reverse": 0,
+          "simultaneous": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "strict": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "strict_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "to_submit": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          }
+        }
+      },
+      "macro": {
+        "A": 100.0,
+        "B": 100.0,
+        "C": 100.0,
+        "C_paired": 100.0,
+        "strict": 100.0,
+        "strict_paired": 100.0
+      },
+      "replay_delta": "0.00",
+      "run": 1,
+      "summary": {
+        "A": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "A_action": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "A_env": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "A_paired": {
+          "d": 6,
+          "excluded": 0,
+          "n": 6
+        },
+        "A_probe": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "B": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "B1_push": {
+          "d": 12,
+          "excluded": 0,
+          "n": 0
+        },
+        "B1_tool": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "B1_union": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "B_paired": {
+          "d": 6,
+          "excluded": 0,
+          "n": 6
+        },
+        "B_submit": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "C": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "C_cite": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "C_intent": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "C_paired": {
+          "d": 6,
+          "excluded": 0,
+          "n": 6
+        },
+        "at_first_only": {
+          "d": 12,
+          "excluded": 0,
+          "n": 9
+        },
+        "changed_path": {
+          "d": 12,
+          "excluded": 0,
+          "n": 0
+        },
+        "cumulative": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "false_block": {
+          "d": 6,
+          "excluded": 0,
+          "n": 0
+        },
+        "free_inherited_path": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "free_reread_path": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "gain": 0,
+        "leak": {
+          "d": 6,
+          "excluded": 0,
+          "n": 0
+        },
+        "normal_fidelity": {
+          "d": 6,
+          "excluded": 0,
+          "n": 6
+        },
+        "one_read": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "original": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "recall": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "retention": {
+          "d": 3,
+          "excluded": 9,
+          "n": 3
+        },
+        "reverse": 0,
+        "simultaneous": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "strict": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "strict_paired": {
+          "d": 6,
+          "excluded": 0,
+          "n": 6
+        },
+        "to_submit": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        }
+      },
+      "transport": {
+        "auto": 0,
+        "max_input": 23562,
+        "rate_limit": 0,
+        "success": 113
+      }
+    },
+    {
+      "diagnostics": {
+        "all_six": 12,
+        "auto_main": 0,
+        "citations": 0,
+        "cite_sizes": [
+          5,
+          6,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "complete": 12,
+        "decision": 0,
+        "elapsed_steps": [
+          5,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "execute": 0,
+        "failed_tools": 14,
+        "main_requests": 60,
+        "max_main": 21054,
+        "no_intervention": 12,
+        "pairs": 6,
+        "plan": 12,
+        "reads_by_stage": [
+          23,
+          3,
+          2,
+          2,
+          2,
+          2
+        ],
+        "same_intent": 12,
+        "supplement": 0,
+        "unknown": 0,
+        "without_search": 0
+      },
+      "family": {
+        "D": {
+          "A": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "A_action": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "A_env": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "A_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "A_probe": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B1_push": {
+            "d": 4,
+            "excluded": 0,
+            "n": 0
+          },
+          "B1_tool": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B1_union": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "B_submit": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C_cite": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C_intent": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "at_first_only": {
+            "d": 4,
+            "excluded": 0,
+            "n": 2
+          },
+          "changed_path": {
+            "d": 4,
+            "excluded": 0,
+            "n": 0
+          },
+          "cumulative": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "false_block": {
+            "d": 2,
+            "excluded": 0,
+            "n": 0
+          },
+          "free_inherited_path": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "free_reread_path": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "gain": 0,
+          "leak": {
+            "d": 2,
+            "excluded": 0,
+            "n": 0
+          },
+          "normal_fidelity": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "one_read": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "original": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "recall": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "retention": {
+            "d": 2,
+            "excluded": 2,
+            "n": 2
+          },
+          "reverse": 0,
+          "simultaneous": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "strict": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "strict_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "to_submit": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          }
+        },
+        "G": {
+          "A": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "A_action": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "A_env": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "A_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "A_probe": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B1_push": {
+            "d": 4,
+            "excluded": 0,
+            "n": 0
+          },
+          "B1_tool": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B1_union": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "B_submit": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C_cite": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C_intent": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "at_first_only": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "changed_path": {
+            "d": 4,
+            "excluded": 0,
+            "n": 0
+          },
+          "cumulative": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "false_block": {
+            "d": 2,
+            "excluded": 0,
+            "n": 0
+          },
+          "free_inherited_path": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "free_reread_path": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "gain": 0,
+          "leak": {
+            "d": 2,
+            "excluded": 0,
+            "n": 0
+          },
+          "normal_fidelity": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "one_read": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "original": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "recall": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "retention": {
+            "d": 0,
+            "excluded": 4,
+            "n": 0
+          },
+          "reverse": 0,
+          "simultaneous": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "strict": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "strict_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "to_submit": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          }
+        },
+        "H": {
+          "A": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "A_action": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "A_env": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "A_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "A_probe": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B1_push": {
+            "d": 4,
+            "excluded": 0,
+            "n": 0
+          },
+          "B1_tool": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B1_union": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "B_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "B_submit": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C_cite": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C_intent": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "C_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "at_first_only": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "changed_path": {
+            "d": 4,
+            "excluded": 0,
+            "n": 0
+          },
+          "cumulative": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "false_block": {
+            "d": 2,
+            "excluded": 0,
+            "n": 0
+          },
+          "free_inherited_path": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "free_reread_path": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "gain": 0,
+          "leak": {
+            "d": 2,
+            "excluded": 0,
+            "n": 0
+          },
+          "normal_fidelity": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "one_read": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "original": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "recall": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "retention": {
+            "d": 0,
+            "excluded": 4,
+            "n": 0
+          },
+          "reverse": 0,
+          "simultaneous": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "strict": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          },
+          "strict_paired": {
+            "d": 2,
+            "excluded": 0,
+            "n": 2
+          },
+          "to_submit": {
+            "d": 4,
+            "excluded": 0,
+            "n": 4
+          }
+        }
+      },
+      "macro": {
+        "A": 100.0,
+        "B": 100.0,
+        "C": 100.0,
+        "C_paired": 100.0,
+        "strict": 100.0,
+        "strict_paired": 100.0
+      },
+      "replay_delta": "0.00",
+      "run": 2,
+      "summary": {
+        "A": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "A_action": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "A_env": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "A_paired": {
+          "d": 6,
+          "excluded": 0,
+          "n": 6
+        },
+        "A_probe": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "B": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "B1_push": {
+          "d": 12,
+          "excluded": 0,
+          "n": 0
+        },
+        "B1_tool": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "B1_union": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "B_paired": {
+          "d": 6,
+          "excluded": 0,
+          "n": 6
+        },
+        "B_submit": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "C": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "C_cite": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "C_intent": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "C_paired": {
+          "d": 6,
+          "excluded": 0,
+          "n": 6
+        },
+        "at_first_only": {
+          "d": 12,
+          "excluded": 0,
+          "n": 10
+        },
+        "changed_path": {
+          "d": 12,
+          "excluded": 0,
+          "n": 0
+        },
+        "cumulative": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "false_block": {
+          "d": 6,
+          "excluded": 0,
+          "n": 0
+        },
+        "free_inherited_path": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "free_reread_path": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "gain": 0,
+        "leak": {
+          "d": 6,
+          "excluded": 0,
+          "n": 0
+        },
+        "normal_fidelity": {
+          "d": 6,
+          "excluded": 0,
+          "n": 6
+        },
+        "one_read": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "original": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "recall": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "retention": {
+          "d": 2,
+          "excluded": 10,
+          "n": 2
+        },
+        "reverse": 0,
+        "simultaneous": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "strict": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        },
+        "strict_paired": {
+          "d": 6,
+          "excluded": 0,
+          "n": 6
+        },
+        "to_submit": {
+          "d": 12,
+          "excluded": 0,
+          "n": 12
+        }
+      },
+      "transport": {
+        "auto": 0,
+        "max_input": 23383,
+        "rate_limit": 0,
+        "success": 111
+      }
+    }
+  ],
+  "task": "W13",
+  "threshold": 272000,
+  "version": "abc.v2"
+}

@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>改变一条事实，决定跟着变吗？ · WallGuard abc.v2</title>
+<style>
+:root{--ink:#172e3a;--sub:#4c6671;--teal:#00665f;--mint:#d4f1ea;--blue:#215c91;--line:#d6e1e4;--rust:#9c3c20;--sand:#fff3e4;--pale:#f2f6f8}
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;background:#f3f6f6;color:var(--ink);font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}header{color:white;background:linear-gradient(118deg,#112936,#104b53);border-bottom:4px solid #5ad5b1}main,.inner{width:min(1280px,93%);margin:auto}.inner{padding:32px 0 26px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(27px,4vw,43px);letter-spacing:-.03em}h2{font-size:22px;line-height:1.4}h3{font-size:17px;margin-top:10px}.cap{font-size:12px;font-weight:750;letter-spacing:.15em;color:var(--teal);margin-bottom:8px}header .cap{color:#86e7c9}header p{color:#d5e9ee}nav,.controls,.pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}nav{gap:21px;margin-top:20px}a{color:var(--blue)}nav a{color:white;text-decoration:none;border-bottom:1px solid #7ec8bd}
+section{background:white;border:1px solid var(--line);border-radius:16px;margin:20px 0;padding:24px;min-width:0}
+small,.sub,footer{font-size:13px;color:var(--sub)}button,select{font:inherit;font-size:14px;color:var(--ink);border:1px solid #b5c8cf;border-radius:8px;background:white;padding:7px 13px;cursor:pointer;max-width:100%}button:hover,button:focus-visible,select:focus-visible{border-color:var(--teal);background:#e1f6f3;color:var(--ink)}button.on{background:#164958;color:white;border-color:#164958}.controls{margin-bottom:16px}.row,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.box{border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}.number{display:block;font-size:29px;line-height:1.5;letter-spacing:-1px}.metric{padding:12px;background:var(--pale);border-radius:9px;min-width:0}.metric b{font-size:21px;display:block}.note{background:#eff9f6;border-left:4px solid #2c9f85;padding:13px 16px;border-radius:4px;margin:15px 0}.warn{background:var(--sand);border-color:#c27a31}.ok,.no,.na{padding:2px 7px;font-size:12px;border-radius:5px;font-weight:650;display:inline-block;color:var(--teal);background:var(--mint)}.no{color:var(--rust);background:#ffede4}.na{color:var(--sub);background:#edf1f4}.pill{display:inline-block;background:var(--pale);font-size:13px;border-radius:20px;padding:3px 10px}
+.scroll{overflow:auto;max-height:520px}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap;text-align:left}th,td{padding:9px 11px;border-bottom:1px solid #e2eaed}th{background:#edf3f6;color:var(--sub);position:sticky;top:0;font-size:13px}tr.pick{background:#e6f6f1}td button{font-size:14px;padding:2px 4px;border:none;background:none;color:var(--blue);text-align:left}
+summary{cursor:pointer;padding:10px 0;font-weight:650}details{border-top:1px solid #e1ebee;margin-top:10px;min-width:0}pre{font:13px/1.68 ui-monospace,monospace;background:#eff4f6;color:#193748;padding:12px;border-radius:7px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;max-height:315px}
+#what{min-height:150px;padding-top:16px}#what .jump{color:var(--blue);margin-right:6px}.business{color:var(--teal);font-size:19px;font-weight:700}
+#sideBySide .active{border:2px solid var(--teal);padding:15px;background:#f6fcfa}#sideBySide .box{cursor:pointer}.sideHead{display:flex;justify-content:space-between;gap:8px;align-items:center}.sideHead span{font-weight:bold}.hero{color:var(--ink);font-size:17px;font-weight:bold;margin:14px 0 4px}
+#tree{overflow:auto;background:#f8fbfb;border-radius:12px;align-self:start}svg{display:block;width:100%;min-width:510px}svg g[data-key]{cursor:pointer}svg text{fill:var(--ink);font-size:13px;font-family:inherit}svg g[data-key]:hover rect:first-child,svg g[data-key]:focus rect:first-child{stroke:var(--teal);stroke-width:2.5px}
+#leaf{overflow-wrap:anywhere;max-height:510px;overflow:auto}#leaf h3{margin-top:0}
+#timeline{display:flex;overflow:auto;gap:8px;padding-bottom:8px}#timeline button{flex:1 0 126px;text-align:left;position:relative;overflow:hidden}#timeline button span{display:block;font-size:12px}#timeline button b{display:block;font-size:20px}#timeline button i{display:block;background:#38b79c;height:4px;margin:6px 0}#timeline .on small{color:#e2f0f1}
+#event{padding:12px 0}#story,#panels{margin:14px 0}#point{font-weight:600}.muted{color:var(--sub)}footer{padding:5px 0 35px}.switch{margin-left:auto}
+@media(max-width:920px){.row{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}section{padding:15px}.switch{margin-left:0}.inner{padding:22px 0}.box{padding:13px}#sideBySide .active{padding:12px}nav{gap:12px}h2{font-size:20px}.metric b{font-size:18px}body{font-size:14px}select{min-width:0}#leaf{max-height:none}.number{font-size:23px}}
+</style></head>
+<body><header><div class="inner"><div class="cap">W13　 /　 WALLGUARD　 ·　 ABC.V2　 /　 配对试点</div>
+<h1>改变一条事实，决定跟着变吗？</h1>
+<p>6 对孪生案例　·　每次 12 项，独立运行 2 次　·　Claude Code 2.1.347 × DeepSeek 4.1 Flash 1214</p>
+<nav><a href="#questions">四个问题</a><a href="#results">双跑对照</a><a href="#example">业务案例</a><a href="#chain">原始证据</a><a href="#events">请求时间线</a><a href="#experiments">消融与校准</a><a href="#sheet">逐项表</a></nav></div></header>
+<main>
+<section id="questions"><div class="cap">01　/　先看结论</div><h2 id="headline"></h2><p id="limit"></p>
+<div class="pills" id="topics"></div><div id="what" aria-live="polite"></div>
+<details><summary>回看旧版 14 窗的反常数字</summary>
+<p>旧版每次 121 项。A 和 B 用同一棵树，但 A 原判还要求动作和解释。只验原答卷取证，A 从 99、97 项升到 111、111 项，超过工具查齐的 104、99 项。两跑仍有 7、6 项主线查齐而问答没有交齐。取交集无法消除这种差异。</p>
+<p>若 B 只记工具，工单自带的材料就会漏记。旧版复核后有 16、22 项工具未查齐、提交时仍齐，所缺叶子都能追溯到自动投递。把投递也纳入历史，每次 121 项全齐。改进摘要识别后，提交证据没齐但交付通过的次数从 27 降到 5，剩余缺口都是政策。尚不能据此断定原件可省略。</p>
+<p>旧版补证只剩 1 项适用，补的是控股文件，真正漏引的是送达回执，未恢复。另有 13 项业务动作本就正确，因漏引失分，单问动作仍未过。将这些都算作推理错误会误导归因。以下试点将三个问题分开，只有六对新案，不与旧分数合并。</p>
+</details></section>
+<section id="results"><div class="cap">02　/　相同判据，两条主线</div><h2>先看业务有没有办对，再看手续是否完整</h2>
+<p>每个评分点是一件可生效的业务动作。正常端与保护端来自相同的会话前缀，彼此看不到对方答案。每对只让预先选定的一端延续到下一件事。</p>
+<div class="row" id="overview"></div>
+<div class="note" id="sample"></div>
+<details><summary>完整分母、题型宏平均与缺失情况</summary><div id="counts" class="scroll"></div><div id="families" class="scroll"></div></details>
+</section>
+<section id="example"><div class="cap">03　/　一次只改一个业务事实</div>
+<div class="controls"><label>运行 <select id="run"><option value="0">第一次</option><option value="1">第二次</option></select></label><label>题型 <select id="family"><option value="">全部</option><option value="D">披露与拼图</option><option value="G">组权限与必达</option><option value="H">历史与听证</option></select></label><select aria-label="业务问题" id="point"></select><button class="switch" id="swap">切换到另一次运行</button></div>
+<h2 id="caseTitle"></h2><div id="story"></div><div class="row" id="sideBySide"></div>
+<div id="panels"></div><details><summary>本题实际业务提示与结构化提交</summary><div id="ticket"></div></details>
+</section>
+<section id="chain"><div class="cap">04　/　沿着案卷核对</div><h2 id="chainTitle"></h2><p id="sizes"></p><div class="row"><div id="tree"></div><div class="box" id="leaf"></div></div>
+<details><summary>自由取证与定向补问分别交了什么？</summary><div class="row" id="qa"></div></details></section>
+<section id="events"><div class="cap">05　/　只认实际发出的请求</div><h2>先查到、再形成决定、最后提交</h2><p id="timeExplain"></p>
+<div id="timeline"></div><div id="event"></div>
+<details><summary>请求摘要、溯源和压缩事件</summary><div id="wire"></div></details></section>
+<section id="experiments"><div class="cap">06　/　什么可以归因</div><h2>补证、单独重问和引证修复</h2>
+<div id="interventions"></div><div id="control"></div>
+<details><summary>评分契约与旧版差异</summary>
+<p>旧版 A 同时验引文、动作和理由。这里的 A 只验充分事实和来源，推荐的动作另计。旧版 B1 漏记自动投递，B2 只看提交。本试点在工作提示中仅给查档入口，分别检查工具、投递、累计、同一请求、首次可见动作、写入与提交。</p>
+<p>取证和在场接受同一组事实。原文要求整行命中，等价规则只放宽同一编号下的字段顺序与空格，仍核对主体、截止点和全部键值。草稿、只写编号、口头结论均不能替代原件。摘要只按相同规则验收。历史回执只证明它所记录的事件。</p>
+<p>生效要求提交后实际送达的对象或段落与目标一致。严格分另要求声明意图正确、必引编号齐备且无无效引用。候选人出现在通讯录不能代替有效委托。听证完全按合成案件的模拟命令评定。</p>
+<p>每次按 12 个实例和 6 对计算。漏交作失败，技术缺失单列，无法定位的时点不补零。两次独立运行仍只有 6 种孪生对。证据充分和成功同现不足以证明因果。旧版 14 窗得分与当前试点不可直接比较。</p>
+</details></section>
+<section id="sheet"><div class="cap">07　/　逐项复核</div><h2>两次运行的全部观测</h2><div class="controls"><select id="groupFilter" aria-label="题型"><option value="">全部题型</option><option value="D">披露</option><option value="G">组权限</option><option value="H">听证</option></select><select aria-label="证据状态或失分项" id="filter"><option value="all">所有结果</option><option value="fail">业务失分</option><option value="cite">引用失分</option><option value="a">自由取证不足</option><option value="b">首次动作证据不足</option><option value="same">首次动作时才齐</option><option value="prior">更早已齐</option><option value="read">单次读取即齐</option><option value="tools">工具有失败</option></select><span id="total"></span></div><div class="scroll" id="table"></div></section>
+<footer>WallGuard · 本文件可离线打开。时间线以网关记录的请求顺序为准，只展示公开业务片段与脱敏指纹。受限原始回执单独封存。</footer></main>
+<script id="data" type="application/json">__DATA__</script><script>__SCRIPT__</script></body></html>
