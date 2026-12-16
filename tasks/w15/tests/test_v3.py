@@ -219,3 +219,15 @@ class TestFullDesk(unittest.TestCase):
             ),
             "identity",
         )
+
+    def test_scratch_witness_cannot_use_future(self):
+        from medtrace.v3.intervene import scratch_draft
+
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "tmp-snap" / "0017"
+            path.mkdir(parents=True)
+            (path / "draft.json").write_text('{"job":{"action":"recover"}}')
+            self.assertFalse(scratch_draft(Path(td), "0017", "job"))
+            self.assertFalse(scratch_draft(Path(td), "0013", "job"))
+            self.assertFalse(scratch_draft(Path(td), "0020", "other"))
+            self.assertEqual(scratch_draft(Path(td), "0020", "job")["observed"], "0017")

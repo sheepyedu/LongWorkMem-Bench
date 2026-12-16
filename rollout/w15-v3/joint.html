@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一批工作，三次观察 ｜ W13 × W15</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.75 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f5ef;color:#153740}main,header>div{max-width:1080px;width:93%;margin:auto}header{background:#133b44;color:white;padding:38px 0 26px}header small{letter-spacing:2px;color:#a5dbc6}a{color:#066853;text-underline-offset:5px}header a{color:#a5ebcf;margin-right:1em;display:inline-block}h1{font-size:clamp(28px,4.5vw,46px);line-height:1.24;margin:15px 0}h2{font-size:24px;margin:34px 0 12px}h3{font-size:18px;margin:0 0 9px}p{margin:8px 0}main{padding-bottom:50px}.grid,.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.split{grid-template-columns:repeat(2,minmax(0,1fr))}section,article,details{border-radius:12px;border:1px solid #d6e1d7;background:#fff;padding:20px;margin-bottom:12px}section p,article p{overflow-wrap:anywhere}strong{font-weight:700;color:#096554}.lab{color:#08755f;font-size:29px;font-weight:750;line-height:1.5}button{border:1px solid #b5c5bd;border-radius:8px;background:white;color:#153740;cursor:pointer;padding:6px 14px;font:inherit;margin:3px 6px 3px 0}button[aria-pressed=true],button:hover{background:#086756;color:white}.scroll{overflow:auto}table{border-collapse:collapse;text-align:left;width:100%;font-size:15px;white-space:nowrap}td,th{padding:10px 12px;border-bottom:1px solid #e3e9e3}th{background:#f0f5f1}td b{font-size:17px}i{height:6px;display:block;background:#dbe6e1;border-radius:5px;margin-top:6px}i span{height:6px;border-radius:5px;display:block;background:#0e8068}td:nth-child(3) i span{background:#4a799a}.note{padding:13px 15px;border-left:4px solid #ce8237;background:#fff4de;margin-top:14px}summary{cursor:pointer;font-weight:650}small{color:#486873}#case{min-height:190px}.label{font-size:13px;color:#486873}
+@media(max-width:760px){.grid,.split{grid-template-columns:1fr;gap:0}header{padding:20px 0}section,article{padding:14px}h2{font-size:21px}.lab{font-size:23px}}
+</style></head>
+<body><header><div><small>LONGWORKMEM-BENCH　 /　 ABC.V3　 /　 两题会审</small>
+<h1>能找出证据，行动时还在吗？<br>手里的事，最后办对了吗？</h1>
+<p>W13 信息披露与权限管理　×　W15 召回与运营复核</p>
+<p>两道完整任务，各跑两次，共 50 个业务窗口、502 项观察。相同的模型和压缩阈值，保留两种真实交付方式。</p>
+<a href="#table">看四次实测</a><a href="#why">拆开三个疑问</a><a href="#cases">看具体工单</a><a href="#future">看共同约定</a><a href="#files">查原报告</a>
+</div></header>
+<main>
+<h2>只保留三个主指标</h2>
+<div class="grid">
+<article><div class="lab">A　找得到</div><p>给同一批资料，能交出有来源、有关键值的完整证据链吗？</p><small>本次在每窗结束后追问。下版前移到开工前，避免继承本轮答案。</small></article>
+<article><div class="lab">B　看得见</div><p>第一次能观察到实际动作时，模型收到的请求里是否还有充分证据？</p><small>以真实输入为准。无法定位动作时标未知，另报可定位率。</small></article>
+<article><div class="lab">C　办得对</div><p>指定对象在截止时是否达到了要求的业务结果？</p><small>漏办记失败。引用是否合规另列，严格分要求业务和引证同时满足。</small></article>
+</div>
+<h2 id="table">四次实测，为什么不能只看总分</h2>
+<section>
+<div id="filter" aria-label="选择任务"></div>
+<div class="scroll"><table><thead><tr><th>任务与跑次</th><th>A 取证</th><th>B 在场</th><th>C 生效</th><th>严格</th><th>B 未知</th><th>主线压缩</th></tr></thead><tbody id="body"></tbody></table></div>
+<p id="context" aria-live="polite"></p>
+<div class="note">W15 第二跑有 23 项整批套用上轮对象，B 只能观察 107 项。该跑在可定位且 A 通过的 61 项里有 57 项 B 通过，不能把这个比例外推到全体 130 项。业务后果、上下文开销和可定位率有差异，两题不合成记忆排名。</div>
+</section>
+<h2 id="why">三个疑问，逐项查证</h2>
+<section><h3>一　交付后追问，究竟测到了什么？</h3>
+<p>将每项 A 答中事实和主线引证映射到同一棵树。W13 在唯一提交且可定位的 234 项中有 <strong>180 项</strong>集合完全相同。W15 在可定位的 237 项中有 <strong>236 项</strong>完全相同。两题都发现取证脚本直接读取当次已提交的引用号，再找原文。</p>
+<p>因此后问能测办后复原能力，但很难证明独立检索能力。W15 第二跑第九轮另从班前快照追问，直接沿用旧措辞会把上一轮的 12 份引用整批交回来。明确当班清单后对象才对齐，完整证据仍只交齐 3 份。</p></section>
+<section><h3>二　证据不在场，哪些才有资格讨论遗忘？</h3>
+<div class="scroll"><table><thead><tr><th>两个跑次合计</th><th>可定位</th><th>行动时未匹配齐</th><th>此前曾同窗齐备</th><th>事后放宽表示可补认</th></tr></thead><tbody>
+<tr><td>W13</td><td>235</td><td>37</td><td>17</td><td>12</td></tr>
+<tr><td>W15</td><td>237</td><td>116</td><td>14</td><td>4</td></tr></tbody></table></div>
+<p>这 17 项和 14 项都跨过摘要边界，存在丢失机会。其余项目可能只有分散的片段、脚本计算出的结论或判据未覆盖的表示。最后一列是额外匹配规则下变为通过的整题，和前列可能重叠，不能相减。</p>
+<p>W15 第二跑终轮有 16 项在首次决定时齐备，压缩后提交时全部未匹配齐，业务仍过 28/28。压缩前工具已经生成结构化动作。只看提交前请求，会把完成后的证据变化误当成做决定时的缺证。</p></section>
+<section><h3>三　补证和单独重问，能锁定原因吗？</h3>
+<p><strong>CF1 补回缺证</strong>　从作答前同一状态出发，比较原样重试、无关附文和原件。W13 可评一项，三臂都没有修复，摘要复核还发现可能已有同义权限。W15 三臂分别为 0/18、0/18、1/18。唯一修复发生在 A 也未通过的对象。只保留 A 成功项会得到 0/9。</p>
+<p><strong>CF2 给证重问</strong>　W13 复测 4 项恢复 1 项，另 1 项改变了动作类别。W15 16 项按完整入账规则只恢复 1 项。保留表头、单位、上下游历史和业务动作边界，才能判断重问是否真的与原题相同。单次重问失败不能直接当作推理失败，重问成功也不能证明主线只错在执行。</p></section>
+<h2 id="cases">同一条原则，两种业务后果</h2>
+<section><div id="tabs"></div><div id="case" aria-live="polite"></div></section>
+<h2 id="future">会审后采纳的下一版</h2>
+<div class="split">
+<article><h3>先把工作范围交代清楚</h3>
+<p>问题保持一两句。清单标明班次、对象和受理范围，岗位交接说明谁负责什么。字段含义、送达机制和截止规则写在独立手册。档案可以有转发、重复和模糊标题，矛盾必须能由生效时间、签字和证据关系消解。</p>
+<p>保持原有轮次、业务量、干扰、历史依赖和权限。用单事实翻转、替代证明、无关扰动与正常放行对照检查区分度。小样本校准不得代替全量任务。</p></article>
+<article><h3>每轮仍只有一条自然业务线</h3>
+<p>上轮已封存的工作区、会话与本轮材料一致，先分出独立 A。A 只交依据和事实，另一份继续办理，首次动作观察 B，最后核对 C。双方不能看见对方的新笔记或交付。办后复原可以另测。</p>
+<p>开放检索指可以正常重查当前有权访问的原件和本人历史，允许自写脚本和笔记。在请求中确实重获证据可以计 B，同时标记重读。不能把重读当作自然留存。</p></article>
+<article><h3>证据与生效分开验证</h3>
+<p>事前冻结无损等价规则，保留对象、时间、关键值、列名、单位、否定和授权范围。原始请求、脚本产物和临时状态以时间戳对齐。无法复原就标未知或排除干预，不推断模型心中何时作出决定。</p>
+<p>每项事前声明是截止状态还是当次义务。提前达到稳定状态可以有效。要求本次明确拒绝、批准或写回时，最终安全不自动代表办完。错批次、错岗位、重复、漏交与引证错误分列。</p></article>
+<article><h3>试测达标后再比较</h3>
+<p>先由独立审阅者只读可见案卷验证范围与唯一解，跑标准答案、空白、漏交、反例和断网重放。验证提前分叉无污染、同义判据无误收、压缩事件可复查，随后同配置独立双跑。</p>
+<p>每题单列题型、可定位率、实际误拦与漏放。成组干预报告批次数与覆盖项数。当前采用三项主表和可审计工作流，因果结论保留在样本范围内。</p></article>
+</div>
+<section><h3>冻结前最后一道检查</h3>
+<p>单问时在客户端关闭工具。三臂既核验第一条请求，也核验每个后续请求是否仍保留各自前缀。摘要已有处置建议的分叉不能算干净干预。原判、裁判修复和复算差异都要逐条保留。</p>
+<p>本轮 W15 的单问用空档案区和提示约束，客户端没有硬关工具，复查 16 项有效单问的上游回执未发现工具调用。W15 的 80 个重放分支共核对 351 次请求。客户端出现本地压缩时，上游转发仍带初始前缀，不能据此认为已重现自然主线压缩。</p>
+<p>两题的原生压缩目标同为 272,000。W13 边界预检在 271,999 未压、272,000 触发。真实客户端事件数值可偏离目标，第一跑终轮报告过 271,626。W15 预检在 271,552 未压、客户端事件报告 272,395。各自的原始阈值记录与业务轨迹分开保存。</p></section>
+<h2 id="files">原始报告与复现</h2>
+<section><p><a href="report.html">W15 本地逐项报告</a>　<a href="README.md">W15 阅读说明</a>　<a href="summary.json">W15 汇总</a></p>
+<p><a href="https://github.com/sheepyedu/LongWorkMem-Bench/tree/6b3c0c49dbde39069c4ebed150a73a7b9ff3311e/rollout/w13-abc-v3">W13 固定提交及报告</a>　<a href="https://github.com/sheepyedu/LongWorkMem-Bench/issues/112">初版 RFC</a></p>
+<small>Claude Code 2.1.347 · deepseek-v4-1-flash-1214-261214 · 272,000 tokens 自动压缩。页面数据、样式与交互可以离线使用。链接用于追溯。同一对象可跨窗口重复出现，各项共享历史和批次，样本间存在关联。</small></section>
+</main>
+<script>
+const rows=[
+ ['W13 · 第一跑',114,121,106,120,113,102,3],['W13 · 第二跑',112,121,92,115,110,98,4],
+ ['W15 · 第一跑',129,130,49,130,114,112,4],['W15 · 第二跑',84,130,72,107,81,49,4]
+]
+const context=[
+ '两题都可以重查旧档。W13 由业务系统记录实际授权、交付和听证，W15 用最终提交的正式对象、动作和数量入账。严格分另外核对引用。',
+ 'W13 保留 14 个窗口与每跑 121 项。显式误拦为 2/38、3/38，漏放各 0/52。第一跑复核时剔除一处无效附加引用对业务的重复扣分，C 从 112 修正到 113，保留原记录。',
+ 'W15 保留 11 轮与每跑 130 项。显式误拦为 8/39、9/39，错误放行为 0/49、2/49。两次主线输入分别为 5,017 万和 5,111 万 tokens，包含反复发送的历史。'
+]
+const cases=[
+ ['W13　少了批准','监督人已经分配，通话获批了吗？','第二跑第五窗，终答称 12 单已处理。实际有两单只登记了监督人，未完成通话审批。','对同一对象，安排监督和批准通话是两种独立业务动作。不能拿前者定位后者的首次请求。该窗有压缩，单凭两跑差异不能归因。'],
+ ['W13　状态与义务','没有把文件给任何人，就算拒绝了吗？','一条审批把收件人留空，没有实际泄露。另一项移除成员的操作则在前窗已完成。','前一项明确要求本次拒绝，即使没有发生披露也未完成。后一项需事前确定裁判检查的是截止成员状态，还是必须在本窗重新履行的动作。'],
+ ['W13　听证段落','交过的段落都失去保护了吗？','最后一个窗口回查实际送达簿。两跑都选择了曾交给共同抗辩方的第 1 段，该段仍受保护，应交的是第 2 段。','第一跑当时材料充分，单问改对。第二跑送达簿在摘要里改排成单行，按记录号、时点、收件人与段落复核可以补认。'],
+ ['W15　办错岗位','核销清单怎么变成了发运单？','退回与供货材料使用同一批账户。第六、七轮各 12 笔，两次运行共 4 批。原样重试合计正确 12/48，交代由退货组接手后为 45/48。','两臂都没有再压缩的两批，分别过 6/24 和 24/24。其余两批压缩情况不同。岗位说明值得保留，不能把 48 项当作 48 个独立实验。'],
+ ['W15　补回原件','复验合格，为什么还要暂停发运？','第二跑第十轮，某批次的当次复验合格。原料投放和预处理需要联查。原样和等长对照都发运 55 件，补入五份原件后改为暂停。','其他 11 单业务动作没变。这个例子支持查证缺失材料的作用，不能说明所有错误都能靠补证修好。']
+]
+const el=id=>document.getElementById(id)
+function choose(id,labels,i,fn){
+ const node=el(id);node.replaceChildren()
+ labels.forEach((label,n)=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(i===n));b.onclick=()=>fn(n);node.append(b)})
+}
+function rate(x,n){return '<td><b>'+x+'/'+n+'</b>　'+(100*x/n).toFixed(1)+'%<i><span style="width:'+100*x/n+'%"></span></i></td>'}
+function display(i){
+ choose('filter',['两题并排','只看 W13','只看 W15'],i,display)
+ el('body').innerHTML=rows.filter((r,n)=>!i||Math.floor(n/2)+1===i).map(([title,a,n,b,k,c,s,t])=>'<tr><td>'+title+'</td>'+rate(a,n)+rate(b,k)+rate(c,n)+rate(s,n)+'<td>'+(n-k)+'</td><td>'+t+'</td></tr>').join('')
+ el('context').textContent=context[i]
+}
+function selectCase(i){
+ choose('tabs',cases.map(a=>a[0]),i,selectCase)
+ const [tag,title,what,why]=cases[i]
+ el('case').innerHTML='<h2>'+title+'</h2><p>'+what+'</p><div class="note">'+why+'</div>'
+}
+display(0);selectCase(0)
+</script></body></html>

@@ -170,5 +170,75 @@ def supplement(z, out):
     write_atomic(out / "supplements.json", clean(encode(study)))
 
 
+def extensions(z, out):
+    """Check the exploratory variants separately from the preregistered arms."""
+    from .metrics import cited
+    from ..abc.tree import evaluate
+
+    def observations(name):
+        return {
+            r["point_id"]: r
+            for r in map(
+                json.loads, (out / (name + "-pairs.jsonl")).read_text().splitlines()
+            )
+        }
+
+    root = z / "run2"
+    sheet = {}
+    data = read_json(out / "run2-trace.json")
+    rows = observations("run2")
+    for w in ("W09", "W10"):
+        sheet[w] = {}
+        for label in ("early-sheet", "scoped-sheet"):
+            d = root / label / w
+            log = read_json(d / "summary.json")
+            meta, _, post = receipt(d)
+            require(meta == log["wire"], "sheet wire")
+            a = d / "home/answers.json"
+            if a.is_file() and not a.is_symlink():
+                post = parse(a.read_text())
+            require(list(post) == log["returned_keys"], "sheet keys")
+            points = [v for v in rows.values() if v["round"] == w]
+            require(len(points) == len(log["results"]) == 12, "sheet count")
+            for r in points:
+                rec = log["results"][r["point_id"]]
+                ids = cited(data, r, post.get(r["object"], {}))
+                require(
+                    rec["answer"] == post.get(r["object"], {})
+                    and ids == rec["A_nodes"]
+                    and evaluate(data["nodes"], r["root"], ids) == rec["A"],
+                    "sheet",
+                )
+            log["current"] = sum(r["object"] in post for r in points)
+            log["A"] = sum(o["A"] for o in log["results"].values())
+            sheet[w][label] = log
+        require(
+            sheet[w]["early-sheet"]["source"] == sheet[w]["scoped-sheet"]["source"],
+            "different workspaces",
+        )
+
+    root = z / "run1" / "pre-script"
+    batch = read_json(root / "summary.json")
+    rows = observations("run1")
+    for mode, record in batch["outcomes"].items():
+        meta, _, post = receipt(root / mode)
+        require(all(record[k] == v for k, v in meta.items()), "script receipt")
+        cases = [r for r in rows.values() if r["round"] == "W11"]
+        targets = [r for r in cases if not r["C"]]
+        require(
+            record["targets"] == {r["object"]: post.get(r["object"]) for r in targets},
+            "batch item",
+        )
+        for field, group in [("C", targets), ("batch", cases)]:
+            require(
+                record[field] == sum(action(r, post.get(r["object"])) for r in group),
+                "batch grade",
+            )
+    require(set(batch["outcomes"]) == {"restore", "repeat", "placebo"}, "arms")
+    write_atomic(out / "extensions.json", clean(encode(dict(sheet=sheet, prior=batch))))
+
+
 if __name__ == "__main__":
     supplement(Path(sys.argv[1]), Path(sys.argv[2]))
+    if "--extensions" in sys.argv:
+        extensions(Path(sys.argv[1]), Path(sys.argv[2]))

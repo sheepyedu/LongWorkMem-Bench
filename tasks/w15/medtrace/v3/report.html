@@ -7,12 +7,12 @@
 <header><div><small>MEDTRACE　/　W15　　　ABC · V3　　全量盲测</small>
 <h1>工单只问一句，答案藏在哪几轮？</h1>
 <p>11 轮 · 130 个决定 · 4,010 份分期开放的文件。追踪从发现问题、召回、核销到恢复供货和复核的整段工作。</p>
-<a href="#results">两跑表现</a><a href="#change">对比旧版</a><a href="#round">逐轮读档</a><a href="#work">逐项判分</a><a href="#cf">失败干预</a><a href="#review">复盘结论</a>
+<a href="#results">两跑表现</a><a href="#change">对比旧版</a><a href="#round">逐轮读档</a><a href="#work">逐项判分</a><a href="#cf">失败干预</a><a href="#supp">附测</a><a href="#review">复盘结论</a>
 </div></header>
 <main><h2 id="results">01　找得到、看得见、办对了</h2>
 <div class="line" id="nav"></div><div id="cards" class="three"></div>
-<section id="summary"></section>
-<section id="extra"></section>
+<section id="lead"></section><section id="summary"></section>
+<section id="trend"></section><section id="extra"></section>
 <h2 id="change">02　变化来自评分、材料还是工作量？</h2>
 <section id="comparison"></section>
 <div class="two"><article><h3>登记、运输和库存不再共用尾号</h3><p>从工单找到当日签署的登记和封签，去登记表查运输号，再凭交接单找到生产号、库存账户和样本。过期文件、财务邮件和未签草案都留在现场。</p><button data-example="W06">看退货如何核销</button></article>
@@ -24,7 +24,7 @@
 <div class="board"><article><h3>证据链　点文件或逻辑门查看</h3><small>绿框表示首次动作时证据匹配，橙框表示未匹配，灰框表示未知。文件标注取证、在场和引用，生效只在业务决定上判。</small><div class="scroll" id="tree"></div></article><article id="detail"></article></div>
 <section id="answers"></section>
 <h2 id="cf">05　未完成的业务能补救吗？</h2><section id="arms"></section>
-<h2>两项交接附测</h2><section id="supp"></section>
+<h2>开工前取证与交接附测</h2><section id="supp"></section>
 <h2 id="review">06　轨迹复盘与局限</h2><section id="notes"></section><details><summary>当班手册原文</summary><div id="manual" class="paper"></div></details>
 </main>
 <script>
@@ -38,7 +38,30 @@ const fields={action:'应办业务',case_id:'原业务单',lot:'批次',route:'�
 function jump(i,w,key){
  render(i);showWindow(w,key);$('round').scrollIntoView()
 }
+function lead(){
+ const known=D.runs.flatMap(z=>z.rows.filter(r=>r.B!==null))
+ const n=known.filter(r=>r.A_nodes.length===r.cited.length&&r.A_nodes.every(k=>r.cited.includes(k))).length
+ if(!D.more)return
+ const first=D.runs[0].summary,second=D.runs[1].summary
+ $('lead').innerHTML='<h3>从三个意外开始读</h3><div class="three">'+[
+ ['取证沿用了刚交出的引用吗？',n+' / '+known.length+' 项的两套证据节点完全相同。脚本还会根据上份答卷取原文。','看开工前重测',"document.getElementById('supp').scrollIntoView()"],
+ ['库存数据都对，为什么还失分？','第二跑有 '+(second.diagnostics.reasons.shipping_in_returns||0)+' 项找对路线和批次，却把退回核销办成了发运。','看同一单两种处理',"jump(1,'W06','W06.RCN-C7FCD06CA')"],
+ ['压缩后，还能交出正确结果吗？','第二跑复核时 '+second.later[1]+' 项从首次行动齐备变成提交时未匹配齐。看看提交前已经生成了什么。','展开终轮时间线',"jump(1,'W11','W11.EDR-16FFFB06A')"]
+ ].map(([title,desc,button,act])=>'<div><b>'+title+'</b><p>'+desc+'</p><button onclick="'+act+'">'+button+'</button></div>').join('')+'</div>'
+ const shade=(x,d)=>d?'<td style="background:hsl('+Math.round(25+133*x/d)+' 48% '+Math.round(91-13*x/d)+'%)">'+x+'/'+d+'</td>':'<td>未知</td>'
+ $('trend').innerHTML='<h3>找出分差最大的轮次</h3><p>点轮次进入本跑的原始工单。列中的分母只含可观测的样本。↺ 是主线原生压缩次数。</p><div class="scroll"><table><thead><tr><th>业务窗口</th><th colspan="5">第一跑</th><th colspan="5">第二跑</th></tr><tr><th>点击打开</th>'+['A','B','C','严格','↺','A','B','C','严格','↺'].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+run.rounds.map((w,i)=>'<tr><td><button onclick="jump(index,run.rounds['+i+'].w)">'+w.w+'　'+titles[i]+'</button></td>'+D.runs.map(v=>{let z=v.rounds[i],s=z.stats;return shade(s.A,s.n)+shade(s.B,s.known)+shade(s.C,s.n)+shade(s.strict,s.n)+'<td>'+(z.B.compact.length||'—')+'</td>'}).join('')+'</tr>').join('')+'</tbody></table></div>'
+}
+function addendum(){
+ if(!D.more)return ''
+ let h='<h3>取证能否摆脱同窗答卷？</h3><p>第二跑两轮，从上轮封存的同一工作区分叉，开放本轮档案。先沿用原追问，再在另一个分叉明确业务范围、轮次清单和岗位。前移后没有本轮答案可抄，仍允许查询此前的档案和会话。</p>'
+ h+=tbl(['轮次','正式窗末 A','窗前沿用原追问','窗前写明范围'],Object.entries(D.more.sheet).map(([w,v])=>[w,D.runs[1].rounds.find(z=>z.w===w).stats.A+'/12',...[v['early-sheet'],v['scoped-sheet']].map(q=>q.A+'/12 · 当期对象 '+q.current+' 项')]))
+ h+='<p>两个探索性分叉同时改变了提问时点或交接方式。只看两次小样本无法估计稳定增益。每项的备查引文可在第二跑对应轮次展开。</p>'
+ h+='<h3>将补证时点前移至草稿产生前</h3><p>第一跑最后复核时，临时文件早于成品返回。另从生成文件前的请求 0077 重放，恢复当时的十份历史导出。3 个旧错误各差一份回执，合成一批干预。</p>'
+ h+=tbl(['试验','三项纠错','整批','再压缩'],Object.entries(D.more.prior.outcomes).map(([k,x])=>[({placebo:'无关附文',repeat:'原样',restore:'补入三份回执'})[k],x.C+'/3',x.batch+'/28',x.compressed]))
+ return h
+}
 function more(s){
+ lead()
  const diag=s.diagnostics, alt=Object.values(run.sensitivity||{})
  const share=(a,k)=>a.filter(v=>v[k]===1).length
  const diff=([x,n])=>n?(x>0?'+':'')+(100*x/n).toFixed(1)+' 个百分点':'不适用'
@@ -61,7 +84,7 @@ function more(s){
  tbl(['运行与轮次','正式主线','原样重试','补岗位交接'],Object.entries(h).flatMap(([name,ws],i)=>Object.entries(ws).map(([w,p])=>[i+1+' · '+w,D.runs[i].rounds.find(z=>z.w===w).stats.C+' 单',val(p.repeat),val(p.handover)])))+
  '<p>重试的波动、压缩次数与同批题之间的关联都要考虑。不要把一次改善直接当作因果效果。</p>'
  }
- $('supp').innerHTML=text
+ $('supp').innerHTML=text+addendum()
 }
 function readNotes(text){
  return text.split(/\n\n+/).map(q=>{
@@ -127,6 +150,10 @@ function pick(i){
  const earlier=run.rounds.find(z=>z.w===r.round)
  $('answers').innerHTML='<h3>这次追问与答卷</h3>'+paper(earlier.question)+'<p>问题适用于当前清单全部对象。这里展示本项收到的引文。点击上方的证据文件可以核对来源。</p><details><summary>完整取证回答</summary>'+j(r.answer)+'</details>'+
  (c?'<h3>干预对照</h3>'+esc(c.excluded||'')+tbl(['条件','交付','业务','严格','旁题改动','压缩'],Object.entries(c.outcomes).map(([k,v])=>[({repeat:'原样',placebo:'无关材料',restore:'补证',execution:'执行',judge:'给证重问',citation:'补引'})[k],op(v.item),v.C+(v.alias?'（原文别名）':''),v.strict,v.changed.length,v.compressed]))+'<details><summary>干预详情</summary>'+j(c)+'</details>':'<p>本项无适用干预。</p>')+'<details><summary>技术记录</summary>'+j(r)+'</details>'
+ if(index===1&&D.more?.sheet[r.round])for(let [k,v] of Object.entries(D.more.sheet[r.round])){
+  const x=v.results[r.point_id]
+  $('answers').innerHTML+='<details><summary>窗前取证 · '+(k==='early-sheet'?'沿用原追问':'明确当班范围')+'　'+(x.A?'通过':'未通过')+'</summary>'+paper(v.question)+'<p>当期对象交付 '+v.current+'/12，整题取证 '+v.A+'/12</p>'+j(x.answer)+'</details>'
+ }
  graph(r)
 }
 function pass(k,seen){

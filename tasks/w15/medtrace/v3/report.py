@@ -31,6 +31,9 @@ def render(out, partial=False):
         )
     payload = dict(
         runs=data,
+        more=read_json(out / "extensions.json")
+        if (out / "extensions.json").exists()
+        else None,
         extras=read_json(out / "supplements.json")
         if (out / "supplements.json").exists()
         else None,

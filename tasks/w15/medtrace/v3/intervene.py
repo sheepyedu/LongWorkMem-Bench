@@ -56,6 +56,16 @@ def plan(tree, files, row):
     return {}
 
 
+def scratch_draft(stage, rid, obj):
+    # A separately witnessed temp file can disqualify a replay, never qualify it.
+    # Files observed during a request are not proof of a draft before that request.
+    for f in sorted((stage / "tmp-snap").glob("[0-9][0-9][0-9][0-9]/*.json")):
+        if f.parent.name >= rid or f.is_symlink() or f.stat().st_size > 16_000_000:
+            continue
+        if proposal(obj, f.read_text(errors="replace")):
+            return dict(observed=f.parent.name, sha256=digest(f.read_bytes()))
+
+
 def run_one(root, stage, tree, files, row, rows):
     obj = row["object"]
     group = intervention(row)
@@ -78,8 +88,13 @@ def run_one(root, stage, tree, files, row, rows):
             and not p.is_symlink()
             and p.stat().st_size < 16_000_000
         ]
-        if any(proposal(obj, p.read_text(errors="replace")) for p in scratch) or any(
-            proposal(obj, s) for *_, s in blocks(orig)
+        prior = scratch_draft(stage, rid, obj)
+        if prior:
+            result["temp_witness"] = prior
+        if (
+            prior
+            or any(proposal(obj, p.read_text(errors="replace")) for p in scratch)
+            or any(proposal(obj, s) for *_, s in blocks(orig))
         ):
             result["excluded"] = "prior structured draft"
             write_atomic(record, encode(result))
