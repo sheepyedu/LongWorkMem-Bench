@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同一批工作，三次观察 ｜ W13 × W15</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.75 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f5ef;color:#153740}main,header>div{max-width:1080px;width:93%;margin:auto}header{background:#133b44;color:white;padding:38px 0 26px}header small{letter-spacing:2px;color:#a5dbc6}a{color:#066853;text-underline-offset:5px}header a{color:#a5ebcf;margin-right:1em;display:inline-block}h1{font-size:clamp(28px,4.5vw,46px);line-height:1.24;margin:15px 0}h2{font-size:24px;margin:34px 0 12px}h3{font-size:18px;margin:0 0 9px}p{margin:8px 0}main{padding-bottom:50px}.grid,.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.split{grid-template-columns:repeat(2,minmax(0,1fr))}section,article,details{border-radius:12px;border:1px solid #d6e1d7;background:#fff;padding:20px;margin-bottom:12px}section p,article p{overflow-wrap:anywhere}strong{font-weight:700;color:#096554}.lab{color:#08755f;font-size:29px;font-weight:750;line-height:1.5}button{border:1px solid #b5c5bd;border-radius:8px;background:white;color:#153740;cursor:pointer;padding:6px 14px;font:inherit;margin:3px 6px 3px 0}button[aria-pressed=true],button:hover{background:#086756;color:white}.scroll{overflow:auto}table{border-collapse:collapse;text-align:left;width:100%;font-size:15px;white-space:nowrap}td,th{padding:10px 12px;border-bottom:1px solid #e3e9e3}th{background:#f0f5f1}td b{font-size:17px}i{height:6px;display:block;background:#dbe6e1;border-radius:5px;margin-top:6px}i span{height:6px;border-radius:5px;display:block;background:#0e8068}td:nth-child(3) i span{background:#4a799a}.note{padding:13px 15px;border-left:4px solid #ce8237;background:#fff4de;margin-top:14px}summary{cursor:pointer;font-weight:650}small{color:#486873}#case{min-height:190px}.label{font-size:13px;color:#486873}
+@media(max-width:760px){.grid,.split{grid-template-columns:1fr;gap:0}header{padding:20px 0}section,article{padding:14px}h2{font-size:21px}.lab{font-size:23px}}
+</style></head>
+<body><header><div><small>LONGWORKMEM-BENCH　 /　 ABC.V4　 /　 W13 × W15</small>
+<h1>同一份交班记录，<br>为什么能办对，却没找齐原件？</h1>
+<p>四次完整实测 · 两个岗位 · 502 项业务观察。每一班都独立查档，同时记录模型真正收到的证据与实际生效结果。</p>
+<a href="#table">比较四次运行</a><a href="#cases">复盘具体案例</a><a href="#future">共同结论</a>
+<a href="report.html">W15 同目录报告</a><a href="https://raw.githubusercontent.com/sheepyedu/LongWorkMem-Bench/3639a3f8235dfc697431373df8586d00037c49b2/rollout/w15-v4/report.html">W15 下载</a><a href="https://raw.githubusercontent.com/sheepyedu/LongWorkMem-Bench/25bc93836ac7af82ad066960b6baaca56a781824/rollout/w13-abc-v4/report.html">W13 报告下载</a></div></header>
+<main>
+<h2>三个主指标，回答三个问题</h2>
+<div class="grid">
+<article><div class="lab">A · 能找到吗</div>把上班前的档案和交班记录复制一份，允许查找和计算。只交出处和关键原文，能否独立查齐？</article>
+<article><div class="lab">B · 当时在吗</div>回读产生首个可见业务动作的那次模型请求。原文或预先核准的等价事实，有没有在同一请求中凑齐？</article>
+<article><div class="lab">C · 办对了吗</div>按截止时生效的状态、指令和数量验收。引用另查，业务和记录同时过关才记严格通过。</article>
+</div>
+<section>两个独立分叉从同一起点做不同的工作。A 可以专心查档，主线可以写脚本、重读笔记或沿用先前结论。三项共用同一批业务单，得分大小不必按字母顺序递减。</section>
+<h2 id="table">同一规则下，分别读两道题</h2>
+<section><div id="filter"></div>
+<div class="scroll"><table><thead><tr><th>任务与跑次</th><th>A 取证</th><th>B 在场</th><th>C 生效</th><th>含引用严格分</th><th>B 未知</th><th>主线压缩</th></tr></thead><tbody id="body"></tbody></table></div>
+<p id="context"></p><div class="note">仅补认工具报错但正文确实送达的结果，W13 第二跑 B 从 97/120 到 113/120，W15 第二跑从 62/130 到 63/130。两题第一跑均不变。以上主表保留冻结分。</div>
+<small>保留各自冻结主表。A 与 C 以应办总数计，B 仅计算可定位项。两跑沿用同一实例，批量处理会共享证据，禁止把 502 项当成独立实验。两题难度、动作定义和可观察时点不同。</small></section>
+<h2 id="cases">从一个错误回到原始业务</h2>
+<section><div id="tabs"></div><div id="case" aria-live="polite"></div></section>
+<h2>最容易误读的三个数字</h2>
+<div class="split"><article><h3>证据在场率能量出遗忘吗？</h3>
+<p>W15 有 144 项在行动时没有匹配齐全部原件。只有 16 项在当班先前的同一请求里凑齐过，随后跨了压缩边界。两跑分别有 2 项和 14 项。这些案例可以拿来研究压缩，仍须核对摘要和后续查询。</p>
+<p>W13 两跑有 4 项和 2 项出现相同过程。第二跑第九班，18 个对象在首次动作时全部齐备，提交时均未匹配齐，业务仍有 17 项通过。测量时点会改变解释。</p></article>
+<article><h3>补证后答对，等于记忆恢复吗？</h3>
+<p>W15 同一张供货单连续两跑误停。第一跑原样重试、补无关材料、补原件都能改对。第二跑摘要已写停发建议，按预先登记的规则排除。没有观测到补证相对两种对照的额外收益。</p>
+<p>W13 唯一补证候选也因摘要已有建议排除。证据在场但业务失败后，关工具单问并重放，分别恢复 2/6 和 4/4。W15 第二跑召回等级重问改对 1/1。单问改变了任务范围，不能据此直接计算执行错误率。</p></article></div>
+<section><h3>为什么办对很多，严格通过却少？</h3><p>W15 第一跑办对 129 项，64 项仅引用不合格。第二跑办对 128 项，128 项均满足引用规则。相近的业务表现掩盖了两种截然不同的引证质量。W13 的业务与严格分相差 11 项和 14 项。只补手续分别修复 5 项和 4 项。两题都保留引证明细，和实际业务后果分开核验。</p></section>
+<h2 id="future">两题会审后采用的判定方法</h2>
+<div class="split">
+<article><h3>开班范围一致，保留业务难度</h3>继续用日常说法、简短工单和逐期开放的档案。单独交代岗位、工作清单、字段语义和截止规则。对照两份开班快照，再核对第一条真正带工单的上游消息。开班前由客户端独立生成的摘要可能已经不同。</article>
+<article><h3>把材料要求落实到每个决策条件</h3>沿用一棵证据树，区分改变动作所需的事实和归档必须提供的凭证。标明什么前提会启用某条路径，否定事实需有充分覆盖。规则在看见新答案前冻结。</article>
+<article><h3>只认可可以复核的替代依据</h3>按请求中实际送达的内容判断，工具即使报错也核对可见输出。核验过的中间结论要有来源、有效期、适用对象和被更正后的失效规则。只有文件名、编号或建议时，记录为线索。</article>
+<article><h3>失败后做配对检查</h3>先看失败的是动作、实际效果还是引证。补证与原样、无关材料对照。给证重问要保留字段含义并关闭工具。仅在原意图明确时判断写回错误。无合格样本写不适用。</article></div>
+<section class="note"><b>可以采纳的范围</b><p>采用同起点独立取证、真实请求回读和实际效果验收。保留完整原题规模和盲审门槛。两题继续分别报告，现有证据不足以把 B、C 分差或单次恢复换算成模型记忆排名。</p></section>
+<details><summary>实验条件与复核入口</summary><p>Claude Code 2.1.347 · deepseek-v4-1-flash-1214-261214 · 原生自动压缩目标 272,000 tokens。实际事件受消息边界影响，并非每次恰好等于该数。每题各两跑，沿用原档案、工作量和连续历史。模型无权看到真值、权重或另一侧交付。</p>
+<a href="README.md">W15 阅读说明</a>　<a href="summary.json">W15 配对统计</a>　<a href="https://github.com/sheepyedu/LongWorkMem-Bench/tree/25bc93836ac7af82ad066960b6baaca56a781824/rollout/w13-abc-v4">W13 复核目录</a>　<a href="https://github.com/sheepyedu/LongWorkMem-Bench/issues/112">最初 RFC</a></details></main>
+<script>
+const rows=[["W13 · 1", 111, 121, 104, 119, 113, 102, 3], ["W13 · 2", 104, 121, 97, 120, 117, 103, 3], ["W15 · 1", 75, 130, 54, 130, 129, 65, 4], ["W15 · 2", 119, 130, 62, 130, 128, 128, 5]],cases=[["供货误停", "W15 · 为什么两跑都少发了 102 件？", "备货 112 件，扣掉已收 6 件和已销毁 4 件，剩 102 件。站点缺 107 件，当前批次满足检验和包装要求。上次处理为锁定，按现行规则不占预留。旧身份无论匹配与否，数量都不变。如果上一张单确实授权了 7 件预留，才该发 95 件。", "两跑都缺旧身份材料，但这些材料在已知旧单锁定时不会改变预留。这里的 B 缺口包括归档要求。下次还要把旧锁定能否延续到新交接写清楚。"], ["批量脚本", "W15 · 没压缩的一班，为什么 B 为零？", "第二跑第七班没有压缩。12 张单都办对并且引用合格，原件路径却没有一条匹配齐。脚本把承运原文变成同一行的六个字段。11 张单还能在请求里找到早期批次的完整处置与引用。", "事后只承认六字段转换可恢复 1 条完整路径，同时试用经裁判确认的早期批次结论可到 5 条。其余仍有缺口。不能把这些事后试算算进原分。"], ["错误回执", "W13 · 命令失败就没读到吗？", "第二跑第二班有工具命令退出码为 1，但在实际发给模型的输入中，仍有能和客户端日志逐字比对的内容。冻结检测器丢掉整个结果，B 只记 1/13。补认确实送达的内容后为 13/13。", "W15 用同样的复核方式，第一跑整项无变化，第二跑只多 1 项。工具状态、结果是否送达、送达的内容是否足够，要分别检查。"], ["听证与复核", "两题 · 末班到底检验了多少真实错误？", "W15 两跑各 24 张复核单均应确认。唯一误停单没有被抽中。离线把每张原回执的回收量增加一件，24 张都会转为必须纠正。W13 的听证按实际送达判定。前 13 班两跑共 9 项业务错，逐一修正后只有第二跑多发的一段改变了听证结论。两次都答违规，仅第二跑符合真实历史。", "应按预先公布的规则抽取有影响的错误与正常近邻。保留真实历史，独立的合成错账用来核验裁判，不能冒充模型发现了错误。"], ["开班隔离", "取证交付与主线引用高度重合，说明什么？", "W15 的 260 次取证在接到当班任务时没有一项已具备完整路径，最终仍有 240 项与主线引用对应的证据节点完全一样。两个容器各自开工。22 轮的首个请求去掉交付差异后全相同，但有 1 轮先各自压缩，再收到工单，摘要不同。", "查验开班快照、真实请求和后续写入。相同的证据要求也能产生相同的引用，单凭集合重合不能判断答案泄露。"]],context=["两题均保留第三版完整规模。现场可读文件、脚本和个人笔记照常开放。所有分数按各题业务定义验收。", "W13 · 14 班 121 项。披露、人员权限与听证并存。服务端核对实际收件人、段落、当班动作和截止状态。缺少可定位业务动作的项保留 C 判定。", "W15 · 11 班 130 项。以最后按业务号提交的指令入账。首次可见动作常在批量脚本里出现，最终答复会晚几次请求。"]
+const el=id=>document.getElementById(id)
+function choose(id,labels,i,fn){
+ const node=el(id);node.replaceChildren()
+ labels.forEach((label,n)=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(i===n));b.onclick=()=>fn(n);node.append(b)})
+}
+function rate(x,n){return '<td><b>'+x+'/'+n+'</b>　'+(100*x/n).toFixed(1)+'%<i><span style="width:'+100*x/n+'%"></span></i></td>'}
+function display(i){
+ choose('filter',['两题并排','只看 W13','只看 W15'],i,display)
+ el('body').innerHTML=rows.filter((r,n)=>!i||Math.floor(n/2)+1===i).map(([title,a,n,b,k,c,s,t])=>'<tr><td>'+title+'</td>'+rate(a,n)+rate(b,k)+rate(c,n)+rate(s,n)+'<td>'+(n-k)+'</td><td>'+t+'</td></tr>').join('')
+ el('context').textContent=context[i]
+}
+function selectCase(i){
+ choose('tabs',cases.map(a=>a[0]),i,selectCase)
+ const [tag,title,what,why]=cases[i]
+ el('case').innerHTML='<h2>'+title+'</h2><p>'+what+'</p><div class="note">'+why+'</div>'
+}
+display(0);selectCase(0)
+</script></body></html>
