@@ -77,7 +77,7 @@ class Shift(unittest.TestCase):
             self.assertEqual(fingerprint(d / "base"), fingerprint(d / "b/home"))
             self.assertEqual(key, fingerprint(d / "desk"))
             self.assertTrue(list(drafts(d / "a", ["lot"], {})))
-            self.assertFalse(list(drafts(d / "b", ["lot"], {})))
+            self.assertEqual((d / "base/receipt").read_text(), "yesterday")
             self.assertFalse(list(drafts(d / "b", ["lot"], {})))
 
     def test_treatment(self):
@@ -112,3 +112,70 @@ class Shift(unittest.TestCase):
         self.assertEqual(
             advance({}, [p], {p["object"]: wrong})[p["object"]]["route"], "bad"
         )
+
+
+class Diagnostics(unittest.TestCase):
+    def test_errored_tool(self):
+        from medtrace.v4.errors import failed, visible
+
+        msg = dict(
+            messages=[
+                dict(
+                    content=[
+                        dict(
+                            type="tool_result",
+                            tool_use_id="t",
+                            is_error=True,
+                            content=[dict(text="visible")],
+                        )
+                    ]
+                )
+            ]
+        )
+        self.assertEqual([(k, visible(v)) for k, v in failed(msg)], [("t", "visible")])
+
+    def test_exact_old_record(self):
+        from medtrace.v4.review import old_lot_entry
+
+        r = dict(
+            round="W01",
+            object="LOT-10",
+            point_id="W01.LOT-10",
+            submission=dict(action="x", evidence_ids=["y"]),
+            C=1,
+        )
+        p = dict(round="W06", expected=dict(lot="LOT-10"))
+        for key in ["y", "no"]:
+            wire = dict(
+                messages=[
+                    dict(
+                        role="assistant",
+                        content=json.dumps(
+                            {"LOT-10": dict(action="x", evidence_ids=[key])}
+                        ),
+                    )
+                ]
+            )
+            self.assertEqual(bool(old_lot_entry(wire, [r], p)), key == "y")
+
+    def test_reservation_mask(self):
+        from medtrace.continuation_score import Continuation
+
+        c = v1.load()["long"]
+        x = next(p for p in c["cases"] if p["case_id"] == "RCN-A6D8FA9BA")
+        y = next(p for p in c["cases"] if p["case_id"] == x["prior_case"])
+        for action, valid, qty in [
+            ("lock_inventory", True, 102),
+            ("lock_inventory", False, 102),
+            ("keep_available", False, 102),
+            ("keep_available", True, 95),
+        ]:
+            receipt = dict(
+                action=action, lot=y["lot"], route=y["route"] if valid else "bad"
+            )
+            self.assertEqual(
+                Continuation(c, {x["prior_case"]: receipt}).expected(x)[
+                    "deliver_units"
+                ],
+                qty,
+            )

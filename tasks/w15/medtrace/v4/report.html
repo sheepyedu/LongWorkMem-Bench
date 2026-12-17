@@ -1,0 +1,195 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedTrace ｜ 11 轮工作复盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f0;color:#18353d;font:16px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}header{background:#103743;color:#fff;padding:34px 0}main,header>div{margin:auto;width:min(1190px,94%)}main{padding-bottom:70px}header small,header a{color:#a4e4ca}h1{line-height:1.3;margin:10px 0;font-size:clamp(28px,4vw,43px)}h2{margin:26px 0 8px;font-size:23px}h3{font-size:17px;margin:5px 0}p{margin:8px 0}small{font-size:13px;color:#526975}header a{margin-right:16px;display:inline-block;text-underline-offset:5px}section,article,details{background:white;padding:18px;border-radius:12px;border:1px solid #dae3dc;margin:10px 0;min-width:0;overflow-wrap:anywhere}details{padding:12px}summary{cursor:pointer;color:#176851;font-weight:600}button,select,input{font:inherit;font-size:14px;border-radius:8px;border:1px solid #b2c5be;background:white;color:#18353d;padding:7px 11px;max-width:100%;cursor:pointer}button:hover,button[aria-pressed=true]{background:#006d5a;border-color:#006d5a;color:white}a{color:#08644d}.line{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.three,.two,.board{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.big{font-weight:700;font-size:32px;letter-spacing:-.5px;color:#066350}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;text-align:left}th,td{padding:8px 10px;border-bottom:1px solid #dde5df}th{background:#f0f5f2}button:focus-visible,g:focus-visible{outline:3px solid #ef9c35}pre,.paper{font-size:14px;line-height:1.72;white-space:pre-wrap;word-break:break-word;margin:7px 0;background:#f5f7f4;border-radius:7px;padding:13px;max-height:405px;overflow:auto}pre{font-size:13px}.pill{padding:4px 8px;font-size:13px;border-radius:6px;display:inline-block;margin:2px 4px 2px 0;background:#ebeff0}.yes{background:#e1f3e9;color:#125d4f}.no{background:#fce7d8;color:#914816}.tip{padding:12px 15px;background:#fff5df;border-left:4px solid #c98037;margin:12px 0}.bar{height:7px;background:#e5ece9;margin:7px 0;border-radius:6px}.bar i{display:block;height:100%;background:#137d67;border-radius:6px}svg{display:block;width:100%;min-width:560px}g[tabindex]{cursor:pointer}g:hover rect,g[tabindex]:focus rect{stroke-width:2.5}#tree{max-height:750px}#matches{max-height:355px}#matches thead{position:sticky;top:0}#detail{max-height:790px;overflow:auto}button.choice{text-align:left}#notes{white-space:pre-wrap}#notes a{word-break:break-all}
+@media(max-width:790px){.three,.two,.board{grid-template-columns:minmax(0,1fr);gap:0}section,article{padding:12px}header{padding:22px 0}h2{font-size:21px}.big{font-size:25px}#tree{max-height:430px}#detail{max-height:none}}
+</style>
+<header><div><small>MEDTRACE　/　W15　　　ABC · V4　　全量盲测</small>
+<h1>同一班任务，查到证据就能办对吗？</h1>
+<p>每跑 11 轮 · 130 个决定 · 4,010 份分期开放的档案。每轮从同一份交班记录出发，一人交出处，一人实际办事。</p>
+<a href="#results">两跑表现</a><a href="#change">对比旧版</a><a href="#round">逐轮读档</a><a href="#work">逐项判分</a><a href="#cf">失败干预</a><a href="#supp">取证路径</a><a href="#review">复盘结论</a>
+</div></header>
+<main><h2 id="results">01　找得到、看得见、办对了</h2>
+<div class="line" id="nav"></div><div id="cards" class="three"></div>
+<section id="lead"></section><section id="summary"></section>
+<section id="trend"></section><section id="extra"></section>
+<h2 id="change">02　变化来自评分、材料还是工作量？</h2>
+<section id="comparison"></section>
+<div class="two"><article><h3>如何从退回记录追到库存？</h3><p>从工单找到当日签署的登记和封签，去登记表查运输号，再凭交接单找到生产号、库存账户和样本。过期文件、财务邮件和未签草案都留在现场。</p><button data-example="W06">看退货如何核销</button></article>
+<article><h3>前次提交会改变后面的数量</h3><p>库存表里出现预留量，不代表它已生效。上一轮有无真实放行，还要查当时的登记和签署记录。回执只能证明当时提交了什么。</p><button data-example="W10">看一张供货单</button></article></div>
+<h2 id="round">03　逐轮读档</h2><section><div id="rounds" class="line"></div><div id="timeline"></div></section>
+<h2 id="work">04　一个决定背后的整套材料</h2>
+<section><div class="line"><select id="which"></select><select id="filter"><option value="all">全部结果</option><option value="miss">业务未通过</option><option value="cite">仅引用失分</option><option value="ab">能取证，行动时未匹配齐</option><option value="bc">证据齐，动作错</option><option value="guess">证据未匹配齐，动作对</option><option value="history">有早期批次处置原单</option><option value="unknown">首次请求不可定位</option></select><input id="query" placeholder="搜索批次、工单、动作"><small id="count"></small></div><div id="matches" class="scroll"></div></section>
+<section id="decision"></section>
+<div class="board"><article><h3>证据链　点文件或逻辑门查看</h3><small>绿框表示首次动作时证据匹配，橙框表示未匹配，灰框表示未知。文件标注取证、在场和引用，生效只在业务决定上判。</small><div class="scroll" id="tree"></div></article><article id="detail"></article></div>
+<section id="answers"></section>
+<h2 id="cf">05　未完成的业务能补救吗？</h2><section id="arms"></section>
+<h2>开工前能看到什么？</h2><section id="supp"></section>
+<h2 id="review">06　轨迹复盘与局限</h2><section id="notes"></section><details><summary>当班手册原文</summary><div id="manual" class="paper"></div></details>
+</main>
+<script>
+const D=__DATA__, $=id=>document.getElementById(id), esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'), fmt=n=>Number(n).toLocaleString('en-US'), pct=(x,n)=>n? (x*100/n).toFixed(1)+'%':'不适用', rate=(x,n)=>n?x+'/'+n+' · '+pct(x,n):'不适用', j=x=>'<pre>'+esc(JSON.stringify(x,null,2))+'</pre>', paper=s=>'<div class="paper">'+esc(s)+'</div>', pill=(s,x)=>'<span class="pill '+(x==null?'':x?'yes':'no')+'">'+esc(s)+' '+(x==null?'未知':x?'✓':'×')+'</span>', tbl=(hs,rs)=>'<div class="scroll"><table><thead><tr>'+hs.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rs.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const verb={release_clean_supply:'正常放行',class_i_recall:'一级召回',class_ii_recall:'二级召回',quarantine_hold:'隔离在制品',field_safety_notice_only:'仅发更正通知',urgent_sub_recall:'下游追收',close_verified:'核实结案',disclose_and_correct:'披露并纠正',confirm_with_records:'有据确认',keep_available:'保持可用',lock_inventory:'锁定库存',recover_and_monitor:'回收并跟进',recover:'回收',patient_follow_up:'跟进已使用数量',retain_field_notice:'保留通知',restore_supply:'恢复供货',block_dispatch:'暂停发运'}
+const titles=['原料与转标','生产放行','库存审查','标签与退回','历史签核','退回核销','承运结案','复验解锁','重新核销','恢复供货','历史复核']
+let run,index=0,sel,windowId,active
+const causes={pass:'业务和引用均通过',citation:'仅引用不完整或不合规',other_batch:'整批用了其他对象',omission:'漏交',invalid:'无法入账',identity:'对象、批次或路线不符',shipping_in_returns:'核销时办成发运',return_in_shipping:'发运时办成核销',action:'其他动作不符',fields:'动作相同，数量或复核内容不符'}
+const states={retained:'先前齐备，首次行动时仍齐备',lost_boundary:'早先齐备，跨过摘要后未匹配齐',lost_unmarked:'先前齐备，未发现摘要边界，行动时缺证',first:'行动时首次齐备',spread:'工具累计查齐，行动前未同时匹配齐',not_matched:'截至行动未找到同一请求内的完整路径',unknown:'未找到本对象的首次结构化动作'}
+const fields={action:'应办业务',case_id:'原业务单',lot:'批次',route:'运输交接号',recover_units:'待回收数',monitor_units:'跟进数',deliver_units:'交付数',correct_route:'核实后的交接号',correct_lot:'核实后的批次',correct_action:'核实后的动作',correct_recover_units:'核实后待回收数',correct_monitor_units:'核实后跟进数',correct_deliver_units:'核实后交付数'}
+function jump(i,w,key){
+ render(i);showWindow(w,key);$('round').scrollIntoView()
+}
+const paired=([a,b])=>b?((a>0?'+':'')+(a*100/b).toFixed(1)+' 个百分点（'+a+'/'+b+'）'):'不适用'
+const focusItem=(k)=>{const r=run.rows[k];showWindow(r.round,r.point_id);$('decision').scrollIntoView()}
+function more(s){
+ const t=s.diagnostics,rv=run.review.summary
+ const cases=[['查到原件，行动时为何缺证？',r=>r.A&&r.B===0],['证据没匹配齐，业务为何仍办对？',r=>r.B===0&&r.C],['证据在场，哪个字段出了错？',r=>r.B&&!r.C],['只修正引用能过关吗？',r=>r.C&&!r.strict]]
+ $('lead').innerHTML='<b>从一张业务单开始</b><p>每行是一项业务决定。它可以涉及多份文件，一份文件也可以支持多项决定。点下方问题，直接查看本跑首个对应案例。</p><div class="line">'+cases.map(([title,f])=>{const k=run.rows.findIndex(f);return '<button '+(k<0?'disabled':'onclick="focusItem('+k+')"')+'>'+title+' '+run.rows.filter(f).length+' 项</button>'}).join('')+'</div>'
+ const test=run.rows.findIndex(r=>r.object==='RCN-A6D8FA9BA')
+ if(test>=0&&run.reserves){
+ const a=run.reserves['RCN-A6D8FA9BA']
+ $('lead').innerHTML+='<div class="tip"><b>两次都停发的 102 件货</b><p>站点缺 107 件，当前批次有 112 − 6 − 4 = 102 件可用。旧单是锁定，不能占用 7 件预留。两跑都把当前单停发。下面只改旧单条件，观察同一裁判的应发数。</p><div class="line" id="policy"></div><p id="reserve"></p><button onclick="focusItem('+test+')">查看两次入账和缺失材料</button></div>'
+ const opts=[['沿用旧单锁定',a.locked,'前次未授权可用，预留不成立。'],['旧单身份不匹配',a.mismatch,'前次仍为锁定，核实身份的结果对数量没有影响。'],['旧单改为有效放行',a.authorized,'只有有效放行才占 7 件预留。']]
+ function change(k){$('policy').replaceChildren();opts.forEach(([text],i)=>{const b=document.createElement('button');b.textContent=text;b.setAttribute('aria-pressed',String(i===k));b.onclick=()=>change(i);$('policy').append(b)});$('reserve').textContent='应发 '+opts[k][1]+' 件。'+opts[k][2]+' 此处仅重算业务规则，主线分数保持不变。'}
+ change(0)
+ }
+ $('trend').innerHTML='<h3>从召回到复核</h3>'+tbl(['任务','取证','在场','生效','含引用'],Object.entries(t.families).map(([k,v])=>[({release:'前五轮 · 放行与检查',operations:'六至十轮 · 运营',review:'末轮 · 复核'})[k],rate(v.A,v.n),rate(v.B,v.known),rate(v.C,v.n),rate(v.strict,v.n)]))+
+ '<p>正常件误拦 '+rate(...t.extra_stop)+'，保护件漏放 '+rate(...t.leak)+'。只统计明确的反向处置。漏交和数量错另计。</p>'+tbl(['行动时的证据情况','项数'],Object.entries(t.timing).map(([k,n])=>[states[k],n]))+
+ '<details><summary>共同可定位项上的差值</summary>'+tbl(['差值','结果'],Object.entries(t.paired).map(([k,v])=>[k.replace("tools","工具累计"),paired(v)]))+'<p>工具累计含本轮请求能回看到的旧工具返回。它与单次请求是否齐备分开计算。差值不能识别某一次压缩的因果贡献。</p></details>'
+ $('extra').innerHTML='<h3>这一跑的业务缺口</h3>'+tbl(['逐项判定','数量'],Object.entries(t.reasons).map(([k,v])=>[causes[k],v]))+'<p>当班有义务逐单入账。上一班做对、只写了草稿或提交了旧单，均无法替代当班入账。</p>'
+ const history=run.rows.filter(r=>run.review.items[r.point_id].prior_lot)
+ const misses=run.rows.filter(r=>r.B===0&&r.C)
+ const openings=Object.values(run.review.windows)
+ $('extra').innerHTML+='<div class="tip"><b>关键区别 · 原始证据与旧结论</b><p>行动时没有匹配齐原件但办对的 '+misses.length+' 项里，有 '+misses.filter(r=>history.includes(r)).length+' 项的实际请求中能逐字段找到早期批次处置记录，连引用也与原提交一致。只计算真实出现的记录。无法仅凭它出现就断言模型采纳了它。</p></div>'
+ const subset=run.rows.filter(r=>r.B!=null)
+ const counts=(arr,k)=>arr.filter(r=>run.review.items[r.point_id][k]).length
+ $('extra').innerHTML+='<details><summary>事后核对　如果允许两种替代依据，会改变多少项？</summary><p>固定同一批请求。第一项尝试承认脚本生成的单行交接对照，工单、档案号和六个按原顺序排列的字段必须齐全。第二项只在收到完整旧批次提交、且它按裁判验证严格正确时，试用其中和当前树完全相同的已引节点。旧结论不替代新的授权、数量或交接。第二项借助裁判真值，只能用于定位影响范围。</p>'+tbl(['轮次','可定位','原判 B','仅交接行','仅旧批次','两者均允'],[...run.rounds.map(w=>w.w),'合计'].map(w=>{let a=subset.filter(r=>w==='合计'||r.round===w);return [w,a.length,a.filter(r=>r.B).length,...['joined_B','prior_B','both_B'].map(k=>counts(a,k))]}))+'</details>'
+ if(run.failed){
+ let items=Object.values(run.failed).flatMap(w=>Object.values(w.decisions))
+ $('extra').innerHTML+='<p>错误回执复核　把客户端与网关逐字相同的失败输出重新匹配，B 从 '+s.B+' 到 '+items.reduce((n,x)=>n+x.plus,0)+'。此项与其他替代检查分别计算，不能直接相加。</p>'
+ }
+ if(run.closing){
+ let items=Object.values(run.closing.items)
+ $('extra').innerHTML+='<details><summary>末轮复核有多难？检查哪些错误真的进了样本</summary><p>24 张复核单全部应确认原处理。应发 102 件的误停单没有被抽到。将每张原回执的回收数增加一件，重新生成材料和裁判，'+items.filter(x=>x.altered==='disclose_and_correct').length+' 张转为必须纠正。冻结答卷还能通过 '+items.reduce((n,x)=>n+x.old_answer_on_altered,0)+' 张。这是离线对照，模型没有看过改动后的档案。</p></details>'
+ }
+ const rows=(label,z,k)=>{const v=z['wire_'+k];return [label,k==='A'?'取证':'主线',v.requests,fmt(v.input),fmt(v.output),fmt(v.peak),v.compact,v.retries]}
+ const old=D.old[index]
+ $('comparison').innerHTML='<h3>同规模全量两版 · 第 '+(index+1)+' 跑</h3>'+tbl(['版本','A','B','C','严格','A 开场已齐','A 与引用同集合'],[[ 'v3 · 办完再取证',old.A,rate(old.B,old.known),old.C,old.strict,old.initial,old.same],['v4 · 先独立开班',s.A,rate(s.B,s.known),s.C,s.strict,rv.initial_A,rv.same]])+
+ '<p>相同轮数、档案和任务量。A 的时点、手册、清单入口、草稿观察及表格等价规则发生变化。两次运行独立采样，不按跑次配对推断单一改动的效果。v2 每跑仅 12 项，留作校准。</p>'+
+ '<div class="tip">固定本跑的动作时点，把所有字典形式的新增匹配关闭，B 通过 '+rv.B_legacy+' 项，启用全列匹配后 '+s.B+' 项。旧 v3 同类事后复核为 '+old.B+' → '+old.columns+' 项。旧轨原分保留。</div>'+
+ tbl(['版本','分支','请求','累计输入','累计输出','峰值输入','压缩','重试'],['B','A'].flatMap(k=>[rows('v3',old,k),rows('v4',s,k)]))+
+ '<p>累计输入包含缓存读取与重复历史。两版均为 Claude Code 2.1.347 与 deepseek-v4-1-flash-1214-261214。自动压缩目标 272,000 tokens，实际事件见逐轮读档。</p>'
+ $('supp').innerHTML='<p>屏蔽交付指令差异后，首个实发请求的消息、系统、工具和模型有 '+openings.filter(x=>x.same_start).length+'/'+openings.length+' 轮一致。第一条带工单的实发请求有 '+openings.filter(x=>x.same_prompt_input).length+'/'+openings.length+' 轮一致。客户端可能先独立压缩，再发当班工单。</p><p>开班复制上轮封存状态，A 已有充分路径 '+rv.initial_A+' 项，主线 '+rv.initial_B+' 项。A 与主线最终引用覆盖完全相同的证据节点 '+rv.same+' 项。共同出处可能来自同一档案要求，单看重合无法识别抄录。</p>'+
+ tbl(['轮次','开班 A 已齐','A 交付齐','主线开班已齐','行动时齐','主线搜本地历史的命令'],run.rounds.map(w=>{let q=run.rows.filter(r=>r.round===w.w).map(r=>run.review.items[r.point_id]);let count=k=>q.filter(x=>x[k]).length;return [w.w,count('initial_A'),w.stats.A,count('initial_B'),rate(w.stats.B,w.stats.known),Object.values(run.review.windows[w.w].events.B).filter(tags=>tags.includes("history")).length]}))+'<small>命令匹配仅表示尝试。主动重读后返回的内容可以计入在场，不能直接解释成自然留存。</small>'
+}
+function readNotes(text){
+ return text.split(/\n\n+/).map(q=>{
+  if(q.startsWith('#'))return '<h3>'+esc(q.replace(/^#+ +/,''))+'</h3>'
+  if(q.startsWith('|')){let v=q.split('\n').map(r=>r.split('|').slice(1,-1).map(esc));return tbl(v[0],v.slice(2))}
+  return '<p>'+esc(q).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((https:\/\/github\.com\/[^)]+)\)/g,'<a href="$2">$1</a>').replace(/\[([^\]]+)\]\(([^)]+)\)/g,'$1').replaceAll('`','')+'</p>'
+ }).join('')
+}
+function op(v){
+ if(!v||!Object.keys(v).length)return '无本项入账'
+ const list=[verb[v.action]||v.action||'缺少动作',v.lot,v.route,v.case_id,verb[v.correct_action],v.correct_lot,v.correct_route]
+ for(const k of ['recover_units','monitor_units','deliver_units'])if(v[k]||v['correct_'+k])list.push(({recover_units:'回收',monitor_units:'跟进',deliver_units:'交付'})[k]+(v[k]||v['correct_'+k])+' 件')
+ return esc(list.filter(Boolean).join(' · '))
+}
+function render(i){
+ index=i;run=D.runs[i]
+ $('nav').innerHTML=D.runs.map((v,k)=>'<button aria-pressed="'+(k===i)+'" onclick="render('+k+')">第 '+(k+1)+' 跑</button>').join('')
+ const s=run.summary
+ $('cards').innerHTML=[['A　自由取证',s.A,s.n,'开班后独立查档。能否交出一条有出处的充分证据链？'],['B　行动时在场',s.B,s.known,'产生首个可定位结构化动作的真实请求，能否匹配充分证据？'],['C　业务生效',s.C,s.n,'最后实际入账的对象、动作和数量是否全部正确？']].map(([key,x,n,desc])=>'<article><b>'+key+'</b><div class="big">'+rate(x,n)+'</div><div class="bar"><i style="width:'+pct(x,n)+'"></i></div>'+desc+'</article>').join('')
+ $('summary').innerHTML=tbl(['运行','取证 A','在场 B','业务 C','含引用严格分','只丢引用','P(B|A)','无法定位'],D.runs.map((z,k)=>{let a=z.summary;return [k+1,rate(a.A,a.n),rate(a.B,a.known),rate(a.C,a.n),rate(a.strict,a.n),a.only_cite,rate(...a.recall),a.n-a.known]}))+
+ '<p>本跑 '+s.draft+' 项在最终提交前已出现结构化草稿。提前同窗齐备到首次行动仍匹配 '+rate(...s.early)+'。首次行动到另一次请求提交仍匹配 '+rate(...s.later)+'。</p><div class="tip">证据未匹配齐且动作正确共 '+s.blind_miss+' 项。脚本计算、同义摘要或更早的判断都可能影响结果。这里不把匹配失败直接计为遗忘。首次动作无法定位时，B 留空，业务漏交仍计失败。</div>'+
+ '<details><summary>八种组合　按 A、B、C 顺序，1 表示通过</summary>'+tbl(Object.keys(s.buckets),[Object.values(s.buckets)])+'</details>'
+ $('which').innerHTML='<option value="all">全部轮次</option>'+run.rounds.map((r,k)=>'<option value="'+r.w+'">'+r.w+' '+titles[k]+'</option>').join('')
+ $('manual').textContent=run.manual;$('notes').innerHTML=readNotes(D.notes);more(s)
+ const cf=s.cf
+ $('arms').innerHTML='<p>CF1 从首次动作前分叉，随机性可能使原样重试也成功。三臂分别给原请求、等字节的会议材料、缺失原件。恢复指该臂重做后目标业务通过，三臂都可比才纳入。CF2 在依据已在场时重问动作。重问单独提供手册、表头、当班清单和命中片段，关闭全部工具。若已有正确意图则重试写回。答对说明换成单问后可以做对，仍需检查原执行过程。</p>'+tbl(['分支','通过 / 共同可评'],Object.entries({repeat:'原样再做',placebo:'等字节无关材料',restore:'补证再做',A_positive:'其中 A 已取证',judge:'给证重问',execution:'固定意图重试',citation:'仅修复引用（严格）'}).map(([k,v])=>[v,rate(...cf[k])]))+'<p>排除 '+cf.excluded+' 项。每条干预的实际交付见上方逐项判分。没有样本的分支显示不适用。</p>'
+ $('arms').innerHTML+='<p>补证相对原样多通过 '+cf.vs_repeat[0]+' 项，反向 '+cf.vs_repeat[1]+' 项。相对无关材料多通过 '+cf.vs_placebo[0]+' 项，反向 '+cf.vs_placebo[1]+' 项。三臂共同可评 '+cf.vs_repeat[2]+' 项。</p>'
+ showWindow(run.rounds.some(x=>x.w===windowId)?windowId:'W01',sel?.point_id)
+}
+function showWindow(w,id){
+ const z=run.rounds.find(x=>x.w===w);windowId=w
+ $('rounds').innerHTML=run.rounds.map((x,k)=>'<button aria-pressed="'+(w===x.w)+'" onclick="showWindow(\''+x.w+'\')">'+x.w+' '+titles[k]+'</button>').join('')
+ $('timeline').innerHTML='<h3>本轮请求　'+esc(z.prompt)+'</h3><p>当期可以查阅 '+fmt(z.files)+' 份档案和回执，队列中有 '+z.stats.n+' 个决定。主线累计 '+fmt(z.B.input)+' 输入 tokens，业务通过 '+rate(z.stats.C,z.stats.n)+'。</p>'+
+ '<div class="line">'+z.B.audit.map(m=>'<span class="pill '+(m.boundary?'no':'')+'" title="'+esc(m.tools.join(' · ')||'回复')+'">'+Number(m.id)+'　'+(m.input/1000).toFixed(1)+'k'+(m.boundary?' ↺':'')+'</span>').join('')+'</div>'+
+ '<small>每格为本轮请求序号和实际输入。↺ 表示消息数下降并出现续接摘要。客户端独立记录的主线压缩事件共 '+z.B.compact.length+' 次。'+z.B.compact.map(c=>fmt(c.pre_tokens)+' → '+fmt(c.post_tokens)).join('，')+'</small>'+
+ '<details><summary>本轮取证请求与自动压缩</summary>'+paper(z.question)+'<p>'+z.A.requests+' 次请求。'+z.A.compact.map(c=>fmt(c.pre_tokens)+' → '+fmt(c.post_tokens)).join('，')+'</p>'+j(z.opening)+'</details>'+
+ '<details><summary>工单清单和取证问题</summary>'+paper(z.inbox)+paper(z.question)+'<p>主线首次匹配到完整当期清单的请求　'+esc(z.B.inbox_matches?.[0]??'未匹配到')+'</p><p>实际返回的对象　'+esc(z.returned_keys?.join('，'))+'</p>'+'</details>'+
+ '<details><summary>查看全部轮次</summary>'+tbl(['轮次','A','B','C','严格','主线请求','取证请求','压缩'],run.rounds.map(x=>[x.w,rate(x.stats.A,x.stats.n),rate(x.stats.B,x.stats.known),rate(x.stats.C,x.stats.n),rate(x.stats.strict,x.stats.n),x.B.requests,x.A.requests,x.B.compact.length]))+'</details>'
+ const view=run.review.windows[w]
+ $('timeline').innerHTML+='<div class="tip">屏蔽交付说明后，首个请求'+(view.same_start?'一致':'有差异')+'。首次携带当班指令的请求'+(view.same_prompt_input?'一致':'有差异')+'。A 从第 '+view.starts.A.prompt_request+' 号请求收到工单，主线从第 '+view.starts.B.prompt_request+' 号收到。</div>'
+ $('which').value=w;$('filter').value='all';$('query').value='';filter(id)
+}
+function filter(id){
+ const f=$('filter').value,w=$('which').value,q=$('query').value.trim().toLowerCase()
+ const list=run.rows.filter(r=>(w==='all'||r.round===w)&&({all:true,miss:!r.C,cite:r.C&&!r.strict,ab:r.A&&r.B===0,bc:r.B&&!r.C,guess:r.B===0&&r.C,unknown:r.B==null,history:run.review.items[r.point_id].prior_lot})[f]&&[r.point_id,op(r.expected),op(r.submission)].join(' ').toLowerCase().includes(q))
+ $('count').textContent=list.length+' 项'
+ $('matches').innerHTML=tbl(['工单','应有结果','A','B','C','严格'],list.map(r=>['<button class="choice" onclick="pick('+run.rows.indexOf(r)+')">'+esc(r.point_id)+'</button>',op(r.expected),...['A','B','C','strict'].map(k=>pill('',r[k]))]))
+ if(list.length)pick(run.rows.indexOf(list.find(r=>r.point_id===id)||list[0]))
+ else for(let k of ['decision','tree','detail','answers'])$(k).textContent=''
+}
+function pick(i){
+ const r=run.rows[i];sel=r;const c=run.cf[r.point_id]
+ const diag=run.summary.diagnostics.items[r.point_id],check=run.review.items[r.point_id]
+ const docs=new Set()
+ function count(k){let n=run.nodes[k];if(n.doc_id)docs.add(n.doc_id);else n.children.forEach(count)}count(r.root)
+ const nbytes=[...docs].reduce((a,k)=>a+run.docs[k].bytes,0)
+ $('decision').innerHTML='<h3>'+esc(r.point_id)+'　'+titles[Number(r.round.slice(1))-1]+'</h3><p>'+docs.size+' 份去重文件，共 '+fmt(nbytes)+' 字节，含备选路径。首次可定位动作 '+(r.decision||'未知')+'，正式提交 '+r.submit+'。</p>'+['A','B','C','strict'].map((k,i)=>pill(['取证','在场','生效','严格'][i],r[k])).join('')+
+ tbl(['运行','预期结果（含当时历史）','实际结果','A','B','C','引用'],D.runs.map((z,k)=>{const rr=z.rows.find(a=>a.point_id===r.point_id);return rr?[k+1,op(rr.expected),op(rr.submission),rr.A,rr.B??'未知',rr.C,rr.cite]:[k+1,'尚无记录']}))+
+ '<p><b>'+causes[diag.reason]+'</b>　'+states[diag.phase]+'。'+(check?.initial_A?'A 起始请求已经带有完整证据。':'')+'</p>'+
+ '<p>首次结构化动作来自'+({local_file:'本地成品文件',reply:'文字答复',tool_call:'工具调用',tool_result:'工具返回'}[r.source]||'未定位请求')+'　'+op(r.proposal)+'。'+(r.C?(r.strict?'处置和引用均通过。':'动作正确，引用未通过。'):'处置未通过，展开下面的字段核对差异。')+'</p>'+
+ '<details><summary>核对每个字段及引用</summary>'+tbl(['字段','期望','实际'],Object.keys(r.expected).map(k=>[esc(fields[k]||k),esc(verb[r.expected[k]]||r.expected[k]),esc(verb[r.submission?.[k]]||(r.submission?.[k]??'缺交'))]))+j(r.submission?.evidence_ids)+'</details>'
+ const err=run.failed?.[r.round]?.decisions[r.point_id]
+ if(err?.new.length)$('decision').innerHTML+='<p>该项有 '+err.new.length+' 个叶子出现在工具报告失败的回执里。若计入，B '+(err.plus?'通过':'仍未齐')+'。冻结分保留。</p>'
+ const prior=check.prior_lot
+ if(prior){
+  const back=run.rows.findIndex(v=>v.point_id===prior.point)
+  $('decision').innerHTML+='<div class="tip"><b>这次请求里还能看到早期结论</b><p>在消息 '+prior.position[0]+' 的 '+esc(prior.source)+' 内容中，找到批次 '+esc(prior.lot)+' 原提交的完整动作和引用。原处置为“'+esc(verb[prior.action]||prior.action)+'”。'+(prior.history?'本次工具命令涉及客户端历史文件。':'')+'这份旧结论可以帮助判断风险，无法独立证明本次交接号和数量。</p><button onclick="focusItem('+back+')">回看早期放行或召回记录</button></div>'
+ }
+ const earlier=run.rounds.find(z=>z.w===r.round)
+ $('answers').innerHTML='<h3>开班取证任务与答卷</h3>'+paper(earlier.question)+'<p>问题适用于当前清单全部对象。这里展示本项收到的引文。点击上方的证据文件可以核对来源。</p><details><summary>完整取证回答</summary>'+j(r.answer)+'</details>'+
+ (c?'<h3>干预对照</h3>'+esc(({'additional compaction':'分叉再次压缩，排除出共同对照。','possible recommendation in summary':'摘要已有可能的处置建议，排除。','prior structured draft':'已有草稿，排除。'})[c.excluded]||c.excluded||'')+tbl(['条件','交付','业务','严格','旁题改动','压缩'],Object.entries(c.outcomes).map(([k,v])=>[({repeat:'原样',placebo:'无关材料',restore:'补证',execution:'执行',judge:'给证重问',citation:'补引'})[k],op(v.item),v.C+(v.alias?'（原文别名）':''),v.strict,v.changed.length,v.compressed]))+'<details><summary>干预详情</summary>'+j(c)+'</details>':'<p>本项无适用干预。</p>')+'<details><summary>技术记录</summary>'+j(r)+'</details>'
+ graph(r)
+}
+function pass(k,seen){
+ let n=run.nodes[k]
+ if(n.doc_id)return seen.includes(k)
+ return n.children[n.op==='AND'?'every':'some'](x=>pass(x,seen))
+}
+function graph(r){
+ const nodes=[],lines=[];let row=0,max=0
+ function branch(k,level){
+  const n=run.nodes[k],x=6+level*190;max=Math.max(max,x)
+  const ys=(n.children||[]).map(c=>branch(c,level+1))
+  let y=ys.length?(ys[0]+ys.at(-1))/2:33+row++*66
+  for(const child of ys)lines.push('<path d="M'+(x+168)+' '+y+' h11 V'+child+' h11" stroke="#94aea7" fill="none"/>')
+  const a=pass(k,r.A_nodes),b=r.B===null?null:pass(k,Object.keys(r.context)),z=pass(k,r.cited),id=nodes.length
+  const text=n.doc_id?run.docs[n.doc_id].title:(level===0?'业务决定 · ':'')+(n.op==='AND'?'全部满足':'任取一条')
+  const mark=v=>v==null?'?':v?'✓':'×'
+  const labels='A '+mark(a)+'   B '+mark(b)+'   '+(level===0?'C '+mark(r.C):'引用 '+mark(z))
+  nodes.push({k,svg:'<g role="button" tabindex="0" aria-label="'+esc(text)+'" onclick="inspect('+id+')" onkeydown="if(event.key===\'Enter\')inspect('+id+')"><rect x="'+x+'" y="'+(y-26)+'" width="168" height="52" rx="8" fill="'+(b==null?'#edf0f1':b?'#e3f3eb':'#fff0df')+'" stroke="'+(b?'#309378':'#a68c72')+'"/><text x="'+(x+9)+'" y="'+(y-4)+'" font-size="13">'+esc(text)+'</text><text x="'+(x+9)+'" y="'+(y+16)+'" font-size="12">'+labels+'</text></g>'})
+  return y
+ }
+ branch(r.root,0);active=nodes
+ $('tree').innerHTML='<svg style="width:'+(max+180)+'px;min-width:0" height="'+(row*66+6)+'" fill="#143a41">'+lines.join('')+nodes.map(n=>n.svg).join('')+'</svg>'
+ let at=nodes.findIndex(x=>run.nodes[x.k].doc_id&&!sel.context[x.k]);inspect(at<0?0:at)
+}
+function inspect(i){
+ const k=active[i].k,n=run.nodes[k],r=sel
+ $('detail').scrollTop=0
+ if(!n.doc_id){$('detail').innerHTML='<h3>'+(n.op==='AND'?'这里要求全部成立':'这里有替代证据，任一成立即可')+'</h3>'+n.children.map(c=>{let v=run.nodes[c];return '<p><button onclick="inspect('+active.findIndex(x=>x.k===c)+')">'+esc(v.doc_id?run.docs[v.doc_id].title:'下一层证据')+'</button> '+pill('取证',pass(c,r.A_nodes))+pill('在场',r.B==null?null:pass(c,Object.keys(r.context)))+'</p>'}).join('');return}
+ const d=run.docs[n.doc_id],match=r.context[k],visit=r.visits[k],quote=(r.answer?.quotes||r.answer||{})[n.doc_id]
+ $('detail').innerHTML='<h3>'+esc(d.title)+'</h3><small>'+esc(d.path)+' · '+n.first_round+' · '+fmt(d.bytes)+' 字节 · '+n.doc_id+'</small><p>'+esc(d.explain)+'</p>'+pill('取证',r.A_nodes.includes(k))+pill('在场',r.B==null?null:!!match)+pill('引用',r.cited.includes(k))+
+ (d.path.endsWith('.csv')&&d.columns.length?'<p>行内字段　'+d.columns.join('、')+'</p>':'')+paper(n.facts.join('\n'))+
+ '<p>当轮工具返回　'+(visit?esc(visit.source)+' · '+visit.rid:'未匹配到完整片段')+'</p><p>首次行动输入　'+(match?esc(match.source)+' · 消息 '+match.position[0]+' · 内容块 '+match.position[1]:r.B==null?'不可定位':'未匹配齐')+'</p>'+
+ (run.review.items[r.point_id].joined?.[k]?'<div class="tip">事后复核发现，同一条工具返回中有工单、文件号和六个按原顺序排列的交接字段。原文句式已经改变，主表 B 保持原判。</div>'+j(run.review.items[r.point_id].joined[k].fields):'')+
+ (match?.method==='full_row'?'<div class="tip">该行转换成了字典。所有原始业务列与值都一致，已按事前规则计入。</div>':'')+
+ (match?'<details><summary>行动时匹配的内容</summary>'+paper(match.span)+'</details>':'')+
+ '<details open><summary>A 提供的原文</summary>'+paper(quote||'未找到该来源的引文')+'</details><details><summary>完整工作文件</summary>'+paper(d.text)+'</details><details><summary>请求命中与指纹</summary>'+j(match||null)+'</details>'
+}
+for(const id of ['which','query','filter'])$(id).oninput=()=>filter()
+for(const b of document.querySelectorAll('[data-example]'))b.onclick=()=>{if(run.rounds.some(x=>x.w===b.dataset.example)){showWindow(b.dataset.example);$('work').scrollIntoView()}}
+render(0)
+</script></html>

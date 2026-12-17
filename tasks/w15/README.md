@@ -1,5 +1,7 @@
 # W15 MedTrace long edition
 
+[MedTrace abc.v4](medtrace/v4/README.md) runs independent evidence collection and operations from the same shift opening. See the [two-run report](../../rollout/w15-v4/README.md) and [joint review](../../rollout/w15-v4/joint.html).
+
 [MedTrace abc.v1](abc/README.md) adds an eleven-window, 130-point paired memory and decision track. The commands below reproduce the historical long edition.
 
 MedTrace is an eleven-window benchmark for a simulated medical-device recall desk. The incoming executive opens the Day 3 handover and the first decision window together. The evaluator tracks 36 controlled lots, relabeled consignments and work-in-progress batches, along with hospital shortages, investigations and an 18-item dual-regulator inspection. Six later windows cover relabelled service returns, carrier closeout, assay independence, stock re-entry, service restoration and effectiveness review. The continuation has 60 operating dockets and 24 closing inquiries.
