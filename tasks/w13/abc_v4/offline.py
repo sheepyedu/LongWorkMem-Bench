@@ -1,6 +1,8 @@
 """The gate runs without credentials. Only the endpoint smoke check is external."""
 
-import json, subprocess, sys
+import json
+import subprocess
+import sys
 from pathlib import Path
 from collections import Counter
 from wallguard.abc_client import digest

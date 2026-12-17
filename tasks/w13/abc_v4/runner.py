@@ -4,7 +4,7 @@ import copy
 import os
 import sys
 from pathlib import Path
-from abc_v3.runner import Gate, call
+from abc_v3.runner import Gate as Gate, call
 from wallguard.abc_client import Claude, Desk, clone, digest, fingerprint
 from wallguard.audit import require
 from wallguard.boundary import MODEL, ENV

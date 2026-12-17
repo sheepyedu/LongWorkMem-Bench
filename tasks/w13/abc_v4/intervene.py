@@ -1,6 +1,9 @@
 """Conditional interventions. The original transcript is read only."""
 
-import json, os, sys, copy
+import json
+import os
+import sys
+import copy
 from pathlib import Path
 from wallguard.abc_client import Claude, Desk, clone, launch, fingerprint
 from wallguard.audit import wire, require, unwrap

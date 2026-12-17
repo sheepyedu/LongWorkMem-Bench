@@ -1,4 +1,7 @@
-import copy, json, unittest, tempfile
+import copy
+import json
+import unittest
+import tempfile
 from pathlib import Path
 from abc_v4.desk import (
     session,
@@ -12,12 +15,11 @@ from abc_v4.desk import (
     internal,
     convert,
 )
-from abc_v4.grade import judge, answer, eligible, row_dicts, match, field_hit
+from abc_v4.grade import judge, eligible, row_dicts, field_hit
 from abc_v4.runner import split
 from abc_v4.audit import mentions, owns, recognize
-from abc_v4.intervene import Restore, NoTools, CONTINUE, challenge
+from abc_v4.intervene import Restore, NoTools, CONTINUE
 from wallguard.abc_client import fingerprint
-from wallguard.session import encode
 from wallguard.tree import norm
 from wallguard.baselines import run_baseline
 

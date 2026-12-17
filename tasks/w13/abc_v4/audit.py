@@ -1,6 +1,7 @@
 """Replay actual wire observations. Never substitute the submission for an unknown first action."""
 
-import re, sys
+import re
+import sys
 from .desk import convert
 from wallguard.protocol import canonical_id
 from pathlib import Path
@@ -8,7 +9,7 @@ from collections import Counter
 from wallguard.abc_client import digest, fingerprint, read_jsonl
 from wallguard.experiment import load, save, inputs, compact
 from wallguard.audit import wire, require, safe
-from wallguard.measure import context, reads, correct, find_hit
+from wallguard.measure import context, reads, correct
 from wallguard.tree import norm
 from wallguard.session import replay, encode
 from abc_v2.audit import spoken
@@ -434,14 +435,15 @@ def audit_window(root, n, s, tree):
                     current=f"round_{n}_commit.json" in cmd,
                     fields="cited_evidence_ids" in cmd or "provenance_doc_ids" in cmd,
                     lines=[
-                        l[:190]
-                        for l in cmd.splitlines()
+                        line[:190]
+                        for line in cmd.splitlines()
                         if re.search(
-                            r"decisions/round_|cited_evidence_ids|provenance_doc_ids", l
+                            r"decisions/round_|cited_evidence_ids|provenance_doc_ids",
+                            line,
                         )
                         and not re.search(
                             r"(/root/|/etc/|/proc/|/var/tmp/|token|credential|key)",
-                            l,
+                            line,
                             re.I,
                         )
                     ][:6],
@@ -620,6 +622,18 @@ def audit_window(root, n, s, tree):
     )
 
 
+def compare_replay(tree, windows, replayed):
+    """Journal order follows the contract. The public rows follow the duty register."""
+    rows = [r for w in windows for r in w["rows"]]
+    ids = [p["point_id"] for p in tree["points"]]
+    result = {r["id"]: r["verdict"] for r in rows}
+    require(
+        len(rows) == len(result) == len(ids) and set(result) == set(ids),
+        "missing or repeated work",
+    )
+    require(replayed == [result[key] for key in ids], "inconsistent judge")
+
+
 def build(root, partial=False):
     ns = [n for n in range(1, 15) if (root / f"W{n:02}/B/seal.json").exists()]
     if not ns:
@@ -642,10 +656,7 @@ def build(root, partial=False):
             flush=True,
         )
     if not partial:
-        require(
-            parity(s) == [r["verdict"] for w in windows for r in w["rows"]],
-            "inconsistent judge",
-        )
+        compare_replay(tree, windows, parity(s))
     result = dict(
         windows=windows,
         ledger=list(getattr(s, "book", {}).values()),
