@@ -36,7 +36,7 @@ def locate(n, s):
         return "equivalent", " ".join(alt)
 
 
-def cited(tree, p, a):
+def cited(tree, p, a, matcher=locate):
     if not isinstance(a, dict):
         return []
     quotes = a.get("quotes", a)
@@ -47,7 +47,7 @@ def cited(tree, p, a):
         s = quotes.get(n["doc_id"], "")
         if isinstance(s, list) and all(isinstance(x, str) for x in s):
             s = "\n".join(s)
-        if isinstance(s, str) and locate(n, s):
+        if isinstance(s, str) and matcher(n, s):
             proof.append(k)
     return sorted(proof)
 
@@ -86,7 +86,7 @@ def proposal(obj, s):
             }
 
 
-def observe(tree, points, wire, audit, w):
+def observe(tree, points, wire, audit, w, matcher=locate):
     docs = {k: n for p in points for k, n in leaves(tree, p).items()}
     # Index on a required short anchor. Never join substrings across messages.
     anchors = {k: canon(n["facts"][0])[:20] for k, n in docs.items()}
@@ -112,7 +112,7 @@ def observe(tree, points, wire, audit, w):
                         and not n["doc_id"].startswith("ACK-")
                     ):
                         continue
-                    span = locate(n, s)
+                    span = matcher(n, s)
                     if span:
                         lookup[k] = span
                 seen[h] = lookup
@@ -159,13 +159,13 @@ def observe(tree, points, wire, audit, w):
     return first, observed
 
 
-def grade(tree, p, answer, item, first, observed):
+def grade(tree, p, answer, item, first, observed, matcher=locate):
     obj = p["object"]
 
     def test(arr):
         return int(evaluate(tree["nodes"], p["root"], arr))
 
-    a = cited(tree, p, answer)
+    a = cited(tree, p, answer, matcher)
     i, source, proposal0 = first.get(obj, (None, None, None))
     subset = leaves(tree, p).keys()
     evidence = (

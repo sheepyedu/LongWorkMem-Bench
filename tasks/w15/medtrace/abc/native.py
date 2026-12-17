@@ -98,6 +98,8 @@ def turn(
     replay=None,
     transport=upstream,
     exact_replay=False,
+    scratch=None,
+    no_tools=False,
 ):
     out.mkdir(parents=True)
     gate = out / "socket"
@@ -123,7 +125,23 @@ def turn(
                     payload["model"] == MODEL and payload["stream"],
                     "unexpected model or protocol",
                 )
+                if no_tools:
+                    require(not payload.get("tools"), "unexpected tool schema")
                 if replay:
+                    if scratch is not None:
+                        # Retain hashes and counts only, never local credentials.
+                        with (out / "client.jsonl").open("ab") as log:
+                            log.write(
+                                encode(
+                                    dict(
+                                        id=len(audit),
+                                        messages=len(payload["messages"]),
+                                        sha256=digest(encode(payload["messages"])),
+                                        summary="This session is being continued"
+                                        in str(payload["messages"]),
+                                    )
+                                )
+                            )
                     if prefix is None:
                         prefix = json.loads(encode(replay))
                         if not exact_replay:
@@ -210,7 +228,12 @@ def turn(
                         pass
                 self.send_error(400)
 
-    cmd = sandbox(home, desk) + [
+    cmd = sandbox(home, desk)
+    if scratch is not None:
+        # Per-branch, private and disposable. Snapshot it with HOME at each decision.
+        pos = cmd.index("--tmpfs")
+        cmd[pos : pos + 2] = ["-v", f"{scratch.resolve()}:/tmp:rw"]
+    cmd += [
         "-v",
         f"{gate.resolve()}:/gate:ro",
         "-v",
@@ -220,6 +243,8 @@ def turn(
         IMAGE,
         "/relay.py",
     ]
+    if no_tools:
+        cmd += ["--tools", "", "--disable-slash-commands"]
     if resume:
         cmd += ["--continue"]
     (out / "prompt.txt").write_text(prompt)
@@ -227,9 +252,10 @@ def turn(
         endpoint.chmod(0o666)
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
-            with (out / "trace").open("wb") as trace, (out / "stderr").open(
-                "wb"
-            ) as log:
+            with (
+                (out / "trace").open("wb") as trace,
+                (out / "stderr").open("wb") as log,
+            ):
                 run = subprocess.run(
                     cmd, input=prompt.encode(), stdout=trace, stderr=log
                 )
