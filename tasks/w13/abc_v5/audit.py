@@ -9,7 +9,11 @@ from collections import Counter
 from wallguard.abc_client import digest, fingerprint, read_jsonl
 from wallguard.experiment import load, save, inputs, compact
 from wallguard.audit import wire, require, safe
-from wallguard.measure import context, reads, correct
+from wallguard.measure import (
+    context as original_context,
+    reads as original_reads,
+    correct,
+)
 from wallguard.tree import norm
 from wallguard.session import replay, encode
 from abc_v2.audit import spoken
@@ -19,6 +23,58 @@ from .offline import parity
 from .grade import judge, answer, eligible, match
 from .scripts import literal_calls, meaningful
 from abc_v4.grade import answer as legacy_answer
+
+
+def context(payload):
+    # Preserve the exact sent stdout even for a nonzero exit. Tool errors
+    # without an output field never supply a fact.
+    import json
+    from wallguard.measure import blocks
+
+    yield from original_context(payload)
+    for i, message in enumerate(payload["messages"]):
+        if not isinstance(message["content"], list):
+            continue
+        for j, block in enumerate(message["content"]):
+            if block.get("type") != "tool_result":
+                continue
+            for text in blocks(block.get("content")):
+                try:
+                    obj = json.loads(text)
+                except ValueError:
+                    continue
+                if (
+                    isinstance(obj, dict)
+                    and obj.get("exit_code") not in (None, 0)
+                    and isinstance(obj.get("output"), str)
+                    and obj["output"]
+                ):
+                    yield dict(
+                        position=[i, j],
+                        source="tool_result",
+                        text=obj["output"],
+                        exit_code=obj["exit_code"],
+                    )
+
+
+def reads(events, decision):
+    yield from original_reads(events, decision)
+    for i, e in enumerate(events):
+        out = e["result"]
+        if (
+            int(e["request"]) < int(decision)
+            and e["tool"] == "shell"
+            and out.get("exit_code") not in (None, 0)
+            and out.get("output")
+        ):
+            yield dict(
+                position=i,
+                round=e["round"],
+                request=e["request"],
+                source="shell",
+                exit_code=out["exit_code"],
+                text=out["output"],
+            )
 
 
 def identity(p):

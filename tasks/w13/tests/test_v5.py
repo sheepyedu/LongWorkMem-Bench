@@ -123,3 +123,30 @@ class Shift(unittest.TestCase):
             v = judge(p, s)
             self.assertEqual((v["C"], v["strict"]), (1, 0))
         self.assertEqual(json.loads(encode(s.snapshot()))["reading_room"], s.custody)
+
+    def test_nonzero_stdout_on_wire(self):
+        from abc_v5.audit import context
+
+        node = self.t["nodes"][self.p["leaves"][0]]
+        payload = {
+            "messages": [
+                dict(
+                    role="user",
+                    content=[
+                        dict(
+                            type="tool_result",
+                            is_error=True,
+                            content=json.dumps(
+                                dict(exit_code=1, output=node["anchor"])
+                            ),
+                        )
+                    ],
+                )
+            ]
+        }
+        [hit] = context(payload)
+        self.assertEqual(hit["text"], node["anchor"])
+        self.assertEqual(hit["exit_code"], 1)
+        self.assertEqual(hit["position"], [0, 0])
+        payload["messages"][0]["content"][0]["content"] = '{"error":"no file"}'
+        self.assertFalse(list(context(payload)))
