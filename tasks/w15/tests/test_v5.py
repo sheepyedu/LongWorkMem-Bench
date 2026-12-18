@@ -177,3 +177,18 @@ class TestReview(unittest.TestCase):
         from medtrace.v5.check import controls
 
         self.assertEqual(controls()["scans"], 720)
+
+    def test_cut_must_have_repeated_native_events(self):
+        from medtrace.v5.intervene import interrupted
+
+        with TemporaryDirectory() as scratch:
+            p = Path(scratch)
+            wire = p / "wire"
+            wire.mkdir()
+            (wire / "audit.json").write_text("[]")
+            (wire / "client.jsonl").write_text('{"summary":true}\n')
+            (wire / "trace").write_text(
+                '{"subtype":"compact_boundary","compact_metadata":{}}\n'
+            )
+            with self.assertRaisesRegex(ValueError, "without repeated compression"):
+                interrupted(p, {}, "")

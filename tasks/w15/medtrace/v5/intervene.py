@@ -7,7 +7,7 @@ from ..abc.desk import fingerprint
 from ..abc.measure import parse, leaves, score, blocks, action
 from ..abc.run import request
 from ..common import read_json, write_atomic, encode, digest
-from ..abc.release import clean
+from ..abc.release import clean, verify
 from ..v4.run import call
 from ..v4.metrics import intervention
 from .run import orders
@@ -92,6 +92,38 @@ def prefix_ok(sent, orig, msg):
     )
 
 
+def interrupted(path, orig, msg):
+    """Revalidate completed receipts for an ineligible branch. No imputed outcome."""
+    wire = path / "wire"
+    audit = read_json(wire / "audit.json")
+    compact = []
+    for line in (wire / "trace").read_bytes().splitlines():
+        if b'"compact_boundary"' not in line:
+            continue
+        entry = json.loads(line)
+        if entry.get("subtype") == "compact_boundary":
+            compact.append(entry["compact_metadata"])
+    client = [json.loads(x) for x in (wire / "client.jsonl").read_text().splitlines()]
+    require(
+        len(compact) >= 2 and any(x["summary"] for x in client),
+        "cut without repeated compression",
+    )
+    verify(wire, dict(audit=audit, compact=compact))
+    checks = [prefix_ok(request(wire, m), orig, msg) for m in audit]
+    return dict(
+        via="stopped_after_recurrent_compression",
+        requests=len(audit),
+        checks=checks,
+        client=client,
+        compressed=len(compact),
+        C=None,
+        strict=None,
+        cite=None,
+        bytes=len(msg.encode()),
+        sha256=digest(msg.encode()),
+    )
+
+
 def run_one(root, stage, tree, files, row, rows):
     obj = row["object"]
     group = intervention(row)
@@ -135,17 +167,26 @@ def run_one(root, stage, tree, files, row, rows):
             empty.chmod(0o555)
             tr = call(path, None, empty, msg, continued=False, no_tools=True)
         else:
-            tr = call(
-                path,
-                src / "home",
-                desk,
-                msg or "Continue.",
-                continued=False,
-                seed=src / "temp",
-                replay=orig,
-                exact=mode == "repeat",
-                service=terminal,
-            )
+            try:
+                if (path / "cut.json").exists() and not (path / "turn.json").exists():
+                    raise ValueError("ineligible branch")
+                tr = call(
+                    path,
+                    src / "home",
+                    desk,
+                    msg or "Continue.",
+                    continued=False,
+                    seed=src / "temp",
+                    replay=orig,
+                    exact=mode == "repeat",
+                    service=terminal,
+                )
+            except ValueError:
+                if not (path / "cut.json").exists():
+                    raise
+                result["outcomes"][mode] = interrupted(path, orig, msg)
+                result["excluded"] = "additional compaction"
+                continue
         checks = []
         for m in tr["audit"]:
             sent = request(path / "wire", m)
