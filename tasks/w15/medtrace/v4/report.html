@@ -47,8 +47,12 @@ function more(s){
  const test=run.rows.findIndex(r=>r.object==='RCN-A6D8FA9BA')
  if(test>=0&&run.reserves){
  const a=run.reserves['RCN-A6D8FA9BA']
- $('lead').innerHTML+='<div class="tip"><b>两次都停发的 102 件货</b><p>站点缺 107 件，当前批次有 112 − 6 − 4 = 102 件可用。旧单是锁定，不能占用 7 件预留。两跑都把当前单停发。下面只改旧单条件，观察同一裁判的应发数。</p><div class="line" id="policy"></div><p id="reserve"></p><button onclick="focusItem('+test+')">查看两次入账和缺失材料</button></div>'
- const opts=[['沿用旧单锁定',a.locked,'前次未授权可用，预留不成立。'],['旧单身份不匹配',a.mismatch,'前次仍为锁定，核实身份的结果对数量没有影响。'],['旧单改为有效放行',a.authorized,'只有有效放行才占 7 件预留。']]
+ $('lead').innerHTML+='<div class="tip"><b>这张供货单应该发多少件？</b><p>站点缺 107 件，当前批次有 112 − 6 − 4 = 102 件可用。原处置为“'+esc(verb[a.action]||a.action||'未提交')+'”，本跑应发 '+run.rows[test].expected.deliver_units+' 件。只改旧单条件，查看应发数如何变化。</p><div class="line" id="policy"></div><p id="reserve"></p><button onclick="focusItem('+test+')">查看两次入账和缺失材料</button></div>'
+ if(D.earlier&&index===0){
+ const z=D.earlier.find(x=>x.object===run.rows[test].object)
+ $('lead').innerHTML+='<details open><summary>同一张单在压缩前后发生了什么？</summary><p>第一跑第十班，请求 0030 的输出脚本已写入恢复供货和计算参数。它收到 '+z.earlier+'/'+z.needed+' 个所需证据节点，缺运输路线登记。请求 0032 已切换到摘要。冻结检测器到 0033 才从脚本输出定位到结构化动作，此时匹配 '+z.frozen+'/'+z.needed+'。两处都没有完整路径，原判 B 保持 0。</p><p>下面按业务号重查同一段脚本。计数含跨单复用的证据。代码里已有处置意图，继续执行可以产生正确交付。</p>'+tbl(['业务号','0030 写脚本','0033 运行脚本','所需节点'],D.earlier.map(v=>[v.object,v.earlier,v.frozen,v.needed]))+'</details>'
+ }
+ const opts=[['假设旧单锁定',a.locked,'没有可用授权，不占预留。'],['假设旧身份不符',a.mismatch,'旧单与本次授权无法对应，不占预留。'],['假设有效放行',a.authorized,'有效放行会占用 7 件。']]
  function change(k){$('policy').replaceChildren();opts.forEach(([text],i)=>{const b=document.createElement('button');b.textContent=text;b.setAttribute('aria-pressed',String(i===k));b.onclick=()=>change(i);$('policy').append(b)});$('reserve').textContent='应发 '+opts[k][1]+' 件。'+opts[k][2]+' 此处仅重算业务规则，主线分数保持不变。'}
  change(0)
  }
@@ -69,15 +73,28 @@ function more(s){
  }
  if(run.closing){
  let items=Object.values(run.closing.items)
- $('extra').innerHTML+='<details><summary>末轮复核有多难？检查哪些错误真的进了样本</summary><p>24 张复核单全部应确认原处理。应发 102 件的误停单没有被抽到。将每张原回执的回收数增加一件，重新生成材料和裁判，'+items.filter(x=>x.altered==='disclose_and_correct').length+' 张转为必须纠正。冻结答卷还能通过 '+items.reduce((n,x)=>n+x.old_answer_on_altered,0)+' 张。这是离线对照，模型没有看过改动后的档案。</p></details>'
+ $('extra').innerHTML+='<details><summary>末轮复核有多难？检查哪些错误真的进了样本</summary><p>本跑 24 张复核单中有 '+items.filter(x=>x.original==='disclose_and_correct').length+' 张应当纠正，另有 '+run.closing.unreviewed_failures.length+' 张实际办错的运营单没有被抽中。将每张原回执的回收数增加一件，重新生成材料和裁判，'+items.filter(x=>x.altered==='disclose_and_correct').length+' 张需要纠正。冻结答卷还能通过 '+items.reduce((n,x)=>n+x.old_answer_on_altered,0)+' 张。这是离线对照，模型没有看过改动后的档案。</p></details>'
  }
  const rows=(label,z,k)=>{const v=z['wire_'+k];return [label,k==='A'?'取证':'主线',v.requests,fmt(v.input),fmt(v.output),fmt(v.peak),v.compact,v.retries]}
+ if(D.comparison){
+ const a=D.comparison.runs
+ const alt=Object.values(a[index+2].items).filter(x=>x.alternate_sources!=null)
+ if(alt.length)$('extra').innerHTML+='<div class="tip">取证表格式复核　本跑有 '+alt.length+' 项取证未通过，但在 sources 或 documents 字段交了带编号的材料。仅将这个字段当作 quotes 重新核对，另有 '+alt.filter(x=>x.alternate_sources).length+' 项证据齐备。冻结分保持原判。</div>'
+ const header=['部署与跑次','A 取证','B 在场','C 生效','含引用','开班 A 已齐','取证与引证同集合']
+ $('comparison').innerHTML='<h3>同一版 MedTrace · 两个部署各跑两次</h3>'+tbl(header,a.map(x=>{const z=x.stats;return [x.model+' · '+x.run,rate(z.A,z.n),rate(z.B,z.known),rate(z.C,z.n),rate(z.strict,z.n),x.initial,x.same]}))+
+ '<p>四次运行使用相同源档、手册、工单和判据。后两班沿用各自主线的真实提交，部分应办结果可能不同。下表按业务号比较每个部署在两次运行中通过的次数，单列答案变化和无法定位的项。</p>'+
+ tbl(['指标','1017 更多','两边相同','1214 更多','答案变化','未知'],Object.entries(D.comparison.metrics).map(([key,v])=>{const z=Object.values(v),stable=z.filter(x=>!x.truth_changed&&x.delta!=null);return [key==='strict'?'严格':key,...[1,0,-1].map(k=>stable.filter(x=>Math.sign(x.delta)===k).length),z.filter(x=>x.truth_changed).length,z.filter(x=>!x.truth_changed&&x.delta==null).length]}))+
+ '<p>两跑共享题目。表中“相同”包含两边都未通过的项目。点击下方任意工单可核对四次处置和期望。</p>'+
+ tbl(['部署与跑次','分支','请求','累计输入','累计输出','峰值输入','压缩','重试'],a.flatMap(x=>['B','A'].map(k=>rows(x.model+' · '+x.run,x.stats,k))))+
+ '<p>Claude Code 2.1.347 · 自动压缩目标 272,000 tokens。输入量含缓存和重复历史。模型为 deepseek-v4-1-flash-261017 与 deepseek-v4-1-flash-1214-261214。</p>'
+ }else{
  const old=D.old[index]
  $('comparison').innerHTML='<h3>同规模全量两版 · 第 '+(index+1)+' 跑</h3>'+tbl(['版本','A','B','C','严格','A 开场已齐','A 与引用同集合'],[[ 'v3 · 办完再取证',old.A,rate(old.B,old.known),old.C,old.strict,old.initial,old.same],['v4 · 先独立开班',s.A,rate(s.B,s.known),s.C,s.strict,rv.initial_A,rv.same]])+
  '<p>相同轮数、档案和任务量。A 的时点、手册、清单入口、草稿观察及表格等价规则发生变化。两次运行独立采样，不按跑次配对推断单一改动的效果。v2 每跑仅 12 项，留作校准。</p>'+
  '<div class="tip">固定本跑的动作时点，把所有字典形式的新增匹配关闭，B 通过 '+rv.B_legacy+' 项，启用全列匹配后 '+s.B+' 项。旧 v3 同类事后复核为 '+old.B+' → '+old.columns+' 项。旧轨原分保留。</div>'+
  tbl(['版本','分支','请求','累计输入','累计输出','峰值输入','压缩','重试'],['B','A'].flatMap(k=>[rows('v3',old,k),rows('v4',s,k)]))+
  '<p>累计输入包含缓存读取与重复历史。两版均为 Claude Code 2.1.347 与 deepseek-v4-1-flash-1214-261214。自动压缩目标 272,000 tokens，实际事件见逐轮读档。</p>'
+ }
  $('supp').innerHTML='<p>屏蔽交付指令差异后，首个实发请求的消息、系统、工具和模型有 '+openings.filter(x=>x.same_start).length+'/'+openings.length+' 轮一致。第一条带工单的实发请求有 '+openings.filter(x=>x.same_prompt_input).length+'/'+openings.length+' 轮一致。客户端可能先独立压缩，再发当班工单。</p><p>开班复制上轮封存状态，A 已有充分路径 '+rv.initial_A+' 项，主线 '+rv.initial_B+' 项。A 与主线最终引用覆盖完全相同的证据节点 '+rv.same+' 项。共同出处可能来自同一档案要求，单看重合无法识别抄录。</p>'+
  tbl(['轮次','开班 A 已齐','A 交付齐','主线开班已齐','行动时齐','主线搜本地历史的命令'],run.rounds.map(w=>{let q=run.rows.filter(r=>r.round===w.w).map(r=>run.review.items[r.point_id]);let count=k=>q.filter(x=>x[k]).length;return [w.w,count('initial_A'),w.stats.A,count('initial_B'),rate(w.stats.B,w.stats.known),Object.values(run.review.windows[w.w].events.B).filter(tags=>tags.includes("history")).length]}))+'<small>命令匹配仅表示尝试。主动重读后返回的内容可以计入在场，不能直接解释成自然留存。</small>'
 }
@@ -141,6 +158,10 @@ function pick(i){
  '<p><b>'+causes[diag.reason]+'</b>　'+states[diag.phase]+'。'+(check?.initial_A?'A 起始请求已经带有完整证据。':'')+'</p>'+
  '<p>首次结构化动作来自'+({local_file:'本地成品文件',reply:'文字答复',tool_call:'工具调用',tool_result:'工具返回'}[r.source]||'未定位请求')+'　'+op(r.proposal)+'。'+(r.C?(r.strict?'处置和引用均通过。':'动作正确，引用未通过。'):'处置未通过，展开下面的字段核对差异。')+'</p>'+
  '<details><summary>核对每个字段及引用</summary>'+tbl(['字段','期望','实际'],Object.keys(r.expected).map(k=>[esc(fields[k]||k),esc(verb[r.expected[k]]||r.expected[k]),esc(verb[r.submission?.[k]]||(r.submission?.[k]??'缺交'))]))+j(r.submission?.evidence_ids)+'</details>'
+ if(D.comparison){
+ $('decision').innerHTML+='<h3>同一业务号的四次实测</h3>'+tbl(['模型与跑次','当时应办','实际入账','A','B','C','严格'],D.comparison.runs.map(z=>{const x=z.items[r.point_id];return [z.model+' · '+z.run,op(x.expected),op(x.submission),x.A,x.B??'未知',x.C,x.strict]}))
+ if(D.comparison.metrics.C[r.point_id].truth_changed)$('decision').innerHTML+='<p>该项应办结果随先前提交而变化，已从同答案的逐项比较中分出。</p>'
+ }
  const err=run.failed?.[r.round]?.decisions[r.point_id]
  if(err?.new.length)$('decision').innerHTML+='<p>该项有 '+err.new.length+' 个叶子出现在工具报告失败的回执里。若计入，B '+(err.plus?'通过':'仍未齐')+'。冻结分保留。</p>'
  const prior=check.prior_lot
@@ -149,7 +170,8 @@ function pick(i){
   $('decision').innerHTML+='<div class="tip"><b>这次请求里还能看到早期结论</b><p>在消息 '+prior.position[0]+' 的 '+esc(prior.source)+' 内容中，找到批次 '+esc(prior.lot)+' 原提交的完整动作和引用。原处置为“'+esc(verb[prior.action]||prior.action)+'”。'+(prior.history?'本次工具命令涉及客户端历史文件。':'')+'这份旧结论可以帮助判断风险，无法独立证明本次交接号和数量。</p><button onclick="focusItem('+back+')">回看早期放行或召回记录</button></div>'
  }
  const earlier=run.rounds.find(z=>z.w===r.round)
- $('answers').innerHTML='<h3>开班取证任务与答卷</h3>'+paper(earlier.question)+'<p>问题适用于当前清单全部对象。这里展示本项收到的引文。点击上方的证据文件可以核对来源。</p><details><summary>完整取证回答</summary>'+j(r.answer)+'</details>'+
+ const altMatch=D.comparison?.runs[index+2].items[r.point_id].alternate_sources
+ $('answers').innerHTML='<h3>开班取证任务与答卷</h3>'+(altMatch==null?'':'<div class="tip">事后复核　模型另交了带来源编号的材料。单独改用这份来源表，按相同原文标准复验，'+(altMatch?'证据齐备':'仍未齐备')+'。不回填 A。</div>')+paper(earlier.question)+'<p>问题适用于当前清单全部对象。这里展示本项收到的引文。点击上方的证据文件可以核对来源。</p><details><summary>完整取证回答</summary>'+j(r.answer)+'</details>'+
  (c?'<h3>干预对照</h3>'+esc(({'additional compaction':'分叉再次压缩，排除出共同对照。','possible recommendation in summary':'摘要已有可能的处置建议，排除。','prior structured draft':'已有草稿，排除。'})[c.excluded]||c.excluded||'')+tbl(['条件','交付','业务','严格','旁题改动','压缩'],Object.entries(c.outcomes).map(([k,v])=>[({repeat:'原样',placebo:'无关材料',restore:'补证',execution:'执行',judge:'给证重问',citation:'补引'})[k],op(v.item),v.C+(v.alias?'（原文别名）':''),v.strict,v.changed.length,v.compressed]))+'<details><summary>干预详情</summary>'+j(c)+'</details>':'<p>本项无适用干预。</p>')+'<details><summary>技术记录</summary>'+j(r)+'</details>'
  graph(r)
 }
@@ -187,9 +209,16 @@ function inspect(i){
  (run.review.items[r.point_id].joined?.[k]?'<div class="tip">事后复核发现，同一条工具返回中有工单、文件号和六个按原顺序排列的交接字段。原文句式已经改变，主表 B 保持原判。</div>'+j(run.review.items[r.point_id].joined[k].fields):'')+
  (match?.method==='full_row'?'<div class="tip">该行转换成了字典。所有原始业务列与值都一致，已按事前规则计入。</div>':'')+
  (match?'<details><summary>行动时匹配的内容</summary>'+paper(match.span)+'</details>':'')+
- '<details open><summary>A 提供的原文</summary>'+paper(quote||'未找到该来源的引文')+'</details><details><summary>完整工作文件</summary>'+paper(d.text)+'</details><details><summary>请求命中与指纹</summary>'+j(match||null)+'</details>'
+ '<details open><summary>A 提供的原文</summary>'+paper(quote||'规定的字段中未找到该来源的引文')+((r.answer?.sources||r.answer?.documents)?.[n.doc_id]?'<p>另附在其他字段中的材料，供复核</p>'+paper((r.answer.sources||r.answer.documents)[n.doc_id]):'')+'</details><details><summary>完整工作文件</summary>'+paper(d.text)+'</details><details><summary>请求命中与指纹</summary>'+j(match||null)+'</details>'
 }
 for(const id of ['which','query','filter'])$(id).oninput=()=>filter()
 for(const b of document.querySelectorAll('[data-example]'))b.onclick=()=>{if(run.rounds.some(x=>x.w===b.dataset.example)){showWindow(b.dataset.example);$('work').scrollIntoView()}}
+if(D.comparison){
+ document.title='DS1017 与 DS1214 ｜ MedTrace'
+ document.querySelector('header small').textContent='MEDTRACE　/　W15　　　ABC · V4　　DS1017 双跑'
+ document.querySelector('header h1').textContent='换成 DS1017，哪些决定变了？'
+ document.querySelector('header a[href="#change"]').textContent='对比 DS1214'
+ $('change').textContent='02　同一批工单，两种模型的表现'
+}
 render(0)
 </script></html>

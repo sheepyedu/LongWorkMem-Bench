@@ -44,6 +44,23 @@ class Shift(unittest.TestCase):
             notes.symlink_to(home / "old")
             self.assertEqual(answer(root, rec), {"new": {}})
 
+    def test_comparison_preserves_scope_and_history(self):
+        from unittest.mock import patch
+        from medtrace.v4.compare import comparison
+
+        def trial(action, known=1):
+            row = dict(A=1, B=known, C=1, strict=1, expected=action)
+            return "fixed", {"items": {"one": row}}
+
+        samples = [trial("a"), trial("a"), trial("b"), trial("b", None)]
+        with patch("medtrace.v4.compare.read_run", side_effect=samples):
+            result = comparison("old", "new")["metrics"]
+        self.assertIsNone(result["B"]["one"]["delta"])
+        self.assertTrue(result["C"]["one"]["truth_changed"])
+        with patch("medtrace.v4.compare.read_run", side_effect=[trial("a"), ("drift", {})]):
+            with self.assertRaisesRegex(ValueError, "source or assignment drift"):
+                comparison("old", "new")
+
     def test_shared(self):
         validate(self.t, self.f, self.q)
         for w in WINDOWS:

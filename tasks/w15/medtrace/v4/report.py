@@ -31,11 +31,16 @@ def render(out, partial=False):
             {d["run"]: d["summary"] for d in data} == read_json(out / "summary.json"),
             "score drift",
         )
+    paired = out / "comparison.json"
     payload = dict(
         runs=data,
-        old=read_json(out / "baseline.json"),
+        old=[] if paired.exists() else read_json(out / "baseline.json"),
         notes=(out / "README.md").read_text() if not partial else "测试中",
     )
+    if paired.exists():
+        payload["comparison"] = read_json(paired)
+        if (out / "draft10.json").exists():
+            payload["earlier"] = read_json(out / "draft10.json")
     template = Path(__file__).with_name("report.html").read_text()
     (out / "report.html").write_bytes(
         clean(

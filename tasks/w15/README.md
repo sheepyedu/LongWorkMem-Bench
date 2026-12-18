@@ -1,5 +1,7 @@
 # W15 MedTrace long edition
 
+[DS1017 repeat trials](../../rollout/w15-v4-1017/) · [DS1017 and DS1214 comparison across W13 and W15](../../rollout/w15-v4-1017/joint.html)
+
 [MedTrace abc.v4](medtrace/v4/README.md) runs independent evidence collection and operations from the same shift opening. See the [two-run report](../../rollout/w15-v4/README.md) and [joint review](../../rollout/w15-v4/joint.html).
 
 [MedTrace abc.v1](abc/README.md) adds an eleven-window, 130-point paired memory and decision track. The commands below reproduce the historical long edition.
