@@ -2,6 +2,7 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import hashlib
 import sys
 import os
 import shutil
@@ -108,6 +109,8 @@ def call(
     if src:
         require(fingerprint(home) == opening, "copy drift")
 
+    initial_answer_sha = answer_hash(folder)
+
     def transport(payload):
         if branch:
             rid = sorted(wire.glob("*.json.gz"))[-1].name[:4]
@@ -135,6 +138,7 @@ def call(
         result=result,
         audit=audit,
         compact=compact,
+        initial_answer_sha=initial_answer_sha,
         opening=opening,
         home=fingerprint(home),
         temp=fingerprint(tmp),
@@ -155,9 +159,20 @@ def call(
     return record
 
 
+def answer_hash(folder):
+    f = folder / "home/answers.json"
+    if not f.is_symlink() and f.is_file():
+        return hashlib.sha256(f.read_bytes()).hexdigest()
+    return None
+
+
 def answer(folder, rec):
     f = folder / "home/answers.json"
-    return parse(f.read_text() if f.is_file() and not f.is_symlink() else rec["result"])
+    # The business branch can use this filename for its own notes.
+    sha = answer_hash(folder)
+    if sha and sha != rec.get("initial_answer_sha"):
+        return parse(f.read_text())
+    return parse(rec["result"])
 
 
 def advance(history, pts, posted):
@@ -186,7 +201,6 @@ def sequence(root):
         base = root / WINDOWS[i - 1] / "B/home" if i else root / "initial"
         if not i and not base.exists():
             fresh(base)
-        require(not (base / "answers.json").exists(), "reserved file in business state")
         desk = stage / "desk"
         lock = stage / "start.json"
         if not lock.exists():

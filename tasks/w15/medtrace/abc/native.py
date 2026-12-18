@@ -220,6 +220,14 @@ def turn(
                 audit.append(meta)
                 write_atomic(out / "audit.json", encode(audit))
             except Exception as e:
+                # Do not retry a forbidden request. Preserve the rejection and
+                # require a subsequent successful receipt and a completed turn.
+                if isinstance(e, urllib.error.HTTPError) and e.code == 403:
+                    with (out / "retries.log").open("a") as f:
+                        print(utc(), name, e.code, file=f)
+                    e.close()
+                    self.send_error(400)
+                    return
                 failures.append(type(e).__name__ + str(getattr(e, "code", "")))
                 if hasattr(e, "read"):
                     try:

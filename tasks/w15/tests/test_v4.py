@@ -16,7 +16,7 @@ from medtrace.v4.desk import (
 )
 from medtrace.v4.metrics import locate, cited, drafts, intervention
 from medtrace.v4.intervene import contamination, plan, prefix_ok
-from medtrace.v4.run import start, advance
+from medtrace.v4.run import start, advance, answer, answer_hash
 from medtrace.abc.measure import leaves, score
 from medtrace.abc.desk import fingerprint
 from medtrace.abc.tree import evaluate
@@ -27,6 +27,22 @@ class Shift(unittest.TestCase):
     def setUpClass(cls):
         i = v1.load()
         cls.t, cls.f, cls.q = build(i, archive(i), {})
+
+    def test_inherited_business_notes_are_not_a_submission(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            home = root / "home"
+            home.mkdir()
+            notes = home / "answers.json"
+            notes.write_text('{"old": {}}')
+            rec = dict(initial_answer_sha=answer_hash(root), result='{"new": {}}')
+            self.assertEqual(answer(root, rec), {"new": {}})
+            notes.write_text('{"fresh": {}}')
+            self.assertEqual(answer(root, rec), {"fresh": {}})
+            self.assertEqual(answer(root, {}), {"fresh": {}})
+            notes.rename(home / "old")
+            notes.symlink_to(home / "old")
+            self.assertEqual(answer(root, rec), {"new": {}})
 
     def test_shared(self):
         validate(self.t, self.f, self.q)
