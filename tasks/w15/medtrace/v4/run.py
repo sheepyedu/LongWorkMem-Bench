@@ -2,6 +2,7 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from contextlib import nullcontext
 import hashlib
 import sys
 import os
@@ -75,6 +76,7 @@ def call(
     replay=None,
     exact=False,
     no_tools=False,
+    service=None,
 ):
     done = folder / "turn.json"
     opening = fingerprint(src) if src else None
@@ -121,18 +123,19 @@ def call(
                 copy(tmp, dest / "temp")
         return upstream(payload)
 
-    result, audit, compact = turn(
-        home,
-        desk,
-        wire,
-        q,
-        resume=continued,
-        transport=transport,
-        replay=replay,
-        exact_replay=exact,
-        scratch=tmp,
-        no_tools=no_tools,
-    )
+    with service(tmp) if service else nullcontext():
+        result, audit, compact = turn(
+            home,
+            desk,
+            wire,
+            q,
+            resume=continued,
+            transport=transport,
+            replay=replay,
+            exact_replay=exact,
+            scratch=tmp,
+            no_tools=no_tools,
+        )
     record = dict(
         prompt=q,
         result=result,
