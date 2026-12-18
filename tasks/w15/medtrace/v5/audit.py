@@ -18,6 +18,26 @@ from .office import Office
 from .check import final
 
 
+def publication(row, files):
+    # A participant used an English field label which resembles a credential
+    # header. Only rename this non-ID label when its entire text is public.
+    answer = row.get("answer")
+    if isinstance(answer, dict) and isinstance(answer.get("quotes"), dict):
+        quotes = answer["quotes"]
+        key = "route_authorization"
+        if key in quotes and "route_approval" not in quotes and key not in files:
+            value = quotes[key]
+            if isinstance(value, str) and any(
+                value in text for _, text, _ in files.values()
+            ):
+                quotes = dict(quotes)
+                quotes["route_approval"] = quotes.pop(key)
+                return dict(
+                    row, answer={**answer, "quotes": quotes}, label_substituted=True
+                )
+    return row
+
+
 def stats(rows):
     out = dict(n=len(rows))
     for key in [
@@ -261,7 +281,7 @@ def audit(root, out, partial=False):
                 docs[doc] = dict(
                     text=text, path=path, title=title, explain=explain, bytes=n["bytes"]
                 )
-            current.append(r)
+            current.append(publication(r, files))
         rows.extend(current)
         history = record(history, pts, post)
         require(history == frozen["history"], "posting drift")

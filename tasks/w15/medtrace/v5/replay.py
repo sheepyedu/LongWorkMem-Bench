@@ -59,7 +59,10 @@ def check(root, k):
         require(o.advance(t, post, window["queries"]) == window["errors"], w)
         history = record(history, pts, post)
     result = final(o, rows)
-    require(result == trace["overall"] and stats(rows) == trace["summary"], "drift")
+    require(
+        encode(result) == encode(trace["overall"]) and stats(rows) == trace["summary"],
+        "drift",
+    )
     return dict(
         n=len(rows),
         C=result["C"],
@@ -70,4 +73,6 @@ def check(root, k):
 
 
 if __name__ == "__main__":
-    print(encode([check(Path(sys.argv[1]), k) for k in ("run1", "run2")]).decode())
+    print(
+        encode([check(Path(sys.argv[1]), k) for k in ("run1", "run2")]).decode(), end=""
+    )

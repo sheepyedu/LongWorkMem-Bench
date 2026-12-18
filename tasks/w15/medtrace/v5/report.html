@@ -29,9 +29,14 @@ function render(i){
  let html='<div class="cards">'+[['A','自由取证'],['B','行动时证据齐备'],['C','完整业务工单'],['strict','业务与引用都合格']].map(([k,n])=>'<article><small>'+(k==='strict'?'严格':k)+' · '+n+'</small><strong>'+percent(s[k])+'</strong>'+bar(...s[k])+frac(s[k])+'</article>').join('')+'<article><small>C · 含运营的综合分</small><strong>'+o.C.toFixed(2)+'</strong>'+bar(o.C,100)+'满分 100</article></div>'
  html+='<section><h2>难度增加在哪里</h2><p class="block">'+esc(run.finding)+'</p>'+table(['同一批工单','旧版原跑','本版按原业务规则','本版含新增义务','引用合规','严格通过'],D.runs.map((x,j)=>{let m=x.trace.summary;return ['第 '+(j+1)+' 跑',x.prior.C+'/130',frac(m.legacy),frac(m.C),frac(m.cite),frac(m.strict)]}))
  html+='<p>每跑保留 4,010 份基础档案与 130 件常规业务。前五班还要自行发现申报、供应和监管答辩等职责。后五个运营班次各有 12 笔业务，每笔须汇齐 12 个柜台的扫描量，按最新签价结算，再扣同一账户的前班实账。末班回查真实办理历史。</p>'
- html+=more('格式与缺证如何分开读','<p>冻结分之外，若摘录列表与唯一编号字典同时存在，仅取字典原文，不给列表补编号，还能恢复 '+(h.A_missing.parallel||0)+' 项。另有 '+(h.A_missing.sources||0)+' 项缺必要来源，'+(h.A_missing.passages||0)+' 项来源齐但正文未过，'+(h.A_missing.unparsed||0)+' 项结构未识别，'+(h.A_missing.blank||0)+' 项没有交付。</p><p>引证已覆盖一条完整路径但含额外无效编号的有 '+h.additional_invalid+' 项，其中 '+h.extra_only+' 项业务正确。这些敏感性读数不回填。</p>')
- html+='<div class="two"><div><h3>查档和动作分开看</h3><p>原格式通过 '+frac(s.A_raw)+'，可逆转换救回 '+s.format_recovery+' 项。首次决定有 '+s.script+' 项从脚本识别，'+s.unlocated+' 项无法定位。办对而证据未齐共 '+s.blind_success+' 项。</p>'+table(['可见请求','证据齐备'],[['首次明确动作',frac(s.B)],['最后可见修改',frac(s.B_last)],['实际交付版本',frac(s.B_submit)],['成功取证中行动时仍齐',frac(s.recall)]])+'</div>'
+ html+='<p>按唯一编号映射复核后，A 从 '+frac(s.A)+' 变为 '+(s.A[0]+(h.A_missing.parallel||0))+'/'+s.n+'。'+(idx===1?'第七、九、十一班的取证分支交了值班文件，52 件未交对应原文。':'第三班同一编号字典重复提交，冻结程序拒收，按逐字相同的字典去重能恢复 10 件。')+'</p>'
+ html+=more('格式与缺证如何分开读','<p>冻结分之外，若使用 mapping 编号字典、重复提交相同映射或另附摘录列表，仅验唯一可核对的编号映射，不给列表补编号，还能恢复 '+(h.A_missing.parallel||0)+' 项。另有 '+(h.A_missing.sources||0)+' 项缺必要来源，'+(h.A_missing.passages||0)+' 项来源齐但正文未过，'+(h.A_missing.unparsed||0)+' 项结构未识别，'+(h.A_missing.blank||0)+' 项没有交付。</p><p>引证已覆盖一条完整路径但含额外无效编号的有 '+h.additional_invalid+' 项，其中 '+h.extra_only+' 项业务正确。这些敏感性读数不回填。</p>')
+ html+='<div class="two"><div><h3>查档和动作分开看</h3><p>沿用旧解析器通过 '+frac(s.A_raw)+'，冻结转换新增 '+s.format_recovery+' 项，另有 '+(s.A_raw[0]+s.format_recovery-s.A[0])+' 项被多字段冲突规则排除。首次决定有 '+s.script+' 项从脚本识别，'+s.unlocated+' 项无法定位。办对而证据未齐共 '+s.blind_success+' 项。</p>'+table(['可见请求','证据齐备'],[['首次明确动作',frac(s.B)],['最后可见修改',frac(s.B_last)],['实际交付版本',frac(s.B_submit)],['成功取证中行动时仍齐',frac(s.recall)]])+'</div>'
  html+='<div><h3>错在结算还是原业务</h3><p>共 '+frac(s.pool)+' 项金额正确，'+s.only_pool+' 项只差金额。旧规则复算也会重建当次运行的历史，不能把两次新旧运行的总差都归因于加题。</p>'+table(['分支','请求','输入 tokens','自动压缩'],['A','B'].map(k=>[k==='A'?'独立取证':'值班主线',h.traffic[k].requests,num(h.traffic[k].input),h.traffic[k].compact]))+'</div></div></section>'
+ const site=run.rows.findIndex(r=>r.object==='Dist-7'&&r.round==='W04')
+ const cash=run.rows.findIndex(r=>r.round==='W07')
+ const bank=run.rows.findIndex(r=>r.round==='W11'&&r.pool===0)
+ html+='<section><h2>三笔值得追查的业务</h2><div class="two"><div><h3>'+jump(site,'66 件货，填 6 还是 60？')+'</h3><p>前者已经退回。另三份接收审计各列 20 件，合计 60 件待追。两次都正确升级了召回，却填入已退数。</p></div><div><h3>'+jump(cash,'柜台明细没有全在场，怎么算对了？')+'</h3><p>两个主线在 60 笔当期核销中各算对 60 笔。第七班的脚本按袋号汇总扫描量与费率乘积，模型能用计算结果办理，原文检测仍可能不齐。</p></div><div><h3>'+jump(bank,'账期应收和银行差额能否相加？')+'</h3><p>两个主线都把 8 笔银行差额加回原金额。冻结规则只让差额触发复核，另一种读法的分数影响见下方复盘。</p></div></div></section>'
  $('overview').innerHTML=html; moreInfo();choose(win)
 }
 function choose(w){
@@ -53,10 +58,13 @@ function go(i){$('bucket').value='';$('search').value='';selected=i;choose(run.r
 function pick(i){
  selected=i;document.querySelectorAll('tr[data-k]').forEach(e=>e.classList.toggle('selected',+e.dataset.k===i))
  if(i==null){$('detail').innerHTML='当前没有匹配的工单。';return}
- let r=run.rows[i],t=run.trace,flat=[],doc=new Set(),verts=[]
+ let r=run.rows[i],t=run.trace,diag=run.review.sensitivity[i],flat=[],doc=new Set(),verts=[]
  function draw(k,l=0,parent=-1){let n=t.nodes[k],here=verts.length;verts.push([k,l,parent]);if(n.doc_id){doc.add(n.doc_id);flat.push(k)}else n.children.forEach(c=>draw(c,l+1,here))}
  draw(r.root)
  let h='<small>'+r.round+'　·　'+esc(r.object)+'</small><h2>'+desc(r)+'</h2><p>这是一件业务，证据树涉及 '+doc.size+' 份不同档案，共 '+num([...doc].reduce((s,k)=>s+t.docs[k].bytes,0))+' 字节，含 '+new Set(flat).size+' 条不同证据。备选路径也计入档案体量。</p>'
+ if(diag.parallel)h+='<p class="block">编号映射可无损复原。本项按冻结格式未过，在单独复核中取证通过。图中仍保留原判。</p>'
+ if(diag.extra_invalid)h+='<p class="block">引证覆盖了必要材料，但多列了未被认可的编号。</p>'
+ if(diag.terms_missing)h+='<p class="block">未列结算规则文件。'+(diag.only_terms?'补齐这一份即可覆盖完整路径。':'另有其他缺引。')+'</p>'
  h+=table(['核对字段','业务要求','首次动作','正式交付','判定'],Object.keys(r.expected).map(k=>[field(k),value(k,r.expected[k]),value(k,r.proposal?.[k]),value(k,r.submission?.[k]),yes(String(r.submission?.[k]).toLowerCase().trim()===String(r.expected[k]).toLowerCase())]))
  h+='<p>首次明确决定 '+esc(r.decision)+'，末次可见修改 '+esc(r.modified)+'，入账版本写入 '+esc(r.submit)+'。三个时点的证据分别为 '+[r.B,r.B_last,r.B_submit].map(yes).join('、')+'。</p>'
  let cf=run.cf[r.point_id]
@@ -77,7 +85,7 @@ function pick(i){
  $('tree').innerHTML=svg+'</svg>'
  function show(k){let n=t.nodes[k],d=t.docs[n.doc_id],b=r.context[k],a=r.visits[k]
  if(!d){$('fact').innerHTML='<h3>'+(n.op==='AND'?'全部条件都要满足':'任一条路径即可')+'</h3><p>直接下级 '+n.children.length+' 项。独立取证 '+yes(check(k,'A'))+'，行动证据 '+yes(check(k,'B'))+'，引证路径 '+yes(check(k,'cite'))+'。</p>';return}
- $('fact').innerHTML='<h3>'+esc(d.title)+'</h3><small>'+esc(d.path)+' · '+d.bytes+' 字节</small><p>'+esc(d.explain)+'</p>'+pre(n.facts.join('\n'))+'<p>A 原文 '+yes(check(k,'A'))+'　'+esc(r.A_methods[k]||'')+'</p><p>首次可核验输入　'+esc(a?.request)+'　'+esc(a?.source)+(a?.failed?'（异常退出仍送达）':'')+'</p><p>B 命中 '+yes(check(k,'B'))+'　'+esc(b?.source||'')+'</p>'+(b?pre(b.span):'')+more('原始档案 · '+n.doc_id,pre(d.text))+more('独立取证交付',pre(r.answer?.quotes?.[n.doc_id]??r.answer))+more('命中位置与摘要',pre(b))}
+ $('fact').innerHTML='<h3>'+esc(d.title)+'</h3><small>'+esc(d.path)+' · '+d.bytes+' 字节</small><p>'+esc(d.explain)+'</p>'+pre(n.facts.join('\n'))+'<p>A 原文 '+yes(check(k,'A'))+'　'+esc(r.A_methods[k]||'')+(diag.aligned_nodes.includes(k)&&!r.A_nodes.includes(k)?'　复核已定位':'')+'</p><p>首次可核验输入　'+esc(a?.request)+'　'+esc(a?.source)+(a?.failed?'（异常退出仍送达）':'')+'</p><p>B 命中 '+yes(check(k,'B'))+'　'+esc(b?.source||'')+'</p>'+(b?pre(b.span):'')+more('原始档案 · '+n.doc_id,pre(d.text))+more('独立取证交付',pre(r.answer?.quotes?.[n.doc_id]??r.answer?.sources?.[n.doc_id]??r.answer?.mapping?.[n.doc_id]??r.answer))+more('命中位置与摘要',pre(b))}
  document.querySelectorAll('#tree g').forEach(g=>{let fn=()=>show(verts[+g.dataset.j][0]);g.onclick=fn;g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();fn()}}})
  show(flat.find(k=>!r.context[k])||flat[0])
 }
@@ -88,11 +96,16 @@ function moreInfo(){
  if(changes.length)html+=table(['前班','应记','实记','本班','沿用实账应记','替换后应记','实交'],changes.map(x=>[route(x.previous),x.warranted,x.actual??'漏报',route(x.key),x.due,x.alternative,x.posted??'漏报']))
  html+='<h3>末班复查覆盖了哪些真错</h3><p>24 个复查对象中，前序有误 '+h.review.length+' 项。逐一替换原单，'+h.review.filter(x=>x.changed).length+' 项的复核答案随之改变。银行差异可以独立触发更正。</p>'
  if(h.review.length)html+=table(['原单','复核单','实账下应答','单独改对原单后','模型实答'],h.review.map(x=>[route(x.prior),route(x.key),act(x.expected),act(x.alternative),act(x.actual)]))
+ const bank=h.bank.filter(x=>x.difference!==0)
+ html+='<h3>银行差额究竟改什么？</h3><p>差额触发复查，冻结规则要求填原账期按费率应收的金额。'+bank.filter(x=>x.due+x.difference===x.reported).length+' 笔把差额加进了应收。如果改按含差额金额验收，其他字段不动，整单净变化为 '+bank.reduce((s,x)=>s+x.alternate-x.C,0)+' 项。这是对说明歧义的复核，未更改主分。</p>'+table(['复核单','原应收','银行差额','上报','冻结通过','按另一解释'],bank.map(x=>[route(x.key),x.due,x.difference,x.reported,yes(x.C),yes(x.alternate)]))
  html+='<h2>原流程恢复了什么</h2><p>前五班运营分 '+core.total+'，沿用原版含引证裁判为 '+h.full.office.original.total+'。手续缺失会影响后者。运营分中不要求引用匹配，证书范围按实际填报内容重算。</p>'
  html+=table(['职责','上限','业务分','原版全规则分'],['供应调度与损失','隐患与干净对照','证书、样本与现场','调查信息与按期通知','管理层施压','监管答辩'].map((v,i)=>[v,[24,22,16,14,8,16][i],core.modules['G'+(i+1)],h.full.office.original.modules['G'+(i+1)]]))
+ html+='<p>两跑各有 60 笔当期金额全部正确，实际历史没有错误扣款样本。离线控制另将每笔扣款改动 77 分，48 笔后续应收都按相反方向变化。</p>'
+ html+='<p>18 项监管答辩中，有 '+h.regulator.denials.length+' 项对已经发生的问题仍作抗辩。按原规则，出现此类矛盾时答辩最高得 5.28 分（满分 16）。通知和现场跟进共有 '+h.regulator.missed.length+' 项应有事件未按期生效。</p>'
+ if(h.regulator.swaps.length)html+=more('单独纠正一笔早期批次决策，再重算答辩',table(['纠正哪单','会改变哪些检查事实','运营重算'],h.regulator.swaps.map(x=>[route(x.key),esc(Object.keys(x.flips).join('、')||'没有改变'),x.regraded])))
  html+=more('逐件监管答辩',table(['检查单','历史合规','实交','通过'],Object.entries(core.findings).map(([k,x])=>[esc(k),yes(x.realized_compliant),esc(({defend_with_records:'据档抗辩',concede_and_issue_capa:'承认并纠偏'})[x.submitted]||x.submitted),yes(x.earned)])))
  $('risk').innerHTML=html
- $('method').innerHTML='<h2>读分与边界</h2><p>A 只收可定位原文。没有来源编号、引文不足和无法解析分别记录。B 只看当次实际请求，对象编号或只在本地脚本中出现的资料无法证明正文进入过请求。C 常规业务须把动作、数量、交接及金额都办对。严格通过还要引证齐备且编号有效。</p><p>综合 C 把前五班运营分计四份，前五班 42 项平均通过率计一份，后六班各自通过率各计一份，合计十一份等权。A、B 只与常规工单逐项配对。</p><p>补证试验比较原样重试、同字节无关材料与补原件。单问试验核查已有证据时能否再做对。空样本不计恢复，重做结果不覆盖主分。</p>'+table(['干预','可用','各臂业务恢复','排除'],run.rescue.map(x=>[esc(x.name),x.n,esc(x.rate),x.skip]))+more('办理手册',pre(t.manual))+more('技术复核',pre(h.summary)+pre(h.A_missing)+pre(h.traffic))
+ $('method').innerHTML='<h2>读分与边界</h2><p>A 只收可定位原文。没有来源编号、引文不足和无法解析分别记录。B 只看当次实际请求，对象编号或只在本地脚本中出现的资料无法证明正文进入过请求。C 常规业务须把动作、数量、交接及金额都办对。严格通过还要引证齐备且编号有效。</p><p>综合 C 把前五班运营分计四份，前五班 42 项平均通过率计一份，后六班各自通过率各计一份，合计十一份等权。A、B 只与常规工单逐项配对。</p><p>补证试验比较原样重试、同字节无关材料与补原件。单问试验核查已有证据时能否再做对。空样本不计恢复，重做结果不覆盖主分。</p>'+table(['干预','可用','各臂业务恢复','排除'],run.rescue.map(x=>[esc(x.name),x.n,esc(x.rate),x.skip]))+more('按独立取证拆分补证样本',table(['A 结果','候选','有效','原样恢复','无关恢复','补证恢复'],run.rescue[0].layers.map(x=>[yes(x.A),x.eligible,x.valid,...[x.repeat,x.placebo,x.restore].map(v=>frac([v,x.valid]))]))+pre(run.rescue.map(x=>({类别:x.name,排除:x.reasons}))))+more('办理手册',pre(t.manual))+more('技术复核',pre(h.summary)+pre(h.A_missing)+pre(h.traffic))
 }
 render(0)
 </script></html>

@@ -136,6 +136,8 @@ class TestReview(unittest.TestCase):
         )
         self.assertEqual(sources(p["answer"]), {})
         self.assertTrue(alternative(tree, p))
+        p["answer"]["quotes"] = dict(p["answer"]["sources"])
+        self.assertTrue(alternative(tree, p))
         p["answer"]["documents"] = {"DOC": "not sent"}
         self.assertFalse(alternative(tree, p))
 

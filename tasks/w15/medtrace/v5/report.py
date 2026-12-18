@@ -46,6 +46,28 @@ def intervention_summary(rows, cf):
                 reasons=Counter(x["excluded"] for x in group if x.get("excluded")),
             )
         )
+    levels = []
+    for value in (0, 1):
+        group = [
+            cf[r["point_id"]]
+            for r in rows
+            if intervention(r) == "CF1" and r["A"] == value
+        ]
+        valid = [x for x in group if not x.get("excluded")]
+        state = dict(A=value, eligible=len(group), valid=len(valid))
+        for key in ("restore", "placebo", "repeat"):
+            state[key] = sum(x["outcomes"][key]["C"] for x in valid)
+        for control in ("repeat", "placebo"):
+            state[control + "_gains"] = sum(
+                x["outcomes"]["restore"]["C"] > x["outcomes"][control]["C"]
+                for x in valid
+            )
+            state[control + "_losses"] = sum(
+                x["outcomes"]["restore"]["C"] < x["outcomes"][control]["C"]
+                for x in valid
+            )
+        levels.append(state)
+    summary[0]["layers"] = levels
     return summary
 
 
@@ -61,6 +83,10 @@ def render(root, previous):
         rescue = intervention_summary(rows, cf)
         s = tr["summary"]
         finding = f"原规则下能办对 {s['legacy'][0]} 件，含新义务后完整通过 {s['C'][0]} 件。结算金额有 {s['pool'][1] - s['pool'][0]} 笔不符或漏报。"
+        if k == "run1":
+            finding += " 运营五班的 19 笔失分都选错了动作，其中 13 笔把本应保留的库存改为追回或追回并跟踪。"
+        else:
+            finding += " 运营五班的 12 笔失分都有交付数量错误。11 笔在退回或重新入库时另填了发运量，动作本身正确。"
         runs.append(
             dict(
                 trace=tr,

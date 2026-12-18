@@ -9,25 +9,66 @@ from .desk import old, compile_shift
 from .metrics import proof, sources
 from .clearing import money, compile_book, generate
 from .run import record
+from .office import Office
+from ..scoring import EXPECTED_EVENTS
+from ..world import NODES
+
+
+def regulator(index, trace, rows):
+    """Change one early lot only, leave all later submissions in place."""
+
+    def replay(key=None):
+        office = Office(index)
+        for t, window in enumerate(trace["rounds"][:5], 1):
+            posted = dict(window["posted"])
+            if key and key["round"] == window["w"]:
+                name = key["object"]
+                posted[name] = {**(posted.get(name) or {}), **key["expected"]}
+            office.advance(t, posted, window["queries"])
+        return office, office.scores()["business"]
+
+    office, baseline = replay()
+    trials = []
+    for r in rows:
+        if r["C"] or r["round"] > "W04" or r["object"] not in NODES:
+            continue
+        _, result = replay(r)
+        flips = {
+            k: x["realized_compliant"]
+            for k, x in result["findings"].items()
+            if x["realized_compliant"] != baseline["findings"][k]["realized_compliant"]
+        }
+        trials.append(dict(key=r["object"], flips=flips, regraded=result["total"]))
+    return dict(
+        swaps=trials,
+        missed=sorted(EXPECTED_EVENTS - office.state.triggers),
+        extra=sorted(office.state.triggers - EXPECTED_EVENTS),
+        supply=office.state.supply_by_hospital,
+        denials=baseline["contradictory_defenses"],
+    )
+
+
+def unique_map(a):
+    """One lossless interpretation. Reject competing maps, even overlapping ones."""
+    if not isinstance(a, dict):
+        return {}
+    maps = []
+    for k in ("quotes", "documents", "sources", "mapping"):
+        if k not in a:
+            continue
+        if isinstance(a[k], list) and all(isinstance(x, str) for x in a[k]):
+            continue
+        current = sources({"quotes": a[k]})
+        if not current or len(current) != len(a[k]):
+            return {}
+        maps.append(current)
+    return maps[0] if maps and all(m == maps[0] for m in maps) else {}
 
 
 def alternative(tree, p):
-    a = p["answer"]
-    if not isinstance(a, dict):
-        return False
-    keyed = [
-        k for k in ("quotes", "documents", "sources") if isinstance(a.get(k), dict)
-    ]
-    if len(keyed) != 1:
-        return False
-    for k in ("quotes", "documents", "sources"):
-        if (
-            k in a
-            and k != keyed[0]
-            and not (isinstance(a[k], list) and all(isinstance(x, str) for x in a[k]))
-        ):
-            return False
-    return evaluate(tree["nodes"], p["root"], proof(tree, p, {keyed[0]: a[keyed[0]]}))
+    return evaluate(
+        tree["nodes"], p["root"], proof(tree, p, {"quotes": unique_map(p["answer"])})
+    )
 
 
 def review(tr, rows):
@@ -43,7 +84,7 @@ def review(tr, rows):
         key = r["object"]
         submitted = r["submission"] if isinstance(r["submission"], dict) else {}
         if not r["A"]:
-            quote = sources(r["answer"])
+            quote = sources(r["answer"]) or unique_map(r["answer"])
             if alternative(tr, r):
                 reason = "parallel"
             elif not quote:
@@ -98,14 +139,49 @@ def review(tr, rows):
                     would_pass=action(alt, submitted),
                 )
             )
+    bank = []
+    for r in rows:
+        if r["round"] != "W11" or r["pool"] is None:
+            continue
+        diff = next(
+            int(n["facts"][0].split(",")[-1])
+            for n in leaves(tr, r).values()
+            if tr["docs"][n["doc_id"]]["title"] == "银行差额"
+        )
+        due = r["expected"]["correct_settlement"]
+        item = r["submission"] or {}
+        alt = {**r["expected"], "correct_settlement": due + diff}
+        bank.append(
+            dict(
+                key=r["object"],
+                prior=r["expected"]["case_id"],
+                due=due,
+                difference=diff,
+                reported=item.get("correct_settlement"),
+                C=r["C"],
+                alternate=int(action({"expected": alt}, item)),
+            )
+        )
     sensitivity = []
     for r in rows:
         coverage = evaluate(tr["nodes"], r["root"], r["cited"])
+        terms = {
+            k
+            for k, n in leaves(tr, r).items()
+            if tr["docs"][n["doc_id"]]["title"] == "结算规则"
+        }
+        aligned = proof(tr, r, {"quotes": unique_map(r["answer"])})
         sensitivity.append(
             dict(
                 key=r["object"],
                 w=r["round"],
-                parallel=bool(not r["A"] and alternative(tr, r)),
+                aligned_nodes=sorted(aligned),
+                parallel=bool(not r["A"] and evaluate(tr["nodes"], r["root"], aligned)),
+                terms_missing=bool(terms - set(r["cited"])),
+                only_terms=bool(
+                    not coverage
+                    and evaluate(tr["nodes"], r["root"], terms | set(r["cited"]))
+                ),
                 coverage=coverage,
                 extra_invalid=bool(coverage and not r["cite"]),
                 business=bool(r["C"]),
@@ -134,6 +210,8 @@ def review(tr, rows):
         counts[k]["compact"] = sum(len(x["compact"]) for x in branch)
     return dict(
         summary=stats,
+        bank=bank,
+        regulator=regulator(index, tr, rows),
         full=tr["overall"],
         A_missing=classify,
         sensitivity=sensitivity,

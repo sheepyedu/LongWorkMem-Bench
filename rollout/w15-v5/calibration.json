@@ -1,0 +1,1 @@
+{"blank":{"checks":{},"correct":0,"office":0.0,"score":0.0,"strict":0},"controls":{"carry":48,"offers":"invariant","scans":720,"seed_hash":"f03828568bc60c76bd05e4fa27dbeae7c6fdbac8d8e5e504c45d845c18eb96d0"},"oracle":{"checks":{"alternative":38,"confirm_with_records":16,"disclose_and_correct":8,"flips":686,"necessary":3701},"correct":130,"office":100.0,"score":100.0,"strict":130}}

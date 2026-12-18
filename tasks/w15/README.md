@@ -1,5 +1,7 @@
 # W15 MedTrace long edition
 
+[MedTrace abc.v5](medtrace/v5/README.md) restores the full recall office and tests 720 independent scan counts across five service shifts. [Two DS1017 trials and replay data](../../rollout/w15-v5/) · [Interactive report](../../rollout/w15-v5/report.html)
+
 [DS1017 repeat trials](../../rollout/w15-v4-1017/) · [DS1017 and DS1214 comparison across W13 and W15](../../rollout/w15-v4-1017/joint.html)
 
 [MedTrace abc.v4](medtrace/v4/README.md) runs independent evidence collection and operations from the same shift opening. See the [two-run report](../../rollout/w15-v4/README.md) and [joint review](../../rollout/w15-v4/joint.html).
