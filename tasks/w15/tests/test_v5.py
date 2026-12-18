@@ -115,3 +115,63 @@ class TestNext(unittest.TestCase):
             self.assertEqual(orders(root, "W01", "{}", base), ({"k": 2}, "file"))
             (base / "orders_W01.json").write_text('{"k":2}')
             self.assertEqual(orders(root, "W01", "{}", base), ({}, "reply"))
+
+
+class TestReview(unittest.TestCase):
+    def test_parallel(self):
+        from medtrace.v5.review import alternative
+
+        tree = {
+            "nodes": {
+                "k": {
+                    "doc_id": "DOC",
+                    "facts": ["shipping ID 5442"],
+                    "path": "shipping.txt",
+                }
+            }
+        }
+        p = dict(
+            root="k",
+            answer={"sources": {"DOC": "shipping ID 5442"}, "quotes": ["ignored"]},
+        )
+        self.assertEqual(sources(p["answer"]), {})
+        self.assertTrue(alternative(tree, p))
+        p["answer"]["documents"] = {"DOC": "not sent"}
+        self.assertFalse(alternative(tree, p))
+
+    def test_arms(self):
+        from medtrace.v5.intervene import plan, contamination
+
+        tree = {
+            "nodes": {
+                "k": {
+                    "doc_id": "DOC",
+                    "facts": ["shipping ID 5442"],
+                    "path": "shipping.txt",
+                }
+            }
+        }
+        row = dict(root="k", object="AB", context={}, B=0, C=0)
+        arms = plan(tree, {"DOC": ("path", "原件 12", 1)}, row)
+        self.assertEqual(len(arms["restore"].encode()), len(arms["placebo"].encode()))
+        self.assertEqual(arms["repeat"], "")
+        with TemporaryDirectory() as d:
+            self.assertTrue(
+                contamination(
+                    Path(d),
+                    "AB",
+                    dict(
+                        messages=[
+                            dict(
+                                role="user",
+                                content="This session is being continued. AB recall.",
+                            )
+                        ]
+                    ),
+                )
+            )
+
+    def test_public_proof(self):
+        from medtrace.v5.check import controls
+
+        self.assertEqual(controls()["scans"], 720)
