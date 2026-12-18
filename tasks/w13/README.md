@@ -1,5 +1,7 @@
 # W13 · WallGuard
 
+[abc.v4 同题复跑 · DS1017 与 DS1214 逐项对照](../../rollout/w13-abc-v4-1017/README.md) · [交互报告](../../rollout/w13-abc-v4-1017/report.html)
+
 [abc.v4 开班双副本与全量双跑](../../rollout/w13-abc-v4/README.md) · [下载离线网页](../../rollout/w13-abc-v4/report.html) · [复现步骤](abc_v4/README.md)
 
 [abc.v3 完整 14 窗双跑](../../rollout/w13-abc-v3/README.md) · [离线报告](../../rollout/w13-abc-v3/report.html) · [实验复现](abc_v3/README.md)
