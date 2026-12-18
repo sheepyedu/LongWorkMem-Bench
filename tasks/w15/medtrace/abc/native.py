@@ -15,7 +15,9 @@ from ..common import digest, encode, utc, write_atomic
 from .tree import require
 from .desk import fork
 
-MODEL = "deepseek-v4-1-flash-1214-261214"
+DEFAULT_MODEL = "deepseek-v4-1-flash-1214-261214"
+MODEL = os.environ.get("MEDTRACE_MODEL", DEFAULT_MODEL)
+require(MODEL in {DEFAULT_MODEL, "deepseek-v4-1-flash-261017"}, "unapproved deployment")
 IMAGE = os.getenv("MEDTRACE_CC_IMAGE", "longworkmem-claude:qwen4-20261211t020150")
 ENV = dict(
     ANTHROPIC_BASE_URL="http://127.0.0.1:7878",
