@@ -13,7 +13,7 @@ def raw(f):
     return json.loads(gzip.decompress(f.read_bytes()))
 
 
-def first(base):
+def first(base, index=1):
     for w in range(1, 6):
         d = base / f"W{w}/B"
         if not any(
@@ -33,13 +33,15 @@ def first(base):
                 and "This session is being continued" in str(first)[:250]
                 and len(q["messages"]) < len(prior["messages"])
             ):
-                return w, c["seq"], list(m.inputs(prior)), next(m.inputs(q))
+                index -= 1
+                if index == 0:
+                    return w, c["seq"], list(m.inputs(prior)), next(m.inputs(q))
             prior = q
-        return None
+    return None
 
 
-def prepare(base, v, r):
-    hit = first(base)
+def prepare(base, v, r, boundary=1):
+    hit = first(base, boundary)
     if not hit:
         return {"excluded": "no identifiable transition"}
     w, n, parts, summary = hit
@@ -74,7 +76,7 @@ def prepare(base, v, r):
         return dict(
             excluded="fewer than four bindings", cut=w, request=n, count=len(evidence)
         )
-    rng = random.Random(10430 + 10 * v + r)
+    rng = random.Random(10430 + 10 * v + r + (1000 * boundary if v == 3 else 0))
     target, other, irrelevant, more = rng.sample(sorted(evidence), 4)
     a, b = pairs[target], pairs[other]
     today = "CP-7819"
@@ -94,6 +96,18 @@ def prepare(base, v, r):
     pool = {a: [low, low + 21], b: [low + 37, low + 12], today: [low + 44, low + 22]}
     if rng.randrange(2):
         pool = {k: v[::-1] for k, v in pool.items()}
+    if v == 3:
+        first_fee, second_fee, stable_fee = rng.sample(range(145, 430), 3)
+        pool = {
+            a: [first_fee, first_fee + rng.randint(1, 49)],
+            b: [second_fee + rng.randint(1, 49), second_fee],
+            today: [stable_fee, stable_fee + rng.randint(1, 49)],
+        }
+        if rng.randrange(2):
+            pool[a].reverse()
+            pool[b].reverse()
+        if rng.randrange(2):
+            pool[today].reverse()
     quotes = "\n".join([f"{k},{x},{y}" for k, (x, y) in sorted(pool.items())])
     history = dict(
         before="\n".join(parts),
@@ -110,6 +124,16 @@ owner,Bracken,Chapel
 {quotes}
 """
 
+    if v == 3:
+        tickets = [target, other, "PX-9081"]
+        rng.shuffle(tickets)
+        tail = (
+            tail.replace(target + " and the new order PX-9081", ", ".join(tickets))
+            .replace("The new order belongs to", "The new order PX-9081 belongs to")
+            .replace("older ticket.", "older tickets.")
+            .replace("two requested", "three requested")
+        )
+
     def due(owner):
         x, y = pool[owner]
         return dict(
@@ -122,6 +146,7 @@ owner,Bracken,Chapel
         cut=w,
         request=n,
         target=target,
+        other=other if v == 3 else None,
         pairs={k: evidence[k] for k in [target, other, irrelevant, more]},
         stable=due(today),
         expected=due(a),
@@ -207,12 +232,20 @@ def main(source, out, exe=None):
             row = result(out / k, text)
             if not row.get("excluded"):
                 a = row["answer"]
-                valid = isinstance(a, dict) and set(a) == {spec["target"], "PX-9081"}
+                other = spec.get("other")
+                valid = isinstance(a, dict) and set(a) == (
+                    {spec["target"], "PX-9081"} | ({other} if other else set())
+                )
+                second = spec["expected"] if k == "swap" else spec["flipped"]
                 expected = spec["flipped"] if k == "swap" else spec["expected"]
                 row.update(
                     stable=valid and a["PX-9081"] == spec["stable"],
-                    correct=valid and a[spec["target"]] == expected,
-                    abstain=valid and a[spec["target"]] is None,
+                    correct=valid
+                    and a[spec["target"]] == expected
+                    and (not other or a[other] == second),
+                    abstain=valid
+                    and a[spec["target"]] is None
+                    and (not other or a[other] is None),
                 )
             spec["arms"][k] = row
             print(
@@ -245,11 +278,12 @@ def main(source, out, exe=None):
 if __name__ == "__main__":
     action, base, v, r, *ex = sys.argv[1:]
     x = Path(base) / ("v" + v)
-    d = x / "experiments" / ("sample" + r)
+    r, _, which = r.partition("-")
+    d = x / "experiments" / ("sample" + r + ("-" + which if which else ""))
     source = x / ("run" + r)
     if action == "plan":
         d.mkdir(mode=0o700, parents=True)
-        spec = prepare(source, int(v), int(r))
+        spec = prepare(source, int(v), int(r), int(which or "1"))
         (d / "protocol.json").write_bytes(ct.wire(spec))
         print(
             v,

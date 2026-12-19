@@ -213,7 +213,7 @@ class Tests(unittest.TestCase):
         d.open()
         fs, _ = a.observations(d, 2)
         x = m.json.dumps(dict(cut=1, booked=d.ledger[0]))
-        self.assertEqual(a.visible(fs, [x]), {"assignments", "booked"})
+        self.assertEqual(a.visible(fs, [x]), {"assignments", "booked", "issues/1"})
         body = [v for k, v in m.files(d.market, 2) if not k.startswith("Resolutions")]
         self.assertFalse(any(k.startswith("tariff") for k in a.visible(fs, body)))
         self.assertTrue(
@@ -251,3 +251,88 @@ class Tests(unittest.TestCase):
             "prior_period",
         ):
             self.assertFalse(computed(command, bad + "\n" + table, 4))
+
+    def test_actual_movement(self):
+        from tasks.w10.paired import pool
+
+        d = self.desk()
+        key = next(iter(m.p.trades()))
+        self.assertFalse(
+            d.submit(ct.wire(dict(round=1, actions=[], pool={key: 2})))["ok"]
+        )
+        d.submit(ct.wire(dict(round=1, actions=[])))
+        d.finalize()
+        d.open()
+        sheet = dict(round=2, actions=[], pool={key: -34})
+        self.assertTrue(d.submit(ct.wire(sheet))["ok"])
+        sheet["pool"][key] = 54
+        self.assertFalse(d.submit(ct.wire(sheet))["ok"])
+        self.assertEqual(pool.collect(d.market, 3, d.ledger, d.payments)[key], 34)
+        d.finalize()
+        d.open()
+        fs, items = a.observations(d, 3)
+        path = "paid/" + key
+        raw = (d.books / "receipts/cover_2.json").read_text()
+        self.assertIn(path, a.visible(fs, [raw]))
+        self.assertNotIn(
+            path, a.visible(fs, [raw.replace(d.confirmations[1], "invalid")])
+        )
+        self.assertNotIn(path, a.visible(fs, [raw.replace("-34", "34")]))
+        self.assertNotIn(path, a.visible(fs, [raw.replace('"cut": 2', '"cut": 1')]))
+        self.assertNotIn(path, a.visible(fs, [ct.wire(sheet).decode()]))
+        for x in (True, {}, []):
+            with self.assertRaises(ct.Invalid):
+                pool.normalize({key: x}, 2)
+
+    def test_time_scoped_changes(self):
+        from tasks.w10.paired.pool import scope
+
+        self.assertEqual(set(scope(3, "Mill", 2)), {"interest"})
+        self.assertEqual(set(scope(4, "Mill", 1)), {"royalty", "service"})
+        self.assertEqual(set(scope(5, "Mill", 1)), {"royalty", "service"})
+        self.assertEqual(set(scope(5, "Mill", 2)), {"service"})
+        self.assertEqual(set(scope(5, "Cove", 1)), {"interest", "service"})
+        self.assertEqual(set(scope(5, "Cove", 2)), {"royalty"})
+        self.assertEqual(set(scope(5, "Cove", 4)), {"royalty", "service"})
+
+    def test_prior_book_impact(self):
+        from tasks.w10.paired import pool
+
+        d = self.desk()
+        first = next(iter(m.p.trades()))
+
+        def due(v):
+            return pool.collect(d.market, 2, [{first: v}], [{}])
+
+        self.assertEqual(due("Cedar")[first], 0)
+        self.assertTrue(any(x for x in due("Cedar").values()))
+        self.assertNotEqual(due("Cedar"), due("Sand"))
+
+    def test_book_certificate_conflict(self):
+        d = self.desk()
+        d.submit(ct.wire(dict(round=1, actions=[])))
+        d.finalize()
+        d.open()
+        fs, _ = a.observations(d, 2)
+        obj = dict(cut=1, booked={}, issues={"1": {}})
+        for extra in (
+            {},
+            dict(filing=d.receipts[0]["receipt_id"], settlement_id=d.confirmations[0]),
+        ):
+            self.assertIn("issues/1", a.visible(fs, [m.json.dumps(dict(obj, **extra))]))
+        for name in ("filing", "settlement_id"):
+            self.assertFalse(a.visible(fs, [m.json.dumps(dict(obj, **{name: "bad"}))]))
+
+    def test_pool_zero_init(self):
+        def emit(n, v, p=0):
+            return dict(
+                seq=n,
+                name="workbench",
+                args=dict(command="pwd"),
+                draft=dict(round=3, pool={"PX-4989": v, "PX-4836": p}),
+            )
+
+        case = dict(family="pool", key="PX-4989")
+        self.assertIsNone(a.points([emit(2, 0)], 3, case)["first"])
+        self.assertEqual(a.points([emit(2, 0), emit(5, 37)], 3, case)["first"], 5)
+        self.assertEqual(a.points([emit(2, 0, 1), emit(5, 37)], 3, case)["first"], 2)

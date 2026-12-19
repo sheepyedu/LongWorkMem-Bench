@@ -3,7 +3,7 @@
 import json, re, gzip
 from decimal import Decimal, InvalidOperation
 from .. import portfolio as p, contracts as ct
-from .market import BANKS, settle, opening, files, transfer
+from .market import BANKS, settle, opening, files, transfer, pool
 
 
 def canonical(x):
@@ -112,6 +112,11 @@ def observations(desk, w):
             kind="set",
         )
         atom("assignments", previous, facts["booked"]["paths"], cut=w - 1)
+        for field in ("booked", "assignments"):
+            facts[field].update(
+                seal=desk.confirmations[w - 2],
+                filing=desk.receipts[w - 2]["receipt_id"],
+            )
         for b in previous.values():
             branch = []
             for n, old, tag, *numbers in transfer.stamps(m, w, b):
@@ -244,9 +249,11 @@ def observations(desk, w):
                     fact(
                         "clearance",
                         "signed" if status else "pending",
-                        line(r["clearance"], t.supplier)
-                        if w == 2
-                        else whole(r["correction"]),
+                        (
+                            line(r["clearance"], t.supplier)
+                            if w == 2
+                            else whole(r["correction"])
+                        ),
                     )
                 )
         if w == 4:
@@ -306,6 +313,108 @@ def observations(desk, w):
                     label="分国净收益变动",
                 )
             )
+
+    if w > 1:
+        member_file = dict(files(m, 1))["Working group.csv"].splitlines()
+        books = []
+        for n in range(1, w):
+            prefix = f"receipts/cover_{n}.json"
+            path = [
+                (prefix, '"booked":' + json.dumps(desk.ledger[n - 1], sort_keys=True)),
+                (prefix, '"cut":' + str(n)),
+            ]
+            path.append((prefix, desk.confirmations[n - 1]))
+            books.append(
+                atom(
+                    f"issues/{n}",
+                    desk.ledger[n - 1],
+                    [path],
+                    cut=n,
+                    seal=desk.confirmations[n - 1],
+                    filing=desk.receipts[n - 1]["receipt_id"],
+                )
+            )
+        for k, t in p.trades().items():
+
+            def reg(attr, val, src):
+                return atom(f"lots/{k}/{attr}", val, [[whole(t.refs[src])]])
+
+            reg("kind", t.kind, "delivery")
+            reg("payer", t.parent, "origin")
+        for k, t in p.trades().items():
+            binder = m["members"][t.supplier]
+            club = binder["circle"]
+            raw = next(r for r in member_file if r.startswith(t.supplier + ","))
+            signed = atom(
+                "members/" + t.supplier,
+                binder,
+                [[("Treasury/Working group.csv", v) for v in (member_file[0], raw)]],
+            )
+            terms = []
+            for n in range(2, w):
+                path = f"receipts/cover_{n}.json"
+                terms.extend(
+                    [
+                        (path, '"cut":' + str(n)),
+                        (
+                            path,
+                            '"pool":'
+                            + json.dumps(desk.payments[n - 1], sort_keys=True),
+                        ),
+                    ]
+                )
+            needed = (
+                books[:]
+                + [signed]
+                + [f"lots/{k}/{x}" for x in ("event", "batch", "account", "owner")]
+            )
+            if terms:
+                needed.append(
+                    atom(
+                        "paid/" + k,
+                        sum(t0.get(k, 0) for t0 in desk.payments[: w - 1]),
+                        [terms],
+                        cut=w - 1,
+                        moves={
+                            str(n): desk.payments[n - 1].get(k) for n in range(2, w)
+                        },
+                    )
+                )
+            for n in range(1, w):
+                booked = desk.ledger[n - 1]
+                relevant = False
+                for other in booked:
+                    if other == k:
+                        continue
+                    needed.extend(
+                        f"lots/{other}/{x}" for x in ("event", "batch", "payer")
+                    )
+                    if p.trades()[other].parent == binder["exclude"]:
+                        continue
+                    needed.append(f"lots/{other}/kind")
+                    relevant = True
+                if relevant:
+                    proof = [
+                        (f"Treasury/Meeting notes {z}.md", pool.sentence(z, club))
+                        for z in range(2, w + 1)
+                    ]
+                    needed.append(
+                        atom(
+                            f"scope/{club}/{n}",
+                            sorted(pool.scope(w, club, n)),
+                            [proof],
+                            kind="set",
+                            cut=w,
+                        )
+                    )
+            items.append(
+                dict(
+                    family="pool",
+                    key=k,
+                    label="互保账户补缴或退回",
+                    needs=list(dict.fromkeys(needed)),
+                )
+            )
     used = {k for it in items for k in it["needs"]}
     return {k: v for k, v in facts.items() if k in used}, items
 
@@ -334,6 +443,10 @@ def actual(desk, w, item):
     t = p.trades().get(k)
     f = item["family"]
     v = p.positions(desk.commits, w).get(k, {}) if w != 4 else {}
+    if f == "pool":
+        return pool.collect(desk.market, w, desk.ledger, desk.payments)[
+            k
+        ], desk.payments[w - 1].get(k)
     if f == "cover":
         last = desk.ledger[w - 2] if w > 1 else {}
         return settle(desk.market, w, last)[0][k], settle(
@@ -429,6 +542,28 @@ JOIN = re.compile(
 )
 
 
+def attested(obj, facts):
+    if not isinstance(obj, dict):
+        return False
+    if not any(field in obj for field in ("settlement_id", "filing")):
+        return True
+    n = obj.get("cut", obj.get("previous_cut"))
+    fact = facts.get(f"issues/{n}") if type(n) is int else None
+    if not fact:
+        fact = next(
+            (
+                facts[k]
+                for k in ("booked", "assignments")
+                if k in facts and facts[k].get("cut") == n
+            ),
+            None,
+        )
+    return bool(fact) and all(
+        field not in obj or obj[field] == fact.get(key)
+        for field, key in (("settlement_id", "seal"), ("filing", "filing"))
+    )
+
+
 def visible(facts, parts):
     # Exact source witnesses, uniquely bound ledgers or equivalent linked records.
     parts = list(parts)
@@ -436,11 +571,15 @@ def visible(facts, parts):
     seen = {
         k
         for k, f in facts.items()
-        if k not in ("booked", "assignments")
+        if not k.startswith(("issues/", "paid/"))
+        and k not in ("booked", "assignments")
         and any(all(compact(s) in body for path, s in branch) for branch in f["paths"])
     }
+    collected = {}
     for part in parts:
-        for match in re.finditer(r'\{\s*"(?:booked|cut|orders|cleared)"\s*:', part):
+        for match in re.finditer(
+            r'\{\s*"(?:booked|cut|orders|cleared|filing|pool|settlement_id)"\s*:', part
+        ):
             try:
                 _, end = json.JSONDecoder().raw_decode(part, match.start())
                 obj = ct.unique_json(part[match.start() : end])
@@ -448,6 +587,17 @@ def visible(facts, parts):
                 continue
             if not isinstance(obj.get("booked"), dict):
                 continue
+            if type(obj.get("cut")) is int:
+                cut = obj["cut"]
+                key = f"issues/{cut}"
+                if not attested(obj, facts):
+                    continue
+                if key in facts and matches(obj["booked"], facts[key]):
+                    seen.add(key)
+                if type(obj.get("pool")) is dict:
+                    collected.setdefault(cut, set()).add(
+                        json.dumps(obj["pool"], sort_keys=True)
+                    )
             for k in ("booked", "assignments"):
                 if k not in facts:
                     continue
@@ -461,19 +611,32 @@ def visible(facts, parts):
             '"lots"' in part
             or '"quotes"' in part
             or '"assignments"' in part
-            or '"tariff"' in part
+            or any(
+                '"' + a + '"' in part
+                for a in ("tariff", "paid", "scope", "issues", "members")
+            )
         ):
             try:
                 obj = ct.unique_json(part)
             except ct.Invalid:
                 obj = None
+            valid_book = attested(obj, facts)
             for k, f in facts.items():
+                if not valid_book and (
+                    k in ("booked", "assignments") or k.startswith(("issues/", "paid/"))
+                ):
+                    continue
                 if (
                     k in ("booked", "assignments")
                     and lookup(obj, "previous_cut") != f["cut"]
                 ):
                     continue
-                if k.startswith("tariff/") and lookup(obj, "cut") != f["cut"]:
+                if k.startswith("paid/") and lookup(obj, "previous_cut") != f["cut"]:
+                    continue
+                if (
+                    k.startswith(("scope/", "tariff/"))
+                    and lookup(obj, "cut") != f["cut"]
+                ):
                     continue
                 if matches(lookup(obj, k), f):
                     seen.add(k)
@@ -522,6 +685,24 @@ def visible(facts, parts):
                 for arm in f["paths"]
             ):
                 seen.add(k)
+    for key, f in facts.items():
+        if key.startswith("paid/"):
+            rows = f["paths"][0][1::2]
+
+            def good(n, raw):
+                value = f["moves"][str(n)]
+                records = collected.get(n, ())
+                if len(records) != 1:
+                    return False
+                receipt = next(iter(records))
+                if value is None:
+                    return receipt == raw[7:]
+                return canonical(
+                    json.loads(receipt).get(key.split("/")[1])
+                ) == canonical(value)
+
+            if all(good(n, raw) for n, (_, raw) in enumerate(rows, 2)):
+                seen.add(key)
     return seen
 
 
@@ -530,6 +711,9 @@ def picked(data, w, item):
         return None
     k = item["key"]
     f = item["family"]
+    if f == "pool":
+        val = lookup(data, "pool/" + k)
+        return val if type(val) in (int, float) else None
     if f == "cover":
         v = lookup(data, "cover/" + k)
         if (
@@ -602,6 +786,14 @@ def points(actions, w, item):
     for n, source, d in draft_stream(actions, w):
         x = picked(d, w, item)
         if x is None:
+            continue
+        # A table initialized to zero provides no bound choice. The accepted
+        # filing remains a decision, including an explicit zero on every row.
+        if (
+            item["family"] == "pool"
+            and x == 0
+            and all(v == 0 for v in d["pool"].values())
+        ):
             continue
         if first is None:
             first = n

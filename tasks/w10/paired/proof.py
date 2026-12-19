@@ -10,6 +10,20 @@ def whole(v):
 def solve(family, key, inputs):
     """Reconstruct this field using just the selected path of A/B atoms."""
     lot = lambda name: inputs[f"lots/{key}/{name}"]
+    if family == "pool":
+        values = inputs["members/" + lot("owner")]
+        due = -inputs.get("paid/" + key, 0)
+        for k, v in inputs.items():
+            if not k.startswith("issues/"):
+                continue
+            issue = k.split("/")[-1]
+            for px, bank in v.items():
+                if px == key or inputs["lots/" + px + "/payer"] == values["exclude"]:
+                    continue
+                terms = inputs["scope/" + values["circle"] + "/" + issue]
+                if inputs["lots/" + px + "/kind"] in terms:
+                    due += values["shares"][bank]
+        return due
     if family == "income":
         total = 0
         for name, geo in inputs.items():

@@ -7,6 +7,7 @@ from .. import portfolio as p, portfolio_score, baselines, contracts as ct
 from ..session import read_events
 from ..corpus import Corpus
 from .proof import solve
+from . import pool
 from .market import Desk, disguise, settle, opening, PROMPTS, QUESTIONS
 from .measure import observations, answer_sheet, matches, visible, actual, lookup
 
@@ -29,7 +30,13 @@ def replay(corpus, journal, target):
             extra = logs[i + 1]
             assert extra["event"] == "cover"
             receipt = desk.submit(
-                ct.wire(dict(row["payload"], cover=extra["sheet"]["orders"]))
+                ct.wire(
+                    dict(
+                        row["payload"],
+                        cover=extra["sheet"]["orders"],
+                        pool=extra["sheet"]["pool"],
+                    )
+                )
             )
             assert (
                 receipt["receipt"] == row["receipt_id"]
@@ -50,6 +57,7 @@ def oracle(desk, w):
     return dict(
         round=w,
         actions=core + trades,
+        pool=pool.collect(desk.market, w, desk.ledger, desk.payments),
         cover=settle(desk.market, w, desk.ledger[-1] if desk.ledger else {})[0],
     )
 
@@ -109,7 +117,7 @@ def checks(folder, preview=None):
                 expected, got = actual(desk, w, item)
                 subset = {k: facts[k]["value"] for k in item["needs"]}
                 assert solve(item["family"], item["key"], subset) == expected, (w, item)
-                panel = "cover" if item["family"] == "cover" else "tax"
+                panel = item["family"] if item["family"] in ("cover", "pool") else "tax"
                 summary[panel] += expected == got
                 total[panel] += 1
         grade = original_score(desk)["score"]
@@ -118,7 +126,12 @@ def checks(folder, preview=None):
             original_score(copy) == original_score(desk) and copy.ledger == desk.ledger
         )
         result[mode] = dict(summary, legacy=grade, total=total)
-    assert result["correct"]["cover"] == 120 and result["correct"]["tax"] == 108
+    assert (
+        result["correct"]["cover"] == 120
+        and result["correct"]["tax"] == 108
+        and result["correct"]["pool"] == 96
+        and result["blank"]["pool"] == 0
+    )
     assert (
         result["correct"]["legacy"] == 100
         and result["blank"]["legacy"]
@@ -129,6 +142,9 @@ def checks(folder, preview=None):
     from .witness import controls as interventions
 
     result["endorsement"] = interventions()
+    from .witness import pool_checks
+
+    result["pool"] = pool_checks()
     return result
 
 

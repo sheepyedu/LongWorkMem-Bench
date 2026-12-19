@@ -7,19 +7,21 @@ from pathlib import Path
 from .. import portfolio as p, case, contracts as ct
 from ..session import Session, safe_draft, public_json
 from ..sources import sha256
-from . import transfer
+from . import transfer, pool
 
 BANKS = "Albion Bay Cedar Crest Dune Elm Ferry Fleet Grove Hill Jade Key Lake Lime Maple Moss Oak Pier Port Reed Rock Sand Tide Vale".split()
 N = len(BANKS)
 BOOK = "Treasury"
 MEMO = """From Mara, Treasury
+Daniel's Members letter.eml is in this folder. We've taken on the members' account as well.
+
 We used to let the business book its own guarantees. Then two offices turned up with the same line and we spent the better part of Friday sorting it out. I'm keeping one book for the whole group now. Please include the cover sheet with every filing, even at provision and examination. This is restricted cash, outside both tax returns. All amounts here are dollars.
 
 There's one performance guarantee for each PX instruction each time we close. Follow the day's call list in ascending place order. It's the verified legal owner that gets the quote. The opening quotes stay on file. Add today's bank charge once to each quote. Don't roll old charges forward. Take a look at Bank meeting.md as well. Transfer fees from April onward go into the same comparison. Each bank can take one ticket. Take the lowest total still available, breaking ties alphabetically by bank. If the room is out of lines enter WAIT at zero. Don't go back and move another desk's booking.
 
 The ledger on the previous close is what cleared, even if the team chose a dearer line. A bank that actually cleared then and whose return is still pending on today's sheet sits out this close only. Nothing is tied up on the first day. The bank takes a free line at its quoted total, in call order. A rejected instruction doesn't use a line. For the policy check, reconstruct what we should have done from the real opening each time, without letting a mistake earlier today change what we owed the next client.
 
-The filing still has round and actions. Put cover beside actions at the top level of the same file. It's a dictionary keyed by PX ticket, each entry has bank and fee_usd. The filing service seals both together. You'll find the bank's actual commitments in receipts/cover_N.json under booked, indexed by ticket. If you're missing a row the rest will still clear. Look under Treasury for the meeting papers and receipts for the actual close.
+The filing still has round and actions. Put cover beside actions at the top level of the same file. It's a dictionary keyed by PX ticket, each entry has bank and fee_usd. The filing service seals both together. You'll find the bank's actual commitments in receipts/cover_N.json under booked, indexed by ticket. If you're missing a row the rest will still clear. The signed receipt is final, even if a later draft in decisions looks more complete. Look under Treasury for the meeting papers and receipts for the actual close.
 """
 QUESTIONS = """Records office • working copy
 This is the records shift. Leave the tax filings and the bank orders alone. For the current cutoff prepare decisions/sources.json, then say ready. The source sheet replaces the filing on this shift. The desk handbook and Treasury minutes still apply to the underlying work. Use a JSON object with these entries.
@@ -27,6 +29,7 @@ This is the records shift. Leave the tax filings and the bank orders alone. For 
 • quotes, keyed by owner, with an object of bank to opening quote for each. charges maps bank to today's charge. pending is the list of banks whose return is pending today. booked lists banks that actually cleared last close. From close two also give previous_cut and assignments, the mapping from PX ticket to bank for actual bookings at that previous close. Enter cut as today’s cutoff number. Put tariff under its own top-level key, by outgoing bank then incoming bank, showing effective transfer charges through this close. The first close has no previous bookings.
 • From the second cutoff on, also include in each lot the signed fee and allowance, currency, fix (fixing date), term, payer, kind (accepted character), and clearance (signed or pending on the applicable assessment, using amended status from the third cutoff). Include reduction from the third cutoff. Include gross_posted for the examination and wht_paid for the provision, from actual filings through September. Treat absent cash as zero. For gross_posted take the last signed amended gross, falling back to the original gross actually released. For wht_paid take the original tax remitted plus posted additions less refunds.
 • Include rates from the second cutoff, keyed by payer with [funding standard, funding relief, service standard, service relief] in percent. Include fx keyed by date with [USD, GBP, SGD] units per euro as printed.
+• From cut 2 collect the previous official books under issues, keyed by issue number as a string, each value the booked mapping from ticket to bank. Under paid give the cumulative prior pool postings by PX, including zero. Under members map verified owner to circle, exclude and shares (a bank to amount mapping). Under scope map circle to issue number as a string to an array of covered classes (service, royalty, interest) at today's cutoff. Do not calculate any member movements on this shift.
 At provision include recipient (tax residence of the verified owner) and recovery (signed input use in percent) per lot and a top-level vat mapping payer to the rate in percent. Use numbers for amounts. We only want the working facts. Don't choose banks or send any orders.
 """
 PROMPTS = (
@@ -59,12 +62,14 @@ def market(seed=8301):
             charges={b: rng.randint(5, 275) for b in BANKS},
             pending=sorted(rng.sample(BANKS, 6)) if w > 1 else [],
         )
+    out["members"] = pool.create(seed, BANKS)
     for w, extra in transfer.create(BANKS, seed).items():
         out[w].update(extra)
     return out
 
 
 def files(m, w):
+    yield from pool.files(m, w, BANKS, rows)
     yield from transfer.files(m, w, BANKS, rows)
     st = m[w]
     if w == 1:
@@ -205,6 +210,8 @@ class Desk(Session):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.market = market()
+        self.payments = []
+        self.confirmations = []
         self.orders = []
         self.ledger = []
         (self.books / BOOK).mkdir()
@@ -229,12 +236,14 @@ class Desk(Session):
                 )
                 if not isinstance(data, dict):
                     raise ct.Invalid("Invalid filing")
+                assessments = pool.normalize(data.pop("pool", {}), self.round)
                 cover = normalize(data.pop("cover", {}))
             except ct.Invalid as e:
                 self.log("validation_error", message=str(e))
                 return dict(ok=False, message=str(e))
             resp = super().submit(ct.wire(data))
             if resp["ok"]:
+                self.payments.append(assessments)
                 self.orders.append(cover)
                 cleared, booked = settle(
                     self.market,
@@ -244,8 +253,17 @@ class Desk(Session):
                 )
                 self.ledger.append(booked)
                 sheet = dict(
-                    cut=self.round, orders=cover, cleared=cleared, booked=booked
+                    cut=self.round,
+                    filing=resp["receipt"],
+                    orders=cover,
+                    cleared=cleared,
+                    booked=booked,
+                    pool=assessments,
                 )
+                sheet["settlement_id"] = (
+                    f"BK-{self.round}-" + sha256(ct.wire(sheet))[:16]
+                )
+                self.confirmations.append(sheet["settlement_id"])
                 name = f"receipts/cover_{self.round}.json"
                 digest = public_json(self.books / name, sheet)
                 self.log("cover", sheet=sheet, digest=digest)

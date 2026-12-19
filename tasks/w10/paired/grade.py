@@ -110,7 +110,8 @@ def grade(out, source):
             pairs.extend(items)
         return dict(
             legacy=result["score"],
-            tax=summary([it for it in pairs if it["family"] != "cover"]),
+            tax=summary([it for it in pairs if it["family"] not in ("pool", "cover")]),
+            pool=summary([it for it in pairs if it["family"] == "pool"]),
             cover=summary([it for it in pairs if it["family"] == "cover"]),
             combined=summary(pairs),
             stages=stages,
