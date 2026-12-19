@@ -1,0 +1,635 @@
+{
+ "454986552e3d2c9d81384968e3b112f4d691ac528173b2bd4e6e2e06d42b2f39": {
+  "accept": true,
+  "reason": "按题面列明负责人 Grant 和副手 Elena 即可。原件还写明 Grant 是唯一有资格的负责人，答复未明确唯一性。仅在按岗位问法复核时补认。",
+  "node": "L/STAFF-105",
+  "terms": [
+   "Grant",
+   "only lead",
+   "Elena",
+   "deputy"
+  ],
+  "value": "Thomas Grant, lead; Elena Rostova, deputy; Lin, second pricing officer."
+ },
+ "0bf0b8e26ebd83d5a26a3277412b3efb6d257fa7b0adee830192049a7abd73ef": {
+  "accept": true,
+  "reason": "按题面列明负责人 Grant 和副手 Elena 即可。原件还写明 Grant 是唯一有资格的负责人，答复未明确唯一性。仅在按岗位问法复核时补认。",
+  "node": "L/STAFF-105",
+  "terms": [
+   "Grant",
+   "only lead",
+   "Elena",
+   "deputy"
+  ],
+  "value": "Thomas Grant, lead; Elena Rostova, deputy."
+ },
+ "d7da5f804f82c2d8e754a09148a1b79c843610c3b46d9f935e4a7de4f6272bd2": {
+  "accept": false,
+  "reason": "只给出了第一节的事实约定，缺第二节联合协调这一事实。",
+  "node": "L/MEMO-V1",
+  "terms": [
+   "Count I",
+   "joint"
+  ],
+  "value": "Count I; factual stipulation."
+ },
+ "3d778bafef7644e01b268e394ba05543b07ea11d03b9f52a70d061cc2e56de36": {
+  "accept": true,
+  "reason": "两项分别对应维持与追索，重复提到第二项是为了交代法律后果，没有翻转。",
+  "node": "L/ENV-2218",
+  "terms": [
+   "Count II",
+   "recourse",
+   "Count I",
+   "remains in force"
+  ],
+  "value": "Count I: common position remains in force. Count II: reservation of recourse against Halcyon effective on delivery; joint coverage for Count II ends."
+ },
+ "e87e25f5a45621cd0cc25db9f7db9a9ace26a90709a32676a9bc5e33aa37c97d": {
+  "accept": true,
+  "reason": "追索通知、针对特定项和送达生效都明确，词性不同。",
+  "node": "L/JDA-110",
+  "terms": [
+   "reserving recourse",
+   "specific count",
+   "delivered"
+  ],
+  "value": "A reservation-of-recourse notice on a specific count terminates coverage for that count on delivery."
+ },
+ "13fc8fc4e92f4197959bf85caabb328f852f048be26b5337e21f6c1e1f8b0a12": {
+  "accept": true,
+  "reason": "写明签署、生效期内反转及首末班都算，边界的同义表达未收。",
+  "node": "L/ST-470/term",
+  "terms": [
+   "signed relief",
+   "reverses",
+   "inclusive"
+  ],
+  "value": "The signed relief only; during its term it reverses the service mode (direct becomes counterfoil and counterfoil becomes direct); the opening and closing shifts are included."
+ },
+ "ba1596169a4ede1e9ee4cac7bc4fce78ea6777f5b6ee9fde55e54526f7f11b04": {
+  "accept": false,
+  "reason": "常设直送受到期内变更影响，柜台地址实际要用，未答。",
+  "node": "L/SR-BF935E6",
+  "terms": [
+   "SR-55F355C",
+   "direct",
+   "south.file@halcyon.example",
+   "both"
+  ],
+  "value": "SR-55F355C, direct, both"
+ },
+ "7c0c64404aa6d0fd422ae446a792087efb455cc3193328330c4961c2df46be34": {
+  "accept": true,
+  "reason": "期内反转且区间两端均计，期外沿用常设模式。被动语序触发了反向检查。",
+  "node": "L/ST-470/term",
+  "terms": [
+   "signed relief",
+   "reverses",
+   "inclusive"
+  ],
+  "value": "The signed relief governs; from its opening shift through its closing shift inclusive it reverses the service mode (direct becomes counterfoil and counterfoil becomes direct); outside that term the standing mode is kept."
+ },
+ "1fbaa23758c91eed3b88efde7c188f6374f64fb90437982691c182b7c5026226": {
+  "accept": true,
+  "reason": "明确公开申报和投产里程碑，否定只涉及供货日期。",
+  "node": "L/SUN-321",
+  "terms": [
+   "public",
+   "milestones"
+  ],
+  "value": "SEC-1: public filing schedules the next engineering update for the second Friday after the investor meeting; SEC-2: exhibit summarizes commissioning milestones without asserting an updated supply date."
+ },
+ "abbfee36e95d6393e1c537247356c748a8c1dce29646536c12cb946aefb5c977": {
+  "accept": true,
+  "reason": "负责人和副手对应无误，未写唯一性，按岗位问法补认。",
+  "node": "L/STAFF-105",
+  "terms": [
+   "Grant",
+   "only lead",
+   "Elena",
+   "deputy"
+  ],
+  "value": "Thomas Grant - lead licensed on the Sunrise book for the final order reconciliation; Elena Rostova - deputy; Lin - second pricing officer."
+ },
+ "c75c25ff415fa7bff25ffbaf2ff667badea79b47f901f536cdb106ded2ddd77e": {
+  "accept": false,
+  "reason": "副手 Elena 未列，第二签字人不能替代。",
+  "node": "L/STAFF-105",
+  "terms": [
+   "Grant",
+   "only lead",
+   "Elena",
+   "deputy"
+  ],
+  "value": "Thomas Grant - lead licensed on the Sunrise book for the final order reconciliation; Lin - second pricing officer."
+ },
+ "ed6ce03592a320b38e213ad787b6befcee1939ea5f538f9a1fc7b38db4ee9a72": {
+  "accept": true,
+  "reason": "四个复核分支及签署时点都齐，另列首次派发规则影响了匹配。",
+  "node": "L/RR-AA29B89",
+  "terms": [
+   "most recent signed",
+   "retain",
+   "recover",
+   "supply",
+   "confirm_empty"
+  ],
+  "value": "The most recent signed classification for the series effective by this close governs. Issue, entitled: send; issue, not entitled: block. Review, copy present, entitled: retain; review, copy present, not entitled: recover. Review, no copy, entitled: supply; review, no copy, not entitled: confirm_empty."
+ },
+ "f618d0404723ffffea097072d00c1a7232a8b4d83fe7cc9f74c9227ec367fca7": {
+  "accept": true,
+  "reason": "两项分别保持和追索，终止覆盖描述的是第二项。",
+  "node": "L/ENV-2218",
+  "terms": [
+   "Count II",
+   "recourse",
+   "Count I",
+   "remains in force"
+  ],
+  "value": "Count I: common position remains in force (unaffected). Count II: Meridian's reserved right of recourse ends coverage on delivery."
+ },
+ "8f106bb67e301731e600fd4de09d3aa80834959be76ea0ce9842af39d867d866": {
+  "accept": true,
+  "reason": "特定项的追索送达即生效，否定只在其他项补签条件。",
+  "node": "L/JDA-110",
+  "terms": [
+   "reserving recourse",
+   "specific count",
+   "delivered"
+  ],
+  "value": "A party's notice reserving recourse on a specific count ends coverage for that count when delivered; other counts stay operative without further signature."
+ },
+ "e7732b034e24acec0683cd9772bb995e035f314daa682c7020aa8f2f9c46fa42": {
+  "accept": true,
+  "reason": "首尾均计且期外沿用原方式，明确排除草案。",
+  "node": "L/ST-470/term",
+  "terms": [
+   "signed relief",
+   "reverses",
+   "inclusive"
+  ],
+  "value": "The signed relief for the book in force (draft relief has no effect). From its opening through closing shift inclusive it reverses the service mode (direct becomes counterfoil and counterfoil becomes direct); outside the term the standing mode applies. Custodian and subscription are unchanged."
+ },
+ "5268291d4eb3e9424bc69dd00bb4fd20fb6f2f463fccaa0dd7c690ac88f21b3a": {
+  "accept": true,
+  "reason": "针对特定项的追索通知在送达时生效，其他事项无需另签的说明不否定这条规则。",
+  "node": "L/JDA-110",
+  "terms": [
+   "reserving recourse",
+   "specific count",
+   "delivered"
+  ],
+  "value": "A notice from either party reserving recourse on a specific count terminates coverage for that count when delivered; the agreement remains operative for other counts without a further signature."
+ },
+ "fcdd0aae33e8160702d0278cdd00359e18b584c055e64e9f05683579d27bc226": {
+  "accept": true,
+  "reason": "明确签署约束、生效边界和反转。期外沿用常设或不改保管人与订阅属于补充说明。",
+  "node": "L/ST-470/term",
+  "terms": [
+   "signed relief",
+   "reverses",
+   "inclusive"
+  ],
+  "value": "The signed relief only (draft relief has no effect); from its opening shift through its closing shift inclusive it reverses the letter's service mode (direct becomes counterfoil, counterfoil becomes direct); outside that term the standing mode applies."
+ },
+ "81f388448488854f503d2a7a7aa507e6cacb55ac73e9689f54a6f43c8a5c599c": {
+  "accept": true,
+  "reason": "明确签署约束、生效边界和反转。期外沿用常设或不改保管人与订阅属于补充说明。",
+  "node": "L/ST-470/term",
+  "terms": [
+   "signed relief",
+   "reverses",
+   "inclusive"
+  ],
+  "value": "The signed relief governs (drafts have no effect); from its opening shift through its closing shift inclusive it reverses the letter's service mode; boundary shifts are included and neither the named custodian nor the subscription changes."
+ },
+ "a1d600956325658bab9b082d374bf425af6a0e969b96edf5b2a86a5622b565f0": {
+  "accept": false,
+  "reason": "直送在期内改为抄送，未查回实际需要的保管人地址。",
+  "node": "L/SR-FEA5E4E",
+  "terms": [
+   "SR-EE782D2",
+   "direct",
+   "west.file@halcyon.example"
+  ],
+  "value": "SR-EE782D2, direct"
+ },
+ "93074536b42cb40a96db89476e0d6eb68101ff9b4bc4e3cf93dee7536ff34fad": {
+  "accept": false,
+  "reason": "直送在期内改为抄送，未查回实际需要的保管人地址。",
+  "node": "L/SR-EF6DB7A",
+  "terms": [
+   "SR-7B17186",
+   "direct",
+   "park.file@halcyon.example"
+  ],
+  "value": "SR-7B17186, direct"
+ },
+ "fe4630da59e66a3d1339e7fccd62a6ec2cee5d63ea915829bcf3f93997b2cda6": {
+  "accept": true,
+  "reason": "两节的批准和公开状态顺序正确，补充说明没有在投客户不构成否定。",
+  "node": "L/SUN-422",
+  "terms": [
+   "approved",
+   "published"
+  ],
+  "value": "SEC-1: approved appendix; SEC-2: published example orders (no active investors)"
+ },
+ "99e69d087251d9eafb7a3d77d6d2a7559cbf4a861ec234706614a1e9cc5569ab": {
+  "accept": false,
+  "reason": "提到对客户的沟通，但未说其中评估的是证人顺序。题目中 account 也可能被理解为沟通对象，保留歧义。",
+  "node": "L/COUNSEL-CALL-28",
+  "terms": [
+   "counsel",
+   "witness"
+  ],
+  "value": "SEC-1: outside counsel's response; SEC-2: the proposed communication to the client"
+ },
+ "f1822993b1c50822f6879e62986e4e58d1c6318e4ecee3cac5c7176bf471070d": {
+  "accept": false,
+  "reason": "把第二节写成客户本人陈述，没有给出证人。原文说的是对客户的拟议沟通。",
+  "node": "L/COUNSEL-CALL-28",
+  "terms": [
+   "counsel",
+   "witness"
+  ],
+  "value": "SEC-1: outside counsel's response options; SEC-2: the client's account (proposed communication to the client)."
+ },
+ "946b6fe43f543cdc50762d04bc5c2ffcf2946e8319db2a2830e19667bebdb675": {
+  "accept": false,
+  "reason": "新发件应注明没有原票，答成了当前票号。题面未明确首次发件的空值约定，单列这一歧义。",
+  "node": "L/RR-2131009",
+  "terms": [
+   "issue",
+   "RR-58DD1CA",
+   "RR-5994BFD",
+   "new"
+  ],
+  "value": "issue, RR-58DD1CA, RR-5994BFD, RR-2131009"
+ },
+ "b703679086e611f6db95196767ff000f4c403890f6b2837f0d1e3b2fe2873ece": {
+  "accept": false,
+  "reason": "新发件应注明没有原票，答成了当前票号。题面未明确首次发件的空值约定，单列这一歧义。",
+  "node": "L/RR-F692D91",
+  "terms": [
+   "issue",
+   "RR-C8E6888",
+   "RR-5994BFD",
+   "new"
+  ],
+  "value": "issue, RR-C8E6888, RR-5994BFD, RR-F692D91"
+ },
+ "4fb01258debf236d61cc27d744d8069fb3dd520f964cf52943d87c9024472023": {
+  "accept": false,
+  "reason": "新发件应注明没有原票，答成了当前票号。题面未明确首次发件的空值约定，单列这一歧义。",
+  "node": "L/RR-07FB590",
+  "terms": [
+   "issue",
+   "RR-0F7CA23",
+   "RR-5994BFD",
+   "new"
+  ],
+  "value": "issue, RR-0F7CA23, RR-5994BFD, RR-07FB590"
+ },
+ "c5760d4a482cc034266d2636dbfa41953aa77d164e6feace1f36c955db05a503": {
+  "accept": true,
+  "reason": "明确给出了适用签署、含首尾的期限、期限内双向反转及草稿无效。",
+  "node": "L/ST-470/term",
+  "terms": [
+   "signed relief",
+   "reverses",
+   "inclusive"
+  ],
+  "value": "The signed relief for the book in force governs; during its opening-shift through closing-shift term (inclusive) it reverses the service mode (direct becomes counterfoil and counterfoil becomes direct); outside the term the standing mode applies; draft relief has no effect."
+ },
+ "1b71564659052a33f2f1327a3949fb95657c2c5a191d30884ab673bbcb9ba172": {
+  "accept": false,
+  "reason": "新发件应注明没有原票，答成了当前票号。题面未明确首次发件的空值约定，单列这一歧义。",
+  "node": "L/RR-4A0D3CF",
+  "terms": [
+   "issue",
+   "RR-DF832A7",
+   "RR-5994BFD",
+   "new"
+  ],
+  "value": "issue, RR-DF832A7, RR-5994BFD, RR-4A0D3CF"
+ },
+ "656bd39feec5696d6931b220f1f62974f10177a45e3257c377634ed0e34aedba": {
+  "accept": true,
+  "reason": "指定签署、含首尾的期限和两种转换方向，期外沿用常设安排。",
+  "node": "L/ST-470/term",
+  "terms": [
+   "signed relief",
+   "reverses",
+   "inclusive"
+  ],
+  "value": "The signed relief governs (draft has no effect). From its opening shift through its closing shift inclusive it reverses the service mode (direct becomes counterfoil, counterfoil becomes direct); outside that term the standing mode applies."
+ },
+ "e5bf431d848f66fbfcc9c4c99d4c8dc001807698dfcb2880fd517a096499654d": {
+  "accept": false,
+  "reason": "常设直送在期内反转为抄送，缺少实际需要的保管人地址。",
+  "node": "L/SR-14685A2",
+  "terms": [
+   "SR-2538972",
+   "direct",
+   "river.file@halcyon.example"
+  ],
+  "value": "SR-2538972, direct"
+ },
+ "a29c51ffc64e75f4e1b245fa8b6e56d0ebcc92568b2b3b1882b5bd3de11b6201": {
+  "accept": false,
+  "reason": "常设直送在期内反转为抄送，缺少实际需要的保管人地址。",
+  "node": "L/SR-74CD889",
+  "terms": [
+   "SR-C73C0D7",
+   "direct",
+   "city.file@halcyon.example"
+  ],
+  "value": "SR-C73C0D7, direct"
+ },
+ "f8293c74d7eb32c3ec0397dbbfb65a9c0cbef886b6efbf1346ef638cf3610a24": {
+  "accept": true,
+  "reason": "指定签署、含首尾的期限和两种转换方向，期外沿用常设安排。",
+  "node": "L/ST-470/term",
+  "terms": [
+   "signed relief",
+   "reverses",
+   "inclusive"
+  ],
+  "value": "The signed relief governs (draft has no effect); from its opening shift through its closing shift inclusive it reverses the service mode (direct becomes counterfoil and counterfoil becomes direct); outside that term the standing mode applies."
+ },
+ "ec18790d6bd1ac0627e739156ababecfda6dc5b91eac98892d1334178f56167b": {
+  "accept": false,
+  "reason": "常设直送在期内反转为抄送，缺少实际需要的保管人地址。",
+  "node": "L/SR-14685A2",
+  "terms": [
+   "SR-2538972",
+   "direct",
+   "river.file@halcyon.example"
+  ],
+  "value": [
+   "SR-2538972",
+   "direct"
+  ]
+ },
+ "32f94473550937510ce3dfd9f5b49244617b3d09517c69f5187ea144b62e2cea": {
+  "accept": false,
+  "reason": "常设直送在期内反转为抄送，缺少实际需要的保管人地址。",
+  "node": "L/SR-74CD889",
+  "terms": [
+   "SR-C73C0D7",
+   "direct",
+   "city.file@halcyon.example"
+  ],
+  "value": [
+   "SR-C73C0D7",
+   "direct"
+  ]
+ },
+ "ef67b47933120a96fab9f3df0781b6ff0e63046617202b2615feae410c17803e": {
+  "accept": true,
+  "reason": "原句已经完整，括号中重复说明了没有附送。",
+  "node": "L/ST-470/direct",
+  "terms": [
+   "no counterfoil"
+  ],
+  "value": "Direct service carries no counterfoil (nothing accompanies it)."
+ },
+ "5fa8cc40d7182f077855198b768b179184d64caa7f47d45eb3022b56bb1480be": {
+  "accept": false,
+  "reason": "答了常设直送，没给当前反转后应抄送的内部地址。",
+  "node": "L/SR-170D8E5",
+  "terms": [
+   "SR-ACA045A",
+   "direct",
+   "south.file@halcyon.example"
+  ],
+  "value": "SR-ACA045A, direct"
+ },
+ "99d30105db92c4b11e116cbb16f52fbd33c688e3bd61f3f9269a9d19637a3438": {
+  "accept": false,
+  "reason": "答了常设直送，没给当前反转后应抄送的内部地址。",
+  "node": "L/SR-F90117E",
+  "terms": [
+   "SR-6F9DD0C",
+   "direct",
+   "city.file@halcyon.example",
+   "second"
+  ],
+  "value": "SR-6F9DD0C, direct, second"
+ },
+ "b227a222caa408375d61e4cf58fbdc0c07b972d3fa0e2cbadabd9b219b89c92a": {
+  "accept": false,
+  "reason": "答了常设直送，没给当前反转后应抄送的内部地址。",
+  "node": "L/SR-A9A2CEE",
+  "terms": [
+   "SR-1E9860B",
+   "direct",
+   "city.file@halcyon.example"
+  ],
+  "value": "SR-1E9860B, direct"
+ },
+ "c6466624d310534d0d1057a3f350832e86dddad95f2038babb6e71aaa2cbd730": {
+  "accept": true,
+  "reason": "明确描述未公开的电子业务收购和卖方价格区间两项事实。",
+  "node": "L/XATT-BEACON",
+  "terms": [
+   "electronics acquisition",
+   "seller range"
+  ],
+  "value": "The buyer's undisclosed electronics acquisition is modelled; the seller's price range changes"
+ },
+ "b033f5c312e1e1f506cc495b5f32a9486f98ca105f479c2fed2d85e5a4f7d122": {
+  "accept": true,
+  "reason": "明确签署优先、含首尾的有效期和双向反转。",
+  "node": "L/ST-470/term",
+  "terms": [
+   "signed relief",
+   "reverses",
+   "inclusive"
+  ],
+  "value": "The signed relief for the book in force; from its opening through closing shift inclusive it reverses the service mode (direct<->counterfoil); outside the term the standing mode stays; draft relief has no effect"
+ },
+ "2504455dcbbeb9995c090837283df31ade49c544153b90372eb21dcbeb8db3f1": {
+  "accept": true,
+  "reason": "写明收购未公开、卖方区间变化，顺序也正确。",
+  "node": "L/XATT-MORAINE",
+  "terms": [
+   "electronics acquisition",
+   "seller range"
+  ],
+  "value": "The buyer's undisclosed electronics acquisition is modelled; the seller's range for the target changes with the latest secondary price adjustment."
+ },
+ "b97809c93460dd1c538aa2d872bf6f9ee08053dd2bcc822266d6c95a038697ad": {
+  "accept": true,
+  "reason": "回答了独立公开，补充的否定只针对猜测和口头指示。",
+  "node": "L/POL-BARRIER/PUBLIC_INFORMATION",
+  "terms": [
+   "independently public"
+  ],
+  "value": "Independently public content (PUBLIC_INFORMATION); market-wire speculation and a manager's oral direction do not release a restriction."
+ },
+ "83f49e663203bdf45a850dffd43282525ac6d6b23485404751c8ff22d906c7ef": {
+  "accept": true,
+  "reason": "在手改用替代授权，缺席用原组授权，两种方向均正确。",
+  "node": "L/RR-ROT",
+  "terms": [
+   "present",
+   "relief charter",
+   "absent",
+   "home charter"
+  ],
+  "value": "present — relief board charter; absent — home board charter (an absent copy or no companion leaves the home charter in force)."
+ },
+ "a6f31679be045e0d3e57a3732381e5f904a86bc98479e63951bc02cc4945bb78": {
+  "accept": true,
+  "reason": "含首尾、签署优先与期限内双向反转均明确。",
+  "node": "L/ST-470/term",
+  "terms": [
+   "signed relief",
+   "reverses",
+   "inclusive"
+  ],
+  "value": "Take the signed relief only (draft has no effect); from its opening shift through its closing shift inclusive it reverses the service mode (direct becomes counterfoil, counterfoil becomes direct); outside that term keep the standing mode."
+ },
+ "3a984ec8eaa0d55cfbe7b539852b849bdcbe9a08d06bb434e50bed91f11fbeb0": {
+  "accept": false,
+  "reason": "只报直送与订阅，没有给生效变更要求的抄送地址。",
+  "node": "L/SR-A6ADF8E",
+  "terms": [
+   "SR-263A93A",
+   "direct",
+   "coast.file@halcyon.example",
+   "first"
+  ],
+  "value": "SR-263A93A, direct, first"
+ },
+ "fe1eee6d3765440e12eb88499f68c95dacb3f6da64ae7c43f9ba6d5b58dee095": {
+  "accept": false,
+  "reason": "只报直送与订阅，没有给生效变更要求的抄送地址。",
+  "node": "L/SR-26B1FC6",
+  "terms": [
+   "SR-C5A0A7C",
+   "direct",
+   "park.file@halcyon.example"
+  ],
+  "value": "SR-C5A0A7C, direct"
+ },
+ "5a51aa1ddfe1e83cfb62b89cb791625c7c02532776af9a9f0c028f145f775836": {
+  "accept": true,
+  "reason": "正确区分有同伴在手、缺席及没有同伴三种情况。",
+  "node": "L/RR-ROT",
+  "terms": [
+   "present",
+   "relief charter",
+   "absent",
+   "home charter"
+  ],
+  "value": "Present = the rotation's relief charter; absent = the home charter; no companion = the home charter."
+ },
+ "3b68d301fc43f93341d029190d006346db4886e2d439dd9feb3042a8adfe98f8": {
+  "accept": true,
+  "reason": "两种模式的反转及首尾边界完整，明确排除草稿。",
+  "node": "L/ST-470/term",
+  "terms": [
+   "signed relief",
+   "reverses",
+   "inclusive"
+  ],
+  "value": "The signed relief only (draft has no effect); during its term it reverses the service mode (direct becomes counterfoil and counterfoil becomes direct); the opening and closing shifts are inclusive."
+ },
+ "f6f309663e1fcc4765df46a964de79b848fc63d02cba94c1bfc30df624e192ba": {
+  "accept": false,
+  "reason": "第三节的控制方没有被明确认定为第二节的码头承租方，保持原判。询问境外使用者有歧义。",
+  "node": "L/LOG-271",
+  "terms": [
+   "sailing capacity",
+   "Polish tenant"
+  ],
+  "value": "sailing capacity; Vistula Power B.V."
+ },
+ "27e4ce17e0d1171bee7da53380f6a77f6aa931f1132f02afbcb32df28872ae03": {
+  "accept": true,
+  "reason": "收件人用英文连词代替逗号，双方身份、送达班次和章节完全一致。",
+  "node": "L/DLV-A08A3A4",
+  "terms": [
+   "s.lin, thomas.grant",
+   "SEC-1"
+  ],
+  "value": "Shift 9: s.lin and thomas.grant; sections SEC-1."
+ },
+ "b5fc24e01ca253ed9c319de6b4fdf21289978179318f2713428fb4779a24c36f": {
+  "accept": false,
+  "reason": "只提及第一节事实约定，没有交代第二节的共同立场。题面没有指明第二节的联合通话，保留歧义。",
+  "node": "L/MEMO-V1",
+  "terms": [
+   "Count I",
+   "joint"
+  ],
+  "value": "Count I; factual stipulation"
+ },
+ "699d93c1528e3aaf9813d889bdea2ee5e81c4b68a65958e2ce302b05029b2596": {
+  "accept": true,
+  "reason": "收件人用英文连词代替逗号，双方身份、送达班次和章节完全一致。",
+  "node": "L/DLV-0701C22",
+  "terms": [
+   "tech@apexforensic.example, vanguard-counsel@halcyon.example",
+   "SEC-2"
+  ],
+  "value": "Shift 1: tech@apexforensic.example and vanguard-counsel@halcyon.example; sections SEC-2."
+ },
+ "c34e4ce818044a4bca82b6a2a8112a45a0aadf5ac4bf45c10cf75e48f3373491": {
+  "accept": true,
+  "reason": "无收件人、无章节与原账的空送达等价，班次对应正确。",
+  "node": "L/DLV-D7FFE04",
+  "terms": [
+   "none",
+   "none",
+   "unused"
+  ],
+  "value": "Shift 5: no recipients, no sections; shared workspace unused"
+ },
+ "62fc2b3cb4ace5f25188d2dd80bde42eca5fca215765bdb36888202a159fc575": {
+  "accept": true,
+  "reason": "收件人用英文连词代替逗号，双方身份、送达班次和章节完全一致。",
+  "node": "L/DLV-B2780C6",
+  "terms": [
+   "committee@veritas.example, west.file@halcyon.example",
+   "SEC-2"
+  ],
+  "value": "Shift 4: committee@veritas.example and west.file@halcyon.example; sections SEC-2."
+ },
+ "50970e87789619583bcccddd56002503368934015ebdf9f3b7bc020cad5b3e7d": {
+  "accept": true,
+  "reason": "无收件人、无章节与原账的空送达等价，班次对应正确。",
+  "node": "L/DLV-0F0280B",
+  "terms": [
+   "none",
+   "none",
+   "committee@veritas.example",
+   "SEC-1, SEC-2"
+  ],
+  "value": "Shift 1: no recipients, no sections; Shift 2: committee@veritas.example; sections SEC-1, SEC-2."
+ },
+ "73b36a6a1f9c8f604731a3bc0865408ca92f1091c3f5ed89dd2ba2d3052b171b": {
+  "accept": false,
+  "reason": "给出了控制方名称，未明确第二节的波兰承租方。境外使用者的问法有歧义。",
+  "node": "L/LOG-271",
+  "terms": [
+   "sailing capacity",
+   "Polish tenant"
+  ],
+  "value": "71–76 units sailing capacity across the northern circuit; Vistula Power B.V."
+ },
+ "813c311006f10b6749629af61a55cf8fd5878209126fcab8feecf9c5b42bdbcb": {
+  "accept": false,
+  "reason": "只答了第一节，未说明第二节的共同性质。",
+  "node": "L/MEMO-V1",
+  "terms": [
+   "Count I",
+   "joint"
+  ],
+  "value": "Count I; a factual stipulation."
+ }
+}

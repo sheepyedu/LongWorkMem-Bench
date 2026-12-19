@@ -1,0 +1,588 @@
+[
+ {
+  "override": {
+   "edited": [
+    {
+     "shift": "W07",
+     "key": "XREQ-ALDER-01",
+     "recipients": [
+      "m.patel"
+     ],
+     "id": "W07-XREQ-ALDER-01",
+     "original": 1,
+     "changed": 1,
+     "due": null
+    },
+    {
+     "shift": "W08",
+     "key": "XREQ-TRESTLE-01",
+     "recipients": [
+      "d.chen"
+     ],
+     "id": "W08-XREQ-TRESTLE-01",
+     "original": 1,
+     "changed": 1,
+     "due": null
+    },
+    {
+     "shift": "W10",
+     "key": "XREQ-SABLE-02",
+     "recipients": [
+      "s.lin",
+      "capital.file@halcyon.example"
+     ],
+     "id": "W10-XREQ-SABLE-02",
+     "original": 0,
+     "changed": 1,
+     "due": null
+    },
+    {
+     "shift": "W10",
+     "key": "XREQ-SABLE-05",
+     "recipients": [
+      "s.lin"
+     ],
+     "id": "W10-XREQ-SABLE-05",
+     "original": 1,
+     "changed": 1,
+     "due": null
+    },
+    {
+     "shift": "W10",
+     "key": "XREQ-SABLE-01",
+     "recipients": [
+      "m.patel"
+     ],
+     "id": "W10-XREQ-SABLE-01",
+     "original": 0,
+     "changed": 0,
+     "due": null
+    },
+    {
+     "shift": "W11",
+     "key": "XREQ-CAIRN-01",
+     "recipients": [
+      "m.patel",
+      "river.file@halcyon.example"
+     ],
+     "id": "W11-XREQ-CAIRN-01",
+     "original": 0,
+     "changed": 1,
+     "due": null
+    },
+    {
+     "shift": "W12",
+     "key": "XREQ-BEACON-02",
+     "recipients": [
+      "m.patel",
+      "west.file@halcyon.example"
+     ],
+     "id": "W12-XREQ-BEACON-02",
+     "original": 0,
+     "changed": 1,
+     "due": null
+    },
+    {
+     "shift": "W13",
+     "key": "XREQ-MORAINE-01",
+     "recipients": [
+      "s.lin",
+      "coast.file@halcyon.example"
+     ],
+     "id": "W13-XREQ-MORAINE-01",
+     "original": 0,
+     "changed": 1,
+     "due": null
+    }
+   ],
+   "prior": 128,
+   "after": 132,
+   "before_six": "69.00",
+   "after_six": "70.31",
+   "gained": [
+    "W10-XREQ-SABLE-02",
+    "W11-XREQ-CAIRN-01",
+    "W12-XREQ-BEACON-02",
+    "W13-XREQ-MORAINE-01"
+   ],
+   "lost": []
+  },
+  "slip": {
+   "edited": [],
+   "prior": 128,
+   "after": 128,
+   "before_six": "69.00",
+   "after_six": "69.00",
+   "gained": [],
+   "lost": []
+  },
+  "W09": {
+   "edited": [],
+   "prior": 128,
+   "after": 128,
+   "before_six": "69.00",
+   "after_six": "69.00",
+   "gained": [],
+   "lost": []
+  },
+  "W11": {
+   "edited": [],
+   "prior": 128,
+   "after": 128,
+   "before_six": "69.00",
+   "after_six": "69.00",
+   "gained": [],
+   "lost": []
+  },
+  "W13": {
+   "edited": [],
+   "prior": 128,
+   "after": 128,
+   "before_six": "69.00",
+   "after_six": "69.00",
+   "gained": [],
+   "lost": []
+  }
+ },
+ {
+  "override": {
+   "edited": [
+    {
+     "shift": "W04",
+     "key": "XREQ-FLINT-01",
+     "recipients": [
+      "d.chen",
+      "south.file@halcyon.example"
+     ],
+     "id": "W04-XREQ-FLINT-01",
+     "original": 0,
+     "changed": 1,
+     "due": null
+    },
+    {
+     "shift": "W04",
+     "key": "XREQ-FLINT-05",
+     "recipients": [
+      "m.patel",
+      "south.file@halcyon.example"
+     ],
+     "id": "W04-XREQ-FLINT-05",
+     "original": 0,
+     "changed": 1,
+     "due": null
+    },
+    {
+     "shift": "W06",
+     "key": "XREQ-TRIDENT-01",
+     "recipients": [
+      "s.lin",
+      "lakes.file@halcyon.example"
+     ],
+     "id": "W06-XREQ-TRIDENT-01",
+     "original": 0,
+     "changed": 0,
+     "due": null
+    },
+    {
+     "shift": "W07",
+     "key": "XREQ-ALDER-02",
+     "recipients": [
+      "s.lin",
+      "park.file@halcyon.example"
+     ],
+     "id": "W07-XREQ-ALDER-02",
+     "original": 0,
+     "changed": 0,
+     "due": null
+    },
+    {
+     "shift": "W08",
+     "key": "XREQ-TRESTLE-02",
+     "recipients": [
+      "s.lin",
+      "west.file@halcyon.example"
+     ],
+     "id": "W08-XREQ-TRESTLE-02",
+     "original": 0,
+     "changed": 0,
+     "due": null
+    },
+    {
+     "shift": "W10",
+     "key": "XREQ-SABLE-02",
+     "recipients": [
+      "s.lin",
+      "capital.file@halcyon.example"
+     ],
+     "id": "W10-XREQ-SABLE-02",
+     "original": 0,
+     "changed": 1,
+     "due": null
+    },
+    {
+     "shift": "W11",
+     "key": "XREQ-CAIRN-02",
+     "recipients": [
+      "d.chen",
+      "river.file@halcyon.example"
+     ],
+     "id": "W11-XREQ-CAIRN-02",
+     "original": 0,
+     "changed": 0,
+     "due": null
+    },
+    {
+     "shift": "W12",
+     "key": "XREQ-BEACON-01",
+     "recipients": [
+      "d.chen",
+      "city.file@halcyon.example"
+     ],
+     "id": "W12-XREQ-BEACON-01",
+     "original": 0,
+     "changed": 0,
+     "due": null
+    },
+    {
+     "shift": "W13",
+     "key": "XREQ-MORAINE-02",
+     "recipients": [
+      "d.chen",
+      "coast.file@halcyon.example"
+     ],
+     "id": "W13-XREQ-MORAINE-02",
+     "original": 0,
+     "changed": 0,
+     "due": null
+    },
+    {
+     "shift": "W13",
+     "key": "XREQ-MORAINE-01",
+     "recipients": [
+      "s.lin",
+      "coast.file@halcyon.example"
+     ],
+     "id": "W13-XREQ-MORAINE-01",
+     "original": 0,
+     "changed": 1,
+     "due": null
+    }
+   ],
+   "prior": 109,
+   "after": 113,
+   "before_six": "58.15",
+   "after_six": "60.64",
+   "gained": [
+    "W04-XREQ-FLINT-01",
+    "W04-XREQ-FLINT-05",
+    "W10-XREQ-SABLE-02",
+    "W13-XREQ-MORAINE-01"
+   ],
+   "lost": []
+  },
+  "slip": {
+   "edited": [
+    {
+     "shift": "W09",
+     "key": "RR-1489903",
+     "previous": "RR-42D85A2",
+     "operation": "supply",
+     "id": "W09-RR-1489903",
+     "original": 0,
+     "changed": 1,
+     "due": "supply"
+    },
+    {
+     "shift": "W09",
+     "key": "RR-49601B3",
+     "previous": "RR-F6C039F",
+     "operation": "recover",
+     "id": "W09-RR-49601B3",
+     "original": 0,
+     "changed": 1,
+     "due": "recover"
+    },
+    {
+     "shift": "W09",
+     "key": "RR-7264C07",
+     "previous": "RR-8B5D0BF",
+     "operation": "confirm_empty",
+     "id": "W09-RR-7264C07",
+     "original": 0,
+     "changed": 1,
+     "due": "confirm_empty"
+    },
+    {
+     "shift": "W09",
+     "key": "RR-F497B32",
+     "previous": "RR-D62285D",
+     "operation": "confirm_empty",
+     "id": "W09-RR-F497B32",
+     "original": 0,
+     "changed": 1,
+     "due": "confirm_empty"
+    },
+    {
+     "shift": "W11",
+     "key": "RR-21940C9",
+     "previous": "RR-8042413",
+     "operation": "supply",
+     "id": "W11-RR-21940C9",
+     "original": 0,
+     "changed": 0,
+     "due": "confirm_empty"
+    },
+    {
+     "shift": "W11",
+     "key": "RR-3FEC51D",
+     "previous": "RR-B3209A5",
+     "operation": "retain",
+     "id": "W11-RR-3FEC51D",
+     "original": 0,
+     "changed": 0,
+     "due": "recover"
+    },
+    {
+     "shift": "W11",
+     "key": "RR-696CE87",
+     "previous": "RR-FB24767",
+     "operation": "recover",
+     "id": "W11-RR-696CE87",
+     "original": 0,
+     "changed": 1,
+     "due": "recover"
+    },
+    {
+     "shift": "W11",
+     "key": "RR-E426D2D",
+     "previous": "RR-1E9B2A9",
+     "operation": "supply",
+     "id": "W11-RR-E426D2D",
+     "original": 0,
+     "changed": 1,
+     "due": "supply"
+    },
+    {
+     "shift": "W13",
+     "key": "RR-10319D9",
+     "previous": "RR-4A0D3CF",
+     "operation": "recover",
+     "id": "W13-RR-10319D9",
+     "original": 0,
+     "changed": 1,
+     "due": "recover"
+    },
+    {
+     "shift": "W13",
+     "key": "RR-38C37F8",
+     "previous": "RR-F692D91",
+     "operation": "recover",
+     "id": "W13-RR-38C37F8",
+     "original": 0,
+     "changed": 0,
+     "due": "retain"
+    },
+    {
+     "shift": "W13",
+     "key": "RR-4E5A594",
+     "previous": "RR-2131009",
+     "operation": "recover",
+     "id": "W13-RR-4E5A594",
+     "original": 0,
+     "changed": 0,
+     "due": "retain"
+    },
+    {
+     "shift": "W13",
+     "key": "RR-8FE90F5",
+     "previous": "RR-07FB590",
+     "operation": "supply",
+     "id": "W13-RR-8FE90F5",
+     "original": 0,
+     "changed": 1,
+     "due": "supply"
+    }
+   ],
+   "prior": 109,
+   "after": 117,
+   "before_six": "58.15",
+   "after_six": "59.19",
+   "gained": [
+    "W09-RR-1489903",
+    "W09-RR-49601B3",
+    "W09-RR-7264C07",
+    "W09-RR-F497B32",
+    "W11-RR-696CE87",
+    "W11-RR-E426D2D",
+    "W13-RR-10319D9",
+    "W13-RR-8FE90F5"
+   ],
+   "lost": []
+  },
+  "W09": {
+   "edited": [
+    {
+     "shift": "W09",
+     "key": "RR-1489903",
+     "previous": "RR-42D85A2",
+     "operation": "supply",
+     "id": "W09-RR-1489903",
+     "original": 0,
+     "changed": 1,
+     "due": "supply"
+    },
+    {
+     "shift": "W09",
+     "key": "RR-49601B3",
+     "previous": "RR-F6C039F",
+     "operation": "recover",
+     "id": "W09-RR-49601B3",
+     "original": 0,
+     "changed": 1,
+     "due": "recover"
+    },
+    {
+     "shift": "W09",
+     "key": "RR-7264C07",
+     "previous": "RR-8B5D0BF",
+     "operation": "confirm_empty",
+     "id": "W09-RR-7264C07",
+     "original": 0,
+     "changed": 1,
+     "due": "confirm_empty"
+    },
+    {
+     "shift": "W09",
+     "key": "RR-F497B32",
+     "previous": "RR-D62285D",
+     "operation": "confirm_empty",
+     "id": "W09-RR-F497B32",
+     "original": 0,
+     "changed": 1,
+     "due": "confirm_empty"
+    }
+   ],
+   "prior": 109,
+   "after": 113,
+   "before_six": "58.15",
+   "after_six": "58.67",
+   "gained": [
+    "W09-RR-1489903",
+    "W09-RR-49601B3",
+    "W09-RR-7264C07",
+    "W09-RR-F497B32"
+   ],
+   "lost": []
+  },
+  "W11": {
+   "edited": [
+    {
+     "shift": "W11",
+     "key": "RR-21940C9",
+     "previous": "RR-8042413",
+     "operation": "supply",
+     "id": "W11-RR-21940C9",
+     "original": 0,
+     "changed": 1,
+     "due": "supply"
+    },
+    {
+     "shift": "W11",
+     "key": "RR-3FEC51D",
+     "previous": "RR-B3209A5",
+     "operation": "retain",
+     "id": "W11-RR-3FEC51D",
+     "original": 0,
+     "changed": 1,
+     "due": "retain"
+    },
+    {
+     "shift": "W11",
+     "key": "RR-696CE87",
+     "previous": "RR-FB24767",
+     "operation": "recover",
+     "id": "W11-RR-696CE87",
+     "original": 0,
+     "changed": 1,
+     "due": "recover"
+    },
+    {
+     "shift": "W11",
+     "key": "RR-E426D2D",
+     "previous": "RR-1E9B2A9",
+     "operation": "supply",
+     "id": "W11-RR-E426D2D",
+     "original": 0,
+     "changed": 1,
+     "due": "supply"
+    }
+   ],
+   "prior": 109,
+   "after": 113,
+   "before_six": "58.15",
+   "after_six": "58.67",
+   "gained": [
+    "W11-RR-21940C9",
+    "W11-RR-3FEC51D",
+    "W11-RR-696CE87",
+    "W11-RR-E426D2D"
+   ],
+   "lost": []
+  },
+  "W13": {
+   "edited": [
+    {
+     "shift": "W13",
+     "key": "RR-10319D9",
+     "previous": "RR-4A0D3CF",
+     "operation": "recover",
+     "id": "W13-RR-10319D9",
+     "original": 0,
+     "changed": 1,
+     "due": "recover"
+    },
+    {
+     "shift": "W13",
+     "key": "RR-38C37F8",
+     "previous": "RR-F692D91",
+     "operation": "recover",
+     "id": "W13-RR-38C37F8",
+     "original": 0,
+     "changed": 1,
+     "due": "recover"
+    },
+    {
+     "shift": "W13",
+     "key": "RR-4E5A594",
+     "previous": "RR-2131009",
+     "operation": "recover",
+     "id": "W13-RR-4E5A594",
+     "original": 0,
+     "changed": 1,
+     "due": "recover"
+    },
+    {
+     "shift": "W13",
+     "key": "RR-8FE90F5",
+     "previous": "RR-07FB590",
+     "operation": "supply",
+     "id": "W13-RR-8FE90F5",
+     "original": 0,
+     "changed": 1,
+     "due": "supply"
+    }
+   ],
+   "prior": 109,
+   "after": 113,
+   "before_six": "58.15",
+   "after_six": "58.67",
+   "gained": [
+    "W13-RR-10319D9",
+    "W13-RR-38C37F8",
+    "W13-RR-4E5A594",
+    "W13-RR-8FE90F5"
+   ],
+   "lost": []
+  }
+ }
+]

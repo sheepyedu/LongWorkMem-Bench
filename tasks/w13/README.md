@@ -1,5 +1,7 @@
 # W13 · WallGuard
 
+[abc.v7 可重读题单、跨期授权与实收账 · DS1017 双跑](../../rollout/w13-abc-v7/README.md) · [下载后离线打开 HTML](../../rollout/w13-abc-v7/report.html) · [冻结规则](abc_v7/README.md)
+
 [abc.v6 跨班授权、实收与听证 · DS1017 双跑](../../rollout/w13-abc-v6/README.md) · [离线交互报告](../../rollout/w13-abc-v6/report.html)
 
 [abc.v5 主动发现、跨班保管与听证 · DS1017 双跑](../../rollout/w13-abc-v5/README.md) · [离线交互报告](../../rollout/w13-abc-v5/report.html)
