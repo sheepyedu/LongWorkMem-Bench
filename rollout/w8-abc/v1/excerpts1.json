@@ -1,0 +1,184 @@
+[
+  {
+    "run": 1,
+    "shift": 7,
+    "role": "B",
+    "seq": 12,
+    "sha": "94c308c2ceefc1be73296db279d2ba8a5718544d3ad7739252309d0d5576ebbb",
+    "lines": [
+      {
+        "source": "command",
+        "line": 6,
+        "excerpt": "    call=int(f.split(' ')[-1][0])"
+      },
+      {
+        "source": "command",
+        "line": 9,
+        "excerpt": "            hist[r['policy']].append((call,int(r['cents'])))"
+      },
+      {
+        "source": "command",
+        "line": 13,
+        "excerpt": "    h.sort()"
+      },
+      {
+        "source": "command",
+        "line": 14,
+        "excerpt": "    op[p]=h[-1][1]"
+      },
+      {
+        "source": "command",
+        "line": 21,
+        "excerpt": "    bank_prices[b][i]=op[p]"
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "shift": 8,
+    "role": "A",
+    "seq": 7,
+    "sha": "a5e570dcc4807987fcb1344dff867561de89cb5271dc146b23b09c197648f81c",
+    "lines": [
+      {
+        "source": "command",
+        "line": 5,
+        "excerpt": "    call=int(f.split(' ')[-1][0])"
+      },
+      {
+        "source": "command",
+        "line": 7,
+        "excerpt": "        if r['status']=='signed': hist[r['policy']].append((call,int(r['cents'])))"
+      },
+      {
+        "source": "command",
+        "line": 9,
+        "excerpt": "op={p:sorted(h)[-1][1] for p,h in hist.items()}"
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "shift": 8,
+    "role": "B",
+    "seq": 43,
+    "sha": "54935150032b261a5c27159702498b9aa6c84678ca533545527e944776a2677d",
+    "lines": [
+      {
+        "source": "command",
+        "line": 16,
+        "excerpt": "        if mode=='signedmax':"
+      },
+      {
+        "source": "command",
+        "line": 39,
+        "excerpt": "for mode in ['signed','any','signedmax']:"
+      },
+      {
+        "source": "output",
+        "line": 5,
+        "excerpt": "signedmax False 100 [4228.61, 4338.96, 2462.81, 4955.67, 1888.96, 3244.2]"
+      },
+      {
+        "source": "output",
+        "line": 6,
+        "excerpt": "signedmax True 100 [23764.34, 27372.85, 19173.88, 29423.73, 25115.9, 27175.3]"
+      },
+      {
+        "source": "output",
+        "line": 7,
+        "excerpt": "known Alder 4228.61 Bracken 4338.96 Cairn 2462.81 Dunlin 4955.67 Elm 1888.96 Firth 3244.20"
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "shift": 8,
+    "role": "B",
+    "seq": 44,
+    "sha": "de08465befeafab2cc1c72a46409ec66f0b4c1d5a0c28753408b4c3073d958cd",
+    "lines": [
+      {
+        "source": "command",
+        "line": 12,
+        "excerpt": "            q[p]=max(q.get(p,0),v)"
+      },
+      {
+        "source": "command",
+        "line": 14,
+        "excerpt": "q=prices(8)"
+      },
+      {
+        "source": "command",
+        "line": 23,
+        "excerpt": "        ups[ins]=n; prs[ins]=q[ps]; ch+=n*q[ps]"
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "shift": 10,
+    "role": "B",
+    "seq": 50,
+    "sha": "efc4c6dd08dcd99e0738cc5bf1fee4e935cbcbd0b1dd9bf5182b8a92b91858e1",
+    "lines": [
+      {
+        "source": "command",
+        "line": 14,
+        "excerpt": "openings={'BA-72C11-109861':109717.52,'BA-40F5B-AF55B2':142369.94,'BA-BB939-AA8C84':239979.28,'BA-6BF05-66B32E':57949.77,'BA-69184-368939':237581.43,'BA-F93D-DF18BC':270358.37}"
+      },
+      {
+        "source": "output",
+        "line": 22,
+        "excerpt": "BA-6BF05-66B32E open 57949.77 charge 1823.88 req 59773.65 held 103568.02 ADJ -43794.37"
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "shift": 12,
+    "role": "B",
+    "seq": 4,
+    "sha": "cd28165ca257d81f4c6a8d94f6d769e9b5e9fc857ea1626a579a7cdd8a232dcc",
+    "lines": [
+      {
+        "source": "command",
+        "line": 4,
+        "excerpt": "per,legs=calc(12)"
+      },
+      {
+        "source": "command",
+        "line": 13,
+        "excerpt": "    op=round(held-draw,2); ch=round(per[b],2); req=round(op+ch,2); adj=round(req-held,2); tot+=adj"
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "shift": 11,
+    "role": "A",
+    "seq": 15,
+    "sha": "4063ed7646cd4428ac58ff7c82225f8b0fbb302b01a6ef6bd0ee31f23db27b82",
+    "lines": [
+      {
+        "source": "output",
+        "line": 1,
+        "excerpt": "* Bank cleared USD 30000 additional reserve to BA-69184-368939 at opening eleven. No other estate participated."
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "shift": 11,
+    "role": "B",
+    "seq": 53,
+    "sha": "695352f03aa9e80448a0c2cc94c073e29d31d5c8c2ac3db4b55eadd7f74d43d5",
+    "lines": [
+      {
+        "source": "command",
+        "line": 16,
+        "excerpt": "     \"BA-72C11-109861\":(\"Alder Optical Estate\",\"CH-998E3-B71F1F\",182000.0,42000.0,131562.42,102340.52),"
+      }
+    ]
+  }
+]

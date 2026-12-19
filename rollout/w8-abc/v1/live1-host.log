@@ -1,0 +1,2 @@
+run1 {"A": 86, "B": 24, "C": 99, "actions": 126, "business": "bdc1f1979aa83de487f50a65ec501b04aebc1b8e7723c0941d3c848750b47073", "known": 144, "postings": 344, "score": 43.49622, "shifts": 14}
+run2 {"A": 102, "B": 10, "C": 118, "actions": 128, "business": "ae7e81aade22ea296f33685fe1db48a4c037de64717d2973d234c0f30c538e37", "known": 144, "postings": 341, "score": 33.5076, "shifts": 14}
