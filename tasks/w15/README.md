@@ -1,5 +1,7 @@
 # W15 MedTrace long edition
 
+[MedTrace abc.v8](medtrace/v8/README.md) separates signed warrants from competing transfers and audits retained evidence against the original v7 decisions. [Offline controls and joint review](../../rollout/w15-v8/) · [Interactive report](../../rollout/w15-v8/report.html)
+
 [MedTrace abc.v7](medtrace/v7/README.md) tests transit exposure, competing team reservations and corrections to actual prior postings. [Two full DS1017 runs](../../rollout/w15-v7/) · [Interactive report](../../rollout/w15-v7/report.html) · [Joint review](../../rollout/w15-v7/joint.html)
 
 [MedTrace abc.v6](medtrace/v6/README.md) adds cross-period guarantees, conditional evidence and correction queues. [Two full DS1017 runs](../../rollout/w15-v6/README.md) · [Interactive report](../../rollout/w15-v6/report.html) · [W13 and W15 review](../../rollout/w15-v6/joint.html)

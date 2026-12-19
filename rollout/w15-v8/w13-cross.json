@@ -1,0 +1,11 @@
+{
+  "masked": 45,
+  "intersections": 675,
+  "switched": 90,
+  "position_1": 15,
+  "position_2": 15,
+  "position_3": 15,
+  "wrong_id_known": 12,
+  "unique_aliases": 16,
+  "wrong_id_B": 8
+}
