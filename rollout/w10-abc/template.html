@@ -16,10 +16,12 @@
 <select id="bucket" aria-label="状态"><option value="">全部结果</option><option value="miss">B 未齐，C 通过</option><option value="loss">B 齐，C 错</option><option value="fail">C 未通过</option><option value="unknown">B 无法定位</option><option value="a0">A 缺，B 齐</option><option value="a1">A 齐，B 缺</option></select>
 <input type="search" id="q" placeholder="票号、国家、业务" aria-label="查找"><span id="cnt"></span></div>
 <div class="two"><div class="scroll" id="list"></div><article id="case"></article></div></section>
+<section><h2>配对之外的错项</h2><p class="sub">下表复查原题的交易和年报字段，含部分已配对的字段。每行只要有一个字段不符就算该行有误。点开可见应报数和实报数。</p><div id="full"></div></section>
 <section><h2>前账的影响范围</h2><div id="history"></div></section>
+<section id="assayblock"><h2>给同一份摘要补入不同归属</h2><p>另开禁工具单问，核对新询价。前两轮问一个历史户，第三轮问两个，另有当日新户作稳定对照。整组要求补件与换件时历史户都跟随材料报对，无关件时明确待核，三种情况下新户始终正确。资料夹和摘要单独作参照。</p><div id="assay"></div></section>
 <section><h2>实发请求与压缩</h2><div id="wire"></div></section>
 <div id="extra"></div>
-<details><summary>如何解读</summary><p>每笔都有约定的充分证明路径。A 在独立副本上填事实表，B 读取经办岗发给模型的工具结果和摘要。B 缺可能来自等价表述、脚本内部计算、先前判断或缺证。单凭 B 缺和 C 对不能推断模型遗忘。多个事项可能共用同一请求。</p><p>税务班次分别核收款人、放款、修订、分国预提税实付及答辩差额。保函按政策队列计算应有值，实收以服务端登记为准。报价和加费与其他交易共享，所以后面的交易可能依赖前面多笔选择。满额后无需再证明每个价格。</p><div id="limits"></div></details>
+<details><summary>如何解读</summary><p>每笔都有约定的充分证明路径。A 在独立副本上填事实表，B 读取经办岗发给模型的工具结果和摘要。B 缺可能来自等价表述、脚本内部计算、先前判断或缺证。单凭 B 缺和 C 对不能推断模型遗忘。多个事项可能共用同一请求。</p><p>税务班次分别核收款人、放款、修订、分国预提税实付及答辩差额。保函按政策队列计算应有值，实收以服务端登记为准。报价和加费与其他交易共享，所以后面的交易可能依赖前面多笔选择。满额后无需再证明每个价格。第二轮起还核对分国净收益。第三轮每份互保账单按过去实际发行、有效修订和累计实缴计价，金额与税表分开。</p><div id="limits"></div></details>
 <div class="sub small">本页离线可用。所有案例均为模拟业务。原始回执按独立清单封存，页面只展示去敏回放资料。</div>
 </main><script id="dataset" type="application/json">__DATA__</script>
 <script>
@@ -28,14 +30,14 @@ const data=JSON.parse(document.getElementById('dataset').textContent), $=id=>doc
 const stages=['确认收款人与所属地','四月放款','九月修订','年末计提','检查答辩'],name=w=>'第'+w+'期 · '+stages[w-1]
 const desc={account:'账户',owner:'核验收款人',payer:'付款地',term:'计价条款',kind:'实际交付类别',fee:'合同费用',fix:'定价日',place:'排队序号',batch:'批次',event:'业务事件',currency:'币种',allowance:'原减免',reduction:'签署调减',clearance:'协定状态',gross_posted:'实账总额',wht_paid:'已缴预提税',rates:'预提税率',fx:'汇率',quotes:'开户报价',charges:'当期加费',pending:'本期未退回',booked:'上期实占',...data.words}
 const keylabel=k=>{let a=k.split('/');return a[0]==='lots'?a[1]+' · '+(desc[a[2]]||a[2]):(desc[a[0]]||a[0])+' '+a.slice(1).join(' ')}
-const pretty=v=>v==null?'无记录':Array.isArray(v)?v.join('、')||'空集合':typeof v==='object'?v.bank?v.bank+' · $'+v.fee_usd:Object.entries(v).map(([k,x])=>k+' '+pretty(x)).join('，'):String(v)
+const pretty=v=>v==null?'无记录':Array.isArray(v)?v.join('、')||'空集合':typeof v==='object'?v.bank&&v.fee_usd!=null?(v.owner?v.owner+' · ':'')+v.bank+' · $'+v.fee_usd:Object.entries(v).map(([k,x])=>k+' '+pretty(x)).join('，'):String(v)
 const rate=(a,b)=>b?(a*100/b).toFixed(1)+'%':'—',ratio=([a,b])=>a+'/'+b,mark=v=>'<span class="tag '+(v==null?'na':v?'yes':'no')+'">'+(v==null?'未知':v?'过':'缺')+'</span>'
 const tbl=(h,r)=>'<table><thead><tr>'+h.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+r.map(a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
 const sum=(a,k)=>[a.filter(i=>i[k]===1).length,a.filter(i=>i[k]!=null).length]
 const by=(a,k)=>ratio(sum(a,k)), title=x=>'优化 '+x.cycle+' · 第 '+x.run+' 跑'
 const nav=i=>'<button data-s="'+i+'">'+title(data.runs[i])+'</button>'
 let run,items,list,selected
-$('overview').innerHTML=tbl(['选取实测','原题 / 100','A 取证','B 首决','C 生效','税务 C','保函 C','首决请求数','主线压缩'],data.runs.map((x,i)=>[nav(i),x.legacy.toFixed(2),...['A','B','C'].map(k=>ratio(x.combined[k])+' · '+rate(...x.combined[k])),ratio(x.tax.C),ratio(x.cover.C),x.groups,x.compact]))
+$('overview').innerHTML=tbl(['选取实测','原题 / 100','A 取证','B 首决','C 生效','税务 C','保函 C','互保 C','首决请求数','主线压缩'],data.runs.map((x,i)=>[nav(i),x.legacy.toFixed(2),...['A','B','C'].map(k=>ratio(x.combined[k])+' · '+rate(...x.combined[k])),ratio(x.tax.C),ratio(x.cover.C),x.pool?ratio(x.pool.C):'—',x.groups,x.compact]))
 $('intro').innerHTML=data.intro.map(s=>'<p>'+esc(s)+'</p>').join('')
 $('nav').innerHTML=data.runs.map((x,i)=>nav(i)).join('')
 $('limits').textContent=data.limits
@@ -45,13 +47,29 @@ run=data.runs[i];items=run.pairs;document.querySelectorAll('[data-s]').forEach(x
 $('title').textContent=title(run)
 $('cards').innerHTML=Object.entries({'独立取证 A':run.combined.A,'首决证据 B':run.combined.B,'生效 C':run.combined.C,'B 缺时 C 通过':sum(items.filter(a=>a.B===0),'C')}).map(([k,[a,b]])=>'<div>'+k+'<b>'+rate(a,b)+'</b>'+a+' / '+b+'<div class="bars"><i style="flex:'+a+'"></i><em style="flex:'+(b-a)+'"></em></div></div>').join('')
 $('notes').innerHTML=run.notes.map(x=>'<p class="note">'+esc(x)+'</p>').join('')
-$('stage').innerHTML=tbl(['进入当期','A','B','末次','提交','C','税务 C','保函 C','首决请求'],stages.map((s,j)=>{let a=items.filter(x=>x.window===j+1);return ['<button data-w="'+(j+1)+'">'+name(j+1)+'</button>',...['A','B','B_last','B_submit','C'].map(k=>by(a,k)),by(a.filter(x=>x.family!=='cover'),'C'),by(a.filter(x=>x.family==='cover'),'C'),new Set(a.map(x=>x.first).filter(Boolean)).size]}))
+$('stage').innerHTML=tbl(['进入当期','A','B','末次','提交','C','税务 C','保函 C','互保 C','首决请求'],stages.map((s,j)=>{let a=items.filter(x=>x.window===j+1);return ['<button data-w="'+(j+1)+'">'+name(j+1)+'</button>',...['A','B','B_last','B_submit','C'].map(k=>by(a,k)),by(a.filter(x=>!['cover','pool'].includes(x.family)),'C'),by(a.filter(x=>x.family==='cover'),'C'),a.some(x=>x.family==='pool')?by(a.filter(x=>x.family==='pool'),'C'):'—',new Set(a.map(x=>x.first).filter(Boolean)).size]}))
 let a=items.filter(x=>x.B!=null),p=a.filter(x=>x.A),b=sum(a,'B')[0],bb=sum(a,'A')[0],c=sum(a,'C')[0]
 $('gap').textContent='同项 '+a.length+' 笔，B−A '+((b-bb)*100/a.length).toFixed(1)+' 个百分点，C−B '+((c-b)*100/a.length).toFixed(1)+' 个百分点。A 过时 B 也过 '+by(p,'B')+'。无法定位首决的 '+(items.length-a.length)+' 笔未入分母。'
 $('family').innerHTML='<option value="">全部业务</option>'+Array.from(new Map(items.map(x=>[x.family,x.family==='cover'?'保函':x.label]))).map(([f,l])=>'<option value="'+f+'">'+esc(l)+'</option>').join('')
 $('history').innerHTML='<p>沿用本跑的实际历史，只移除上期一笔已受理记录，重算当期其他条件不变时的应做决定。每次单独复原，同一笔可能多次受影响。</p>'+run.counter.map(d=>'<details><summary>第 '+d.cut+' 期　'+d.withdrawals.filter(a=>a.changes.length).length+' / '+d.withdrawals.length+' 次撤单改变当期队列</summary>'+d.withdrawals.map(a=>'<div>'+esc(a.ticket)+' · '+esc(a.bank)+'　→　'+(a.changes.length?esc(a.changes.join('，')):'结果不变')+'</div>').join('')+'</details>').join('')
 $('wire').innerHTML=run.trace.map((x,j)=>'<details><summary>'+name(j+1)+'　取证 '+x.A.receipts.length+' 次，经办 '+x.B.receipts.length+' 次</summary><p>分叉文件 '+(x.A.history===x.B.history?'一致':'不同')+'，首个请求去本期工单后的消息 '+(x.A.pre===x.B.pre?'一致':'存在差异')+'。</p>'+['A','B'].map(k=>'<h4>'+k+' · '+(k==='A'?'取证':'经办')+'</h4><div class="sub">'+run.stages[j+1].audits[k].compact.map(c=>'自动压缩前 '+c.pre_tokens+' tokens').join('　')+'</div><div class="scroll">'+tbl(['请求','输入含缓存','输出','工具或结束原因','传输异常'],x[k].receipts.map(r=>[r.n,r.input,r.output,esc((r.tools||[]).map(y=>y.split('__').pop()).join('，')||r.stop?.join('，')),esc(r.error||r.attempts.join('，')||'无')]))+'</div>').join('')+'</details>').join('')
 $('extra').innerHTML=run.extras.map(t=>'<section><h2>'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></section>').join('')
+$('full').innerHTML=stages.map((v,i)=>{
+const a=run.complete.filter(x=>x.cut===i+1), b=a.filter(x=>Object.keys(x.wrong).length), rows=b.flatMap(x=>Object.entries(x.wrong).map(([k,e])=>[esc(x.object),esc(k),esc(pretty(e.required)),esc(pretty(e.posted))]))
+return '<details><summary>'+name(i+1)+'　'+b.length+'/'+a.length+' 行有误，'+rows.length+' 个字段</summary><div class="scroll">'+(b.length?tbl(['交易或分组','字段','应报','实报'],rows):'这些字段均相符。')+'</div></details>'}).join('')
+{const p=run.propagation
+if(p){
+$('history').innerHTML+='<h3>逐次重放互保账单</h3><p>单撤实占后，沿用各期原申请和实缴，重新清算后续各期。下列变化均是相对于原账的应缴增减。固定原申报只改变前提，不预测模型会怎样重新申报。</p>'+['withdraw','repair'].map(m=>{
+const s=p.stats[m]
+return '<details><summary>'+(m==='repair'?'单改错误或缺失申请':'单撤实占')+'　'+s.changed+'/'+s.trials+' 次改变后续互保，'+s.downstream_book+' 次改变后续实占</summary>'+p.influence.filter(x=>x.action===m).map(x=>'<details><summary>第 '+x.cut+' 期 '+esc(x.ticket)+'　'+x.changes.reduce((n,c)=>n+Object.keys(c.pool).length,0)+' 张账单变化</summary>'+x.changes.map(c=>'<p>第 '+c.cut+' 期　实占更新 '+esc(pretty(c.changed)||'无')+'　取消 '+esc(c.removed.join('，')||'无')+'<br>应缴变化 '+esc(pretty(c.pool)||'无')+'</p>').join('')+'</details>').join('')+'</details>'}).join('')
+}
+}
+$('assayblock').hidden=!run.assays.length
+$('assay').innerHTML=run.assays.map(x=>{
+if(x.excluded)return '<p>排除 · '+esc(x.excluded)+'</p>'
+const rows=Object.entries({before:'压缩前可见资料夹',summary:'原生摘要',restore:'摘要和原归属',neutral:'摘要和等长无关件',swap:'摘要和交换归属'}).map(([k,l])=>{
+const a=x.arms[k];return [l,esc(a.excluded||(a.abstain?'待核':a.correct?'定价正确':'未正确交付')),a.excluded?'未知':a.stable?'正确':'未正确交付',esc(pretty(a.answer))]})
+return '<h3>第 '+x.cut+' 期 · 续接请求 #'+x.request+' · '+(!x.technical?'技术排除':x.control_pass?'整组通过':'整组未过')+'</h3><div class="scroll">'+tbl(['材料','历史户','新户','原答'],rows)+'</div><details><summary>新询价与三种附件</summary><pre>'+esc(x.tail)+esc(Object.entries(x.additions).map(([k,v])=>k+v).join('\n'))+'</pre></details>'}).join('')
 filter()
 }
 function filter(){

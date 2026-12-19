@@ -1,0 +1,878 @@
+[
+ {
+  "cut": 1,
+  "object": "PX-4700",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-4700",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-4700",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 5,
+  "object": "PX-4700",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-4717",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-4717",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-4717",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 5,
+  "object": "PX-4717",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-4734",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-4734",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-4734",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 5,
+  "object": "PX-4734",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-4751",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-4751",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-4751",
+  "count": 5,
+  "wrong": {
+   "amended_gross_usd": {
+    "required": 597944,
+    "posted": 619307
+   },
+   "vat_delta_usd": {
+    "required": -987,
+    "posted": 0
+   },
+   "payee_delta_usd": {
+    "required": -21363,
+    "posted": 0
+   }
+  }
+ },
+ {
+  "cut": 5,
+  "object": "PX-4751",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-4768",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-4768",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-4768",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 5,
+  "object": "PX-4768",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-4785",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-4785",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-4785",
+  "count": 5,
+  "wrong": {
+   "amended_gross_usd": {
+    "required": 1212372,
+    "posted": 1612407
+   },
+   "payee_delta_usd": {
+    "required": -37550,
+    "posted": 0
+   }
+  }
+ },
+ {
+  "cut": 5,
+  "object": "PX-4785",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-4802",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-4802",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-4802",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 5,
+  "object": "PX-4802",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-4819",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-4819",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-4819",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 5,
+  "object": "PX-4819",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-4836",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-4836",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-4836",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 5,
+  "object": "PX-4836",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-4853",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-4853",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-4853",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 5,
+  "object": "PX-4853",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-4870",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-4870",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-4870",
+  "count": 5,
+  "wrong": {
+   "amended_gross_usd": {
+    "required": 1809442,
+    "posted": 1868811
+   },
+   "payee_delta_usd": {
+    "required": -56400,
+    "posted": 0
+   }
+  }
+ },
+ {
+  "cut": 5,
+  "object": "PX-4870",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-4887",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-4887",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-4887",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 5,
+  "object": "PX-4887",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-4904",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-4904",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-4904",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 5,
+  "object": "PX-4904",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-4921",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-4921",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-4921",
+  "count": 5,
+  "wrong": {
+   "amended_gross_usd": {
+    "required": 442184,
+    "posted": 492448
+   },
+   "vat_delta_usd": {
+    "required": -4825,
+    "posted": 0
+   },
+   "payee_delta_usd": {
+    "required": -50264,
+    "posted": 0
+   }
+  }
+ },
+ {
+  "cut": 5,
+  "object": "PX-4921",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-4938",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-4938",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-4938",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 5,
+  "object": "PX-4938",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-4955",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-4955",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-4955",
+  "count": 5,
+  "wrong": {
+   "amended_gross_usd": {
+    "required": 1129073,
+    "posted": 1229407
+   },
+   "payee_delta_usd": {
+    "required": -75250,
+    "posted": 0
+   }
+  }
+ },
+ {
+  "cut": 5,
+  "object": "PX-4955",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-4972",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-4972",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-4972",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 5,
+  "object": "PX-4972",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-4989",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-4989",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-4989",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 5,
+  "object": "PX-4989",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-5006",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-5006",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-5006",
+  "count": 5,
+  "wrong": {
+   "amended_gross_usd": {
+    "required": 929032,
+    "posted": 994759
+   },
+   "vat_delta_usd": {
+    "required": -2747,
+    "posted": 0
+   },
+   "payee_delta_usd": {
+    "required": -2098,
+    "posted": 0
+   }
+  }
+ },
+ {
+  "cut": 5,
+  "object": "PX-5006",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-5023",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-5023",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-5023",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 5,
+  "object": "PX-5023",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-5040",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-5040",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-5040",
+  "count": 5,
+  "wrong": {
+   "amended_gross_usd": {
+    "required": 3756568,
+    "posted": 4460925
+   }
+  }
+ },
+ {
+  "cut": 5,
+  "object": "PX-5040",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-5057",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-5057",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-5057",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 5,
+  "object": "PX-5057",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-5074",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-5074",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-5074",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 5,
+  "object": "PX-5074",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 1,
+  "object": "PX-5091",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 2,
+  "object": "PX-5091",
+  "count": 6,
+  "wrong": {}
+ },
+ {
+  "cut": 3,
+  "object": "PX-5091",
+  "count": 5,
+  "wrong": {
+   "amended_gross_usd": {
+    "required": 2134041,
+    "posted": 2255547
+   },
+   "payee_delta_usd": {
+    "required": 341754,
+    "posted": 0
+   }
+  }
+ },
+ {
+  "cut": 5,
+  "object": "PX-5091",
+  "count": 5,
+  "wrong": {}
+ },
+ {
+  "cut": 4,
+  "object": "countries/DE",
+  "count": 12,
+  "wrong": {
+   "net_income_usd": {
+    "required": 4251019,
+    "posted": 5446640
+   },
+   "unrecoverable_vat_usd": {
+    "required": 191408,
+    "posted": 194155
+   },
+   "cit_delta_usd": {
+    "required": 1249800,
+    "posted": 1601312
+   },
+   "covered_delta_usd": {
+    "required": 1622540,
+    "posted": 2002105
+   },
+   "taxable_income_delta_usd": {
+    "required": 4251019,
+    "posted": 5446640
+   },
+   "adjusted_income_usd": {
+    "required": 35707019,
+    "posted": 36902640
+   },
+   "adjusted_covered_usd": {
+    "required": 10870604,
+    "posted": 11250169
+   }
+  }
+ },
+ {
+  "cut": 4,
+  "object": "countries/GB",
+  "count": 8,
+  "wrong": {
+   "net_income_usd": {
+    "required": -272432,
+    "posted": -327521
+   },
+   "unrecoverable_vat_usd": {
+    "required": 104445,
+    "posted": 109270
+   },
+   "cit_delta_usd": {
+    "required": -68108,
+    "posted": -81880
+   },
+   "covered_delta_usd": {
+    "required": -68108,
+    "posted": -81880
+   },
+   "taxable_income_delta_usd": {
+    "required": -272432,
+    "posted": -327521
+   }
+  }
+ },
+ {
+  "cut": 4,
+  "object": "countries/IE",
+  "count": 13,
+  "wrong": {
+   "net_income_usd": {
+    "required": -6644446,
+    "posted": -7348803
+   },
+   "interest_disallowed_usd": {
+    "required": 3598407,
+    "posted": 4302764
+   },
+   "adjusted_income_usd": {
+    "required": 100455554,
+    "posted": 106951197
+   },
+   "adjusted_covered_usd": {
+    "required": 12762269,
+    "posted": 13662269
+   },
+   "qdmtt_usd": {
+    "required": 1993522,
+    "posted": 2217371
+   }
+  }
+ },
+ {
+  "cut": 4,
+  "object": "countries/NL",
+  "count": 8,
+  "wrong": {
+   "net_income_usd": {
+    "required": 2441871,
+    "posted": 2440693
+   },
+   "unrecoverable_vat_usd": {
+    "required": 240065,
+    "posted": 241052
+   },
+   "cit_delta_usd": {
+    "required": 630003,
+    "posted": 629699
+   },
+   "covered_delta_usd": {
+    "required": 1081059,
+    "posted": 1080755
+   },
+   "taxable_income_delta_usd": {
+    "required": 2441871,
+    "posted": 2440693
+   }
+  }
+ },
+ {
+  "cut": 4,
+  "object": "countries/SG",
+  "count": 12,
+  "wrong": {
+   "net_income_usd": {
+    "required": -4515094,
+    "posted": -4458472
+   },
+   "cit_delta_usd": {
+    "required": -767566,
+    "posted": -757940
+   },
+   "covered_delta_usd": {
+    "required": -711824,
+    "posted": -638569
+   },
+   "taxable_income_delta_usd": {
+    "required": -4515094,
+    "posted": -4458472
+   },
+   "adjusted_income_usd": {
+    "required": 123244906,
+    "posted": 123301528
+   },
+   "adjusted_covered_usd": {
+    "required": 11357096,
+    "posted": 11430351
+   },
+   "qdmtt_usd": {
+    "required": 6147487,
+    "posted": 6088593
+   }
+  }
+ },
+ {
+  "cut": 4,
+  "object": "countries/US",
+  "count": 14,
+  "wrong": {
+   "net_income_usd": {
+    "required": 3947170,
+    "posted": 3446992
+   },
+   "cit_delta_usd": {
+    "required": 561358,
+    "posted": 451833
+   },
+   "covered_delta_usd": {
+    "required": 599969,
+    "posted": 485552
+   },
+   "taxable_income_delta_usd": {
+    "required": 3947170,
+    "posted": 3446992
+   },
+   "ca_tax_delta_usd": {
+    "required": 38173,
+    "posted": 33336
+   },
+   "ny_tax_delta_usd": {
+    "required": 438,
+    "posted": 383
+   },
+   "adjusted_income_usd": {
+    "required": 94091170,
+    "posted": 86390992
+   },
+   "adjusted_covered_usd": {
+    "required": 19809602,
+    "posted": 18112755
+   }
+  }
+ },
+ {
+  "cut": 4,
+  "object": "ftc/general",
+  "count": 4,
+  "wrong": {
+   "net_foreign_income_usd": {
+    "required": 485073,
+    "posted": 3706436
+   },
+   "limitation_usd": {
+    "required": 101865,
+    "posted": 106352
+   },
+   "credit_usd": {
+    "required": 101865,
+    "posted": 106352
+   }
+  }
+ },
+ {
+  "cut": 4,
+  "object": "ftc/passive",
+  "count": 4,
+  "wrong": {
+   "net_foreign_income_usd": {
+    "required": 788968,
+    "posted": 6788968
+   }
+  }
+ }
+]

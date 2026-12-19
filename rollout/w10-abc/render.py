@@ -37,6 +37,16 @@ def generate(dest, template):
                 run=int(r.name[-1]),
                 trace=trace,
                 counter=get(r / "counter.json"),
+                complete=get(r / "complete.json"),
+                propagation=(
+                    get(r / "propagation.json")
+                    if (r / "propagation.json").exists()
+                    else None
+                ),
+                assays=[
+                    get(a)
+                    for a in sorted((dest / "assay").glob(f"{v.name}-{r.name}*.json"))
+                ],
                 notes=x["notes"],
                 extras=x.get("extras", []),
                 groups=len(

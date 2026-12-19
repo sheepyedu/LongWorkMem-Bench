@@ -1,0 +1,62 @@
+[
+  {
+    "run": 1,
+    "role": "A",
+    "cut": 5,
+    "seq": 15,
+    "lines": [
+      "        'reduction':int(amend[e]['new_service_level_reduction']),",
+      " 'Beacon': {'1':['service'],'2':['royalty','interest'],'3':['service'],'4':['service','royalty']},"
+    ]
+  },
+  {
+    "run": 1,
+    "role": "B",
+    "cut": 5,
+    "seq": 67,
+    "lines": [
+      "START={'Cove':set('sr'),'Mill':set('i'),'Ridge':set('ri'),'Beacon':set('s'),'Harbour':set('si'),'Orchard':set('r')}",
+      "     (3,'Beacon',{2:set('ri')}),",
+      "     (5,'Beacon',{4:set('sr'),5:set('sr')}),"
+    ]
+  },
+  {
+    "run": 2,
+    "role": "A",
+    "cut": 5,
+    "seq": 20,
+    "lines": [
+      " 'Beacon':{'1':['service'],'2':['royalty','interest'],'3':['service','royalty'],'4':['service','royalty']},",
+      "    r=rel[t]; ev=r['event']; rec=(route.get(ev,{}).get('status')=='recorded')",
+      "    reduction=int(amd[ev]['new_service_level_reduction']) if rec else 0",
+      "      'payer':r['_payer'],'kind':c['character'],'clearance':clearance,'reduction':reduction,"
+    ]
+  },
+  {
+    "run": 2,
+    "role": "B",
+    "cut": 5,
+    "seq": 41,
+    "lines": [
+      "    f=fx_of(ccy,fix); red=D(a['new_service_level_reduction']); relief=bool(a['clearance_on_amended_assessment'])",
+      "    expired = rt['status']!='recorded'",
+      "    gap=newg-posted",
+      "    wtar = max(r2m['wht_usd'],neww) if expired else neww",
+      "    wtarb=wtar-actW",
+      "    out.append(dict(t=t,ev=r['event'],payer=payer,ch=char,ccy=ccy,term=r['_term'],exp=expired,st=rt['status'],",
+      "        r3g=r3m['amended_gross_usd'],gap=gap,wh=wtarb,vat=vtarb,pay=ptarb,",
+      "        ck_gap=r3m['amended_gross_usd']-newg if not expired else None))",
+      "tot=dict(gap=0,wh=0,vat=0,pay=0)",
+      "    print(f\"{x['t']} {x['ev']} {x['payer']}/{x['ch'][:4]} {x['ccy']} exp={x['exp']:d} newg={x['newg']:>9} r2g={x['r2g']:>9} r3g={x['r3g']:>9} gap={x['gap']:>9} W {x['r2w']:>7}->{x['neww']:>7} wh={x['wh']:>8} vat={x['vat']:>7} pay={x['pay']:>9}\")"
+    ]
+  },
+  {
+    "run": 2,
+    "role": "B",
+    "cut": 5,
+    "seq": 58,
+    "lines": [
+      "    'Beacon':{1:{S},2:{R,I},3:{R,S},4:{R,S}},'Harbour':{1:{I},2:{R},3:{R},4:{R}},'Orchard':{1:{R,I},2:{I,S},3:{I,S},4:{I,S}}}"
+    ]
+  }
+]

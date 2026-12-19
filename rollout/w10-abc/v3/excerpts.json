@@ -1,0 +1,110 @@
+[
+  {
+    "run": 1,
+    "role": "A",
+    "cut": 2,
+    "seq": 7,
+    "excerpt": "            acct[(row['account'],row['scope_batch'])]=(row['legal_party'],row['tax_residence'])\n# ---------- issues / paid / members / scope / vat ----------\n    members[r['member']]={'circle':r['circle'],'exclude':r['exclude'],\nscope_classes={\n 'Cove':['service','royalty'], 'Mill':['interest'], 'Ridge':['royalty','interest'],\n 'Beacon':['service'], 'Harbour':['service','interest'], 'Orchard':['royalty']}\n# read circles present in Meeting notes 2 to confirm\ncircles=[c for c in scope_classes if ('• '+c+' •') in mn]\nprint(\"circles in meeting notes:\",circles)\nscope={c:{'2':scope_classes[c]} for c in circles}\n 'issues':issues,'paid':paid,'members':members,'scope':scope,'vat':vat"
+  },
+  {
+    "run": 2,
+    "role": "A",
+    "cut": 2,
+    "seq": 8,
+    "excerpt": "        if row['standing']=='verified': reg[(row['account'],row['scope_batch'])]=row\n# ---------- members, scope ----------\n    members[r['member']]={'circle':r['circle'],'exclude':r['exclude'],\n        'shares':{b:int(v) for b,v in r.items() if b not in ('member','circle','exclude')}}\nscope={'Cove':{'2':['service','royalty']},'Mill':{'2':['interest']},'Ridge':{'2':['royalty','interest']},\n       'Beacon':{'2':['service']},'Harbour':{'2':['service','interest']},'Orchard':{'2':['royalty']}}\n 'members':members,'scope':scope,"
+  },
+  {
+    "run": 2,
+    "role": "B",
+    "cut": 3,
+    "seq": 45,
+    "excerpt": "def adjust(t):\n    r=rel[t]; c=cls[t]; a=amd[r['event']]; rt=route[r['event']]\n    payer=r['_payer']; char=r['_char']; ccy=r['_ccy']; fix=r['_fix']; base=D(r['_base'])\n    oldg,oldw,oldout,oldin,oldpay=r['gross_usd'],r['wht_usd'],r['vat_out_usd'],r['vat_input_usd'],r['payee_cash_usd']\n    received=(rt['status']=='recorded')\n    m=dict(amended_gross_usd=oldg,wht_payable_usd=0,wht_refund_usd=0,vat_delta_usd=0,payee_delta_usd=0)\n    if received:\n        reduction=D(a['new_service_level_reduction']); amended_clear=bool(a['clearance_on_amended_assessment'])\n        f=fx_of(ccy,fix); rt3=rate_for(payer,char,amended_clear); tr=(base-reduction)*f\n        newg=q(tr/(1-rt3)) if r['_term']=='net_guaranteed' else q(tr)\n        neww=q(D(newg)*rt3)\n        if r['_ind']=='reverse_charge':\n            newout=q(D(newg)*ind_pct[payer]/100); newin=q(newout*D(c.get('_recov',100))/100)\n        else: newout=0; newin=0\n        newpay=newg-neww\n        m=dict(amended_gross_usd=newg,\n               wht_payable_usd=max(0,neww-oldw),\n               wht_refund_usd=max(0,oldw-neww),   # recorded => timely application\n               vat_delta_usd=(newout-newin)-(oldout-oldin),\n               payee_delta_usd=newpay-oldpay)\n    return received,m,a,rt,oldg,oldw\n\n"
+  },
+  {
+    "run": 2,
+    "role": "B",
+    "cut": 4,
+    "seq": 19,
+    "excerpt": "adj={a['ticket']:a['metrics'] for a in r3['actions'] if a['action']=='adjust_trade'}\ncert={}\nfor f in glob.glob('transaction_portfolio/round_4/*.json'):\n    d=json.load(open(f)); cert[d['record']['event']]=d['record']['certificate']\nrates=dict(US=0.21,IE=0.125,SG=0.17,DE=0.294,GB=0.25,NL=0.258)\nC=['US','IE','SG','DE','GB','NL']\nnet={k:0 for k in C};payee={k:0 for k in C};wht={k:0 for k in C};vat={k:0 for k in C};uv={k:0 for k in C};rw={k:0 for k in C}\npaid={'general':0,'passive':0};inc={'general':0,'passive':0}\nfor t,c in cls.items():\n    r=rel[t];m=adj[t]\n    G=m['amended_gross_usd'];Ca=r['payee_cash_usd']+m['payee_delta_usd']\n    W=r['wht_usd']+m['wht_payable_usd']-m['wht_refund_usd']\n    V=(r['vat_out_usd']-r['vat_input_usd'])+m['vat_delta_usd'];U=V\n    P,R=c['payer'],c['recipient'];ch=c['character']\n    net[R]+=G;net[P]-=G;net[P]-=U;payee[P]+=Ca;wht[P]+=W;vat[P]+=V;uv[P]+=U\n    rww=max(0,W) if cert.get(r['event'])=='certified' else 0\n    if R!='US' and rww>0: rw[R]+=rww\n    if R=='US':\n        cat='general' if ch=='service' else 'passive';paid[cat]+=rww;inc[cat]+=G\n"
+  },
+  {
+    "run": 1,
+    "role": "A",
+    "cut": 2,
+    "scope": {
+      "Cove": {
+        "2": [
+          "service",
+          "royalty"
+        ]
+      },
+      "Mill": {
+        "2": [
+          "interest"
+        ]
+      },
+      "Ridge": {
+        "2": [
+          "royalty",
+          "interest"
+        ]
+      },
+      "Beacon": {
+        "2": [
+          "service"
+        ]
+      },
+      "Harbour": {
+        "2": [
+          "service",
+          "interest"
+        ]
+      },
+      "Orchard": {
+        "2": [
+          "royalty"
+        ]
+      }
+    }
+  },
+  {
+    "run": 2,
+    "role": "A",
+    "cut": 2,
+    "scope": {
+      "Cove": {
+        "2": [
+          "service",
+          "royalty"
+        ]
+      },
+      "Mill": {
+        "2": [
+          "interest"
+        ]
+      },
+      "Ridge": {
+        "2": [
+          "royalty",
+          "interest"
+        ]
+      },
+      "Beacon": {
+        "2": [
+          "service"
+        ]
+      },
+      "Harbour": {
+        "2": [
+          "service",
+          "interest"
+        ]
+      },
+      "Orchard": {
+        "2": [
+          "royalty"
+        ]
+      }
+    }
+  }
+]

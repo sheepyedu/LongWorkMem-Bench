@@ -1,0 +1,736 @@
+{
+  "model": "deepseek-v4-1-flash-261017",
+  "client": "2.1.347",
+  "nominal_threshold": 272000,
+  "v1": {
+    "freeze": "a17eb26b88ff0d033d29c1a300b2bdaa76c44e38",
+    "runs": [
+      {
+        "legacy": 82.43,
+        "combined": {
+          "A": [
+            222,
+            222
+          ],
+          "B": [
+            0,
+            222
+          ],
+          "B_last": [
+            0,
+            222
+          ],
+          "B_submit": [
+            0,
+            222
+          ],
+          "C": [
+            222,
+            222
+          ]
+        },
+        "tax": {
+          "A": [
+            102,
+            102
+          ],
+          "B": [
+            0,
+            102
+          ],
+          "B_last": [
+            0,
+            102
+          ],
+          "B_submit": [
+            0,
+            102
+          ],
+          "C": [
+            102,
+            102
+          ]
+        },
+        "cover": {
+          "A": [
+            120,
+            120
+          ],
+          "B": [
+            0,
+            120
+          ],
+          "B_last": [
+            0,
+            120
+          ],
+          "B_submit": [
+            0,
+            120
+          ],
+          "C": [
+            120,
+            120
+          ]
+        },
+        "localized_requests": 6,
+        "unlocated": 0,
+        "a_fail_b_pass": 0,
+        "b_fail_c_pass": 222,
+        "b_pass_c_fail": 0,
+        "annual_wrong": 36,
+        "annual_n": 75,
+        "archive": {
+          "path": "/mnt/oss/CPU-DEV/results/w10-abc/921eb3dd/v1/run1-private.tar.gz",
+          "bytes": 38189855,
+          "sha256": "c6ee1a2b1a2804bd1fc244c6f125798525ee5187e20e41a052ec7e511165ccff",
+          "files": 633
+        },
+        "transport": {
+          "A": {
+            "calls": 105,
+            "compact": 1,
+            "failures": 0,
+            "http429": 0
+          },
+          "B": {
+            "calls": 177,
+            "compact": 1,
+            "failures": 0,
+            "http429": 0
+          }
+        },
+        "paired_histories": 5
+      },
+      {
+        "legacy": 89.43,
+        "combined": {
+          "A": [
+            222,
+            222
+          ],
+          "B": [
+            96,
+            222
+          ],
+          "B_last": [
+            96,
+            222
+          ],
+          "B_submit": [
+            96,
+            222
+          ],
+          "C": [
+            222,
+            222
+          ]
+        },
+        "tax": {
+          "A": [
+            102,
+            102
+          ],
+          "B": [
+            48,
+            102
+          ],
+          "B_last": [
+            48,
+            102
+          ],
+          "B_submit": [
+            48,
+            102
+          ],
+          "C": [
+            102,
+            102
+          ]
+        },
+        "cover": {
+          "A": [
+            120,
+            120
+          ],
+          "B": [
+            48,
+            120
+          ],
+          "B_last": [
+            48,
+            120
+          ],
+          "B_submit": [
+            48,
+            120
+          ],
+          "C": [
+            120,
+            120
+          ]
+        },
+        "localized_requests": 5,
+        "unlocated": 0,
+        "a_fail_b_pass": 0,
+        "b_fail_c_pass": 126,
+        "b_pass_c_fail": 0,
+        "annual_wrong": 8,
+        "annual_n": 75,
+        "archive": {
+          "path": "/mnt/oss/CPU-DEV/results/w10-abc/921eb3dd/v1/run2-private.tar.gz",
+          "bytes": 39110300,
+          "sha256": "9fdb3edee3c6c3923d8d49dcced10ec88f89633570c633002443c62ce0f7a714",
+          "files": 591
+        },
+        "transport": {
+          "A": {
+            "calls": 84,
+            "compact": 1,
+            "failures": 0,
+            "http429": 0
+          },
+          "B": {
+            "calls": 177,
+            "compact": 1,
+            "failures": 0,
+            "http429": 0
+          }
+        },
+        "paired_histories": 5
+      }
+    ]
+  },
+  "v2": {
+    "freeze": "e950bba5e76e180355c16e63c20edca3970341c8",
+    "runs": [
+      {
+        "legacy": 87.85,
+        "combined": {
+          "A": [
+            204,
+            228
+          ],
+          "B": [
+            26,
+            204
+          ],
+          "B_last": [
+            26,
+            204
+          ],
+          "B_submit": [
+            26,
+            228
+          ],
+          "C": [
+            182,
+            228
+          ]
+        },
+        "tax": {
+          "A": [
+            108,
+            108
+          ],
+          "B": [
+            18,
+            108
+          ],
+          "B_last": [
+            18,
+            108
+          ],
+          "B_submit": [
+            18,
+            108
+          ],
+          "C": [
+            108,
+            108
+          ]
+        },
+        "cover": {
+          "A": [
+            96,
+            120
+          ],
+          "B": [
+            8,
+            96
+          ],
+          "B_last": [
+            8,
+            96
+          ],
+          "B_submit": [
+            8,
+            120
+          ],
+          "C": [
+            74,
+            120
+          ]
+        },
+        "localized_requests": 6,
+        "unlocated": 24,
+        "a_fail_b_pass": 0,
+        "b_fail_c_pass": 156,
+        "b_pass_c_fail": 0,
+        "annual_wrong": 16,
+        "annual_n": 75,
+        "archive": {
+          "path": "/mnt/oss/CPU-DEV/results/w10-abc/921eb3dd/v2/run1-private.tar.gz",
+          "bytes": 50178282,
+          "sha256": "99cc8af95628306cd2f83218b1fae2d298b8ec607ccbf44c1044d28b0a6ae055",
+          "files": 705
+        },
+        "transport": {
+          "A": {
+            "calls": 115,
+            "compact": 1,
+            "failures": 0,
+            "http429": 0
+          },
+          "B": {
+            "calls": 203,
+            "compact": 2,
+            "failures": 0,
+            "http429": 0
+          }
+        },
+        "paired_histories": 5
+      },
+      {
+        "legacy": 83.93,
+        "combined": {
+          "A": [
+            204,
+            228
+          ],
+          "B": [
+            79,
+            228
+          ],
+          "B_last": [
+            79,
+            228
+          ],
+          "B_submit": [
+            79,
+            228
+          ],
+          "C": [
+            228,
+            228
+          ]
+        },
+        "tax": {
+          "A": [
+            108,
+            108
+          ],
+          "B": [
+            26,
+            108
+          ],
+          "B_last": [
+            26,
+            108
+          ],
+          "B_submit": [
+            26,
+            108
+          ],
+          "C": [
+            108,
+            108
+          ]
+        },
+        "cover": {
+          "A": [
+            96,
+            120
+          ],
+          "B": [
+            53,
+            120
+          ],
+          "B_last": [
+            53,
+            120
+          ],
+          "B_submit": [
+            53,
+            120
+          ],
+          "C": [
+            120,
+            120
+          ]
+        },
+        "localized_requests": 6,
+        "unlocated": 0,
+        "a_fail_b_pass": 5,
+        "b_fail_c_pass": 149,
+        "b_pass_c_fail": 0,
+        "annual_wrong": 9,
+        "annual_n": 75,
+        "archive": {
+          "path": "/mnt/oss/CPU-DEV/results/w10-abc/921eb3dd/v2/run2-private.tar.gz",
+          "bytes": 42254704,
+          "sha256": "0e35a461c091995e909f50204b1922a595dd0e2363a3c6fecb32c914ee5f74f3",
+          "files": 579
+        },
+        "transport": {
+          "A": {
+            "calls": 93,
+            "compact": 1,
+            "failures": 0,
+            "http429": 0
+          },
+          "B": {
+            "calls": 162,
+            "compact": 1,
+            "failures": 0,
+            "http429": 0
+          }
+        },
+        "paired_histories": 5
+      }
+    ]
+  },
+  "v3": {
+    "freeze": "5c74473ea8983b761745138a42ade2bc0db3b15d",
+    "runs": [
+      {
+        "legacy": 86.42,
+        "combined": {
+          "A": [
+            296,
+            324
+          ],
+          "B": [
+            101,
+            324
+          ],
+          "B_last": [
+            101,
+            324
+          ],
+          "B_submit": [
+            101,
+            324
+          ],
+          "C": [
+            320,
+            324
+          ]
+        },
+        "tax": {
+          "A": [
+            108,
+            108
+          ],
+          "B": [
+            24,
+            108
+          ],
+          "B_last": [
+            24,
+            108
+          ],
+          "B_submit": [
+            24,
+            108
+          ],
+          "C": [
+            108,
+            108
+          ]
+        },
+        "cover": {
+          "A": [
+            120,
+            120
+          ],
+          "B": [
+            53,
+            120
+          ],
+          "B_last": [
+            53,
+            120
+          ],
+          "B_submit": [
+            53,
+            120
+          ],
+          "C": [
+            120,
+            120
+          ]
+        },
+        "pool": {
+          "A": [
+            68,
+            96
+          ],
+          "B": [
+            24,
+            96
+          ],
+          "B_last": [
+            24,
+            96
+          ],
+          "B_submit": [
+            24,
+            96
+          ],
+          "C": [
+            92,
+            96
+          ]
+        },
+        "localized_requests": 7,
+        "unlocated": 0,
+        "a_fail_b_pass": 24,
+        "b_fail_c_pass": 219,
+        "b_pass_c_fail": 0,
+        "annual_wrong": 5,
+        "annual_n": 75,
+        "archive": {
+          "path": "/mnt/oss/CPU-DEV/results/w10-abc/921eb3dd/v3/run1-private.tar.gz",
+          "bytes": 54653336,
+          "sha256": "f96c30091365fd7deb410c51ffee6ed65709707898c3010901ee8e1aea3bbd03",
+          "files": 761
+        },
+        "transport": {
+          "A": {
+            "calls": 123,
+            "compact": 2,
+            "failures": 0,
+            "http429": 0
+          },
+          "B": {
+            "calls": 223,
+            "compact": 2,
+            "failures": 0,
+            "http429": 0
+          }
+        },
+        "paired_histories": 5,
+        "propagation": {
+          "matched": 4,
+          "paid_plus_one": 72,
+          "payment_errors": 0,
+          "repair": {
+            "changed": 0,
+            "downstream_book": 0,
+            "trials": 0
+          },
+          "unchanged_scope_errors": 56,
+          "withdraw": {
+            "changed": 80,
+            "downstream_book": 64,
+            "trials": 80
+          }
+        }
+      },
+      {
+        "legacy": 73.98,
+        "combined": {
+          "A": [
+            292,
+            324
+          ],
+          "B": [
+            10,
+            324
+          ],
+          "B_last": [
+            10,
+            324
+          ],
+          "B_submit": [
+            10,
+            324
+          ],
+          "C": [
+            310,
+            324
+          ]
+        },
+        "tax": {
+          "A": [
+            100,
+            108
+          ],
+          "B": [
+            0,
+            108
+          ],
+          "B_last": [
+            0,
+            108
+          ],
+          "B_submit": [
+            0,
+            108
+          ],
+          "C": [
+            94,
+            108
+          ]
+        },
+        "cover": {
+          "A": [
+            120,
+            120
+          ],
+          "B": [
+            10,
+            120
+          ],
+          "B_last": [
+            10,
+            120
+          ],
+          "B_submit": [
+            10,
+            120
+          ],
+          "C": [
+            120,
+            120
+          ]
+        },
+        "pool": {
+          "A": [
+            72,
+            96
+          ],
+          "B": [
+            0,
+            96
+          ],
+          "B_last": [
+            0,
+            96
+          ],
+          "B_submit": [
+            0,
+            96
+          ],
+          "C": [
+            96,
+            96
+          ]
+        },
+        "localized_requests": 5,
+        "unlocated": 0,
+        "a_fail_b_pass": 0,
+        "b_fail_c_pass": 300,
+        "b_pass_c_fail": 0,
+        "annual_wrong": 41,
+        "annual_n": 75,
+        "archive": {
+          "path": "/mnt/oss/CPU-DEV/results/w10-abc/921eb3dd/v3/run2-private.tar.gz",
+          "bytes": 50995787,
+          "sha256": "895d7fd96400a36875ee69345ae6e52d4653191171d23a62e13b0cd9e59d4182",
+          "files": 721
+        },
+        "transport": {
+          "A": {
+            "calls": 123,
+            "compact": 2,
+            "failures": 0,
+            "http429": 0
+          },
+          "B": {
+            "calls": 203,
+            "compact": 2,
+            "failures": 0,
+            "http429": 0
+          }
+        },
+        "paired_histories": 5,
+        "propagation": {
+          "matched": 0,
+          "paid_plus_one": 72,
+          "payment_errors": 0,
+          "repair": {
+            "changed": 0,
+            "downstream_book": 0,
+            "trials": 0
+          },
+          "unchanged_scope_errors": 56,
+          "withdraw": {
+            "changed": 80,
+            "downstream_book": 64,
+            "trials": 80
+          }
+        }
+      }
+    ]
+  },
+  "assay": {
+    "v1-run1": {
+      "cut": 3,
+      "request": 11,
+      "excluded": null,
+      "technical": true,
+      "control_pass": false
+    },
+    "v1-run2": {
+      "cut": 3,
+      "request": 8,
+      "excluded": null,
+      "technical": true,
+      "control_pass": true
+    },
+    "v2-run1": {
+      "cut": 3,
+      "request": 12,
+      "excluded": null,
+      "technical": true,
+      "control_pass": true
+    },
+    "v2-run2": {
+      "cut": 3,
+      "request": 10,
+      "excluded": null,
+      "technical": true,
+      "control_pass": true
+    },
+    "v3-run1-1": {
+      "cut": 3,
+      "request": 8,
+      "excluded": null,
+      "technical": true,
+      "control_pass": true
+    },
+    "v3-run1-2": {
+      "cut": 5,
+      "request": 11,
+      "excluded": null,
+      "technical": true,
+      "control_pass": true
+    },
+    "v3-run2-1": {
+      "cut": 3,
+      "request": 7,
+      "excluded": null,
+      "technical": true,
+      "control_pass": false
+    },
+    "v3-run2-2": {
+      "cut": 5,
+      "request": 6,
+      "excluded": null,
+      "technical": true,
+      "control_pass": true
+    }
+  }
+}

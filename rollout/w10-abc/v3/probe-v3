@@ -1,0 +1,4 @@
+271999 {'code': 0, 'session': '00f21c68-f04d-49f6-b2e4-5e5835aea978', 'prior': '00f21c68-f04d-49f6-b2e4-5e5835aea978', 'history': '8cb994fec7f2bd1db49ff62e38ee9d67f61f3f51b442fd0b243c8f9dc6c3239f', 'requests': 1, 'errors': [], 'phase': 'investigation'} 5
+[]
+272000 {'code': 0, 'session': '77fcb25c-dfe6-4456-9c08-be31555627e7', 'prior': '77fcb25c-dfe6-4456-9c08-be31555627e7', 'history': '7b16d88cecc137ed07da4dc74c3bcc4e5654fb13284f89693bbc030b44cedfdf', 'requests': 2, 'errors': [], 'phase': 'investigation'} 6
+[272000]

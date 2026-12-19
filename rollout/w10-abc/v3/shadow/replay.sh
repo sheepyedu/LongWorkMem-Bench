@@ -1,0 +1,1 @@
+docker run --rm --network none --read-only --pids-limit 64 --memory 512m --user 65534:65534 --tmpfs /tmp:rw,nosuid,nodev,mode=1777,size=64m --mount "type=bind,source=$PWD,target=/audit,readonly" python:3.12-slim python -IB /audit/shadow/replay.py
