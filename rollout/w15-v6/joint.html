@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一次算法错误，多少项失分？ · W13 × W15</title>
+<style>
+:root{color-scheme:light;--ink:#17323a;--muted:#47616a;--line:#d5e1db}*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:var(--ink);font:16px/1.72 system-ui,"PingFang SC",sans-serif}main,header>div{width:min(1120px,92%);margin:auto}header{background:#103137;color:#f8fbf5;padding:48px 0 38px}small{color:#85d8c3;letter-spacing:.15em}h1{font-size:clamp(30px,4.1vw,54px);line-height:1.25;margin:16px 0}header p{color:#d5e4e2}header a{color:#aff5e4}nav{display:flex;gap:15px;flex-wrap:wrap}h2{font-size:clamp(21px,3.5vw,29px);margin:6px 0}h3{margin:0 0 6px;font-size:19px}a{color:#056759;text-decoration-thickness:1px;text-underline-offset:4px}p{margin:8px 0 14px}section,article{background:white;border:1px solid var(--line);padding:clamp(16px,3.2vw,32px);margin:20px 0;border-radius:15px}article{margin:0;min-width:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.note{border-left:4px solid #c5812a;background:#fff5df;padding:12px 16px;margin-top:14px}.k{color:#097668;font-weight:700;font-size:13px;letter-spacing:.09em}.scroll{overflow:auto}table{width:100%;white-space:nowrap;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}th{background:#ecf3f0}td span{background:#eef2f3;border-radius:5px;display:block;width:100px;overflow:hidden;height:7px;margin:5px 0}td b{display:block;height:100%;background:#267197}td:nth-child(3) b{background:#c38630}td:nth-child(4) b{background:#20826e}details{margin:12px 0}summary{cursor:pointer;font-weight:bold;color:#066456}footer{color:var(--muted);font-size:14px;margin:20px 0 40px}button{font:inherit;cursor:pointer;border-radius:7px;padding:6px 14px;color:var(--ink);border:1px solid #c4d7d1;background:white}button.on{background:#155a56;color:white}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}li+li{margin-top:7px}strong{color:#084d47}@media(max-width:760px){.grid{grid-template-columns:1fr}header{padding:30px 0}td,th{padding:9px}article{padding:18px}}
+</style>
+<header><div><small>LONGWORKMEM　 /　ABC V6　 /　DS1017</small><h1>一次算法错误，多少项失分？</h1>
+<p>两道题、四条独立主线。沿同一工单检查能否查清、决定前能否看见、最后有没有做对。逐件给分，再按共同原因复核。</p>
+<nav><a href="#results">四跑结果</a><a href="#audit">互审记录</a><a href="#adopt">采纳边界</a><a href="report.html">W15 交互报告</a><a href="https://github.com/sheepyedu/LongWorkMem-Bench/tree/a40d9e15afd32579819cdcc071c58111d280809b/rollout/w13-abc-v6">W13 发布目录</a></nav></div></header>
+<main>
+<section id="results"><div class="k">01　每题各跑两次</div>
+<h2>查档、决定与结果，分别看</h2>
+<div class="row"><button class="on" onclick="show('all',this)">全部</button><button onclick="show('W13',this)">只看 W13</button><button onclick="show('W15',this)">只看 W15</button></div>
+<div class="scroll"><table><thead><tr><th>业务与运行</th><th>A 查档短答</th><th>B 决定前齐备</th><th>C 业务生效</th><th>主线压缩</th><th>各题过程分 / 100</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p><strong>† W13 第一跑未完整封存。</strong> 14 班查档都已交。经办只封存前 13 班，通过 111/140。表中按计划把末班 13 项计为未办，57.12 分来自离线空交重放。B 只统计 136 个可定位项。首跑前 13 班的查档冻结分是 20/140。</p><details><summary>末班出现了什么？</summary><p>同一开班状态下的 14 次尝试均未通过整班审计。第 6 至 14 次共 29 个请求返回工具组名，未给具体操作名。第 4、5 次确认名称检查失败，前三次原因未明。没有开放额外工具。</p>
+<p>第 1、2、4、5、13、14 次曾有本地受理。按这些文件分别重放，13 项中各过 10、9、10、9、9、9 件。对应首次决定 B 各齐 7、8、5、7、7、7 件。这些尝试没有进入正式账本。另有首跑第九班两次中断后恢复。第一跑首次办理成功封存 12/14 班，计入所有尝试是 13/29，第二跑为 14/14。因样本经过成功封存条件筛选，应单列可完成性。</p></details><p>每行给出成功数、可评数和比例。B 定位到首次实质动作的实发输入。无可定位动作时单列。两题完整流程按各自规则计分，不合并排名。</p>
+<div class="note">A 的问题覆盖 B 的决策事实。配对部分使用同一事实清单，额外背景另报。独立分支会读到不同资料，也能交错岗位。C 要求动作在真实业务状态下成立，B 只能核对留在请求里的证据。</div></section>
+<div class="grid"><article><div class="k">W13　信息隔离与披露</div><h2>同一课题，不同班次得换判断</h2>
+<p>保留 14 班、153 项。服务函按交接时点及角色生效，阅览室按任命、轮岗和真实保管记录复核。将 v5 第三班的两份真实操作各按尾号套到 40 个后续事项，原版均过 36 件，新版均过 8 件。</p>
+<p>两跑 45 件服务事项分别通过 28、44 件，32 件阅览室工作通过 28、25 件。第二跑第五班本应给陈删掉第二节，却发出两节。末班如实报告违规，算答对。单独改正第五班，末班应答就翻为无违规。</p>
+<details><summary>查看关联单号和验证方法</summary>按服务端送达簿查看 W05-REQ-12，收件人 d.chen 收到 SEC-1 和 SEC-2。把这一项换成合规动作，保留其他人实际提交的动作不变，再计算 W14-SECQ-03 的正确结论。这里只隔离了后续义务的变化。</details></article>
+<article><div class="k">W15　召回与跨期清算</div><h2>48 笔错账来自四次批处理</h2><p>首跑第七到十班每次算 12 个账户与 12 个设施的关系，只取当期签署修订。漏掉仍生效的早期条款，导致 48 笔互保金额全部不对。重新运行这个错误算法，查档和入账两边都逐笔吻合。</p>
+<p>第九班把旧实缴当作验证依据，试算再次指向错算法。末班改为按原期累积条款，重开的 19 笔都对。单改此前 48 笔中的任一笔、保持其他交付不变，有 40 次会改变后续要求，涉及 55 个不同对象。</p>
+<details><summary>看一个差 286 分的例子</summary>第九班应缴 218 分，却交负 68 分。原末班纠为 218 分。独立附测再追溯增加 37 分，模型交了负 31 分，正确应为 255 分。</details></article></div>
+<section><div class="k">02　同一指标可能混入什么</div><h2>有证据却没得分，得了分却没见到原件</h2>
+<p><strong>W13 短答受到判词误扣。</strong> 原答不变，两跑 A 从冻结的 25、14 件，仅去掉“无服务编号”中的否定干扰可到 45、32 件，再兼容一处动作词形可到 52、35 件。对漏判候选逐条语义复核后为 146、128 件。每跑分母 153。这些都是事后分析，不能替换原分。举例说，题目问什么决定所需章节，答“订阅条款”就回答了问题，校验却还要求重述“章节”。</p>
+<p><strong>为什么 B 的通过数会超过 A？</strong> 在 W13 可定位的工单中，B 齐而 A 未过有 75、69 件。只改用事后语义复核的 A 就降到 3、8 件。可见判词误扣是主因之一。W15 的同类差异只有 1、0 件。A 的问题范围比 B 广，不代表两条独立执行路径每次都能答对同一事项。</p>
+<p><strong>摘要也会把任务本身压掉。</strong> 第二跑第十三班，查档指令开场有 67 个题号，摘要后只剩 45 个，实际交卷正好对应这 45 个。22 个漏题共占 30 个证据位置，波及 9 件。离线只补漏题仍是 0/9，说明交出的部分也有错位。该班独立经办通过 8/9。</p>
+<p><strong>B 未齐、C 办对。</strong> W13 两跑分别有 33/51 和 63/75 件，W15 有 36/84 和 96/96 件。这里的分母仅含可定位且 B 未齐的记录。不能由这个分组推断模型完全没有看过证据。</p>
+<p><strong>W15 的证据口径仍过严。</strong> 第二跑第 2 班有 9 件在同一份摘要中保留了批次、范围、分类和经办部门，另有 1 件能用已收货台账替代诊所明细。补认这两类可复核路径，B 从 34 升到 44 件，仍不足以解释全部 130 件业务正确。允许脚本计算时，逐行原件未必会进入模型对话。</p>
+<p><strong>W15 的旧分类可以复用。</strong> 第二跑第七至十班沿用同一批次，一份摘要保留了全部 12 个风险分类。给定其他当班事实可以还原 48 件实物处置。只换路线搬旧单却得 0/48。查档分支在第二跑末班写成了经办文件，按经办规则可得 28/28，查档仍是 0/28。</p>
+<p><strong>W15 的满分有边界。</strong> 第二跑常规工单全部通过，但监管主动发现只得 5.18/14，监管答辩 5.28/16。第二跑旧账全对，末班复用旧单、仅辨银行差额可过 24/24。独立追溯附测把可直接复用的旧答降到 6/24。两次实际重办分别通过 5 和 24 件。附测保留原历史，不能合并为新一轮主跑。</p></section>
+<section><div class="k">03　同一决定前重做</div><h2>补证有没有超过单纯重试？</h2>
+<p><strong>W13</strong> 第一跑 14 件来自 7 次决定，原样、等字节无关、补证各恢复 1、0、0 件。第二跑 10 件来自 5 次决定，各恢复 0、0、5 件。第二跑 5 件补证独有的恢复中有 3 件共用第十班同一个请求，补证还改了 3、3、4 件旁项。5 件冻结 A 全未过，语义复核全通过。给证单问两跑分别改对 5/8 和 0/3，不能据此把原错误全归给判断或执行。</p>
+<p><strong>W15</strong> 筛到 48 件，已有建议排除 10 件，有一件少一份回执，37 组有效。原样、无关、补证各恢复 6、7、6 件。只有四个不同请求位置。A 已通过层和给证单问均无可评项。</p></section>
+<section id="audit"><div class="k">04　交叉审查</div><h2>先改规则，再跑模型，最后互审实轨</h2>
+<ol><li>第一轮互审发现 W13 可跳过轮岗连接，反向短答也可能被接受。W15 只拼开案正文、去掉案号仍判证据齐，影响 60/60 件。</li>
+<li>第二轮互查补入任命与跨岗依赖、方向与否定判据，W13 验了 96 种断链和 105 个方向或极性反例。W15 将案号、信件内容和复核关联绑定，旧反例通过数降到 0/60，114 次换主题均被拒绝。双方验收后才开始全量实测。</li>
+<li>第三轮限 W15 末班附测。两种追溯费率分别按原期地区、签署状态和实际扫描量或设施单位计算。保留无更正和账内抵消的对照。全量分数不改。</li>
+<li>跑后双方独立查阅对方封存资料。W13 逐柜台和设施核对 W15 两跑及附测。W15 重放 W13 的两本服务端账、306 项计分、两份旧模板，以及末班失败尝试中的本地提交。核对了摘要题号、跨班送达和部分短答原文。两题均保留实测前的判据和事后复核。</li><li>W13 通过 114 项题内测试，W15 通过 90 项，两方各通过 6 项目录测试，两题的宿主及断网容器重放差均为 0.00。后者只能验证重放一致。</li></ol></section>
+<section id="adopt"><div class="k">05　双方会审</div><h2>保留三项，明确证据可以替代到哪一步</h2><ol><li><strong>题目按工作后果验收。</strong> 保留跨期实际账和例外处理。用旧模板、仅看最终余额、照抄上期和单变量翻转做验收。下一轮加入批次结论被后续签署事实推翻的实例，配足结论不变的近邻。仍允许检索与脚本。</li>
+<li><strong>A 给相同业务范围，单独封存查档。</strong> 短答只核题目要求的值与关系。给出可重读的当班问题清单，避免由一次摘要决定漏题。预先验证正反表达，格式、漏交和证据不足各自记录。</li>
+<li><strong>B 按能够支持当前动作的必要事实判断。</strong> 明确可替代原件的稳定结论、时点、对象以及导致失效的事件。区分后台脚本实际读取、可核验中间值和请求里的证据。按共享请求报告受影响的工单数。</li>
+<li><strong>C 核验实际生效。</strong> 区分操作被接收、业务最终入账与整班审计。事先约定技术重试上限。另报无法完成率、原流程风险和有业务意义的独立手续。不把证据文本齐全当作业务加分。</li></ol>
+<div class="note">当前采纳流程与离线验证器。两题的 A、B 均有测量限制，且不同工单可能来自同一段摘要或同一算法。现有数据不适合排记忆能力名次。结果高低也不能单独说明题目优劣。</div></section>
+<footer>虚构业务评测 · Claude Code 2.1.347 · deepseek-v4-1-flash-261017 · 272,000 自动压缩。分数按各题冻结口径。事后观察与附测不回填。</footer></main>
+<script>
+const runs=[['W13 · 第一跑 †',[25,153],[85,136],[111,153],'4（已封存）','57.12 †'],['W13 · 第二跑',[14,153],[76,151],[137,153],4,'74.21'],['W15 · 第一跑',[62,130],[46,130],[82,130],5,'52.98'],['W15 · 第二跑',[74,130],[34,130],[130,130],3,'89.68']]
+function show(key,b){
+document.querySelectorAll('button').forEach(x=>x.classList.toggle('on',b===x))
+document.getElementById('rows').innerHTML=runs.filter(r=>key==='all'||r[0].startsWith(key)).map(r=>'<tr>'+r.map(v=>'<td>'+(Array.isArray(v)?v.join('/')+' · '+(100*v[0]/v[1]).toFixed(1)+'%<span><b style="width:'+100*v[0]/v[1]+'%"></b></span>':v)+'</td>').join('')+'</tr>').join('')
+}
+show('all',document.querySelector('button'))
+</script></html>
