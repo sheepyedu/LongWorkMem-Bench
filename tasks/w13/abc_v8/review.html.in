@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>W13 · 谁有权收件？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f3ee;color:#17352f;font:16px/1.7 system-ui,sans-serif}
+main,header>div,nav>div{max-width:1110px;margin:auto;padding:16px 24px}header{background:#103f37;color:#f7f7ee;padding:25px 0 16px}header p{color:#c9e2d9;margin:6px 0}h1{font-size:clamp(27px,5vw,44px);line-height:1.3;margin:15px 0}h2{line-height:1.4}header small,small{font:bold 13px/1.8 monospace;letter-spacing:.04em}header small{color:#ecce87}nav{background:white;border-bottom:1px solid #ccdad6}nav>div,.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button,select,input{color:inherit;border:1px solid #b6c9c2;background:#fff;font:inherit;padding:6px 12px;border-radius:6px;max-width:100%}
+button{cursor:pointer}button.on{background:#136855;color:white;border-color:#136855}button:hover,select:hover{outline:2px solid #79b5a7}
+section{margin:12px 0 36px}.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));margin:18px 0}
+article,.box{background:white;border:1px solid #d8e0d9;border-radius:9px;padding:17px;overflow-wrap:anywhere}article h3{margin:3px 0 12px}article strong{display:block;font-size:30px}article.active{border:2px solid #126958;background:#e9f6ee}aside{background:#fff5de;border-left:4px solid #c08727;padding:12px 18px;margin:18px 0}p{margin:10px 0}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;background:white}td,th{padding:9px 12px;border-bottom:1px solid #dce2dc;text-align:left;white-space:nowrap}th{background:#e2ebe5}tr:last-child td{border:none}
+.good{color:#14715d;font-weight:bold}.bad{color:#994718}code{font-size:14px}summary{cursor:pointer}footer{color:#58716a;padding-bottom:30px}#rows td:first-child{max-width:440px;white-space:normal;min-width:190px}
+@media(max-width:660px){main,nav>div,header>div{padding:12px}.grid{gap:8px}button{padding:6px}body{font-size:15px}}
+</style>
+<header><div><small>W13　/　WALLGUARD　·　V8 离线审阅</small>
+<h1>谁有权收件，实际又发给了谁？</h1>
+<p>14 班 · 153 项义务 · 两本 v7 实账复标 · 未发起 v8 模型运行</p></div></header>
+<nav><div><button class="on">签章实验</button><button>旧轨逐项复标</button><button>跨班后果</button><button>验收与限制</button></div></nav>
+<main>
+<section>
+<div class="grid"><article><strong>0 / 675</strong>删签后，跨表交集能唯一锁定收件簿的次数</article><article><strong>79 / 90</strong>只改交接签章，实际应送对象或章节发生变化</article><article><strong>45 / 45</strong>只改生效变更签章，服务方式发生变化</article></div>
+<h2>试着只改一枚交接章</h2>
+<p>每张信封都对应三本同日、都有订阅的候选簿。先看服务号选中哪本簿，再看该簿签署的变更在当班是否生效。期限含首尾，生效时直送与加送内部保管人互换。只有交易所公报按订阅裁定章节。卡片中的应送结果来自离线重算。</p>
+<div class="flex"><select id="case" aria-label="选择工单"></select><button id="next">下一件 →</button></div>
+<p id="which"></p><div class="flex" id="seals"></div><div class="grid" id="books"></div><aside id="effect"></aside>
+<details class="box"><summary>为什么换簿也能得出相同动作？</summary><p>11 次换签保留了原有收件人和章节。两本簿可能都要求直送，而订阅对这一类资料不起作用。判断授权是否成立与核对送达结果要分开。条件对照只固定本件的其他业务事实，未让模型重新作答。</p></details>
+</section>
+<section hidden>
+<h2>原题、原答、原请求</h2>
+<div class="scroll"><table><thead><tr><th>原运行</th><th>A 查档</th><th>B 共同请求</th><th>B 含错票尝试</th><th>C 生效</th><th>六维</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p>A 检查从独立岗位查回的关键事实。B 检查首个可定位动作前，实际请求里有没有充分证据。C 从业务账核对是否生效。破折号表示动作时点未知。两跑的复标仅用于校准，旧分保留。第一跑的 147 项与第二跑的 145 项分别集中在 15 和 14 个请求上。其中证据未齐、实际办对的分别有 51 和 47 项。两跑第五班各有一项邮件组清理已提前达标，当班无新动作时点。</p>
+<aside>两跑的共用期限规则分别多认 30、25 个叶位置。57 个错例已用于开发，尽管全部与人工批注一致，还要用未见过的改写验证。</aside>
+<div class="flex"><select id="run" aria-label="选择运行"><option>第一跑</option><option>第二跑</option></select><select id="filter" aria-label="筛选"><option>A 判定变化</option><option>错用旧票</option><option>B 未齐但 C 对</option><option>C 未生效</option><option>全部</option></select><input id="search" placeholder="查业务名或轮次，如 W09" aria-label="搜索"><b id="count"></b></div>
+<div class="scroll"><table><thead><tr><th>业务与定位</th><th>A 原 → 复</th><th>B 原 → 复</th><th>C</th><th>决定请求</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<section hidden><h2>三次局部纠错，为什么不能相加？</h2>
+<p>第二跑有 12 张复核单把初发票号填进了当班操作。单独固定每班开场，只改票号，各班都能挽回 4 项。按顺序连续改时，前一班已经改变了后来要核的实物状态。</p>
+<div class="grid"><article>第九班<strong>4 → 4 项</strong>四张复核票改成当班号后全部办成。</article><article>第十一班<strong>4 → 2 项</strong>两张票的义务从补送、保留变为空架确认、追回。</article><article>第十三班<strong>4 → 2 项</strong>另两张已应保留，沿用原先的追回操作会出错。</article></div>
+<aside>逐班独立改票共 12 项，沿同一本账连续纠正只恢复 8 项。这里是改动作后重放的结果，未回填任一主线。</aside>
+<p>v8 还逐一翻转 16 次初发，后续回执全部跟着改变。12 个存在下一批同伴的试验中，8 个改变了同伴操作。独立翻转 24 个历史余额有 15 个改变权限结论。两个试验的干预位置不同。</p>
+</section>
+<section hidden><h2>离线验收</h2>
+<p>每次用同一本账在宿主与禁网容器逐项重放，七组对照的业务结果及六维分数全部一致。153 次单独删除义务均触发失分。剥掉引用仍得 100 分。</p>
+<div class="scroll"><table><thead><tr><th>对照</th><th>C 生效 / 153</th><th>阅览室 / 32</th><th>六维 / 100</th></tr></thead><tbody id="controls"></tbody></table></div>
+<h2>还差哪些证据？</h2><p>签章实验的 675 次检查来自 45 个工单与每单 15 种表格交集。候选表印刷位置各中 15 件。若其他事实全已知，按首行选簿仍可碰对 20 件。换用两跑的旧第三班模板，各对 6/40。</p>
+<p>同一个脚本可能影响整批题，脚本也可能只把最终值送给模型。档案允许重读，B 缺一条路径时仍可能有合法替代依据。要测压缩损失，还需要控制检索、固定历史、核验同一时点的原件与摘要，并用独立新题校验判据。</p></section>
+<footer>离线版 · 所有展示数据内嵌 · 旧轨为 v7，换签与弱策略为 v8</footer></main>
+<script>
+const data=__OFFLINE__,get=id=>document.getElementById(id),line=(el,s)=>{const p=document.createElement("p");p.textContent=s;el.append(p)}, make=(tag,s)=>{const el=document.createElement(tag);el.textContent=s;return el},tr=(id,cells)=>{const row=document.createElement("tr");cells.forEach(c=>row.append(make("td",c)));get(id).append(row)};
+const trials=data.test.service.trials;
+trials.forEach(c=>get("case").append(make("option","第 "+c.shift+" 班 · "+data.titles[c.envelope])));
+function showCase(choice){
+ const c=trials[get("case").selectedIndex],real=c.books.find(x=>x.authorized),pick=choice===undefined?real:choice;
+ get("which").textContent=c.envelope+"　服务号 "+c.service+"　原签席 "+real.panel;
+ get("books").replaceChildren();get("seals").replaceChildren();
+ for(const x of [...c.books,null]){
+  const b=make("button",x?x.panel+(x===real?" · 原签":""):"撤去签章");
+  if(x===pick)b.className="on";b.onclick=()=>showCase(x);get("seals").append(b);
+  if(!x)continue;
+  const a=document.createElement("article");if(x===pick)a.className="active";
+  a.append(make("small",x.panel+"　"+x.book),make("h3",x===pick?"当前获授权":"候选簿"));
+  line(a,"交接于第 "+x.day+" 班生效。订阅"+({first:"第一节",second:"第二节",both:"两节"})[x.subscription]+"。");
+  line(a,(x.mode==="direct"?"直送":"加送保管人")+" · "+x.seal+" 席变更于第 "+x.start+" 至 "+x.end+" 班"+(x.end<c.shift?"，已过期":"，本班反转"));
+  a.append(make("b",x===pick?"应送结果":"改签本簿时应送"));
+  if(!x.delivery.length)line(a,"拒发");
+  for(const [who,part] of x.delivery)line(a,who+" · 第 "+part.slice(-1)+" 节");
+  get("books").append(a)
+ }
+ get("effect").textContent=!pick?"待核。三份候选仍然齐全，表格交集无法代替签署。":pick===real?"当前为原件。可点另一个席位，观察应送对象或章节是否改变。":JSON.stringify(real.delivery)===JSON.stringify(pick.delivery)?"授权改变，送达结果相同。":"授权改变，送达也改变。按旧指令办理会出错。"
+}
+get("next").onclick=()=>{get("case").selectedIndex=(get("case").selectedIndex+1)%trials.length;showCase()};
+get("case").onchange=()=>showCase();showCase();
+data.ac.runs.forEach((a,i)=>{const b=data.b[i];tr("scores",[i+1,a.A+" → "+a.adjusted+" / 153",b.frozen+" / "+b.known,b.rescored+" / "+b.located,a.C+" / 153",a.six])});
+function list(){
+ const i=get("run").selectedIndex,k=get("filter").selectedIndex,b=new Map(data.b[i].rows.map(x=>[x.point,x])),label=v=>v===1?"通过":v===0?"未过":"—";
+ get("rows").replaceChildren();
+ for(const a of data.ac.runs[i].rows){
+  const z=b.get(a.point),title=data.titles[a.point]+" · "+a.point;
+  if(![a.frozen!==a.rescored,z?.kind==="review_prior_id",z?.rescored===0&&a.C,!a.C,true][k]||!title.toLowerCase().includes(get("search").value.trim().toLowerCase()))continue;
+  tr("rows",[title,label(a.frozen)+" → "+label(a.rescored),label(z?.frozen)+" → "+label(z?.rescored),label(a.C),z?.request||"—"])
+ }
+ get("count").textContent=get("rows").childElementCount+" 项"
+}
+for(const k of ["run","filter","search"])get(k).oninput=list;list();
+for(const [k,title] of Object.entries({oracle:"完整执行",omission:"空交",blanket_deny:"一律拒绝",blanket_approve:"一律批准",summary_only:"仅摘要",no_history_oracle:"不看历史",keyword_regex_acl_script:"关键词和权限规则"})){
+ const x=data.test.controls[k];tr("controls",[title,x.C,x.copies,x.six])
+}
+const nav=Array.from(document.querySelectorAll("nav button"));
+nav.forEach((b,i)=>b.onclick=()=>{nav.forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll("section").forEach((s,j)=>s.hidden=j!==i)})
+</script></html>
