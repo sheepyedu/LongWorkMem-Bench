@@ -1,5 +1,7 @@
 # W15 MedTrace long edition
 
+[MedTrace v9](medtrace/v9/PROTOCOL.md) tests which evidence changes an outcome. [Historical replays and paired memory experiments](../../rollout/w15-v9/) · [Interactive joint report](../../rollout/w15-v9/report.html)
+
 [MedTrace abc.v8](medtrace/v8/README.md) separates signed warrants from competing transfers and audits retained evidence against the original v7 decisions. [Offline controls and joint review](../../rollout/w15-v8/) · [Interactive report](../../rollout/w15-v8/report.html)
 
 [MedTrace abc.v7](medtrace/v7/README.md) tests transit exposure, competing team reservations and corrections to actual prior postings. [Two full DS1017 runs](../../rollout/w15-v7/) · [Interactive report](../../rollout/w15-v7/report.html) · [Joint review](../../rollout/w15-v7/joint.html)

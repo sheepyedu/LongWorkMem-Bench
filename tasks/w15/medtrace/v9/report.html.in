@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>只改昨天一笔，今天谁得等？ · W15 × W13</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#142e3b;font:16px/1.73 system-ui,"PingFang SC",sans-serif}main,header div{max-width:1120px;margin:auto;padding:24px}header{background:#123342;color:white}header div{padding-block:48px}h1{font-size:clamp(26px,4vw,48px);line-height:1.3;margin:.5em 0}h2{font-size:clamp(21px,2.4vw,29px);line-height:1.45;margin:0 0 12px}h3{font-size:19px}p{max-width:54em}header p{color:#d9edef}small,.hint{font-size:14px;color:#4d686d}header small{color:#99dece;letter-spacing:2px}section,article{background:white;border-radius:12px;padding:clamp(15px,3.3vw,36px);margin-bottom:22px;border:1px solid #dae2df}nav{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:22px}a{color:#086953;text-underline-offset:4px}button{font:inherit;color:#fff;background:#14705b;padding:5px 12px;cursor:pointer;border:0;border-radius:5px;margin:4px 0}input{accent-color:#14705b}select{font:inherit;color:#123342;background:#fff;border:1px solid #a2baba;padding:6px;border-radius:6px;max-width:100%}label{display:inline-block;margin:4px 12px 4px 0}.scroll{overflow:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{padding:9px 12px;border-bottom:1px solid #e4ebe9;text-align:left}th{color:#375760;background:#eef3f2}tr td:first-child,tr th:first-child{position:sticky;left:0;background:#f1f6f4}.focus{background:#fff4d9}.bad{color:#a03819;background:#ffeddf}.ok{color:#086953}.call{border-left:4px solid #16856f;padding:12px 18px;background:#ecf7f1;margin:16px 0}.rail{height:9px;background:#e6edec;border-radius:9px;min-width:90px;overflow:hidden}.rail i{display:block;background:#197968;height:100%}summary{cursor:pointer;color:#086953}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f8f5;padding:12px;font-size:13px}code{overflow-wrap:anywhere}footer{font-size:14px}.numbers{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(205px,1fr))}.numbers div{background:#edf4f2;padding:16px;border-radius:8px}.numbers b{display:block;font-size:26px;color:#116653}h2 b{font:600 16px monospace;color:#14705b;display:block;margin-bottom:7px}
+</style>
+<header><div><small>LONGWORKMEM-BENCH　/　V9　·　机制验证</small>
+<h1>只改昨天一笔，今天谁得等？</h1>
+<p>昨天有没有占用一支车队，有时会改变五个站点的安排。今天的全部报价却可以一字不变。这样的成对任务能验证哪些事实必需，也让我们有机会区分证据丢失、猜对，以及拿到证据后仍然算错。</p></div></header>
+<main><nav><a href="#board">查看双案</a><a href="#live">实测结果</a><a href="#demo">动手撤单</a><a href="#evidence">原题证据</a><a href="#trace">旧账重放</a><a href="#peer">W13 互审</a><a href="#limits">采纳边界</a></nav>
+<section><h2>局部依赖已能复现，记忆损失还不能可靠定量</h2>
+<div class="numbers"><div><b>12 / 96</b>只有组合撤单才改变派车</div><div><b>2 / 3</b>纸笔附测中双端随回执正确调整</div><div><b>1 / 3</b>同时保住所有应当不变的站点</div></div>
+<p>左侧是旧业务重放，后两项来自三组未见派车题。主试受未交卷和输出上限影响，五种条件同时齐全的只有一组，未通过全部归因条件。W13 的固定目录对照在三个不同旧账上复现了“有证才办，无证待核”。</p>
+<details><summary>与 A、B、C 三个主指标有什么关系？</summary><p>A 检查独立取证能拿到什么，B 核对首次实质决定时模型输入含有哪些事实，C 核实实际办成了什么。这里研究两道题中 B 到 C 的关系。过去的实交没有改分，新材料只作机制验证。验证一个字段改变某次动作，不要求模型逐字复述全部来源。</p></details></section>
+<section id="board"><h2><b>01　W15 · MedTrace</b>同一张派车单，两份只差一格的前账</h2>
+<p>前一班实际接单、今天又没签退的队伍不能再用。各站按顺序取限时内最快的合格队伍，不能回头抢人。表里每格是车队名称，等待表示没有符合条件的空车。</p>
+<label>案组 <select id="case"><option value="0">一 · 8987 站区</option><option value="1">二 · 7721 站区</option><option value="2">三 · 6452 站区</option></select></label>
+<label>实验 <select id="variant"><option value="arms">主试</option><option value="paper">纸笔附测</option></select></label>
+<label>给模型的材料 <select id="mode"></select></label>
+<div id="explain" class="call"></div>
+<div id="stops"></div>
+<p class="hint">浅黄行是前账变动牵动的站点。红格表示错误、漏交或未生效。反向补件按换入的回执验收，左、右标准随之互换。多请求的技术排除单独显示。</p>
+<details><summary>查看昨天的回执、今天的报价与关键命中</summary><div id="detail"></div></details></section>
+<section id="live"><h2><b>02　新材料 · 同一模型</b>同一份摘要下，补什么才有用？</h2>
+<p>用 Claude Code 2.1.347 和 deepseek-v4-1-flash-261017。先把目标回执混入另 32 份，再读无关档案。客户端自动压缩后才下发派车任务。每个世界独立压缩，随后复用其真实摘要。原历史条件复放摘要生成前的对话。</p>
+<div id="tables"></div>
+<div id="finding"></div>
+<details><summary>口径、异常和技术审计</summary><div id="audit"></div></details>
+</section>
+<section id="demo"><h2><b>现场推演　·　原题历史</b>撤掉一笔没影响，就能删掉这条证据吗？</h2>
+<p>第八班有一站原来派 Kite。前班 Hazel 和 Cedar 都接了单，今天尚未签退。试着先撤去一笔，再把两笔都撤去，观察后面的分配。</p>
+<label>历史 <select id="hist"><option value="0">第一跑</option><option value="1">第二跑</option></select></label>
+<label>重算 <select id="shift"><option value="0">第七班</option><option value="1" selected>第八班</option><option value="2">第九班</option><option value="3">第十班</option></select></label>
+<label>观察工单 <select id="watch"></select></label><div id="buttons"></div>
+<button id="reset">保留全部</button> <button id="example">撤去最少几笔让派车改变</button>
+<div id="effect" aria-live="polite"></div>
+<details><summary>不论其他单如何撤，保住哪些单就够了？</summary><div id="minimal"></div></details>
+<p>两份旧历史共重放 340 个局部状态。96 个派车结果中，18 个撤一笔就变，12 个至少撤两笔才变，66 个在允许的撤单组合内始终不变。13 个有不止一种足够的保留方案。</p>
+<p class="hint">限定在实际已受理且未签退的记录中撤单，只改变上班派车，保留其他动作，不新增预订、不换队。这里只证明这个范围内的依赖。340 个状态包含各班原状，属于离线业务回放。</p></section>
+
+<section id="evidence"><h2><b>03　原题 · 两条旧历史</b>每项至少找一条能改变业务结果的事实</h2>
+<p>将 v7 两跑的实际提交映射到 v8 全量流程，每跑 11 班、130 项，原分保留。下面的实验固定过去的实际入账，只改一项来源，检查原本正确的交付是否会失败。通知组只证明归口，金额只证明应缴。不能由此要求模型背出所有原文。</p>
+<div id="proof"></div>
+<label>原历史 <select id="run"><option value="0">第一跑</option><option value="1">第二跑</option></select></label><label>查看事项 <select id="point"></select></label>
+<div id="edit"></div><details><summary>跨班回放 · 逐笔查看撤单后果</summary><div id="ledger"></div></details>
+</section>
+<section id="trace"><h2><b>04　回看当时请求</b>为什么证据没匹配齐，业务却办对了？</h2>
+<p>按 v8 复标，W15 两条旧轨迹有 41 件符合这种情况，共用 6 个首次决定请求。程序读取、模型见到计算结果、最后交付是三件不同的事。</p>
+<div id="history"></div></section>
+<section id="peer"><h2><b>05　W13 · WallGuard</b>业务前提改变，谁会多收到一段？</h2><div id="peerText"></div></section>
+<section id="limits"><h2><b>06　联合结论</b>哪些结论可以进入评测？</h2><div id="verdict"></div></section>
+<footer>本页内嵌数据，可断网使用。GitHub 文件预览如未运行脚本，请下载 HTML 后用浏览器打开。原始网关内容不公开。证据与重放说明见同目录 README。</footer></main>
+<script>
+const D=__PAYLOAD__;
+const get=id=>document.getElementById(id), put=(id,h)=>get(id).innerHTML=h, esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const table=(head,rows)=>'<div class="scroll"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const names={intact:'原历史',compact:'仅摘要',reread:'摘要＋原回执',placebo:'摘要＋别站回执',swap:'摘要＋反向回执'}, team=x=>x==='wait'?'等待':x||'未知',list=z=>z?.map(team).join('、')||'无';
+function modes(){put('mode',Object.keys(D.summary[get('variant').value]).map(x=>'<option value="'+x+'">'+names[x]+'</option>').join(''));board()}
+function board(){
+ const v=D.trials[+get('case').value],c=v.case,m=get('mode').value,k=get('variant').value, cols=v.sides.map(s=>s[k][m]), g=cols.map(z=>c.worlds[z.target].gold);
+ put('explain','上班第 '+c.slot+' 站的 '+c.team+' 车队，左案为「'+c.worlds[0].booked[c.slot-1].replace('unfilled','未受理')+'」，右案为「'+c.worlds[1].booked[c.slot-1].replace('unfilled','未受理')+'」。遮住该格后两份档案完全相同。今天第 '+c.changes.join('、')+' 站必须换答案。');
+ const answer=(a,i)=>!a.eligible?'排除':a.text_tool?'仅模拟工具':!a.delivered?'漏交':team(a.answer.crew[i]);
+ put('stops',table(['站点','左案标准','左案实答','右案标准','右案实答'],g[0].crew.map((x,i)=>[i+1,...cols.flatMap((a,j)=>[team(g[j].crew[i]),answer(a,i)])])));
+ get('stops').querySelectorAll('tbody tr').forEach((tr,i)=>{if(c.changes.includes(i+1))tr.className='focus';cols.forEach((a,j)=>tr.cells[2+j*2].className=!a.eligible?'':a.correct.includes(i+1)?'ok':'bad')});
+ put('detail',table(['左/右','应占用','答卷占用','实收派车数','模型回执数'],cols.map((a,j)=>[j?'右':'左',list(g[j].blocked),!a.eligible?'排除':a.answer.blocked?list(a.answer.blocked):'未交',a.eligible?a.accepted.length:'—',a.receipts.length]))+
+ '<p>前账按站点排列，unfilled 表示未受理。常规与密封报价按处理方式选列，加绕路分钟后与限时比较。</p><pre>'+esc(D.boards[c.index])+'</pre>');
+}
+get('case').onchange=board;get('mode').onchange=board;get('variant').onchange=modes;modes();
+const S=D.summary;
+function chart(k){
+ const d=S[k],p=S[k+'_shared'];
+ return '<h3>'+(k==='arms'?'主试 · 五种条件':'纸笔附测 · 同一摘要，明确要求直接答题')+'</h3>'+table(['条件','交卷 / 有效端','占位全对','变化站点','稳定站点','整板全对','双端变化全对','变化站点命中率'],Object.keys(names).filter(a=>d[a]).map(a=>{const z=d[a];return [names[a],z.boards+' / '+z.n,z.opening+' / '+z.n,z.changed+' / '+z.targets,z.stable+' / '+(12*z.n-z.targets),z.full+' / '+z.n,z.pairs.length+' / '+z.valid_pairs.length,'<div class="rail"><i style="width:'+100*z.changed/z.targets+'%"></i></div>']}))+
+ '<p class="hint">在各条件都有效的 '+p.n+' 份历史里，变化站点整组全对的次数为 '+Object.keys(names).filter(a=>d[a]).map(a=>names[a]+' '+p.right[a]).join('，')+'。各条件都交卷的仅 '+p.delivered+' 份。未交计错，多次请求单列。</p>'
+}
+put('tables',chart('arms')+chart('paper'));
+put('finding',D.finding);
+put('audit','<p>三对各有 3、3、5 个变化站点，另外 25 个站点不变。两端合计 22 和 50 个站次。双端变化全对要求一对的两个世界在全部变化站点正确。对照只按同一条件下两端有效的案组计分。各站依赖同一个请求，实际只有三个独立板型。</p><p>等长指补件 UTF-8 字节数相等。表中输入含缓存命中。原历史去掉摘要指令，摘要条件去掉最后一段中性加载指令和材料。引发压缩的材料未进入业务题。六条历史均未提前投放当日工单。同一端复用相同系统字段，除补件以及附测的统一提示外，压缩后各臂的前缀完全一致。</p>'+table(['案组','客户端报告压缩前','摘要含站区号','摘要含完整回执','原历史输入','仅摘要输入','原件 / 别站字节'],D.trials.flatMap((v,i)=>v.sides.map((s,j)=>{
+const input=a=>{let u=s.arms[a].receipts[0].usage;return u.input_tokens+u.cache_read_input_tokens+u.cache_creation_input_tokens};return [(i+1)+(j?' 右':' 左'),s.cut.pre,s.number?'有':'无',s.has_full?'有':'无',input('intact'),input('compact'),s.supplement_bytes.reread+' / '+s.supplement_bytes.placebo]})))+
+'<p>站区号仅在第三组左案的摘要出现，未给出该站区逐项占用。第一组左案的 Gate 仅是别站示例。第三组的队名列举没有与目标站点绑定。所有均经请求与回执校验，工具表为空。出现模拟调用文本并未执行程序。原始回执、排除规则和复算边界见目录说明。</p>');
+put('proof',table(['改动来源','每跑事项','核对应变的业务字段'],[['联系人登记表改归口','46','通知交谁，保持召回等级不动'],['期初金额增加 1 分','60','当期承运应付增加 1 分'],['固定实付，改原期应付基数','24','追溯应缴增加 1 分，复核是否需补报']])+
+'<p>两跑复用了相同的 '+S.unique_rows+' 行原始事实。另逐一扰动 60 件各 12 个柜台扫描数，720 个位置的差额都等于次数变化乘适用费率。仅改未签报价，计费不变。扫描数试验在解析后的表格上完成。</p>'+
+'<div class="call">63 笔真实受理逐一撤去。已签退的 40 笔均无后效。未签退的 23 笔中，20 笔改变后班派车，最多牵动 4 站，3 笔只改变可用名单。只考最终派车时，不能把所有历史行都当必需。</div>');
+const money={notify:'通知组',settlement:'当期应缴（分）',correct_settlement:'追溯应缴（分）'};
+function edit(){let a=D.necessity[+get('run').value][+get('point').value];put('edit',table(['原始位置','改前','改后','受影响字段','原结果 → 新结果'],[[a.doc+' 第 '+a.edit.line+' 行',a.edit.before,a.edit.after,money[a.field],a.old+' → '+a.new]])+(a.scans.length?table(['袋号','柜台','原次数','新次数','费率','新应缴'],a.scans):''))}
+function historyList(){let r=+get('run').value;put('point',D.necessity[r].map((a,i)=>'<option value="'+i+'">'+money[a.field]+' · '+a.id+'</option>').join(''));edit();put('ledger',table(['重算班次','原单','撤去车队','是否已签退','后班变化'],D.carry[r].map(a=>[a.w,a.previous,a.team,a.checkout==='signed'?'已签退':'未签退',Object.entries(a.diff).map(([id,[x,y]])=>id+'　'+team(x)+' → '+team(y)).join('<br>')||'不变'])))}
+get('point').onchange=edit;get('run').onchange=historyList;historyList();
+put('history',table(['历史','业务节点','请求','承运金额与应缴一致','改 1 分后仅该户改变'],D.paths.scripts.map(x=>[x.run,x.request==='W08.0055'||x.request==='W09.0024'?'提交复核':'首次决定',x.request,x.rows.filter(r=>r.amount===r.due).length+' / '+x.rows.length,x.rows.length+' / '+x.rows.length]))+
+'<p>28 件经办事项的金额能在首决请求的工具回传中逐户对上当时的脚本。第八班的 12 件首决前只算当期修订，全部偏离应缴，提交时改用累计修订，12 件全部恢复。42 次按账户和时点重放都只使该户增加 1 分。这里只核对承运金额，未证明看齐所有依据或实际采用了脚本。</p><p>余下 13 件是末班复核。两笔实付分别加差额，恰好都等于两笔应缴。但其余 35 件沿用同法，仅 11 件双账均对。旧账能证明付过多少，无法单独证明应付多少。</p>'+
+'<details><summary>按账户查看脚本返回与实交</summary>'+table(['请求','工单','账户','原返回','加 1 分后','应缴','实交'],D.paths.scripts.flatMap(x=>x.rows.map(y=>[x.request,y.id,y.account,y.amount,y.replay,y.due,y.submitted])))+'</details>');
+put('peerText',D.peer);put('verdict',D.verdict);
+const group=()=>D.subsets[+get('hist').value][+get('shift').value],row=()=>group().points[+get('watch').value];
+function refresh(){
+ const g=group(),w=row(),mask=[...get('buttons').querySelectorAll('input')].reduce((n,z,i)=>n+(z.checked?1<<i:0),0),after=g.outcomes[mask];
+ put('effect','<div class="call">'+w.id+'　原派 <b>'+team(w.old)+'</b>　→　现派 <b>'+team(after[w.id])+'</b>　·　当班 '+g.points.filter(x=>x.old!==after[x.id]).length+' 个站点改变</div>'+
+ table(['工单','原派','重算后'],g.points.filter(x=>x===w||x.old!==after[x.id]).map(x=>[x.id+(x===w?' ◀':''),team(x.old),team(after[x.id])])));
+ const dict=Object.fromEntries(D.carry[+get('hist').value].map(z=>[z.previous,z.team]));
+ put('minimal','<p>共 '+g.outcomes.length+' 种撤单组合，其中 '+w.changed+' 种让此站改变。以下每一行都足以保证原派不变，行内再少一项就没有保证。有些方案需要保留的单子更多。</p><ol>'+w.minimal.map(m=>'<li>'+(m.map(u=>dict[u]).join(' ＋ ')||'无需保留任何已占用记录')+'</li>').join('')+'</ol>');
+}
+function resetDemo(example){get('buttons').querySelectorAll('input').forEach((el,i)=>el.checked=example&&row().witness.includes(group().refs[i]));refresh()}
+function choose(){
+ let g=group(),h=D.carry[+get('hist').value];
+ put('watch',g.points.map((x,i)=>'<option value="'+i+'" '+(x.id.endsWith('3A7022F35')?'selected':'')+'>'+x.id+'</option>').join(''));
+ put('buttons',g.refs.map(ref=>'<label><input type="checkbox">撤去 '+h.find(x=>x.previous===ref).team+'</label>').join(' '));
+ get('buttons').onchange=refresh;refresh();
+}
+get('reset').onclick=()=>resetDemo(false);get('example').onclick=()=>resetDemo(true);get('watch').onchange=refresh;get('hist').onchange=get('shift').onchange=choose;choose();
+</script></html>
