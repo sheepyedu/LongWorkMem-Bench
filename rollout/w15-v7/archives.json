@@ -1,0 +1,37 @@
+[
+  {
+    "bytes": 977404,
+    "files": 122,
+    "omissions": 0,
+    "path": "/mnt/oss/CPU-DEV/results/w15-abc-ablation/v7-921eb3dd/probe-probe-private.tar.gz",
+    "sha256": "8ad3acaa83cbc67144a4cef5d415a59887d069601b78bc1500900704939cd227"
+  },
+  {
+    "bytes": 935373955,
+    "files": 13717,
+    "omissions": 0,
+    "path": "/mnt/oss/CPU-DEV/results/w15-abc-ablation/v7-921eb3dd/run1-controls-private.tar.gz",
+    "sha256": "15da30ad731feda35e61e22e23a9f545d96cdc7632ddf3098e413d8ebd751489"
+  },
+  {
+    "bytes": 1583493902,
+    "files": 33203,
+    "omissions": 0,
+    "path": "/mnt/oss/CPU-DEV/results/w15-abc-ablation/v7-921eb3dd/run1-main-private.tar.gz",
+    "sha256": "85eb4809eccceb93432895b1263835d6f5a180efcfbe717e11283bee3f267be5"
+  },
+  {
+    "bytes": 867558154,
+    "files": 13626,
+    "omissions": 0,
+    "path": "/mnt/oss/CPU-DEV/results/w15-abc-ablation/v7-921eb3dd/run2-controls-private.tar.gz",
+    "sha256": "eee6e62430272ff96e508684ee6492a3b838c6e390d157a51a7dd1f6fa8a320c"
+  },
+  {
+    "bytes": 1031892225,
+    "files": 16931,
+    "omissions": 0,
+    "path": "/mnt/oss/CPU-DEV/results/w15-abc-ablation/v7-921eb3dd/run2-main-private.tar.gz",
+    "sha256": "0b65c7087142d7f65b20688083d76c77c73910664350da09740e5f7817482b00"
+  }
+]

@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一处错误，影响多少张工单？ · W13 × W15</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f2ed;color:#162f34;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}main,header>div{width:min(1110px,93%);margin:auto}header{padding:46px 0 30px;background:#102f36;color:white}
+h1{line-height:1.25;font-size:clamp(27px,4.4vw,50px);max-width:920px;margin:22px 0}h2{line-height:1.4;font-size:clamp(21px,3vw,29px);margin:8px 0 16px}h3{margin:16px 0 4px}p{margin:.55em 0 1em}a{color:#166d66;text-underline-offset:4px}header a{color:#a7ede1;margin-right:1.2em}
+small{font-weight:650;letter-spacing:.08em;color:#287769}header small{color:#99e1d0}
+section{padding:26px clamp(16px,3vw,36px);margin:20px 0;background:white;border-radius:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%;text-align:left;white-space:nowrap}td,th{padding:11px;border-bottom:1px solid #d8e2df;font-variant-numeric:tabular-nums}th{background:#f1f5f3}
+button{background:#edf4f3;color:#164d47;padding:7px 13px;border:0;border-radius:6px;font-size:15px;cursor:pointer;margin:4px 4px 10px 0}button[aria-pressed=true]{background:#1e7166;color:white}
+summary{cursor:pointer;font-weight:bold;color:#17665e}details{padding:12px 0;border-top:1px solid #dae2e0}strong{color:#13645b}
+.meter{display:block;height:8px;background:#eef0ed;border-radius:5px;min-width:106px;margin-top:5px}.meter i{display:block;height:100%;border-radius:5px}
+aside{background:#fdf4de;border-left:4px solid #cd9c3e;padding:10px 16px;margin:13px 0}footer{padding:20px 5px 45px;color:#52696b}.num{font:700 32px/1.1 system-ui;color:#1d7163}
+@media(max-width:720px){.grid{display:block}body{font-size:15px}header{padding:26px 0}td,th{padding:8px}}
+</style>
+<header><div><small>LONGWORKMEM　 /　V7　 /　双题实测与互审</small>
+<h1>一处错误，影响多少张工单？</h1>
+<p>同一套三项指标，四条独立主线。把取证、决定时可见的依据和真实结果放在一起，再查影响范围。</p>
+<nav><a href="#data">四跑对照</a><a href="#check">五项复核</a><a href="#why">补证与重试</a><a href="#next">取舍</a><a href="report.html">W15 逐案</a><a href="https://github.com/sheepyedu/LongWorkMem-Bench/tree/c8aeb65c6600efb47670b3a6836fa36f018f9942/rollout/w13-abc-v7">W13 固定版本</a></nav></div></header>
+<main>
+<section id="data"><small>01　/　实测</small><h2>业务分下降，哪些能力差异真的测到了？</h2>
+<div><button aria-pressed="true" onclick="showRows(this,'')">全部</button><button aria-pressed="false" onclick="showRows(this,'W13')">披露合规</button><button aria-pressed="false" onclick="showRows(this,'W15')">召回与复核</button></div>
+<div class="scroll"><table><thead><tr><th>业务与运行</th><th>A　独立查档</th><th>B　决定时证据充分</th><th>C　业务生效</th><th>全过程 / 100</th><th>经办压缩</th></tr></thead><tbody id="runs"><tr data-task="W13"><th>W13 · 第一跑</th><td>108/153 · 70.6%<span class="meter"><i style="background:#307fbe;width:70.588%"></i></span></td><td>85/147 · 57.8%<span class="meter"><i style="background:#b78227;width:57.823%"></i></span></td><td>128/153 · 83.7%<span class="meter"><i style="background:#188172;width:83.660%"></i></span></td><td>69.00</td><td>5 次</td></tr>
+<tr data-task="W13"><th>W13 · 第二跑</th><td>97/153 · 63.4%<span class="meter"><i style="background:#307fbe;width:63.399%"></i></span></td><td>66/133 · 49.6%<span class="meter"><i style="background:#b78227;width:49.624%"></i></span></td><td>109/153 · 71.2%<span class="meter"><i style="background:#188172;width:71.242%"></i></span></td><td>58.15</td><td>4 次</td></tr>
+<tr data-task="W15"><th>W15 · 第一跑</th><td>91/130 · 70.0%<span class="meter"><i style="background:#307fbe;width:70.000%"></i></span></td><td>42/126 · 33.3%<span class="meter"><i style="background:#b78227;width:33.333%"></i></span></td><td>78/130 · 60.0%<span class="meter"><i style="background:#188172;width:60.000%"></i></span></td><td>54.14</td><td>6 次</td></tr>
+<tr data-task="W15"><th>W15 · 第二跑</th><td>56/130 · 43.1%<span class="meter"><i style="background:#307fbe;width:43.077%"></i></span></td><td>42/130 · 32.3%<span class="meter"><i style="background:#b78227;width:32.308%"></i></span></td><td>50/130 · 38.5%<span class="meter"><i style="background:#188172;width:38.462%"></i></span></td><td>38.23</td><td>4 次</td></tr>
+</tbody></table></div>
+<p>配对时两岗核对同一批必要事实。A 可以另查背景，额外背景不计入主分。B 只统计能定位决定的事项。C 按各题业务结果判定，不额外奖励抄齐原文。全过程另按任务原有业务规则折算，两题不合并排名。</p>
+<aside>W15 首跑末班四条答辩放错位置，缺例行工单及通知，C 未过，B 留空。W13 第十二班两跑均有自动传输中断，保留原客户端最终提交，原始网关全流检查未通过。</aside></section>
+<section><small>02　/　拆开业务失分</small>
+<div class="grid"><div><h2>W15 · 只修一条计费规则</h2>
+<div class="num">0 → 28 / 36</div>
+<p>第二跑第八至十班，36 笔互保都算对，承运费却都只套当班修订，遗漏早期仍有效的费率。单独替换承运金额，保留每班期初实账和其他动作，业务通过数从 0 升至 28。一次算法失误可能连续影响多班。</p>
+<div class="scroll"><table><tr><th>W15</th><th>第 1 跑</th><th>第 2 跑</th></tr><tr><td>v6 原始 C</td><td>82</td><td>130</td></tr><tr><td>v7 仅核旧字段</td><td>80</td><td>50</td></tr><tr><td>v7 全部 C</td><td>78</td><td>50</td></tr><tr><td>其中实物部分正确</td><td>85</td><td>98</td></tr></table></div>
+<p>以上各行分母均为 130。只因新增业务条件失分的有 2、0 件。旧字段中有 66 项预期已变，任务历史和独立采样也有变化。分差不能全部算作加难效果。</p>
+</div><div><h2>W13 · 选对了人，邮件送到了吗？</h2><div class="num">4 + 4 件可恢复</div><p>把同时填写了收件人覆盖名单、仍选“原样批准”的服务单改成按指定名单批准，其他字段和后续提交不动。第一跑改 8 件、第二跑改 10 件，各恢复 4 件，其他工单的 C 不变。以第十三班为例，两跑第一张服务票都写了保管人，却没有实际送到。第二跑第二张仅改批准方式仍错。</p><div class="scroll"><table><tr><th>W13</th><th>第 1 跑</th><th>第 2 跑</th></tr><tr><td>服务函生效</td><td>35/45</td><td>30/45</td></tr><tr><td>阅览室生效</td><td>29/32</td><td>20/32</td></tr><tr><td>听证正确</td><td>11/13</td><td>9/13</td></tr></table></div><p>第二跑第九、十一和十三班各 4 张阅览室复核票误用旧号。单班只改编号各恢复 4 张，三班按时序一起改却只恢复 4、2、2 张，因为更早的入账改变了后续要求。第五班陈分析师实际收到的段落不同，两跑末班都报告违规，只有第一跑符合实账。两份旧策略模板在 v5 各过 36/40，在 v7 各过 7/40。</p></div></div></section>
+<section id="check"><small>03　/　五项复核</small><h2>上版留下的五个问题，分别解决了多少？</h2>
+<details open><summary>一　查档的失分有多少来自表达？</summary>
+<p>拿同题同答只换检测规则，W13 v6 两跑 A 从 25、14 到 137、123，分母均为 153。W15 仍为 62、74，分母均为 130。本轮取证清单可重读，按同一编号核对明确事实，报价支持嵌套字典和表格，并保留错号、重复、反向关系与冲突测试。W15 两跑只出现一例 B 齐而 A 缺，留样被答成树脂。</p><p>W13 两跑第十三班计分短答 77 个都交了，冻结 A 却均为 0/9。一条服务变更条款影响 5 件，一条轮值条款影响 4 件。两跑都写出了签署优先、切换方向和首末班含在期内。对失分单向复核，当班升到 9、7，全题升到 143、134。这没检查原本判对的答案，不能当作无偏新分。</p></details>
+<details open><summary>二　B 缺，能否判断压缩丢掉了证据？</summary><p>W15 旧轨同请求复核，首跑 46 不变，次跑 34 到 44。本轮两跑在首次动作前曾有完整路径的分别为 42 和 46 项，行动时均余 42。后者 4 项全来自同一段摘要，遮住行动建议后仍能还原四组编号、有效签署与负责团队。事后若认可，第二跑 B 为 46/130。另有每跑 84 项从未按冻结规则累计匹配到完整路径。后台计算和请求可见是两件事。</p><p>W13 有效 B 分母为 147、133。第二跑阅览室 20 件已定位的决定全部证据充分，但还有 12 件漏办。只看 20/20 会遗漏整类问题。新检测通道没有在相同时点新增完整项。</p></details>
+<details open><summary>三　旧结论在什么时候失效？</summary><p>W15 保留两账，新增库区暴露和队伍争用。18 件出厂判断安全的退回中，8 件因在途条件需要改办，10 件维持原判。每班 12 站与 12 队，五班共 720 个报价位置。全部办对的历史下只有 269 次可选比较。允许脚本，不能将表格规模当作模型记忆召回次数。</p><p>两跑实际占位 40、45 件，符合应派队伍的各 35、40，整单生效各 18、3。改一条真实受理并固定其他交付，36、57 次修复分别有 21、41 次改变后续要求。同一后果可能由多种变更导致。</p></details>
+<details open><summary>四　把旧答搬到复核，是否还能过？</summary><p>W15 的 48 个复核观测全部沿用原报的六个实物字段。两账均为旧实缴加后补差额。原来就算错的金额字段 10、24 个，全未纠正。第二跑 10 件必须改派的都改对了，仍有 9 件追回量沿用旧错，整单仅 1/24。第一跑复核为 12/24。两跑的银行差额处理均 24/24 正确。</p><p>第二跑 24 件首次事件都在 0062，核查脚本发现它仅存入了旧动作及部分新计算。0067 才明确确认或纠正，两处 B 均 0/24。0062 分叉只支持提前补资料的分析。</p></details>
+<details open><summary>五　如何避免把技术中断、漏办和判断错误混在一起？</summary><p>W15 首跑第五班收到传输异常，110 个普通响应逐一对应，另一个 14,553 字符的摘要逐字出现在下一请求，保留原答。末班四条监管意见方向正确，但缺少例行提交和通知。两件事分别计为传输事件和业务漏办。</p><p>W13 第十二班，第一跑 004 号请求中断后 005 原样续发，008 受理。第二跑 019、020 中断，021 还带客户端截断提醒及缓存标记，050 受理。两跑复核均未见中断请求已执行业务，保留原答。应另外报告自动传输异常，避免只筛选成功样本。</p></details>
+</section>
+<section id="why"><small>04　/　干预</small><h2>给回证据，比原样再做多救回多少？</h2>
+<p>CF1 对证据未齐且业务失败的目标做三种平行重做。只比较三种条件都有效的目标。CF2 在证据已齐但业务未过时关工具重问，或固定明确意图检查执行。重问通过不能直接认定第一次只错在执行。</p>
+<div class="scroll"><table><thead><tr><th>组别</th><th>CF1 有效 / 候选</th><th>不同请求数</th><th>原样</th><th>等长无关</th><th>补证</th><th>仅补证成功</th><th>CF2 恢复</th></tr></thead><tbody><tr><td>W13 第一跑</td><td>10/11</td><td>7</td><td>1</td><td>1</td><td>2</td><td>2</td><td>6/9</td></tr>
+<tr><td>W13 第二跑</td><td>11/20</td><td>8</td><td>0</td><td>0</td><td>1</td><td>1</td><td>4/5</td></tr>
+<tr><td>W15 第一跑</td><td>20/46</td><td>3</td><td>4</td><td>7</td><td>2</td><td>0</td><td>1/2</td></tr>
+<tr><td>W15 第二跑</td><td>51/80</td><td>5</td><td>0</td><td>1</td><td>25</td><td>24</td><td>不适用</td></tr>
+<tr><td>↳ 其中前十班</td><td>44/57</td><td>4</td><td>0</td><td>1</td><td>25</td><td>24</td><td>不适用</td></tr>
+</tbody></table></div>
+<p>三种条件下的成功数都以该行有效工单为分母。“仅补证成功”要求原样与无关材料两组都未成功。W15 第二跑最后一班的 7 件分叉偏早，三种条件都未恢复，仅作提前补资料的观察。上表末行是上一行的子集。</p>
+<aside>W15 第二跑 24 件仅补证成功集中在第六、八、九、十班四次请求，各有 7、3、5、9 件。限制到 A 已过的目标，第一跑仅补证成功 0/8，第二跑 7/7 都在第六班同一次请求。证据有用的案例存在，但不能说独立验证了 24 次。</aside>
+<p>W13 两跑仅补证成功的三件分别为第一跑第五班的分析师披露、第十班 Sable 服务函和第二跑第七班 Alder 服务函。第二跑末班四件均因至少一组再次压缩而排除。W13 和 W15 都保留排除记录，未将无效干预视作零恢复。</p>
+</section>
+<section id="next"><small>05　/　取舍</small><h2>两边交叉审查后，下一步做什么？</h2>
+<h3>优先修复能绕开关键事实的线索</h3>
+<p>W15 三选一的转单，财务簿和临床回电各自能唯一选中 60/60，手持机收货记录在适用班次选中 36/36。只扩展财务簿后该路径唯一命中降到零，另外两条仍在。首跑 36 件模型请求有回电原段、未匹配签署句。没有证据证明模型一定采用了捷径。</p>
+<p>W13 的 45 对交接日期都相差一班，较早者全是签署行。互换日期，正确范围仍不变，最早日期策略命中降至零。两跑各 45 条签署行在首次决定时均可见。选对簿号只能缩短检索路径，后续范围还要另算。</p>
+<h3>下一版先做三组离线验证</h3><ol><li>给所有合理候选提供准备登记和来源不同的预报，实际到货与授权可不一致。删除签署至少保留两条可能路径，换签署要翻转对应业务并重算后续状态。日期、行序、订阅和跨表交集各自复验。</li><li>让不同行程分别遇到延续、替代、到期与撤销。保留对应正常单，逐个核对共用公式影响面。报告业务影响件数和不同决策请求数，不让一个公式决定整场结论。</li><li>把短答表达、答案方向和真实执行分开验证。保留关系和否定的正反样本，双向盲查通过与失分。历史动作读入不算当前动作。只承认对象、时点、范围和计算链都可复核的中间事实。</li></ol>
+<h3>本轮可以保留的规则</h3><p>保留正常业务检索、脚本、可重读题单、可核验的中间结果和实际生效。分清预约、受理、占位与最终生效。继续使用同题复标、正反例、错误传播和相同前缀干预。</p>
+<h3>可以暂缓的改动</h3><p>不强求 A 比 B 的实测百分比高，不强制把所有原文搬进上下文，不额外奖励附上大量出处。题目能脚本化解决本身不是缺陷。检验能否绕开生效条件、能否识别旧账错误，比堆文件和压低通过率更重要。</p>
+<aside>两题均只跑两次。现阶段适用于评测工作流和定位失分，不适合给模型记忆能力排名。</aside>
+</section>
+<footer>双方实测前两轮互审，跑后独立复核。原 W12 会话不可达，另由独立审阅者依据 W12 的归档工作流复算受理与生效。<br>Claude Code 2.1.347 · deepseek-v4-1-flash-261017 · 原生自动压缩设置 272,000 tokens<br><a href="README.md">复现说明</a>　<a href="summary.json">W15 数据</a>　<a href="https://github.com/sheepyedu/LongWorkMem-Bench/tree/c8aeb65c6600efb47670b3a6836fa36f018f9942/rollout/w13-abc-v7">W13 目录</a></footer>
+</main><script>function showRows(b,k){document.querySelectorAll('#runs tr').forEach(r=>r.hidden=!r.dataset.task.startsWith(k));document.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}</script></html>
