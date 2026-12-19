@@ -1,0 +1,2 @@
+run1.json {'missing_correct': 117, 'prior_full': 0, 'prior_full_and_boundary_in_shift': 0, 'delta_ok': 43, 'previous_booked': 78, 'rate_discriminating': 74, 'delta_failed': 35, 'wrong_prior_corrected': 2, 'wrong_prior_carried': 29, 'A_scope_gain': 6}
+run2.json {'delta_ok': 69, 'previous_booked': 78, 'rate_discriminating': 74, 'missing_correct': 181, 'prior_full': 12, 'prior_full_and_boundary_in_shift': 12, 'delta_failed': 9, 'wrong_prior_corrected': 9, 'wrong_prior_carried': 0, 'A_scope_gain': 12}

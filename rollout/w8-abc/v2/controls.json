@@ -1,0 +1,1 @@
+{"blank": 0, "carry": 78, "decision_paths": 222, "deletions": 9119, "five_other_banks": 78, "ignore_draws": 14, "ignore_security": 6, "leaves": 4283, "oracle": 222, "quote_inert": 13, "repeat": 0, "rider_flips": 390, "rolled_terms": 253, "same_price_reconfirmed": 19, "settlement_flips": 156, "single_price_flips": 504, "split_terms": 125, "wrong_status": 504}

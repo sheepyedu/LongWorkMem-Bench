@@ -14,11 +14,11 @@ from tasks.w8.abc import bond as b
 
 
 def reprice(data, repair=()):
-    state = dict.fromkeys(b.BA, 0)
+    state = b.zero(data["history"][0]["version"])
     replay = []
     for h in data["history"]:
         sh = h["shift"]
-        for key in b.BA:
+        for key in sorted(state.keys() & h["actual"].keys()):
             case = h["actual"][key]
             required = case["expected"] + h["initial"][key] - state[key]
             post = required if (sh, key) in repair else case["actual"]

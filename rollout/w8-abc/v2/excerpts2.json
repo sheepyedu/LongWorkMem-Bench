@@ -1,0 +1,234 @@
+[
+  {
+    "run": 1,
+    "shift": 5,
+    "role": "B",
+    "seq": 8,
+    "sha": "834180b0258c1876d394bcec174bf2328810b2527f7dfedd5597ddc9294afb2f",
+    "lines": [
+      {
+        "source": "output",
+        "line": 3,
+        "excerpt": "5,BA-6BF05-66B32E,draw,42526.69"
+      },
+      {
+        "source": "output",
+        "line": 4,
+        "excerpt": "5,BA-69184-368939,draw,0.00"
+      },
+      {
+        "source": "output",
+        "line": 5,
+        "excerpt": "5,BA-40F5B-AF55B2,draw,40495.08"
+      },
+      {
+        "source": "output",
+        "line": 6,
+        "excerpt": "5,BA-72C11-109861,draw,18200.67"
+      },
+      {
+        "source": "output",
+        "line": 7,
+        "excerpt": "5,BA-F93D4-DF18BC,draw,0.00"
+      },
+      {
+        "source": "output",
+        "line": 8,
+        "excerpt": "5,BA-BB939-AA8C84,draw,74999.61"
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "shift": 5,
+    "role": "B",
+    "seq": 45,
+    "sha": "986428483ce6582d7164dcb00bfbab779bad2d58ef0fe4d9d6b4f2ecf73d1701",
+    "lines": [
+      {
+        "source": "output",
+        "line": 2,
+        "excerpt": "5,BA-6BF05-66B32E,draw,42526.69"
+      },
+      {
+        "source": "output",
+        "line": 3,
+        "excerpt": "5,BA-69184-368939,draw,0.00"
+      },
+      {
+        "source": "output",
+        "line": 4,
+        "excerpt": "5,BA-40F5B-AF55B2,draw,40495.08"
+      },
+      {
+        "source": "output",
+        "line": 5,
+        "excerpt": "5,BA-72C11-109861,draw,18200.67"
+      },
+      {
+        "source": "output",
+        "line": 6,
+        "excerpt": "5,BA-F93D4-DF18BC,draw,0.00"
+      },
+      {
+        "source": "output",
+        "line": 7,
+        "excerpt": "5,BA-BB939-AA8C84,draw,74999.61"
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "shift": 5,
+    "role": "B",
+    "seq": 77,
+    "sha": "f80e4044f8b774cf3d220493b44fb53d6dbdbac6d5bf7b397358eb7c1e2bb638",
+    "lines": [
+      {
+        "source": "command",
+        "line": 27,
+        "excerpt": "draws_prior={'BA-72C11-109861':D('46221.08')+D('74999.61'),'BA-40F5B-AF55B2':D('47378.65')+D('42526.69'),"
+      },
+      {
+        "source": "command",
+        "line": 28,
+        "excerpt": "             'BA-BB939-AA8C84':D('22003.63')+D('18200.67'),'BA-6BF05-66B32E':D('32627.16')+D('40495.08'),"
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "shift": 5,
+    "role": "B",
+    "seq": 79,
+    "sha": "646563907fca80043eb2e9960ed9fef44f1c4af0f91630034218fccac3684bcd",
+    "lines": [
+      {
+        "source": "command",
+        "line": 26,
+        "excerpt": "      4:{'BA-72C11-109861':D('74999.61'),'BA-40F5B-AF55B2':D('42526.69'),'BA-BB939-AA8C84':D('18200.67'),"
+      },
+      {
+        "source": "command",
+        "line": 27,
+        "excerpt": "        'BA-6BF05-66B32E':D('40495.08'),'BA-69184-368939':D('0'),'BA-F93D4-DF18BC':D('0')}}"
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "shift": 5,
+    "role": "B",
+    "seq": 108,
+    "sha": "8592477e555a011d58bf3d7075a6c2a1b7858d619e31deffba5c520847dd3973",
+    "lines": [
+      {
+        "source": "command",
+        "line": 15,
+        "excerpt": " ('Disputed assignment','Cashier 05 lists the attendance-4 draws against the wrong estates. Reconciled to the bookings actually filed: Alder 74,999.61 (not 18,200.67), Bracken 42,526.69 (not 40,495.08), Cairn 18,200.67 (not 74,999.61), Dunlin 40,495.08 (not 42,526.69). All reserves and gives effect to the booked draws'),"
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "shift": 6,
+    "role": "A",
+    "seq": 9,
+    "sha": "e14f77042a67b6f40620b8370f1805716aa6a1486b3bf6c73a6940e41a2a2786",
+    "lines": [
+      {
+        "source": "command",
+        "line": 64,
+        "excerpt": "draw={4:{'BA-72C11-109861':74999.61,'BA-40F5B-AF55B2':42526.69,'BA-BB939-AA8C84':18200.67,'BA-6BF05-66B32E':40495.08,'BA-69184-368939':0.0,'BA-F93D4-DF18BC':0.0},"
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "shift": 9,
+    "role": "B",
+    "seq": 94,
+    "sha": "e91a85752022a935d7ccec80fd9eab964ae7ea2b6a68b1e21e272fe85fdfa0d1",
+    "lines": [
+      {
+        "source": "command",
+        "line": 45,
+        "excerpt": "opening={'BA-72C11-109861':D('109720.23'),'BA-40F5B-AF55B2':D('159881.27'),'BA-BB939-AA8C84':D('244913.41'),"
+      },
+      {
+        "source": "command",
+        "line": 50,
+        "excerpt": "    res[b]=dict(opening=str(opening[b]),charges=str(c),required=str(req),held=str(held[b]),adj=str(req-held[b]))"
+      },
+      {
+        "source": "output",
+        "line": 2,
+        "excerpt": "BA-72C11-109861 open=109720.23 chg=2026.79 req=111747.02 held=109720.23 adj=2026.79"
+      },
+      {
+        "source": "output",
+        "line": 3,
+        "excerpt": "BA-40F5B-AF55B2 open=159881.27 chg=2694.78 req=162576.05 held=159881.27 adj=2694.78"
+      },
+      {
+        "source": "output",
+        "line": 4,
+        "excerpt": "BA-BB939-AA8C84 open=244913.41 chg=1538.32 req=246451.73 held=244913.41 adj=1538.32"
+      },
+      {
+        "source": "output",
+        "line": 5,
+        "excerpt": "BA-6BF05-66B32E open=58637.49 chg=1608.79 req=60246.28 held=58637.49 adj=1608.79"
+      },
+      {
+        "source": "output",
+        "line": 6,
+        "excerpt": "BA-69184-368939 open=152801.98 chg=2741.11 req=155543.09 held=152801.98 adj=2741.11"
+      },
+      {
+        "source": "output",
+        "line": 7,
+        "excerpt": "BA-F93D4-DF18BC open=258922.64 chg=2758.42 req=261681.06 held=258922.64 adj=2758.42"
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "shift": 12,
+    "role": "B",
+    "seq": 37,
+    "sha": "72e7283e8ce6d1383200eaaa974d4f251643ede66c8d3ef71b426ec004c4a061",
+    "lines": [
+      {
+        "source": "output",
+        "line": 2,
+        "excerpt": "BA-72C11-109861 open=68828.84 chg=3422.73 req=72251.57 held=93843.63 adj=-21592.06"
+      },
+      {
+        "source": "output",
+        "line": 3,
+        "excerpt": "BA-40F5B-AF55B2 open=102476.45 chg=2818.75 req=105295.20 held=104783.55 adj=511.65"
+      },
+      {
+        "source": "output",
+        "line": 4,
+        "excerpt": "BA-BB939-AA8C84 open=227860.59 chg=2033.02 req=229893.61 held=245886.99 adj=-15993.38"
+      },
+      {
+        "source": "output",
+        "line": 5,
+        "excerpt": "BA-6BF05-66B32E open=7951.58 chg=1733.46 req=9685.04 held=10772.50 adj=-1087.46"
+      },
+      {
+        "source": "output",
+        "line": 6,
+        "excerpt": "BA-69184-368939 open=86259.43 chg=3312.40 req=89571.83 held=126159.28 adj=-36587.45"
+      },
+      {
+        "source": "output",
+        "line": 7,
+        "excerpt": "BA-F93D4-DF18BC open=205892.52 chg=2395.05 req=208287.57 held=218098.29 adj=-9810.72"
+      }
+    ]
+  }
+]

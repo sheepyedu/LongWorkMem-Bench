@@ -1,0 +1,2 @@
+run1.json {"balanced_changes": 49, "cash": 7, "draw": 11, "entry_facts_ok_wrong": 13, "filed": 60, "mutual_facts_ok_wrong": 6, "open_and_draw": 7, "open_but_wrong_draw": 20, "pc_changed": 244, "positive_draw": 6, "positive_due": 30, "security_facts_ok_wrong": 13}
+run2.json {"balanced_changes": 51, "cash": 1, "draw": 9, "filed": 60, "mutual_facts_ok_wrong": 6, "open_and_draw": 9, "open_but_wrong_draw": 51, "pc_changed": 255, "positive_draw": 1, "positive_due": 30, "security_facts_ok_wrong": 9}

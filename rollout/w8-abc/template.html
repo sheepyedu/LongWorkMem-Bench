@@ -5,18 +5,18 @@
 :root{--navy:#0a2a37;--teal:#087965;--sand:#faf8f1;--red:#ae4527;--line:#d9dfdc}
 *{box-sizing:border-box}body{margin:0;background:var(--sand);color:var(--navy);font:16px/1.65 system-ui,sans-serif}header{background:var(--navy);color:#fff;padding:32px 0}header small{letter-spacing:.15em;color:#99e8c8}main,header>div{width:min(1180px,94vw);margin:auto}h1{font-size:clamp(25px,4vw,46px);margin:8px 0;letter-spacing:.02em}h2{margin:30px 0 10px}h3{margin:10px 0}p{max-width:80ch;margin:8px 0 14px}button,select,input{font:inherit;border-radius:5px;border:1px solid #b3c6c4;padding:5px 10px;color:inherit;background:white;cursor:pointer}button:hover,button.on{background:var(--navy);color:white}button:focus-visible,select:focus-visible{outline:3px solid #d78f35}#tabs,.tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}article,aside,details.frame,.box{background:white;border:1px solid var(--line);padding:20px;border-radius:8px;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:650}details{margin:9px 0}aside{border-left:5px solid var(--teal)}.cols,.split{display:grid;grid-template-columns:1fr 1fr;gap:15px}.split{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:start}.score{font-size:27px;font-weight:700}small,.sub{font-size:14px;color:#48636d}.ok{color:var(--teal);font-weight:700}.no{color:var(--red);font-weight:700}.na{color:#657683}.scroll{overflow:auto}table{border-spacing:0;width:100%;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid var(--line);padding:7px}th{background:#eef3ef;position:sticky;top:0}tr.active,tbody tr.pick:hover{background:#e0f2e9}td button{white-space:nowrap;background:transparent;border:0;text-decoration:underline;padding:3px}tr.pick{cursor:pointer}.bars{display:grid;grid-template-columns:1fr auto;gap:4px}progress{grid-column:1/3;accent-color:var(--teal);width:100%;height:12px;margin-bottom:9px}#table{max-height:74vh}.money{font-size:20px;background:#edf6f3;padding:9px;border-radius:6px}.evidence{border-left:2px solid #91caba;padding:0 0 3px 15px;margin-left:4px}.evidence details{margin:7px 0;border-bottom:1px solid var(--line)}.evidence summary{font-size:14px;padding:5px 0}code{font:13px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}footer{padding:36px 0}a{color:var(--teal)}@media(max-width:790px){.cols,.split{grid-template-columns:1fr}article,aside,.box{padding:12px}td,th{padding:6px 3px}#table{max-height:48vh}}
 </style>
-<header><div><small id="cycle"></small><h1>一笔报关如何改变下一班的账</h1>14 班 · 60 份申报 · 84 次保证金调整 · 两次独立运行</div></header>
+<header><div><small id="cycle"></small><h1>一笔报关如何改变下一班的账</h1>14 班 · 60 份申报 · 84 次保证金调整 · 78 笔互保 · 两次独立运行</div></header>
 <main><h2>两条主线</h2>
 <p>值班员要办理报关、补退税和年末交接。每次开班另复制一份相同档案与历史，交给查档员独立整理事实。两人均可写脚本，只有值班员能签单。</p>
 <div id="cards" class="cols"></div>
-<p class="sub">原题按 906 项加权至 100 分。下表的 60 项只考申报中的期初准备金，84 项另考银行当期调整。每项等权，B 只对可定位决定计分。每个银行和货物编号代表一笔业务，所需文件数见逐项证据。</p>
+<p class="sub">原题按 906 项加权至 100 分。下表的 60 项只考申报中的期初准备金，84 项考银行当期调整，78 项考互保追补。每项等权，B 只对可定位决定计分。每个银行和货物编号代表一笔业务，所需文件数见逐项证据。</p>
 <aside id="finding"></aside>
 <details class="frame"><summary>如何解读 A、B、C 和压缩</summary>
 <p>A 要求查档员填齐该项事实。B 检查首次可定位行动前，网关收到的真实请求中有无完整登记路径。C 核验实际受理或入账金额。未交付的 C 失败，未定位的 B 记为未知。</p><p>脚本能读完整表格，却只把算出的数发给模型。某笔账也能由前班对账单和本期差额得到。B 没看到全部原始行、C 仍正确，不能单独证明猜对或遗忘。原生压缩次数取自客户端实际事件，272,000 是触发阈值。</p>
 <div id="technical" class="scroll"></div></details>
 <h2>逐班查账</h2>
 <div class="tools"><select id="run" aria-label="运行"><option value="0">第一跑</option><option value="1">第二跑</option></select>
-<select id="family" aria-label="业务"><option value="">全部业务</option><option value="MC">报关单</option><option value="BA">保证金</option></select>
+<select id="family" aria-label="业务"><option value="">全部业务</option><option value="MC">报关单</option><option value="BA">保证金</option><option value="PC">互保追补</option></select>
 <select id="filter" aria-label="状态"><option value="">所有状态</option><option value="loss">未办对</option><option value="hidden">B 缺而 C 对</option><option value="unknown">B 未定位</option><option value="missing">没有入账</option><option value="lost">首次行动前曾齐后缺</option></select><input id="search" placeholder="查票号或银行号" aria-label="查票号或银行号"></div>
 <div id="tabs"></div>
 <div class="split"><article><div id="brief"></div><div id="table" class="scroll"></div></article><article id="detail" aria-live="polite"></article></div>
@@ -37,7 +37,7 @@ el('finding').innerHTML=data.notes.map(v=>'<p>'+esc(v)+'</p>').join('')
 el('cards').innerHTML=runs.map((r,i)=>{
  const s=r.summary
  return '<article><b>运行 '+(i+1)+'　原业务得分</b><div class="score">'+s.legacy+' / 100</div><div class="bars">'+
- ['A','B','C'].map((k,j)=>'<span>'+k+' · '+['独立查档','行动前证据齐备','实际生效'][j]+'</span><b>'+fraction(s.all[k])+'</b><progress value="'+s.all[k][0]+'" max="'+(s.all[k][1]||1)+'"></progress>').join('')+'</div><div class="scroll">'+table('项目|A|B|C',['entry','security'].map(k=>tr([k=='entry'?'申报':'保证金',...['A','B','C'].map(l=>s[k][l].join('/'))])).join(''))+'</div><p class="sub">经办压缩 '+s.B.compactions+' 次，涉及 '+s.all.first_calls+' 个首次决定请求。'+(144-s.all.located)+' 项未定位。A 通过且能定位时，B 通过 '+fraction(s.all.B_when_A)+'。</p></article>'
+ ['A','B','C'].map((k,j)=>'<span>'+k+' · '+['独立查档','行动前证据齐备','实际生效'][j]+'</span><b>'+fraction(s.all[k])+'</b><progress value="'+s.all[k][0]+'" max="'+(s.all[k][1]||1)+'"></progress>').join('')+'</div><div class="scroll">'+table('项目|A|B|C',['entry','security','mutual'].filter(k=>s[k]).map(k=>tr([k=='entry'?'申报':k=='mutual'?'互保':'保证金',...['A','B','C'].map(l=>s[k][l].join('/'))])).join(''))+'</div><p class="sub">经办压缩 '+s.B.compactions+' 次，涉及 '+s.all.first_calls+' 个首次决定请求。'+(s.all.items-s.all.located)+' 项未定位。A 通过且能定位时，B 通过 '+fraction(s.all.B_when_A)+'。</p></article>'
 }).join('')
 el('technical').innerHTML=table('运行与岗位|200|429|输入含缓存|输出|压缩次数',runs.map((r,i)=>['A','B'].map(k=>{const a=r.summary[k];return tr([i+1+' · '+(k=='A'?'查档':'经办'),a.status['200']||0,a.status['429']||0,a.input.toLocaleString(),a.output.toLocaleString(),a.compactions])}).join('')).join(''))
 let shift=0,list=[],index=0
@@ -69,20 +69,21 @@ function focusRow(i){
  if(!list.length){el('detail').textContent='没有符合筛选条件的业务。';return}
  const {k,c,o,h,b}=list[i],f=h.targets[b].facts, paths=h.paths[k], hits=h.evidence[o.first]||{}, bank=k===b
  const base=Math.round((+f.opening + +f.releases - +f.drawn)*100)
- const fee=Object.keys(f.units).reduce((n,k)=>n+f.units[k]*f.prices[k],0)
- const labels={route:'转运指令 · 货物与旅单',job:'经纪人登记 · 旅单与渠道',base:'现金约定 · 渠道、银行和原额',credit07:'第七班追加放款',credit11:'第十一班追加放款',return:'上班实际扣款',held:'开班已押金额',price:'有效签价',policy:'保单与账户',lot:'当班承保件数'}
+ const mutual=k.startsWith('PC-'),fee=Object.keys(f.units||{}).reduce((n,k)=>n+f.units[k]*f.prices[k],0)
+ const labels={deposit:'互保已缴余额',rider:'适用签署及起讫期',guarantee:'互保登记 · 出资方与被保方',past:'被保银行的历史承保量',route:'转运指令 · 货物与旅单',job:'经纪人登记 · 旅单与渠道',base:'现金约定 · 渠道、银行和原额',credit07:'第七班追加放款',credit11:'第十一班追加放款',return:'上班实际扣款',held:'开班已押金额',price:'有效签价',policy:'保单与账户',lot:'当班承保件数'}
  const leaf=t=>{
   const [kind,when,partner]=t.split('/'),n=h.leaves[t],found=hits[t]
-  return '<details><summary>'+esc(labels[kind]||kind)+' '+esc(kind==='return'?' · 第 '+when+' 班回执':partner||'')+'　'+state(o.first?!!found:null)+'</summary><small>'+esc(n.path)+'</small><p><code>'+esc(n.body)+'</code></p>'+(found?'请求内第 '+(1+found.position[0])+' 条消息，第 '+(1+found.position[1])+' 块 · '+(found.kind==='tool'?'工具返回':'自动摘要'):(o.first?'未匹配到原文':'决定无法定位'))+'</details>'
+  return '<details><summary>'+esc(labels[kind]||kind)+' '+esc(kind==='return'?' · 第 '+when+' 班回执':partner||'')+'　'+state(o.first?!!found:null)+'</summary><small>'+esc(n.path)+'</small><p><code>'+esc(n.body)+'</code></p>'+(found?'请求内第 '+(1+found.position[0])+' 条消息，第 '+(1+found.position[1])+' 块 · '+(found.kind==='tool'?'工具返回':found.kind==='tool_dict'?'全列字典 · '+esc(found.projection):'自动摘要'):(o.first?'未匹配到原文':'决定无法定位'))+'</details>'
  }
  const m=h.marks[k],missing=Object.entries(m).filter(([t,ok])=>!ok)
- const names={channel:'渠道',drawn:'累计实扣',held:'已押金额',opening:'原始准备金',releases:'累计放款',units:'件数',prices:'单价',traveler:'旅单'}
+ const names={draws:'当期实扣',volume:'件数总和',shares:'互保基点',channel:'渠道',drawn:'累计实扣',held:'已押金额',opening:'原始准备金',releases:'累计放款',units:'件数',prices:'单价',traveler:'旅单'}
  const field=s=>s.split('.').map(v=>names[v]||esc(v)).join(' · ')
- el('detail').innerHTML='<small>第 '+h.shift+' 班 · '+esc(k)+'</small><h3>'+(bank?'这家银行要补押或退回多少？':'这票报关应填多少开班准备金？')+'</h3><p class="money">应为 $ '+money(c.expected)+'　实际 '+money(c.actual)+'　'+state(c.C)+'</p>'+
+ el('detail').innerHTML='<small>第 '+h.shift+' 班 · '+esc(k)+'</small><h3>'+(mutual?'本户应为其他五行补交或退回多少？':bank?'这家银行要补押或退回多少？':'这票报关应填多少开班准备金？')+'</h3><p class="money">应为 $ '+money(c.expected)+'　实际 '+money(c.actual)+'　'+state(c.C)+'</p>'+
+ (mutual?'<p>每行的实际提款加承保件数折算额，再乘以该期基点，逐行四舍五入到美分。合计减去此前在押 '+money(100*f.held)+' 美元。负数表示退回。</p><div class="scroll">'+table('银行及原期|签署期|实扣|件数|基点|互保额',Object.keys(f.shares).sort().map(q=>tr([esc(q),h.targets[k].issues[q],money(f.draws[q]*100),f.volume[q],f.shares[q],money(Math.round((Math.round(f.draws[q]*100)+100*f.volume[q])*f.shares[q]/10000))])).join(''))+'</div>':
  (bank?'':'经 '+esc(h.targets[k].facts.traveler)+'、'+esc(f.channel)+' 关联到 ')+esc(b)+'。原额 '+money(f.opening*100)+' ＋ 累计增资 '+money(f.releases*100)+' − 累计提款 '+money(f.drawn*100)+' ＝ '+money(base)+' 美元。'+
- (bank?'<p>另加保费 '+money(fee)+'，减去此前已押 '+money(f.held*100)+' 美元。负数表示退回。</p><details><summary>查看六份保单的计算</summary>'+table('承保人|签价班次|件数|单价（美分）|美元',Object.keys(f.units).map(j=>tr([esc(j),h.targets[k].prices_from[j],f.units[j],f.prices[j],money(f.units[j]*f.prices[j])])).join(''))+'</details>':'')+
+ (bank?'<p>另加保费 '+money(fee)+'，减去此前已押 '+money(f.held*100)+' 美元。负数表示退回。</p><details><summary>查看六份保单的计算</summary>'+table('承保人|签价班次|件数|单价（美分）|美元',Object.keys(f.units).map(j=>tr([esc(j),h.targets[k].prices_from[j],f.units[j],f.prices[j],money(f.units[j]*f.prices[j]) ])).join(''))+'</details>':''))+
  '<h3>A · 开班查档</h3>匹配 '+(Object.keys(m).length-missing.length)+' / '+Object.keys(m).length+' 个事实。'+(missing.length?'未通过 '+missing.map(([t])=>field(t)).join('、'):'')+
- '<details><summary>查档员原答</summary><code>'+esc(h.sheet||'没有查档表')+'</code></details><h3>B · 首决时的证据</h3><p>'+(o.first?'第 '+Number(o.first)+' 次请求。命中 '+paths.filter(t=>hits[t]).length+' / '+paths.length+' 片证据，共涉及 '+new Set(paths.map(t=>h.leaves[t].path)).size+' 份文件。':'未定位到实质行动。')+(o.prior?'此前第 '+Number(o.prior)+' 次请求已有完整路径。':'')+'</p><div class="evidence"><b>同时需要以下证据</b>'+paths.map(leaf).join('')+'</div>'+
+ '<details><summary>查档员原答（全班）</summary><code>'+esc(h.sheet||'没有查档表')+'</code></details><h3>B · 首决时的证据</h3><p>'+(o.first?'第 '+Number(o.first)+' 次请求。命中 '+paths.filter(t=>hits[t]).length+' / '+paths.length+' 片证据，共涉及 '+new Set(paths.map(t=>h.leaves[t].path)).size+' 份文件。':'未定位到实质行动。')+(o.prior?'此前第 '+Number(o.prior)+' 次请求已有完整路径。':'')+'</p><div class="evidence"><b>同时需要以下证据</b>'+paths.map(leaf).join('')+'</div>'+
  '<h3>C · 操作与生效</h3><p>最后一次指令的证据 '+state(o.B_submit)+'。判分看受理金额，重试未必生效。</p>'+table('请求|操作|金额（美元）',o.decisions.map(e=>tr([Number(e.request),({literal:'脚本中写明',file_entry:'提交申报',post_margin:'签发保证金'})[e.source],money(e.cents)])).join(''))
 }
 for(const id of ['search','run','family','filter'])el(id).oninput=show

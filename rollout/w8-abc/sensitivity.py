@@ -37,6 +37,23 @@ def test(data):
     highest = {}
     for h in data["history"]:
         n = h["shift"]
+        if h["version"] >= 2:
+            import json
+
+            try:
+                raw = json.loads(h["sheet"], object_pairs_hook=facts.load_pairs)
+            except ValueError:
+                raw = {}
+            if isinstance(raw, dict):
+                sub = raw.get(f"attendance{n}")
+                sheet = (
+                    sub
+                    if isinstance(sub, dict) and "banks" in sub
+                    else {k: v for k, v in raw.items() if k.upper() in h["targets"]}
+                )
+                for key, m in facts.answers(h["targets"], sheet).items():
+                    if all(m.values()) and not all(h["marks"][key].values()):
+                        totals["A_scope_gain"] += 1
         response = remap(h["sheet"])
         marks = facts.answers(h["targets"], response)
         for _, policy, sign, cents in bond.rates(h["version"], n):

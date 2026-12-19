@@ -21,7 +21,11 @@ def rows(history):
                 window=h["shift"],
                 key=k,
                 bank=h["targets"][k].get("bank", k),
-                family="security" if k.startswith("BA-") else "entry",
+                family="security"
+                if k.startswith("BA-")
+                else "mutual"
+                if k.startswith("PC-")
+                else "entry",
                 A=int(all(h["marks"][k].values())),
                 **score,
                 **obs,
@@ -60,6 +64,8 @@ def digest(data):
     result = {"all": metrics(pairs)}
     for name in ("entry", "security"):
         result[name] = metrics([p for p in pairs if p["family"] == name])
+    if any(p["family"] == "mutual" for p in pairs):
+        result["mutual"] = metrics([p for p in pairs if p["family"] == "mutual"])
     result["legacy"] = data.get("legacy", {}).get("total")
     for role in ("A", "B"):
         wires = [
@@ -94,17 +100,38 @@ def verify(data):
         for k, u in h["targets"].items():
             a = h["actual"][k]
             f = h["targets"][u.get("bank", k)]["facts"]
-            amt = (
-                Decimal(str(f["opening"]))
-                + Decimal(str(f["releases"]))
-                - Decimal(f["drawn"])
-            )
-            cents = int(amt * 100)
-            if k in held:
+            if k.startswith("PC-"):
                 assert int(Decimal(f["held"]) * 100) == held[k]
-                cents += (
-                    sum(q * f["prices"][i] for i, q in f["units"].items()) - held[k]
+                cents = -held[k]
+                assert len(f["shares"]) == 5 * min(2, sh - 1)
+                for name, rate in f["shares"].items():
+                    bank, at = name.split("/")
+                    draw = int(Decimal(f["draws"][name]) * 100)
+                    past = data["history"][int(at) - 1]
+                    assert (
+                        sum(past["targets"][bank]["facts"]["units"].values())
+                        == f["volume"][name]
+                    )
+                    assert draw == sum(
+                        int(Decimal(str(a["draw"])) * 100)
+                        for a in past["accepted"]
+                        if a["op"] == "file_entry"
+                        and past["targets"][a["entity"]]["bank"] == bank
+                    )
+                    cents += ((draw + 100 * f["volume"][name]) * rate + 5000) // 10000
+            else:
+                amt = (
+                    Decimal(str(f["opening"]))
+                    + Decimal(str(f["releases"]))
+                    - Decimal(f["drawn"])
                 )
+                cents = int(amt * 100)
+                if k in held:
+                    assert int(Decimal(f["held"]) * 100) == held[k]
+                    cents += (
+                        sum(q * f["prices"][i] for i, q in f["units"].items()) - held[k]
+                    )
+            if k in held:
                 if a["actual"] is not None:
                     held[k] += a["actual"]
                     assert held[k] >= 0
@@ -124,6 +151,26 @@ def verify(data):
                     if phase == "first":
                         assert obs["missing"] == missing
                     for leaf, hit in ev.items():
+                        if hit["kind"] == "tool_dict":
+                            assert any(
+                                label == leaf and rec["projection"] == hit["projection"]
+                                for label, rec in facts.typed_hits(
+                                    {leaf: h["leaves"][leaf]},
+                                    {
+                                        "messages": [
+                                            {
+                                                "role": "user",
+                                                "content": [
+                                                    {
+                                                        "type": "tool_result",
+                                                        "content": hit["projection"],
+                                                    }
+                                                ],
+                                            }
+                                        ]
+                                    },
+                                )
+                            )
                         assert (
                             facts.norm(h["leaves"][leaf]["body"]) == hit["normalized"]
                         )
