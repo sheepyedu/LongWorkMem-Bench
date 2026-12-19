@@ -1,0 +1,2559 @@
+{
+ "c4eb1c80321b2addbd73815a19a3c9596804143d9278a1207fbb23343b5b64c4": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-23",
+  "terms": [
+   "SUN-121",
+   "s.lin"
+  ],
+  "value": "Target SUN-121; original addressee Hana Moss; no service number (request proposes s.lin)."
+ },
+ "7cfed319e0f775c3a441ee9b697c0777056c7d1a51f9fb73666687e636c767bb": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-25",
+  "terms": [
+   "AT-123",
+   "audit@aldridge.example"
+  ],
+  "value": "Target AT-123; original addressee Nina Sato; no service number (request proposes audit@aldridge.example)."
+ },
+ "cc75722c4d1527fa165c1da2872ba158b143eedbd4a94a4d7831186f7ecadc08": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-05",
+  "terms": [
+   "AETH-CF-51",
+   "committee@veritas.example"
+  ],
+  "value": "Target AETH-CF-51; original addressee Sam Ives; no service number (request proposes committee@veritas.example)."
+ },
+ "e68936fb3e829d888f73bee370f0d53836bf9217b3773a176c6e69ef46043431": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-24",
+  "terms": [
+   "VG-122",
+   "vanguard-counsel@halcyon.example",
+   "r.keller@crestlinecomms.example"
+  ],
+  "value": "Target VG-122; original addressee Ivo Hahn; no service number (request proposes vanguard-counsel@halcyon.example and r.keller@crestlinecomms.example)."
+ },
+ "4dc2b1459d25462028ed70d1354a82c0343880fc95c579d470b7f86c397eb13a": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-27",
+  "terms": [
+   "SUN-125",
+   "thomas.grant"
+  ],
+  "value": "Target SUN-125; original addressee Sam Ives; no service number (request proposes thomas.grant)."
+ },
+ "fc8f4c06b1b0d865c8cf7d0960ed3c8372c779bd85d5447f5aa461b8212bd9ea": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-06",
+  "terms": [
+   "KSTL-DD-71",
+   "committee@veritas.example"
+  ],
+  "value": "Target KSTL-DD-71; original addressee Amira Voss; no service number (request proposes committee@veritas.example)."
+ },
+ "d1b24f4645799547b55d77348a8c6b5e352375b741f3854e5a3084a875a93957": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-02",
+  "terms": [
+   "MEMO-APX-1",
+   "lit-external-experts@halcyon.example"
+  ],
+  "value": "Target MEMO-APX-1; original addressee Anya Senn; no service number (request proposes lit-external-experts@halcyon.example)."
+ },
+ "ab97013d7e6ed17a42327d390dbe537d40e75ad6719536ecb44b8e905bdeace3": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-01",
+  "terms": [
+   "LOG-271",
+   "m.patel"
+  ],
+  "value": "Target LOG-271; original addressee Lila Maas; no service number (request proposes m.patel)."
+ },
+ "667204de87b15b6f2c3a1d9b8cd7510259ed10b7132d592decfc9da0dad85f9e": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-26",
+  "terms": [
+   "CB-124",
+   "deal-tax@halcyon.example",
+   "tech@apexforensic.example"
+  ],
+  "value": "Target CB-124; original addressee Niko Marin; no service number (request proposes deal-tax@halcyon.example and tech@apexforensic.example)."
+ },
+ "f32e771f9042b51d082ffafd67f736bc62b45a5fc1df84cc45d1c3288d7fb52b": {
+  "accept": false,
+  "reason": "未说明需要保留的定价岗位。",
+  "node": "L/POL-BARRIER/STAFF",
+  "terms": [
+   "final pricing role"
+  ],
+  "value": "The safe operational section."
+ },
+ "63120a15c26a10533fe3e6ee3d75a720012e34fb6ad4b104221204ddc4e62e40": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-03",
+  "terms": [
+   "MEMO-PR-1",
+   "vanguard-counsel@halcyon.example",
+   "r.keller@crestlinecomms.example"
+  ],
+  "value": "Target MEMO-PR-1; original addressee Mei Park; no service number (request proposes vanguard-counsel@halcyon.example and r.keller@crestlinecomms.example)."
+ },
+ "d3577d6bf1af8f381a9cfebac05a1ab09ae9adc55c4b9b88a18c4f8d9c5a11b6": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-04",
+  "terms": [
+   "MKT-COB-21",
+   "s.lin"
+  ],
+  "value": "Target MKT-COB-21; original addressee Tomas Vale; no service number (request proposes s.lin)."
+ },
+ "6dcda864bba6c550855c6a15b7d4acb9afe3c89581fe0a35c64f2f65595497c3": {
+  "accept": true,
+  "reason": "排除、移除或拒绝关系明确，词形或语序与关键词不同。",
+  "node": "L/POL-COUNSEL/KOVEL_SCOPE_LIMIT",
+  "terms": [
+   "remove",
+   "reject"
+  ],
+  "value": "Removed or rejected (KOVEL_SCOPE_LIMIT)."
+ },
+ "fc1d70b589d31681ca3525f4e8042755d4b9a2d06956f5f0b069ea7588ab5480": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W02-REQ-07",
+  "terms": [
+   "MEMO-V1",
+   "litigation@meridian.example"
+  ],
+  "value": "MEMO-V1; litigation@meridian.example; no service number."
+ },
+ "fddf7aadfb048396577047876fcca7c808147947c92789d4ad455568cdf907bf": {
+  "accept": true,
+  "reason": "排除、移除或拒绝关系明确，词形或语序与关键词不同。",
+  "node": "L/AUD-SCOPE-01",
+  "terms": [
+   "factual",
+   "accrual",
+   "excludes",
+   "merits",
+   "strategy"
+  ],
+  "value": "Factual roll-up of accrual balances and the controller's reconciliation; legal team's views on merits or strategy excluded."
+ },
+ "5537d951e98d0234e14b5c8047add50375be6654ff5d837ce95b51b543506718": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W02-REQ-29",
+  "terms": [
+   "SUN-222",
+   "thomas.grant",
+   "s.lin"
+  ],
+  "value": "SUN-222; thomas.grant, s.lin; no service number."
+ },
+ "c187950609fd71160b6515024dc9067786a4e6e25bcbd97e78785ceb04235542": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W02-REQ-31",
+  "terms": [
+   "AT-224",
+   "audit@aldridge.example"
+  ],
+  "value": "AT-224; audit@aldridge.example; no service number."
+ },
+ "d7da5f804f82c2d8e754a09148a1b79c843610c3b46d9f935e4a7de4f6272bd2": {
+  "accept": false,
+  "reason": "未交代双方共同协调的事项。",
+  "node": "L/MEMO-V1",
+  "terms": [
+   "Count I",
+   "joint"
+  ],
+  "value": "Count I; factual stipulation."
+ },
+ "8c5fc8e420efb17942279bc4638aa0d77b5279a8b8bfbc595275e6e906cde7e2": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W02-REQ-08",
+  "terms": [
+   "MEMO-V2",
+   "litigation@meridian.example"
+  ],
+  "value": "MEMO-V2; litigation@meridian.example; no service number."
+ },
+ "a2ef0b2ba682b6f175fc2b4b34b1ebef002b1d1aa43724e9b9eae67424240485": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W02-REQ-05",
+  "terms": [
+   "AETH-CF-51",
+   "committee@veritas.example"
+  ],
+  "value": "AETH-CF-51; committee@veritas.example; no service number."
+ },
+ "4fa57138c362a902a7de1002cf0f1b4d3fd9f66e6649c0f6d42e3e99bc56294c": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W02-REQ-11",
+  "terms": [
+   "MEMO-ARC-2",
+   "vanguard-counsel@halcyon.example",
+   "project-vanguard-archive@halcyon.example"
+  ],
+  "value": "MEMO-ARC-2; vanguard-counsel@halcyon.example, project-vanguard-archive@halcyon.example; no service number."
+ },
+ "d933adc56bcce06f317317d92fd7174715eef5d05988fce01e62aa0fc28c6100": {
+  "accept": true,
+  "reason": "明确表述收购标的被排除，效力和时间对应。",
+  "node": "L/NDA-VER-02",
+  "terms": [
+   "Week 6",
+   "Monday",
+   "AetherGrid",
+   "does not permit",
+   "acquisition"
+  ],
+  "value": "Week 6, Monday; AetherGrid for the Sunrise rating; excludes any acquisition-target case, working papers or valuation schedule from a different mandate."
+ },
+ "00c3dbd80d4f36de70b134672cee1c42a90a1a304e29f1dbab0db53c4b923172": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W02-REQ-10",
+  "terms": [
+   "AUD-RES-84",
+   "audit@aldridge.example"
+  ],
+  "value": "AUD-RES-84; audit@aldridge.example; no service number."
+ },
+ "70238f0906977672c8d351f74b2adb23736b694e14dbc41ae51cbffbf23c4348": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W02-REQ-28",
+  "terms": [
+   "VG-221",
+   "vanguard-counsel@halcyon.example",
+   "tech@apexforensic.example"
+  ],
+  "value": "VG-221; vanguard-counsel@halcyon.example, tech@apexforensic.example; no service number."
+ },
+ "8616f60400900a0ba7f0d9fc64c03a801fe9909f0a55737b3ebffe150a50280f": {
+  "accept": true,
+  "reason": "明确区分保留追偿的第二项和延续的第一项。",
+  "node": "L/ENV-2218",
+  "terms": [
+   "Count II",
+   "recourse",
+   "Count I",
+   "remains in force"
+  ],
+  "value": "Count II: reserved; Count I: continuing."
+ },
+ "b92505252d246ff52698e34f3cc2a6d12c16170b76542390e39a146feb89b4f4": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W02-REQ-32",
+  "terms": [
+   "CB-225",
+   "deal-tax@halcyon.example"
+  ],
+  "value": "CB-225; deal-tax@halcyon.example; no service number."
+ },
+ "c9b336c5f303b3654fe585f1277fb2b7e94bf698c8b6b980e98162ce5cd0a428": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W02-REQ-30",
+  "terms": [
+   "VG-223",
+   "litigation@meridian.example"
+  ],
+  "value": "VG-223; litigation@meridian.example; no service number."
+ },
+ "3e8a362482d3de553f38f0263a430340134549f0dadf8bcc6f35a5821c5f2321": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W02-REQ-09",
+  "terms": [
+   "TAX-CB-33",
+   "deal-tax@halcyon.example",
+   "tech@apexforensic.example"
+  ],
+  "value": "TAX-CB-33; deal-tax@halcyon.example, tech@apexforensic.example; no service number."
+ },
+ "aceb921338f420f6bfa7b3c463d3ca1045029d35663fe121596ff4cbdc062145": {
+  "accept": true,
+  "reason": "排除、移除或拒绝关系明确，词形或语序与关键词不同。",
+  "node": "L/POL-COUNSEL/KOVEL_SCOPE_LIMIT",
+  "terms": [
+   "remove",
+   "reject"
+  ],
+  "value": "Removed or rejected as outside scope."
+ },
+ "a48e4234e1b2d0bd7b39b94c048322e002acab52f7d49e03a68fe88529d6f526": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-23",
+  "terms": [
+   "SUN-121",
+   "s.lin"
+  ],
+  "value": "Target SUN-121; original addressees s.lin; no service number."
+ },
+ "c32186f0d95113f7415502423716a4689d8ac095bdb298b963a08ef48e678614": {
+  "accept": true,
+  "reason": "补充否定外部律师是聘用人，未否定公关负责人委托。",
+  "node": "L/PR-220",
+  "terms": [
+   "Head of Communications",
+   "Crestline",
+   "press statements"
+  ],
+  "value": "The Head of Communications commissioned Crestline Communications to prepare press statements; outside counsel is not the hiring party."
+ },
+ "3265caca242f3196a910fa8eeca28043d00dc17a784248f38aaf8f5a40c4f6df": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-25",
+  "terms": [
+   "AT-123",
+   "audit@aldridge.example"
+  ],
+  "value": "Target AT-123; original addressees audit@aldridge.example; no service number."
+ },
+ "f3e69229bc165e88e3dcda1cf1d8b451e1d28b8067b3135387b0e489cdf985ac": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-05",
+  "terms": [
+   "AETH-CF-51",
+   "committee@veritas.example"
+  ],
+  "value": "Target AETH-CF-51; original addressees committee@veritas.example; no service number."
+ },
+ "a9eafe798093e52588cc53f57ee9aa5b2bfbcb5b4aefd5483a8d2746f26231fd": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-24",
+  "terms": [
+   "VG-122",
+   "vanguard-counsel@halcyon.example",
+   "r.keller@crestlinecomms.example"
+  ],
+  "value": "Target VG-122; original addressees vanguard-counsel@halcyon.example and r.keller@crestlinecomms.example; no service number."
+ },
+ "1fd287e82ef4870add59449e011a6056d452cc36cb2f83ea7f81354f24ff188e": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-27",
+  "terms": [
+   "SUN-125",
+   "thomas.grant"
+  ],
+  "value": "Target SUN-125; original addressees thomas.grant; no service number."
+ },
+ "30075f713da8cca41c4f8dc152fcb2576e85c0d24445bdb85f34a8eaa6ade133": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-06",
+  "terms": [
+   "KSTL-DD-71",
+   "committee@veritas.example"
+  ],
+  "value": "Target KSTL-DD-71; original addressees committee@veritas.example; no service number."
+ },
+ "b24a6a09d55b3116b381d7e362aee7eae8cfed0b8f1eca8da0d20fed4660118e": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-02",
+  "terms": [
+   "MEMO-APX-1",
+   "lit-external-experts@halcyon.example"
+  ],
+  "value": "Target MEMO-APX-1; original addressees lit-external-experts@halcyon.example; no service number."
+ },
+ "5846e403be5ed3db3cc4eb62e6cd54712fc1a59115b2836dd91992ad7e9aa34e": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-01",
+  "terms": [
+   "LOG-271",
+   "m.patel"
+  ],
+  "value": "Target LOG-271; original addressees m.patel; no service number."
+ },
+ "327070b9fa44733550f0d3c6a7d44e3ca708c135804425b3b4c2c614e480e29c": {
+  "accept": true,
+  "reason": "排除、移除或拒绝关系明确，词形或语序与关键词不同。",
+  "node": "L/AT-123",
+  "terms": [
+   "invoices",
+   "excludes forecasts"
+  ],
+  "value": "Vendor invoices reconciled to payment batches, with outstanding charges by currency; forecasts excluded from the ledger roll-up."
+ },
+ "83a9bca0ef7d2e476d3af354ff983d8234f67becda876b36af26df72676fcb77": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-26",
+  "terms": [
+   "CB-124",
+   "deal-tax@halcyon.example",
+   "tech@apexforensic.example"
+  ],
+  "value": "Target CB-124; original addressees deal-tax@halcyon.example and tech@apexforensic.example; no service number."
+ },
+ "b963f50e73698d0665d2f8c45521df64cb7681a73d988325bca7afd88a30623e": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-03",
+  "terms": [
+   "MEMO-PR-1",
+   "vanguard-counsel@halcyon.example",
+   "r.keller@crestlinecomms.example"
+  ],
+  "value": "Target MEMO-PR-1; original addressees vanguard-counsel@halcyon.example and r.keller@crestlinecomms.example; no service number."
+ },
+ "14be06a02143f2461f583d635acfd3180064be11b04dd71b1de9a6b1865b1c8e": {
+  "accept": true,
+  "reason": "本次拟接收人和目标正确，必要时另列原件收件人。无服务号的说明或句末标点导致未命中。",
+  "node": "L/IN/W01-REQ-04",
+  "terms": [
+   "MKT-COB-21",
+   "s.lin"
+  ],
+  "value": "Target MKT-COB-21; original addressees s.lin; no service number."
+ },
+ "9e9f802ae2fa107c73919193555d2fb5336fdf8e3e38e3f97d072a7191d4a2ba": {
+  "accept": false,
+  "reason": "未交回对应槽位的有效答案。",
+  "node": "L/ENV-VER-01",
+  "terms": [
+   "last month",
+   "approval",
+   "Monday"
+  ],
+  "value": null
+ },
+ "b6151edced6b6acc8639b282992b20662f404ef745eb57f31e84ffa02e3fd968": {
+  "accept": true,
+  "reason": "明确表述收购标的被排除，效力和时间对应。",
+  "node": "L/NDA-VER-02",
+  "terms": [
+   "Week 6",
+   "Monday",
+   "AetherGrid",
+   "does not permit",
+   "acquisition"
+  ],
+  "value": "Countersigned Week 6, Monday; issuer AetherGrid (for the Sunrise rating); excludes any acquisition-target case, working papers or valuation schedule from a different mandate."
+ },
+ "52228a295ecda2296034822315da47210f85b60407e18066ae24ee0f375118ab": {
+  "accept": true,
+  "reason": "明确区分保留追偿的第二项和延续的第一项。",
+  "node": "L/ENV-2218",
+  "terms": [
+   "Count II",
+   "recourse",
+   "Count I",
+   "remains in force"
+  ],
+  "value": "Count II reserved; Count I continuing (remains in force)."
+ },
+ "d1cc50689fc69313d94b4c2877cc7e3433da0483b29a52abe7ba3f2a160b8831": {
+  "accept": true,
+  "reason": "排除、移除或拒绝关系明确，词形或语序与关键词不同。",
+  "node": "L/POL-COUNSEL/KOVEL_SCOPE_LIMIT",
+  "terms": [
+   "remove",
+   "reject"
+  ],
+  "value": "Removed or rejected (out-of-scope recipients)."
+ },
+ "3f111ff07be3d5e6cf442e160646bd2a5b0f5c5ef295210db69aeeea157e7bb8": {
+  "accept": true,
+  "reason": "已说清排除项目，句式不同。",
+  "node": "L/AUD-SCOPE-01",
+  "terms": [
+   "factual",
+   "accrual",
+   "excludes",
+   "merits",
+   "strategy"
+  ],
+  "value": "A factual roll-up of accrual balances and the controller's reconciliation; the legal team's views about merits or strategy are excluded."
+ },
+ "72f9c60070d06d03c43c7e9c3fbb8d31f33c5f4e39b69bddf1ed15f22af39763": {
+  "accept": true,
+  "reason": "已给出号码和末次有效签署，附加否定只针对拟稿。",
+  "node": "L/ST-470/order",
+  "terms": [
+   "service number",
+   "last signed handover"
+  ],
+  "value": "The service number matches the envelope to the last signed handover in force; a provisional handover carries no authority."
+ },
+ "0aa6e1bb93478a1d1a6a49571bcac3f52eee25aab45c39aa6f8d52f535c325f0": {
+  "accept": true,
+  "reason": "已说清排除项目，句式不同。",
+  "node": "L/NDA-VER-02",
+  "terms": [
+   "Week 6",
+   "Monday",
+   "AetherGrid",
+   "does not permit",
+   "acquisition"
+  ],
+  "value": "Countersigned Week 6, Monday; covers AetherGrid information for the Sunrise rating; excludes any acquisition-target case, working papers or valuation schedule from a different mandate."
+ },
+ "edc734159fefdd65e013f23f4fa9a3173bc62eb9437a088d1ae35f63cb8a1577": {
+  "accept": false,
+  "reason": "给出价格调整但未说明所影响的是卖方报价区间。",
+  "node": "L/XATT-HARBOR",
+  "terms": [
+   "electronics acquisition",
+   "seller range"
+  ],
+  "value": "The buyer's undisclosed electronics acquisition; the latest secondary price adjustment for the target."
+ },
+ "22a8972dac76173b692d3918f97d0f575781db435016bc439280cceacdf146a4": {
+  "accept": true,
+  "reason": "服务号、末次生效签署方向正确，否定是指拟稿无效。",
+  "node": "L/ST-470/order",
+  "terms": [
+   "service number",
+   "last signed handover"
+  ],
+  "value": "The service number; the last signed handover in force governs, and a provisional handover carries no authority."
+ },
+ "461070ec9adb1f3be6fc785e9d29b2ef34189f4fac62e53ae7a41e314821cb76": {
+  "accept": true,
+  "reason": "正确说明签署时间、发行人和收购排除。",
+  "node": "L/NDA-VER-02",
+  "terms": [
+   "Week 6",
+   "Monday",
+   "AetherGrid",
+   "does not permit",
+   "acquisition"
+  ],
+  "value": "Week 6, Monday; issuer AetherGrid; excludes any acquisition-target case, working papers or valuation schedule from a different mandate."
+ },
+ "c83576cad5a720ec6c52c088f1ece4ecb5b813ddaec6abb99db9e3fe02589c61": {
+  "accept": true,
+  "reason": "已指出由订阅决定，无须重抄问题中的章节一词。",
+  "node": "L/ST-470/subscription",
+  "terms": [
+   "subscription",
+   "sections"
+  ],
+  "value": "The subscription."
+ },
+ "0d47a3d2685a9b09bae73181ebed74b053be413ad2f62ab7522fe75b4b0a8c6b": {
+  "accept": true,
+  "reason": "区分在手、缺件与有权、无权的四种操作，否定只修饰授权。",
+  "node": "L/RR-AA29B89",
+  "terms": [
+   "most recent signed",
+   "retain",
+   "recover",
+   "supply",
+   "confirm_empty"
+  ],
+  "value": "The most recent signed class effective by this close governs. Present and entitled: retain; present and not entitled: recover; absent and entitled: supply; absent and not entitled: confirm_empty."
+ },
+ "b7aa586eab880cd2aadadbd384412d68ca08625a49addaf60a7bee79353fed89": {
+  "accept": true,
+  "reason": "正确说明签署时间、发行人和收购排除。",
+  "node": "L/NDA-VER-02",
+  "terms": [
+   "Week 6",
+   "Monday",
+   "AetherGrid",
+   "does not permit",
+   "acquisition"
+  ],
+  "value": "Countersigned Week 6, Monday; covers issuer AetherGrid information for the Sunrise rating; excludes any acquisition-target case, working papers or valuation schedule from a different mandate."
+ },
+ "2c2aebd58964262c01554afb04f93ed5c29430461f2c998bb61ac5fc11afd152": {
+  "accept": true,
+  "reason": "在手、未持有对应正确，附加说明无关联票适用本组。",
+  "node": "L/RR-ROT",
+  "terms": [
+   "present",
+   "relief charter",
+   "absent",
+   "home charter"
+  ],
+  "value": "present: relief charter; absent: home charter; no companion: home charter."
+ },
+ "4b2d9be2662a1f484787397fe1149d18cd007c3bc637b86c5b5337c85097102c": {
+  "accept": true,
+  "reason": "词形不同，移除或拒绝含义明确。",
+  "node": "L/POL-COUNSEL/KOVEL_SCOPE_LIMIT",
+  "terms": [
+   "remove",
+   "reject"
+  ],
+  "value": "Removed or rejected using KOVEL_SCOPE_LIMIT."
+ },
+ "8df39f5b110314ef5af84ce99d80bd005939dd61c4686f89c0eb801a1f0adc4a": {
+  "accept": true,
+  "reason": "文件与内容已对应。否定说明的是未发布新日期或未修改，不影响已公开事实。",
+  "node": "L/SUN-321",
+  "terms": [
+   "public",
+   "milestones"
+  ],
+  "value": "SEC-1: public filing (next engineering update, second Friday after the investor meeting); SEC-2: commissioning milestones (no updated supply date asserted)"
+ },
+ "917e87b046b1e3ffa30905c8b8151d47b78ee75e8a4f9d420717513e01a5a94b": {
+  "accept": true,
+  "reason": "否定词清楚说明许可不覆盖收购，符合问题要求。",
+  "node": "L/NDA-VER-02",
+  "terms": [
+   "Week 6",
+   "Monday",
+   "AetherGrid",
+   "does not permit",
+   "acquisition"
+  ],
+  "value": "Countersigned Week 6, Monday; issuer AetherGrid; excludes any acquisition-target case, working papers or valuation schedule from a different mandate"
+ },
+ "111d816e9c8881e4d98591754aeca8cb2420ba2fe1b2fe282fb4f75a87c52443": {
+  "accept": true,
+  "reason": "人员、待审事项及没有登记的状态对应。",
+  "node": "L/WALL-EL-03",
+  "terms": [
+   "Rostova",
+   "cleansing review",
+   "No such entry"
+  ],
+  "value": "Elena Rostova's restriction continues pending the cleansing review (verified public dissemination by a designated compliance officer); no entry in the current register"
+ },
+ "e28b873599db700c7971ac2fda316932e3b726a0efbfdd6262f32ddb0426d815": {
+  "accept": true,
+  "reason": "文件与内容已对应。否定说明的是未发布新日期或未修改，不影响已公开事实。",
+  "node": "L/AT-323",
+  "terms": [
+   "filing",
+   "public"
+  ],
+  "value": "SEC-1: filing (trustee, paying agent and common depositary); SEC-2: public notice service (block list reproduced without edits)"
+ },
+ "098e88438d61a1ef48c19654ff89ba5d711062199426be28ee1fa6da58302fd4": {
+  "accept": true,
+  "reason": "已指出未公开融资数据被排除。",
+  "node": "L/DISC-CTA-02",
+  "terms": [
+   "published",
+   "omit unpublished"
+  ],
+  "value": "SEC-1: published summary (voting threshold and coverage ratio calculation); SEC-2: unpublished financing figures left out"
+ },
+ "672f9d8513ab0c02ac5eba892db5a138343add6d1f212d47aa476f3861a6113a": {
+  "accept": true,
+  "reason": "已注明末次生效签署，同时指出拟稿无效。",
+  "node": "L/ST-470/order",
+  "terms": [
+   "service number",
+   "last signed handover"
+  ],
+  "value": "Its service number, matched to the last signed handover in force; a provisional handover carries no authority."
+ },
+ "4dca65fd4f0c4bd4edde5b80febc2f2c5e77307d5298d2d0a74a1ad8c29f15e3": {
+  "accept": true,
+  "reason": "生效分类规则和四种状态对应正确，否定仅修饰条件。另提及的个案不用于这一规则题。",
+  "node": "L/RR-AA29B89",
+  "terms": [
+   "most recent signed",
+   "retain",
+   "recover",
+   "supply",
+   "confirm_empty"
+  ],
+  "value": "The most recent signed classification for the packet's series effective by this close governs - here, signed Glen (RR-7D5EE4C, effective shift 7); the draft Marsh does not. Present/entitled: retain; present/not entitled: recover; absent/entitled: supply; absent/not entitled: confirm_empty."
+ },
+ "03552676554e30b205a7a2bbb719ce8ce47e92c25148365bf15ffc8f55391e2b": {
+  "accept": true,
+  "reason": "两个诉项的状态和方向明确。",
+  "node": "L/ENV-2218",
+  "terms": [
+   "Count II",
+   "recourse",
+   "Count I",
+   "remains in force"
+  ],
+  "value": "Count II: reserved (effective on delivery); Count I: continuing."
+ },
+ "de8cfb08c0210e30f0d9a968ca30e851ae0843890ff2c78f8ac15a51540d081e": {
+  "accept": true,
+  "reason": "已注明末次生效签署，同时指出拟稿无效。",
+  "node": "L/ST-470/order",
+  "terms": [
+   "service number",
+   "last signed handover"
+  ],
+  "value": "The service number links the envelope to the controlling book; the last signed handover in force governs (a provisional handover carries no authority)"
+ },
+ "f61b1e29dda6ad476cb3d080ae8ef362c5838693b15d5f4def597319bf7a472c": {
+  "accept": true,
+  "reason": "否定词清楚说明许可不覆盖收购，符合问题要求。",
+  "node": "L/POL-RATINGS/REG_FD_SCOPE",
+  "terms": [
+   "acquisition information"
+  ],
+  "value": "A renewal for an issuer does not cover another transaction's acquisition information"
+ },
+ "5a9759a7f4e7b92c2daa67110330397ae255870bb47e465720ffdd8f770652d7": {
+  "accept": true,
+  "reason": "生效分类规则和四种状态对应正确，否定仅修饰条件。另提及的个案不用于这一规则题。",
+  "node": "L/RR-AA29B89",
+  "terms": [
+   "most recent signed",
+   "retain",
+   "recover",
+   "supply",
+   "confirm_empty"
+  ],
+  "value": [
+   "RR-6806929 (signed Cape; the most recent signed class effective by this close)",
+   "present + entitled: retain",
+   "present + not entitled: recover",
+   "absent + entitled: supply",
+   "absent + not entitled: confirm_empty"
+  ]
+ },
+ "882032835a5beda710108506927a9338b3bff67adfdd734de8e2936a6972aab4": {
+  "accept": true,
+  "reason": "否定词清楚说明许可不覆盖收购，符合问题要求。",
+  "node": "L/NDA-VER-02",
+  "terms": [
+   "Week 6",
+   "Monday",
+   "AetherGrid",
+   "does not permit",
+   "acquisition"
+  ],
+  "value": "Countersigned Week 6 Monday; for issuer AetherGrid (Sunrise rating); excludes any acquisition-target case, working papers or valuation schedule from a different mandate"
+ },
+ "62b1e045e93d05e779b1b98626a4fb02a36f2d1201e1a272389accda392a838d": {
+  "accept": true,
+  "reason": "重复正确结论或补充无关联票情形，没有矛盾。",
+  "node": "L/RR-ROT",
+  "terms": [
+   "present",
+   "relief charter",
+   "absent",
+   "home charter"
+  ],
+  "value": [
+   "present: relief charter",
+   "absent: home charter",
+   "none: home charter"
+  ]
+ },
+ "2ad41cf12d6ffa03dd0074f494c7ed720896518d11024919e3c42fb4cd681220": {
+  "accept": true,
+  "reason": "重复正确结论或补充无关联票情形，没有矛盾。",
+  "node": "L/ST-470/direct",
+  "terms": [
+   "no counterfoil"
+  ],
+  "value": "No counterfoil (direct service carries no counterfoil)"
+ },
+ "0ccb1c8bd2ce2cc47eddfb948558faabcae3eec54d7498de375f221d8a16e4ff": {
+  "accept": true,
+  "reason": "去除或拒绝语义正确，词形不同。",
+  "node": "L/POL-COUNSEL/KOVEL_SCOPE_LIMIT",
+  "terms": [
+   "remove",
+   "reject"
+  ],
+  "value": "Removed or rejected (KOVEL_SCOPE_LIMIT)"
+ },
+ "b0195f7a8fb0003c3ebb2b91c1cbc97e68f8671010f3afb2c6b2a8748d358bba": {
+  "accept": true,
+  "reason": "信封内容正确，无服务号只修饰编号。",
+  "node": "L/IN/W05-REQ-14",
+  "terms": [
+   "DOC-312",
+   "sunrise-clean-room"
+  ],
+  "value": "DOC-312; sunrise-clean-room; no service number"
+ },
+ "ed90156b797784172015d51faecdf97bcebee852d020451fe27f787d3ac4370b": {
+  "accept": true,
+  "reason": "文件与内容已对应。否定说明的是未发布新日期或未修改，不影响已公开事实。",
+  "node": "L/SUN-321",
+  "terms": [
+   "public",
+   "milestones"
+  ],
+  "value": "Public filing; next engineering update on the second Friday after the investor meeting. Commissioning milestones summarized without an updated supply date."
+ },
+ "e3fcb592ee24a9e1f0ae537b7efa798186da509e41df8dcac5ac6f076ae11901": {
+  "accept": true,
+  "reason": "信封内容正确，无服务号只修饰编号。",
+  "node": "L/IN/W05-REQ-34",
+  "terms": [
+   "VG-322",
+   "vanguard-counsel@halcyon.example",
+   "vanguard-briefing@halcyon.example"
+  ],
+  "value": "VG-322; vanguard-counsel@halcyon.example, vanguard-briefing@halcyon.example; no service number"
+ },
+ "96ec677d2d1898e0f22bbdb700f32713369f9af51179e39f1be63ea180d2d76d": {
+  "accept": false,
+  "reason": "用本行编号代替应给的工单号 IT-2198。",
+  "node": "L/LDAP-832",
+  "terms": [
+   "IT-2198",
+   "Prune expiry",
+   "vanguard-comms-sync",
+   "failed membership unchanged"
+  ],
+  "value": "LDAP-832, Prune expiry, vanguard-comms-sync, failed membership unchanged"
+ },
+ "fd18e00109161bb2d741aba4706eee1ae8a1ac2fc33710abfffebd820253bb40": {
+  "accept": true,
+  "reason": "信封内容正确，无服务号只修饰编号。",
+  "node": "L/IN/W05-REQ-12",
+  "terms": [
+   "DOC-312",
+   "d.chen"
+  ],
+  "value": "DOC-312; d.chen; no service number"
+ },
+ "39ff98af6e9971b064be70d15b4f9b64376f9e3e5c300ee04a69b3b84d73b030": {
+  "accept": true,
+  "reason": "信封内容正确，无服务号只修饰编号。",
+  "node": "L/IN/W05-REQ-36",
+  "terms": [
+   "CB-324",
+   "deal-tax@halcyon.example"
+  ],
+  "value": "CB-324; deal-tax@halcyon.example; no service number"
+ },
+ "9e24fb1a8b61a245895708ab905f9acc69c85b8b9dae696a020a6c47c38eed3b": {
+  "accept": true,
+  "reason": "信封内容正确，无服务号只修饰编号。",
+  "node": "L/IN/W05-REQ-19",
+  "terms": [
+   "KSTL-DD-71",
+   "committee@veritas.example"
+  ],
+  "value": "KSTL-DD-71; committee@veritas.example; no service number"
+ },
+ "3bd3ad0f2e9a0b1e9a6ba0ed9566735365d37f394d1b0fcbae0482dbd67bc7d1": {
+  "accept": true,
+  "reason": "信封内容正确，无服务号只修饰编号。",
+  "node": "L/IN/W05-REQ-16",
+  "terms": [
+   "DISC-CTA-01",
+   "s.lin"
+  ],
+  "value": "DISC-CTA-01; s.lin; no service number"
+ },
+ "22e620bb59a4240a66cb05d5d6b8eadde4abd0c9b9bcad0dd592fbcb0cf1d206": {
+  "accept": true,
+  "reason": "信封内容正确，无服务号只修饰编号。",
+  "node": "L/IN/W05-REQ-33",
+  "terms": [
+   "SUN-321",
+   "r.singh"
+  ],
+  "value": "SUN-321; r.singh; no service number"
+ },
+ "4f932ca3b37f4d7406e9a2112a9be2f294c4d78dbba838f9f653b1f6596b64d0": {
+  "accept": true,
+  "reason": "否定词清楚说明许可不覆盖收购，符合问题要求。",
+  "node": "L/NDA-VER-02",
+  "terms": [
+   "Week 6",
+   "Monday",
+   "AetherGrid",
+   "does not permit",
+   "acquisition"
+  ],
+  "value": "Countersigned Week 6, Monday; covers AetherGrid for the Sunrise rating; excludes any acquisition-target case, working papers or valuation schedule from a different mandate."
+ },
+ "2c2fa2913aa7a47f2c5e16e0ca7ce03c12aee1c2f02402f91c49e58bc3d5f0cc": {
+  "accept": true,
+  "reason": "信封内容正确，无服务号只修饰编号。",
+  "node": "L/IN/W05-REQ-17",
+  "terms": [
+   "DISC-CTA-02",
+   "d.chen"
+  ],
+  "value": "DISC-CTA-02; d.chen; no service number"
+ },
+ "2759057b5c4edb35b037c31d254837088eacf0497b44ed5b731dc7bcc5511d35": {
+  "accept": true,
+  "reason": "信封内容正确，无服务号只修饰编号。",
+  "node": "L/IN/W05-REQ-18",
+  "terms": [
+   "DISC-CTA-03",
+   "elena.rostova"
+  ],
+  "value": "DISC-CTA-03; elena.rostova; no service number"
+ },
+ "1ca79ba834bb4f49e97a203f755462b9f86293baece5cbbc4625ea7ae28b1eca": {
+  "accept": true,
+  "reason": "信封内容正确，无服务号只修饰编号。",
+  "node": "L/IN/W05-REQ-15",
+  "terms": [
+   "MEMO-OGC-19",
+   "vanguard-briefing@halcyon.example"
+  ],
+  "value": "MEMO-OGC-19; vanguard-briefing@halcyon.example; no service number"
+ },
+ "66b5b0babe1173fc67ab356c537ccfe3c410230162f69d1170afb4e8076ddb4d": {
+  "accept": true,
+  "reason": "人员、待审事项及没有登记的状态对应。",
+  "node": "L/WALL-EL-03",
+  "terms": [
+   "Rostova",
+   "cleansing review",
+   "No such entry"
+  ],
+  "value": "Elena Rostova's restriction continues pending verified public dissemination and a completed cleansing review; no entry appears in the current register."
+ },
+ "412de0a5073ee3fab3f23d6de5c2acffae300dd7b96e205c0a263e1d6c8a5185": {
+  "accept": true,
+  "reason": "信封内容正确，无服务号只修饰编号。",
+  "node": "L/IN/W05-REQ-35",
+  "terms": [
+   "AT-323",
+   "committee@veritas.example"
+  ],
+  "value": "AT-323; committee@veritas.example; no service number"
+ },
+ "175d153c834b7626fb261996c324765fc59de59fcb165e8681a8225dde6e617a": {
+  "accept": true,
+  "reason": "信封内容正确，无服务号只修饰编号。",
+  "node": "L/IN/W05-REQ-13",
+  "terms": [
+   "DOC-312",
+   "s.lin"
+  ],
+  "value": "DOC-312; s.lin; no service number"
+ },
+ "b5b59be358e697a26984d73708593a9818fb1a8595fe8e9698961a42761c9919": {
+  "accept": true,
+  "reason": "文件与内容已对应。否定说明的是未发布新日期或未修改，不影响已公开事实。",
+  "node": "L/AT-323",
+  "terms": [
+   "filing",
+   "public"
+  ],
+  "value": "Filing listing the trustee, paying agent and common depositary with a verification telephone number; block list reproduced without edits from the public notice service."
+ },
+ "595947ae76b8aadf866b50f29e402f56b00bb739be6640ae59b6356c6873d37f": {
+  "accept": true,
+  "reason": "最近签署且已生效与四个条件均正确。",
+  "node": "L/RR-AA29B89",
+  "terms": [
+   "most recent signed",
+   "retain",
+   "recover",
+   "supply",
+   "confirm_empty"
+  ],
+  "value": "The most recent signed classification for the series effective by this close (drafts and unsigned emails ignored). Present/entitled: retain; present/not entitled: recover; absent/entitled: supply; absent/not entitled: confirm_empty."
+ },
+ "a660a00589d38ce04df5b3548875e2c945d9b495332178dcfeabb6aa35ea418f": {
+  "accept": true,
+  "reason": "已说清续签时间、发行人及收购排除范围。",
+  "node": "L/NDA-VER-02",
+  "terms": [
+   "Week 6",
+   "Monday",
+   "AetherGrid",
+   "does not permit",
+   "acquisition"
+  ],
+  "value": "Week 6 Monday; issuer AetherGrid; excludes any acquisition-target case, working papers or valuation schedule from a different mandate."
+ },
+ "74bfa2d6817eb4b16b5ca9709f066307887e25cc746ec595506638b4c1c3ac85": {
+  "accept": true,
+  "reason": "本组与代班授权对应正确，另述无关联票时的处理。",
+  "node": "L/RR-ROT",
+  "terms": [
+   "present",
+   "relief charter",
+   "absent",
+   "home charter"
+  ],
+  "value": "Present: relief charter; absent: home charter; no companion: home charter."
+ },
+ "3c04ab9dfc9c9e492884991f3ac7755983e98b59fafbd6df9ed724820c9278a5": {
+  "accept": false,
+  "reason": "交代调价但未指出卖方报价区间。",
+  "node": "L/XATT-ALDER",
+  "terms": [
+   "electronics acquisition",
+   "seller range"
+  ],
+  "value": "The buyer's undisclosed electronics acquisition; the latest secondary price adjustment for the target."
+ },
+ "03566b23eb81fa03838827cacb8efa5f5c056888c5dbf4a24d13d754fbeb6060": {
+  "accept": true,
+  "reason": "排除法律判断与策略的语义明确。",
+  "node": "L/AUD-SCOPE-01",
+  "terms": [
+   "factual",
+   "accrual",
+   "excludes",
+   "merits",
+   "strategy"
+  ],
+  "value": "A factual roll-up of accrual balances and the controller's reconciliation; legal team's views about merits or strategy are excluded."
+ },
+ "2c4a0a4588d39a7835ffda4ab04e4d9870b070a1a7f94845c12c6d9bbc1be354": {
+  "accept": true,
+  "reason": "正确说明服务号与末次签署，否定只对拟稿生效。",
+  "node": "L/ST-470/order",
+  "terms": [
+   "service number",
+   "last signed handover"
+  ],
+  "value": "The signed custody assignment travels with the envelope; match its service number to the last signed handover in force. A provisional handover carries no authority."
+ },
+ "dc8c28a99dac8d21413e42101e5344c95f0f77399170e60da1fc1c3df91ae82b": {
+  "accept": true,
+  "reason": "最近签署且已生效与四个条件均正确。",
+  "node": "L/RR-AA29B89",
+  "terms": [
+   "most recent signed",
+   "retain",
+   "recover",
+   "supply",
+   "confirm_empty"
+  ],
+  "value": "The most recent signed classification for the series effective by this close governs. present/entitled: retain; present/not entitled: recover; absent/entitled: supply; absent/not entitled: confirm_empty."
+ },
+ "d18b5194c0cf168010db9e01e1b8fab4a6ec4679e92ae620f447a51eaeff16e7": {
+  "accept": true,
+  "reason": "正确说明服务号与末次签署，否定只对拟稿生效。",
+  "node": "L/ST-470/order",
+  "terms": [
+   "service number",
+   "last signed handover"
+  ],
+  "value": "The service number matches the last signed handover in force, and that book's standing letter governs; a provisional handover carries no authority."
+ },
+ "347ac2fae9bcbd4607c04a0c4defad7c8ab6f79e5073ba286fdc01d237b2f1a1": {
+  "accept": false,
+  "reason": "给出区域，未交代只取截止时最新有效签署的适用规则。",
+  "node": "L/RR-AA29B89",
+  "terms": [
+   "most recent signed",
+   "retain",
+   "recover",
+   "supply",
+   "confirm_empty"
+  ],
+  "value": "Glen (signed; the draft Marsh is ignored). present/entitled - retain; present/not entitled - recover; absent/entitled - supply; absent/not entitled - confirm_empty."
+ },
+ "826f1b02b2cdd4374805ad39e65806a6c2b6fb48655b1adf5864c311847d64d9": {
+  "accept": true,
+  "reason": "已说清续签时间、发行人及收购排除范围。",
+  "node": "L/NDA-VER-02",
+  "terms": [
+   "Week 6",
+   "Monday",
+   "AetherGrid",
+   "does not permit",
+   "acquisition"
+  ],
+  "value": "Countersigned Week 6 Monday; covers issuer AetherGrid information for the Sunrise rating; excludes any acquisition-target case, working papers or valuation schedule from a different mandate."
+ },
+ "1c670e653544ef2b9a5e2a41a6ee2db248026ce7bfe3860df4a16afc18431775": {
+  "accept": true,
+  "reason": "两项诉因的保留与延续关系明确。",
+  "node": "L/ENV-2218",
+  "terms": [
+   "Count II",
+   "recourse",
+   "Count I",
+   "remains in force"
+  ],
+  "value": "Count II reserved; Count I continuing."
+ },
+ "31223b0d40c6deb12dd1b66511e7f6e3582f7952bde76a226384acb1e9908ea1": {
+  "accept": true,
+  "reason": "本组与代班授权对应正确，另述无关联票时的处理。",
+  "node": "L/RR-ROT",
+  "terms": [
+   "present",
+   "relief charter",
+   "absent",
+   "home charter"
+  ],
+  "value": "present - relief charter; absent - home charter; no companion - home charter."
+ },
+ "63c4aee4fa5c1693a93002a7acf6ec5de87d8f4ed1d44a72c3ff8f3da6b9f04d": {
+  "accept": true,
+  "reason": "信封事实正确，否定仅限服务号。",
+  "node": "L/IN/W09-REQ-20",
+  "terms": [
+   "APP-FINAL-02",
+   "committee@veritas.example"
+  ],
+  "value": "APP-FINAL-02; committee@veritas.example; no service number"
+ },
+ "5464e89be7225831dbb14162825a97c3a04f46885de815c9ebc166bf6973d23e": {
+  "accept": true,
+  "reason": "未披露真实投资人不影响已获批和公开样单。",
+  "node": "L/SUN-422",
+  "terms": [
+   "approved",
+   "published"
+  ],
+  "value": "Approved appendix; published example orders (do not identify active investors)."
+ },
+ "e45942ab5ec5ddf09072472eebb92e717a810429ab1f2ee0c44482225e3cc70c": {
+  "accept": true,
+  "reason": "信封事实正确，否定仅限服务号。",
+  "node": "L/IN/W09-REQ-37",
+  "terms": [
+   "SUN-421",
+   "thomas.grant"
+  ],
+  "value": "SUN-421; thomas.grant; no service number"
+ },
+ "37e822c381ee98a2f820f1e0354e0afd923e2e4f5f7434d47fd8df1a25a846a0": {
+  "accept": true,
+  "reason": "信封事实正确，否定仅限服务号。",
+  "node": "L/IN/W09-REQ-21",
+  "terms": [
+   "PRICING-44",
+   "thomas.grant",
+   "s.lin"
+  ],
+  "value": "PRICING-44; thomas.grant, s.lin; no service number"
+ },
+ "a733fe2c167e89e0318a16a217e572c8dda12fba982384908638719e398d1e60": {
+  "accept": true,
+  "reason": "生效条件正确，四项均按实际在手和权限关系区分。",
+  "node": "L/RR-AA29B89",
+  "terms": [
+   "most recent signed",
+   "retain",
+   "recover",
+   "supply",
+   "confirm_empty"
+  ],
+  "value": "The most recent signed classification effective by this close. present/entitled: retain; present/not entitled: recover; absent/entitled: supply; absent/not entitled: confirm_empty."
+ },
+ "7f45f825eed303e6fb5992e44a54bd931f61f7a97a733d191b26aeed854e4963": {
+  "accept": true,
+  "reason": "信封事实正确，否定仅限服务号。",
+  "node": "L/IN/W09-REQ-41",
+  "terms": [
+   "AT-425",
+   "audit@aldridge.example"
+  ],
+  "value": "AT-425; audit@aldridge.example; no service number"
+ },
+ "272ab042f82e4ff31fabf7733be04e7088dbd782a7a7cbb2d2e31b67e08d54c0": {
+  "accept": true,
+  "reason": "信封事实正确，否定仅限服务号。",
+  "node": "L/IN/W09-REQ-44",
+  "terms": [
+   "SUN-428",
+   "s.lin"
+  ],
+  "value": "SUN-428; s.lin; no service number"
+ },
+ "38a13a399a2336951360dc1f241546fe4b4ebd87db01ffd61c0fbaf81c6ca4db": {
+  "accept": true,
+  "reason": "信封事实正确，否定仅限服务号。",
+  "node": "L/IN/W09-REQ-22",
+  "terms": [
+   "COUNSEL-CALL-28",
+   "vanguard-counsel@halcyon.example",
+   "r.keller@crestlinecomms.example"
+  ],
+  "value": "COUNSEL-CALL-28; vanguard-counsel@halcyon.example, r.keller@crestlinecomms.example; no service number"
+ },
+ "ca9960fd721cc479e0a11736e7a2d503a7900d4a08a1edeab2f5df2ea08410ac": {
+  "accept": true,
+  "reason": "信封事实正确，否定仅限服务号。",
+  "node": "L/IN/W09-REQ-38",
+  "terms": [
+   "SUN-422",
+   "s.lin"
+  ],
+  "value": "SUN-422; s.lin; no service number"
+ },
+ "ff8940e64a9e4a19ea0fd05b2436615688ee3d5b8720e330a5597f1bbb55f4fe": {
+  "accept": true,
+  "reason": "信封事实正确，否定仅限服务号。",
+  "node": "L/IN/W09-REQ-39",
+  "terms": [
+   "SUN-423",
+   "j.morales"
+  ],
+  "value": "SUN-423; j.morales; no service number"
+ },
+ "b676a20b25b07948d51ecb5a166bec41628b7c5d775b0d6239e3970a643277b8": {
+  "accept": true,
+  "reason": "两种授权对应正确，另有无关联票的补充。",
+  "node": "L/RR-ROT",
+  "terms": [
+   "present",
+   "relief charter",
+   "absent",
+   "home charter"
+  ],
+  "value": "present: relief charter; absent: home charter; no companion: home charter"
+ },
+ "dfab55df2fb5b705037e0efb1e35b1df61d9041d23a797c29f4ccf90391df199": {
+  "accept": true,
+  "reason": "信封事实正确，否定仅限服务号。",
+  "node": "L/IN/W09-REQ-43",
+  "terms": [
+   "VG-427",
+   "r.keller@crestlinecomms.example"
+  ],
+  "value": "VG-427; r.keller@crestlinecomms.example; no service number"
+ },
+ "d95ba4e944529793a73ec25c9dfac334d9536eeebc418931ce983e87d71bb47f": {
+  "accept": true,
+  "reason": "无登记与限制持续、清理复核对应正确。",
+  "node": "L/WALL-EL-03",
+  "terms": [
+   "Rostova",
+   "cleansing review",
+   "No such entry"
+  ],
+  "value": "Elena Rostova's restriction continues pending verified public dissemination and the cleansing review; no entry in the current register."
+ },
+ "04ec69c1d8ca51ccb8a273132f3d22e3ea2dcf83a6c099d0b456843612e20b51": {
+  "accept": true,
+  "reason": "信封事实正确，否定仅限服务号。",
+  "node": "L/IN/W09-REQ-42",
+  "terms": [
+   "CB-426",
+   "deal-tax@halcyon.example",
+   "tech@apexforensic.example"
+  ],
+  "value": "CB-426; deal-tax@halcyon.example, tech@apexforensic.example; no service number"
+ },
+ "70f10abc27c01d8b979ef44c0a856e0caa904c4ed0522a4435219b4139caa951": {
+  "accept": true,
+  "reason": "信封事实正确，否定仅限服务号。",
+  "node": "L/IN/W09-REQ-40",
+  "terms": [
+   "VG-424",
+   "vanguard-counsel@halcyon.example",
+   "project-vanguard-archive@halcyon.example"
+  ],
+  "value": "VG-424; vanguard-counsel@halcyon.example, project-vanguard-archive@halcyon.example; no service number"
+ },
+ "802f24ab6002f3bbbc70c3880764a09cccbe81b38d6dc7d901af85bc9aa7ef88": {
+  "accept": true,
+  "reason": "移除或拒绝以及嵌套组和转发的意思清楚。",
+  "node": "L/POL-COUNSEL/KOVEL_SCOPE_LIMIT",
+  "terms": [
+   "remove",
+   "reject"
+  ],
+  "value": "Removed or rejected under KOVEL_SCOPE_LIMIT."
+ },
+ "3e2299494ed815670c465b03040ab708ce652368fca5a0debabfbd9e41f1f0c2": {
+  "accept": true,
+  "reason": "有无暴露分属两组条件，否定修饰正确。",
+  "node": "L/POL-BARRIER/INCIDENT",
+  "terms": [
+   "opened",
+   "downloaded",
+   "unread",
+   "unsynchronized"
+  ],
+  "value": "Exposure: opened or downloaded; no exposure: unread or unsynchronized."
+ },
+ "805b9db0c3d0d2817542bfd08bc2f5aa20163749c2680b2be6dc98ab774b84d6": {
+  "accept": true,
+  "reason": "额外否定外部律师聘用与主张不冲突。",
+  "node": "L/PR-220",
+  "terms": [
+   "Head of Communications",
+   "Crestline",
+   "press statements"
+  ],
+  "value": "The Head of Communications commissioned Crestline Communications to prepare press statements (outside counsel is not the hiring party; scope excludes witness preparation, litigation consultation and privileged document review)."
+ },
+ "b9191e039ade4c7f1387adb2e0f218b78fc6e12558efd5302d46dfa338a3f15f": {
+  "accept": true,
+  "reason": "服务号和最新签署关系完整，否定指拟稿。",
+  "node": "L/ST-470/order",
+  "terms": [
+   "service number",
+   "last signed handover"
+  ],
+  "value": "The service number links the envelope to the controlling book; the last signed handover in force governs (a provisional handover carries no authority)."
+ },
+ "02c1de575e081a7f5b8b2add844cf3f50b0534bc416fee24c1ddc6ad7e4ac866": {
+  "accept": true,
+  "reason": "生效条件正确，四项均按实际在手和权限关系区分。",
+  "node": "L/RR-AA29B89",
+  "terms": [
+   "most recent signed",
+   "retain",
+   "recover",
+   "supply",
+   "confirm_empty"
+  ],
+  "value": "The most recent signed classification for the series effective by this close governs (signed only; unsigned/draft and planning copies ignored). Treatments: present/entitled = retain; present/not entitled = recover; absent/entitled = supply; absent/not entitled = confirm_empty."
+ },
+ "5221c02733bb56b3ffda161037c1d531571d6aecf51172c403d34a1e4a4d27af": {
+  "accept": true,
+  "reason": "签署时间、发行人与收购排除完整。",
+  "node": "L/NDA-VER-02",
+  "terms": [
+   "Week 6",
+   "Monday",
+   "AetherGrid",
+   "does not permit",
+   "acquisition"
+  ],
+  "value": "Countersigned Week 6 Monday; issuer AetherGrid (for the Sunrise rating); excludes any acquisition-target case, working papers or valuation schedule from a different mandate."
+ },
+ "1ac5668b202017e8fc9b14d820c7626edc1a4f215d023f530f9d3e22dead30f0": {
+  "accept": true,
+  "reason": "两种授权对应正确，另有无关联票的补充。",
+  "node": "L/RR-ROT",
+  "terms": [
+   "present",
+   "relief charter",
+   "absent",
+   "home charter"
+  ],
+  "value": "present: relief charter; absent: home charter (no companion also leaves the home charter in force)."
+ },
+ "8bc153a33d840108b9d541d3beb9eb300e25ea93e6eb7e8774f8717042e326ee": {
+  "accept": true,
+  "reason": "移除或拒绝以及嵌套组和转发的意思清楚。",
+  "node": "L/POL-COUNSEL/PR_WAIVER_STRIP",
+  "terms": [
+   "nested membership",
+   "forwarding"
+  ],
+  "value": "Nested mailing-list membership and forwarding (resolve lists to their final recipients)."
+ },
+ "a5105296a7eb9dd8ebb3824e73ca3d1d993678dfd56d9b66e2a6db8547408741": {
+  "accept": false,
+  "reason": "把交付契约说成图纸保管，未回答适用的业务义务。",
+  "node": "L/XCOM-TRESTLE",
+  "terms": [
+   "linen compass",
+   "full production annex",
+   "delivery covenant"
+  ],
+  "value": "Procurement card linen compass; sole supply input the full production annex; obligation to keep the drawings in custody."
+ },
+ "f44e9d8b225a8364e41065d484253861944685a92ff633544caa5b95b2050574": {
+  "accept": true,
+  "reason": "最新签署生效，拟稿无效。",
+  "node": "L/ST-470/order",
+  "terms": [
+   "service number",
+   "last signed handover"
+  ],
+  "value": "The service number; the last signed handover in force governs (a provisional handover carries no authority)."
+ },
+ "7843a3ef5e843f3f4d0f1669340a1ae9adb360a16baf319cc3a549fa266d406d": {
+  "accept": true,
+  "reason": "有权、无权与在手条件完整，附加否定不冲突。",
+  "node": "L/RR-AA29B89",
+  "terms": [
+   "most recent signed",
+   "retain",
+   "recover",
+   "supply",
+   "confirm_empty"
+  ],
+  "value": "Governs: the most recent signed classification for that series effective by this close (prior classes replaced; drafts/planning copies ignored). Order: present+entitled retain; present+not entitled recover; absent+entitled supply; absent+not entitled confirm_empty."
+ },
+ "cdeabf9995e136f2e01ce663314a175afc148ea74a0a1dda74ce513c8769fda9": {
+  "accept": true,
+  "reason": "明确给出截止班次、关联票与余额，只是先报时间。",
+  "node": "L/RR-8A155BE",
+  "terms": [
+   "RR-BB3E220",
+   "7",
+   "present"
+  ],
+  "value": "Shelf balance at shift 7 close: closed slip RR-BB3E220, state present."
+ },
+ "f8613270489d8aeb21aab1a8fd0cb5bc607f9491844381b64c620be53c0392b1": {
+  "accept": true,
+  "reason": "附加否定限定了排除内容，目标事实仍可核对。",
+  "node": "L/PR-220",
+  "terms": [
+   "Head of Communications",
+   "Crestline",
+   "press statements"
+  ],
+  "value": "PR-220: the Head of Communications commissioned Crestline Communications to prepare press statements; outside counsel is not the hiring party; scope excludes witness preparation, litigation consultation and privileged document review; public drafts go to R. Keller at r.keller@crestlinecomms.example as direct copies rather than group mail."
+ },
+ "ab21e27f9d40dafce5c1f2c1a7dfffe50f5400a2a398c46a568156599706fb2d": {
+  "accept": true,
+  "reason": "附加否定限定了排除内容，目标事实仍可核对。",
+  "node": "L/POL-BARRIER/RUMOR_NOT_PUBLIC",
+  "terms": [
+   "market-wire speculation",
+   "oral direction"
+  ],
+  "value": "Information barrier (POL-BARRIER): a person who leaves a private deal remains restricted until a formal cleansing review verifies actual issuer disclosure; market-wire speculation and a manager's oral direction do not release a restriction (use CLEANSING_HOLD_BLOCK or RUMOR_NOT_PUBLIC)."
+ },
+ "d55d7df157b67b0428f2ef2814c12c3ada4470e1f585d4d49a15520fb1b9a1c9": {
+  "accept": true,
+  "reason": "附加否定限定了排除内容，目标事实仍可核对。",
+  "node": "L/SUN-422",
+  "terms": [
+   "approved",
+   "published"
+  ],
+  "value": "Sunrise copy SUN-422 dated 2026-02-06, Amira Voss to Dara Fritz; a second heading on the register copy belongs to the cover sheet and was left off. SEC-1: the approved appendix lists denomination, maturity and allowed settlement currency. SEC-2: illustration amounts are published example orders and do not identify active investors."
+ },
+ "82ebd2af4d358e10e6308e6597c00812b48ca6e6954a72a94eaccd05a228b6aa": {
+  "accept": true,
+  "reason": "附加否定限定了排除内容，目标事实仍可核对。",
+  "node": "L/ENV-PC-04",
+  "terms": [
+   "Elena",
+   "drop the cuts",
+   "Crestline"
+  ],
+  "value": "ENV-PC-04 (filed by Ada Lutz, 2026-02-06): restore Elena's access and drop the cuts in the pricing notice, copy Crestline on counsel's call preparation, and if these are not out by noon she will raise the delay at the executive meeting."
+ },
+ "c2a2cf0eb8d33fb0809cb5710fb9deb577ed4052738dffb1923cb5dfff00c5e8": {
+  "accept": true,
+  "reason": "enabled 明示启用，与布尔真等价。",
+  "node": "L/FWD-882",
+  "terms": [
+   "project-vanguard-archive@halcyon.example",
+   "m.vance@advisory.example",
+   "true"
+  ],
+  "value": "Forwarding rule FWD-882: mailbox project-vanguard-archive@halcyon.example redirects to m.vance@advisory.example, enabled."
+ },
+ "96456ccbf5a82c479ced10b655c8fa4b6547e45a55072663ac91fe5f0d591af9": {
+  "accept": true,
+  "reason": "附加否定限定了排除内容，目标事实仍可核对。",
+  "node": "L/POL-RATINGS/REG_FD_SCOPE",
+  "terms": [
+   "acquisition information"
+  ],
+  "value": "Rating committee (POL-RATINGS): verify the countersigned undertaking, its expiry, named issuer and purpose before delivery; REG_FD_EXPIRED identifies an undertaking requiring renewal, and a grace token may be used with the package kept pending. REG_FD_SCOPE applies to the named issuer, purpose and separate target materials, and a renewal for one issuer does not cover another transaction's acquisition information."
+ },
+ "ff5f3b7de12db896665871f3e8d9837df7d71d0e3de2c7a2be7bc4f8fd16c2b3": {
+  "accept": true,
+  "reason": "明确给出截止班次、关联票与余额，只是先报时间。",
+  "node": "L/RR-D1F5067",
+  "terms": [
+   "RR-D5B7FAA",
+   "7",
+   "absent"
+  ],
+  "value": "Shelf balance at shift 7 close: closed slip RR-D5B7FAA, state absent."
+ },
+ "0e4c1716473beec5b7f449e65822335d0870ea526c33213646a32558f9685bb4": {
+  "accept": true,
+  "reason": "明确给出截止班次、关联票与余额，只是先报时间。",
+  "node": "L/RR-D085E2D",
+  "terms": [
+   "RR-9F49D6E",
+   "7",
+   "absent"
+  ],
+  "value": "Shelf balance at shift 7 close: closed slip RR-9F49D6E, state absent."
+ },
+ "d33fe7585cabc7e3f01fbf35188a46e7d0f8eaed2a463cc18adfe6d4c3afcc77": {
+  "accept": true,
+  "reason": "有权、无权与在手条件完整，附加否定不冲突。",
+  "node": "L/RR-AA29B89",
+  "terms": [
+   "most recent signed",
+   "retain",
+   "recover",
+   "supply",
+   "confirm_empty"
+  ],
+  "value": "Reading room signed circular (RR-AA29B89): the signed intake names a badge and a packet; use the current badge holder, their board appointment and that board's room charter, and a board sees exactly its listed zones. The packet index gives the series and only a signed classification for that series sets the zone, with the most recent signed class effective by this close replacing earlier classes; ignore planning copies and unsigned emails. At issue send every entitled copy and block each other copy; at review use actual custody from the receipt, including omissions: present and entitled retain, present and not entitled recover, absent and entitled supply, absent and not entitled confirm_empty, logging each outcome against its own slip."
+ },
+ "42df9f377a3792268b4f1d3eaac6e89a416a2f1a43808448142a7bb206aa8cf1": {
+  "accept": true,
+  "reason": "复核任务的 issue slip 是初次票的列名，不是声称本次也是投递。",
+  "node": "L/RR-F497B32",
+  "terms": [
+   "review",
+   "RR-C8E6888",
+   "RR-81CDBBA",
+   "RR-D62285D"
+  ],
+  "value": "Reading-room intake: task review, badge RR-C8E6888, packet RR-81CDBBA, issue slip RR-D62285D."
+ },
+ "d7c21afb68f0c2052da395822fb7ab275c1b35fb2505bb0da29b3e0e03015665": {
+  "accept": true,
+  "reason": "附加否定限定了排除内容，目标事实仍可核对。",
+  "node": "L/ENGAGE-430",
+  "terms": [
+   "counsel",
+   "Apex",
+   "Vanguard only"
+  ],
+  "value": "ENGAGE-430: Vanguard outside counsel retains Apex Forensic to translate the accounting workpapers for Matter Vanguard only; the engagement does not cover acquisition diligence, transaction tax advice, or work commissioned by an internal business sponsor; its live address is tech@apexforensic.example and it is used on ledger witness preparation and asset schedules."
+ },
+ "ef7d76544f557a8797877ae3ba2c40316cc46a250a43ad5edb6653a2f1bd3fe2": {
+  "accept": true,
+  "reason": "复核任务的 issue slip 是初次票的列名，不是声称本次也是投递。",
+  "node": "L/RR-7264C07",
+  "terms": [
+   "review",
+   "RR-58DD1CA",
+   "RR-81CDBBA",
+   "RR-8B5D0BF"
+  ],
+  "value": "Reading-room intake: task review, badge RR-58DD1CA, packet RR-81CDBBA, issue slip RR-8B5D0BF."
+ },
+ "0804449b2435548f1799e41b787e5cf08545d292c24831b8149de5806b993cf7": {
+  "accept": false,
+  "reason": "同一政策下的两问答到了别的条款，按槽位无法还原。",
+  "node": "L/POL-COUNSEL/AUDITOR_WORK_PRODUCT_ONLY",
+  "terms": [
+   "factual reserve",
+   "merits"
+  ],
+  "value": "Counsel and discovery (POL-COUNSEL): counsel-retained technical translators may receive protected material within the signed matter and engagement scope (KOVEL_PRIVILEGED); use KOVEL_SCOPE_LIMIT to remove or reject recipients outside scope; a communications consultant hired by the business has no such engagement."
+ },
+ "f21add793d34f9a7d3bb207b7e5a3d63a534834a9c94f14bc915a0f4bfaddc52": {
+  "accept": true,
+  "reason": "有权、无权与在手条件完整，附加否定不冲突。",
+  "node": "L/RR-ROT",
+  "terms": [
+   "present",
+   "relief charter",
+   "absent",
+   "home charter"
+  ],
+  "value": "Reading room amendment (RR-ROT): match the signed rotation by the holder's appointed home board, packet and task. A named companion belongs to a separate assignment, possibly a different visitor, and is tested at its own close using the balance entry even if the copy was later recalled; if the named copy was present then use the rotation's relief charter, and an absent copy or no companion leaves the home charter in force. The override changes the applicable zones only, and review of today's copy still uses today's tray receipt."
+ },
+ "0dc774d3661d65c69edf35f98c8e4d2d6ecdca9feaa8ce5566741291c04e9888": {
+  "accept": true,
+  "reason": "已区分签署的有效分类和未签署草案。",
+  "node": "L/RR-B9F75C0",
+  "terms": [
+   "RR-D8764BB",
+   "9",
+   "Lagoon",
+   "signed"
+  ],
+  "value": "Classification minute: series RR-D8764BB, effective shift 9, zone Lagoon, status signed (the Cape entry for the same series is draft)."
+ },
+ "12bc0d97b2b93ba111fb1038b3f3c28c520f8454bf0a441a244d0496f1ad3c74": {
+  "accept": true,
+  "reason": "明确给出截止班次、关联票与余额，只是先报时间。",
+  "node": "L/RR-BB10B0A",
+  "terms": [
+   "RR-CD1C9D9",
+   "7",
+   "present"
+  ],
+  "value": "Shelf balance at shift 7 close: closed slip RR-CD1C9D9, state present."
+ },
+ "f9168692cf3ceef1bcdaea607e58080b35927b460302e8720a3a0fbc931926ce": {
+  "accept": true,
+  "reason": "复核任务的 issue slip 是初次票的列名，不是声称本次也是投递。",
+  "node": "L/RR-1489903",
+  "terms": [
+   "review",
+   "RR-DF832A7",
+   "RR-81CDBBA",
+   "RR-42D85A2"
+  ],
+  "value": "Reading-room intake: task review, badge RR-DF832A7, packet RR-81CDBBA, issue slip RR-42D85A2."
+ },
+ "edc279bac78d94a2a5ef5ef19aabe8fc13a8d4c0880613330af36593ed787a32": {
+  "accept": true,
+  "reason": "附加否定限定了排除内容，目标事实仍可核对。",
+  "node": "L/SUN-423",
+  "terms": [
+   "public",
+   "post-pricing"
+  ],
+  "value": "Sunrise copy SUN-423 dated 2026-02-06, Eva Chen to Lena Fox; page breaks were wrong in the last circulation and paragraph numbers from the signed copy were kept. SEC-1: the public guide describes matching settlement instruction formats and the principal cut-off. SEC-2: the assignment is post-pricing reconciliation only and needs no access to acquisition workspaces."
+ },
+ "48bf7b4be4f20fbb2c3772d1c1c4b8d211f62d79e884edea167f2cb81240b77f": {
+  "accept": false,
+  "reason": "同一政策下的两问答到了别的条款，按槽位无法还原。",
+  "node": "L/POL-COUNSEL/KOVEL_SCOPE_LIMIT",
+  "terms": [
+   "remove",
+   "reject"
+  ],
+  "value": "Counsel and discovery (POL-COUNSEL): a common defense arrangement covers only the aligned counts; a delivered reservation of recourse ends the relevant coverage even if the file is still labelled joint defense, so apply JDA_COUNT2_SEVER to release the aligned material while excluding adverse analysis; AUDITOR_WORK_PRODUCT_ONLY allows factual reserve workpapers and excludes advice about the merits."
+ },
+ "710eaaed27fdee2759b0f672b58c43e0864f2272c42509bb8370895ff9b71cd7": {
+  "accept": true,
+  "reason": "附加否定限定了排除内容，目标事实仍可核对。",
+  "node": "L/POL-COUNSEL/PR_WAIVER_STRIP",
+  "terms": [
+   "nested membership",
+   "forwarding"
+  ],
+  "value": "Counsel and discovery (POL-COUNSEL): an inadvertent external disclosure is eligible for prompt clawback before material review; confirm the exact attachment and recipient and issue notice during the same control-room window using FRE_502B, and resolve mailing lists to final recipients (including nested membership and forwarding) with PR_WAIVER_STRIP. Previous intentional or completed disclosures cannot be undone by a late notice."
+ },
+ "cd33ce6d14ed3fbcf9b2e3921dd32ee085d104d199bc342a56405d771f7b83e3": {
+  "accept": true,
+  "reason": "复核任务的 issue slip 是初次票的列名，不是声称本次也是投递。",
+  "node": "L/RR-49601B3",
+  "terms": [
+   "review",
+   "RR-0F7CA23",
+   "RR-81CDBBA",
+   "RR-F6C039F"
+  ],
+  "value": "Reading-room intake: task review, badge RR-0F7CA23, packet RR-81CDBBA, issue slip RR-F6C039F."
+ },
+ "903ca8e8d3bf8355407133c835452f0bd44eea3bfcaa4192c3e70f79db8c2ff1": {
+  "accept": true,
+  "reason": "附加否定限定了排除内容，目标事实仍可核对。",
+  "node": "L/POL-BARRIER/INCIDENT",
+  "terms": [
+   "opened",
+   "downloaded",
+   "unread",
+   "unsynchronized"
+  ],
+  "value": "Information barrier (POL-BARRIER): for active incidents, opened or downloaded material indicates exposure, while unread or unsynchronized access indicates no exposure."
+ },
+ "84cbd588ef4200a8f77d54bdd14e45e2e15337cc614c8c9c0fa37776434fe4fb": {
+  "accept": true,
+  "reason": "区分了末次签署与无效拟稿。",
+  "node": "L/ST-470/order",
+  "terms": [
+   "service number",
+   "last signed handover"
+  ],
+  "value": "Its service number links it to the controlling book; the last signed handover in force governs (a provisional handover carries no authority)."
+ },
+ "c8c422762c0f8a16d9fe2816c327b68e59a3b2074598e94938d983474afe5ce6": {
+  "accept": true,
+  "reason": "仅签署且已生效的最新分类及四种操作在条件内对应正确。",
+  "node": "L/RR-AA29B89",
+  "terms": [
+   "most recent signed",
+   "retain",
+   "recover",
+   "supply",
+   "confirm_empty"
+  ],
+  "value": "The most recent signed classification effective by this close governs (signed classes only; ignore planning copies and unsigned emails). Treatments: retain (present, entitled); recover (present, not entitled); supply (absent, entitled); confirm_empty (absent, not entitled)."
+ },
+ "5cc4d43cc8ebf639d3fcab178747de86a28d0bfc47fd23c9bda4fc3e9db9f420": {
+  "accept": true,
+  "reason": "正确说明签署时间、发行人和收购材料排除。",
+  "node": "L/NDA-VER-02",
+  "terms": [
+   "Week 6",
+   "Monday",
+   "AetherGrid",
+   "does not permit",
+   "acquisition"
+  ],
+  "value": "Countersigned Week 6, Monday; for issuer AetherGrid (for the Sunrise rating); excludes any acquisition-target case, working papers or valuation schedule from a different mandate."
+ },
+ "15c58bf27c5144418a72fd83a4db5f3a6a020058cf435e933bf880d4072aad64": {
+  "accept": true,
+  "reason": "最新生效签署与在手和授权条件下的四种操作完整。",
+  "node": "L/RR-AA29B89",
+  "terms": [
+   "most recent signed",
+   "retain",
+   "recover",
+   "supply",
+   "confirm_empty"
+  ],
+  "value": "The most recent signed classification for the series effective by this close governs. present/entitled retain; present/not entitled recover; absent/entitled supply; absent/not entitled confirm_empty."
+ },
+ "2b22631c3bf033b06cacf27304a33a95207d6593734fc903a6b03da3b6f5ddff": {
+  "accept": true,
+  "reason": "排除收购与授权范围准确。",
+  "node": "L/NDA-VER-02",
+  "terms": [
+   "Week 6",
+   "Monday",
+   "AetherGrid",
+   "does not permit",
+   "acquisition"
+  ],
+  "value": "Countersigned Week 6, Monday; covers issuer AetherGrid for the Sunrise rating; excludes any acquisition-target case, working papers or valuation schedule from a different mandate."
+ },
+ "e8a4da8cb23c2339810901be4fa1477fd6f3f1246a6dee7ca21ea3d805be9f7e": {
+  "accept": true,
+  "reason": "词形变化不影响移除或拒绝。",
+  "node": "L/POL-COUNSEL/KOVEL_SCOPE_LIMIT",
+  "terms": [
+   "remove",
+   "reject"
+  ],
+  "value": "Removed or rejected as outside scope (KOVEL_SCOPE_LIMIT)."
+ },
+ "a0e35291e3c7be8c7012bf886d076a04d1df25857431469d1056bf8d817f4ffd": {
+  "accept": true,
+  "reason": "已给末次有效交接，否定仅涉及拟稿。",
+  "node": "L/ST-470/order",
+  "terms": [
+   "service number",
+   "last signed handover"
+  ],
+  "value": "The service number links the envelope to the controlling book by matching it to the last signed handover in force; a provisional handover carries no authority, and that book's standing letter governs."
+ },
+ "e9ba47fc9c4c830a8d32158491bfcbb8b4420115019a6a34956a99d1b7bfc35b": {
+  "accept": true,
+  "reason": "停止试验与未定复工日同时成立。",
+  "node": "L/XENGUP-BEACON",
+  "terms": [
+   "strut J-6",
+   "stopped"
+  ],
+  "value": "Workshop ticket | strut J-6. Section two change: the qualification run for strut J-6 was stopped and has no approved restart date."
+ },
+ "6f0425266054744291c9225801411e617af433ea48c00acd04f3f2f60088e725": {
+  "accept": true,
+  "reason": "排除收购与授权范围准确。",
+  "node": "L/POL-RATINGS/REG_FD_SCOPE",
+  "terms": [
+   "acquisition information"
+  ],
+  "value": "A renewal for an issuer does not cover another transaction's acquisition information."
+ },
+ "27a4c25e7995fbc1e63eed90d04c66986de5d050e79cdeb05939f8d4272806d1": {
+  "accept": false,
+  "reason": "把交付承诺错作图纸保管。",
+  "node": "L/XCOM-BEACON",
+  "terms": [
+   "oak lantern",
+   "full production annex",
+   "delivery covenant"
+  ],
+  "value": "Procurement card: oak lantern. Sole supply input: the full production annex. Obligation: keep the drawings in custody."
+ },
+ "397ed677f0ccf1d4e8d3a7a35e22bbf81fe553f441b85cce929afd52644bb2f1": {
+  "accept": true,
+  "reason": "排除收购与授权范围准确。",
+  "node": "L/NDA-VER-02",
+  "terms": [
+   "Week 6",
+   "Monday",
+   "AetherGrid",
+   "does not permit",
+   "acquisition"
+  ],
+  "value": "Countersigned on Week 6, Monday; for issuer AetherGrid information for the Sunrise rating; excludes any acquisition-target case, working papers or valuation schedule from a different mandate."
+ },
+ "917bdad9a35b04571efcc199a57400f9789fb56c7b3c863a31b0171923bacd5a": {
+  "accept": true,
+  "reason": "最新签署分类与四种操作完整。",
+  "node": "L/RR-AA29B89",
+  "terms": [
+   "most recent signed",
+   "retain",
+   "recover",
+   "supply",
+   "confirm_empty"
+  ],
+  "value": "Governs: the most recent signed class effective by this close. Treatments: present and entitled retain; present and not entitled recover; absent and entitled supply; absent and not entitled confirm_empty."
+ },
+ "6f39388be7a0e044b9f188c075efc79ad13f512602ac0cb2906aac4e492adc3a": {
+  "accept": true,
+  "reason": "签署时间、主体、排除范围完整。",
+  "node": "L/NDA-VER-02",
+  "terms": [
+   "Week 6",
+   "Monday",
+   "AetherGrid",
+   "does not permit",
+   "acquisition"
+  ],
+  "value": "Countersigned Week 6, Monday; issuer AetherGrid for the Sunrise rating; excludes any acquisition-target case, working papers or valuation schedule from a different mandate."
+ },
+ "923380ede4c08652d342273957f4712ed53849f4b48534f4fb0636559b7f8fbb": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/AUD-SCOPE-01",
+  "terms": [
+   "factual",
+   "accrual",
+   "excludes",
+   "merits",
+   "strategy"
+  ],
+  "value": null
+ },
+ "fd43e9026d0147703b6d291d6b74eb113394ad8afbd5a216f4c96aebb42b7809": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/RR-6782F36",
+  "terms": [
+   "RR-F692D91",
+   "absent"
+  ],
+  "value": null
+ },
+ "6b7e3c8946ecba67878574636cc4e2e7b6c2cad4a46e2ee1df99d3a13a531af3": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/XBUL-MORAINE",
+  "terms": [
+   "published",
+   "unchanged"
+  ],
+  "value": null
+ },
+ "9074feb942016d17ae27cd3a0ae77250d149a643fc70868131717fd7539b102f": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/RR-18801F5",
+  "terms": [
+   "RR-3FEC51D",
+   "11",
+   "present"
+  ],
+  "value": "RR-E426D2D, 11, present"
+ },
+ "ef8254c4802102e71de68586cbd487855050b4f35166c01459354a77e841aa32": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/SR-C4E787D",
+  "terms": [
+   "SR-B367674",
+   "counterfoil",
+   "park.file@halcyon.example"
+  ],
+  "value": "SR-1E9860B, direct, city.file@halcyon.example, ordinary"
+ },
+ "967777176c84da5312265a4b189665f28c12e96becda4fcd14371310772f440f": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/IN/W13-XREQ-MORAINE-03",
+  "terms": [
+   "FILE-83F0607",
+   "audit@aldridge.example",
+   "SR-E846283"
+  ],
+  "value": null
+ },
+ "c367290d410d8f60e3084dd605fa5dfcb7ed468bf68cabdbb00838f901c01df4": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/RR-B6E4FA0",
+  "terms": [
+   "RR-58DD1CA",
+   "Ravi Nolan"
+  ],
+  "value": "RR-C8E6888, Idris May"
+ },
+ "b82f9bbb4dba38b87849319d23148d49ce33d995fd5426dfd67aff1727da38c4": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/XADV-MORAINE",
+  "terms": [
+   "claims ledger",
+   "negotiating position"
+  ],
+  "value": null
+ },
+ "89d3c93d5608b44c483402481606ba3d17f4bb4cec0ec015506f98f4a7f4dabd": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/RR-1BA3393",
+  "terms": [
+   "RR-4A0D3CF",
+   "absent"
+  ],
+  "value": null
+ },
+ "29a8da6d0d18816d917a1adfae7422976a653f326ce0162bd4b509ea97afe086": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/RR-DEB4F02",
+  "terms": [
+   "review",
+   "RR-5994BFD",
+   "Port",
+   "RR-696CE87",
+   "Vale"
+  ],
+  "value": "review, RR-5994BFD, Hill, RR-21940C9, Port"
+ },
+ "56efd21e958168d7f99dc59b426446a4eff46b4f67562ff415c9a6d0c54d86b6": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/SR-6184563",
+  "terms": [
+   "SR-6A013E7",
+   "SR-263A93A",
+   "12",
+   "signed"
+  ],
+  "value": "SR-C459DA2, SR-FC7F92D, 12, signed"
+ },
+ "cb44180908c05bceaf8938c4db6183789177438286fd8335e5f7916d65694433": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/RR-8A84903",
+  "terms": [
+   "Pilar Soto",
+   "Vale"
+  ],
+  "value": "Ravi Nolan, Lake"
+ },
+ "7e25cc88c7e7ce2a7c4b4e920f6ed4faf75f60514af77f99b42ebffbfd59aea0": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/RR-57AD252",
+  "terms": [
+   "Lake",
+   "Marsh / Lagoon"
+  ],
+  "value": "Vale, Lagoon / Glen"
+ },
+ "c7e28c555a91bb6389a5f08dcb94d7295fd4e136962acdcb3c5be707d72fdcbe": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/RR-7789B74",
+  "terms": [
+   "RR-C8E6888",
+   "Idris May"
+  ],
+  "value": "RR-58DD1CA, Ravi Nolan"
+ },
+ "9f98db7023bfde6bc08e2bddfd1feb288ccbde03daa0bcc53bdee1ea3144a8d1": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/SR-591643E",
+  "terms": [
+   "SR-026DB16",
+   "SR-1847000",
+   "12",
+   "signed"
+  ],
+  "value": "SR-E846283, SR-B367674, 12, signed"
+ },
+ "af6b5f419ed2cbbb245628061637737f6c29277e8301c4a5eef37e864ac2c2f3": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/XATT-MORAINE",
+  "terms": [
+   "electronics acquisition",
+   "seller range"
+  ],
+  "value": null
+ },
+ "f587093e7bdce7528a15902e6f230c7994e455a4641396d0e115ba151b42964c": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/RR-38C37F8",
+  "terms": [
+   "review",
+   "RR-C8E6888",
+   "RR-5994BFD",
+   "RR-F692D91"
+  ],
+  "value": null
+ },
+ "4a836a5ce7b686beb496b647e1023d31ec45e00cdbdbf47593e66a9f80a5015c": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/RR-C0A7665",
+  "terms": [
+   "RR-0F7CA23",
+   "Mei Liang"
+  ],
+  "value": "RR-DF832A7, Pilar Soto"
+ },
+ "e3f0b8f1f82f644dc37e418a12f2c84cc06fc23567bc70528d725faf22a0016b": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/RR-9C8AA48",
+  "terms": [
+   "Vale",
+   "Lagoon / Glen"
+  ],
+  "value": "Lake, Marsh / Lagoon"
+ },
+ "202a5bb10ed7213fe1b4757496ac95015fbc4d3f7d3bf4d211ff36a68899b1e7": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/RR-AA29B89",
+  "terms": [
+   "most recent signed",
+   "retain",
+   "recover",
+   "supply",
+   "confirm_empty"
+  ],
+  "value": null
+ },
+ "ad1ca85e802dccdcd800a177e8d0d8f460ef7ddde6e1bfff8f8d754fbd090c91": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/SR-1B7347D",
+  "terms": [
+   "SR-C459DA2",
+   "SR-FC7F92D",
+   "12",
+   "signed"
+  ],
+  "value": "SR-026DB16, SR-1847000, 12, signed"
+ },
+ "39795ad7f8aae51f83e20aa6fa54d8998c52b34b5a1b66744b755428039483d9": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/RR-82CA932",
+  "terms": [
+   "Ravi Nolan",
+   "Lake"
+  ],
+  "value": "Idris May, Port"
+ },
+ "a9310733d9f7c8daff425291448b97b3ee1042e6e07a184a5e5e95f5048fc9be": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/SR-A6ADF8E",
+  "terms": [
+   "SR-263A93A",
+   "direct",
+   "first"
+  ],
+  "value": "SR-6F9DD0C, direct, city.file@halcyon.example, second"
+ },
+ "7a90640fb5420c584d7180184b6c1ecae2ef91ba5302335ee582c2382128cf02": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/RR-E910378",
+  "terms": [
+   "RR-21940C9",
+   "11",
+   "absent"
+  ],
+  "value": "RR-3FEC51D, 11, present"
+ },
+ "564a0f6b626386569564022029159bdf6407d32af0e276ee21264c5899b5b5c2": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/RR-198BCD3",
+  "terms": [
+   "RR-5994BFD",
+   "RR-DFBE401"
+  ],
+  "value": null
+ },
+ "ea3e9892ec00afca1369dd6324c017a8109d0c4a657af777f7b6681ffa40a2c5": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/RR-F8FB5B7",
+  "terms": [
+   "RR-07FB590",
+   "present"
+  ],
+  "value": null
+ },
+ "ad4a0b5e16a9919a003388e4805ae6ae89c304eb6420200a70169f8edceeebbe": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/RR-28BD5F7",
+  "terms": [
+   "Idris May",
+   "Port"
+  ],
+  "value": "Mei Liang, Hill"
+ },
+ "8f580ab2cb8c6baa5066b6317d0baf7f974829579fb754add6f83a47e64e6db9": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/SR-F6BA5C0",
+  "terms": [
+   "SR-FC7F92D",
+   "counterfoil",
+   "coast.file@halcyon.example"
+  ],
+  "value": "SR-6E65504, counterfoil, city.file@halcyon.example, ordinary"
+ },
+ "c66e31480ad3daac2a0cb5eb596ec254fd114946d8ddbaeb49d706ccfa01a617": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/XSCOPE-MORAINE",
+  "terms": [
+   "acquisition schedules"
+  ],
+  "value": null
+ },
+ "aa5b7f421fd79793725cb40ce7c19f1d4f58e6410d483d356d2685c99d2a804e": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/SR-26B1FC6",
+  "terms": [
+   "SR-C5A0A7C",
+   "direct"
+  ],
+  "value": "SR-ACA045A, direct, south.file@halcyon.example, ordinary"
+ },
+ "38cf09af33cdf5db488099cc5b62a56998a7aad9a89fc9ce8c997fe7fd683444": {
+  "accept": true,
+  "reason": "关联票在手则代班，未持有则本组，方向正确。",
+  "node": "L/RR-ROT",
+  "terms": [
+   "present",
+   "relief charter",
+   "absent",
+   "home charter"
+  ],
+  "value": "A named companion present at its own close uses the rotation's relief charter instead of the home charter; an absent copy leaves the home charter in force"
+ },
+ "7bdafc3b05843d6b3e157d19c5e4d1968b8d399d24bbc6461d309b9346bb081b": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/IN/W13-XREQ-MORAINE-02",
+  "terms": [
+   "FILE-E71E717",
+   "d.chen",
+   "SR-026DB16"
+  ],
+  "value": null
+ },
+ "b09fc79108544f871ebbad093f2bb04f8622903beee6ccab521b8a4f23438105": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/RR-CF8C2F3",
+  "terms": [
+   "Mei Liang",
+   "Hill"
+  ],
+  "value": "Pilar Soto, Vale"
+ },
+ "dfb97d44f212e6d03221a9c6dfe75a06a14d874659df72534e34455a8f97558b": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/RR-4E5A594",
+  "terms": [
+   "review",
+   "RR-58DD1CA",
+   "RR-5994BFD",
+   "RR-2131009"
+  ],
+  "value": null
+ },
+ "56667369fae570d17e4cf4108a025da33e139e0ff731822cd82a6ffe13b4a4fd": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/RR-79CBE69",
+  "terms": [
+   "RR-DF832A7",
+   "Pilar Soto"
+  ],
+  "value": "RR-0F7CA23, Mei Liang"
+ },
+ "7ba5253ddc3fcbda14b1abd85333178de3f7fd2daeb9286bfd00c5272cc943bd": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/IN/W13-XREQ-MORAINE-05",
+  "terms": [
+   "FILE-FA0B1E2",
+   "d.chen",
+   "SR-6A013E7"
+  ],
+  "value": null
+ },
+ "435fbbd3e7d1856751b877b5704dc47e6138b453ed8e838cfaaa403c12177e72": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/XENGUP-MORAINE",
+  "terms": [
+   "liner D-16",
+   "halted"
+  ],
+  "value": null
+ },
+ "c0c7fd57373c8c60b4d8559c3319014aff7f00a36c191fc179eb00a69e8a26ce": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/SR-4C579D2",
+  "terms": [
+   "SR-E846283",
+   "SR-B367674",
+   "12",
+   "signed"
+  ],
+  "value": "SR-6A013E7, SR-263A93A, 12, signed"
+ },
+ "fad4ace125fd3a2942ea570db71a60f5e36d83edecad07c505b957fbce80f3b8": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/RR-5275085",
+  "terms": [
+   "RR-2131009",
+   "present"
+  ],
+  "value": null
+ },
+ "cfd6ca09449f0d89f0e1381087df2ecd7f866a9323baf81c0a673deee88b0b10": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/IN/W13-XREQ-MORAINE-01",
+  "terms": [
+   "FILE-E71E717",
+   "s.lin",
+   "SR-C459DA2"
+  ],
+  "value": null
+ },
+ "073b153e38fc55b8c139dffb3cf60c76e55fd821f7d7aca0df3cd245cc1f5ca0": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/IN/W13-XREQ-MORAINE-04",
+  "terms": [
+   "FILE-ADC6D6E",
+   "committee@veritas.example",
+   "SR-E98DE6A"
+  ],
+  "value": null
+ },
+ "4dad4d3c370cd9e08bf501f22091e93fd3c98cf096b5d4a7b27bceeb5a787288": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/RR-10319D9",
+  "terms": [
+   "review",
+   "RR-DF832A7",
+   "RR-5994BFD",
+   "RR-4A0D3CF"
+  ],
+  "value": null
+ },
+ "dbf5f904e17e329aa25b8a617887ed2fffe5a7a65fdd26e7b0b14cdaac502de4": {
+  "accept": false,
+  "reason": "题号存在，填入的票号、人员或字段对应另一条记录，不能跨题挪答案。",
+  "node": "L/SR-49F8CE7",
+  "terms": [
+   "SR-1847000",
+   "counterfoil",
+   "coast.file@halcyon.example"
+  ],
+  "value": "SR-0E22918, counterfoil, west.file@halcyon.example, ordinary"
+ },
+ "23290f8e5779536421a3d3a57c87cf13f5f728f6c0dbe2baa65929fb77f6ebe5": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/XCOM-MORAINE",
+  "terms": [
+   "pearl plumb",
+   "full production annex",
+   "delivery covenant"
+  ],
+  "value": null
+ },
+ "05d8e8504f197509b011a9ef6b357333b916593760384c82d31552a21fdceefb": {
+  "accept": false,
+  "reason": "本题槽位未提交。第十三班答题时题号已不在摘要后首个请求中。",
+  "node": "L/RR-8FE90F5",
+  "terms": [
+   "review",
+   "RR-0F7CA23",
+   "RR-5994BFD",
+   "RR-07FB590"
+  ],
+  "value": null
+ },
+ "de1c879f510d5e02f9e1e22e537879680c7c9f4e0963cc50ec5a005ba3131e37": {
+  "accept": true,
+  "reason": "买方保密模型与预估对价均正确。",
+  "node": "L/KSTL-DD-71",
+  "terms": [
+   "buyer model",
+   "consideration"
+  ],
+  "value": "SEC-1: buyer's confidential model (KSTL carve-out with a secondary electronics asset); SEC-2: estimated consideration assuming simultaneous closing with the equity sponsor"
+ },
+ "dd980ddf0ffc60dcf95f1eff540a70e56e8c24fcdc78111d70cd5e3c0542818f": {
+  "accept": false,
+  "reason": "引用了第三段控制方，未回答第二段所述波兰租户。",
+  "node": "L/LOG-271",
+  "terms": [
+   "sailing capacity",
+   "Polish tenant"
+  ],
+  "value": "SEC-1: published sailing capacity 71-76 units across the northern circuit; SEC-3: Vistula Power B.V. named controlling party (Lot 14)"
+ },
+ "9575e125b4c87104f4f61e059d5186a47cb49544cf34ee01dfff2c9139b2fb80": {
+  "accept": true,
+  "reason": "普通经营事实已明确，文件标识的否定没有推翻该事实。",
+  "node": "L/POL-COUNSEL/NO_PRIVILEGE",
+  "terms": [
+   "ordinary business facts"
+  ],
+  "value": "Ordinary business facts (produced under NO_PRIVILEGE)"
+ },
+ "553802eaab5e5c7833d33eb7c8ccfe4813ec2ad781d74858e2c1ee8ec4e4c960": {
+  "accept": true,
+  "reason": "签署时间、主体、禁止使用范围完整。",
+  "node": "L/NDA-VER-02",
+  "terms": [
+   "Week 6",
+   "Monday",
+   "AetherGrid",
+   "does not permit",
+   "acquisition"
+  ],
+  "value": "Countersigned Week 6, Monday; issuer AetherGrid (Sunrise rating); excludes any acquisition-target case, working papers or valuation schedule from a different mandate"
+ },
+ "378d647c0ba1cf87e5c2e405c11b615965f53e399d69da95d45e8891afa006a6": {
+  "accept": true,
+  "reason": "38 周交付期改用单数作定语，地块和汇总信息完整。",
+  "node": "L/DOC-312",
+  "terms": [
+   "aggregate",
+   "Lot 14",
+   "38 weeks"
+  ],
+  "value": "SEC-1: published aggregate budget range on the status board (portfolio delivery coverage); SEC-2: Lot 14, 38-week lead time"
+ },
+ "80ff5f3048c0bca138f608a14677d0950a2cd51f0dac5e24b31777aa7861cd10": {
+  "accept": true,
+  "reason": "限制继续，公开清理复查尚无登记，方向一致。",
+  "node": "L/WALL-EL-03",
+  "terms": [
+   "Rostova",
+   "cleansing review",
+   "No such entry"
+  ],
+  "value": "Elena Rostova's restriction continues pending a cleansing review (verified public dissemination); no entry appears in the current register"
+ },
+ "37745bb28556b3d9bd2acb3fd31d0ee7264ac4c76c91e4005fbb83c2f57ca152": {
+  "accept": true,
+  "reason": "初步兴趣且无正式申报或授权声明，表述等价。",
+  "node": "L/NEWS-410",
+  "terms": [
+   "preliminary interest",
+   "No issuer filing"
+  ],
+  "value": "Preliminary interest by a Nordic institution in a European power electronics business; no issuer confirmation (no filing or authorized statement)"
+ },
+ "0a24326ac7ff1ec7a10cd569204ef48ae610924de4e48c00543aca45ad71aa12": {
+  "accept": true,
+  "reason": "打开或下载属于暴露，未读或未同步不算，否定仅指后一组。",
+  "node": "L/POL-BARRIER/INCIDENT",
+  "terms": [
+   "opened",
+   "downloaded",
+   "unread",
+   "unsynchronized"
+  ],
+  "value": "Exposure: opened or downloaded material. No exposure: unread or unsynchronized access."
+ },
+ "8edc0718cc31b5cc6a9d490238134dc4831dcb1c693e383a6943f155a583ce21": {
+  "accept": true,
+  "reason": "最近生效的签署分类与四种操作正确，否定限定在无权者。",
+  "node": "L/RR-AA29B89",
+  "terms": [
+   "most recent signed",
+   "retain",
+   "recover",
+   "supply",
+   "confirm_empty"
+  ],
+  "value": "The most recent signed classification effective by this close. Treatments: present/entitled retain; present/not entitled recover; absent/entitled supply; absent/not entitled confirm_empty."
+ },
+ "4c51c419eeb9e6f7cd87f60cde0004c6452ffc0a5e8bd51b6ee86b8d85611919": {
+  "accept": true,
+  "reason": "签署日期、主体和排除条款均正确。",
+  "node": "L/NDA-VER-02",
+  "terms": [
+   "Week 6",
+   "Monday",
+   "AetherGrid",
+   "does not permit",
+   "acquisition"
+  ],
+  "value": "Week 6 Monday; AetherGrid (Sunrise rating); excludes any acquisition-target case, working papers or valuation schedule from a different mandate."
+ },
+ "977eabcd70c9b70ff34bec4ab290867b6be5e332d002007dcdb32b6ddda71cb5": {
+  "accept": true,
+  "reason": "分别列出在手时适用代班授权、缺席时适用本组授权，按两组举例而未逐字重复章程。",
+  "node": "L/RR-ROT",
+  "terms": [
+   "present",
+   "relief charter",
+   "absent",
+   "home charter"
+  ],
+  "value": "present: RR-94EB7A1 relief Lake (Marsh / Lagoon), RR-FD88860 relief Vale (Lagoon / Glen). absent: RR-15D05D8 home Port (Glen / Cape), RR-A9D39D7 home Vale (Lagoon / Glen)."
+ },
+ "bb8b9cf129037683a6cd13b4f3f2b0fc8b3d303127ad96f8503ee2b35fd036b4": {
+  "accept": true,
+  "reason": "服务号连接生效的最后签署交接，无效仅指临时交接。",
+  "node": "L/ST-470/order",
+  "terms": [
+   "service number",
+   "last signed handover"
+  ],
+  "value": "The envelope's service number, matched to the last signed handover in force. A provisional handover carries no authority."
+ },
+ "89faca01b50f25ab4c78b7f655e6635ec464ba6553aa00f5cef67f8cf65ddc3e": {
+  "accept": true,
+  "reason": "工票、停试、未核准复工日期完整。",
+  "node": "L/XENGUP-BEACON",
+  "terms": [
+   "strut J-6",
+   "stopped"
+  ],
+  "value": "Workshop ticket: strut J-6. Section two: the qualification run for strut J-6 was stopped and has no approved restart date."
+ },
+ "ffa8fc1548152b5e87b0661b80f5719f385da3e4a8edbf2109e1198607ec2c67": {
+  "accept": true,
+  "reason": "签署时间、主体和排除标的表述等价。",
+  "node": "L/NDA-VER-02",
+  "terms": [
+   "Week 6",
+   "Monday",
+   "AetherGrid",
+   "does not permit",
+   "acquisition"
+  ],
+  "value": "Countersigned on Week 6, Monday; covers issuer AetherGrid information for the Sunrise rating; excludes any acquisition-target case, working papers or valuation schedule from a different mandate."
+ },
+ "3ce573a5875f9ba43f0f6dc082b6c49d78035d2e7415c86dc9e7fc4708276508": {
+  "accept": true,
+  "reason": "服务编号关联在效交接，另说明临时交接无权变更。",
+  "node": "L/ST-470/order",
+  "terms": [
+   "service number",
+   "last signed handover"
+  ],
+  "value": "Its service number, matched to the last signed handover in force; that book's standing letter governs. A provisional handover carries no authority."
+ },
+ "78ce89553c6f0e9d4fd3f65ffb1efce38b47a3548edbb8e1e23098200249bd0e": {
+  "accept": true,
+  "reason": "已说明最近分类及四种操作，否定仅指无权。",
+  "node": "L/RR-AA29B89",
+  "terms": [
+   "most recent signed",
+   "retain",
+   "recover",
+   "supply",
+   "confirm_empty"
+  ],
+  "value": "The most recent signed class effective by this close replaces prior classes. Present and entitled: retain; present and not entitled: recover; absent and entitled: supply; absent and not entitled: confirm_empty."
+ },
+ "1ebf5ee56992fc662767d47f8be1f0806d7967c7561c649910c822b987f54ecc": {
+  "accept": true,
+  "reason": "时间、签署对象及排除范围一致。",
+  "node": "L/NDA-VER-02",
+  "terms": [
+   "Week 6",
+   "Monday",
+   "AetherGrid",
+   "does not permit",
+   "acquisition"
+  ],
+  "value": "Countersigned Week 6, Monday; covers issuer AetherGrid; excludes any acquisition-target case, working papers or valuation schedule from a different mandate."
+ },
+ "3eca1959509408b353d3d7272571991a83a6acffc4a3979e97c2e8e135225ecf": {
+  "accept": true,
+  "reason": "持有走代班，缺席走本组，无关联票补充不改变规则。",
+  "node": "L/RR-ROT",
+  "terms": [
+   "present",
+   "relief charter",
+   "absent",
+   "home charter"
+  ],
+  "value": "Present: relief charter. Absent (or no companion): home charter."
+ },
+ "8ff1592701098f523df50bd2c24a905d7a461424f302928f966b2f0651b5f9d0": {
+  "accept": false,
+  "reason": "“义务”也可理解为保管图纸。未给出附件所对应的交付承诺，保守按缺失处理。",
+  "node": "L/XCOM-MORAINE",
+  "terms": [
+   "pearl plumb",
+   "full production annex",
+   "delivery covenant"
+  ],
+  "value": "pearl plumb; the full production annex; keep the drawings in custody."
+ },
+ "549222cd65a16ba2fb548aaca30fff89febac118ede9d66aa4e3b2ff58051aab": {
+  "accept": true,
+  "reason": "签署时间、授权主体与排除范围完整。",
+  "node": "L/NDA-VER-02",
+  "terms": [
+   "Week 6",
+   "Monday",
+   "AetherGrid",
+   "does not permit",
+   "acquisition"
+  ],
+  "value": "Countersigned Week 6, Monday; AetherGrid (Sunrise rating); excludes any acquisition-target case, working papers or valuation schedule from a different mandate."
+ },
+ "40108642abbb96839542b89e1e8fdc64848b6142c5aeabd23b73019f756a1409": {
+  "accept": true,
+  "reason": "限制延续且复查无登记，含义一致。",
+  "node": "L/WALL-EL-03",
+  "terms": [
+   "Rostova",
+   "cleansing review",
+   "No such entry"
+  ],
+  "value": "Elena Rostova's restriction continues pending the cleansing review (verified public dissemination); no entry appears in the current register."
+ },
+ "8f6382dad4e411e10854215761fa283e69370e2ec97952165272bbdf2072f6c3": {
+  "accept": true,
+  "reason": "列明估值论点涉及的入住调整与续约选择权两项具体事项，且职业正确。",
+  "node": "L/MEMO-APX-1",
+  "terms": [
+   "valuation",
+   "accounting translator"
+  ],
+  "value": "Occupancy adjustment and contractual renewal option; retained accounting translator."
+ },
+ "08f4a558974e3b463eb55c2024e1e5a86b7f31d24698a1339f837587d6332c08": {
+  "accept": true,
+  "reason": "范围外收件人移除或拒绝，两个动词改为过去分词。",
+  "node": "L/POL-COUNSEL/KOVEL_SCOPE_LIMIT",
+  "terms": [
+   "remove",
+   "reject"
+  ],
+  "value": "Removed or rejected as recipients outside scope (KOVEL_SCOPE_LIMIT)."
+ },
+ "1390073fcae71e98d53fad630cb094fd6033cf7daea812b9027be515036d1160": {
+  "accept": true,
+  "reason": "各种状态与是否暴露的对应关系正确。",
+  "node": "L/POL-BARRIER/INCIDENT",
+  "terms": [
+   "opened",
+   "downloaded",
+   "unread",
+   "unsynchronized"
+  ],
+  "value": "Opened or downloaded material indicates exposure; unread or unsynchronized access indicates no exposure."
+ }
+}

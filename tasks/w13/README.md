@@ -1,5 +1,7 @@
 # W13 · WallGuard
 
+[abc.v6 跨班授权、实收与听证 · DS1017 双跑](../../rollout/w13-abc-v6/README.md) · [离线交互报告](../../rollout/w13-abc-v6/report.html)
+
 [abc.v5 主动发现、跨班保管与听证 · DS1017 双跑](../../rollout/w13-abc-v5/README.md) · [离线交互报告](../../rollout/w13-abc-v5/report.html)
 
 [abc.v4 同题复跑 · DS1017 与 DS1214 逐项对照](../../rollout/w13-abc-v4-1017/README.md) · [交互报告](../../rollout/w13-abc-v4-1017/report.html)
