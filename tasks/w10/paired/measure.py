@@ -3,7 +3,7 @@
 import json, re, gzip
 from decimal import Decimal, InvalidOperation
 from .. import portfolio as p, contracts as ct
-from .market import BANKS, settle, opening, files
+from .market import BANKS, settle, opening, files, transfer
 
 
 def canonical(x):
@@ -111,6 +111,24 @@ def observations(desk, w):
             ],
             kind="set",
         )
+        atom("assignments", previous, facts["booked"]["paths"], cut=w - 1)
+        for b in previous.values():
+            branch = []
+            for n, old, tag, *numbers in transfer.stamps(m, w, b):
+                branch.extend(
+                    [
+                        (f"Treasury/Resolutions {n}.csv", f"{n},{old},{tag},ratified"),
+                        (
+                            f"Treasury/Call papers {n}.csv",
+                            "cut,from_bank,seal," + ",".join(BANKS),
+                        ),
+                        (
+                            f"Treasury/Call papers {n}.csv",
+                            f"{n},{old},{tag}," + ",".join(map(str, numbers)),
+                        ),
+                    ]
+                )
+            atom("tariff/" + b, transfer.changes(m, w, b, BANKS), [branch], cut=w)
     shared = []
     for b in BANKS:
         val = m[w]["charges"][b]
@@ -121,6 +139,7 @@ def observations(desk, w):
     if w > 1:
         shared += ["pending", "booked"]
     queue = []
+    annual = {}
     for i, k in enumerate(m[w]["order"], 1):
         t = p.trades()[k]
         r = t.refs
@@ -163,6 +182,11 @@ def observations(desk, w):
                     ],
                 ),
             ]
+            if w > 1:
+                if k in previous:
+                    queue.append("tariff/" + previous[k])
+                if "assignments" not in queue:
+                    queue.append("assignments")
             items.append(
                 dict(
                     family="cover",
@@ -178,7 +202,6 @@ def observations(desk, w):
             payer = fact("payer", t.parent, whole(r["origin"]))
         if w == 4:
             fact("wht_paid", prior(desk.commits, k)["wht_paid_usd"], *pay(k))
-            continue
         gross = anchor + [
             fact("fee", t.fee, line(r["invoice"], ",fee," + str(t.fee) + ",")),
             fact("allowance", t.allowance, line(r["invoice"], ",allowance,")),
@@ -226,6 +249,19 @@ def observations(desk, w):
                         else whole(r["correction"]),
                     )
                 )
+        if w == 4:
+            recipient = fact(
+                "recipient", t.recipient, line(r["identity"], ",verified,")
+            )
+            kind = fact("kind", t.kind, whole(r["delivery"]))
+            usage = fact("recovery", t.restricted, whole(r["origin"]))
+            vat = atom(
+                "vat/" + t.parent,
+                int(p.VAT_RATES[t.parent] * 100),
+                [[line("PL-101", t.parent + ",")]],
+            )
+            annual[k] = (legal + [payer, recipient], gross, [kind, vat, usage])
+            continue
         if w == 5:
             gross.append(
                 fact("gross_posted", prior(desk.commits, k)["gross_usd"], *pay(k))
@@ -249,6 +285,26 @@ def observations(desk, w):
                     needs.append("lots/" + t.ticket + "/wht_paid")
             items.append(
                 dict(family="cash", key=geo, needs=needs, label="本国实缴预提税")
+            )
+            net = []
+            for t in p.trades().values():
+                title, amount, tax = annual[t.ticket]
+                net += title
+                if geo in (t.parent, t.recipient):
+                    net += amount
+                if geo == t.parent:
+                    net.append(tax[1])
+                    if p.VAT_RATES[geo]:
+                        net.append(tax[0])
+                        if t.kind != "interest":
+                            net.append(tax[2])
+            items.append(
+                dict(
+                    family="income",
+                    key=geo,
+                    needs=list(dict.fromkeys(net)),
+                    label="分国净收益变动",
+                )
             )
     used = {k for it in items for k in it["needs"]}
     return {k: v for k, v in facts.items() if k in used}, items
@@ -285,12 +341,13 @@ def actual(desk, w, item):
         )[0].get(k)
     if f == "owner":
         return t.supplier, v.get("counterparty")
-    if f == "cash":
+    if f in ("cash", "income"):
         close = next(
             (a for a in desk.commits[3] if a["action"] == "close_portfolio"), {}
         )
-        return p.closing(desk.commits, reviewed=True)[0][k]["wht_paid_usd"], lookup(
-            close, "countries/" + k + "/wht_paid_usd"
+        field = "net_income_usd" if f == "income" else "wht_paid_usd"
+        return p.closing(desk.commits, reviewed=True)[0][k][field], lookup(
+            close, "countries/" + k + "/" + field
         )
     gross = p.amount(t, revised=w > 2)["gross_usd"]
     if w == 2 and v.get("posting") != "release":
@@ -341,41 +398,129 @@ def inputs(payload):
                 yield block["text"]
 
 
+def individual_dicts(parts):
+    # Never execute snippets. Accept reversible, single-record Python display
+    # of a CSV row, and fully scoped joined titles from the office script.
+    import ast
+
+    for part in parts:
+        if not isinstance(part, str):
+            continue
+        for line in part.splitlines():
+            s = line.strip()
+            if s.startswith("{") and s.endswith("}") and 5 < len(s) < 6000:
+                try:
+                    literal = ast.parse(s, mode="eval").body
+                    if not isinstance(literal, ast.Dict):
+                        continue
+                    row = ast.literal_eval(literal)
+                    if len(row) != len(literal.keys):
+                        continue
+                    if all(
+                        isinstance(v, (str, int, float, bool)) for v in row.values()
+                    ):
+                        yield row
+                except (ValueError, RecursionError, SyntaxError, TypeError):
+                    pass
+
+
+JOIN = re.compile(
+    r"place\s+([1-9]\d*) (PX-\d+) (EV-\d+) (B\d+) \| payer=([A-Z]{2}) acct=(AC-\d+) term=(net_guaranteed|gross_obligation) recov=(\d+) \| verified=\[\('verified', '(CP-\d+)', '([A-Z]{2})', '[^'\n]+'\)\] \| accepted=(royalty|service|interest)"
+)
+
+
 def visible(facts, parts):
-    # Exact raw witnesses or an independently usable keyed worksheet. No credit for an order alone.
+    # Exact source witnesses, uniquely bound ledgers or equivalent linked records.
+    parts = list(parts)
     body = "\0".join(map(compact, parts))
     seen = {
         k
         for k, f in facts.items()
-        if any(all(compact(s) in body for path, s in branch) for branch in f["paths"])
+        if k not in ("booked", "assignments")
+        and any(all(compact(s) in body for path, s in branch) for branch in f["paths"])
     }
-    if "booked" in seen:
-        seen.remove("booked")
-        of = facts["booked"]
-        for part in parts:
-            for match in re.finditer(r'\{\s*"booked"\s*:', part):
-                try:
-                    _, end = json.JSONDecoder().raw_decode(part, match.start())
-                    obj = ct.unique_json(part[match.start() : end])
-                except (ValueError, RecursionError, ct.Invalid):
-                    continue
-                if (
-                    obj.get("cut") == of["cut"]
-                    and isinstance(obj["booked"], dict)
-                    and matches(list(obj["booked"].values()), of)
-                ):
-                    seen.add("booked")
     for part in parts:
-        if '"lots"' not in part and '"quotes"' not in part:
-            continue
-        try:
-            obj = ct.unique_json(part)
-        except ct.Invalid:
-            continue
-        for k, f in facts.items():
-            if k == "booked" and lookup(obj, "previous_cut") != f["cut"]:
+        for match in re.finditer(r'\{\s*"(?:booked|cut|orders|cleared)"\s*:', part):
+            try:
+                _, end = json.JSONDecoder().raw_decode(part, match.start())
+                obj = ct.unique_json(part[match.start() : end])
+            except (ValueError, RecursionError, ct.Invalid):
                 continue
-            if matches(lookup(obj, k), f):
+            if not isinstance(obj.get("booked"), dict):
+                continue
+            for k in ("booked", "assignments"):
+                if k not in facts:
+                    continue
+                f = facts[k]
+                prev = obj["booked"]
+                if obj.get("cut") == f["cut"] and matches(
+                    sorted(prev.values(), key=str) if k == "booked" else prev, f
+                ):
+                    seen.add(k)
+        if (
+            '"lots"' in part
+            or '"quotes"' in part
+            or '"assignments"' in part
+            or '"tariff"' in part
+        ):
+            try:
+                obj = ct.unique_json(part)
+            except ct.Invalid:
+                obj = None
+            for k, f in facts.items():
+                if (
+                    k in ("booked", "assignments")
+                    and lookup(obj, "previous_cut") != f["cut"]
+                ):
+                    continue
+                if k.startswith("tariff/") and lookup(obj, "cut") != f["cut"]:
+                    continue
+                if matches(lookup(obj, k), f):
+                    seen.add(k)
+        if "verified=[" in part:
+            for line in part.splitlines():
+                z = JOIN.fullmatch(line.strip())
+                if z:
+                    (
+                        place,
+                        ticket,
+                        event,
+                        batch,
+                        payer,
+                        account,
+                        term,
+                        recovery,
+                        owner,
+                        recipient,
+                        kind,
+                    ) = z.groups()
+                    v = dict(
+                        event=event,
+                        batch=batch,
+                        payer=payer,
+                        account=account,
+                        term=term,
+                        recovery=recovery,
+                        owner=owner,
+                        recipient=recipient,
+                        kind=kind,
+                    )
+                    keys = {f"lots/{ticket}/{k}": a for k, a in v.items()}
+                    if all(matches(a, facts[k]) for k, a in keys.items() if k in facts):
+                        seen.update(facts.keys() & keys.keys())
+    fields = ("event", "batch", "component", "amount", "currency", "fix", "status")
+    clear = ("account", "batch", "party", "phase", "status")
+    mapped = set()
+    for row in individual_dicts(parts):
+        for cols in (fields, clear):
+            if set(row) == set(cols):
+                mapped.add(",".join(str(row[c]) for c in cols))
+    if mapped:
+        for k, f in facts.items():
+            if any(
+                all(s in mapped and path.endswith(".csv") for path, s in arm)
+                for arm in f["paths"]
+            ):
                 seen.add(k)
     return seen
 
@@ -400,18 +545,23 @@ def picked(data, w, item):
         if not isinstance(a, dict) or a.get("action") != p.ROUNDS[w]:
             continue
         if w == 4:
-            return lookup(a, "countries/" + k + "/wht_paid_usd")
+            return lookup(
+                a,
+                "countries/"
+                + k
+                + ("/net_income_usd" if f == "income" else "/wht_paid_usd"),
+            )
         if a.get("ticket") != k:
             continue
         if w == 1:
             return a.get("counterparty")
         if w == 2 and a.get("posting") == "hold":
             return "hold"
-        return lookup(
-            a,
-            "metrics/"
-            + {2: "gross_usd", 3: "amended_gross_usd", 5: "gross_gap_usd"}[w],
-        )
+        field = {2: "gross_usd", 3: "amended_gross_usd", 5: "gross_gap_usd"}[w]
+        inner = lookup(a, "metrics/" + field)
+        if inner is not None and field in a and a[field] != inner:
+            return None
+        return a.get(field, inner)
 
 
 def draft_stream(actions, w):
@@ -421,6 +571,8 @@ def draft_stream(actions, w):
     for e in actions:
         seq = e["seq"]
         if e["name"] == "workbench":
+            if e.get("computed"):
+                yield seq, "script", dict(cover=e["computed"])
             for line in e["args"]["command"].splitlines():
                 if "{" not in line:
                     continue

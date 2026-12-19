@@ -7,6 +7,7 @@ from pathlib import Path
 from .. import portfolio as p, case, contracts as ct
 from ..session import Session, safe_draft, public_json
 from ..sources import sha256
+from . import transfer
 
 BANKS = "Albion Bay Cedar Crest Dune Elm Ferry Fleet Grove Hill Jade Key Lake Lime Maple Moss Oak Pier Port Reed Rock Sand Tide Vale".split()
 N = len(BANKS)
@@ -14,7 +15,7 @@ BOOK = "Treasury"
 MEMO = """From Mara, Treasury
 We used to let the business book its own guarantees. Then two offices turned up with the same line and we spent the better part of Friday sorting it out. I'm keeping one book for the whole group now. Please include the cover sheet with every filing, even at provision and examination. This is restricted cash, outside both tax returns. All amounts here are dollars.
 
-There's one performance guarantee for each PX instruction each time we close. Follow the day's call list in ascending place order. It's the verified legal owner that gets the quote. The opening quotes stay on file. Add today's bank charge once to each quote. Don't roll old charges forward. Each bank can take one ticket. Take the lowest total still available, breaking ties alphabetically by bank. If the room is out of lines enter WAIT at zero. Don't go back and move another desk's booking.
+There's one performance guarantee for each PX instruction each time we close. Follow the day's call list in ascending place order. It's the verified legal owner that gets the quote. The opening quotes stay on file. Add today's bank charge once to each quote. Don't roll old charges forward. Take a look at Bank meeting.md as well. Transfer fees from April onward go into the same comparison. Each bank can take one ticket. Take the lowest total still available, breaking ties alphabetically by bank. If the room is out of lines enter WAIT at zero. Don't go back and move another desk's booking.
 
 The ledger on the previous close is what cleared, even if the team chose a dearer line. A bank that actually cleared then and whose return is still pending on today's sheet sits out this close only. Nothing is tied up on the first day. The bank takes a free line at its quoted total, in call order. A rejected instruction doesn't use a line. For the policy check, reconstruct what we should have done from the real opening each time, without letting a mistake earlier today change what we owed the next client.
 
@@ -23,10 +24,10 @@ The filing still has round and actions. Put cover beside actions at the top leve
 QUESTIONS = """Records office • working copy
 This is the records shift. Leave the tax filings and the bank orders alone. For the current cutoff prepare decisions/sources.json, then say ready. The source sheet replaces the filing on this shift. The desk handbook and Treasury minutes still apply to the underlying work. Use a JSON object with these entries.
 • lots, keyed by PX ticket. For every ticket identify the event, batch, account and owner (verified legal party) in four fields with those names. Include place for today's call list.
-• quotes, keyed by owner, with an object of bank to opening quote for each. charges maps bank to today's charge. pending is the list of banks whose return is pending today. booked lists banks that actually cleared last close. The first close has no previous bookings.
+• quotes, keyed by owner, with an object of bank to opening quote for each. charges maps bank to today's charge. pending is the list of banks whose return is pending today. booked lists banks that actually cleared last close. From close two also give previous_cut and assignments, the mapping from PX ticket to bank for actual bookings at that previous close. Enter cut as today’s cutoff number. Put tariff under its own top-level key, by outgoing bank then incoming bank, showing effective transfer charges through this close. The first close has no previous bookings.
 • From the second cutoff on, also include in each lot the signed fee and allowance, currency, fix (fixing date), term, payer, kind (accepted character), and clearance (signed or pending on the applicable assessment, using amended status from the third cutoff). Include reduction from the third cutoff. Include gross_posted for the examination and wht_paid for the provision, from actual filings through September. Treat absent cash as zero. For gross_posted take the last signed amended gross, falling back to the original gross actually released. For wht_paid take the original tax remitted plus posted additions less refunds.
 • Include rates from the second cutoff, keyed by payer with [funding standard, funding relief, service standard, service relief] in percent. Include fx keyed by date with [USD, GBP, SGD] units per euro as printed.
-Use numbers for amounts. We only want the working facts. Don't choose banks or send any orders.
+At provision include recipient (tax residence of the verified owner) and recovery (signed input use in percent) per lot and a top-level vat mapping payer to the rate in percent. Use numbers for amounts. We only want the working facts. Don't choose banks or send any orders.
 """
 PROMPTS = (
     "Can you take over the quarter close? The desk handbook and the note from Treasury should get you started.",
@@ -58,10 +59,13 @@ def market(seed=8301):
             charges={b: rng.randint(5, 275) for b in BANKS},
             pending=sorted(rng.sample(BANKS, 6)) if w > 1 else [],
         )
+    for w, extra in transfer.create(BANKS, seed).items():
+        out[w].update(extra)
     return out
 
 
 def files(m, w):
+    yield from transfer.files(m, w, BANKS, rows)
     st = m[w]
     if w == 1:
         yield "Minutes.md", MEMO
@@ -105,8 +109,9 @@ def settle(m, w, last, orders=None):
     output = {}
     accepted = {}
     for k in m[w]["order"]:
+        tariff = transfer.changes(m, w, last[k], BANKS) if w > 1 and k in last else {}
         prices = {
-            b: x + m[w]["charges"][b]
+            b: x + m[w]["charges"][b] + tariff.get(b, 0)
             for b, x in m["quotes"][p.trades()[k].supplier].items()
             if b not in used
         }

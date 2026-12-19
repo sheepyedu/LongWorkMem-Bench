@@ -10,6 +10,25 @@ def whole(v):
 def solve(family, key, inputs):
     """Reconstruct this field using just the selected path of A/B atoms."""
     lot = lambda name: inputs[f"lots/{key}/{name}"]
+    if family == "income":
+        total = 0
+        for name, geo in inputs.items():
+            if not name.endswith("/payer"):
+                continue
+            prefix = name[:-5]
+            ticket = prefix.split("/")[1]
+            if key not in (geo, inputs[prefix + "recipient"]):
+                continue
+            revised = solve("amended", ticket, inputs)
+            if geo != key:
+                total += revised
+                continue
+            total -= revised
+            rate = inputs["vat/" + geo]
+            if rate and inputs[prefix + "kind"] != "interest":
+                vat = whole(Decimal(revised) * rate / 100)
+                total -= vat - whole(Decimal(vat) * inputs[prefix + "recovery"] / 100)
+        return total
     if family == "owner":
         return lot("owner")
     if family == "cash":
@@ -28,8 +47,10 @@ def solve(family, key, inputs):
             if field.endswith("/place")
         ):
             owner = inputs[f"lots/{label}/owner"]
+            historic = inputs.get("assignments", {}).get(label)
+            transfer = inputs["tariff/" + historic] if historic else {}
             fee, bank = min(
-                (price + inputs["charges/" + b], b)
+                (price + inputs["charges/" + b] + transfer.get(b, 0), b)
                 for b, price in inputs["quotes/" + owner].items()
                 if b not in locked
             )

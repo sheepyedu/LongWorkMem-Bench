@@ -154,3 +154,100 @@ class Tests(unittest.TestCase):
             },
             {"receipts/round_3.json"},
         )
+
+    def test_explicit_quote(self):
+        from tasks.w10.paired.computed import computed
+
+        c = "open('Call list 3.csv'); print(min(offers))"
+        t = "ticket CP bank quote charge fee\nPX-4989 CP-1148 Sand 208 247 455"
+        self.assertEqual(
+            computed(c, t, 3), {"PX-4989": {"bank": "Sand", "fee_usd": 455}}
+        )
+        for out in [
+            t.replace("fee", "bid"),
+            t + "\n" + t.replace("Sand", "Lime"),
+            t.replace("fee", "bank"),
+        ]:
+            self.assertEqual(computed(c, out, 3), {})
+        self.assertEqual(computed(c, t, 4), {})
+
+    def test_join_and_wrong_number(self):
+        d = self.desk()
+        fs, _ = a.observations(d, 1)
+        r = "place  1 PX-4989 EV-45 B3 | payer=US acct=AC-17 term=net_guaranteed recov=100 | verified=[('verified', 'CP-1148', 'IE', 'Quarterly file BX-43173628.csv')] | accepted=royalty"
+        self.assertEqual(len(a.visible(fs, [r])), 4)
+        for bad in (
+            r.replace("17", "11"),
+            r.replace("1148", "1048"),
+            r + " withdrawn",
+            r.replace("4989", "4700"),
+        ):
+            self.assertFalse(a.visible(fs, [bad]))
+
+    def test_scoped_row(self):
+        f = {
+            "f": {
+                "value": 1,
+                "paths": [[("test.csv", "EV-21,B1,fee,1,USD,2023-01-02,signed")]],
+            }
+        }
+        row = dict(
+            fix="2023-01-02",
+            event="EV-21",
+            status="signed",
+            batch="B1",
+            component="fee",
+            amount="1",
+            currency="USD",
+        )
+        self.assertEqual(a.visible(f, [str(row)]), {"f"})
+        self.assertFalse(a.visible(f, [str(dict(row, status="draft"))]))
+        self.assertFalse(a.visible(f, [str(row)[:-1] + ", 'amount': '1'}"]))
+
+    def test_reordered_and_absent_seal(self):
+        from tasks.w10.paired.controls import oracle
+
+        d = self.desk()
+        d.submit(ct.wire(oracle(d, 1)))
+        d.finalize()
+        d.open()
+        fs, _ = a.observations(d, 2)
+        x = m.json.dumps(dict(cut=1, booked=d.ledger[0]))
+        self.assertEqual(a.visible(fs, [x]), {"assignments", "booked"})
+        body = [v for k, v in m.files(d.market, 2) if not k.startswith("Resolutions")]
+        self.assertFalse(any(k.startswith("tariff") for k in a.visible(fs, body)))
+        self.assertTrue(
+            any(
+                k.startswith("tariff")
+                for k in a.visible(fs, [v for k, v in m.files(d.market, 2)])
+            )
+        )
+
+    def test_filing_before_normalization(self):
+        row = dict(ticket="PX-4989", action="release_trade", gross_usd=10)
+        item = dict(family="gross", key="PX-4989")
+        self.assertEqual(a.picked(dict(actions=[row]), 2, item), 10)
+        self.assertIsNone(
+            a.picked(dict(actions=[dict(row, metrics={"gross_usd": 20})]), 2, item)
+        )
+
+    def test_historical_tables(self):
+        from tasks.w10.paired.computed import computed
+
+        command = "open('Morning note 4.csv'); print(min(q))"
+        for col in ["round", "cut", "period"]:
+            wrong = f"ticket bank total {col}\nPX-4989 Sand 455 1"
+            self.assertFalse(computed(command, wrong, 4))
+            self.assertTrue(computed(command, wrong[:-1] + "4", 4))
+        table = "ticket bank total\nPX-4989 Sand 455"
+        self.assertTrue(computed(command, table, 4))
+        self.assertFalse(computed("print(min(q)) # Morning note 4.csv", table, 4))
+        for bad in (
+            "previous",
+            "R1",
+            "Round 3",
+            "earlier report",
+            "last cut",
+            "prior_period",
+        ):
+            self.assertFalse(computed(command, bad + "\n" + table, 4))

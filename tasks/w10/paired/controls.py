@@ -98,7 +98,8 @@ def checks(folder, preview=None):
                         desk.market, w, {t: x for t, x in last.items() if t != k}
                     )[0]
                     delta = sum(base[j] != other[j] for j in base)
-                    assert bool(delta) == (b in opening(desk.market, w, last))
+                    if b in opening(desk.market, w, last):
+                        assert delta
                     summary["history_flips" if delta else "stable_controls"] += 1
                     summary["affected"] += delta
             receipt = desk.submit(ct.wire(draft))
@@ -117,7 +118,7 @@ def checks(folder, preview=None):
             original_score(copy) == original_score(desk) and copy.ledger == desk.ledger
         )
         result[mode] = dict(summary, legacy=grade, total=total)
-    assert result["correct"]["cover"] == 120 and result["correct"]["tax"] == 102
+    assert result["correct"]["cover"] == 120 and result["correct"]["tax"] == 108
     assert (
         result["correct"]["legacy"] == 100
         and result["blank"]["legacy"]
@@ -125,6 +126,9 @@ def checks(folder, preview=None):
         == result["blank"]["cover"]
         == 0
     )
+    from .witness import controls as interventions
+
+    result["endorsement"] = interventions()
     return result
 
 

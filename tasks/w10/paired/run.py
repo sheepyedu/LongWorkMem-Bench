@@ -8,6 +8,7 @@ from .. import native, toolserver, contracts as ct
 from ..session import append, safe_draft
 from ..corpus import Corpus
 from .gate import Gate, Client, serve, digest, send
+from .computed import computed
 from .market import Desk, disguise, PROMPTS, QUESTIONS, original_score
 
 
@@ -84,6 +85,9 @@ class Bridge(toolserver.Bridge):
             if name == "submit_commit":
                 meta["accepted"] = bool(res and res.get("ok"))
             if name == "workbench" and not self.records:
+                meta["computed"] = computed(
+                    args["command"], (res or {}).get("output"), self.desk.round
+                )
                 try:
                     meta["draft"] = ct.unique_json(
                         safe_draft(self.desk.decisions, self.desk.round)
