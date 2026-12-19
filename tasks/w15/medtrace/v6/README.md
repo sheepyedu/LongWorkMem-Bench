@@ -15,3 +15,17 @@ W06 至 W10 每班十二个账户，各与十二个设施有独立合约。签�
 ## 验收
 
 在 tasks/w15 下运行 python -m medtrace.v6.check 与 python -m unittest discover -s tests。校验 v5 原始文件及工单字段保留、事实对齐、证据删减、对照翻转、双向独立核账、历史传递、弱策略。实跑命令为 python -m medtrace.v6.run 私有目录。每跑从空白开始。python -m medtrace.v6.audit 私有目录 发布目录 读取实发请求和凭据脱敏前的本地封存记录。公开版仅输出已审计数据。可用 python -m medtrace.v6.replay 发布目录 核对两轮。工具轨迹只在受控环境核验。空分母为不适用。
+
+## 发布物重放
+
+从 tasks/w15 目录复现。第一项从两份公开轨迹重建每班证据树、工单与生效结果。第二项重建对应第十班历史，校验末班追溯附测。第三项只检验第二跑摘要能否替代稳定的风险分类。最后一步使用同级 v5 数据生成对照、汇总及离线页面。
+
+```sh
+P=../../rollout/w15-v6
+python -B -m medtrace.v6.replay "$P"
+python -B -m medtrace.v6.appendix "$P"
+python -B -m medtrace.v6.carry "$P"
+python -B -m medtrace.v6.report "$P"
+```
+
+核查客户端原始记录需访问私有归档，并使用原客户端和模型标识。先按主线和独立干预目录还原各跑，再按 audit、sensitivity、receipts 模块顺序处理。主分以实跑前冻结的规则为准。公开数据能复算判定与分母，不能独立证明某段文字真的经过网关，网关回执须在授权环境核验。另见 [运行记录](../../../../rollout/w15-v6/README.md)。

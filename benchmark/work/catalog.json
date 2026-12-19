@@ -290,6 +290,8 @@
       "tasks/w15/medtrace/v4/README.md",
       "tasks/w15/medtrace/v5/README.md",
       "rollout/w15-v5/README.md",
+      "tasks/w15/medtrace/v6/README.md",
+      "rollout/w15-v6/README.md",
       "tasks/w15/trajectories/README.md"
     ],
     "related": [
