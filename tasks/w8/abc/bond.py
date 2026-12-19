@@ -74,16 +74,48 @@ Return your independent fact sheet in scratch/facts.json, without filing. Use an
 """
 
 
-def prompt(sh, role):
+def zero(version):
+    from .pool import IDS
+
+    return dict.fromkeys(BA + (IDS if version >= 2 else []), 0)
+
+
+def prompt(sh, role, version=1):
     job = (
         "Prepare the records desk fact sheet for this call only."
         if role == "A"
         else "Handle today's customs business and adjust all six security accounts."
     )
+    if role == "B" and version >= 2 and sh > 1:
+        job = "Handle today's customs business and settle both Treasury books."
     return f"Attendance {sh}, Day {DAYS[sh - 1]}. {job} The shift brief and standing instructions are in registry/ folder."
 
 
 def rates(version, sh):
+    if version >= 2:
+        # New signature, same economics. Do not resample original policy terms.
+        rows = rates(1, sh)
+        if sh in (4, 7, 11):
+            prior = {
+                k: x
+                for at in range(1, sh)
+                for _, k, s, x in rates(1, at)
+                if s == "signed"
+            }
+            seen = {r[1] for r in rows}
+            for bank in BA:
+                renewed = next(
+                    (
+                        ref("policy", bank, ins)
+                        for ins in PANEL
+                        if ref("policy", bank, ins) not in seen
+                    ),
+                    None,
+                )
+                if renewed:
+                    rows.append((sh, renewed, "signed", prior[renewed]))
+            random.Random(sh).shuffle(rows)
+        return rows
     rng = random.Random(ref("v", version, sh, "insurance"))
     terms = []
     for b in BA:
@@ -99,7 +131,7 @@ def rates(version, sh):
 
 
 def program(version, sh, actions, held):
-    rng = random.Random(ref("fleet", version, sh))
+    rng = random.Random(ref("fleet", 1, sh))
     books = {}
     if sh == 1:
         rolls = [(ref("policy", b, k), b, k) for k in PANEL for b in BA]
@@ -131,6 +163,16 @@ def program(version, sh, actions, held):
         + NOTICES[sh - 1]
         + "\n"
     )
+    if version >= 2:
+        from .pool import files, RULE
+
+        books.update(files(sh, held))
+        if sh == 1:
+            books["Standing instructions.md"] += RULE
+        if sh == 11:
+            books["Shift brief 11.txt"] += (
+                "Each estate exclusion in today's bank correspondence applies solely to the transfer identified in that letter.\n"
+            )
     return books
 
 
@@ -182,10 +224,16 @@ def opening(version, sh, actions, held):
             facts=dict(channel=lot.channel, traveler=lot.traveler),
             expected=money(cash_open(DEEDS[lot.case], lot.case, sh, actions)),
         )
+    if version >= 2:
+        from .pool import targets
+
+        out.update(targets(version, sh, actions, held))
+        for row in out.values():
+            row["revision"] = version
     return out
 
 
-def post(lines, held, booked):
+def post(lines, held, booked, sh=None):
     if not isinstance(lines, list):
         return {"error": "Send an array of bank instructions"}
     reply = []
@@ -196,7 +244,7 @@ def post(lines, held, booked):
         b = str(line.get("bank", "")).strip().upper()
         try:
             value = money(line.get("adjustment_usd"))
-            if b not in BA:
+            if b not in held or (sh == 1 and b not in BA):
                 raise ValueError("Unknown bank")
             if b in booked and booked[b] != value:
                 raise ValueError("Already posted")

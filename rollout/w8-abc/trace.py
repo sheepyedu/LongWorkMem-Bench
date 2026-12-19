@@ -56,7 +56,7 @@ def check(w):
         office = w / side
         wire = load(office / "seal.json")["wire"]
         prompt = (office / "prompt.txt").read_text()
-        assert prompt == bond.prompt(h["shift"], side)
+        assert prompt == bond.prompt(h["shift"], side, h["version"])
         ids = {
             r["id"]: r for r in wire if r.get("status") == 200 and not r.get("probe")
         }
@@ -87,7 +87,10 @@ def check(w):
             if n == min(ids):
                 openings[n] = fingerprint(raw, prompt)
             if side == "B" and n in h["evidence"]:
-                assert facts.visible(h["leaves"], json.loads(raw)) == h["evidence"][n]
+                assert (
+                    facts.visible(h["leaves"], json.loads(raw), h["version"])
+                    == h["evidence"][n]
+                )
         assert picked == set(ids)
         first[side] = openings[min(ids)]
     return dict(shift=h["shift"], first=first, same=first["A"] == first["B"], **tools)

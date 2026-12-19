@@ -76,9 +76,10 @@ def main(deck):
         patch.dict(os.environ, DEEPSEEK_API_KEY="offline-local-provider"),
     ):
         root = Path(td)
-        held = dict.fromkeys(bond.BA, 0)
+        version = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+        held = bond.zero(version)
         for sh in [1, 2]:
-            data = runner.perform(root, deck, 1, sh, held, runner.IMAGE)
+            data = runner.perform(root, deck, version, sh, held, runner.IMAGE)
             assert data["held"][bond.BA[0]] == sh * 100
             assert data["wire"][0]["messages"] == data["A_wire"][0]["messages"]
             if sh == 2:

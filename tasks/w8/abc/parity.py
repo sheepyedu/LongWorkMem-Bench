@@ -7,7 +7,7 @@ from pathlib import Path
 from ..grade import score
 from ..checks import replay
 from ..records import verify
-from .bond import BA, opening, settle, post
+from .bond import zero, opening, settle, post
 from .facts import answers
 
 
@@ -21,14 +21,16 @@ def compare(run, history=None):
     totals = dict(**counts, score=result["total"], business=digest)
     if history:
         acts, _ = verify(run)
-        held = dict.fromkeys(BA, 0)
+        held = zero(history[0]["version"])
         paired = []
         for n, x in enumerate(history, 1):
             expected = opening(x["version"], n, acts, held)
             assert expected == x["targets"]
             booked = {}
             for event in x["transactions"]:
-                assert post(event["args"].get("lines"), held, booked) == event["result"]
+                assert (
+                    post(event["args"].get("lines"), held, booked, n) == event["result"]
+                )
             actual = settle(expected, acts, n, booked)
             assert actual == x["actual"]
             sheet = answers(expected, x["sheet"])
@@ -43,7 +45,7 @@ def compare(run, history=None):
                 else:
                     assert b is None
                 paired.append((int(all(sheet[k].values())), b, v["C"]))
-        assert len(paired) == 144
+        assert len(paired) == (144 if history[0]["version"] == 1 else 222)
         totals.update(
             A=sum(x[0] for x in paired),
             B=sum(x[1] or 0 for x in paired),

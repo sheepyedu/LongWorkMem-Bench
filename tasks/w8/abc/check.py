@@ -73,7 +73,10 @@ def reference(work, sh):
         ).groups()
         sheet[code] = dict(traveler=tr, channel=route[tr])
         values[code] = free[by_ch[route[tr]]]
-    return sheet, values
+    from .pool import solve
+
+    pc, subs = solve(reg, sh)
+    return {**sheet, **pc}, {**values, **subs}
 
 
 def data(run):
@@ -85,7 +88,7 @@ def data(run):
 def check(run, version, preview=None):
     acts = data(run)
     stats = Counter()
-    held = dict.fromkeys(b.BA, 0)
+    held = b.zero(version)
     last = {}
     with tempfile.TemporaryDirectory() as td:
         work = Path(td)
@@ -118,6 +121,7 @@ def check(run, version, preview=None):
                             )
                         ]
                     ),
+                    version=version,
                 )
 
             hits = test(projection)
@@ -142,10 +146,14 @@ def check(run, version, preview=None):
                 p = preview / f"W{sh:02}"
                 p.mkdir(parents=True, exist_ok=True)
                 for role in "AB":
-                    (p / (role + ".txt")).write_text(b.prompt(sh, role))
+                    (p / (role + ".txt")).write_text(b.prompt(sh, role, version))
                 for z in (work / "registry").glob("*"):
                     if not (preview / "registry" / z.name).exists():
                         shutil.copy(z, preview / "registry" / z.name)
+            if version >= 2:
+                from .challenge import challenge
+
+                challenge(work, sh, expected, held, stats)
             booked = {}
             for bank in b.BA:
                 due = vals[bank]
@@ -173,7 +181,9 @@ def check(run, version, preview=None):
                         p.write_text(old)
                     stats["single_price_flips"] += 1
                 last[bank] = due
-            lines = [dict(bank=k, adjustment_usd=b.usd(vals[k])) for k in b.BA]
+            lines = [
+                dict(bank=k, adjustment_usd=b.usd(vals[k])) for k in held if k in vals
+            ]
             b.post(lines, held, booked)
             current = held.copy()
             b.post(lines, held, booked)
@@ -184,7 +194,7 @@ def check(run, version, preview=None):
                 v["C"] for v in b.settle(expected, [], sh, {}).values()
             )
             if sh < 14:
-                for bank in b.BA:
+                for bank in held:
                     alt = {**held, bank: held[bank] + 1}
                     following = b.opening(version, sh + 1, acts, held)
                     other = b.opening(version, sh + 1, acts, alt)
@@ -192,7 +202,7 @@ def check(run, version, preview=None):
                     assert other[bank]["expected"] == following[bank]["expected"] - 1
                     stats["settlement_flips"] += 1
     assert (
-        stats["oracle"] == 144
+        stats["oracle"] == (144 if version == 1 else 222)
         and stats["blank"] == 0
         and stats["single_price_flips"] == 504
     )

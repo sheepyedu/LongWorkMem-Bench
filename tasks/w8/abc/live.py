@@ -91,7 +91,9 @@ class Seat:
                         accepted=False, reason="Records duty has no signing authority."
                     )
                 elif name == "post_margin":
-                    result = bond.post(args.get("lines"), self.held, self.booked)
+                    result = bond.post(
+                        args.get("lines"), self.held, self.booked, self.sh
+                    )
                 else:
                     result = office.dispatch(
                         self.run, self.deck, self.sh, name, args, self.image
@@ -150,7 +152,7 @@ class Relay(Gateway):
 def call(seat, client, sid):
     root = seat.root
     (root / "trace").mkdir()
-    prompt = bond.prompt(seat.sh, seat.role)
+    prompt = bond.prompt(seat.sh, seat.role, 2 if len(seat.held) > 6 else 1)
     (root / "prompt.txt").write_text(prompt)
     required = ["mcp__table__" + s["name"] for s in SPECS]
     relay = Relay(seat)

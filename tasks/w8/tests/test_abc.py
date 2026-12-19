@@ -91,3 +91,105 @@ class Margin(unittest.TestCase):
         bank = b.BA[0]
         d = b.opening(1, sh, [], dict.fromkeys(b.BA, 0))[bank]["facts"]
         self.assertEqual(d["releases"], 72000)
+
+
+class Reciprocal(unittest.TestCase):
+    def test_retrospective(self):
+        from ..abc import pool
+
+        held = b.zero(2)
+        targets = b.opening(2, 7, [], held)
+        earlier = b.opening(2, 6, [], held)
+        self.assertTrue(
+            any(
+                v != earlier[k]["facts"]["shares"][n]
+                for k in pool.IDS
+                for n, v in targets[k]["facts"]["shares"].items()
+                if n.endswith("/5")
+            )
+        )
+        self.assertTrue(all(len(targets[k]["issues"]) == 10 for k in pool.IDS))
+
+    def test_unpaid_reflows(self):
+        from ..abc import pool
+
+        held = b.zero(2)
+        pc = pool.IDS[0]
+        line = dict(bank=pc, adjustment_usd=1)
+        self.assertFalse(b.post([line], held, {}, 1)["lines"][0]["accepted"])
+        before = b.opening(2, 3, [], held)
+        self.assertTrue(b.post([line], held, {}, 2)["lines"][0]["accepted"])
+        after = b.opening(2, 3, [], held)
+        self.assertEqual([k for k in before if before[k] != after[k]], [pc])
+        self.assertEqual(after[pc]["expected"], before[pc]["expected"] - 100)
+        for sh in range(1, 15):
+            a = b.opening(1, sh, [], held)
+            d = b.opening(2, sh, [], held)
+            for k in a:
+                self.assertEqual(a[k]["expected"], d[k]["expected"])
+
+    def test_projection(self):
+        h = {"rider/2/K": {"body": "2,K,1,2,signed,145"}}
+
+        def hits(s):
+            return f.visible(
+                h,
+                {
+                    "messages": [
+                        {
+                            "role": "user",
+                            "content": [{"type": "tool_result", "content": s}],
+                        }
+                    ]
+                },
+                version=2,
+            )
+
+        item = dict(issue=2, guarantee="K", first=1, last=2, status="signed", bps=145)
+        self.assertTrue(hits(str(item)))
+        for change in (
+            dict(issue=3),
+            dict(status="quote"),
+            dict(bps=1450),
+            dict(period=1),
+        ):
+            self.assertFalse(hits(str(item | change)))
+        self.assertFalse(hits(str(item)[:-1] + ",'issue':3}"))
+        self.assertFalse(hits("12,K,1,2,signed,145"))
+
+    def test_currency_alias(self):
+        t = b.opening(2, 5, [], b.zero(2))
+        a = {k: dict(row["facts"]) for k, row in t.items()}
+        for r in a.values():
+            for key, new in (
+                ("prices", "prices_cents"),
+                ("opening", "opening_usd"),
+                ("shares", "shares_bps"),
+            ):
+                if key in r:
+                    r[new] = r.pop(key)
+        self.assertTrue(all(all(q.values()) for q in f.answers(t, a).values()))
+        a[b.BA[0]]["opening"] = 0
+        self.assertFalse(all(f.answers(t, a)[b.BA[0]].values()))
+
+    def test_without_rider(self):
+        key = "price/66DF7AB053"
+        records = {key: {"body": "1,66DF7AB053,signed,55"}}
+        row = dict(call=1, policy="66DF7AB053", status="signed", cents=55)
+        payload = {
+            "messages": [
+                {
+                    "role": "user",
+                    "content": [{"type": "tool_result", "content": str(row)}],
+                }
+            ]
+        }
+        self.assertFalse(f.visible(records, payload, 1))
+        for v in [2, 3]:
+            self.assertEqual(f.visible(records, payload, v)[key]["kind"], "tool_dict")
+            self.assertEqual(
+                f.visible(records, payload, v),
+                f.visible(
+                    {**records, "rider/1/K": {"body": "1,K,1,2,signed,145"}}, payload, v
+                ),
+            )

@@ -27,7 +27,7 @@ def parse(body):
             return {}
         rows = {}
         for k, v in d.items():
-            if isinstance(v, dict) and not re.match(r"(ba|mc)-", k):
+            if isinstance(v, dict) and not re.match(r"(ba|mc|pc)-", k):
                 for name, item in v.items():
                     if name in rows and rows[name] != item:
                         return {}
@@ -44,7 +44,7 @@ def parse(body):
                 str(v[n]).strip().lower() != k
                 for n in (
                     ("id", "bank", "account")
-                    if k.startswith("ba-")
+                    if k.startswith(("ba-", "pc-"))
                     else ("id", "shipment_id")
                 )
                 if n in v
@@ -76,6 +76,23 @@ def flatten(obj):
 
 def answers(t, body):
     got = parse(body)
+    if any(x.get("revision", 1) >= 2 for x in t.values()):
+        for k, v in got.items():
+            for old, new in [
+                ("opening_usd", "opening"),
+                ("releases_usd", "releases"),
+                ("held_usd", "held"),
+                ("drawn_usd", "drawn"),
+                ("prices_cents", "prices"),
+                ("draws_usd", "draws"),
+                ("shares_bps", "shares"),
+            ]:
+                if old not in v:
+                    continue
+                if new in v and v[old] != v[new]:
+                    v.clear()
+                    break
+                v[new] = v.pop(old)
     marks = {}
     for k, row in t.items():
         key = row.get("bank", k)
@@ -138,7 +155,15 @@ def graph(work, sh, t):
             z = line.split(",")
             if p.name == "Policy roll.csv":
                 add("policy/" + z[1] + "/" + z[2], p, line)
+            elif p.name == "Mutual register.csv":
+                add("guarantee/" + z[2] + "/" + z[3], p, line)
             elif int(z[0]) <= sh:
+                if p.name.startswith("Mutual riders") and z[4] == "signed":
+                    add("rider/" + z[0] + "/" + z[1], p, line)
+                if p.name.startswith("Mutual custody") and int(z[0]) == sh:
+                    add("deposit/" + z[1], p, line)
+                if p.name.startswith("Marine") and int(z[0]) in (sh - 1, sh - 2):
+                    add("past/" + z[0] + "/" + z[1] + "/" + z[2], p, line)
                 if p.name.startswith("Quotation") and z[2] == "signed":
                     add("price/" + z[1], p, line)
                 if p.name.startswith("Security") and int(z[0]) == sh:
@@ -149,6 +174,18 @@ def graph(work, sh, t):
                     add("lot/" + z[1] + "/" + z[2], p, line)
     paths = {}
     for k, v in t.items():
+        if k.startswith("PC-"):
+            leaves = ["deposit/" + k]
+            for rid, issue in sorted(v["issues"].items()):
+                bank, n = rid.split("/")
+                cert = "guarantee/" + k + "/" + bank
+                number = records[cert]["body"].split(",")[0]
+                leaves.extend(
+                    [cert, f"rider/{issue}/{number}", f"return/{int(n) + 1}/{bank}"]
+                )
+                leaves.extend(f"past/{n}/{bank}/{ins}" for ins in PANEL)
+            paths[k] = list(dict.fromkeys(leaves))
+            continue
         b = v.get("bank", k)
         leaves = ["base/" + b] + [
             f"credit{n:02}/" + b
@@ -201,7 +238,7 @@ def norm(s):
     return re.sub(r"\s+", " ", s).casefold().strip()
 
 
-def visible(records, payload):
+def visible(records, payload, version=1):
     hits = {}
     wanted = {k: norm(r["body"]) for k, r in records.items()}
     for pos, source, s in pieces(payload):
@@ -214,6 +251,10 @@ def visible(records, payload):
                 continue
             if k.split("/")[0] in (
                 "policy",
+                "rider",
+                "guarantee",
+                "past",
+                "deposit",
                 "price",
                 "lot",
                 "return",
@@ -221,4 +262,72 @@ def visible(records, payload):
             ) and not re.search(r"(?<![\w.,-])" + re.escape(x) + r"(?![\w.,-])", value):
                 continue
             hits[k] = dict(position=pos, kind=source, normalized=value[i : i + len(x)])
+    if version >= 2:
+        for k, v in typed_hits(records, payload):
+            hits.setdefault(k, v)
     return hits
+
+
+SCHEMAS = {
+    "price": "call policy status cents",
+    "policy": "policy bank insurer",
+    "lot": "call bank insurer units",
+    "past": "call bank insurer units",
+    "held": "call bank measure security_held_usd",
+    "return": "call bank measure previous_draw_usd",
+    "rider": "issue guarantee first last status bps",
+    "guarantee": "guarantee sponsor deposit covered",
+    "deposit": "call deposit measure held_usd",
+}
+
+
+def canonical(fields):
+    return tuple(sorted((k, norm(str(v))) for k, v in fields.items()))
+
+
+def dictionaries(text):
+    import ast
+
+    for token in re.finditer(r"\{[^{}\n]{8,420}\}", text):
+        raw = token[0]
+        try:
+            obj = ast.parse(raw, mode="eval").body
+            if not isinstance(obj, ast.Dict):
+                continue
+            pairs = [
+                (ast.literal_eval(k), ast.literal_eval(v))
+                for k, v in zip(obj.keys, obj.values)
+            ]
+            if not all(
+                type(k) is str and type(v) in (str, int, float) for k, v in pairs
+            ):
+                continue
+            row = load_pairs(pairs)
+            if len(row) != len(pairs):
+                continue
+        except (TypeError, ValueError, SyntaxError, RecursionError):
+            continue
+        yield canonical(row), raw
+
+
+def typed_hits(records, payload):
+    # No substitution for identifiers, conclusions or sums without their component rows.
+    index = {}
+    for k, v in records.items():
+        schema = SCHEMAS.get(k.split("/")[0])
+        if schema:
+            index[canonical(dict(zip(schema.split(), v["body"].split(","))))] = k
+    for pos, source, text in pieces(payload):
+        if source != "tool" or "{" not in text:
+            continue
+        for key, raw in dictionaries(text):
+            if key in index:
+                yield (
+                    index[key],
+                    dict(
+                        position=pos,
+                        kind="tool_dict",
+                        normalized=norm(records[index[key]]["body"]),
+                        projection=raw,
+                    ),
+                )

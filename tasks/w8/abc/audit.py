@@ -151,7 +151,9 @@ def observe(root, targets, leaves, paths):
     for row, payload in records(root):
         audit.append(row)
         if payload is not None and payload.get("tools"):
-            hits[row["id"]] = f.visible(leaves, payload)
+            hits[row["id"]] = f.visible(
+                leaves, payload, next(iter(targets.values())).get("revision", 1)
+            )
     assert all(e["request"] in hits for e in events)
     obs = {}
     for k, chain in paths.items():

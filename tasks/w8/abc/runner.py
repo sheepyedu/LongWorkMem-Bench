@@ -201,7 +201,7 @@ def run(base, deck, version, offline):
         and gate["code"] == source()
     )
     base.mkdir(parents=True, exist_ok=True)
-    held = dict.fromkeys(b.BA, 0)
+    held = b.zero(version)
     history = []
     for sh in range(1, 15):
         seal = base / f"W{sh:02}/seal.json"
