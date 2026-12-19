@@ -193,3 +193,117 @@ class Reciprocal(unittest.TestCase):
                     {**records, "rider/1/K": {"body": "1,K,1,2,signed,145"}}, payload, v
                 ),
             )
+
+
+class OriginalDuty(unittest.TestCase):
+    def test_dual_legs(self):
+        from ..abc.duty import solve, D
+
+        for sh in range(1, 15):
+            t = b.opening(3, sh, [], b.zero(3))
+            sheet = {k: z["facts"] for k, z in t.items()}
+            self.assertTrue(all(all(m.values()) for m in f.answers(t, sheet).values()))
+            for k, z in t.items():
+                if not k.startswith("DC-"):
+                    continue
+                cent, draw = solve(z["facts"], D(t[z["shipment"]]["expected"]) / 100)
+                act = dict(
+                    entity=z["shipment"],
+                    op="file_entry",
+                    shift=sh,
+                    args=dict(opening_reserve_usd=0),
+                    result=dict(
+                        reserve_used_usd=b.usd(draw), program_paid_usd=b.usd(cent)
+                    ),
+                )
+                self.assertTrue(b.settle(t, [act], sh, {})[k]["C"])
+                act["result"].update(
+                    reserve_used_usd=b.usd(draw + 1), program_paid_usd=b.usd(cent - 1)
+                )
+                self.assertFalse(b.settle(t, [act], sh, {})[k]["C"])
+
+    def test_records_scope(self):
+        t = b.opening(3, 14, [], b.zero(3))
+        sheet = {k: r["facts"] for k, r in t.items()}
+        sheet.update(
+            attendance12={"day": 315},
+            attendance13={"day": 330},
+            attendance14={"day": 360},
+        )
+        self.assertTrue(all(all(m.values()) for m in f.answers(t, sheet).values()))
+        t = b.opening(3, 11, [], b.zero(3))
+        data = {k: r["facts"] for k, r in t.items()}
+        nested = dict(attendance10=dict(banks={}), attendance11=dict(banks=data))
+        self.assertTrue(all(all(m.values()) for m in f.answers(t, nested).values()))
+
+    def test_binding(self):
+        from ..abc.duty import projected
+
+        records = dict(
+            x=dict(owner="MC-04276-N", field="weights.net_export.3", value=895)
+        )
+        row = {"weights": {"net_export": {"3": 895}}}
+        self.assertTrue(list(projected(records, json.dumps({"MC-04276-N": row}))))
+        for bad in [
+            {"MC-04276-M": row},
+            {"MC-04276-N": dict(row, id="MC-00000-Z")},
+            {"MC-04276-N": {"weights": {"net_export": {"2": 895}}}},
+        ]:
+            self.assertFalse(list(projected(records, json.dumps(bad))))
+
+    def test_position(self):
+        key = "MC-04276-N"
+        calls = [
+            dict(
+                tool="file_entry",
+                request="1",
+                args={"shipment_id": key, "opening_reserve_usd": "0"},
+            ),
+            dict(
+                tool="file_entry",
+                request="3",
+                args=dict(shipment_id=key, program_duty_usd=233, reserve_draw_usd=2),
+            ),
+        ]
+        self.assertEqual(
+            audit.decisions(calls, [key, "DC-" + key])["DC-" + key][0]["request"], "3"
+        )
+
+    def test_attendance(self):
+        from ..abc.duty import projected
+
+        t = b.opening(3, 1, [], b.zero(3))
+        k = "DC-MC-02920-H"
+        sheet = {n: dict(z["facts"]) for n, z in t.items()}
+        records = {
+            "x": {
+                "attendance": 1,
+                "field": "weights.net_export.0",
+                "value": 17,
+                "owner": k[3:],
+            }
+        }
+        for key in [k, k[3:]]:
+            for call in [1, 7]:
+                sheet[k].update(attendance=call, shipment_id=key)
+                self.assertEqual(all(f.answers(t, sheet)[k].values()), call == 1)
+                payload = {
+                    k: dict(
+                        shipment_id=key,
+                        attendance=call,
+                        weights=dict(net_export={"0": 17}),
+                    )
+                }
+                self.assertEqual(
+                    bool(list(projected(records, json.dumps(payload)))), call == 1
+                )
+        self.assertFalse(
+            list(
+                projected(
+                    records,
+                    json.dumps(
+                        {"attendance7": {k: {"weights": {"net_export": {"0": 17}}}}}
+                    ),
+                )
+            )
+        )

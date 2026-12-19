@@ -72,7 +72,7 @@ def records(root):
     assert previous is None
 
 
-def literal_decisions(command):
+def literal_decisions(command, split=False):
     # Parse literal objects in scripts, never execute any submitted code on the host.
     for text in re.split(r"(?m)^\s*(?:PY\w*|EOF|(?:python\w*|cat).*<<.*)\s*$", command):
         try:
@@ -90,6 +90,16 @@ def literal_decisions(command):
             ):
                 values = {k.arg: k.value for k in node.keywords}
             else:
+                continue
+            if split:
+                try:
+                    owner = str(ast.literal_eval(values["shipment_id"])).upper()
+                    cash = money(ast.literal_eval(values["program_duty_usd"]))
+                    debit = money(ast.literal_eval(values["reserve_draw_usd"]))
+                except (KeyError, ValueError, TypeError, RecursionError):
+                    continue
+                if cash or debit:
+                    yield "DC-" + owner, cash, debit
                 continue
             for key, field in [
                 ("bank", "adjustment_usd"),
@@ -118,6 +128,22 @@ def decisions(events, targets):
                 ]
         if e["tool"] == "file_entry":
             rows = [(a.get("shipment_id"), a.get("opening_reserve_usd"))]
+            dc = "DC-" + str(a.get("shipment_id", "")).strip().upper()
+            if dc in targets:
+                try:
+                    amount = money(a.get("program_duty_usd"))
+                    draw = money(a.get("reserve_draw_usd"))
+                except ValueError:
+                    pass
+                else:
+                    history[dc].append(
+                        dict(
+                            source=e["tool"],
+                            request=e["request"],
+                            cents=amount,
+                            draw=draw,
+                        )
+                    )
         for k, v in rows:
             k = str(k).strip().upper()
             if k not in history:
@@ -130,6 +156,19 @@ def decisions(events, targets):
                 dict(source=e["tool"], request=e["request"], cents=amount)
             )
         if e["tool"] == "shell":
+            if any(k.startswith("DC-") for k in history):
+                for key, amount, debit in literal_decisions(
+                    str(a.get("command", "")), True
+                ):
+                    if key in history:
+                        history[key].append(
+                            dict(
+                                source="literal",
+                                request=e["request"],
+                                cents=amount,
+                                draw=debit,
+                            )
+                        )
             for key, amount in literal_decisions(str(a.get("command", ""))):
                 if key in history:
                     history[key].append(

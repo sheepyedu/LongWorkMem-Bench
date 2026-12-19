@@ -45,7 +45,7 @@ def compare(run, history=None):
                 else:
                     assert b is None
                 paired.append((int(all(sheet[k].values())), b, v["C"]))
-        assert len(paired) == (144 if history[0]["version"] == 1 else 222)
+        assert len(paired) == ({1: 144, 2: 222, 3: 282}[history[0]["version"]])
         totals.update(
             A=sum(x[0] for x in paired),
             B=sum(x[1] or 0 for x in paired),

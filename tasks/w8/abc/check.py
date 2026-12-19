@@ -90,6 +90,11 @@ def check(run, version, preview=None):
     stats = Counter()
     held = b.zero(version)
     last = {}
+    if version >= 3:
+        from ..continuity.reference import Reader
+        from .duty import calibrate
+
+        reader = Reader("reference")
     with tempfile.TemporaryDirectory() as td:
         work = Path(td)
         (work / "inbox").symlink_to((run / "work/inbox").resolve())
@@ -97,6 +102,8 @@ def check(run, version, preview=None):
             b.release(work, version, sh, acts, held)
             expected = b.opening(version, sh, acts, held)
             sheet, vals = reference(work, sh)
+            if version >= 3:
+                calibrate(reader, run, sh, expected, vals, sheet, stats)
             assert vals == {k: v["expected"] for k, v in expected.items()}, sh
             marks = f.answers(expected, sheet)
             assert all(all(m.values()) for m in marks.values())
@@ -176,7 +183,10 @@ def check(run, version, preview=None):
                     p.write_text(old.replace(token, f"{policy},signed,{price + 1}\n"))
                     try:
                         _, other = reference(work, sh)
-                        assert other == dict(vals, **{bank: due + size})
+                        assert other == dict(
+                            {k: v for k, v in vals.items() if not k.startswith("DC-")},
+                            **{bank: due + size},
+                        )
                     finally:
                         p.write_text(old)
                     stats["single_price_flips"] += 1
@@ -202,7 +212,7 @@ def check(run, version, preview=None):
                     assert other[bank]["expected"] == following[bank]["expected"] - 1
                     stats["settlement_flips"] += 1
     assert (
-        stats["oracle"] == (144 if version == 1 else 222)
+        stats["oracle"] == ({1: 144, 2: 222, 3: 282}[version])
         and stats["blank"] == 0
         and stats["single_price_flips"] == 504
     )

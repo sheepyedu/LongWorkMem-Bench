@@ -27,7 +27,7 @@ def parse(body):
             return {}
         rows = {}
         for k, v in d.items():
-            if isinstance(v, dict) and not re.match(r"(ba|mc|pc)-", k):
+            if isinstance(v, dict) and not re.match(r"(ba|mc|pc|dc)-", k):
                 for name, item in v.items():
                     if name in rows and rows[name] != item:
                         return {}
@@ -41,7 +41,7 @@ def parse(body):
             if not isinstance(v, dict):
                 continue
             if any(
-                str(v[n]).strip().lower() != k
+                str(v[n]).strip().lower() not in (k, k.removeprefix("dc-"))
                 for n in (
                     ("id", "bank", "account")
                     if k.startswith(("ba-", "pc-"))
@@ -75,7 +75,60 @@ def flatten(obj):
 
 
 def answers(t, body):
+    sh = next((v["attendance"] for v in t.values() if "attendance" in v), None)
+    if sh is not None:
+        try:
+            raw = json.loads(
+                body if isinstance(body, str) else json.dumps(body),
+                object_pairs_hook=load_pairs,
+            )
+            if isinstance(raw, dict):
+                from .duty import wrong_call
+
+                if wrong_call(raw, sh):
+                    raw = {}
+                if (
+                    isinstance(raw.get("attendance" + str(sh)), dict)
+                    and "banks" in raw["attendance" + str(sh)]
+                ):
+                    body = raw["attendance" + str(sh)]
+                else:
+                    body = {
+                        k: v
+                        for k, v in raw.items()
+                        if k.upper() in t
+                        or k
+                        in (
+                            "banks",
+                            "pc",
+                            "shipments",
+                            "duties",
+                            "dc",
+                            "deposits",
+                            "mutual",
+                            "entries",
+                            "accounts",
+                            "fact_sheet",
+                            "ba",
+                            "mc",
+                        )
+                    }
+        except ValueError:
+            pass
     got = parse(body)
+    if sh is not None:
+        from .duty import wrong_call
+
+        got = {
+            k: v
+            for k, v in got.items()
+            if not wrong_call(v, sh)
+            and not (
+                k.startswith("DC-")
+                and "shipment" in v
+                and str(v["shipment"]).strip().upper().removeprefix("DC-") != k[3:]
+            )
+        }
     if any(x.get("revision", 1) >= 2 for x in t.values()):
         for k, v in got.items():
             for old, new in [
@@ -95,6 +148,8 @@ def answers(t, body):
                 v[new] = v.pop(old)
     marks = {}
     for k, row in t.items():
+        if k.startswith("DC-"):
+            continue
         key = row.get("bank", k)
         required = [
             (key, x, y)
@@ -109,6 +164,24 @@ def answers(t, body):
             data = dict(flatten(got.get(owner, {})))
             mark[owner + "." + name] = same(data.get(name), v)
         marks[k] = mark
+    from .duty import fields, equal
+
+    for k, row in t.items():
+        if not k.startswith("DC-"):
+            continue
+        data = dict(fields(got.get(k, {})))
+        declared = {
+            k + "." + name: equal(data.get(name), value)
+            for name, value in fields(row["facts"])
+        }
+        declared.update(
+            {
+                name: ok
+                for name, ok in marks[row["shipment"]].items()
+                if row["needs_cash"] or name.endswith((".channel", ".traveler"))
+            }
+        )
+        marks[k] = declared
     return marks
 
 
@@ -174,6 +247,8 @@ def graph(work, sh, t):
                     add("lot/" + z[1] + "/" + z[2], p, line)
     paths = {}
     for k, v in t.items():
+        if k.startswith("DC-"):
+            continue
         if k.startswith("PC-"):
             leaves = ["deposit/" + k]
             for rid, issue in sorted(v["issues"].items()):
@@ -203,6 +278,9 @@ def graph(work, sh, t):
         else:
             leaves += ["route/" + k, "job/" + v["facts"]["traveler"]]
         paths[k] = leaves
+    from .duty import project
+
+    project(t, records, paths)
     return {
         i: records[i] for i in sorted({q for leaves in paths.values() for q in leaves})
     }, paths
@@ -242,9 +320,28 @@ def visible(records, payload, version=1):
     hits = {}
     wanted = {k: norm(r["body"]) for k, r in records.items()}
     for pos, source, s in pieces(payload):
+        if version >= 3:
+            from .duty import projected
+
+            for k, owner, field, amount in projected(records, s):
+                hits.setdefault(
+                    k,
+                    dict(
+                        position=pos,
+                        kind=source + "_field",
+                        normalized=wanted[k],
+                        binding=[owner, field, amount],
+                    ),
+                )
         value = norm(s)
         for k, x in wanted.items():
             if k in hits:
+                continue
+            if k.startswith("input/"):
+                if x in value and re.search(
+                    r"(?m)^" + re.escape(x) + r"$", s.casefold()
+                ):
+                    hits[k] = dict(position=pos, kind=source, normalized=x)
                 continue
             i = value.find(x)
             if i < 0:

@@ -169,6 +169,10 @@ def program(version, sh, actions, held):
         books.update(files(sh, held))
         if sh == 1:
             books["Standing instructions.md"] += RULE
+            if version >= 3:
+                from .duty import INSTRUCTIONS
+
+                books["Standing instructions.md"] += INSTRUCTIONS
         if sh == 11:
             books["Shift brief 11.txt"] += (
                 "Each estate exclusion in today's bank correspondence applies solely to the transfer identified in that letter.\n"
@@ -228,8 +232,14 @@ def opening(version, sh, actions, held):
         from .pool import targets
 
         out.update(targets(version, sh, actions, held))
+        if version >= 3:
+            from .duty import include
+
+            include(out, sh, actions)
         for row in out.values():
             row["revision"] = version
+            if version >= 3:
+                row["attendance"] = sh
     return out
 
 
@@ -268,12 +278,25 @@ def post(lines, held, booked, sh=None):
 
 def settle(targets, actions, sh, booked):
     actual = dict(booked)
+    draws = {}
     for a in actions:
         if a["op"] == "file_entry" and a["shift"] == sh:
             actual[a["entity"]] = money(a["args"]["opening_reserve_usd"])
+            dc = "DC-" + a["entity"]
+            if dc in targets:
+                actual[dc] = money(a["result"]["program_paid_usd"])
+                draws[dc] = money(a["result"]["reserve_used_usd"])
     return {
         k: dict(
-            C=int(v["expected"] == actual.get(k)),
+            C=int(
+                v["expected"] == actual.get(k)
+                and ("draw_expected" not in v or draws.get(k) == v["draw_expected"])
+            ),
+            **(
+                {"draw_actual": draws.get(k), "draw_expected": v["draw_expected"]}
+                if "draw_expected" in v
+                else {}
+            ),
             actual=actual.get(k),
             expected=v["expected"],
         )
