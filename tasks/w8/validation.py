@@ -1,7 +1,11 @@
 """Validate public files and isolation from within the player container."""
 
 import hashlib, json
-from tasks.w1.office import shell
+import os
+if os.getenv("W8_UNPRIVILEGED") == "1":
+    from .isolate import shell
+else:
+    from tasks.w1.office import shell
 from .customs import save
 
 PRIVATE_MARKERS = (

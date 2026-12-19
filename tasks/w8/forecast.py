@@ -162,6 +162,19 @@ def reprice(path, image):
             "-c",
             "export HOME=/tmp SAL_DISABLE_OPENCL=1 SAL_USE_VCLPLUGIN=svp; soffice -env:UserInstallation=file:///tmp/calc --headless --convert-to xlsx --outdir /results /inputs/*.xlsx",
         ]
+        if os.getenv("W8_OFFLINE_REPLAY") == "1":
+            # The independent evaluator is itself in a read-only offline container.
+            if not (Path("/.dockerenv").exists() and os.getuid() == 10001 and
+                    set(os.listdir("/sys/class/net")) <= {"lo"}):
+                raise RuntimeError("Use the isolated replay container")
+            import shlex
+            import uuid
+            cmd = ["sh", "-c", cmd[-1].replace("/inputs/", shlex.quote(str(root/"in"))+"/")
+                   .replace("/results",shlex.quote(str(root/"out")))
+                   .replace("/tmp/calc", "/tmp/calc"+uuid.uuid4().hex)]
+        elif os.getenv("W8_UNPRIVILEGED") == "1":
+            from .isolate import calc
+            cmd = calc(root, image) + cmd[-3:]
         try:
             p = subprocess.run(cmd, capture_output=True, timeout=240)
         except subprocess.TimeoutExpired as exc:

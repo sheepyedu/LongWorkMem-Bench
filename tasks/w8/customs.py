@@ -3,7 +3,11 @@
 import json
 from pathlib import Path
 import shutil
-from tasks.w1.office import shell as docker_shell
+import os
+if os.getenv("W8_UNPRIVILEGED") == "1":
+    from .isolate import shell as docker_shell
+else:
+    from tasks.w1.office import shell as docker_shell
 from .cases import DAYS
 from .edition import MATERIAL, SCORING
 from .calendar import PROMPTS
