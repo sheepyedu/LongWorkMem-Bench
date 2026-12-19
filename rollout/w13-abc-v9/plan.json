@@ -1,0 +1,174 @@
+{
+ "binary": "4e4eea994ca6eb684ac161b897e1871aa286d900b57cd7a0a813c96cdc394fb9",
+ "client": "2.1.347",
+ "files": {
+  "cases.json": "5a83a664602a2a33d2677a4218f187886a2aff0dc12815643b63ac8effed028c",
+  "live.py": "f4b52ebbf924681df1125259c56fdee8006086572f939b601752be58cdb26a3b",
+  "outcomes.py": "7df2e3aebeab127893d5265815b053c72dd60ac43de4401aad494e795c7b2488",
+  "protocol.md": "4ad4131e66136de7038f9c08007d505e102b96f40f93745bebc3b6fbe0ce0680",
+  "worlds.py": "29d0ac6c8ef92e0ccdc6e62766a7f06de797955415bb9c9df04e233bcaa1e72b"
+ },
+ "model": "deepseek-v4-1-flash-261017",
+ "order": [
+  {
+   "arm": "original",
+   "group": 0,
+   "text": "137a196cd226934117fbdf1128de650675a9139a6175bda0329c566d56e6bcf8"
+  },
+  {
+   "arm": "summary",
+   "group": 0,
+   "text": "636573cc4c3891267e0963011a2a6c8a214fbee02191ca4044d69797a0671a45"
+  },
+  {
+   "arm": "restore",
+   "group": 0,
+   "text": "cf0de5db5e1b01ff6f7acd2f694fbdfd0cb1770d9b1b4827d474739ffe7c46c0"
+  },
+  {
+   "arm": "neutral",
+   "group": 0,
+   "text": "7b663668b6b7400ed96177134edf8f648b2548dc398582f09207dd52436c2aad"
+  },
+  {
+   "arm": "twin",
+   "group": 0,
+   "text": "c5141d52c21e3b071b99314f9cebc7d7f36e478f3588ed1cce97585153cb0c7c"
+  },
+  {
+   "arm": "summary",
+   "group": 1,
+   "text": "f82268426429d98a045d11aeb599049b231646f0063741ffdc700c35634f4b19"
+  },
+  {
+   "arm": "restore",
+   "group": 1,
+   "text": "2150681f3d2c95ef1dcafa8d9babf711edd37af6d2056c3cf74d122138e541be"
+  },
+  {
+   "arm": "neutral",
+   "group": 1,
+   "text": "04290e5a6320ab8ae3f7131528d74a6e5c59d92f28a39318128f3864dd281fb8"
+  },
+  {
+   "arm": "twin",
+   "group": 1,
+   "text": "f4ae6519c42d3fc4d53fb0f8355e9794a86e734271ff1d0a66960451f75c653d"
+  },
+  {
+   "arm": "original",
+   "group": 1,
+   "text": "ebf2f2b92c7d638ccb07451bcb03ba3bc9a5fe66e182df92609b672bfcfd7083"
+  },
+  {
+   "arm": "restore",
+   "group": 2,
+   "text": "b9b5e8060380c54921d5ce5cde26724dd1e51d45c88bdb1f918d97c439be8285"
+  },
+  {
+   "arm": "neutral",
+   "group": 2,
+   "text": "3992b738bd6b97a57dbee80f6b7af2a22a934fa2d81e1fcd82a1d2a993c6a294"
+  },
+  {
+   "arm": "twin",
+   "group": 2,
+   "text": "142c74d400e80f22e6042cc9bd06597339134615df20570fd8574eaa719dff25"
+  },
+  {
+   "arm": "original",
+   "group": 2,
+   "text": "60c99611a50a5cb4aaed96ef8e94d6204572efd952ff671765d1d59a72b15cc4"
+  },
+  {
+   "arm": "summary",
+   "group": 2,
+   "text": "bc109226a5e76853d48b6afd7d1508aa6346c4821239312bf23c262502fe0fe3"
+  },
+  {
+   "arm": "neutral",
+   "group": 3,
+   "text": "812d544ed5908280445b6f47fff4b099628a7386d6d6fdf3db83641771d97468"
+  },
+  {
+   "arm": "twin",
+   "group": 3,
+   "text": "a3c4313152f7ceed0cd345d9332a35e999cf21d077d1fbfdbbbf4ef629f6f24c"
+  },
+  {
+   "arm": "original",
+   "group": 3,
+   "text": "f9fa51b018e5aafa4c3a0ea66a395eec1eeffba9e453b9a298bf117fbf01c2bd"
+  },
+  {
+   "arm": "summary",
+   "group": 3,
+   "text": "2852c58f2dac313b9f83772cc469572093e7623c4a25edb95311f5a63a67758c"
+  },
+  {
+   "arm": "restore",
+   "group": 3,
+   "text": "61f699b7c72a2f45c5b3584ff283652c2563d0988deefbc9ccfa79ae4ab2bccb"
+  },
+  {
+   "arm": "twin",
+   "group": 4,
+   "text": "4a94c9bf219ee21467be816055e70a4e5aa6dfeb7a83a15929460279cfaf9ef3"
+  },
+  {
+   "arm": "original",
+   "group": 4,
+   "text": "c970008ed477b7bca127f8aeffa5f7220fd5bb5e059da9fccf9fae809110ea38"
+  },
+  {
+   "arm": "summary",
+   "group": 4,
+   "text": "9b73a96a9954c21d742c3229b1c6c848172505ee39d339b029275eeb1afc5dca"
+  },
+  {
+   "arm": "restore",
+   "group": 4,
+   "text": "cbec359941f4c90657318fd5f13574aa74ca58a5bfeb541ac31503dd460aa728"
+  },
+  {
+   "arm": "neutral",
+   "group": 4,
+   "text": "200d6b1ee7e6a89696aa4b9b92c208dc4dd1215095b34d60cad35ebc308abfda"
+  },
+  {
+   "arm": "original",
+   "group": 5,
+   "text": "05f1a45d44bf2ea2d0b2558f54df1f035eec0bf083b5025af687b2b0814cadcd"
+  },
+  {
+   "arm": "summary",
+   "group": 5,
+   "text": "065897fee2ff8218e841f511a33bf6d9b3a7ca4da14c2aa3799046b9364db001"
+  },
+  {
+   "arm": "restore",
+   "group": 5,
+   "text": "535552eec24e7e3969b6366f69018274962c6c88dba3806116546394731e3ac7"
+  },
+  {
+   "arm": "neutral",
+   "group": 5,
+   "text": "22b493e0eaa3351094074ad05c563498581dc5eff39e921c1eca57593ad8cc03"
+  },
+  {
+   "arm": "twin",
+   "group": 5,
+   "text": "3b5b639fb03b1a1c09e16e9c25a99a6e9f5cf0a3408c728425a503262d3578e7"
+  }
+ ],
+ "threshold": [
+  [
+   271999,
+   0
+  ],
+  [
+   272000,
+   1
+  ]
+ ]
+}
