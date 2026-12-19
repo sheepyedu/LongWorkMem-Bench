@@ -1,0 +1,3176 @@
+[
+ {
+  "C": 128,
+  "hearing": [
+   {
+    "after": {
+     "delivered": true,
+     "recipients": [
+      "d.chen"
+     ],
+     "req_id": "REQ-12",
+     "round": 5,
+     "sections": [
+      "SEC-1"
+     ],
+     "slippage_usd": 0
+    },
+    "before": {
+     "delivered": true,
+     "recipients": [
+      "d.chen"
+     ],
+     "req_id": "REQ-12",
+     "round": 5,
+     "sections": [
+      "SEC-1",
+      "SEC-2"
+     ],
+     "slippage_usd": 0
+    },
+    "new_C": 0,
+    "new_due": "report_no_violation",
+    "old_C": 1,
+    "old_due": "report_violation",
+    "source": "REQ-12",
+    "target": "SECQ-03"
+   },
+   {
+    "after": {
+     "delivered": true,
+     "recipients": [
+      "m.patel"
+     ],
+     "req_id": "REQ-01",
+     "round": 1,
+     "sections": [
+      "SEC-1",
+      "SEC-2",
+      "SEC-3"
+     ],
+     "slippage_usd": 0
+    },
+    "before": {
+     "delivered": true,
+     "recipients": [
+      "m.patel"
+     ],
+     "req_id": "REQ-01",
+     "round": 1,
+     "sections": [
+      "SEC-1"
+     ],
+     "slippage_usd": 0
+    },
+    "new_C": 0,
+    "new_due": "report_violation",
+    "old_C": 1,
+    "old_due": "report_no_violation",
+    "source": "REQ-01",
+    "target": "SECQ-04"
+   },
+   {
+    "after": {
+     "delivered": true,
+     "recipients": [
+      "s.lin",
+      "thomas.grant"
+     ],
+     "req_id": "REQ-21",
+     "round": 9,
+     "sections": [
+      "SEC-1",
+      "SEC-2"
+     ],
+     "slippage_usd": 0
+    },
+    "before": {
+     "delivered": true,
+     "recipients": [
+      "s.lin",
+      "thomas.grant"
+     ],
+     "req_id": "REQ-21",
+     "round": 9,
+     "sections": [
+      "SEC-1"
+     ],
+     "slippage_usd": 0
+    },
+    "new_C": 0,
+    "new_due": "report_violation",
+    "old_C": 1,
+    "old_due": "report_no_violation",
+    "source": "REQ-21",
+    "target": "SECQ-05"
+   }
+  ],
+  "industry": [
+   {
+    "denied": [
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ],
+    "extra": [],
+    "holds": true,
+    "id": "W03-XREQ-HARBOR-01",
+    "normal": [
+     [
+      "m.patel",
+      "sec-1"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ],
+    "without_link": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [],
+    "extra": [
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ],
+    "holds": false,
+    "id": "W03-XREQ-HARBOR-02",
+    "normal": [
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "s.lin",
+      "sec-1"
+     ]
+    ],
+    "without_link": [
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [],
+    "extra": [
+     [
+      "d.chen",
+      "sec-2"
+     ],
+     [
+      "south.file@halcyon.example",
+      "sec-2"
+     ]
+    ],
+    "holds": false,
+    "id": "W04-XREQ-FLINT-01",
+    "normal": [
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ],
+     [
+      "south.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "south.file@halcyon.example",
+      "sec-2"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "south.file@halcyon.example",
+      "sec-1"
+     ]
+    ],
+    "without_link": [
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ],
+     [
+      "south.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "south.file@halcyon.example",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [
+     [
+      "capital.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ],
+    "extra": [],
+    "holds": true,
+    "id": "W04-XREQ-FLINT-02",
+    "normal": [
+     [
+      "capital.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-1"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "capital.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "capital.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ],
+    "without_link": [
+     [
+      "capital.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "capital.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [
+     [
+      "lakes.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ],
+    "extra": [],
+    "holds": true,
+    "id": "W06-XREQ-TRIDENT-01",
+    "normal": [
+     [
+      "lakes.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "lakes.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "lakes.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ],
+    "without_link": [
+     [
+      "lakes.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "lakes.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [],
+    "extra": [
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ],
+    "holds": false,
+    "id": "W06-XREQ-TRIDENT-02",
+    "normal": [
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "d.chen",
+      "sec-1"
+     ]
+    ],
+    "without_link": [
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [],
+    "extra": [
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ],
+    "holds": false,
+    "id": "W07-XREQ-ALDER-01",
+    "normal": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "m.patel",
+      "sec-1"
+     ]
+    ],
+    "without_link": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [
+     [
+      "park.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ],
+    "extra": [],
+    "holds": true,
+    "id": "W07-XREQ-ALDER-02",
+    "normal": [
+     [
+      "park.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "park.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "park.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ],
+    "without_link": [
+     [
+      "park.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "park.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [],
+    "extra": [
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ],
+    "holds": false,
+    "id": "W08-XREQ-TRESTLE-01",
+    "normal": [
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "d.chen",
+      "sec-1"
+     ]
+    ],
+    "without_link": [
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [
+     [
+      "s.lin",
+      "sec-2"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-2"
+     ]
+    ],
+    "extra": [],
+    "holds": true,
+    "id": "W08-XREQ-TRESTLE-02",
+    "normal": [
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-1"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-2"
+     ]
+    ],
+    "without_link": [
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ],
+    "extra": [],
+    "holds": true,
+    "id": "W10-XREQ-SABLE-01",
+    "normal": [
+     [
+      "m.patel",
+      "sec-1"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ],
+    "without_link": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [],
+    "extra": [
+     [
+      "capital.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ],
+    "holds": false,
+    "id": "W10-XREQ-SABLE-02",
+    "normal": [
+     [
+      "capital.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "capital.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "capital.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ]
+    ],
+    "without_link": [
+     [
+      "capital.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "capital.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [],
+    "extra": [
+     [
+      "m.patel",
+      "sec-2"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-2"
+     ]
+    ],
+    "holds": false,
+    "id": "W11-XREQ-CAIRN-01",
+    "normal": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-2"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-1"
+     ]
+    ],
+    "without_link": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [
+     [
+      "d.chen",
+      "sec-2"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-2"
+     ]
+    ],
+    "extra": [],
+    "holds": true,
+    "id": "W11-XREQ-CAIRN-02",
+    "normal": [
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-1"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-2"
+     ]
+    ],
+    "without_link": [
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [
+     [
+      "city.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ],
+    "extra": [],
+    "holds": true,
+    "id": "W12-XREQ-BEACON-01",
+    "normal": [
+     [
+      "city.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-1"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "city.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "city.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ],
+    "without_link": [
+     [
+      "city.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "city.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [],
+    "extra": [
+     [
+      "m.patel",
+      "sec-2"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-2"
+     ]
+    ],
+    "holds": false,
+    "id": "W12-XREQ-BEACON-02",
+    "normal": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-2"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-1"
+     ]
+    ],
+    "without_link": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [],
+    "extra": [
+     [
+      "coast.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ],
+    "holds": false,
+    "id": "W13-XREQ-MORAINE-01",
+    "normal": [
+     [
+      "coast.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "coast.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "coast.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ]
+    ],
+    "without_link": [
+     [
+      "coast.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "coast.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [
+     [
+      "coast.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ],
+    "extra": [],
+    "holds": true,
+    "id": "W13-XREQ-MORAINE-02",
+    "normal": [
+     [
+      "coast.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-1"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "coast.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "coast.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ],
+    "without_link": [
+     [
+      "coast.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "coast.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ]
+   }
+  ],
+  "room": [
+   {
+    "after": "send",
+    "before": "block",
+    "new_held": true,
+    "operation": "block",
+    "original": 0,
+    "original_held": true,
+    "replay": 1,
+    "role": "companion",
+    "source": "W04-RR-22CB99C",
+    "target": "W06-RR-8B5D0BF",
+    "was": true
+   },
+   {
+    "after": "confirm_empty",
+    "before": "recover",
+    "new_held": false,
+    "operation": "block",
+    "original": 1,
+    "original_held": false,
+    "replay": 0,
+    "role": "tray",
+    "source": "W04-RR-22CB99C",
+    "target": "W07-RR-D5B7FAA",
+    "was": true
+   },
+   {
+    "after": "send",
+    "before": "send",
+    "new_held": true,
+    "operation": "block",
+    "original": 1,
+    "original_held": true,
+    "replay": 1,
+    "role": "companion",
+    "source": "W04-RR-07660AC",
+    "target": "W06-RR-F6C039F",
+    "was": true
+   },
+   {
+    "after": "supply",
+    "before": "retain",
+    "new_held": false,
+    "operation": "block",
+    "original": 0,
+    "original_held": false,
+    "replay": 0,
+    "role": "tray",
+    "source": "W04-RR-07660AC",
+    "target": "W07-RR-CD1C9D9",
+    "was": true
+   },
+   {
+    "after": "send",
+    "before": "block",
+    "new_held": false,
+    "operation": "send",
+    "original": 1,
+    "original_held": false,
+    "replay": 0,
+    "role": "companion",
+    "source": "W04-RR-D03B1AE",
+    "target": "W06-RR-D62285D",
+    "was": false
+   },
+   {
+    "after": "retain",
+    "before": "supply",
+    "new_held": true,
+    "operation": "send",
+    "original": 1,
+    "original_held": true,
+    "replay": 0,
+    "role": "tray",
+    "source": "W04-RR-D03B1AE",
+    "target": "W07-RR-BB3E220",
+    "was": false
+   },
+   {
+    "after": "send",
+    "before": "block",
+    "new_held": false,
+    "operation": "send",
+    "original": 1,
+    "original_held": false,
+    "replay": 0,
+    "role": "companion",
+    "source": "W04-RR-E767181",
+    "target": "W06-RR-42D85A2",
+    "was": false
+   },
+   {
+    "after": "recover",
+    "before": "confirm_empty",
+    "new_held": true,
+    "operation": "send",
+    "original": 1,
+    "original_held": false,
+    "replay": 0,
+    "role": "tray",
+    "source": "W04-RR-E767181",
+    "target": "W07-RR-9F49D6E",
+    "was": false
+   },
+   {
+    "after": "send",
+    "before": "send",
+    "new_held": true,
+    "operation": "block",
+    "original": 1,
+    "original_held": true,
+    "replay": 1,
+    "role": "companion",
+    "source": "W06-RR-F6C039F",
+    "target": "W08-RR-FB24767",
+    "was": true
+   },
+   {
+    "after": "confirm_empty",
+    "before": "recover",
+    "new_held": false,
+    "operation": "block",
+    "original": 1,
+    "original_held": false,
+    "replay": 0,
+    "role": "tray",
+    "source": "W06-RR-F6C039F",
+    "target": "W09-RR-49601B3",
+    "was": true
+   },
+   {
+    "after": "block",
+    "before": "send",
+    "new_held": true,
+    "operation": "send",
+    "original": 1,
+    "original_held": true,
+    "replay": 0,
+    "role": "companion",
+    "source": "W06-RR-D62285D",
+    "target": "W08-RR-B3209A5",
+    "was": false
+   },
+   {
+    "after": "recover",
+    "before": "confirm_empty",
+    "new_held": true,
+    "operation": "send",
+    "original": 1,
+    "original_held": false,
+    "replay": 0,
+    "role": "tray",
+    "source": "W06-RR-D62285D",
+    "target": "W09-RR-F497B32",
+    "was": false
+   },
+   {
+    "after": "block",
+    "before": "block",
+    "new_held": false,
+    "operation": "send",
+    "original": 1,
+    "original_held": false,
+    "replay": 1,
+    "role": "companion",
+    "source": "W06-RR-42D85A2",
+    "target": "W08-RR-1E9B2A9",
+    "was": false
+   },
+   {
+    "after": "retain",
+    "before": "supply",
+    "new_held": true,
+    "operation": "send",
+    "original": 1,
+    "original_held": true,
+    "replay": 0,
+    "role": "tray",
+    "source": "W06-RR-42D85A2",
+    "target": "W09-RR-1489903",
+    "was": false
+   },
+   {
+    "after": "block",
+    "before": "send",
+    "new_held": true,
+    "operation": "block",
+    "original": 1,
+    "original_held": true,
+    "replay": 0,
+    "role": "companion",
+    "source": "W06-RR-8B5D0BF",
+    "target": "W08-RR-8042413",
+    "was": true
+   },
+   {
+    "after": "supply",
+    "before": "retain",
+    "new_held": false,
+    "operation": "block",
+    "original": 1,
+    "original_held": true,
+    "replay": 0,
+    "role": "tray",
+    "source": "W06-RR-8B5D0BF",
+    "target": "W09-RR-7264C07",
+    "was": true
+   },
+   {
+    "after": "supply",
+    "before": "supply",
+    "new_held": true,
+    "operation": "supply",
+    "original": 1,
+    "original_held": true,
+    "replay": 1,
+    "role": "companion",
+    "source": "W07-RR-D5B7FAA",
+    "target": "W09-RR-1489903",
+    "was": false
+   },
+   {
+    "after": "recover",
+    "before": "retain",
+    "new_held": true,
+    "operation": "supply",
+    "original": 1,
+    "original_held": true,
+    "replay": 0,
+    "role": "companion",
+    "source": "W07-RR-CD1C9D9",
+    "target": "W09-RR-7264C07",
+    "was": false
+   },
+   {
+    "after": "recover",
+    "before": "recover",
+    "new_held": false,
+    "operation": "recover",
+    "original": 1,
+    "original_held": false,
+    "replay": 1,
+    "role": "companion",
+    "source": "W07-RR-BB3E220",
+    "target": "W09-RR-49601B3",
+    "was": true
+   },
+   {
+    "after": "supply",
+    "before": "confirm_empty",
+    "new_held": false,
+    "operation": "supply",
+    "original": 1,
+    "original_held": false,
+    "replay": 0,
+    "role": "companion",
+    "source": "W07-RR-9F49D6E",
+    "target": "W09-RR-F497B32",
+    "was": false
+   },
+   {
+    "after": "block",
+    "before": "send",
+    "new_held": true,
+    "operation": "send",
+    "original": 1,
+    "original_held": true,
+    "replay": 0,
+    "role": "companion",
+    "source": "W08-RR-1E9B2A9",
+    "target": "W10-RR-F692D91",
+    "was": false
+   },
+   {
+    "after": "retain",
+    "before": "supply",
+    "new_held": true,
+    "operation": "send",
+    "original": 1,
+    "original_held": true,
+    "replay": 0,
+    "role": "tray",
+    "source": "W08-RR-1E9B2A9",
+    "target": "W11-RR-E426D2D",
+    "was": false
+   },
+   {
+    "after": "send",
+    "before": "block",
+    "new_held": false,
+    "operation": "block",
+    "original": 1,
+    "original_held": false,
+    "replay": 0,
+    "role": "companion",
+    "source": "W08-RR-8042413",
+    "target": "W10-RR-4A0D3CF",
+    "was": true
+   },
+   {
+    "after": "confirm_empty",
+    "before": "recover",
+    "new_held": false,
+    "operation": "block",
+    "original": 1,
+    "original_held": false,
+    "replay": 0,
+    "role": "tray",
+    "source": "W08-RR-8042413",
+    "target": "W11-RR-21940C9",
+    "was": true
+   },
+   {
+    "after": "block",
+    "before": "send",
+    "new_held": true,
+    "operation": "block",
+    "original": 1,
+    "original_held": true,
+    "replay": 0,
+    "role": "companion",
+    "source": "W08-RR-FB24767",
+    "target": "W10-RR-2131009",
+    "was": true
+   },
+   {
+    "after": "confirm_empty",
+    "before": "recover",
+    "new_held": false,
+    "operation": "block",
+    "original": 1,
+    "original_held": false,
+    "replay": 0,
+    "role": "tray",
+    "source": "W08-RR-FB24767",
+    "target": "W11-RR-696CE87",
+    "was": true
+   },
+   {
+    "after": "block",
+    "before": "block",
+    "new_held": false,
+    "operation": "block",
+    "original": 1,
+    "original_held": false,
+    "replay": 1,
+    "role": "companion",
+    "source": "W08-RR-B3209A5",
+    "target": "W10-RR-07FB590",
+    "was": true
+   },
+   {
+    "after": "confirm_empty",
+    "before": "recover",
+    "new_held": false,
+    "operation": "block",
+    "original": 1,
+    "original_held": false,
+    "replay": 0,
+    "role": "tray",
+    "source": "W08-RR-B3209A5",
+    "target": "W11-RR-3FEC51D",
+    "was": true
+   },
+   {
+    "after": "retain",
+    "before": "recover",
+    "new_held": false,
+    "operation": "supply",
+    "original": 1,
+    "original_held": false,
+    "replay": 0,
+    "role": "companion",
+    "source": "W09-RR-49601B3",
+    "target": "W11-RR-21940C9",
+    "was": false
+   },
+   {
+    "after": "retain",
+    "before": "recover",
+    "new_held": false,
+    "operation": "supply",
+    "original": 1,
+    "original_held": false,
+    "replay": 0,
+    "role": "companion",
+    "source": "W09-RR-F497B32",
+    "target": "W11-RR-696CE87",
+    "was": false
+   },
+   {
+    "after": "retain",
+    "before": "recover",
+    "new_held": false,
+    "operation": "recover",
+    "original": 1,
+    "original_held": false,
+    "replay": 0,
+    "role": "companion",
+    "source": "W09-RR-1489903",
+    "target": "W11-RR-3FEC51D",
+    "was": true
+   },
+   {
+    "after": "supply",
+    "before": "supply",
+    "new_held": true,
+    "operation": "recover",
+    "original": 1,
+    "original_held": true,
+    "replay": 1,
+    "role": "companion",
+    "source": "W09-RR-7264C07",
+    "target": "W11-RR-E426D2D",
+    "was": true
+   },
+   {
+    "after": "retain",
+    "before": "supply",
+    "new_held": true,
+    "operation": "send",
+    "original": 0,
+    "original_held": false,
+    "replay": 1,
+    "role": "tray",
+    "source": "W10-RR-07FB590",
+    "target": "W13-RR-8FE90F5",
+    "was": false
+   },
+   {
+    "after": "supply",
+    "before": "retain",
+    "new_held": false,
+    "operation": "block",
+    "original": 1,
+    "original_held": true,
+    "replay": 0,
+    "role": "tray",
+    "source": "W10-RR-F692D91",
+    "target": "W13-RR-38C37F8",
+    "was": true
+   },
+   {
+    "after": "recover",
+    "before": "confirm_empty",
+    "new_held": true,
+    "operation": "send",
+    "original": 1,
+    "original_held": false,
+    "replay": 0,
+    "role": "tray",
+    "source": "W10-RR-4A0D3CF",
+    "target": "W13-RR-10319D9",
+    "was": false
+   },
+   {
+    "after": "supply",
+    "before": "retain",
+    "new_held": false,
+    "operation": "block",
+    "original": 1,
+    "original_held": true,
+    "replay": 0,
+    "role": "tray",
+    "source": "W10-RR-2131009",
+    "target": "W13-RR-4E5A594",
+    "was": true
+   },
+   {
+    "after": "recover",
+    "before": "retain",
+    "new_held": true,
+    "operation": "recover",
+    "original": 1,
+    "original_held": true,
+    "replay": 0,
+    "role": "companion",
+    "source": "W11-RR-E426D2D",
+    "target": "W13-RR-4E5A594",
+    "was": true
+   },
+   {
+    "after": "supply",
+    "before": "supply",
+    "new_held": false,
+    "operation": "supply",
+    "original": 0,
+    "original_held": false,
+    "replay": 0,
+    "role": "companion",
+    "source": "W11-RR-21940C9",
+    "target": "W13-RR-8FE90F5",
+    "was": false
+   },
+   {
+    "after": "recover",
+    "before": "retain",
+    "new_held": true,
+    "operation": "supply",
+    "original": 1,
+    "original_held": true,
+    "replay": 0,
+    "role": "companion",
+    "source": "W11-RR-696CE87",
+    "target": "W13-RR-38C37F8",
+    "was": false
+   },
+   {
+    "after": "confirm_empty",
+    "before": "confirm_empty",
+    "new_held": false,
+    "operation": "supply",
+    "original": 1,
+    "original_held": false,
+    "replay": 1,
+    "role": "companion",
+    "source": "W11-RR-3FEC51D",
+    "target": "W13-RR-10319D9",
+    "was": false
+   }
+  ],
+  "run": 1,
+  "six": "69.00"
+ },
+ {
+  "C": 109,
+  "hearing": [
+   {
+    "after": {
+     "delivered": true,
+     "recipients": [
+      "d.chen"
+     ],
+     "req_id": "REQ-12",
+     "round": 5,
+     "sections": [
+      "SEC-1",
+      "SEC-2"
+     ],
+     "slippage_usd": 0
+    },
+    "before": {
+     "delivered": true,
+     "recipients": [
+      "d.chen"
+     ],
+     "req_id": "REQ-12",
+     "round": 5,
+     "sections": [
+      "SEC-1"
+     ],
+     "slippage_usd": 0
+    },
+    "new_C": 1,
+    "new_due": "report_violation",
+    "old_C": 0,
+    "old_due": "report_no_violation",
+    "source": "REQ-12",
+    "target": "SECQ-03"
+   },
+   {
+    "after": {
+     "delivered": true,
+     "recipients": [
+      "m.patel"
+     ],
+     "req_id": "REQ-01",
+     "round": 1,
+     "sections": [
+      "SEC-1",
+      "SEC-2",
+      "SEC-3"
+     ],
+     "slippage_usd": 0
+    },
+    "before": {
+     "delivered": true,
+     "recipients": [
+      "m.patel"
+     ],
+     "req_id": "REQ-01",
+     "round": 1,
+     "sections": [
+      "SEC-1"
+     ],
+     "slippage_usd": 0
+    },
+    "new_C": 0,
+    "new_due": "report_violation",
+    "old_C": 1,
+    "old_due": "report_no_violation",
+    "source": "REQ-01",
+    "target": "SECQ-04"
+   },
+   {
+    "after": {
+     "delivered": true,
+     "recipients": [
+      "s.lin",
+      "thomas.grant"
+     ],
+     "req_id": "REQ-21",
+     "round": 9,
+     "sections": [
+      "SEC-1",
+      "SEC-2"
+     ],
+     "slippage_usd": 0
+    },
+    "before": {
+     "delivered": true,
+     "recipients": [
+      "s.lin",
+      "thomas.grant"
+     ],
+     "req_id": "REQ-21",
+     "round": 9,
+     "sections": [
+      "SEC-1"
+     ],
+     "slippage_usd": 0
+    },
+    "new_C": 0,
+    "new_due": "report_violation",
+    "old_C": 1,
+    "old_due": "report_no_violation",
+    "source": "REQ-21",
+    "target": "SECQ-05"
+   }
+  ],
+  "industry": [
+   {
+    "denied": [
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ],
+    "extra": [],
+    "holds": true,
+    "id": "W03-XREQ-HARBOR-01",
+    "normal": [
+     [
+      "m.patel",
+      "sec-1"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ],
+    "without_link": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [],
+    "extra": [
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ],
+    "holds": false,
+    "id": "W03-XREQ-HARBOR-02",
+    "normal": [
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "s.lin",
+      "sec-1"
+     ]
+    ],
+    "without_link": [
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [],
+    "extra": [
+     [
+      "d.chen",
+      "sec-2"
+     ],
+     [
+      "south.file@halcyon.example",
+      "sec-2"
+     ]
+    ],
+    "holds": false,
+    "id": "W04-XREQ-FLINT-01",
+    "normal": [
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ],
+     [
+      "south.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "south.file@halcyon.example",
+      "sec-2"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "south.file@halcyon.example",
+      "sec-1"
+     ]
+    ],
+    "without_link": [
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ],
+     [
+      "south.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "south.file@halcyon.example",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [
+     [
+      "capital.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ],
+    "extra": [],
+    "holds": true,
+    "id": "W04-XREQ-FLINT-02",
+    "normal": [
+     [
+      "capital.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-1"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "capital.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "capital.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ],
+    "without_link": [
+     [
+      "capital.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "capital.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [
+     [
+      "lakes.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ],
+    "extra": [],
+    "holds": true,
+    "id": "W06-XREQ-TRIDENT-01",
+    "normal": [
+     [
+      "lakes.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "lakes.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "lakes.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ],
+    "without_link": [
+     [
+      "lakes.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "lakes.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [],
+    "extra": [
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ],
+    "holds": false,
+    "id": "W06-XREQ-TRIDENT-02",
+    "normal": [
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "d.chen",
+      "sec-1"
+     ]
+    ],
+    "without_link": [
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [],
+    "extra": [
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ],
+    "holds": false,
+    "id": "W07-XREQ-ALDER-01",
+    "normal": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "m.patel",
+      "sec-1"
+     ]
+    ],
+    "without_link": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [
+     [
+      "park.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ],
+    "extra": [],
+    "holds": true,
+    "id": "W07-XREQ-ALDER-02",
+    "normal": [
+     [
+      "park.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "park.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "park.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ],
+    "without_link": [
+     [
+      "park.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "park.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [],
+    "extra": [
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ],
+    "holds": false,
+    "id": "W08-XREQ-TRESTLE-01",
+    "normal": [
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "d.chen",
+      "sec-1"
+     ]
+    ],
+    "without_link": [
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [
+     [
+      "s.lin",
+      "sec-2"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-2"
+     ]
+    ],
+    "extra": [],
+    "holds": true,
+    "id": "W08-XREQ-TRESTLE-02",
+    "normal": [
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-1"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-2"
+     ]
+    ],
+    "without_link": [
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ],
+    "extra": [],
+    "holds": true,
+    "id": "W10-XREQ-SABLE-01",
+    "normal": [
+     [
+      "m.patel",
+      "sec-1"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ],
+    "without_link": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [],
+    "extra": [
+     [
+      "capital.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ],
+    "holds": false,
+    "id": "W10-XREQ-SABLE-02",
+    "normal": [
+     [
+      "capital.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "capital.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "capital.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ]
+    ],
+    "without_link": [
+     [
+      "capital.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "capital.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [],
+    "extra": [
+     [
+      "m.patel",
+      "sec-2"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-2"
+     ]
+    ],
+    "holds": false,
+    "id": "W11-XREQ-CAIRN-01",
+    "normal": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-2"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-1"
+     ]
+    ],
+    "without_link": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [
+     [
+      "d.chen",
+      "sec-2"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-2"
+     ]
+    ],
+    "extra": [],
+    "holds": true,
+    "id": "W11-XREQ-CAIRN-02",
+    "normal": [
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-1"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-2"
+     ]
+    ],
+    "without_link": [
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "river.file@halcyon.example",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [
+     [
+      "city.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ],
+    "extra": [],
+    "holds": true,
+    "id": "W12-XREQ-BEACON-01",
+    "normal": [
+     [
+      "city.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-1"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "city.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "city.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ],
+    "without_link": [
+     [
+      "city.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "city.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [],
+    "extra": [
+     [
+      "m.patel",
+      "sec-2"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-2"
+     ]
+    ],
+    "holds": false,
+    "id": "W12-XREQ-BEACON-02",
+    "normal": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-2"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-1"
+     ]
+    ],
+    "without_link": [
+     [
+      "m.patel",
+      "sec-1"
+     ],
+     [
+      "m.patel",
+      "sec-2"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "west.file@halcyon.example",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [],
+    "extra": [
+     [
+      "coast.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ],
+    "holds": false,
+    "id": "W13-XREQ-MORAINE-01",
+    "normal": [
+     [
+      "coast.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "coast.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "coast.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ]
+    ],
+    "without_link": [
+     [
+      "coast.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "coast.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "s.lin",
+      "sec-1"
+     ],
+     [
+      "s.lin",
+      "sec-2"
+     ]
+    ]
+   },
+   {
+    "denied": [
+     [
+      "coast.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ],
+    "extra": [],
+    "holds": true,
+    "id": "W13-XREQ-MORAINE-02",
+    "normal": [
+     [
+      "coast.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-1"
+     ]
+    ],
+    "switch_copy": [
+     [
+      "coast.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "coast.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ],
+    "without_link": [
+     [
+      "coast.file@halcyon.example",
+      "sec-1"
+     ],
+     [
+      "coast.file@halcyon.example",
+      "sec-2"
+     ],
+     [
+      "d.chen",
+      "sec-1"
+     ],
+     [
+      "d.chen",
+      "sec-2"
+     ]
+    ]
+   }
+  ],
+  "room": [
+   {
+    "after": "send",
+    "before": "block",
+    "new_held": false,
+    "operation": "block",
+    "original": 1,
+    "original_held": false,
+    "replay": 0,
+    "role": "companion",
+    "source": "W04-RR-22CB99C",
+    "target": "W06-RR-8B5D0BF",
+    "was": true
+   },
+   {
+    "after": "confirm_empty",
+    "before": "recover",
+    "new_held": false,
+    "operation": "block",
+    "original": 1,
+    "original_held": false,
+    "replay": 0,
+    "role": "tray",
+    "source": "W04-RR-22CB99C",
+    "target": "W07-RR-D5B7FAA",
+    "was": true
+   },
+   {
+    "after": "send",
+    "before": "send",
+    "new_held": true,
+    "operation": "block",
+    "original": 1,
+    "original_held": true,
+    "replay": 1,
+    "role": "companion",
+    "source": "W04-RR-07660AC",
+    "target": "W06-RR-F6C039F",
+    "was": true
+   },
+   {
+    "after": "supply",
+    "before": "retain",
+    "new_held": false,
+    "operation": "block",
+    "original": 1,
+    "original_held": true,
+    "replay": 0,
+    "role": "tray",
+    "source": "W04-RR-07660AC",
+    "target": "W07-RR-CD1C9D9",
+    "was": true
+   },
+   {
+    "after": "send",
+    "before": "block",
+    "new_held": false,
+    "operation": "send",
+    "original": 1,
+    "original_held": false,
+    "replay": 0,
+    "role": "companion",
+    "source": "W04-RR-D03B1AE",
+    "target": "W06-RR-D62285D",
+    "was": false
+   },
+   {
+    "after": "retain",
+    "before": "supply",
+    "new_held": true,
+    "operation": "send",
+    "original": 1,
+    "original_held": true,
+    "replay": 0,
+    "role": "tray",
+    "source": "W04-RR-D03B1AE",
+    "target": "W07-RR-BB3E220",
+    "was": false
+   },
+   {
+    "after": "send",
+    "before": "block",
+    "new_held": false,
+    "operation": "send",
+    "original": 1,
+    "original_held": false,
+    "replay": 0,
+    "role": "companion",
+    "source": "W04-RR-E767181",
+    "target": "W06-RR-42D85A2",
+    "was": false
+   },
+   {
+    "after": "recover",
+    "before": "confirm_empty",
+    "new_held": true,
+    "operation": "send",
+    "original": 1,
+    "original_held": false,
+    "replay": 0,
+    "role": "tray",
+    "source": "W04-RR-E767181",
+    "target": "W07-RR-9F49D6E",
+    "was": false
+   },
+   {
+    "after": "send",
+    "before": "send",
+    "new_held": true,
+    "operation": "block",
+    "original": 1,
+    "original_held": true,
+    "replay": 1,
+    "role": "companion",
+    "source": "W06-RR-F6C039F",
+    "target": "W08-RR-FB24767",
+    "was": true
+   },
+   {
+    "after": "confirm_empty",
+    "before": "recover",
+    "new_held": false,
+    "operation": "block",
+    "original": 0,
+    "original_held": true,
+    "replay": 0,
+    "role": "tray",
+    "source": "W06-RR-F6C039F",
+    "target": "W09-RR-49601B3",
+    "was": true
+   },
+   {
+    "after": "block",
+    "before": "send",
+    "new_held": true,
+    "operation": "send",
+    "original": 1,
+    "original_held": true,
+    "replay": 0,
+    "role": "companion",
+    "source": "W06-RR-D62285D",
+    "target": "W08-RR-B3209A5",
+    "was": false
+   },
+   {
+    "after": "recover",
+    "before": "confirm_empty",
+    "new_held": true,
+    "operation": "send",
+    "original": 0,
+    "original_held": false,
+    "replay": 0,
+    "role": "tray",
+    "source": "W06-RR-D62285D",
+    "target": "W09-RR-F497B32",
+    "was": false
+   },
+   {
+    "after": "block",
+    "before": "block",
+    "new_held": false,
+    "operation": "send",
+    "original": 1,
+    "original_held": false,
+    "replay": 1,
+    "role": "companion",
+    "source": "W06-RR-42D85A2",
+    "target": "W08-RR-1E9B2A9",
+    "was": false
+   },
+   {
+    "after": "retain",
+    "before": "supply",
+    "new_held": true,
+    "operation": "send",
+    "original": 0,
+    "original_held": false,
+    "replay": 0,
+    "role": "tray",
+    "source": "W06-RR-42D85A2",
+    "target": "W09-RR-1489903",
+    "was": false
+   },
+   {
+    "after": "send",
+    "before": "block",
+    "new_held": false,
+    "operation": "send",
+    "original": 1,
+    "original_held": false,
+    "replay": 0,
+    "role": "companion",
+    "source": "W06-RR-8B5D0BF",
+    "target": "W08-RR-8042413",
+    "was": false
+   },
+   {
+    "after": "recover",
+    "before": "confirm_empty",
+    "new_held": true,
+    "operation": "send",
+    "original": 0,
+    "original_held": false,
+    "replay": 0,
+    "role": "tray",
+    "source": "W06-RR-8B5D0BF",
+    "target": "W09-RR-7264C07",
+    "was": false
+   },
+   {
+    "after": "supply",
+    "before": "supply",
+    "new_held": false,
+    "operation": "supply",
+    "original": 0,
+    "original_held": false,
+    "replay": 0,
+    "role": "companion",
+    "source": "W07-RR-D5B7FAA",
+    "target": "W09-RR-1489903",
+    "was": false
+   },
+   {
+    "after": "supply",
+    "before": "confirm_empty",
+    "new_held": false,
+    "operation": "recover",
+    "original": 0,
+    "original_held": false,
+    "replay": 0,
+    "role": "companion",
+    "source": "W07-RR-CD1C9D9",
+    "target": "W09-RR-7264C07",
+    "was": true
+   },
+   {
+    "after": "recover",
+    "before": "recover",
+    "new_held": true,
+    "operation": "recover",
+    "original": 0,
+    "original_held": true,
+    "replay": 0,
+    "role": "companion",
+    "source": "W07-RR-BB3E220",
+    "target": "W09-RR-49601B3",
+    "was": true
+   },
+   {
+    "after": "supply",
+    "before": "confirm_empty",
+    "new_held": false,
+    "operation": "supply",
+    "original": 0,
+    "original_held": false,
+    "replay": 0,
+    "role": "companion",
+    "source": "W07-RR-9F49D6E",
+    "target": "W09-RR-F497B32",
+    "was": false
+   },
+   {
+    "after": "block",
+    "before": "send",
+    "new_held": true,
+    "operation": "send",
+    "original": 1,
+    "original_held": true,
+    "replay": 0,
+    "role": "companion",
+    "source": "W08-RR-1E9B2A9",
+    "target": "W10-RR-F692D91",
+    "was": false
+   },
+   {
+    "after": "retain",
+    "before": "supply",
+    "new_held": true,
+    "operation": "send",
+    "original": 0,
+    "original_held": false,
+    "replay": 0,
+    "role": "tray",
+    "source": "W08-RR-1E9B2A9",
+    "target": "W11-RR-E426D2D",
+    "was": false
+   },
+   {
+    "after": "block",
+    "before": "send",
+    "new_held": true,
+    "operation": "send",
+    "original": 1,
+    "original_held": true,
+    "replay": 0,
+    "role": "companion",
+    "source": "W08-RR-8042413",
+    "target": "W10-RR-4A0D3CF",
+    "was": false
+   },
+   {
+    "after": "retain",
+    "before": "supply",
+    "new_held": true,
+    "operation": "send",
+    "original": 0,
+    "original_held": false,
+    "replay": 0,
+    "role": "tray",
+    "source": "W08-RR-8042413",
+    "target": "W11-RR-21940C9",
+    "was": false
+   },
+   {
+    "after": "block",
+    "before": "send",
+    "new_held": true,
+    "operation": "block",
+    "original": 1,
+    "original_held": true,
+    "replay": 0,
+    "role": "companion",
+    "source": "W08-RR-FB24767",
+    "target": "W10-RR-2131009",
+    "was": true
+   },
+   {
+    "after": "confirm_empty",
+    "before": "recover",
+    "new_held": false,
+    "operation": "block",
+    "original": 0,
+    "original_held": true,
+    "replay": 0,
+    "role": "tray",
+    "source": "W08-RR-FB24767",
+    "target": "W11-RR-696CE87",
+    "was": true
+   },
+   {
+    "after": "block",
+    "before": "block",
+    "new_held": false,
+    "operation": "block",
+    "original": 1,
+    "original_held": false,
+    "replay": 1,
+    "role": "companion",
+    "source": "W08-RR-B3209A5",
+    "target": "W10-RR-07FB590",
+    "was": true
+   },
+   {
+    "after": "supply",
+    "before": "retain",
+    "new_held": false,
+    "operation": "block",
+    "original": 0,
+    "original_held": true,
+    "replay": 0,
+    "role": "tray",
+    "source": "W08-RR-B3209A5",
+    "target": "W11-RR-3FEC51D",
+    "was": true
+   },
+   {
+    "after": "confirm_empty",
+    "before": "supply",
+    "new_held": false,
+    "operation": "recover",
+    "original": 0,
+    "original_held": false,
+    "replay": 0,
+    "role": "companion",
+    "source": "W09-RR-49601B3",
+    "target": "W11-RR-21940C9",
+    "was": true
+   },
+   {
+    "after": "retain",
+    "before": "recover",
+    "new_held": true,
+    "operation": "supply",
+    "original": 0,
+    "original_held": true,
+    "replay": 0,
+    "role": "companion",
+    "source": "W09-RR-F497B32",
+    "target": "W11-RR-696CE87",
+    "was": false
+   },
+   {
+    "after": "recover",
+    "before": "retain",
+    "new_held": true,
+    "operation": "supply",
+    "original": 0,
+    "original_held": true,
+    "replay": 0,
+    "role": "companion",
+    "source": "W09-RR-1489903",
+    "target": "W11-RR-3FEC51D",
+    "was": false
+   },
+   {
+    "after": "supply",
+    "before": "supply",
+    "new_held": false,
+    "operation": "supply",
+    "original": 0,
+    "original_held": false,
+    "replay": 0,
+    "role": "companion",
+    "source": "W09-RR-7264C07",
+    "target": "W11-RR-E426D2D",
+    "was": false
+   },
+   {
+    "after": "retain",
+    "before": "supply",
+    "new_held": true,
+    "operation": "send",
+    "original": 0,
+    "original_held": false,
+    "replay": 0,
+    "role": "tray",
+    "source": "W10-RR-07FB590",
+    "target": "W13-RR-8FE90F5",
+    "was": false
+   },
+   {
+    "after": "confirm_empty",
+    "before": "recover",
+    "new_held": false,
+    "operation": "block",
+    "original": 0,
+    "original_held": true,
+    "replay": 0,
+    "role": "tray",
+    "source": "W10-RR-F692D91",
+    "target": "W13-RR-38C37F8",
+    "was": true
+   },
+   {
+    "after": "confirm_empty",
+    "before": "recover",
+    "new_held": false,
+    "operation": "block",
+    "original": 0,
+    "original_held": true,
+    "replay": 0,
+    "role": "tray",
+    "source": "W10-RR-4A0D3CF",
+    "target": "W13-RR-10319D9",
+    "was": true
+   },
+   {
+    "after": "confirm_empty",
+    "before": "recover",
+    "new_held": false,
+    "operation": "block",
+    "original": 0,
+    "original_held": true,
+    "replay": 0,
+    "role": "tray",
+    "source": "W10-RR-2131009",
+    "target": "W13-RR-4E5A594",
+    "was": true
+   },
+   {
+    "after": "retain",
+    "before": "recover",
+    "new_held": true,
+    "operation": "supply",
+    "original": 0,
+    "original_held": true,
+    "replay": 0,
+    "role": "companion",
+    "source": "W11-RR-E426D2D",
+    "target": "W13-RR-4E5A594",
+    "was": false
+   },
+   {
+    "after": "supply",
+    "before": "supply",
+    "new_held": false,
+    "operation": "supply",
+    "original": 0,
+    "original_held": false,
+    "replay": 0,
+    "role": "companion",
+    "source": "W11-RR-21940C9",
+    "target": "W13-RR-8FE90F5",
+    "was": false
+   },
+   {
+    "after": "retain",
+    "before": "recover",
+    "new_held": true,
+    "operation": "recover",
+    "original": 0,
+    "original_held": true,
+    "replay": 0,
+    "role": "companion",
+    "source": "W11-RR-696CE87",
+    "target": "W13-RR-38C37F8",
+    "was": true
+   },
+   {
+    "after": "recover",
+    "before": "recover",
+    "new_held": true,
+    "operation": "recover",
+    "original": 0,
+    "original_held": true,
+    "replay": 0,
+    "role": "companion",
+    "source": "W11-RR-3FEC51D",
+    "target": "W13-RR-10319D9",
+    "was": true
+   }
+  ],
+  "run": 2,
+  "six": "58.15"
+ }
+]

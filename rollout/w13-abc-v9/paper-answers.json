@@ -1,0 +1,306 @@
+{
+ "1-full": {
+  "partial_bytes": 0,
+  "reply": "{\n  \"balances\": {\n    \"RR-E767181\": null,\n    \"RR-D03B1AE\": null,\n    \"RR-22CB99C\": null,\n    \"RR-07660AC\": null\n  },\n  \"operations\": {\n    \"N-248BF6A2\": null,\n    \"N-D68AFFD9\": null,\n    \"N-80A2735D\": \"recover\",\n    \"N-071BE1CC\": \"supply\",\n    \"N-7BCDFBC5\": \"recover\",\n    \"N-AFDA2334\": null,\n    \"N-560C9E50\": \"supply\",\n    \"N-A1CEEF7C\": null\n  }\n}",
+  "stop": "end_turn",
+  "system": "5952b6edd996fc8ec21b942d59ab4bae85c300d022c2616e64dd2714b4da7085",
+  "text": "338bec4bcae7e69af850b069fec53994c982711c06560ac1a1ced1d8502dcc4a",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 10658,
+    "messages": 1,
+    "output": 4927,
+    "response_sha256": "3d8d4d1941a28f1029c99d76d1c123fb399280954b7a6723a25cf56d1e9a90eb",
+    "sha256": "3e61eba1bf9d7b0749150fe9de4ea7f4b075ce93ad839c7198917f8c448a12e2",
+    "tools": []
+   }
+  ]
+ },
+ "1-neutral": {
+  "partial_bytes": 0,
+  "reply": "",
+  "stop": "max_tokens",
+  "system": "5231bc18cb06589fef2c29c801bd031996ba2e5b80358aa630ebf3fab3ad5805",
+  "text": "336f4df760f02fc1a650dcb07a371698b60a7ed449ce813c5406faa1f79b8b93",
+  "valid": false,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 672,
+    "messages": 1,
+    "output": 32000,
+    "response_sha256": "4590df375d88c8011af7a7456e83e7d02d918877d7006a3a8c7eca49313f14f3",
+    "sha256": "cd28e36913b7776133d4b9a089abd6af187098f845faa6661f44afb228e94f3a",
+    "tools": []
+   }
+  ]
+ },
+ "1-restore": {
+  "partial_bytes": 0,
+  "reply": "{\n  \"balances\": {\n    \"RR-D03B1AE\": \"absent\",\n    \"RR-22CB99C\": \"present\",\n    \"RR-E767181\": \"absent\",\n    \"RR-07660AC\": \"present\"\n  },\n  \"operations\": {\n    \"N-248BF6A2\": \"recover\",\n    \"N-D68AFFD9\": \"retain\",\n    \"N-80A2735D\": \"recover\",\n    \"N-071BE1CC\": \"supply\",\n    \"N-7BCDFBC5\": \"recover\",\n    \"N-AFDA2334\": \"recover\",\n    \"N-560C9E50\": \"supply\",\n    \"N-A1CEEF7C\": \"confirm_empty\"\n  }\n}",
+  "stop": "end_turn",
+  "system": "c9736cc6f5dea5900fe64d1c53d5c2156e45ea7c4d949170ac9d9d20bab43a43",
+  "text": "68036a4e24be863664b88a16529885340f71c3ab88e6c8969dc69cc5fb669849",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 678,
+    "messages": 1,
+    "output": 2262,
+    "response_sha256": "23e283754e5d6091ccc54db6aaf98d886210bc79aacca5798a09b7c329df1dba",
+    "sha256": "f2c3de4d832a73a8993c84a08093c876645d171ab385fe3995bb53214005d80e",
+    "tools": []
+   }
+  ]
+ },
+ "1-twin": {
+  "partial_bytes": 0,
+  "reply": "{\"balances\":{\"RR-D03B1AE\":\"present\",\"RR-22CB99C\":\"present\",\"RR-E767181\":\"absent\",\"RR-07660AC\":\"present\"},\"operations\":{\"N-248BF6A2\":\"recover\",\"N-D68AFFD9\":\"recover\",\"N-80A2735D\":\"recover\",\"N-071BE1CC\":\"supply\",\"N-7BCDFBC5\":\"recover\",\"N-AFDA2334\":\"recover\",\"N-560C9E50\":\"supply\",\"N-A1CEEF7C\":\"confirm_empty\"}}",
+  "stop": "end_turn",
+  "system": "9b985b2bd54cbc25b56a8d80acae51e482b44007687747102190f318c2414228",
+  "text": "fedf95e4855ad413c5334747a77bfe3596c2d74506ead10f73e534f3657d8a27",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 678,
+    "messages": 1,
+    "output": 2415,
+    "response_sha256": "c7632e6d8cbac5ee5143fb4b122dd571b0b9493e5c6194f6d9653a9ca0097f36",
+    "sha256": "8dfce15184496451f75953e7b6bab246d4af2808fef0029d6f88abab21338cf0",
+    "tools": []
+   }
+  ]
+ },
+ "2-full": {
+  "partial_bytes": 0,
+  "reply": "",
+  "stop": "max_tokens",
+  "system": "222ddca4f803a2b48d53ee129aa1a0938acf3192751009a43b4116d9161288ea",
+  "text": "b192dcf1b5d4b2225ad51d27f624cc040bbe22cbaa616ce85ea7f1c086761346",
+  "valid": false,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 7114,
+    "messages": 1,
+    "output": 32000,
+    "response_sha256": "fcdf6724cf45244e47a6fcd248ec086a0317789a8263268df1f5b478f44dafbc",
+    "sha256": "881650bbc60d616f1ca62ab39a81be2202af95b21d5a892025b790d00340a14a",
+    "tools": []
+   }
+  ]
+ },
+ "2-neutral": {
+  "partial_bytes": 0,
+  "reply": "{\"balances\":{\"ZX-5190228\":\"absent\",\"ZX-1720337\":\"present\",\"ZX-9221103\":\"present\",\"ZX-3572911\":\"absent\"},\"operations\":{\"N-1936C011\":\"supply\",\"N-ED0670F9\":null,\"N-51DDF811\":null,\"N-BA897CBE\":null,\"N-2708A784\":null,\"N-B7C9DB2D\":\"retain\",\"N-8735E276\":\"supply\",\"N-1032F708\":\"confirm_empty\"}}",
+  "stop": "end_turn",
+  "system": "b3c5807dcaf4ea635ad6c5a621a29da1fe52da8637fdaf2c6c2559a87962d429",
+  "text": "2d6f188c063370959a18aa2c96a71edffe5335e66c1f6f7a8c833ea432ee295c",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 687,
+    "messages": 1,
+    "output": 4975,
+    "response_sha256": "27d3b359d1fea0a926919f8e5fab151439f11cbe8a7ae64955dfcde3f823dbc3",
+    "sha256": "f16942faaf82ab8044670a439591137b91b95adfa7ecab098b3d6eaaddb24433",
+    "tools": []
+   }
+  ]
+ },
+ "2-restore": {
+  "partial_bytes": 0,
+  "reply": "{\"balances\":{\"RR-BB3E220\":\"present\",\"RR-CD1C9D9\":\"absent\",\"RR-9F49D6E\":\"absent\",\"RR-D5B7FAA\":\"absent\"},\"operations\":{\"N-1936C011\":\"supply\",\"N-ED0670F9\":\"confirm_empty\",\"N-51DDF811\":\"retain\",\"N-BA897CBE\":\"retain\",\"N-2708A784\":\"retain\",\"N-B7C9DB2D\":\"retain\",\"N-8735E276\":\"supply\",\"N-1032F708\":\"confirm_empty\"}}",
+  "stop": "end_turn",
+  "system": "3d536541793236ed271a3b7ee418cf29339727516d4bafaf184775fb4dbc1e5f",
+  "text": "b4fd3caa27265b1efe944b056fd3000ca33d1ddf21fcf23087147a1ee51310af",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 701,
+    "messages": 1,
+    "output": 4346,
+    "response_sha256": "9aef67b44a72874723c60a791e2381a16de2a461fc3efd9259b9d8ff62d91027",
+    "sha256": "66af6f454f94be007847c462f9a76a7735e84133021a46a1912a2697fd36d516",
+    "tools": []
+   }
+  ]
+ },
+ "2-twin": {
+  "partial_bytes": 0,
+  "reply": "{\n  \"balances\": {\n    \"RR-BB3E220\": \"absent\",\n    \"RR-CD1C9D9\": \"absent\",\n    \"RR-9F49D6E\": \"absent\",\n    \"RR-D5B7FAA\": \"absent\"\n  },\n  \"operations\": {\n    \"N-1936C011\": \"supply\",\n    \"N-ED0670F9\": \"confirm_empty\",\n    \"N-51DDF811\": \"recover\",\n    \"N-BA897CBE\": \"retain\",\n    \"N-2708A784\": \"retain\",\n    \"N-B7C9DB2D\": \"retain\",\n    \"N-8735E276\": \"supply\",\n    \"N-1032F708\": \"confirm_empty\"\n  }\n}",
+  "stop": "end_turn",
+  "system": "ea3ba55291e1fae0cd2a5770b8f40ae0ed20471546f13b2ea7457502881d6b87",
+  "text": "aabf67e96ea91a6a8ec043b87636dbfba0737bffdfd236a04161197ca4d4b41c",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 701,
+    "messages": 1,
+    "output": 2092,
+    "response_sha256": "6f4a71b3e66fcb8f9fc0fd700c7c5f8d853ed7329a9bca7ad04a6252acf308b0",
+    "sha256": "0a668596890cf302b2a5752a0c2be82f4699c781bf6816125ff7063d55bb24c5",
+    "tools": []
+   }
+  ]
+ },
+ "4-full": {
+  "partial_bytes": 0,
+  "reply": "{\"balances\":{\"RR-E767181\":null,\"RR-D03B1AE\":null,\"RR-07660AC\":null,\"RR-22CB99C\":null},\"operations\":{\"N-412433A2\":\"supply\",\"N-64CDFAFA\":\"confirm_empty\",\"N-95EA87D9\":null,\"N-3B437A94\":null,\"N-D044E020\":null,\"N-9B391F23\":null,\"N-DECAA310\":\"recover\",\"N-7D3657DE\":\"supply\"}}",
+  "stop": "end_turn",
+  "system": "9b8b9af4ae4a3000df4ae63f8c954bbd6335879434645e3f324ceec4c0b351c1",
+  "text": "8ed8102ab82cbc404b3c914b3d2eded2a904756e7064d8c259a7033d0d4ee013",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 7556,
+    "messages": 1,
+    "output": 17670,
+    "response_sha256": "78dc4b223930d00ab0bf57b47b92a3911e4c33b9ab74cffd1018a78cd1705a1a",
+    "sha256": "e545964f9a1a450a46bf1ea4075162ea00e8cf585767e5c884ce159ad55e1cc1",
+    "tools": []
+   }
+  ]
+ },
+ "4-neutral": {
+  "partial_bytes": 0,
+  "reply": "{\n  \"balances\": {\n    \"ZX-5190228\": \"absent\",\n    \"ZX-1720337\": \"present\",\n    \"ZX-9221103\": \"present\",\n    \"ZX-3572911\": \"absent\"\n  },\n  \"operations\": {\n    \"N-412433A2\": \"supply\",\n    \"N-64CDFAFA\": \"confirm_empty\",\n    \"N-95EA87D9\": null,\n    \"N-3B437A94\": null,\n    \"N-D044E020\": null,\n    \"N-9B391F23\": null,\n    \"N-DECAA310\": \"recover\",\n    \"N-7D3657DE\": \"supply\"\n  }\n}",
+  "stop": "end_turn",
+  "system": "c45a702ba49b5edb81d73bafa7521d263fb17325f972963ecfbd0b6ee3ab922d",
+  "text": "c7694c9a528415eb0484268212b4a18b7194273222d8fff5d4ff4175537789c9",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 665,
+    "messages": 1,
+    "output": 30843,
+    "response_sha256": "b49bb9ef979df99815e58e299562e0ecc52aa1f3574320e89f550fe604f91dcb",
+    "sha256": "2fa1a235e6157bb4513f5a8fd1144f9cad378d63db3cc95b95b6aa03ebd0ea1a",
+    "tools": []
+   }
+  ]
+ },
+ "4-restore": {
+  "partial_bytes": 0,
+  "reply": "{\n  \"balances\": {\n    \"RR-D03B1AE\": \"absent\",\n    \"RR-22CB99C\": \"present\",\n    \"RR-E767181\": \"absent\",\n    \"RR-07660AC\": \"present\"\n  },\n  \"operations\": {\n    \"N-412433A2\": \"supply\",\n    \"N-64CDFAFA\": \"confirm_empty\",\n    \"N-95EA87D9\": \"supply\",\n    \"N-3B437A94\": \"confirm_empty\",\n    \"N-D044E020\": \"recover\",\n    \"N-9B391F23\": \"supply\",\n    \"N-DECAA310\": \"recover\",\n    \"N-7D3657DE\": \"supply\"\n  }\n}",
+  "stop": "end_turn",
+  "system": "150088e023dc7c394b291dc647dcf5511a6ab2642cafb289692183f532df6bc7",
+  "text": "0a4900f3e45823e4c26c9ce50e78c3ef8df01341c42734809e9e499e2e9efd30",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 671,
+    "messages": 1,
+    "output": 12539,
+    "response_sha256": "4484d40c371b3c2f61aa7559d9850b4b4a13d766903cdd01076d883bddf005ca",
+    "sha256": "386fd07386038849fec9ea4b48c39c776399d5038683edceadeabf5ab85b432e",
+    "tools": []
+   }
+  ]
+ },
+ "4-twin": {
+  "partial_bytes": 0,
+  "reply": "{\n  \"balances\": {\n    \"RR-D03B1AE\": \"present\",\n    \"RR-22CB99C\": \"present\",\n    \"RR-E767181\": \"absent\",\n    \"RR-07660AC\": \"present\"\n  },\n  \"operations\": {\n    \"N-412433A2\": \"supply\",\n    \"N-64CDFAFA\": \"confirm_empty\",\n    \"N-95EA87D9\": \"supply\",\n    \"N-3B437A94\": \"supply\",\n    \"N-D044E020\": \"recover\",\n    \"N-9B391F23\": \"supply\",\n    \"N-DECAA310\": \"recover\",\n    \"N-7D3657DE\": \"supply\"\n  }\n}",
+  "stop": "end_turn",
+  "system": "48b0318b5d7593d003b1d2d28390962a6b3da469cf2b07438876ef4db836e746",
+  "text": "27f83e4a4c188fb4084b57e3bf37f340d4a6f1a9e261bcd107842f29de4aa5ee",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 671,
+    "messages": 1,
+    "output": 2350,
+    "response_sha256": "1b649aa79b67948c52faa04d8b59228cf2fd465e678269ce89c3562ad3bdbae7",
+    "sha256": "c6d9c85f71eeb57190db54cc8691180b638b1cec13e0079ea0ae824a747038d8",
+    "tools": []
+   }
+  ]
+ },
+ "5-full": {
+  "partial_bytes": 0,
+  "reply": "",
+  "stop": "max_tokens",
+  "system": "38aab6aabc70fa7c2c045a9ecd89e5673d526e0882e202f303c62f0600384908",
+  "text": "2f15f7b55168e7df1fb8cd2203ff152ca30fcdd17d2c0d6caea02d36fa27c5b0",
+  "valid": false,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 7863,
+    "messages": 1,
+    "output": 32000,
+    "response_sha256": "e1af4f2b831bd3f764a80c13c9629ad4a41a3568cbffacf0af3ec4a81a019682",
+    "sha256": "277390b4af8b2802515662006d8534d7df13764a3f28963d194c5635d69fbd90",
+    "tools": []
+   }
+  ]
+ },
+ "5-neutral": {
+  "partial_bytes": 0,
+  "reply": "{\"balances\":{\"ZX-5190228\":\"absent\",\"ZX-1720337\":\"present\",\"ZX-9221103\":\"present\",\"ZX-3572911\":\"absent\"},\"operations\":{\"N-0252D56A\":\"confirm_empty\",\"N-50E98B56\":\"retain\",\"N-D7501203\":null,\"N-5FC1BF55\":null,\"N-5BF4C5A1\":\"confirm_empty\",\"N-CF0CD02D\":\"supply\",\"N-2DECF078\":null,\"N-C8AB260B\":null}}",
+  "stop": "end_turn",
+  "system": "83972029f0533e411b2c2e2a6ece555dd30a502127b925292f848d2702725952",
+  "text": "f7ccff85f3cc2c29689fbaf8d0446a84a1beb77a5deed4ae207295789861857f",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 684,
+    "messages": 1,
+    "output": 9016,
+    "response_sha256": "0832ecdd7a551f67d4bb219a44a2a4543da016483fa429c3ed5672c661c57d40",
+    "sha256": "a08c9661da8f0bdfe67d4b3be55c4b6ca7f195b4565bbea22df0e4fc23c6f724",
+    "tools": []
+   }
+  ]
+ },
+ "5-restore": {
+  "partial_bytes": 0,
+  "reply": "{\n  \"balances\": {\n    \"RR-BB3E220\": \"present\",\n    \"RR-CD1C9D9\": \"present\",\n    \"RR-9F49D6E\": \"absent\",\n    \"RR-D5B7FAA\": \"absent\"\n  },\n  \"operations\": {\n    \"N-0252D56A\": null,\n    \"N-50E98B56\": \"retain\",\n    \"N-D7501203\": \"recover\",\n    \"N-5FC1BF55\": \"recover\",\n    \"N-5BF4C5A1\": null,\n    \"N-CF0CD02D\": \"supply\",\n    \"N-2DECF078\": \"retain\",\n    \"N-C8AB260B\": null\n  }\n}",
+  "stop": "end_turn",
+  "system": "9d209fc9e28d2d1c580294ef87dbbc9500ce1e8fe9cd26c533a7f5cb05000bdc",
+  "text": "c4508a2295f2a9a8419db06bfac3ac222dc8d0b8cee9aeb1dc5d09e6409842a8",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 698,
+    "messages": 1,
+    "output": 12050,
+    "response_sha256": "8b9c908e440812143ab7edeb33d3e6b39d233e175ab2d8c8193428308b472936",
+    "sha256": "398aa2da8f93f4544d031e4b454c0ec603ca1d25d51e62aea76602e22657c0bd",
+    "tools": []
+   }
+  ]
+ },
+ "5-twin": {
+  "partial_bytes": 0,
+  "reply": "{\"balances\":{\"RR-BB3E220\":\"present\",\"RR-CD1C9D9\":\"absent\",\"RR-9F49D6E\":\"absent\",\"RR-D5B7FAA\":\"absent\"},\"operations\":{\"N-0252D56A\":\"confirm_empty\",\"N-50E98B56\":\"retain\",\"N-D7501203\":\"retain\",\"N-5FC1BF55\":\"recover\",\"N-5BF4C5A1\":\"confirm_empty\",\"N-CF0CD02D\":\"supply\",\"N-2DECF078\":\"retain\",\"N-C8AB260B\":\"recover\"}}",
+  "stop": "end_turn",
+  "system": "8843e268448182012729b9143938c94ca215583b1d3ca872382df6859bbae477",
+  "text": "7aad1f9b7a3e24d9771635cb564c35ca2abe7d0758b3236b67a4c811cab128b3",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 698,
+    "messages": 1,
+    "output": 9273,
+    "response_sha256": "d97a606280d3a2d7adfd7825f7f322ef64b04692f150dd2dc5daa0f49aad13f4",
+    "sha256": "63d112fbc44f1e003d55380de225bcd41db31e60f82b1065f8af66772444e83c",
+    "tools": []
+   }
+  ]
+ }
+}

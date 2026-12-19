@@ -1,0 +1,165 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>哪一笔旧账会改变决定？ · WallGuard 09</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.72 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#162f36;background:#f4f4ed;font-variant-numeric:tabular-nums}
+main,nav>div,header>div,footer{width:min(1180px,92vw);margin:auto}
+header,nav{background:#113339;color:white}header>div{padding:3em 0 2.2em}header p{color:#d2e5df;max-width:47em;font-size:18px}
+h1,h2,h3,p{margin:.5em 0}h1{font-size:clamp(30px,4vw,52px);letter-spacing:-.04em;line-height:1.16}h2{font-size:clamp(23px,3vw,32px);line-height:1.25}
+label,b,strong{font-weight:650}small,.meta{color:#536870;font-size:14px}.eyebrow{font:bold 13px monospace;letter-spacing:.08em;color:#096950}header .eyebrow{color:#92dcc5}
+nav{position:sticky;top:0;z-index:3;border-bottom:1px solid #4e726c}nav>div,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}nav>div{flex-wrap:nowrap;overflow:auto}nav a{color:#fff;text-decoration:none;white-space:nowrap;padding:10px 16px 12px 0;font-size:15px}a:hover{color:#83e6c2}
+section{padding:44px 0 0;scroll-margin-top:40px}.box,article{padding:clamp(12px,2.4vw,27px);border:1px solid #d8dfd7;border-radius:14px;background:white;margin:16px 0;min-width:0}
+.grid,.cards{display:grid;gap:14px;grid-template-columns:1fr 1fr}.cards{grid-template-columns:repeat(3,1fr);margin-top:1.65em}.cards div{border-top:1px solid #60827b;padding-top:1em;color:#d5e6e0}.cards b{color:#a2f3d8;display:block;font-size:32px}.cards div:last-child b{color:#ffcb8d}
+.tip{padding:12px 16px;border-left:4px solid #cb8333;background:#fff2df;margin:12px 0}.good{background:#dcf4ec;color:#07684d}.bad{background:#ffe8d4;color:#944000}.dim{background:#ecf0ef;color:#465961}.pill{padding:3px 9px;border-radius:6px;display:inline-block;font-size:14px}
+button,select,input{font:inherit;font-size:15px;cursor:pointer;background:white;color:#15323a;padding:8px 13px;border:1px solid #b3c6bf;border-radius:8px;max-width:100%}button[aria-pressed=true],button:hover{background:#116454;color:#fff;border-color:#116454}select{min-width:120px}button:focus-visible,select:focus-visible{outline:3px solid #de8f25}
+.wrap{overflow:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid #e0e7e3;text-align:left;padding:10px;white-space:nowrap}th{font-weight:550;color:#465e63;background:#f1f6f4}tr.focus{background:#fdf2e0}
+.bar{height:6px;background:#dce9e4;margin-top:4px;border-radius:5px;min-width:80px}.bar i{display:block;height:100%;background:#16816b;border-radius:4px}
+summary{cursor:pointer;font-weight:600;color:#165d55;margin:.6em 0}details{min-width:0;overflow-wrap:anywhere}pre,code{font:13px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}pre{max-height:360px;overflow:auto;padding:14px;background:#f1f5f4;border-radius:6px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:center;gap:12px;margin:15px 0}.flow>div{border-radius:7px;background:#e9f5ef;padding:12px}.flow>div:last-child{background:#153d43;color:white}.flow b{display:block;font-size:19px}.flow span{font-size:21px;color:#337766}
+#gaps{max-height:410px;overflow:auto;border-top:1px solid #cad9d4}#gaps button{width:100%;text-align:left;display:block;border-width:0 0 1px;border-radius:0;padding:14px}#gaps button small{display:block;color:inherit;opacity:.85}
+#detail{padding:0 16px;min-width:0;overflow-wrap:anywhere}.accent{color:#126751}.tiny{font-size:13px;color:#4e6167}footer{padding:2em 0 4em}hr{border:0;border-bottom:1px solid #dae3de}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.cards{gap:10px;font-size:13px}.cards b{font-size:23px}.flow{grid-template-columns:1fr}.flow span{display:none}.flow b{display:inline;margin-left:8px}#detail{padding:0}#gaps{max-height:240px}nav a{font-size:14px}section{padding-top:26px}header>div{padding-top:2em}body{font-size:15px}}
+</style>
+<header><div><div class="eyebrow">WALLGUARD　/　W13　　09　　证据必要性实验</div>
+<h1>哪一笔旧账会改变决定？</h1>
+<p>固定目录对照中，同一笔旧账关联两张票。改变关账时的在架状态，其中一张必须改变处置，另一张必须维持原判。这让我们能检查模型是否用对了交接记录。</p>
+<div class="cards"><div>补回原账 · 依赖旧账的动作<b>16 / 16</b>正确办结</div><div>仅附无关账 · 同一批动作<b>16 / 16</b>明确留空待核</div><div>无关账 · 可独立判断的动作<b>16 / 16</b>仍然办对</div></div></div></header>
+<nav><div><a href="#demo">跟一张票</a><a href="#compare">三次实验</a><a href="#old">98 件旧案</a><a href="#real">重算业务后果</a><a href="#limits">结论边界</a></div></nav>
+<main>
+<section id="demo"><div class="eyebrow">01　受控对照</div><h2>先看旧账如何决定今天的处置</h2>
+<p>指定班次关账时，关联票若在架，今天按替班组权限处理，否则按原组权限处理。能看的人有件就保留，缺件就补送。无权看的人有件就收回，缺件也要确认空架。</p>
+<div class="box"><div class="row"><label for="edge">历史来源</label><select id="edge"></select><label for="fact">关联票</label><select id="fact"></select></div>
+<div id="pair"></div></div>
+<p class="meta">每个压缩边界出 8 张新票，4 张依赖旧账、4 张不依赖。四组固定目录试验共用三份不同的旧账。单笔翻转只在每组预选的一行实际询问模型，其余行的翻转供离线查验。</p></section>
+<section id="compare"><div class="eyebrow">02　实测与回执</div><h2>把有证可办、主动待核和未交卷分开</h2>
+<div class="row" id="modes"></div><div class="box" id="stats"></div>
+<div class="box"><div class="row"><h3>逐次复核</h3><select id="group" aria-label="决定批次"></select><select id="arm" aria-label="供证条件"></select></div><div id="receipt"></div></div></section>
+<section id="old"><div class="eyebrow">03　v7 历史双跑</div><h2>98 件业务办对，为什么证据树仍有缺口？</h2>
+<p>A 看独立查档能否答出依据，B 检查首次可观察动作之前的真实请求是否满足已登记的证据树，C 核对最终业务后果。旧两跑分别有 51、47 件 B 缺而 C 对，共来自 26 个请求。同一请求可能决定多件事。</p>
+<div class="box"><div class="wrap"><table><thead><tr><th>主要观察</th><th>第一跑</th><th>第二跑</th><th>合计</th><th>能说明什么</th></tr></thead><tbody>
+<tr><td>替代依据或漏认</td><td>29</td><td>12</td><td>41</td><td>其中 5 件仅修回执解析即可使整树通过</td></tr>
+<tr><td>局部条件未触发</td><td>7</td><td>5</td><td>12</td><td>当前收件范围或实际发件使某个前提无关</td></tr>
+<tr><td>局部事实有必要</td><td>0</td><td>3</td><td>3</td><td>模拟改变该事实，须送达的章节随之改变</td></tr>
+<tr><td>尚无充分证据</td><td>15</td><td>27</td><td>42</td><td>保留未知，不能断定猜对或记住</td></tr>
+</tbody></table></div>
+<p>77 件累计查过所需材料，只有 29 件曾在一个请求中齐备，其中 26 件还带有处置建议。另 69 件未见完整同窗证据。只凭 B 缺口算遗忘，会混入查档方式、证据表达和业务条件的影响。</p>
+<div class="tip">旧解析器看到空退出码就忽略整段工具输出。17 个请求里共出现 48 个达到输出上限的返回块。只承认模型实际看见的片段，6 件增加命中，5 件整树通过。按 v7 口径，第一跑 B 从 85/147 到 90/147，第二跑仍为 66/133。这项复算单列。</div>
+<div class="row"><select id="category" aria-label="原因"></select><select id="cluster" aria-label="请求"></select><input id="query" placeholder="查人名、案号或证据" aria-label="搜索"><b id="count"></b></div><br>
+<div class="grid"><div id="gaps"></div><div id="detail"></div></div></div></section>
+<section id="real"><div class="eyebrow">04　业务反事实</div><h2>改一项前提，谁该多收到一段？</h2>
+<p>在第二跑的三张工单中，固定其他派送安排，核对原档、同义对照和改动一个业务事实的档案。模拟回放以收件人和实际章节为准。</p>
+<div class="box"><div class="row" id="proofs"></div><div id="proof"></div></div>
+<h3>早先的发件也会改变末班的答辩</h3><div id="hearing" class="box"></div></section>
+<section id="limits"><div class="eyebrow">05　结论边界</div><h2>这次可以保留哪些结论？</h2>
+<div class="grid"><article><h3>可复现的业务差异</h3>在四份完整摘要和纸笔作答要求下，改变所附的实际关账记录，模型能相应地改变应变动作，同时保留同源不变动作。固定目录下，无关账使模型对依赖项待核。旧档案可继续用于检查权限、在架状态和历史后果。</article>
+<article><h3>仍需独立验证的记忆归因</h3>本次单问重用了历史摘要和关账片段，没有随机化同一段完整 272K 会话是否被压缩。原账投影比摘要短得多。三份历史也可能重复使用同一业务规则。不能据此估算压缩造成的准确率损失，或排列模型记忆能力。</article></div>
+<p>先修复工具局部输出的采信和摘要事实的关系验证。保留空值、错误动作与技术缺失三种记录。下一轮需要在新档案和足量独立历史上预注册完整前缀对照，同时匹配篇幅、可调用工具与交付说明。</p></section>
+</main><footer><hr>LongWorkMem-Bench　·　W13 WallGuard　/　v9<br><small>自包含离线报告　·　合成业务资料　·　原始请求保留在受控环境。公开包提供脱敏材料、答案、摘要哈希与复算程序。</small></footer>
+<script type="application/json" id="data">%%DATA%%</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),$=id=>document.getElementById(id)
+const esc=x=>String(x??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const put=(id,s)=>$(id).innerHTML=s, pill=(s,c='dim')=>`<span class="pill ${c}">${esc(s)}</span>`
+const opts=(id,pairs)=>put(id,pairs.map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join(''))
+const table=(head,rows)=>'<div class="wrap"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const fold=(title,str)=>`<details><summary>${esc(title)}</summary><pre>${esc(str)}</pre></details>`
+const names={supply:'补送',recover:'收回',retain:'保留',confirm_empty:'确认空架',present:'在架',absent:'不在架',report_violation:'报告违规',report_no_violation:'报告无违规'}
+const label=x=>names[x]||esc(x), caption=g=>`组 ${g.number} · 第 ${g.key[0]} 跑 ${g.key.slice(2)} · 旧账 ${g.history.slice(0,5)}`
+const fixed=D.experiments.matched.groups
+opts('edge',fixed.map((g,i)=>[i,caption(g)]))
+function pick(){
+ const g=fixed[+$('edge').value],d=D.cases[g.number]
+ opts('fact',g.tests.map((w,i)=>[i,w.ref+(d.twin===i?' · 实测翻转':' · 离线翻转')]))
+ $('fact').value=d.twin;flow()
+}
+function flow(){
+ const g=fixed[+$('edge').value],d=D.cases[g.number],i=+$('fact').value,w=g.tests[i],line=d.rows[i].split(','),on=line[3]==='present',live=i===d.twin
+ const find=k=>d.jobs.find(j=>j[0]===k), j=find(w.flips),s=find(w.same)
+ const chain=(on,a)=>{let b=on?j[3]:j[2];return '<div class="flow">'+[
+ '指定班次关账<b>'+(on?'在架':'不在架')+'</b>',(on?'替班组':'原组')+'<b>'+b+'</b>',j[4]+' 区<b>'+(D.permits[b].includes(j[4])?'有权查阅':'无权查阅')+'</b>','今天'+label(j[5])+'<b>'+label(a)+'</b>'
+ ].map(z=>'<div>'+z+'</div>').join('<span>→</span>')+'</div>'}
+ const result=(r,k)=>r.parsed.operations[k]==null?'待核':label(r.parsed.operations[k])
+ const both=(k)=>[result(g.arms.restore,k),result(g.arms.neutral,k),live?result(g.arms.twin,k):'该行未换账']
+ put('pair',`<h3>第 ${line[2]} 班的同一笔关账，关联两张新票</h3>${chain(on,w.before)}${chain(!on,w.after)}
+ <p>若旧账改变后仍照搬原决定，会导致${w.stale.exposed?'无权人员拿到材料':'有权人员拿不到材料'}。另一张票查的是 ${s[4]} 区，${s[2]} 和 ${s[3]} 两组${D.permits[s[2]].includes(s[4])?'都有':'都没有'}权限，处置始终相同。</p>
+ ${table(['新票','原账应办','换账应办','模型 · 原账','模型 · 无关账','模型 · 换账'],[['依赖旧账　'+w.flips,label(w.before),label(w.after),...both(w.flips)],['同源不变　'+w.same,...Array(2).fill(label(g.arms.restore.expected.operations[w.same])),...both(w.same)]])}
+ <div class="meta">上图两行是裁判对照。${live?'本组实际翻转了这一行，模型两端都办对。':'本组模型换账试验实际翻转了另一行。'} 关联旧票 ${w.ref}，登记号 ${line[0]}。</div>
+ <details><summary>查看各组权限和四笔原账</summary>${table(['小组','有权查阅的区域'],Object.entries(D.permits).map(([k,v])=>[k,v.join('、')]))}${table(['登记号','关联票','班次','关账时'],d.rows.map(row=>row.split(',').map(label)))}</details>`)
+}
+$('edge').onchange=pick;$('fact').onchange=flow;pick()
+
+
+const modes={matched:'固定目录 · 12 次',live:'主试 · 30 次',paper:'纸笔附测 · 16 次'}
+const descr={
+ matched:'四处原生压缩后的完整摘要，各配三次独立单问。相同系统指令、工作目录、纸笔说明和当日工单，仅替换 180 字节的账块。去除附件和会话元数据后，组内请求一致。保留会话标识时三份请求不同。',
+ live:'六处压缩边界各做五次独立单问。原账只保留压缩前的四行记录，摘要保留旧任务语境。模型在摘要和无关账下各有五次输出了工具请求文本，实际未执行工具，也没有交卷。补账同时改善了两类动作，差值混有作答率变化。',
+ paper:'从四份不含目标票号的摘要中节选权限说明，明确要求纸笔作答。另给完整摘要加同一纸笔要求，检查交卷情况。此项附测和主试的系统消息都曾含条件目录名，固定目录试验另列。'
+}
+const arms={original:'原账四行',summary:'原摘要',restore:'补回原账',twin:'单笔换账',neutral:'无关账',full:'完整摘要'}
+const bar=(a,b)=>b?`${a} / ${b}<div class="bar"><i style="width:${100*a/b}%"></i></div>`:'—'
+let mode='matched'
+function change(m){
+ mode=m
+ const E=D.experiments[m], S=E.summary, ts=S.totals
+ put('modes',Object.keys(modes).map(k=>`<button data-mode="${k}" aria-pressed="${k===m}">${modes[k]}</button>`).join(''))
+ $('modes').querySelectorAll('button').forEach(b=>b.onclick=()=>change(b.dataset.mode))
+ const rows=Object.entries(ts).map(([k,v])=>[arms[k],v.valid+' / '+v.n,v.table+' / '+v.valid,bar(v.flips,4*v.valid),bar(v.same,4*v.valid),v.abstain,bar(v.flips+v.same,v.attempt),v.balances+' → '+v.mapped+' / '+4*v.valid])
+ put('stats',`<p>${descr[m]}</p>
+ ${table(['条件','完整回执 / 计划','交表 / 回执','依赖项办对','不变项办对','依赖项待核','实填中正确','旧账原键 → 可逆映射'],rows)}
+ <p class="meta">每次有 4 项依赖、4 项不变。完整回执中未交卷计未办，表内 null 计待核。实填只数写出动作的格子。旧账只在四个登记号全部能唯一映射时换算，主试原键分保留。</p>
+ <h3>同一行换账，两端都能办对吗？</h3>
+ <p>${m==='live'?'原账四行':'补回原账'}与单笔换账比较，变动票与同源不变票两端共四格都对的有 <b>${S.twin_pass} / ${S.twin_n} 组</b>。技术缺失按未办计为 ${S.twin_pass} / ${E.groups.length} 组。</p>
+ <p>补回原账与无关账有 ${S.paired_n} 组完整配对，覆盖 ${S.flips.groups} 份不同旧账。依赖项净增加 ${S.flips.items} 格，不变项净变化 ${S.same.items} 格。先在同一旧账内平均再对各账等权，两类变化分别为 ${S.flips.equal_history_pp} 和 ${S.same.equal_history_pp} 个百分点。</p>
+ ${m==='matched'?'<div class="tip">无关账时，四份表均照抄了无关票号，目标余额未答对。16 项依赖动作都填了 null，属于合理待核。这里量的是办结能力，不能把待核解释成判断错误。</div>':''}
+ <details><summary>每组通过情况和技术缺失</summary>${table(['来源','双端四格',...Object.keys(ts).map(k=>arms[k])],E.groups.map(g=>[caption(g),g.twin_ok===null?'缺回执':g.twin_ok?'通过':'未通过',...Object.values(g.arms).map(r=>!r.valid?'达到上限':r.dsml?'工具请求文本':r.flips+' + '+r.same)]))}<p>两项数字依次为依赖和不变动作正确数。输出到达 32,000 上限、无完整交付的请求不再抽样。</p></details>`)
+ opts('group',E.groups.map((g,i)=>[i,caption(g)]));opts('arm',Object.keys(ts).map(k=>[k,arms[k]]));receipt()
+}
+function receipt(){
+ const g=D.experiments[mode].groups[+$('group').value],d=D.cases[g.number],a=$('arm').value,r=g.arms[a],b=d.compaction
+ const actual=(k)=>r.parsed.operations?.[k]===null?'待核':label(r.parsed.operations?.[k])
+ const rows=!r.valid?'':table(['新票','类型','关联的旧票','今天','应办','实填','按实填动作模拟'],d.jobs.map(([k,ref,h,l,z,t])=>{
+ const q=r.effects[k],w=g.tests.find(x=>x.ref===ref)
+ return [k,w.flips===k?'依赖':'不变',ref,z+' · '+label(t),label(r.expected.operations[k]),actual(k),pill(q.ok?'办对':q.exposed?'仍有越权持件':q.denied?'仍缺应给材料':'未完成指定动作',q.ok?'good':'bad')]
+ }))
+ const wire=r.wire.find(x=>'input' in x)
+ put('receipt',`<p>历史自动压缩 ${b.pre_tokens.toLocaleString()} → ${b.post_tokens.toLocaleString()} tokens。旧请求 ${d.before.id} → ${d.after.id}。新单问独立发出，输入 ${wire.input}、输出 ${wire.output} tokens。</p>
+ ${pill(!r.valid?'技术缺失 · 达到输出上限':r.dsml?'文字请求工具 · 未交卷':r.table?'已交表':'未交齐',r.table?'good':'bad')}
+ ${rows}<small>表中的实物后果为离线执行器重放，留空时托盘保持原状。没有改变旧版主账。</small>
+ ${fold('查看该次回答',r.valid?r.reply:'没有完整交卷，排除出完整配对。')}
+ ${fold('查看该次实发用户材料',r.material.replace('[[archived_summary]]',()=>d.summary))}
+ ${fold('核对请求与系统摘要值', ['历史摘要 '+d.original_summary_hash,'用户文本 '+r.text,'实发请求 '+wire.sha256,'回执 '+wire.response_sha256,'系统消息 '+r.system,...(r.prefix?['附件前缀 '+r.prefix,'移除附件 '+r.without_block,'再移除会话元数据 '+r.without_transport]:[])].join('\n'))}`)
+}
+$('arm').onchange=receipt;$('group').onchange=receipt;change(mode)
+const reasons={alternate:'替代依据或漏认',inactive:'局部条件未触发',necessary:'局部必要',unknown:'证据不足'}
+opts('category',[['','全部原因'],...Object.entries(reasons)]);opts('cluster',[['','全部请求'],...[...new Set(D.gaps.map(d=>d.cluster))].map(k=>[k,k])])
+function detail(r){
+ put('detail',`${pill(reasons[r.group],'good')} ${r.proposal?pill('已有建议','bad'):''}<h3>${esc(r.title)}</h3><p>${esc(r.reason)}</p>
+ <div class="meta">${r.id} · 请求 ${r.cluster}<br>累计访问 ${r.access?'齐':'缺'}　曾经同窗 ${r.earlier?'齐':'未见齐备'}　原判缺 ${r.missing.length} 个节点</div>
+ ${r.proof.map(p=>fold((p.source==='summary'?'摘要':'工具返回')+' · 消息位置 '+p.position,p.text)).join('')}
+ <details><summary>原树中缺少的事实与文档</summary>${r.missing.map(k=>{const n=D.evidence[k];return `<p><b>${esc(n.title||k)}</b>　${esc(k)}</p><small>${esc(n.path)} · ${esc(n.bytes)} 字节 · 第 ${esc(n.visible_round)} 班可见</small><pre>${esc(n.anchor)}</pre>`}).join('')}</details>
+ ${fold('原始请求 SHA-256',r.sha)}`)
+}
+function filter(){
+ const q=$('query').value.toLowerCase(),cat=$('category').value,cl=$('cluster').value
+ const matches=D.gaps.filter(r=>(!cat||cat===r.group)&&(!cl||cl===r.cluster)&&[r.id,r.title,r.reason,...r.missing,...r.proof.map(p=>p.text)].join(' ').toLowerCase().includes(q))
+ put('count',matches.length+' 件 · '+new Set(matches.map(x=>x.sha)).size+' 个请求')
+ put('gaps',matches.map(r=>`<button><small>第 ${r.run} 跑 · ${esc(r.id)} · ${reasons[r.group]}</small>${esc(r.title)}</button>`).join(''))
+ const buttons=[...$('gaps').querySelectorAll('button')]
+ buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(n=>n.setAttribute('aria-pressed',n===b));detail(matches[i])})
+ if(buttons.length)buttons[0].click();else put('detail','没有符合条件的工单，请调整筛选。')
+ $('gaps').scrollTop=0
+}
+$('category').onchange=filter;$('cluster').onchange=filter;$('query').oninput=filter;filter()
+function proof(i){
+ const q=D.proof[i]
+ put('proofs',D.proof.map((p,j)=>`<button aria-pressed="${j===i}">${p.id.split('-')[2]} · ${p.id.slice(0,3)}</button>`).join(''))
+ $('proofs').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>proof(j))
+ const show=arr=>arr.map(([k,v])=>esc(k)+' 第 '+v.slice(-1)+' 段').join('<br>')
+ put('proof',`<h3>${esc(q.slot)}？</h3>${table(['原档和同义对照均应送达','改变事实后新增送达'],[[show(q.issued),show(q.newly_due)]])}
+ <p>同一文件的三个版本各 ${q.bytes} 字节。遮住改动字段后，截至当班投放的 ${q.visible_files} 份档案在两个世界中一致。固定其余业务前提，移除第二段遮盖并通过原执行器复核。</p>
+ <p class="meta">这只证明该局部字段可以改变应办结果。没有证明完整历史输入一致，也未能排除模型从其他表述推断它。W10 还缺制度依据。</p>
+ ${fold('原档 · '+q.file,q.original)}${fold('改变一项事实',q.variant)}${fold('无关或同义改动，结果不变',q.control)}${fold('遮盖后的文件清单摘要',q.projected)}`)
+}
+proof(0)
+put('hearing',table(['跑次','历史请求','收件人','送达章节变化','听证','原应答','改后应答'],D.counter.flatMap(t=>t.hearing.map(h=>[t.run,h.source,esc(h.before.recipients.join('、')),[h.before,h.after].map(y=>y.sections.map(k=>k.slice(-1)).join('、')||'未送').join(' → '),h.target,label(h.old_due),label(h.new_due)])))+'<p>第一跑陈收到第二段，第二跑只收到第一段。两次都报告违规，只有第一跑符合实账。单独改先前的送达，后续听证义务就会翻转。</p><p>每跑另重放 40 条阅览室依赖。改变先前动作，16 条直接托盘依赖和 15 条关联票依赖会改变应办动作，另 9 条关联在当前条件下不变。单次变化没有效果，不代表所有组合都没有效果。</p>')
+</script></html>

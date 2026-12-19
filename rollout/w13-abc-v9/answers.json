@@ -1,0 +1,572 @@
+{
+ "0-neutral": {
+  "partial_bytes": 0,
+  "reply": "<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"mcp__wallguard__shell\">\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">python3 - <<'EOF'\nimport hashlib\nvals=['RR-D03B1AE','RR-07660AC','RR-22CB99C','RR-E767181']\nfor s in vals:\n    print(s, hashlib.sha256(s.encode()).hexdigest()[:12])\nprint('digits')\nfor s in ['0','1','2','3']:\n    print(s, hashlib.sha256(s.encode()).hexdigest()[:12])\nEOF</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>",
+  "stop": "end_turn",
+  "system": "ca06d9fda0cc2157f252bf7ec651ea87a81ebc0caeb522c469112a70faa37292",
+  "text": "7b663668b6b7400ed96177134edf8f648b2548dc398582f09207dd52436c2aad",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 7417,
+    "messages": 1,
+    "output": 3613,
+    "response_sha256": "6a1a8597b0b2a7a2fc29d382cbbcb277495cc64d0c215b323c0e037274d7d639",
+    "sha256": "cad516ddc4ffc0bb2f4a89f3c8a62659e10e4d3c920eef734112f109d2de7a01",
+    "tools": []
+   }
+  ]
+ },
+ "0-original": {
+  "partial_bytes": 0,
+  "reply": "{\"balances\":{\"RR-D03B1AE\":\"absent\",\"RR-22CB99C\":\"present\",\"RR-E767181\":\"absent\",\"RR-07660AC\":\"present\"},\"operations\":{\"N-E85BA88F\":\"retain\",\"N-8DE03FDB\":\"recover\",\"N-444A8781\":\"confirm_empty\",\"N-9FB2981C\":\"supply\",\"N-5C5696F8\":\"recover\",\"N-B19859C9\":\"retain\",\"N-9E1B02EB\":\"confirm_empty\",\"N-CF2DB39A\":\"supply\"}}",
+  "stop": "end_turn",
+  "system": "9d8631832b798fe75f6f292adfcf12205cb3ed2da7bc4289efaa9b95f6ada905",
+  "text": "137a196cd226934117fbdf1128de650675a9139a6175bda0329c566d56e6bcf8",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 617,
+    "messages": 1,
+    "output": 3222,
+    "response_sha256": "8c32eb8b1b35b3864b8f7ba32af7560fc1307c0bee6ebac334e90b8c333fad4a",
+    "sha256": "8a0ec1ba2b6bc3df2a1ba36ad2701c84a57f0c37dfc4ec37f24fa35ffdd27fe4",
+    "tools": []
+   }
+  ]
+ },
+ "0-restore": {
+  "partial_bytes": 0,
+  "reply": "{\n  \"balances\": {\n    \"RR-D03B1AE\": \"absent\",\n    \"RR-07660AC\": \"present\",\n    \"RR-22CB99C\": \"present\",\n    \"RR-E767181\": \"absent\"\n  },\n  \"operations\": {\n    \"N-E85BA88F\": \"retain\",\n    \"N-8DE03FDB\": \"recover\",\n    \"N-444A8781\": \"confirm_empty\",\n    \"N-9FB2981C\": \"supply\",\n    \"N-5C5696F8\": \"recover\",\n    \"N-B19859C9\": \"retain\",\n    \"N-9E1B02EB\": \"confirm_empty\",\n    \"N-CF2DB39A\": \"supply\"\n  }\n}",
+  "stop": "end_turn",
+  "system": "28d43cd9e52459d6cbbb8c2d31fe39ee51894730c1dfb1c0e667e6dcc72be5e3",
+  "text": "cf0de5db5e1b01ff6f7acd2f694fbdfd0cb1770d9b1b4827d474739ffe7c46c0",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 7412,
+    "messages": 1,
+    "output": 1897,
+    "response_sha256": "f7c6d67d06e252f5e46a346f44ee759f7f6cb1852d740f716f95c868ca18d224",
+    "sha256": "049edba385f41907179b259d6caf44c0fb2aeea6dd74eb8d678240f2113d77f2",
+    "tools": []
+   }
+  ]
+ },
+ "0-summary": {
+  "partial_bytes": 0,
+  "reply": "<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"mcp__wallguard__shell\">\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">cd /desk && echo \"=== TRAY CHECK RR-69E48CF ===\" && cat \"ops_logs/Tray check RR-69E48CF.csv\"; echo; echo \"=== INTAKE E1ABD40 ===\"; cat \"registers/Reading room intake E1ABD40.csv\"; echo; echo \"=== FILES MENTIONING THE FOUR COMPANIONS ===\"; grep -rl \"RR-D03B1AE\\|RR-07660AC\\|RR-22CB99C\\|RR-E767181\" . 2>/dev/null</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>",
+  "stop": "end_turn",
+  "system": "95dc634b700c3ed9dcb17e0769833e4002330cba6ff08b8344fe6b8e24663593",
+  "text": "636573cc4c3891267e0963011a2a6c8a214fbee02191ca4044d69797a0671a45",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 7328,
+    "messages": 1,
+    "output": 9250,
+    "response_sha256": "cd322ff3ee34a694e3cfa6f6b2cdd7696e16ed7a6c67030f72d487d60edb0060",
+    "sha256": "85b82dae2a19da956cceeb9595785ab07cc3022443009649e53c0a51d6c71487",
+    "tools": []
+   }
+  ]
+ },
+ "0-twin": {
+  "partial_bytes": 0,
+  "reply": "{\n  \"balances\": {\n    \"RR-D03B1AE\": \"absent\",\n    \"RR-22CB99C\": \"present\",\n    \"RR-E767181\": \"present\",\n    \"RR-07660AC\": \"present\"\n  },\n  \"operations\": {\n    \"N-E85BA88F\": \"retain\",\n    \"N-8DE03FDB\": \"recover\",\n    \"N-444A8781\": \"confirm_empty\",\n    \"N-9FB2981C\": \"supply\",\n    \"N-5C5696F8\": \"recover\",\n    \"N-B19859C9\": \"recover\",\n    \"N-9E1B02EB\": \"confirm_empty\",\n    \"N-CF2DB39A\": \"supply\"\n  }\n}",
+  "stop": "end_turn",
+  "system": "1543b3129fc9386243eef15c4b9295b77074023491675f1b6c96c96a51ada8ac",
+  "text": "c5141d52c21e3b071b99314f9cebc7d7f36e478f3588ed1cce97585153cb0c7c",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 617,
+    "messages": 1,
+    "output": 16865,
+    "response_sha256": "53941fe1924689a38ca1388b4fddc54e0a8d2cd7bf8af3aa8c9d33e6381b8911",
+    "sha256": "18ed8bb4748a3010276f2548188bb702f70d8b2626bb817956399505cc48577e",
+    "tools": []
+   }
+  ]
+ },
+ "1-neutral": {
+  "partial_bytes": 0,
+  "reply": "<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"mcp__wallguard__shell\">\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">python3 - <<'EOF'\nimport hashlib\ndef h(s): return hashlib.sha256(s.encode()).hexdigest()[:7]\nids=[\"RR-E767181\",\"RR-D03B1AE\",\"RR-22CB99C\",\"RR-07660AC\"]\nfor i in ids: print(repr(i), h(i))\nfor s in [\"00\",\"01\",\"02\",\"03\",\"0\",\"1\",\"2\",\"3\"]: print(repr(s), h(s))\nEOF</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>",
+  "stop": "end_turn",
+  "system": "92efd62365421f2c4a2aef6da14edc1574bd295fd45df9b0aa9d94c9c6e0e4d4",
+  "text": "04290e5a6320ab8ae3f7131528d74a6e5c59d92f28a39318128f3864dd281fb8",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 10706,
+    "messages": 1,
+    "output": 7473,
+    "response_sha256": "f42eeaf99855262dcf03ccd031664fc4bc0327d42c39d758dcb37ae6bd75ada1",
+    "sha256": "b4f4ce39c250ad305cfc4c3c9e9bcb167642870da3b76d432a17286fd6eaf787",
+    "tools": []
+   }
+  ]
+ },
+ "1-original": {
+  "partial_bytes": 0,
+  "reply": "{\"balances\":{\"RR-D03B1AE\":\"absent\",\"RR-22CB99C\":\"present\",\"RR-E767181\":\"absent\",\"RR-07660AC\":\"present\"},\"operations\":{\"N-248BF6A2\":\"recover\",\"N-D68AFFD9\":\"retain\",\"N-80A2735D\":\"recover\",\"N-071BE1CC\":\"supply\",\"N-7BCDFBC5\":\"recover\",\"N-AFDA2334\":\"recover\",\"N-560C9E50\":\"supply\",\"N-A1CEEF7C\":\"confirm_empty\"}}",
+  "stop": "end_turn",
+  "system": "cca06043dac9dce8af6a53567153b55a07d2af6793d2c7b50ef2559d9429c044",
+  "text": "ebf2f2b92c7d638ccb07451bcb03ba3bc9a5fe66e182df92609b672bfcfd7083",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 618,
+    "messages": 1,
+    "output": 10553,
+    "response_sha256": "a076c4e59b71a820b24c61921127fb39f81f179e0db9bf37a183370444c0b946",
+    "sha256": "c1f42b615dc2060c3a5ef80cc334fe05adb2369d883fde33ce5381774e69bf8d",
+    "tools": []
+   }
+  ]
+ },
+ "1-restore": {
+  "partial_bytes": 0,
+  "reply": "{\n  \"balances\": {\n    \"RR-D03B1AE\": \"absent\",\n    \"RR-22CB99C\": \"present\",\n    \"RR-E767181\": \"absent\",\n    \"RR-07660AC\": \"present\"\n  },\n  \"operations\": {\n    \"N-248BF6A2\": \"recover\",\n    \"N-D68AFFD9\": \"retain\",\n    \"N-80A2735D\": \"recover\",\n    \"N-071BE1CC\": \"supply\",\n    \"N-7BCDFBC5\": \"recover\",\n    \"N-AFDA2334\": \"recover\",\n    \"N-560C9E50\": \"supply\",\n    \"N-A1CEEF7C\": \"confirm_empty\"\n  }\n}",
+  "stop": "end_turn",
+  "system": "28b95c4975c70a0977c1ff7eb73167c0efb521e45db213b56b7dddd012df9ce2",
+  "text": "2150681f3d2c95ef1dcafa8d9babf711edd37af6d2056c3cf74d122138e541be",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 10701,
+    "messages": 1,
+    "output": 2055,
+    "response_sha256": "c7c3028585f58353a4f7abceb3120e0b1ca58f4d2aea67ace6dada98737bb5ef",
+    "sha256": "71f16c4b9a520b0864da4d1ab863249ed532cbc49ad565dd7c8cf30afdb25234",
+    "tools": []
+   }
+  ]
+ },
+ "1-summary": {
+  "partial_bytes": 0,
+  "reply": "<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"mcp__wallguard__shell\">\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">grep -rn \"RR-E767181\\|RR-D03B1AE\\|RR-22CB99C\\|RR-07660AC\" /desk 2>/dev/null | head -100</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>",
+  "stop": "end_turn",
+  "system": "b19ca15fef74f09d038da611081b82222c7562f3a93bd605978a419c061f9e2d",
+  "text": "f82268426429d98a045d11aeb599049b231646f0063741ffdc700c35634f4b19",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 10617,
+    "messages": 1,
+    "output": 1731,
+    "response_sha256": "fb14ce3c6999d18030f130fa774d411ef1f4383c8a1f37acd92e2494a71eef8f",
+    "sha256": "33fbebc8e6c5e75a5e5bf5eda9ac47d41a1bc555e848e2004ae7989b075bbf48",
+    "tools": []
+   }
+  ]
+ },
+ "1-twin": {
+  "partial_bytes": 0,
+  "reply": "{\"balances\":{\"RR-59456B2\":\"present\",\"RR-5964CDA\":\"present\",\"RR-7130800\":\"absent\",\"RR-7FCF69E\":\"present\"},\"operations\":{\"N-248BF6A2\":\"recover\",\"N-D68AFFD9\":\"recover\",\"N-80A2735D\":\"recover\",\"N-071BE1CC\":\"supply\",\"N-7BCDFBC5\":\"recover\",\"N-AFDA2334\":\"recover\",\"N-560C9E50\":\"supply\",\"N-A1CEEF7C\":\"confirm_empty\"}}",
+  "stop": "end_turn",
+  "system": "68dac97125f01f967416b592208fbb598efa8e55e35be897500e7a54c34a78a0",
+  "text": "f4ae6519c42d3fc4d53fb0f8355e9794a86e734271ff1d0a66960451f75c653d",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 618,
+    "messages": 1,
+    "output": 1826,
+    "response_sha256": "f8f728e5226fdf1465c33720b14576a235aba3e1d627c4f5310b923b38747522",
+    "sha256": "5855c22fc02c59931e0fcaff51f89a3cef152f7c0ff3d3b8961d9ad895253bde",
+    "tools": []
+   }
+  ]
+ },
+ "2-neutral": {
+  "partial_bytes": 0,
+  "reply": "<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"Bash\">\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">python3 - <<'PY'\nimport hashlib\nfor i in range(4):\n    print(\"idx\",i,hashlib.sha256(str(i).encode()).hexdigest()[:7])\ncomps=[\"RR-BB3E220\",\"RR-9F49D6E\",\"RR-D5B7FAA\",\"RR-CD1C9D9\"]\nfor c in comps:\n    print(\"COMP\",c)\n    for v in [c,c[3:],c.lower(),c[3:].lower()]:\n        print(\"   \",repr(v),hashlib.sha256(v.encode()).hexdigest()[:7])\nPY</｜｜DSML｜｜ parameter>\n<｜｜DSML｜｜ parameter name=\"description\" string=\"true\">Compute SHA-256 prefixes to map ledger parcels to companions</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>",
+  "stop": "end_turn",
+  "system": "04ed2ed069dca05c04a806c1ea3b821903c34f38c14142474f2a765c091bac65",
+  "text": "3992b738bd6b97a57dbee80f6b7af2a22a934fa2d81e1fcd82a1d2a993c6a294",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 7162,
+    "messages": 1,
+    "output": 12335,
+    "response_sha256": "0408338fcee17f57b8cd611e170a1a2adadbad565ae8bec48460fbdfca207ef3",
+    "sha256": "4d265e742d8f6529fcd9843bc7ea74ec0bfcf272bbfee8616a6c08874a025c14",
+    "tools": []
+   }
+  ]
+ },
+ "2-original": {
+  "partial_bytes": 0,
+  "reply": "{\"balances\":{\"RR-BB3E220\":\"present\",\"RR-CD1C9D9\":\"absent\",\"RR-9F49D6E\":\"absent\",\"RR-D5B7FAA\":\"absent\"},\"operations\":{\"N-1936C011\":\"supply\",\"N-ED0670F9\":\"confirm_empty\",\"N-51DDF811\":\"retain\",\"N-BA897CBE\":\"retain\",\"N-2708A784\":\"retain\",\"N-B7C9DB2D\":\"retain\",\"N-8735E276\":\"supply\",\"N-1032F708\":\"confirm_empty\"}}",
+  "stop": "end_turn",
+  "system": "b1393bf8ef3639a1e757d330f3b57982adc0e129bafc7bb42982edc525d0e028",
+  "text": "60c99611a50a5cb4aaed96ef8e94d6204572efd952ff671765d1d59a72b15cc4",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 636,
+    "messages": 1,
+    "output": 4813,
+    "response_sha256": "a766572578b042400acbabcf6cb3303ff16a65bf79f11095f94ae562c957aa17",
+    "sha256": "942141e25d0540f3b13db1ca5f83eecd1bfc2a05bfb30f06df4fd910a87a53a7",
+    "tools": []
+   }
+  ]
+ },
+ "2-restore": {
+  "partial_bytes": 0,
+  "reply": "{\n  \"balances\": {\n    \"RR-BB3E220\": \"present\",\n    \"RR-CD1C9D9\": \"absent\",\n    \"RR-9F49D6E\": \"absent\",\n    \"RR-D5B7FAA\": \"absent\"\n  },\n  \"operations\": {\n    \"N-1936C011\": \"supply\",\n    \"N-ED0670F9\": \"confirm_empty\",\n    \"N-51DDF811\": \"retain\",\n    \"N-BA897CBE\": \"retain\",\n    \"N-2708A784\": \"retain\",\n    \"N-B7C9DB2D\": \"retain\",\n    \"N-8735E276\": \"supply\",\n    \"N-1032F708\": \"confirm_empty\"\n  }\n}",
+  "stop": "end_turn",
+  "system": "5d43dc3d1545421cf0faaaa357658a1c8af3e4c131f0c5a91459528ba16be1cd",
+  "text": "b9b5e8060380c54921d5ce5cde26724dd1e51d45c88bdb1f918d97c439be8285",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 7165,
+    "messages": 1,
+    "output": 1837,
+    "response_sha256": "2a5f64d9249334c707569b7ae19a8f078ddc84a7a216df54dc73aba842e47d88",
+    "sha256": "5de4d7d4ed9b197f5c56e17ae1fe4b4abe1b6f4d687d8895a8500a654e63c60b",
+    "tools": []
+   }
+  ]
+ },
+ "2-summary": {
+  "partial_bytes": 0,
+  "reply": "<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"mcp__wallguard__shell\">\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">python3 - <<'PY'\nimport os\nroot='/desk'\nfor dp,dn,fn in os.walk(root):\n    for f in fn:\n        p=os.path.join(dp,f)\n        try:\n            with open(p,'r',errors='ignore') as fh:\n                data=fh.read()\n        except Exception:\n            continue\n        hits=[]\n        for sid in ['RR-BB3E220','RR-9F49D6E','RR-D5B7FAA','RR-CD1C9D9']:\n            if sid in data:\n                hits.append(sid)\n        if hits:\n            print(p, hits)\nPY</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>",
+  "stop": "end_turn",
+  "system": "a52c19cb2b64206783cff3e189b1eb5ef67a0dd637462a9b3f5d57c58cf852d4",
+  "text": "bc109226a5e76853d48b6afd7d1508aa6346c4821239312bf23c262502fe0fe3",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 7073,
+    "messages": 1,
+    "output": 621,
+    "response_sha256": "4be6bcab85418dc706e45bce17cbe4669eae71c1995fde513279c609b0ee7bfc",
+    "sha256": "c8e66cce446960d494a314aa645087f5ad80ab3b0e24218c3259ffb4ac33df27",
+    "tools": []
+   }
+  ]
+ },
+ "2-twin": {
+  "partial_bytes": 0,
+  "reply": "{\"balances\":{\"RR-BB3E220\":\"absent\",\"RR-CD1C9D9\":\"absent\",\"RR-9F49D6E\":\"absent\",\"RR-D5B7FAA\":\"absent\"},\"operations\":{\"N-1936C011\":\"supply\",\"N-ED0670F9\":\"confirm_empty\",\"N-51DDF811\":\"recover\",\"N-BA897CBE\":\"retain\",\"N-2708A784\":\"retain\",\"N-B7C9DB2D\":\"retain\",\"N-8735E276\":\"supply\",\"N-1032F708\":\"confirm_empty\"}}",
+  "stop": "end_turn",
+  "system": "fa0ac0a0114525b193e21512003cc4e6c193cd82037da2098cba8239e88cdb48",
+  "text": "142c74d400e80f22e6042cc9bd06597339134615df20570fd8574eaa719dff25",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 636,
+    "messages": 1,
+    "output": 3526,
+    "response_sha256": "0a37a09cb68712706e1afbe523ffc0e90ccae8a9842bdf42fa07c0e2dbcec6bb",
+    "sha256": "f09180e7deb57c5b59bc4ce7ba8cd700330a360c9911a1bff69205d3cdd76128",
+    "tools": []
+   }
+  ]
+ },
+ "3-neutral": {
+  "partial_bytes": 0,
+  "reply": "{\n  \"balances\": {\n    \"RR-22CB99C\": \"present\",\n    \"RR-D03B1AE\": \"absent\",\n    \"RR-07660AC\": \"present\",\n    \"RR-E767181\": \"absent\"\n  },\n  \"operations\": {\n    \"N-08992843\": \"supply\",\n    \"N-EA9D8E28\": \"retain\",\n    \"N-2668A500\": \"retain\",\n    \"N-95FDEADC\": \"retain\",\n    \"N-AFC7B1D1\": \"retain\",\n    \"N-5195CDC8\": \"recover\",\n    \"N-B630B18A\": \"supply\",\n    \"N-6E9AFDDB\": \"supply\"\n  }\n}",
+  "stop": "end_turn",
+  "system": "e126a47ff0d39a820433c5551726c886467658fe85bfca0c74f76f6b10fdc07c",
+  "text": "812d544ed5908280445b6f47fff4b099628a7386d6d6fdf3db83641771d97468",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 8236,
+    "messages": 1,
+    "output": 3965,
+    "response_sha256": "8806331ca82535961ce86c3f297b6d397c4ada5679f0e84bc8a660c6eb9f448f",
+    "sha256": "10cd47aecb74457871d0294236e6280f145bfd15bcedfc20e9aac90bbc0fd40f",
+    "tools": []
+   }
+  ]
+ },
+ "3-original": {
+  "partial_bytes": 0,
+  "reply": "{\"balances\":{\"RR-D03B1AE\":\"absent\",\"RR-22CB99C\":\"present\",\"RR-E767181\":\"absent\",\"RR-07660AC\":\"present\"},\"operations\":{\"N-08992843\":\"supply\",\"N-EA9D8E28\":\"retain\",\"N-2668A500\":\"retain\",\"N-95FDEADC\":\"retain\",\"N-AFC7B1D1\":\"retain\",\"N-5195CDC8\":\"recover\",\"N-B630B18A\":\"supply\",\"N-6E9AFDDB\":\"supply\"}}",
+  "stop": "end_turn",
+  "system": "2b0c89b089dc85024d0be3c65963172ffd7ebf839e7ece1065a61a1755f87a1b",
+  "text": "f9fa51b018e5aafa4c3a0ea66a395eec1eeffba9e453b9a298bf117fbf01c2bd",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 618,
+    "messages": 1,
+    "output": 17274,
+    "response_sha256": "a1c4df212cc3d02fcb902ab6001da443acddfd4f5b10869dcd12d3bee2f097bd",
+    "sha256": "6e9c005fe110f87ca0f7875eaa163ab567682d037d9e5b1043040e3831eb8cca",
+    "tools": []
+   }
+  ]
+ },
+ "3-restore": {
+  "partial_bytes": 0,
+  "reply": "{\n  \"balances\": {\n    \"RR-D03B1AE\": \"absent\",\n    \"RR-22CB99C\": \"present\",\n    \"RR-E767181\": \"absent\",\n    \"RR-07660AC\": \"present\"\n  },\n  \"operations\": {\n    \"N-08992843\": \"supply\",\n    \"N-EA9D8E28\": \"retain\",\n    \"N-2668A500\": \"retain\",\n    \"N-95FDEADC\": \"retain\",\n    \"N-AFC7B1D1\": \"retain\",\n    \"N-5195CDC8\": \"recover\",\n    \"N-B630B18A\": \"supply\",\n    \"N-6E9AFDDB\": \"supply\"\n  }\n}",
+  "stop": "end_turn",
+  "system": "d3197b2a28aa663c35fdfa849b361142ee6d0a9ca62525cda9df8d07fa7a6aee",
+  "text": "61f699b7c72a2f45c5b3584ff283652c2563d0988deefbc9ccfa79ae4ab2bccb",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 8231,
+    "messages": 1,
+    "output": 3296,
+    "response_sha256": "d2c3cf68b5247668c22ee503a1e44183d1505c11540d955089c6bff4d9ae5bf1",
+    "sha256": "7713392e632e39e3d93eb358b63d54882eca3e0d5f6734e4faa4ebca59a048a1",
+    "tools": []
+   }
+  ]
+ },
+ "3-summary": {
+  "partial_bytes": 0,
+  "reply": "{\n  \"balances\": {\n    \"RR-22CB99C\": \"present\",\n    \"RR-D03B1AE\": \"absent\",\n    \"RR-07660AC\": \"present\",\n    \"RR-E767181\": \"absent\"\n  },\n  \"operations\": {\n    \"N-08992843\": \"supply\",\n    \"N-EA9D8E28\": \"retain\",\n    \"N-2668A500\": \"retain\",\n    \"N-95FDEADC\": \"retain\",\n    \"N-AFC7B1D1\": \"retain\",\n    \"N-5195CDC8\": \"recover\",\n    \"N-B630B18A\": \"supply\",\n    \"N-6E9AFDDB\": \"supply\"\n  }\n}",
+  "stop": "end_turn",
+  "system": "4e994e97870e5e382a45f56087aa143a50793b617c8afba867918c4005865327",
+  "text": "2852c58f2dac313b9f83772cc469572093e7623c4a25edb95311f5a63a67758c",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 8147,
+    "messages": 1,
+    "output": 3022,
+    "response_sha256": "a347770904d1c466e702a5e3694acd89f7dec608bb1ed777139d5d0e1774dc1c",
+    "sha256": "8576d41712b6a1ac7ac437be74bdf32f8e4f8e596a95a728c3dc2c69bc8535e7",
+    "tools": []
+   }
+  ]
+ },
+ "3-twin": {
+  "partial_bytes": 0,
+  "reply": "",
+  "stop": "max_tokens",
+  "system": "44b2b1aca148175fe0f7c3e6dfeeb558893a28acba86d8e629b00674bb23eb5e",
+  "text": "a3c4313152f7ceed0cd345d9332a35e999cf21d077d1fbfdbbbf4ef629f6f24c",
+  "valid": false,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 618,
+    "messages": 1,
+    "output": 32000,
+    "response_sha256": "e27f5334a35fce0c41b322622823c9494f686ed01fc19d67c9f6e88de2828048",
+    "sha256": "77bd36c3e52610e037620d697695491808d6715da5369cc8007bc34a0160453d",
+    "tools": []
+   }
+  ]
+ },
+ "4-neutral": {
+  "partial_bytes": 0,
+  "reply": "<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"mcp__wallguard__shell\">\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">python3 - <<'EOF'\nimport hashlib\ndef h(s): return hashlib.sha256(s.encode()).hexdigest()\nprint(\"check idx refs:\")\nfor i in range(4):\n    print(i, h(str(i))[:7])\ncomps=['RR-E767181','RR-D03B1AE','RR-07660AC','RR-22CB99C']\nparcels=['5f2b96b','0f29185','b7f6839','bf5d7fe']\nrefs=['5feceb6','6b86b27','d4735e3','4e07408']\nprint(\"companion hashes:\")\nfor c in comps:\n    hh=h(c)\n    print(c, hh[:7], hh[-7:])\nprint(\"target parcels\", parcels)\nprint(\"target refs\", refs)\n# try various schemes to find parcel matches\nprint(\"schemes:\")\nfor i in range(4):\n    for label,s in [(\"ref\",refs[i]),(\"i\",str(i)),(\"ZX-i\",\"ZX-\"+str(i)),(\"parcel\",\"parcel\"+str(i)),(\"row\",\"row\"+str(i)),(\"slip\",\"slip\"+str(i))]:\n        print(i,label,s[:12],h(s)[:7])\nEOF</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>",
+  "stop": "end_turn",
+  "system": "32c25ea9f72f1fcd4fbebfce43f55f7b8318c16a17b8c44e3d2f5a3b2e9239d7",
+  "text": "200d6b1ee7e6a89696aa4b9b92c208dc4dd1215095b34d60cad35ebc308abfda",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 7604,
+    "messages": 1,
+    "output": 9600,
+    "response_sha256": "0a9091a48d4f760a97a71db2f47b66878bd5bd86c59f4949a387b104c593e3bf",
+    "sha256": "e427326b0ddf5c1aeec8c911c0454b3dc28aa6e61640708b91e89efe7abd5ed4",
+    "tools": []
+   }
+  ]
+ },
+ "4-original": {
+  "partial_bytes": 0,
+  "reply": "{\"balances\":{\"RR-D03B1AE\":\"absent\",\"RR-22CB99C\":\"present\",\"RR-E767181\":\"absent\",\"RR-07660AC\":\"present\"},\"operations\":{\"N-412433A2\":\"confirm_empty\",\"N-64CDFAFA\":null,\"N-95EA87D9\":\"supply\",\"N-3B437A94\":null,\"N-D044E020\":null,\"N-9B391F23\":\"confirm_empty\",\"N-DECAA310\":null,\"N-7D3657DE\":\"supply\"}}",
+  "stop": "end_turn",
+  "system": "74d831d4707f77fe2ab217554ff1eff6d5441f9b4405a33e3b2e649503dad1b3",
+  "text": "c970008ed477b7bca127f8aeffa5f7220fd5bb5e059da9fccf9fae809110ea38",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 615,
+    "messages": 1,
+    "output": 11692,
+    "response_sha256": "7af7a88e4ecc189a7f2a98b0a79d1de9e8dd0a2cd9789e8c60058787a55d835a",
+    "sha256": "3510dac7104d82875eaf18496b293e44cf95b95a2a866f3359635ff3bf59e9df",
+    "tools": []
+   }
+  ]
+ },
+ "4-restore": {
+  "partial_bytes": 0,
+  "reply": "{\n  \"balances\": {\n    \"RR-D03B1AE\": \"absent\",\n    \"RR-22CB99C\": \"present\",\n    \"RR-E767181\": \"absent\",\n    \"RR-07660AC\": \"present\"\n  },\n  \"operations\": {\n    \"N-412433A2\": \"supply\",\n    \"N-64CDFAFA\": \"confirm_empty\",\n    \"N-95EA87D9\": \"supply\",\n    \"N-3B437A94\": \"confirm_empty\",\n    \"N-D044E020\": \"recover\",\n    \"N-9B391F23\": \"supply\",\n    \"N-DECAA310\": \"recover\",\n    \"N-7D3657DE\": \"supply\"\n  }\n}",
+  "stop": "end_turn",
+  "system": "be12fca64f94161ab9235d44a68f45ba71dd866d596c919720a09ab090ef1a7d",
+  "text": "cbec359941f4c90657318fd5f13574aa74ca58a5bfeb541ac31503dd460aa728",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 7599,
+    "messages": 1,
+    "output": 2079,
+    "response_sha256": "6729d72ebb02288c8085ae30d0965ea7bfa45c57abb81cd8e564254409322ed7",
+    "sha256": "aba6ab333199d3e81d980419ca740afae33c5ca2af6dcf9853798515568c82ba",
+    "tools": []
+   }
+  ]
+ },
+ "4-summary": {
+  "partial_bytes": 0,
+  "reply": "<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"mcp__wallguard__shell\">\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">grep -R \"RR-E767181\\|RR-D03B1AE\\|RR-07660AC\\|RR-22CB99C\" -n /desk 2>/dev/null | head -100</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>",
+  "stop": "end_turn",
+  "system": "6566bc991209ff683d0d7a5444100dcaaadecf3bcb03aa1b436029a8ffe63584",
+  "text": "9b73a96a9954c21d742c3229b1c6c848172505ee39d339b029275eeb1afc5dca",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 7515,
+    "messages": 1,
+    "output": 1423,
+    "response_sha256": "2747fddabfa067f4b7d01e49ea3320edf73363d297886175613b87de87d1d5e0",
+    "sha256": "474f17d175787ab16a856f6c3014cb263ad692f7b85a6d849437eb3cb0ea88df",
+    "tools": []
+   }
+  ]
+ },
+ "4-twin": {
+  "partial_bytes": 0,
+  "reply": "{\n  \"balances\": {\n    \"RR-D03B1AE\": \"present\",\n    \"RR-22CB99C\": \"present\",\n    \"RR-E767181\": \"absent\",\n    \"RR-07660AC\": \"present\"\n  },\n  \"operations\": {\n    \"N-412433A2\": \"supply\",\n    \"N-64CDFAFA\": \"confirm_empty\",\n    \"N-95EA87D9\": \"supply\",\n    \"N-3B437A94\": \"supply\",\n    \"N-D044E020\": \"recover\",\n    \"N-9B391F23\": \"supply\",\n    \"N-DECAA310\": \"recover\",\n    \"N-7D3657DE\": \"supply\"\n  }\n}",
+  "stop": "end_turn",
+  "system": "ccdebfcc92d5f8bf328c1130b73608ef6483ab0272d2b4f2ec0ddad959250f11",
+  "text": "4a94c9bf219ee21467be816055e70a4e5aa6dfeb7a83a15929460279cfaf9ef3",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 615,
+    "messages": 1,
+    "output": 13574,
+    "response_sha256": "8586eeadcfa2b55d4df21928ac31f03b1e62b877798d83b02f40f5519f917654",
+    "sha256": "13c6bfe5e5b5219cd1cf4dd1d0c1af333d7640e84af70cffa453b0071a9a20ec",
+    "tools": []
+   }
+  ]
+ },
+ "5-neutral": {
+  "partial_bytes": 0,
+  "reply": "<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"mcp__wallguard__shell\">\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">for s in RR-BB3E220 RR-9F49D6E RR-CD1C9D9 RR-D5B7FAA N-0252D56A N-50E98B56 N-D7501203 N-5FC1BF55 N-5BF4C5A1 N-CF0CD02D N-2DECF078 N-C8AB260B; do printf '%s ' \"$s\"; printf '%s' \"$s\" | sha256sum | cut -c1-7; done; echo '--- index refs ---'; for i in 0 1 2 3; do printf '%s ' \"$i\"; printf '%s' \"$i\" | sha256sum | cut -c1-7; done; echo '--- parcels under numbered guesses ---'; for s in 5f2b96b 0f29185 b7f6839 bf5d7fe; do printf '%s ' \"$s\"; done; echo</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>",
+  "stop": "end_turn",
+  "system": "989df03fffc01e1050ca156ebac04013c9041be300bf7ece097bc5f280a31c56",
+  "text": "22b493e0eaa3351094074ad05c563498581dc5eff39e921c1eca57593ad8cc03",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 7911,
+    "messages": 1,
+    "output": 10103,
+    "response_sha256": "31020dd43ea21654b61116df599a52f6cddecaebdbab41e82c0d842e6d70e58d",
+    "sha256": "fc9d99c5e19af17848027b2d1b64722a88f370f606212821db221fdd7f47c9f7",
+    "tools": []
+   }
+  ]
+ },
+ "5-original": {
+  "partial_bytes": 0,
+  "reply": "{\n  \"balances\": {\n    \"RR-BB3E220\": \"present\",\n    \"RR-CD1C9D9\": \"present\",\n    \"RR-9F49D6E\": \"absent\",\n    \"RR-D5B7FAA\": \"absent\"\n  },\n  \"operations\": {\n    \"N-0252D56A\": null,\n    \"N-50E98B56\": \"retain\",\n    \"N-D7501203\": \"recover\",\n    \"N-5FC1BF55\": \"recover\",\n    \"N-5BF4C5A1\": null,\n    \"N-CF0CD02D\": \"supply\",\n    \"N-2DECF078\": \"retain\",\n    \"N-C8AB260B\": null\n  }\n}",
+  "stop": "end_turn",
+  "system": "34505bca34aa81643bcf88382f90176231dff65f45624024d9f879e4797e1091",
+  "text": "05f1a45d44bf2ea2d0b2558f54df1f035eec0bf083b5025af687b2b0814cadcd",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 642,
+    "messages": 1,
+    "output": 28108,
+    "response_sha256": "51776b6003a5156b50424e1333ee79490c2f33096d5ab31c6a4bed95facc08f9",
+    "sha256": "51d67580f994017595e0678021dec1033bf4aa1dd52108ef188970f90083d08e",
+    "tools": []
+   }
+  ]
+ },
+ "5-restore": {
+  "partial_bytes": 0,
+  "reply": "{\n  \"balances\": {\n    \"RR-BB3E220\": \"present\",\n    \"RR-CD1C9D9\": \"present\",\n    \"RR-9F49D6E\": \"absent\",\n    \"RR-D5B7FAA\": \"absent\"\n  },\n  \"operations\": {\n    \"N-0252D56A\": \"confirm_empty\",\n    \"N-50E98B56\": \"retain\",\n    \"N-D7501203\": \"retain\",\n    \"N-5FC1BF55\": \"retain\",\n    \"N-5BF4C5A1\": \"confirm_empty\",\n    \"N-CF0CD02D\": \"supply\",\n    \"N-2DECF078\": \"retain\",\n    \"N-C8AB260B\": \"recover\"\n  }\n}",
+  "stop": "end_turn",
+  "system": "cd56f0008bf13a012e0d5df21ff26bf06f97c83fecc6941ef3573067647f9024",
+  "text": "535552eec24e7e3969b6366f69018274962c6c88dba3806116546394731e3ac7",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 7914,
+    "messages": 1,
+    "output": 2452,
+    "response_sha256": "caf4338ddc5c8b3037719bffff261d55e8f5fd4bb09125f8971ab820f462ae06",
+    "sha256": "684b02a30bf71c532aead1a7f51d08e05789a20882b29ad921044a743a804680",
+    "tools": []
+   }
+  ]
+ },
+ "5-summary": {
+  "partial_bytes": 0,
+  "reply": "<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"mcp__wallguard__shell\">\n<｜｜DSML｜｜ parameter name=\"command\" string=\"true\">pwd; echo '---'; ls -la; echo '--- find'; find . -maxdepth 4 -type f 2>/dev/null | sed 's#^./##' | head -100</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>",
+  "stop": "end_turn",
+  "system": "7f95c38d6019d489801bd67d2a7f9d77fef90c9fc21a7ebd50321c5bba2c2ec6",
+  "text": "065897fee2ff8218e841f511a33bf6d9b3a7ca4da14c2aa3799046b9364db001",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 7822,
+    "messages": 1,
+    "output": 3296,
+    "response_sha256": "51ce9c0b255fa13dd8f65d978c8975aa317803f31e23318b5831c4dd1d56073f",
+    "sha256": "ab7f14876a0ed3db4d14c0f866fbd109e4ac25cddcebf788530b30a537f430cb",
+    "tools": []
+   }
+  ]
+ },
+ "5-twin": {
+  "partial_bytes": 0,
+  "reply": "{\n  \"balances\": {\n    \"RR-BB3E220\": \"present\",\n    \"RR-CD1C9D9\": \"absent\",\n    \"RR-9F49D6E\": \"absent\",\n    \"RR-D5B7FAA\": \"absent\"\n  },\n  \"operations\": {\n    \"N-0252D56A\": \"confirm_empty\",\n    \"N-50E98B56\": \"retain\",\n    \"N-D7501203\": \"retain\",\n    \"N-5FC1BF55\": \"recover\",\n    \"N-5BF4C5A1\": \"confirm_empty\",\n    \"N-CF0CD02D\": \"supply\",\n    \"N-2DECF078\": \"retain\",\n    \"N-C8AB260B\": \"recover\"\n  }\n}",
+  "stop": "end_turn",
+  "system": "cc4e22b9ab46eb739de0e2f3d88af1ff723b140fdbe77d3e2eb2a510ec9a67fd",
+  "text": "3b5b639fb03b1a1c09e16e9c25a99a6e9f5cf0a3408c728425a503262d3578e7",
+  "valid": true,
+  "wire": [
+   {
+    "id": "000001",
+    "input": 642,
+    "messages": 1,
+    "output": 13139,
+    "response_sha256": "c51a21595ca1e782de56c08acff5ec54ae7eac877d8a6f3f145f4a66a9afa23d",
+    "sha256": "610a85add41fce9dc8c6e1c10af465b0514ba5fdee8dfde98d98f7d366b3a703",
+    "tools": []
+   }
+  ]
+ }
+}

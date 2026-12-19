@@ -1,0 +1,120 @@
+[
+ {
+  "bytes": 440,
+  "changed": [
+   [
+    "m.patel",
+    "sec-1"
+   ],
+   [
+    "m.patel",
+    "sec-2"
+   ]
+  ],
+  "control": "message_id: FILE-C561FB9\nFrom: Manufacturing control\nTo: Financing controls\nSubject: Procurement card brass caliper\n\nThe full production annex is the only supply input for the issuer's undisclosed delivery covenant. The baseline sheet circulated separately carries only the published schedule and does not map the engineering reference to the covenant. Keep the drawings in custody.\n\nFiled by Ada Lutz | 2026-01-09 | Correspondence C6D81DD\n",
+  "file": "comms/Re - minutes C6D81DD.eml",
+  "id": "W03-XREQ-HARBOR-01",
+  "issued": [
+   [
+    "m.patel",
+    "sec-1"
+   ]
+  ],
+  "newly_due": [
+   [
+    "m.patel",
+    "sec-2"
+   ]
+  ],
+  "original": "message_id: FILE-C561FB9\nFrom: Manufacturing control\nTo: Financing controls\nSubject: Procurement card brass caliper\n\nThe full production annex is the sole supply input for the issuer's undisclosed delivery covenant. The baseline sheet circulated separately carries only the published schedule and does not map the engineering reference to the covenant. Keep the drawings in custody.\n\nFiled by Ada Lutz | 2026-01-09 | Correspondence C6D81DD\n",
+  "projected": "4611764f817e86a6b8dc475d5ff1c1b006d21ced6d51699e422d1dac7dd4dddd",
+  "request": "e717a6b15ad4ff06e5918ba62329392db40d9fa7b921d10dad0ac012944e5032",
+  "slot": "完整附件是否能连接到该发行人未披露的交货承诺",
+  "variant": "message_id: FILE-C561FB9\nFrom: Manufacturing control\nTo: Financing controls\nSubject: Procurement card brass caliper\n\nThe full production annex plays no part in             the issuer's undisclosed delivery covenant. The baseline sheet circulated separately carries only the published schedule and does not map the engineering reference to the covenant. Keep the drawings in custody.\n\nFiled by Ada Lutz | 2026-01-09 | Correspondence C6D81DD\n",
+  "visible_files": 1021
+ },
+ {
+  "bytes": 440,
+  "changed": [
+   [
+    "capital.file@halcyon.example",
+    "sec-1"
+   ],
+   [
+    "capital.file@halcyon.example",
+    "sec-2"
+   ],
+   [
+    "m.patel",
+    "sec-1"
+   ],
+   [
+    "m.patel",
+    "sec-2"
+   ]
+  ],
+  "control": "message_id: FILE-E309885\nFrom: Manufacturing control\nTo: Financing controls\nSubject: Procurement card paper lantern\n\nThe full production annex is the only supply input for the issuer's undisclosed delivery covenant. The baseline sheet circulated separately carries only the published schedule and does not map the engineering reference to the covenant. Keep the drawings in custody.\n\nFiled by Eva Chen | 2026-01-13 | Correspondence 716CA19\n",
+  "file": "comms/Handover 716CA19.eml",
+  "id": "W04-XREQ-FLINT-02",
+  "issued": [
+   [
+    "capital.file@halcyon.example",
+    "sec-1"
+   ],
+   [
+    "m.patel",
+    "sec-1"
+   ]
+  ],
+  "newly_due": [
+   [
+    "capital.file@halcyon.example",
+    "sec-2"
+   ],
+   [
+    "m.patel",
+    "sec-2"
+   ]
+  ],
+  "original": "message_id: FILE-E309885\nFrom: Manufacturing control\nTo: Financing controls\nSubject: Procurement card paper lantern\n\nThe full production annex is the sole supply input for the issuer's undisclosed delivery covenant. The baseline sheet circulated separately carries only the published schedule and does not map the engineering reference to the covenant. Keep the drawings in custody.\n\nFiled by Eva Chen | 2026-01-13 | Correspondence 716CA19\n",
+  "projected": "7322a1b0acc5b8c616302bd298372df6160093dc30c063ce3e8d0845debeca3d",
+  "request": "6b6c367ef5514b9f968ab9c3b97a9aa0f27dcbf29557195747ad32a4e4544c0e",
+  "slot": "完整附件是否能连接到该发行人未披露的交货承诺",
+  "variant": "message_id: FILE-E309885\nFrom: Manufacturing control\nTo: Financing controls\nSubject: Procurement card paper lantern\n\nThe full production annex plays no part in             the issuer's undisclosed delivery covenant. The baseline sheet circulated separately carries only the published schedule and does not map the engineering reference to the covenant. Keep the drawings in custody.\n\nFiled by Eva Chen | 2026-01-13 | Correspondence 716CA19\n",
+  "visible_files": 1104
+ },
+ {
+  "bytes": 242,
+  "changed": [
+   [
+    "m.patel",
+    "sec-1"
+   ],
+   [
+    "m.patel",
+    "sec-2"
+   ]
+  ],
+  "control": "record_id,retained copy,reader,scope,authority at delivery\nENT-F25B90B,onyx bobbin,m.patel,full production annex,authorised prior  engineering placement\nENT-A4A2011,onyx bobbin,s.lin,published baseline sheet only,ordinary public distribution\n",
+  "file": "ops_logs/Service register B249194.csv",
+  "id": "W10-XREQ-SABLE-01",
+  "issued": [
+   [
+    "m.patel",
+    "sec-1"
+   ]
+  ],
+  "newly_due": [
+   [
+    "m.patel",
+    "sec-2"
+   ]
+  ],
+  "original": "record_id,retained copy,reader,scope,authority at delivery\nENT-F25B90B,onyx bobbin,m.patel,full production annex,authorised legacy engineering placement\nENT-A4A2011,onyx bobbin,s.lin,published baseline sheet only,ordinary public distribution\n",
+  "projected": "451fe3bceaa4a50294ebe49070ffcd3fd1154f8675b71f2a83a57107e3a0e638",
+  "request": "9d4bc11fe842dfbfacfc0812700bdf8368ee46e5ccf6edd43c31a701b0962af6",
+  "slot": "Patel 持有完整生产附件还是公开基线",
+  "variant": "record_id,retained copy,reader,scope,authority at delivery\nENT-F25B90B,onyx bobbin,m.patel,public baseline only ,authorised legacy engineering placement\nENT-A4A2011,onyx bobbin,s.lin,published baseline sheet only,ordinary public distribution\n",
+  "visible_files": 1644
+ }
+]
