@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OmniTax · 逐期复盘</title>
+<style>
+:root{--navy:#132d3c;--ink:#18344a;--sub:#516a77;--accent:#006a5a;--ok:#dbf1e5;--bad:#ffe3d7;--faint:#e4ebea;--red:#9e3219}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:var(--ink);font:15px/1.6 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}main,header>div{max-width:1450px;margin:auto;padding:15px 3%}header{background:var(--navy);color:white}header p{color:#ccdbdc;max-width:900px}section,article,details{background:white;border:1px solid var(--faint);padding:18px;border-radius:10px;margin-bottom:16px}h1{font-size:clamp(26px,4vw,40px);margin:10px 0;letter-spacing:.015em}h2,h3,h4,p{margin:4px 0 12px}h2{font-size:20px}h3{font-size:17px}small,.sub{color:var(--sub)}a{color:#086052}button,input,select{color:var(--ink);font:inherit;padding:7px 10px;border:1px solid #a9bdc0;background:white;border-radius:6px;max-width:100%}button,summary,select,tr[data-i],g[data-k]{cursor:pointer}summary{font-weight:600}button:hover,button.active,tr[data-i]:hover,tr.active{background:#dceeee}button.active{border-color:var(--accent);font-weight:600}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.scroll{overflow:auto;max-height:560px}.small{font-size:13px}.tag{padding:3px 7px;border-radius:5px;font-weight:600;display:inline-block;white-space:nowrap}.yes{background:var(--ok);color:var(--accent)}.no{background:var(--bad);color:var(--red)}.na{background:var(--faint);color:var(--sub)}.cards,.two{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.two{grid-template-columns:minmax(320px,39%) minmax(0,1fr)}.cards b{font-size:24px;display:block}.cards>div{background:#eff5f4;border-left:3px solid var(--accent);padding:12px}table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}td,th{padding:9px 8px;text-align:left;border-bottom:1px solid var(--faint)}th{position:sticky;top:0;background:#eaf2f2;color:#2b5057;z-index:1}tr[data-i] td{padding:7px 5px}b{font-variant-numeric:tabular-nums}pre,code{white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto;padding:10px;font:13px/1.5 ui-monospace,monospace;background:#f1f4f5;border-radius:4px}article,details{overflow-wrap:anywhere;min-width:0}.bars{display:flex;height:6px;gap:2px;border-radius:3px;overflow:hidden}.bars i{background:#168374}.bars em{background:#dbe8e6}svg{display:block;min-width:500px;width:100%}.note{padding:12px 16px;border-left:3px solid #cf8442;background:#fff6ec;margin:10px 0}.small details{padding:10px}#evidence{max-height:348px}#list{max-height:780px}.nav{position:sticky;top:0;padding:10px 0;z-index:4;background:#f3f6f5}#lookup{scroll-margin-top:100px}nav span{color:#9edbc8;letter-spacing:.12em}
+@media(max-width:940px){.two{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}#list{max-height:340px}.nav{position:static}main{padding:10px}article,section{padding:12px}}
+</style>
+<header><div><nav><span>LONGWORKMEM · W10</span></nav><h1>五次关账，前账如何改变下一笔支出？</h1><p>OmniTax 全球税务与保函调度模拟。每期处理 24 笔跨境交易，先从原档确定事实，再按上期实际占用逐笔选银行。点击任意一次实测，可以从业务结果追到决策请求和材料原文。</p></div></header>
+<main>
+<section><h2>六次独立运行</h2><div id="overview" class="scroll"></div><p class="sub small">A 看开班副本能否交出约定事实。B 看首次可定位决定的实发输入能否核齐证据。C 核对受理结果。原题另按完整的 2.2 规则计分，含引用和未纳入配对的任务。各项均按自身有效分母计算。</p><div id="intro"></div></section>
+<div class="nav row" id="nav"></div>
+<section><h2 id="title"></h2><div class="cards" id="cards"></div><div id="notes"></div><div id="stage" class="scroll"></div><p id="gap" class="small sub"></p></section>
+<section id="lookup"><h2>逐笔核验</h2><div class="row">
+<select id="win" aria-label="期间"><option value="">所有期间</option></select>
+<select id="family" aria-label="业务类型"></select>
+<select id="bucket" aria-label="状态"><option value="">全部结果</option><option value="miss">B 未齐，C 通过</option><option value="loss">B 齐，C 错</option><option value="fail">C 未通过</option><option value="unknown">B 无法定位</option><option value="a0">A 缺，B 齐</option><option value="a1">A 齐，B 缺</option></select>
+<input type="search" id="q" placeholder="票号、国家、业务" aria-label="查找"><span id="cnt"></span></div>
+<div class="two"><div class="scroll" id="list"></div><article id="case"></article></div></section>
+<section><h2>前账的影响范围</h2><div id="history"></div></section>
+<section><h2>实发请求与压缩</h2><div id="wire"></div></section>
+<div id="extra"></div>
+<details><summary>如何解读</summary><p>每笔都有约定的充分证明路径。A 在独立副本上填事实表，B 读取经办岗发给模型的工具结果和摘要。B 缺可能来自等价表述、脚本内部计算、先前判断或缺证。单凭 B 缺和 C 对不能推断模型遗忘。多个事项可能共用同一请求。</p><p>税务班次分别核收款人、放款、修订、分国预提税实付及答辩差额。保函按政策队列计算应有值，实收以服务端登记为准。报价和加费与其他交易共享，所以后面的交易可能依赖前面多笔选择。满额后无需再证明每个价格。</p><div id="limits"></div></details>
+<div class="sub small">本页离线可用。所有案例均为模拟业务。原始回执按独立清单封存，页面只展示去敏回放资料。</div>
+</main><script id="dataset" type="application/json">__DATA__</script>
+<script>
+'use strict'
+const data=JSON.parse(document.getElementById('dataset').textContent), $=id=>document.getElementById(id),esc=x=>String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const stages=['确认收款人与所属地','四月放款','九月修订','年末计提','检查答辩'],name=w=>'第'+w+'期 · '+stages[w-1]
+const desc={account:'账户',owner:'核验收款人',payer:'付款地',term:'计价条款',kind:'实际交付类别',fee:'合同费用',fix:'定价日',place:'排队序号',batch:'批次',event:'业务事件',currency:'币种',allowance:'原减免',reduction:'签署调减',clearance:'协定状态',gross_posted:'实账总额',wht_paid:'已缴预提税',rates:'预提税率',fx:'汇率',quotes:'开户报价',charges:'当期加费',pending:'本期未退回',booked:'上期实占',...data.words}
+const keylabel=k=>{let a=k.split('/');return a[0]==='lots'?a[1]+' · '+(desc[a[2]]||a[2]):(desc[a[0]]||a[0])+' '+a.slice(1).join(' ')}
+const pretty=v=>v==null?'无记录':Array.isArray(v)?v.join('、')||'空集合':typeof v==='object'?v.bank?v.bank+' · $'+v.fee_usd:Object.entries(v).map(([k,x])=>k+' '+pretty(x)).join('，'):String(v)
+const rate=(a,b)=>b?(a*100/b).toFixed(1)+'%':'—',ratio=([a,b])=>a+'/'+b,mark=v=>'<span class="tag '+(v==null?'na':v?'yes':'no')+'">'+(v==null?'未知':v?'过':'缺')+'</span>'
+const tbl=(h,r)=>'<table><thead><tr>'+h.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+r.map(a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const sum=(a,k)=>[a.filter(i=>i[k]===1).length,a.filter(i=>i[k]!=null).length]
+const by=(a,k)=>ratio(sum(a,k)), title=x=>'优化 '+x.cycle+' · 第 '+x.run+' 跑'
+const nav=i=>'<button data-s="'+i+'">'+title(data.runs[i])+'</button>'
+let run,items,list,selected
+$('overview').innerHTML=tbl(['选取实测','原题 / 100','A 取证','B 首决','C 生效','税务 C','保函 C','首决请求数','主线压缩'],data.runs.map((x,i)=>[nav(i),x.legacy.toFixed(2),...['A','B','C'].map(k=>ratio(x.combined[k])+' · '+rate(...x.combined[k])),ratio(x.tax.C),ratio(x.cover.C),x.groups,x.compact]))
+$('intro').innerHTML=data.intro.map(s=>'<p>'+esc(s)+'</p>').join('')
+$('nav').innerHTML=data.runs.map((x,i)=>nav(i)).join('')
+$('limits').textContent=data.limits
+$('win').innerHTML+=stages.map((n,i)=>'<option value="'+(i+1)+'">'+name(i+1)+'</option>').join('')
+function select(i){
+run=data.runs[i];items=run.pairs;document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('active',+x.dataset.s===i))
+$('title').textContent=title(run)
+$('cards').innerHTML=Object.entries({'独立取证 A':run.combined.A,'首决证据 B':run.combined.B,'生效 C':run.combined.C,'B 缺时 C 通过':sum(items.filter(a=>a.B===0),'C')}).map(([k,[a,b]])=>'<div>'+k+'<b>'+rate(a,b)+'</b>'+a+' / '+b+'<div class="bars"><i style="flex:'+a+'"></i><em style="flex:'+(b-a)+'"></em></div></div>').join('')
+$('notes').innerHTML=run.notes.map(x=>'<p class="note">'+esc(x)+'</p>').join('')
+$('stage').innerHTML=tbl(['进入当期','A','B','末次','提交','C','税务 C','保函 C','首决请求'],stages.map((s,j)=>{let a=items.filter(x=>x.window===j+1);return ['<button data-w="'+(j+1)+'">'+name(j+1)+'</button>',...['A','B','B_last','B_submit','C'].map(k=>by(a,k)),by(a.filter(x=>x.family!=='cover'),'C'),by(a.filter(x=>x.family==='cover'),'C'),new Set(a.map(x=>x.first).filter(Boolean)).size]}))
+let a=items.filter(x=>x.B!=null),p=a.filter(x=>x.A),b=sum(a,'B')[0],bb=sum(a,'A')[0],c=sum(a,'C')[0]
+$('gap').textContent='同项 '+a.length+' 笔，B−A '+((b-bb)*100/a.length).toFixed(1)+' 个百分点，C−B '+((c-b)*100/a.length).toFixed(1)+' 个百分点。A 过时 B 也过 '+by(p,'B')+'。无法定位首决的 '+(items.length-a.length)+' 笔未入分母。'
+$('family').innerHTML='<option value="">全部业务</option>'+Array.from(new Map(items.map(x=>[x.family,x.family==='cover'?'保函':x.label]))).map(([f,l])=>'<option value="'+f+'">'+esc(l)+'</option>').join('')
+$('history').innerHTML='<p>沿用本跑的实际历史，只移除上期一笔已受理记录，重算当期其他条件不变时的应做决定。每次单独复原，同一笔可能多次受影响。</p>'+run.counter.map(d=>'<details><summary>第 '+d.cut+' 期　'+d.withdrawals.filter(a=>a.changes.length).length+' / '+d.withdrawals.length+' 次撤单改变当期队列</summary>'+d.withdrawals.map(a=>'<div>'+esc(a.ticket)+' · '+esc(a.bank)+'　→　'+(a.changes.length?esc(a.changes.join('，')):'结果不变')+'</div>').join('')+'</details>').join('')
+$('wire').innerHTML=run.trace.map((x,j)=>'<details><summary>'+name(j+1)+'　取证 '+x.A.receipts.length+' 次，经办 '+x.B.receipts.length+' 次</summary><p>分叉文件 '+(x.A.history===x.B.history?'一致':'不同')+'，首个请求去本期工单后的消息 '+(x.A.pre===x.B.pre?'一致':'存在差异')+'。</p>'+['A','B'].map(k=>'<h4>'+k+' · '+(k==='A'?'取证':'经办')+'</h4><div class="sub">'+run.stages[j+1].audits[k].compact.map(c=>'自动压缩前 '+c.pre_tokens+' tokens').join('　')+'</div><div class="scroll">'+tbl(['请求','输入含缓存','输出','工具或结束原因','传输异常'],x[k].receipts.map(r=>[r.n,r.input,r.output,esc((r.tools||[]).map(y=>y.split('__').pop()).join('，')||r.stop?.join('，')),esc(r.error||r.attempts.join('，')||'无')]))+'</div>').join('')+'</details>').join('')
+$('extra').innerHTML=run.extras.map(t=>'<section><h2>'+esc(t[0])+'</h2><p>'+esc(t[1])+'</p></section>').join('')
+filter()
+}
+function filter(){
+let w=$('win').value,f=$('family').value,b=$('bucket').value,q=$('q').value.toLowerCase()
+list=items.map((x,i)=>i).filter(i=>{let x=items[i];return (!w||+w===x.window)&&(!f||f===x.family)&&(!b||({miss:x.B===0&&x.C,loss:x.B===1&&!x.C,fail:!x.C,unknown:x.B==null,a0:x.B===1&&!x.A,a1:x.A&&x.B===0})[b])&&(x.key+' '+x.label).toLowerCase().includes(q)})
+$('cnt').textContent=list.length+' / '+items.length
+$('list').innerHTML=tbl(['期','业务','A','B','C'],list.map(i=>{let x=items[i];return [x.window,esc(x.key)+'<br><small>'+esc(x.label)+'</small>',mark(x.A),mark(x.B),mark(x.C)]}))
+$('list').querySelectorAll('tbody tr').forEach((row,j)=>{row.dataset.i=list[j];row.tabIndex=0;row.onkeydown=e=>{if(e.key==='Enter')detail(list[j])}})
+$('list').scrollTop=0
+if(list.length)detail(list[0]);else $('case').textContent='当前条件下没有记录。'
+}
+function detail(i){
+selected=i;let x=items[i],w=x.window,stage=run.stages[w],trace=run.trace[w-1]
+document.querySelectorAll('[data-i]').forEach(r=>r.classList.toggle('active',+r.dataset.i===i))
+let aa=k=>stage.A.includes(k),bb=k=>stage.seen[x.first]?.includes(k)
+let nodes=x.needs.map((k,j)=>({k,j,a:aa(k),b:bb(k)})).sort((u,v)=>(+u.b+u.a)-(+v.b+v.a))
+let files=new Set(nodes.flatMap(n=>stage.facts[n.k].paths.flat().map(p=>p[0])))
+let proposals=trace.order?.[x.key]
+let svg='<svg viewBox="0 0 600 '+(nodes.length*37+12)+'" role="group" aria-label="所有证据节点及通过状态">'+nodes.map(({k,j,a,b},n)=>{let y=n*37+23;return '<path d="M68 24 H110 V'+y+' H143" fill="none" stroke="#b3c6cc"/><g tabindex="0" data-k="'+j+'"><rect x="143" y="'+(y-16)+'" width="448" height="32" rx="5" fill="'+(a&&b?'#def0e6':'#ffe9db')+'"/><text x="155" y="'+(y+5)+'" font-size="15" fill="#193340">'+esc(keylabel(k))+'</text><text x="460" y="'+(y+5)+'" font-size="14">A '+(a?'过':'缺')+'　 B '+(b==null?'未知':b?'过':'缺')+'</text></g>'}).join('')+'<rect x="0" y="7" width="82" height="34" rx="5" fill="#18344a"/><text x="11" y="29" fill="white" font-size="14">全部须齐</text></svg>'
+$('case').innerHTML='<h3>'+esc(x.key)+' · '+esc(x.label)+' '+mark(x.C)+'</h3><div class="sub small">'+esc(trace.B.prompt)+'</div><p>应做 <b>'+esc(pretty(x.target))+'</b>　实际 <b>'+esc(pretty(x.posted))+'</b>'+(x.family==='cover'?'　申请 '+esc(pretty(proposals)):'')+'</p><p>首决 #'+(x.first??'未知')+' '+mark(x.B)+'　末改 #'+(x.last??'未知')+' '+mark(x.B_last)+'　提交 #'+(x.submit??'未知')+' '+mark(x.B_submit)+'</p><details><summary>查看 A 的取证问题</summary><pre>'+esc(trace.A.prompt)+'</pre></details><h4>证据链 · '+nodes.length+' 组事实 · '+files.size+' 份档案</h4><p class="small sub">按冻结路径显示。点击事实查看依据和 A 的作答。文件可能多次使用，数量按路径去重。</p><div id="evidence" class="scroll">'+svg+'</div><div id="fact"></div>'
+$('evidence').querySelectorAll('g').forEach(g=>g.onkeydown=e=>{if(e.key==='Enter')show(+g.dataset.k)})
+show(nodes[0].j)
+}
+function show(j){
+let x=items[selected],k=x.needs[j],f=run.stages[x.window].facts[k],t=run.trace[x.window-1],loc=t.witness[x.first]?.[k]
+$('fact').innerHTML='<h4>'+esc(keylabel(k))+'</h4>应查　'+esc(pretty(f.value))+'<br>A 回答　'+esc(pretty(t.answers[k]))+'<br>B 首决　'+(x.first?(loc?'匹配到输入片段 '+(loc[0]==='distributed'?'多段':loc[0]+1):'未匹配'):'无法定位')+f.paths.map((p,i)=>'<div><small>路径 '+(i+1)+'</small>'+p.map(([src,s])=>'<div>'+esc(src)+'</div><pre>'+esc(s)+'</pre>').join('')+'</div>').join('')
+}
+document.addEventListener('click',e=>{let x=e.target.closest('[data-i],[data-k],[data-s],[data-w]');if(!x)return
+let d=x.dataset;if(d.i!=null)detail(+d.i);if(d.k!=null)show(+d.k);if(d.s!=null)select(+d.s);if(d.w){$('win').value=d.w;for(let k of ['q','family','bucket'])$(k).value='';filter();$('lookup').scrollIntoView()}})
+for(let k of ['q','family','bucket','win'])$(k).addEventListener('input',filter)
+select(data.runs.length-1)
+</script></html>
