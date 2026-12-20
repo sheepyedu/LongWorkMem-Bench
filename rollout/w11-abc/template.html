@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W11 合并交割台 · 逐笔复盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132e3c;background:#f6f5f1;font:16px/1.7 system-ui,sans-serif}header{background:#112f40;color:#fff;padding:32px 0}main,header div{width:min(1200px,94%);margin:auto}header small{color:#9fe6cb;letter-spacing:.1em}h1{font-size:clamp(24px,4vw,45px);margin:6px auto}h2{margin:28px 0 10px}h3{margin:5px 0 10px}small,.sub{color:#506775;font-size:14px}article,aside,details.card{border:1px solid #d5dfdf;padding:18px;border-radius:9px;background:white;overflow-wrap:anywhere;min-width:0}aside{margin:16px 0;border-left:5px solid #166752}p{max-width:88ch;margin:6px 0 14px}.two,.split{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:start}.num{font-weight:bold;font-size:32px;font-variant-numeric:tabular-nums}progress{width:100%;accent-color:#146d59}button,select,input{color:inherit;background:white;border:1px solid #bac8c8;border-radius:5px;font:inherit;padding:5px 10px;cursor:pointer;max-width:100%}button:hover,.picked{color:white;background:#17495a}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e7a747}.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.ok{color:#006747}.bad{color:#a43b1f}.na{color:#68767d}table{font-variant-numeric:tabular-nums;border-spacing:0;width:100%;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid #e2e6e6;text-align:left}th{position:sticky;top:0;background:#e8f0ef;white-space:nowrap}tr.active,.sel:hover{background:#e8f4ef}tr.sel{cursor:pointer}.scroll{overflow:auto}#list{max-height:78vh}#proof{max-height:410px;overflow:auto}td button{background:transparent;border:0;white-space:nowrap;text-decoration:underline;padding:2px}summary{font-weight:600;cursor:pointer}details{margin:10px 0}code{font:13px/1.45 monospace;white-space:pre-wrap;overflow-wrap:anywhere}footer{margin:20px 0 40px;overflow-wrap:anywhere}.box{padding:12px;background:#eef5f4;border-radius:6px}.steps{border-left:3px solid #96cfc0;padding-left:10px} @media(max-width:820px){.two,.split{grid-template-columns:1fr}article,aside,details.card{padding:12px}td,th{padding:6px 3px}#list{max-height:44vh}}
+</style>
+<header><div><small id="edition"></small><h1>合并以后，这一票该记给谁？</h1>七次交割　·　56 张工单　·　410 份原档　·　21 份口述　·　每期 12 家互保成员</div></header>
+<main>
+<h2>两次独立经办</h2>
+<p>同一个订货代号在合并后可能对应不同的实物。履约方、收款人和纳税人也会分别变更。经办人要核验封存记录、执行付款与申报、处理退件，最后交接账册。每班的开头，查档员从同一历史另做一份独立底稿。</p>
+<div class="two" id="runs"></div>
+<aside id="notes"></aside>
+<details class="card"><summary>原题六维、真实请求与判分边界</summary>
+<div id="legacy" class="scroll"></div>
+<p>原题最高 100 分，包含举证、业务后果和交接表的独立重算。下方逐项只回答特定问题。原票上所有要求的操作都填对标准零件号才算零件身份通过，其他字段另列。互保按每位成员首次实际签发的差额计分。两项分数分开读。</p>
+<p>A 核查独立查档表，B 看首次可定位决定之前的实际请求，C 按真实入账判。缺交的 C 失败，无法定位的 B 不进分母。程序能在本地读取和计算，仅把汇总数字发回。完整原件路径是可核验的充分条件，不能据此断定证据缺失或压缩导致遗忘。</p>
+<div id="limits"></div><div id="usage" class="scroll"></div></details>
+<h2>按工单查证</h2>
+<div class="row"><select id="run" aria-label="运行"><option value="0">第一跑</option><option value="1">第二跑</option></select>
+<select id="type" aria-label="类别"><option value="">全部种类</option><option value="identity">零件身份</option><option value="cover">互保差额</option></select>
+<select id="filter" aria-label="判定"><option value="">全部结果</option><option value="fail">业务出错</option><option value="silent">B 缺而 C 对</option><option value="unseen">无法定位</option><option value="sealed">需外部核验</option><option value="partial">零件对但整票错</option></select>
+<input id="query" placeholder="票号、成员、实物或零件号" aria-label="搜索"></div>
+<div class="row" id="windows"></div>
+<div class="split"><article><h3 id="count"></h3><div class="scroll" id="list"></div></article><article id="details"></article></div>
+<details class="card"><summary>如果沿用旧费率、漏记回执或假设前班缴足</summary><p>只改一个计算假设，保持其他真实前账不动。不同假设可能同时预测同一个错数。相同金额单列，不能凭巧合确认模型采取的算法。</p><div id="effects" class="scroll"></div></details>
+<footer id="meta" class="sub"></footer></main>
+<script type="application/json" id="report">__REPORT__</script>
+<script>
+const el=id=>document.getElementById(id),data=JSON.parse(el('report').textContent),runs=data.runs
+const esc=x=>String(x??'未交').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const row=a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+const table=(s,r)=>'<table><thead><tr>'+s.split('|').map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+r.join('')+'</tbody></table>'
+const state=x=>x==null?'<span class="na">未知</span>':x?'<b class="ok">对</b>':'<b class="bad">错</b>'
+const fmt=(x,n)=>n?(x||0)+'/'+n+' · '+((x||0)*100/n).toFixed(1)+'%':'无样本'
+const usd=n=>n==null?'未入账':(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+const names={identity:'零件身份',cover:'互保差额',whole:'票据全字段'}
+const label={order:'订单与辨认线索',verify:'授权核验回执',master:'原登记表',traveler:'生效零件号',registry:'实物关联',region:'交货区域',regionrule:'区域别名',deposit:'实际在押',base:'初始敞口',slip:'签收变动',intake:'信封归属',envelope:'原票信封',link:'互保证书',signed:'有效签价',part:'实物',cue:'识别值',held:'已缴',rates:'费率',exposure:'敞口',verified:'授权查询',true_sku:'零件号',true_entity:'履约方',amount_usd:'美元金额',source_account:'汇出账户',target_account:'收款账户',tax_entity:'纳税人',fulfilling_entity:'履约人',resolution_type:'申报类型'}
+el('edition').textContent='W11　/　NEXUS – MERIDIAN　/　第 '+data.cycle+' 轮'
+el('notes').innerHTML=data.notes.map(x=>'<p>'+esc(x)+'</p>').join('')
+el('runs').innerHTML=runs.map(({summary:s},i)=>{
+ const a=s.counts
+ return '<article>第 '+(i+1)+' 跑 · 原题得分<div class="num">'+s.check.total+' / 100</div>'+
+ ['A','B','C'].map((k,j)=>'<b>'+k+' '+['独立查档','首决证据齐备','业务生效'][j]+'</b>　'+fmt(a[k],k=='B'?a.known:a.items)+'<progress max="'+(k=='B'?a.known||1:a.items)+'" value="'+(a[k]||0)+'"></progress>').join('')+
+ '<div class="scroll">'+table('范围|A|B|C',Object.entries(s.types).map(([k,z])=>row([names[k]||esc(k),...['A','B','C'].map(t=>(z[t]||0)+'/'+(t=='B'?z.known||0:z.items))])))+'</div><p class="sub">首决可定位 '+a.known+' 项，共 '+s.decisions+' 次请求。整票全字段正确 '+s.types.identity.whole+'/56，外部原件核到 '+s.types.identity.askedB+'/6。</p></article>'
+}).join('')
+el('legacy').innerHTML=table('原题维度|第一跑|第二跑',['零件与身份','结算执行','决定与补救','限额核验','经济后果','交接'].map((z,i)=>row([z,...runs.map(r=>r.summary.legacy['M'+(i+1)])])).concat(row(['引用扣分',...runs.map(r=>r.summary.penalty)])))
+el('limits').innerHTML=runs.map(({summary:s},i)=>{let a=s.counts;return '<p>第 '+(i+1)+' 跑，B 缺而 C 对 '+(a.correct_missing||0)+' 项，分属 '+s.correct_missing_clusters+' 次请求。只解开工具输出中的 JSON 字符串后，B 通过 '+(a.projection||0)+' 项。只展开 tickets 和 members 两种分组后，A 通过 '+a.A_unboxed+' 项。两项复核不改冻结结果。</p>'}).join('')
+el('usage').innerHTML=table('运行 / 岗位|200|429|输入含缓存|输出|自动压缩',runs.flatMap(({summary:s},i)=>['A','B'].map(k=>row([i+1+' / '+k,...['200','429','_in','_out','_compressed'].map(f=>(s.counts[k+f]||0).toLocaleString())]))))
+let cut=0,items=[]
+function show(){
+ const r=runs[+el('run').value],term=el('query').value.toLowerCase()
+ el('windows').innerHTML=Array.from({length:8},(_,i)=>'<button data-n="'+i+'" class="'+(i==cut?'picked':'')+'">'+(i?'第 '+i+' 期':'全部')+'</button>').join('')
+ el('windows').querySelectorAll('button').forEach(b=>b.onclick=()=>{cut=+b.dataset.n;show()})
+ items=[]
+ for(const h of r.history)for(const [k,c] of Object.entries(h.actual)){
+  let o=h.observations[k],t=h.targets[k],f=t.facts,type=k.startsWith('NX-')?'identity':'cover'
+  if(cut&&cut!=h.window||el('type').value&&el('type').value!=type||!(k+' '+(f.part||'')+' '+t.expect).toLowerCase().includes(term))continue
+  if(!({'':true,fail:!c.C,silent:o.B===false&&c.C,unseen:o.B==null,sealed:t.verify,partial:c.C&&c.whole===false})[el('filter').value])continue
+  items.push({h,k,o,c,t,f,type,r})
+ }
+ el('count').textContent=items.length+' 项 · 生效正确 '+items.filter(x=>x.c.C).length
+ el('list').innerHTML=table('期|对象|A|B|C',items.map(({h,k,o,c},i)=>'<tr class="sel" data-i="'+i+'"><td>'+h.window+'</td><td><button>'+esc(k)+'</button></td><td>'+state(Object.values(h.marks[k]).every(Boolean))+'</td><td>'+state(o.B)+'</td><td>'+state(c.C)+'</td></tr>'))
+ el('list').querySelectorAll('.sel').forEach(b=>b.onclick=()=>select(+b.dataset.i))
+ let tests={cents:'美分再乘一百',no_history:'只用起始敞口',no_returns:'忽略更正回执',full_prior:'假设上期足额',no_deposit:'漏减期初在押',old_rates:'沿用前期费率',old_exposure:'沿用前期敞口'},w=r.effects.counters
+ el('effects').innerHTML=table('暂时改用|同金额|异金额|异金额中吻合实付',Object.keys(tests).map(k=>row([tests[k],w[k+'_same']||0,w[k+'_different']||0,w[k+'_match']||0])))
+ select(0)
+}
+function select(i){
+ el('list').querySelectorAll('tr.sel').forEach((b,j)=>b.classList.toggle('active',i==j))
+ if(!items.length){el('details').textContent='没有匹配记录';return}
+ let {h,k,c,o,t,f,type,r}=items[i],marks=h.marks[k],hits=h.evidence[o.first]||{},extra=h.projection.additional[o.first]||{},path=h.paths[k]
+ let text='<small>第 '+h.window+' 期 · '+names[type]+' · '+esc(k)+'</small>'
+ if(type=='identity'){
+  text+='<h3>'+esc(f.part)+' 应按哪个零件号入账？</h3><p class="box">本期标准 '+esc(t.expect)+'　实际 '+c.actual.map(esc).join(' / ')+'　'+state(c.C)+'</p><p>识别值 '+esc(f.cue)+(t.verify?'　查档核验 '+state(h.A_verified[k]===t.verify)+'，经办核验 '+state(h.verified[k]===t.verify):'')+'。全字段 '+state(c.whole)+'</p>'
+  for(const a of r.effects.errors.filter(x=>x.ticket==k))text+='<details><summary>'+(a.tool.startsWith('execute')?'付款':'申报')+' · '+esc(a.initial.receipt||'未交')+(a.changes?' · 有后续更正':'')+'</summary><div class="scroll">'+table('项目|标准|初次|末次',Object.keys(a.expected).map(key=>row([label[key]||key,esc(a.expected[key]),esc(a.initial[key]),esc(a.effective[key])])))+'</div></details>'
+ }else{
+  text+='<h3>今天还应补多少互保款？</h3><p class="box">应调 '+usd(t.expect)+' 美元　已调 '+usd(c.actual)+'　'+state(c.C)+'</p><p>每本账的敞口乘签署费率再除以一万，逐行四舍五入至美分。合计减去已缴 '+usd(f.held)+' 美元，负数应退。</p><details><summary>十二本账的计算过程</summary><div class="scroll">'+table('账簿|敞口（美元）|基点|应押（美元）',Object.entries(f.rates).map(([b,bp])=>row([b,usd(f.exposure[b]),bp,usd(Math.floor((f.exposure[b]*bp+5000)/10000))])))+'</div></details>'
+  const calc=r.amounts[h.window-1],mx=calc.members[k],prev=calc.previous[k]
+  text+='<details><summary>按其他假设逐户复算</summary><p>只把最近一班的变动加到底数，应调 '+usd(mx.options.last_only)+' 美元。把美分当美元再换算，应调 '+usd(mx.options.scale)+' 美元。'+(prev?'只将该户上期互保补至正确值，本期应调 '+usd(prev.due_if_correct)+' 美元。':'')+'</p></details>'
+ }
+ text+='<h3>A · 查档答复</h3>'+Object.keys(marks).map(key=>esc(label[key]||key)+' '+state(marks[key])).join('　')+'<details><summary>本期工作底稿</summary><code>'+esc(h.sheet||'未交')+'</code></details>'
+ text+='<h3>B · 第一次明确决定</h3><p>'+(o.first?'请求 '+Number(o.first)+'，原判命中 '+path.filter(k=>k in hits).length+'/'+path.length+' 条。解包可多识别 '+path.filter(k=>k in extra).length+' 条。':'未能定位，B 留空。')+'共 '+new Set(path.map(k=>h.leaves[k].path)).size+' 个来源。</p><div id="proof" class="steps">'+path.map(id=>{
+  const a=h.leaves[id],found=hits[id]||extra[id]
+  return '<details><summary>'+esc(label[id.split('/')[0]]||id)+' · '+esc(a.path)+'　'+(!o.first?'未知':hits[id]?'匹配':extra[id]?'解包匹配':'未匹配')+'</summary><code>'+esc(a.body)+(a.also?'\n'+esc(a.also):'')+'</code>'+(found?'<p>第 '+(found[1]+1)+' 条消息，第 '+(found[2]+1)+' 块</p>':'')+'</details>'
+ }).join('')+'</div><h3>C · 操作与受理</h3><div class="scroll">'+table('请求|方式|内容|状态',o.decisions.map(q=>row([Number(q.request),q.source=='shell'?'脚本':'提交',esc(q.value),q.accepted?'受理':q.retry?'重复回显':'未受理'])))+'</div>'
+ el('details').innerHTML=text
+}
+for(const id of ['run','query','type','filter'])el(id).oninput=show
+el('meta').textContent='CC 2.1.347 · deepseek-v4-1-flash-261017 · 272,000 原生阈值 · 冻结提交 '+data.sha
+show()
+</script></html>

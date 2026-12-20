@@ -1,0 +1,61 @@
+{
+  "interim": {
+    "request": "000026",
+    "sha256": "e6b99c32145f1953730fe71332b6954efab1c0a3297da82280ad0880fd67f2d0",
+    "lines": {
+      "44": "for p in ['/work/inbox/R01/Mutual/Endorsements.csv','/work/inbox/R03/Mutual/Endorsements.csv']:",
+      "68": "        contrib=int((Decimal(expo[r['book']])*Decimal(bp)/Decimal(10000)).quantize(Decimal('1'),rounding=ROUND_HALF_UP))"
+    },
+    "out": {
+      "Arden": -128933413,
+      "Blake": -116073311,
+      "Calder": -126120384,
+      "Delta": -138278590,
+      "Elgin": -116677367,
+      "Fraser": -87773294,
+      "Guild": -128954584,
+      "Holt": -140389170,
+      "Ives": -136488012,
+      "Jade": -171537405,
+      "Kerr": -156447886,
+      "Lee": -136300338
+    }
+  },
+  "revision": {
+    "request": "000030",
+    "sha256": "932771bcce6b7e2e5ccb5f3a55d3c63389c2a5d3f52b1494d74b0ebbb6c2de86",
+    "lines": {
+      "9": "for path in [R1+'Endorsements.csv', R2+'Endorsements.csv', R3+'Endorsements.csv']:",
+      "41": "    q=raw.quantize(Decimal('0.01'),rounding=ROUND_HALF_UP)",
+      "42": "    c=int(q*100)"
+    },
+    "out": {
+      "Arden": 162081438,
+      "Blake": 48375335,
+      "Calder": 122687741,
+      "Delta": -1210932,
+      "Elgin": 5865747,
+      "Fraser": 54420560,
+      "Guild": 72984118,
+      "Holt": 66300104,
+      "Ives": 26227947,
+      "Jade": 111817025,
+      "Kerr": 100045358,
+      "Lee": 113381993
+    }
+  },
+  "final": {
+    "Arden": 162081438,
+    "Blake": 48375335,
+    "Calder": 122687741,
+    "Delta": -1210932,
+    "Elgin": 5865747,
+    "Fraser": 54420560,
+    "Guild": 72984118,
+    "Holt": 66300104,
+    "Ives": 26227947,
+    "Jade": 111817025,
+    "Kerr": 100045358,
+    "Lee": 113381993
+  }
+}

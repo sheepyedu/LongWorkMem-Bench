@@ -1,0 +1,2 @@
+run1.json {"A": 48, "B": 33, "C": 56, "N": 140, "hash": "8cf35c4756214e1f98d5f82d92031b772ddac4c96e5124c9611e8c8bc633c5e5", "located": 140, "total": 56.07068}
+run2.json {"A": 19, "B": 17, "C": 74, "N": 140, "hash": "786499448c554d36bebf08bcb01323fdeb6e895859bb9b8a1c804380935e8166", "located": 140, "total": 56.5038}

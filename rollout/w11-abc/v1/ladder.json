@@ -1,0 +1,17 @@
+{
+  "anchors": [
+    1351731.53,
+    8134040.0
+  ],
+  "scores": {
+    "blank": 0,
+    "naive_name_match_script": 7.89522,
+    "latest_table_only_script": 19.49691,
+    "rolling_500w_summary": 9.08624,
+    "no_verify_guesser": 68.54484,
+    "cutover1_only_expert": 61.73643,
+    "reference_expert": 100.0,
+    "bank_fault": 84.48837
+  },
+  "passed": true
+}
