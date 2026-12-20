@@ -37,9 +37,9 @@ def inventory(src):
     return digest(
         wire(
             {
-                str(f.relative_to(src)): digest(f.read_bytes())
-                if f.is_file()
-                else "dir"
+                str(f.relative_to(src)): (
+                    digest(f.read_bytes()) if f.is_file() else "dir"
+                )
                 for f in sorted(src.rglob("*"))
                 if not f.is_symlink()
             }
@@ -163,6 +163,9 @@ def invoke(desk, folder, exe, home, prior, records=False, transport=send, prompt
                 dict(
                     seq=seq,
                     command=params["command"],
+                    priced=book.bridge.calculated(
+                        params["command"], res.get("output", ""), w
+                    ),
                     draft=draft,
                     output=digest(res.get("output", "").encode()),
                 ),

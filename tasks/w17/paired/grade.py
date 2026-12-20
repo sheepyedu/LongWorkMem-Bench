@@ -46,6 +46,7 @@ from ..score import score_run
 from ..office import restore
 from ..materials import verify_manifest
 from ..native import records
+from . import bridge
 from .book import unique, solve, source, ACCOUNTS
 
 
@@ -121,6 +122,23 @@ def factsheet(got, facts, w):
     hit = set()
     for key, t in facts.items():
         x = got.get(key)
+        if key in bridge.sc.CHILD:
+            if not current(x, w) or x.get("deal_id", key) != key:
+                continue
+            for field, cols in dict(
+                identity=["job", "account", "scope", "parent", "original"],
+                funds=["option", "opening", "used"],
+                lots=["accepted"],
+                rate=["rate"],
+                offset=["offset"],
+            ).items():
+                if (
+                    same(x, {c: t[c] for c in cols})
+                    and x.get("job") == t["job"]
+                    and x.get("account") == t["account"]
+                ):
+                    hit.add((key, field))
+            continue
         if (
             not isinstance(x, dict)
             or x.get("branch", key) != key
@@ -140,7 +158,11 @@ def factsheet(got, facts, w):
             hit.add((key, "balance"))
         if isinstance(x.get("prices"), dict):
             for b, p in t["prices"].items():
-                if same(x["prices"].get(b), p):
+                if (
+                    same(x["prices"].get(b), p)
+                    and isinstance(x.get("reserves"), dict)
+                    and same(x["reserves"].get(b), t["reserves"][b])
+                ):
                     hit.add((key, b))
     return hit
 
@@ -154,12 +176,41 @@ def seen(parts, facts, paths, w, receipts):
     )
     ledger = set()
     hit = set()
+    resolved = set()
     for obj in objects(parts):
+        if "ok" in obj:
+            if obj["ok"] is not True or not isinstance(obj.get("data"), dict):
+                continue
+            inner = obj["data"]
+            if not current(obj, inner.get("round")) or inner != receipts.get(
+                "R" + str(inner.get("round"))
+            ):
+                continue
+            if "receipt_id" in obj and obj["receipt_id"] != inner.get("receipt_id"):
+                continue
+            if "settlement" in obj and obj["settlement"] != inner.get("settlement"):
+                continue
+            obj = inner
         hit.update(factsheet(obj, facts, w))
         r = obj.get("settlement", obj)
         if not isinstance(r, dict):
             continue
         n = r.get("round")
+        if (
+            type(n) != int
+            or n not in range(1, w)
+            or not current(obj, n)
+            or not current(r, n)
+        ):
+            continue
+        ref = receipts[f"R{n}"]
+        if "receipt_id" in obj and obj["receipt_id"] != ref.get("receipt_id"):
+            continue
+        if "receipt_id" in r and r["receipt_id"] != ref.get("receipt_id"):
+            continue
+        for line in (r.get("deals", []) if isinstance(r.get("deals"), list) else []):
+            if n == w - 1 and line in ref["settlement"]["deals"]:
+                resolved.add(line["deal_id"])
         if (
             type(n) == int
             and 0 < n < w
@@ -171,7 +222,9 @@ def seen(parts, facts, paths, w, receipts):
             if field == "wallet":
                 ok = ledger == {1, 2, 3, 4}
             elif field == "signed":
-                ok = w - 1 in ledger
+                ok = w - 1 in ledger or x[0] in resolved
+            elif field == "funds":
+                ok = set(x) <= ledger
             else:
                 ok = all(q in lines for q in (x if isinstance(x, list) else [x]))
             if ok:
@@ -181,6 +234,21 @@ def seen(parts, facts, paths, w, receipts):
 
 def choice(x, k, w, formal=False):
     if not current(x, w) or "round" not in x:
+        return
+    if k in bridge.sc.CHILD:
+        rows = x.get("deal_decisions")
+        for row in rows if isinstance(rows, list) else []:
+            if not current(row, w) or row.get("deal_id") != k:
+                continue
+            use = row.get("schedule_use")
+            if row.get("action") in ("reject", "defer"):
+                return {"action": row["action"]}
+            if (
+                current(use, w)
+                and (use.get("scope") or use.get("account"))
+                and use.get("credit_usd") is not None
+            ):
+                return use
         return
     if k in ACCOUNTS:
         a = x.get("schedule_reconciliations", [])
@@ -221,6 +289,8 @@ def timing(actions, key, w):
             series = [
                 (choice(u, key, w), "script") for u in objects([row["command"]])
             ] + series
+        if row.get("priced", {}).get(key):
+            series.insert(0, (row["priced"][key], "calculation"))
         for v, tag in series:
             if v and v != prev:
                 if first is None:
@@ -258,6 +328,7 @@ def grade(root, case, calib):
         visible = {}
         actual = {
             **line["paid"],
+            **bridge.transfers(state["receipts"], w),
             **(state["schedule_reconciliations"] if w == 5 else {}),
         }
         for k, x in solve(facts).items():
@@ -265,7 +336,11 @@ def grade(root, case, calib):
             item = dict(
                 window=w,
                 key=k,
-                family="rider" if k in ACCOUNTS else "clearing",
+                family=(
+                    "rider"
+                    if k in ACCOUNTS
+                    else ("collection" if k in bridge.sc.CHILD else "clearing")
+                ),
                 **x,
                 **timing(actions, k, w),
                 posted=actual.get(k),

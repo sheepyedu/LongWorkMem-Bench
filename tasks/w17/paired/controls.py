@@ -12,7 +12,17 @@ from . import book as b
 from .grade import seen, factsheet
 
 
-def proof(receipts, preview=None):
+def proof(receipts, case, preview=None):
+    history = {}
+    for i in range(5):
+        for path in (case / "sealed" / f"R{i}").rglob("hx-*.csv"):
+            for row in path.read_text().splitlines()[1:]:
+                k = row.split(",")[0]
+                assert k not in history
+                history[k] = (i, row)
+    for j, row in enumerate(b.bridge.ROWS):
+        assert history[row.split(",")[0]] == (j // 98, row)
+    schedule = list(b.sc.records())
     past = []
     stats = Counter()
     for w in range(1, 6):
@@ -21,6 +31,14 @@ def proof(receipts, preview=None):
         payload = list(docs.values()) + [
             wire(receipts[f"R{r}"]).decode() for r in range(1, w)
         ]
+        payload.extend(b.bridge.ROWS[(w - 1) * 98 : w * 98])
+        payload.extend(t for day, _, _, _, t in schedule if day <= w)
+        wrapped = [
+            wire(dict(data=receipts[f"R{r}"], ok=True)).decode() for r in range(1, w)
+        ]
+        for d, t in b.bridge.requirements(facts):
+            assert b.bridge.transfers(receipts, w)[d] == t["expected"]
+            stats["collection"] += 1
         need = {tuple(u) for x in ans.values() for u in x["need"]}
         assert need <= factsheet(facts, facts, w) and need <= seen(
             payload, facts, paths, w, receipts
@@ -28,6 +46,14 @@ def proof(receipts, preview=None):
         assert not (need & factsheet({}, facts, w)) and not (
             need & seen([], facts, paths, w, receipts)
         )
+        if w > 1:
+            assert need <= seen(
+                [x for x in payload if not x.startswith("{")] + wrapped,
+                facts,
+                paths,
+                w,
+                receipts,
+            )
         stats["reference"] += len(ans)
         if preview:
             b.display(preview, w, receipts, past)
@@ -40,6 +66,30 @@ def proof(receipts, preview=None):
         for p in b.PODS:
             key = ans[p]["expected"]
             for bank in b.BANKS:
+                hx = paths[p][bank][-1]
+                needed = (p, bank) in need
+                if needed:
+                    assert (p, bank) not in seen(
+                        [s for s in payload if s != hx], facts, paths, w, receipts
+                    )
+                    stats["removed"] += 1
+                line = b.structure(w)[0][p][bank]
+                marks, j = b.bridge.bridges(
+                    w, tuple(l for q in b.structure(w)[0].values() for l in q.values())
+                )[line]
+                alt = marks[1 - j][1].split(",")
+                changed = deepcopy(facts)
+                changed[p]["reserves"][bank] = [marks[1 - j][0], alt[0], int(alt[4])]
+                fresh = b.solve(changed)
+                stats[
+                    (
+                        "reassigned_changed"
+                        if fresh[p]["expected"] != key
+                        else "reassigned_same"
+                    )
+                ] += 1
+                if not needed:
+                    assert fresh == ans
                 altered = deepcopy(facts)
                 altered[p]["prices"][bank][0] += 23000
                 diff = b.solve(altered)
@@ -95,7 +145,7 @@ def controls(case, controls, preview=None):
         assert g["total"] == row["score"]
         scores[label] = g["total"]
         if label == "reference":
-            result = proof(s["receipts"], preview)
+            result = proof(s["receipts"], case, preview)
             for k, x in b.source(5, s["receipts"], [{}] * 4)[1].items():
                 if k in b.ACCOUNTS:
                     assert s["schedule_reconciliations"][k]["drawn_usd"] == sum(

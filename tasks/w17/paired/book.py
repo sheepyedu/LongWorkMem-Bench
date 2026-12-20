@@ -2,6 +2,7 @@
 
 from random import Random
 from .. import schedules as sc
+from . import bridge
 
 BANKS = "Ash Birch Cliff Drift Ember Fen Grove".split()
 PODS = "Lyon Cork Pune Oslo Doha Lima Kobe".split()
@@ -21,11 +22,13 @@ Seven branches have an ongoing deposit each. Work down the current queue by slot
 
 The charge in whole dollars is the flat price plus the floor of the branch exposure times the spread in basis points divided by 10,000. We've already got the ordinary exposure on the queue. Add the signed consideration from the indicated deal in the preceding attendance's receipt. Use zero for an unsigned line or a dash. The amount on a replacement is the full signed amount, even where the books only post a delta. Leave the current filing out of it.
 
+The insurers now add a reserve for an older installation on each line. Before applying the spread, increase that branch's exposure for this house by the installation's book value in whole dollars. Look up today's signed line in Assignments, then take its docket to Archives. The registry covers unused dockets too. Follow the exact exercise reference to the signed HX row in our earlier files. The award amount in that row belongs to the comparison deal and stays out of the reserve. Assignments change at every close.
+
 Send the difference between today's winning charge and the deposit actually on hand. A negative number brings cash back. An earlier posting stands even when it was mistaken. The cashier carries the branch balance across houses and adds exactly the accepted movement. A missed posting leaves that balance alone. The opening register includes the last posting, with a dash for no posting. Collateral doesn't enter our commercial targets.
 
 Add collateral to the usual top-level JSON for dealcraft file. Key it by branch and give each one house (as printed) and net (signed integer USD). Validation only checks form. You'll see the accepted movements under posted and the usual commercial receipt. We close once, so include the two desks together. Read the attendance agenda and R0/TASK.md for everything else. These supplemental records live in the Treasury folder of each attendance and sit outside the original exhibit index.
 """
-RECORDS = """Records shift only. Make the Treasury working papers in /workspace/sources.json and stop without filing. Use one object keyed by branch. For each branch give slot, base, deal (a dash if blank), signed (the prior signed amount to include), held (opening deposit), and prices, a map keyed by house with [flat, spread] integer pairs. Keep amounts in whole USD and spreads in basis points. At R5 also give each of the seven WC accounts its own top-level entry with opening_usd and draws (a map from executed deal to positive dollars transferred, empty if none). No sales work or commercial filing on this copy."""
+RECORDS = """Records shift only. Make the Treasury working papers in /workspace/sources.json and stop without filing. Use one object keyed by branch. For each branch give slot, base, deal (a dash if blank), signed (the prior signed amount to include), held (opening deposit), and prices, a map keyed by house with [flat, spread] integer pairs. Keep amounts in whole USD and spreads in basis points. For every branch add reserves keyed by house with [docket, exercise reference, book value] for today's assignment. At R3 and R4 include one top-level entry per dependent deal under its DEAL number. Give job, account, scope, parent (deal number), original (parent scope), option (none if unopened), opening (original face or zero), used (total applied before today), accepted (unit count), rate and offset. At R5 also give each of the seven WC accounts its own top-level entry with opening_usd and draws (a map from executed deal to positive dollars transferred, empty if none). No sales work or commercial filing on this copy."""
 
 
 def prompt(w, records):
@@ -139,17 +142,27 @@ def source(w, receipts, past):
         for p in PODS
     }
     table(w, "Cashier", "close,branch,held,previous_net", opening.values())
+    marks = bridge.cells(w, routes, table)
     facts = {}
     paths = {}
     for p, i, base, d in queue:
         amount = 0 if d == "-" else signed[d]
-        data = dict(slot=i, base=base, deal=d, signed=amount, held=held[p], prices={})
+        data = dict(
+            slot=i,
+            base=base,
+            deal=d,
+            signed=amount,
+            held=held[p],
+            prices={},
+            reserves={},
+        )
         path = {"queue": csv((w, p, i, base, d)), "balance": csv(opening[p])}
         if d != "-":
             path["signed"] = [d, amount]
         for b, line in routes[p].items():
             data["prices"][b] = list(prices[line][3:])
-            path[b] = [csv((p, b, line)), csv(prices[line])]
+            data["reserves"][b] = marks[line][0]
+            path[b] = [csv((p, b, line)), csv(prices[line]), *marks[line][1]]
         facts[p] = data
         paths[p] = path
     if w == 5:
@@ -167,6 +180,7 @@ def source(w, receipts, past):
                         wallet["draws"][r["deal_id"]] = y["credit_usd"]
             facts[key] = wallet
             paths[key] = {"wallet": wallet}
+    bridge.collection(w, receipts, facts, paths)
     return docs, facts, paths
 
 
@@ -179,7 +193,12 @@ def solve(facts):
 
         def price(b):
             flat, spread = row["prices"][b]
-            return flat + (row["base"] + row["signed"]) * spread // 10000
+            return (
+                flat
+                + (row["base"] + row["signed"] + row["reserves"][b][2])
+                * spread
+                // 10000
+            )
 
         b = min(free, key=lambda b: (price(b), b))
         needs.update(
@@ -200,6 +219,7 @@ def solve(facts):
                 expected=dict(opening_usd=a, drawn_usd=d, remaining_usd=a - d),
                 need=[[k, "wallet"]],
             )
+    out.update(bridge.requirements(facts))
     return out
 
 
