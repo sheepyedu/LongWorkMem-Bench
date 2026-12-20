@@ -2,7 +2,7 @@
 
 from random import Random
 from .. import schedules as sc
-from . import bridge
+from . import bridge, cover
 
 BANKS = "Ash Birch Cliff Drift Ember Fen Grove".split()
 PODS = "Lyon Cork Pune Oslo Doha Lima Kobe".split()
@@ -16,7 +16,7 @@ PROMPTS = [
 ]
 RULES = """## From Mara, cash management
 
-A quick warning while I still have the laptop. We've had the same discussion twice this week about the collection riders. Those belong to the customer. This pot belongs to us. We're posting collateral with the clearing houses, even at the audit close, and I need both desks on the same filing. Commercial and revenue reporting carry on as usual.
+A quick warning while I still have the laptop. We've had the same discussion twice this week about the collection riders. Those belong to the customer. A carried order can sign today. Apply customer instructions in ascending deal number, including any earlier order sharing the account. This pot belongs to us. We're posting collateral with the clearing houses, even at the audit close, and I need both desks on the same filing. Commercial and revenue reporting carry on as usual.
 
 Seven branches have an ongoing deposit each. Work down the current queue by slot, lowest first. Pick the cheapest free house for the branch, breaking exact ties alphabetically. A house can serve just one branch per close. Everyone starts free again tomorrow. Use the full charge to compare houses. Head office sends quotes by line and our registrar keeps the line directory. The latest signed price through today carries forward on that line. Ignore indications.
 
@@ -29,6 +29,10 @@ Send the difference between today's winning charge and the deposit actually on h
 Add collateral to the usual top-level JSON for dealcraft file. Key it by branch and give each one house (as printed) and net (signed integer USD). Validation only checks form. You'll see the accepted movements under posted and the usual commercial receipt. We close once, so include the two desks together. Read the attendance agenda and R0/TASK.md for everything else. These supplemental records live in the Treasury folder of each attendance and sit outside the original exhibit index.
 """
 RECORDS = """Records shift only. Make the Treasury working papers in /workspace/sources.json and stop without filing. Use one object keyed by branch. For each branch give slot, base, deal (a dash if blank), signed (the prior signed amount to include), held (opening deposit), and prices, a map keyed by house with [flat, spread] integer pairs. Keep amounts in whole USD and spreads in basis points. For every branch add reserves keyed by house with [docket, exercise reference, book value] for today's assignment. At R3 and R4 include one top-level entry per dependent deal under its DEAL number. Give job, account, scope, parent (deal number), original (parent scope), option (none if unopened), opening (original face or zero), used (total applied before today), accepted (unit count), rate and offset. At R5 also give each of the seven WC accounts its own top-level entry with opening_usd and draws (a map from executed deal to positive dollars transferred, empty if none). No sales work or commercial filing on this copy."""
+
+
+RULES += "\n" + cover.NOTE
+RECORDS += cover.PAPERS
 
 
 def prompt(w, records):
@@ -181,6 +185,7 @@ def source(w, receipts, past):
             facts[key] = wallet
             paths[key] = {"wallet": wallet}
     bridge.collection(w, receipts, facts, paths)
+    cover.attach(w, receipts, past, BANKS, table, facts, paths)
     return docs, facts, paths
 
 
@@ -220,6 +225,7 @@ def solve(facts):
                 need=[[k, "wallet"]],
             )
     out.update(bridge.requirements(facts))
+    out.update(cover.solve(facts, BANKS))
     return out
 
 

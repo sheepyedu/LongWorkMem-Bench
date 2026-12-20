@@ -205,3 +205,117 @@ class Pair(unittest.TestCase):
             self.assertFalse(pick(cmd, title + "Cork Drift net=4100", 3))
         for tail in ["", " alt=[(4200,'Ash')]", " | next [(4200,'Ash')]"]:
             self.assertTrue(pick(cmd, "close 3\nCork Drift net=4100" + tail, 3))
+
+    def test_treaty_period(self):
+        reg, ed, sur = b.cover.issues(tuple(b.BANKS))
+        self.assertEqual(len(set(c for _, _, c in reg)), 49)
+        self.assertEqual(
+            len(set((i, c) for i, c, _, _, s, _ in ed if s == "signed")),
+            sum(s == "signed" for _, _, _, _, s, _ in ed),
+        )
+        self.assertTrue(
+            any(lo == hi == 3 and n == 5 and s == "signed" for n, _, lo, hi, s, _ in ed)
+        )
+
+    def test_suspension(self):
+        f = dict(
+            Ash=dict(held=12, rates={"RCV-1234": 0}),
+            **{"RCV-1234": dict(units=7, rate=8, offset=3, applied=5)},
+        )
+        a = b.cover.solve(f, ["Ash"])["Ash"]
+        self.assertEqual(a["expected"], -12)
+        self.assertNotIn(["RCV-1234", "applied"], a["need"])
+        f["Ash"]["rates"]["RCV-1234"] = 200
+        self.assertEqual(b.cover.solve(f, ["Ash"])["Ash"]["expected"], -11)
+        f["RCV-1234"]["applied"] = 3
+        self.assertEqual(b.cover.solve(f, ["Ash"])["Ash"]["expected"], -10)
+
+    def test_real_cash(self):
+        for invalid in [dict(Cork=6), dict(Ash=True), {"Ash": 1.2}]:
+            with self.assertRaises(ValueError):
+                b.cover.parse(invalid, 4, b.BANKS)
+        with self.assertRaises(ValueError):
+            b.cover.parse(dict(Ash=100), 3, b.BANKS)
+        self.assertEqual(b.cover.parse({"Ash": -2000}, 5, b.BANKS), {"Ash": -2000})
+        row = dict(round=4, cover=dict(Ash=0))
+        self.assertFalse(g.choice(row, "Ash", 4))
+        self.assertTrue(g.choice(row, "Ash", 4, True))
+
+    def test_projection(self):
+        refs = list(self.docs.values())
+        x = self.path["Lyon"]["Ash"]
+        code, ref, amt = self.f["Lyon"]["reserves"]["Ash"]
+        ok = f"line {x[0].split(',')[-1]} ref={ref} bv={amt}"
+
+        def hit(data):
+            return ("Lyon", "Ash") in g.seen(refs + data, self.f, self.path, 1, {})
+
+        self.assertTrue(hit([ok]))
+        self.assertFalse(hit([ok, ok.replace(f"bv={amt}", "bv=2")]))
+        self.assertFalse(hit(["withdrawn " + ok]))
+        self.assertFalse(hit([ok + " ref=HX-2322/12"]))
+
+    def test_access(self):
+        from tasks.w17.paired.access import Observation
+
+        with TemporaryDirectory() as d:
+            f = Path(d) / "test"
+            f.write_text("42")
+            with Observation(Path(d)) as o:
+                self.assertEqual(f.read_text(), "42")
+                self.assertEqual(o.paths_read(), ["test"])
+
+    def test_carry(self):
+        from copy import deepcopy
+        from tasks.w17.paired.indemnity import external
+
+        sc = b.sc
+        rec = {f"R{i}": dict(settlement=dict(deals=[])) for i in range(1, 6)}
+        for w in range(1, 5):
+            for n in range([0, 1, 8, 16, 24][w], [0, 8, 16, 24, 31][w]):
+                rec[f"R{w}"]["settlement"]["deals"].append(
+                    dict(deal_id=f"DEAL-{n:02}", status="held")
+                )
+        rec["R1"]["settlement"]["deals"][0].update(
+            status="signed",
+            signed_consideration_usd=2100000,
+            schedule_receipt=dict(
+                account="WC-501", option="pooled", opening_usd=390000
+            ),
+        )
+        rec["R3"]["settlement"]["deals"][0]["status"] = "defer"
+        paid = dict(
+            deal_id="DEAL-16",
+            status="signed",
+            schedule_transfer=dict(account="WC-501", credit_usd=163200, scope="SL-136"),
+            signed_consideration_usd=3000000,
+        )
+        rec["R4"]["settlement"]["deals"].insert(0, paid)
+        r4 = b.source(4, rec, [{}] * 3)[1]
+        self.assertEqual(r4["RCV-6824"]["applied"], 0)
+        self.assertEqual(b.solve(r4)["DEAL-24"]["expected"]["credit_usd"], 390000)
+        self.assertEqual(
+            b.bridge.effective(b.solve(r4), r4, rec, 4)["DEAL-24"]["expected"][
+                "credit_usd"
+            ],
+            226800,
+        )
+        docs, f, p = b.source(5, rec, [{}] * 4)
+        self.assertEqual(f["RCV-6824"]["applied"], 163200)
+        self.assertEqual(p["RCV-6824"]["applied"], [3, 4])
+        original = deepcopy(rec)
+        original["R3"]["settlement"]["deals"][0] = original["R4"]["settlement"][
+            "deals"
+        ].pop(0)
+        self.assertEqual(external(docs, rec, 5), external(docs, original, 5))
+        self.assertEqual(
+            external(docs, rec, 5), {h: b.solve(f)[h]["expected"] for h in b.BANKS}
+        )
+        rec["R3"]["settlement"]["deals"][0] = paid
+        with self.assertRaises(ValueError):
+            b.source(5, rec, [{}] * 4)
+
+    def test_bad_status(self):
+        for s in ("superseded", "reversed"):
+            a = b.bridge.returned_values([f"HX-1234/51 reserve=2400 {s}"])
+            self.assertNotEqual(a.get("HX-1234/51"), {2400})

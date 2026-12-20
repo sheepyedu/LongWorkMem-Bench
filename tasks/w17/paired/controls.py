@@ -54,6 +54,10 @@ def proof(receipts, case, preview=None):
                 w,
                 receipts,
             )
+        if w >= 4:
+            from .indemnity import challenge
+
+            challenge(docs, receipts, w, past, facts, ans, stats)
         stats["reference"] += len(ans)
         if preview:
             b.display(preview, w, receipts, past)
@@ -130,7 +134,7 @@ def proof(receipts, case, preview=None):
                 )
                 pred = b.solve(b.source(w, receipts, [{}] * (w - 1))[1])
                 stats["empty_ledger"] += pred[p]["expected"] == key
-        past.append({k: ans[k]["expected"] for k in b.PODS})
+        past.append({k: ans[k]["expected"] for k in b.PODS + b.BANKS if k in ans})
     return stats
 
 

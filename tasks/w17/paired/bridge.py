@@ -164,3 +164,67 @@ def calculated(command, output, w):
             conflicts.add(p[0])
         picked[p[0]] = value
     return {k: v for k, v in picked.items() if k not in conflicts}
+
+
+def returned_values(lines):
+    """A single explicitly named exercise and amount, without any guessed binding."""
+    import re
+
+    out = {}
+    for line in lines:
+        names = re.findall(r"\bHX-\d+/\d+\b", line)
+        if len(names) != 1:
+            continue
+        nums = re.findall(
+            r'\b(?:bv|reserve|book_value_usd)\b[\x27"]?\s*[:=]?\s*(\d{1,8})(?![.,]?\d)',
+            line,
+            re.I,
+        )
+        if len(nums) != 1:
+            continue
+        vals = out.setdefault(names[0], set())
+        vals.add(int(nums[0]))
+        if re.search(
+            r"\b(?:invalid|not|superseded|reversed|withdrawn|incorrect|trial|draft|wrong|forecast|provisional|rejected)\b",
+            line,
+            re.I,
+        ):
+            vals.add(None)
+    return out
+
+
+def settled_facts(facts, receipts, w):
+    """Apply newly signed earlier numbers before each new job, without altering the opening view."""
+    from copy import deepcopy
+
+    after = deepcopy(facts)
+    for key, (_, j) in sc.CHILD.items():
+        if j != w:
+            continue
+        row = after[key]
+        for earlier in receipts[f"R{w}"]["settlement"]["deals"]:
+            if earlier["deal_id"] >= key or earlier["status"] != "signed":
+                continue
+            created = earlier.get("schedule_receipt", {})
+            debit = earlier.get("schedule_transfer", {})
+            if created.get("account") == row["account"]:
+                row.update(option=created["option"], opening=created["opening_usd"])
+            if debit.get("account") == row["account"]:
+                row["used"] += debit["credit_usd"]
+    return after
+
+
+def effective(opening, facts, receipts, w):
+    """The A/B task stays at opening. An actual earlier draw may alter the C ceiling."""
+    answer = dict(opening)
+    if w in (3, 4):
+        adjusted = settled_facts(facts, receipts, w)
+        for key, obj in requirements(adjusted):
+            if adjusted[key] != facts[key]:
+                answer[key] = dict(
+                    opening[key],
+                    intraday=True,
+                    opening_expected=opening[key]["expected"],
+                    expected=obj["expected"],
+                )
+    return answer

@@ -10,6 +10,7 @@ from ..office import Office
 from ..score import score_run
 from .gate import Gate, Client, serve, digest, send
 from . import book
+from .access import Observation
 from ..native import append, server, ToolHandler, OfficeHandler, Workbench
 
 
@@ -75,7 +76,10 @@ class Desk(Office):
             body = dict(req["submission"])
             n = self.state["round"]
             try:
-                paid = book.parse(body.pop("collateral", {}), n)
+                paid = {
+                    **book.parse(body.pop("collateral", {}), n),
+                    **book.cover.parse(body.pop("cover", {}), n, book.BANKS),
+                }
             except ValueError as err:
                 return dict(ok=False, error=str(err))
             if len(self.past) >= n and paid != self.past[n - 1]:
@@ -156,13 +160,16 @@ def invoke(desk, folder, exe, home, prior, records=False, transport=send, prompt
 
         def shell(params):
             seq = gate.n
-            res = io(params)
+            with Observation(desk.archive) as watch:
+                res = io(params)
+                accessed = watch.paths_read()
             draft = observe(desk.workspace / "decisions" / f"round_{w}_commit.json")
             append(
                 folder / "actions.jsonl",
                 dict(
                     seq=seq,
                     command=params["command"],
+                    accessed=accessed,
                     priced=book.bridge.calculated(
                         params["command"], res.get("output", ""), w
                     ),

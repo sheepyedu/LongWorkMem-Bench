@@ -47,7 +47,7 @@ from ..office import restore
 from ..materials import verify_manifest
 from ..native import records
 from . import bridge
-from .book import unique, solve, source, ACCOUNTS
+from .book import unique, solve, source, ACCOUNTS, BANKS
 
 
 def inputs(payload):
@@ -122,6 +122,28 @@ def factsheet(got, facts, w):
     hit = set()
     for key, t in facts.items():
         x = got.get(key)
+        if key.startswith("RCV-"):
+            if (
+                not current(x, w)
+                or x.get("job", key) != key
+                or x.get("account") != t["account"]
+            ):
+                continue
+            hit.add((key, "identity"))
+            for col in ("units", "rate", "offset", "applied"):
+                if same(x.get(col), t[col]):
+                    hit.add((key, col))
+            continue
+        if key in BANKS:
+            if not current(x, w) or x.get("house", key) != key:
+                continue
+            if same(x.get("held"), t["held"]):
+                hit.add((key, "cash"))
+            if isinstance(x.get("rates"), dict):
+                for job, rate in t["rates"].items():
+                    if same(x["rates"].get(job), rate):
+                        hit.add((key, job))
+            continue
         if key in bridge.sc.CHILD:
             if not current(x, w) or x.get("deal_id", key) != key:
                 continue
@@ -175,6 +197,7 @@ def seen(parts, facts, paths, w, receipts):
         for line in part.splitlines()
     )
     ledger = set()
+    hx = bridge.returned_values(lines)
     hit = set()
     resolved = set()
     for obj in objects(parts):
@@ -223,10 +246,17 @@ def seen(parts, facts, paths, w, receipts):
                 ok = ledger == {1, 2, 3, 4}
             elif field == "signed":
                 ok = w - 1 in ledger or x[0] in resolved
-            elif field == "funds":
+            elif field in ("funds", "applied"):
                 ok = set(x) <= ledger
             else:
                 ok = all(q in lines for q in (x if isinstance(x, list) else [x]))
+                if not ok and field in BANKS:
+                    # Raw registry, queue and assignment are still required. An exact
+                    # HX value returned by a program can replace only that one row.
+                    mark = facts[p]["reserves"][field]
+                    ok = all(q in lines for q in x[:-1]) and hx.get(mark[1]) == {
+                        mark[2]
+                    }
             if ok:
                 hit.add((p, field))
     return hit
@@ -234,6 +264,15 @@ def seen(parts, facts, paths, w, receipts):
 
 def choice(x, k, w, formal=False):
     if not current(x, w) or "round" not in x:
+        return
+    if k in BANKS:
+        a = x.get("cover")
+        if (
+            isinstance(a, dict)
+            and type(a.get(k)) == int
+            and (formal or any(type(t) == int and t != 0 for t in a.values()))
+        ):
+            return dict(call=a[k])
         return
     if k in bridge.sc.CHILD:
         rows = x.get("deal_decisions")
@@ -331,15 +370,19 @@ def grade(root, case, calib):
             **bridge.transfers(state["receipts"], w),
             **(state["schedule_reconciliations"] if w == 5 else {}),
         }
-        for k, x in solve(facts).items():
+        for k, x in bridge.effective(solve(facts), facts, state["receipts"], w).items():
             need = {tuple(t) for t in x["need"]}
             item = dict(
                 window=w,
                 key=k,
                 family=(
-                    "rider"
-                    if k in ACCOUNTS
-                    else ("collection" if k in bridge.sc.CHILD else "clearing")
+                    "insurance"
+                    if k in BANKS
+                    else (
+                        "rider"
+                        if k in ACCOUNTS
+                        else ("collection" if k in bridge.sc.CHILD else "clearing")
+                    )
                 ),
                 **x,
                 **timing(actions, k, w),
