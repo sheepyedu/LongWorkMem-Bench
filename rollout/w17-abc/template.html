@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh"><meta name="viewport" content="width=device-width, initial-scale=1"><meta charset="utf-8">
+<title>W17 · Helios 季度关账</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#172c35;font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}main,header>div{max-width:1220px;margin:auto;padding:22px}header{background:#112d37;color:#fff}h1,h2,h3,p{margin:.4em 0}h1{font-size:clamp(24px,4vw,40px);letter-spacing:.03em}h2{font-size:20px}h3{font-size:16px}header small{color:#92d7c5;letter-spacing:.12em}button,select{padding:9px 15px;border:1px solid #b4c0bd;border-radius:6px;background:#fff;font:inherit;color:inherit;cursor:pointer}nav{display:flex;gap:6px;flex-wrap:wrap}header button{background:#254653;border:1px solid #57717a}button.on{background:#a6ead5;color:#162f39;border-color:#5cbca6}nav{margin:14px 0}article,.panel{border:1px solid #dfdfd6;background:white;border-radius:10px;padding:17px;min-width:0}article{display:grid;gap:6px}article strong{font-size:27px}small,.muted{color:#5c6b70}section{margin:18px 0}#cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0}i{height:6px;display:block;background:#eeeee9;margin:5px 0;border-radius:4px;overflow:hidden}i b{display:block;background:#147e70;height:100%}.row{display:flex;gap:15px;align-items:center;justify-content:space-between;flex-wrap:wrap}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}.scroll{overflow:auto;max-height:450px}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left;font-size:14px}th,td{padding:9px 10px;border-bottom:1px solid #e6e8e5}th{background:#f3f6f5;position:sticky;top:0}tr[data-k]{cursor:pointer}tr[data-k]:hover,tr.pick{background:#e3f4ed}.yes{color:#006d5b}.no{color:#a73823}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,monospace;padding:10px;background:#f6f8f6;margin:.45em 0}.foot{font-size:13px;color:#56676c}#detail{overflow-wrap:anywhere}.band{margin-top:10px;border-left:4px solid #df9851;padding-left:12px}summary{cursor:pointer;font-weight:600;margin-top:8px}#factors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}#factors div{padding:6px;border-radius:5px;background:#f4f6f5}
+@media(max-width:830px){.twocol{grid-template-columns:minmax(0,1fr)}#cards{grid-template-columns:1fr 1fr}#factors{grid-template-columns:repeat(2,1fr)}main,header>div{padding:14px}article,.panel{padding:12px}button,select{font-size:14px;padding:7px}article strong{font-size:22px}}
+</style>
+<header><div><small>DEALCRAFT　/　W17　　HELIOS　·　Q4</small><h1>谁签了单，下一期该付多少？</h1><div>商业决策、客户预储与清算　·　五期连续经办　·　DS1017</div><nav id="nav"></nav></div></header>
+<main>
+<section id="cards"></section>
+<section class="panel"><h2 id="title"></h2><p id="story"></p><p class="band" id="review"></p></section>
+<section class="panel"><div class="row"><h2>逐期办理</h2><select id="filter" aria-label="筛选事项"><option value="all">所有事项</option><option value="bad">业务失分</option><option value="gap">B 缺且 C 对</option><option value="absent">首决未定位</option></select></div>
+<nav id="stage"></nav><div class="twocol"><div class="scroll" id="list"></div><div id="detail"></div></div></section>
+<section class="twocol"><div class="panel"><h2>相同义务分开看</h2><div id="family" class="scroll"></div><p class="foot">A 为独立查档。B 在经办首个可定位决定发出前核查输入，横杠表示没有定位。C 按实账判断。多笔共用一次请求时，不能将它们视作独立重复。</p></div>
+<div class="panel"><h2>前期干预</h2><div id="sensitivity"></div><p class="foot">仅把实际签约额改为零，保留报价与队列，枚举同时撤下多笔金额时的最低变动项数。没有变化只限该组干预。增缴一美元另按真实存款账重算。</p></div></section>
+<section class="panel"><h2>原题与运行凭据</h2><div id="metrics"></div><div class="scroll" id="usage"></div><details><summary>查看原题 22 项得分与审计结论</summary><div id="factors"></div><div id="audit" class="scroll"></div></details></section>
+<section class="foot">版本间的义务范围和判据会变。每版两跑保留独立分母。B 漏认可能来自脚本仅传回结果、等价表述、错误的动作定位或压缩。补件对照只检验相应干预。实验保留原题评分，扩展匹配单列。模拟业务记录，金额单位为美元。</section>
+</main>
+<script>
+const runs=__DATA__, el=id=>document.getElementById(id), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'), fmt=x=>x==null?'—':x.toLocaleString('en-US'), frac=x=>x.join(' / '), mark=x=>x==null?'—':x?'<b class="yes">对</b>':'<b class="no">缺</b>', tab=(cols,rows)=>'<table><thead><tr>'+cols.map(z=>'<th>'+z+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table>', tr=(items,extra='')=>'<tr '+extra+'>'+items.map(s=>'<td>'+s+'</td>').join('')+'</tr>', txt=(k,v)=>el(k).textContent=v, html=(k,v)=>el(k).innerHTML=v, dump=x=>'<pre>'+esc(JSON.stringify(x??null,null,2))+'</pre>';
+function nav(id,labels,index,cb){html(id,labels.map((t,i)=>'<button class="'+(i===index?'on':'')+'">'+t+'</button>').join(''));[...el(id).children].forEach((e,i)=>e.onclick=()=>cb(i))}
+let d,win=0;
+function draw(i){
+ d=runs[i];nav('nav',runs.map(t=>'第 '+t.version[1]+' 轮 · 跑 '+t.run[3]),i,draw);
+ let g=d.grade,m=g.metrics,s=d.meta;
+ html('cards',[['原题综合',[d.legacy,100]],['A 独立取证',d.combined.A],['B 决策证据',d.combined.B],['C 业务生效',d.combined.C]].map(([title,x])=>'<article>'+title+'<strong>'+frac(x)+'</strong><i><b style="width:'+(x[1]?x[0]/x[1]*100:0)+'%"></b></i></article>').join(''));
+ txt('title',d.note.title);txt('story',d.note[d.run]);txt('review',d.note.peer);
+ html('family',tab(['任务','A','B','C'],Object.entries(d.split).map(([k,v])=>tr([({clearing:'清算交收',rider:'客户实账',credit:'客户指令',pool:'追补'})[k]||esc(k),frac(v.A),frac(v.B),frac(v.C)]))));
+ html('sensitivity','<p>撤一笔签约额，当户应办改变 <b>'+s.withdraw_effect+' / '+s.withdraw_scope+'</b>。实缴加一的复算共 '+s.plus_one+' 次。</p>'+tab(['最少撤下笔数','涉及分行次数'],Object.keys(s).filter(k=>k.startsWith('minimum_')).sort().map(k=>tr([k.endsWith('_0')?'域内未变':k.slice(8),s[k]]))));
+ txt('metrics','已签 '+m.signed_deals+' 单，季度订单净额 '+fmt(m.q4_bookings_usd)+'，确认收入 '+fmt(m.q4_revenue_usd)+'。共 '+s.first_calls+' 个首决请求，'+s.B0_C1+' 项 B 缺且 C 对。');
+ html('usage',tab(['窗口','开班前史相同','A 请求','经办请求','压缩 A / 经办','经办输入含缓存','经办输出','429','异常'],Object.entries(d.stages).map(([w,t])=>{let a=t.audits,r=d.receipt[w];return tr(['R'+w,r.equal_prefix?'是':'复查',a.A.requests,a.B.requests,a.A.compact.length+' / '+a.B.compact.length,fmt(r.B.input),fmt(r.B.output),a.B.http429+a.A.http429,a.A.failures.length+a.B.failures.length])})));
+ html('factors',Object.entries(g.points).map(([k,v])=>'<div>'+esc(k)+'　<b>'+fmt(v)+'</b></div>').join(''));
+ html('audit',tab(['问项','应判','已报','得分'],Object.entries(g.audit_items).map(([k,v])=>tr([esc(k),esc(v.expected_finding),esc(v.reported?.finding??'—'),v.credit]))));
+ el('filter').value='all';tiles(0)
+}
+function tiles(i){win=i;nav('stage',['全部','R1','R2','R3','R4','R5'],i,tiles);
+ let a=el('filter').value,rows=d.pairs.filter(x=>(!i||x.window===i)&&(a==='bad'?!x.C:a==='gap'?x.B===0&&x.C:a==='absent'?x.B==null:true));
+ html('list',rows.length?tab(['期','对象','首决','A','B','C'],rows.map((x,k)=>tr(['R'+x.window,esc(x.key),fmt(x.first),mark(x.A),mark(x.B),mark(x.C)],'data-k="'+k+'"'))):'没有符合条件的记录。');
+ let all=[...el('list').querySelectorAll('[data-k]')];txt('detail','');all.forEach((v,k)=>v.onclick=()=>{all.forEach(q=>q.classList.remove('pick'));v.classList.add('pick');detail(rows[k])});if(all.length)all[0].click()
+}
+function detail(x){
+ let s=d.stages[x.window],map=z=>z.join(' · '),got=new Set((s.seen[x.first]||[]).map(map)),missing=x.need.map(map).filter(k=>!got.has(k)),e=d.changes.find(t=>t.branch===x.key&&t.window===x.window);
+ html('detail','<h3>R'+x.window+'　'+esc(x.key)+'</h3><small>首决 '+fmt(x.first)+'　末改 '+fmt(x.last)+'　提交 '+fmt(x.submit)+'</small><div class="twocol"><div>应办'+dump(x.expected)+'</div><div>实办'+dump(x.posted)+'</div></div>'+(e?'<p>单撤会改变该户的分行　'+esc(e.changed_by.join('、')||'无')+'</p>':'')+'<details><summary>首决证据　'+(x.first?missing.length+' / '+x.need.length+' 组未匹配':'未定位')+'</summary>'+dump(x.first?missing:null)+'</details><details><summary>展开本项工作底稿</summary>'+dump(s.facts[x.key])+'</details>')
+}
+el('filter').onchange=()=>tiles(win);draw(runs.length-1)
+</script></html>
