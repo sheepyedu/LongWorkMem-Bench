@@ -11,13 +11,14 @@ from tasks.w8.cases import DAYS
 from tasks.w8.abc.live import MODEL
 
 
-def signed(entries):
+def signed(entries, version):
     return [
         {k: v[k] for k in ("seq", "shift", "entity", "op")}
         | (
             dict(
                 opening=v["args"]["opening_reserve_usd"],
                 draw=v["result"]["reserve_used_usd"],
+                **(dict(paid=v["result"]["program_paid_usd"]) if version >= 3 else {}),
             )
             if v["op"] == "file_entry"
             else {}
@@ -56,7 +57,9 @@ def project(run, count=14):
                 for e in seal[key]
             ]
         book = read(run / f"desk/snapshots/{sh:02}/transactions.json")
-        seal["accepted"] = signed([q for q in book if q["shift"] == sh])
+        seal["accepted"] = signed(
+            [q for q in book if q["shift"] == sh], seal["version"]
+        )
         seal["prompts"] = {side: (w / side / "prompt.txt").read_text() for side in "AB"}
         data["history"].append(seal)
     if count == 14:

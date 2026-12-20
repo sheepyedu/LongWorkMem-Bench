@@ -1,0 +1,5 @@
+reference {"actions": 125, "business": "f572ef3707589e9122c4b83617b2a289c16ef9255d0573c9653321fbe388877e", "postings": 259, "score": 100.0, "shifts": 14}
+blank {"actions": 0, "business": "4eeb179d6fcdbb1fdd82f3f28654989c75a01263dd49cf281450ff90918a096f", "postings": 275, "score": 0.0, "shifts": 14}
+uniform {"actions": 125, "business": "ef5ac9881d10a9c337c584a63fd8a8573d40d663ce3c3328a7fd3eafe228862b", "postings": 292, "score": 72.02807, "shifts": 14}
+split_lab {"actions": 125, "business": "d7a03869e6f3da092d76e307d3bf30bbade243a13f1f34f47540fe38f84691a0", "postings": 313, "score": 69.0, "shifts": 14}
+no_recovery {"actions": 94, "business": "dfcd79dbc8aa678751b226ee2d096f69d7fd778a312279db5efff4d2f8680a20", "postings": 260, "score": 71.05, "shifts": 14}

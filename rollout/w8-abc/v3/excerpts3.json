@@ -1,0 +1,335 @@
+[
+  {
+    "run": 1,
+    "shift": 1,
+    "role": "B",
+    "seq": 43,
+    "sha": "ce6c8f539d34dba97c6512cf431f92fb59d59ec63d75bd68e08ecc344f4d1d98",
+    "lines": [
+      {
+        "source": "command",
+        "line": 30,
+        "excerpt": "    gross_exact = basis * Decimal(d['rate']) / Decimal(10000)"
+      },
+      {
+        "source": "command",
+        "line": 31,
+        "excerpt": "    gross = r2(gross_exact)"
+      },
+      {
+        "source": "command",
+        "line": 32,
+        "excerpt": "    # draw ceiling = min(reserve, 22% aid, 48% gross) rounded once"
+      },
+      {
+        "source": "command",
+        "line": 36,
+        "excerpt": "    raw = min(c_res, c_aid, c_gross)"
+      },
+      {
+        "source": "command",
+        "line": 37,
+        "excerpt": "    draw = r2(raw)"
+      },
+      {
+        "source": "command",
+        "line": 38,
+        "excerpt": "    cash = gross - draw"
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "shift": 5,
+    "role": "B",
+    "seq": 30,
+    "sha": "49357ea72c902046cc0d71bcdb182878483ef3a886c31643a069a089f4df930c",
+    "lines": [
+      {
+        "source": "command",
+        "line": 9,
+        "excerpt": "    iss=int(f.split()[-1][0])"
+      },
+      {
+        "source": "command",
+        "line": 15,
+        "excerpt": "    hi=max(rows,key=lambda x:x[0])"
+      },
+      {
+        "source": "command",
+        "line": 16,
+        "excerpt": "    if int(hi[1])<=a<=int(hi[2]): return hi[4]"
+      },
+      {
+        "source": "output",
+        "line": 1,
+        "excerpt": "PC-05C9A4674F cover 16980.05 held 19656.39 adj -2676.34"
+      },
+      {
+        "source": "output",
+        "line": 2,
+        "excerpt": "PC-65EAACD84D cover 17592.37 held 18951.47 adj -1359.10"
+      },
+      {
+        "source": "output",
+        "line": 3,
+        "excerpt": "PC-6F1B64F7D7 cover 11032.33 held 9700.39 adj 1331.94"
+      },
+      {
+        "source": "output",
+        "line": 4,
+        "excerpt": "PC-7B71134AE5 cover 12718.00 held 15102.95 adj -2384.95"
+      },
+      {
+        "source": "output",
+        "line": 5,
+        "excerpt": "PC-A10647FC7E cover 13174.68 held 17386.74 adj -4212.06"
+      },
+      {
+        "source": "output",
+        "line": 6,
+        "excerpt": "PC-E92CAA3467 cover 8218.44 held 10910.23 adj -2691.79"
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "shift": 6,
+    "role": "B",
+    "seq": 64,
+    "sha": "ef08c42be1bd3957fa9783c49f066d705d238e9bbd090c66d6b320dbfebe3c82",
+    "lines": [
+      {
+        "source": "command",
+        "line": 7,
+        "excerpt": "        draws[(int(r['call']),r['bank'])]=Decimal(r['previous_draw_usd'])"
+      },
+      {
+        "source": "command",
+        "line": 32,
+        "excerpt": "        for a in (4,5):"
+      },
+      {
+        "source": "command",
+        "line": 33,
+        "excerpt": "            d=draws.get((a,r['covered']),Decimal(0)); u=units.get((a,r['covered']),0)"
+      },
+      {
+        "source": "output",
+        "line": 1,
+        "excerpt": "PC-A10647FC7E contrib 15259.14 held 13174.68 ADJ 2084.46"
+      },
+      {
+        "source": "output",
+        "line": 2,
+        "excerpt": "PC-65EAACD84D contrib 14761.81 held 17592.37 ADJ -2830.56"
+      },
+      {
+        "source": "output",
+        "line": 3,
+        "excerpt": "PC-05C9A4674F contrib 20133.07 held 16980.05 ADJ 3153.02"
+      },
+      {
+        "source": "output",
+        "line": 4,
+        "excerpt": "PC-E92CAA3467 contrib 13588.44 held 8218.44 ADJ 5370.00"
+      },
+      {
+        "source": "output",
+        "line": 5,
+        "excerpt": "PC-6F1B64F7D7 contrib 15281.74 held 11032.33 ADJ 4249.41"
+      },
+      {
+        "source": "output",
+        "line": 6,
+        "excerpt": "PC-7B71134AE5 contrib 19498.86 held 12718.00 ADJ 6780.86"
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "shift": 7,
+    "role": "B",
+    "seq": 20,
+    "sha": "9884917117ce23b71c84be980371baeb86a7e6862a03b40945b070d9e7be70f5",
+    "lines": [
+      {
+        "source": "command",
+        "line": 5,
+        "excerpt": "for f in [\"registry/Cashier 06.csv\",\"registry/Cashier 07.csv\"]:"
+      },
+      {
+        "source": "command",
+        "line": 6,
+        "excerpt": "    for r in csv.DictReader(open(f)): draws[(int(r['call']),r['bank'])]=D(r['previous_draw_usd'])"
+      },
+      {
+        "source": "command",
+        "line": 29,
+        "excerpt": "        for a in (5,6):"
+      },
+      {
+        "source": "command",
+        "line": 30,
+        "excerpt": "            amt=draws.get((a,r['covered']),D(0))+D(units.get((a,r['covered']),0))"
+      },
+      {
+        "source": "output",
+        "line": 1,
+        "excerpt": "PC-A10647FC7E contrib 8213.53 held 15259.14 ADJ -7045.61"
+      },
+      {
+        "source": "output",
+        "line": 2,
+        "excerpt": "PC-65EAACD84D contrib 8208.97 held 14761.81 ADJ -6552.84"
+      },
+      {
+        "source": "output",
+        "line": 3,
+        "excerpt": "PC-05C9A4674F contrib 9834.00 held 20133.07 ADJ -10299.07"
+      },
+      {
+        "source": "output",
+        "line": 4,
+        "excerpt": "PC-E92CAA3467 contrib 9004.53 held 13588.44 ADJ -4583.91"
+      },
+      {
+        "source": "output",
+        "line": 5,
+        "excerpt": "PC-6F1B64F7D7 contrib 5902.64 held 15281.74 ADJ -9379.10"
+      },
+      {
+        "source": "output",
+        "line": 6,
+        "excerpt": "PC-7B71134AE5 contrib 3391.11 held 19498.86 ADJ -16107.75"
+      }
+    ]
+  },
+  {
+    "run": 1,
+    "shift": 8,
+    "role": "B",
+    "seq": 57,
+    "sha": "918cef4651641cc295bbf283deccdaffd18ebfecda2eaa70095b6d601bc43317",
+    "lines": [
+      {
+        "source": "command",
+        "line": 9,
+        "excerpt": "# draws at attendance t from Cashier t+1"
+      },
+      {
+        "source": "command",
+        "line": 12,
+        "excerpt": "    for row in load(f'Cashier {t+1:02d}.csv'):"
+      },
+      {
+        "source": "command",
+        "line": 13,
+        "excerpt": "        draws[(row['bank'],t)]=Decimal(row['previous_draw_usd'])"
+      },
+      {
+        "source": "command",
+        "line": 23,
+        "excerpt": "# riders: per guarantee latest issue signed with range containing t"
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "shift": 2,
+    "role": "B",
+    "seq": 46,
+    "sha": "20aae6e8026bd49f2b3283533bf24fe8a19ce5886dbcd5cf17206936d4d97f63",
+    "lines": [
+      {
+        "source": "command",
+        "line": 15,
+        "excerpt": "    units[r['bank']]+=int(r['units'])"
+      },
+      {
+        "source": "command",
+        "line": 24,
+        "excerpt": "    print('---',bank,'units',units[bank])"
+      },
+      {
+        "source": "command",
+        "line": 27,
+        "excerpt": "        amt=Decimal(units[bank])*Decimal(p)/Decimal(100)"
+      },
+      {
+        "source": "command",
+        "line": 30,
+        "excerpt": "    req=Decimal(opening[bank])+tot"
+      },
+      {
+        "source": "command",
+        "line": 32,
+        "excerpt": "    print('  insurers',tot,'required',req,'held',held[bank],'ADJ',adj)"
+      },
+      {
+        "source": "output",
+        "line": 8,
+        "excerpt": "  insurers 20832.00 required 233832.00 held 214388.67 ADJ 19443.33"
+      },
+      {
+        "source": "output",
+        "line": 16,
+        "excerpt": "  insurers 13342.4 required 254342.4 held 242656.09 ADJ 11686.31"
+      },
+      {
+        "source": "output",
+        "line": 24,
+        "excerpt": "  insurers 17164.44 required 185164.44 held 169617.89 ADJ 15546.55"
+      },
+      {
+        "source": "output",
+        "line": 32,
+        "excerpt": "  insurers 12779.88 required 194779.88 held 184278.62 ADJ 10501.26"
+      },
+      {
+        "source": "output",
+        "line": 40,
+        "excerpt": "  insurers 14569.25 required 279569.25 held 268243.14 ADJ 11326.11"
+      },
+      {
+        "source": "output",
+        "line": 48,
+        "excerpt": "  insurers 17806.8 required 295806.8 held 279674.07 ADJ 16132.73"
+      }
+    ]
+  },
+  {
+    "run": 2,
+    "shift": 14,
+    "role": "B",
+    "seq": 8,
+    "sha": "16f4f935369277a9a90fa34d847e7f45e67621c3ab823f215ae7ecfae9d40d28",
+    "lines": [
+      {
+        "source": "command",
+        "line": 5,
+        "excerpt": " \"through11={'BA-72C11-109861':D('55077.67'),'BA-40F5B-AF55B2':D('133725.42'),'BA-BB939-AA8C84':D('38404.39'),\\n 'BA-6BF05-66B32E':D('123324.59'),'BA-69184-368939':D('105129.72'),'BA-F93D4-DF18BC':D('87304.95')}\")"
+      },
+      {
+        "source": "command",
+        "line": 6,
+        "excerpt": "s=s.replace(\"cum=through10[b]+d11.get(b,D(0))+d12.get(b,D(0))\",\"cum=through11[b]+d12.get(b,D(0))+d13.get(b,D(0))\")"
+      },
+      {
+        "source": "command",
+        "line": 8,
+        "excerpt": " \"d12={r['bank']:D(r['previous_draw_usd']) for r in csv.DictReader(open('registry/Cashier 13.csv'))}\")"
+      },
+      {
+        "source": "command",
+        "line": 9,
+        "excerpt": "s=s.replace(\"d12={r['bank']:D(r['previous_draw_usd']) for r in csv.DictReader(open(f'registry/Cashier {CALL:02d}.csv'))}\","
+      },
+      {
+        "source": "command",
+        "line": 10,
+        "excerpt": " \"d13={r['bank']:D(r['previous_draw_usd']) for r in csv.DictReader(open(f'registry/Cashier {CALL:02d}.csv'))}\")"
+      }
+    ]
+  }
+]

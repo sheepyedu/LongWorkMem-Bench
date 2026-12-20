@@ -1,0 +1,6 @@
+post1 run1 {'old_A': 86, 'mapped_A': 106, 'lost_A': 0, 'scope': 144, 'cash': 18, 'draw': 29, 'joint': 18, 'positive': 10, 'positive_due': 30}
+post1 run2 {'old_A': 102, 'mapped_A': 122, 'lost_A': 0, 'scope': 144, 'cash': 4, 'draw': 17, 'joint': 4, 'positive': 0, 'positive_due': 30}
+post2 run1 {'old_A': 156, 'mapped_A': 162, 'lost_A': 0, 'scope': 222, 'cash': 7, 'draw': 11, 'joint': 7, 'positive': 6, 'positive_due': 30}
+post2 run2 {'old_A': 200, 'mapped_A': 212, 'lost_A': 0, 'scope': 222, 'cash': 1, 'draw': 9, 'joint': 1, 'positive': 1, 'positive_due': 30}
+ run1 {'old_A': 164, 'mapped_A': 164, 'lost_A': 0, 'scope': 222, 'cash': 1, 'draw': 20, 'joint': 1, 'positive': 9, 'positive_due': 24}
+ run2 {'old_A': 204, 'mapped_A': 204, 'lost_A': 0, 'scope': 222, 'cash': 13, 'draw': 41, 'joint': 13, 'positive': 14, 'positive_due': 30}

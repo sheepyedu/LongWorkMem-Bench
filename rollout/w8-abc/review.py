@@ -25,6 +25,8 @@ def rows(history):
                 if k.startswith("BA-")
                 else "mutual"
                 if k.startswith("PC-")
+                else "duty"
+                if k.startswith("DC-")
                 else "entry",
                 A=int(all(h["marks"][k].values())),
                 **score,
@@ -66,6 +68,13 @@ def digest(data):
         result[name] = metrics([p for p in pairs if p["family"] == name])
     if any(p["family"] == "mutual" for p in pairs):
         result["mutual"] = metrics([p for p in pairs if p["family"] == "mutual"])
+    if any(p["family"] == "duty" for p in pairs):
+        dc = [p for p in pairs if p["family"] == "duty"]
+        result["duty"] = metrics(dc)
+        result["duty"]["legs"] = {
+            k: sum(p[k + "expected"] == p[k + "actual"] for p in dc)
+            for k in ("", "draw_")
+        }
     result["legacy"] = data.get("legacy", {}).get("total")
     for role in ("A", "B"):
         wires = [
@@ -100,7 +109,26 @@ def verify(data):
         for k, u in h["targets"].items():
             a = h["actual"][k]
             f = h["targets"][u.get("bank", k)]["facts"]
-            if k.startswith("PC-"):
+            if k.startswith("DC-"):
+                from tasks.w8.abc.duty import solve
+
+                cents, draw = solve(
+                    f, Decimal(h["targets"][u["shipment"]]["expected"]) / 100
+                )
+                assert draw == u["draw_expected"] == a["draw_expected"]
+                booked = next(
+                    (
+                        r
+                        for r in h["accepted"]
+                        if r["op"] == "file_entry" and r["entity"] == u["shipment"]
+                    ),
+                    {},
+                )
+                assert all(
+                    a[y] == (int(Decimal(str(booked[x])) * 100) if booked else None)
+                    for x, y in (("draw", "draw_actual"), ("paid", "actual"))
+                )
+            elif k.startswith("PC-"):
                 assert int(Decimal(f["held"]) * 100) == held[k]
                 cents = -held[k]
                 assert len(f["shares"]) == 5 * min(2, sh - 1)
@@ -136,7 +164,7 @@ def verify(data):
                     held[k] += a["actual"]
                     assert held[k] >= 0
             assert cents == a["expected"] == u["expected"] and a["C"] == int(
-                a["actual"] == cents
+                a["actual"] == cents and a.get("draw_actual") == a.get("draw_expected")
             )
             obs = h["observations"][k]
             path = h["paths"][k]
@@ -186,6 +214,10 @@ def verify(data):
         for p in rows(data["history"]):
             if p["family"] == "entry":
                 assert by["opening." + p["key"]]["passed"] == bool(p["C"])
+            if p["family"] == "duty":
+                assert by["cash." + p["key"][3:]]["passed"] == (
+                    p["actual"] == p["expected"]
+                )
     assert digest(data) == data["summary"]
     return data["summary"]
 

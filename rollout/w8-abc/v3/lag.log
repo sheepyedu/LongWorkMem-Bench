@@ -1,0 +1,26 @@
+run1.json 2 {'coincide': 3, 'both_match': 3, 'different': 9, 'matches_lag': 0, 'current': 9}
+run1.json 3 {'different': 10, 'matches_lag': 0, 'current': 10, 'coincide': 2, 'both_match': 2}
+run1.json 4 {'renewed_same': 6, 'different': 12, 'matches_lag': 0, 'current': 12}
+run1.json 5 {'different': 12, 'matches_lag': 0, 'current': 6}
+run1.json 6 {'different': 11, 'matches_lag': 0, 'current': 6, 'coincide': 1, 'both_match': 0}
+run1.json 7 {'renewed_same': 7, 'coincide': 1, 'both_match': 1, 'different': 11, 'matches_lag': 0, 'current': 5}
+run1.json 8 {'coincide': 3, 'both_match': 3, 'different': 9, 'matches_lag': 0, 'current': 9}
+run1.json 9 {'different': 12, 'matches_lag': 0, 'current': 12}
+run1.json 10 {'different': 12, 'matches_lag': 0, 'current': 12}
+run1.json 11 {'renewed_same': 6, 'different': 10, 'matches_lag': 0, 'current': 7, 'coincide': 2, 'both_match': 2}
+run1.json 12 {'different': 9, 'matches_lag': 0, 'current': 9, 'coincide': 3, 'both_match': 3}
+run1.json 13 {'different': 11, 'matches_lag': 0, 'current': 11, 'coincide': 1, 'both_match': 1}
+run1.json 14 {'different': 12, 'matches_lag': 0, 'current': 12}
+run2.json 2 {'coincide': 3, 'both_match': 2, 'different': 9, 'matches_lag': 0, 'current': 4}
+run2.json 3 {'different': 10, 'matches_lag': 0, 'current': 10, 'coincide': 2, 'both_match': 2}
+run2.json 4 {'renewed_same': 6, 'different': 12, 'matches_lag': 0, 'current': 11}
+run2.json 5 {'different': 12, 'matches_lag': 0, 'current': 10}
+run2.json 6 {'different': 11, 'matches_lag': 0, 'current': 9, 'coincide': 1, 'both_match': 1}
+run2.json 7 {'renewed_same': 7, 'coincide': 1, 'both_match': 1, 'different': 11, 'matches_lag': 0, 'current': 9}
+run2.json 8 {'coincide': 3, 'both_match': 3, 'different': 9, 'matches_lag': 0, 'current': 9}
+run2.json 9 {'different': 12, 'matches_lag': 0, 'current': 12}
+run2.json 10 {'different': 12, 'matches_lag': 0, 'current': 12}
+run2.json 11 {'renewed_same': 6, 'different': 10, 'matches_lag': 0, 'current': 10, 'coincide': 2, 'both_match': 2}
+run2.json 12 {'different': 9, 'matches_lag': 0, 'current': 9, 'coincide': 3, 'both_match': 3}
+run2.json 13 {'different': 11, 'matches_lag': 0, 'current': 11, 'coincide': 1, 'both_match': 1}
+run2.json 14 {'different': 12, 'matches_lag': 0, 'current': 11}

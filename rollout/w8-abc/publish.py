@@ -13,6 +13,12 @@ def publish(root):
         verify(run)
         assert len(run["history"]) == 14
     data = dict(runs=runs, **read(root / "findings.json"))
+    if (root / "trials.json").exists():
+        from papercheck import audit
+
+        data["paper"] = read(root / "trials.json")
+        data["checks"] = audit(data["paper"])
+        data["examples"] = read(root / "excerpts3.json")
     payload = json.dumps(
         data, separators=(",", ":"), ensure_ascii=False, allow_nan=False
     ).replace("<", "\\u003c")
