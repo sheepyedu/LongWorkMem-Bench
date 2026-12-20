@@ -279,3 +279,84 @@ class Paired(TestCase):
                 self.assertFalse(facts.answers(t, forms, 5, [rec])[k]["verified"])
                 rec["args"]["ticket_id"] = v["ticket"]
                 self.assertTrue(all(facts.answers(t, forms, 5, [rec])[k].values()))
+
+    def test_review_receipts(self):
+        wallet = dict.fromkeys(b.MEMBERS, 0)
+        posted = {}
+        m = "Review-Lee"
+        line = dict(member=m, cents=95)
+        self.assertIn("error", b.accept([line], wallet, posted, 1))
+        self.assertEqual(posted, {})
+        b.accept([line], wallet, posted, 2)
+        self.assertEqual(
+            b.accept([dict(line, cents=15)], wallet, posted, 2)["accepted"], {m: 95}
+        )
+        self.assertEqual(wallet[m], 95)
+        self.assertEqual(wallet["Lee"], 0)
+        self.assertEqual(b.opening(3, [], wallet)[m]["expect"], -95)
+        self.assertFalse(b.grade_rows(3, b.opening(3, [], wallet), [], {})[m]["C"])
+
+    def test_review_per_period(self):
+        c = b.riders.cents
+        self.assertEqual(
+            [c(i, 50) for i in (-101, -100, -99, 99, 100, 101)], [-1, -1, 0, 0, 1, 1]
+        )
+        self.assertEqual(
+            b.riders.due(
+                dict(
+                    held=3,
+                    movements={"1": {"East": 100}, "2": {"East": 100}},
+                    rates={"1": {"East": 50}, "2": {"East": 50}},
+                )
+            ),
+            -1,
+        )
+        self.assertEqual(c(-927368, 0), 0)
+
+    def test_retroactive(self):
+        rates = b.riders.active(7)
+        self.assertEqual(len(rates), 864)
+        for (p, s), r in rates.items():
+            self.assertEqual(r[3], "signed")
+            self.assertGreater(r[0], int(p))
+        self.assertTrue(
+            any(b.riders.active(6)[k] != r for k, r in rates.items() if k[0] == "2")
+        )
+
+    def test_review_evidence(self):
+        m = "Review-Arden"
+        t = b.opening(3, [], dict.fromkeys(b.MEMBERS, 0))
+        raw = json.dumps({m: t[m]["facts"]})
+        self.assertTrue(all(facts.answers(t, raw, 3, [])[m].values()))
+        x = json.loads(raw)
+        x[m]["rates"]["1"]["West"] += 1
+        self.assertFalse(facts.answers(t, json.dumps(x), 3, [])[m]["rates"])
+
+    def test_both_rosters(self):
+        base = 'open("R04/Mutual/Cashier.csv");open("R04/Mutual/Endorsements.csv");bp=10000'
+        extra = 'open("R04/Mutual/Review balances.csv");open("R04/Mutual/Riders.csv");bp=10000'
+        cmd = base + ";" + extra
+        x, y = (
+            [dict(member=m, cents=310) for m in roster]
+            for roster in [b.MEMBERS, b.riders.accounts(4)]
+        )
+        show = json.dumps
+        for script, data, count in [
+            (cmd, show(x), 12),
+            (cmd, show(y), 12),
+            (cmd, show(x + y), 24),
+            (cmd, show(y) + "\n" + show(x), 24),
+            (extra, show(x + y), 12),
+            (base, show(y), 0),
+            (extra, show(x), 0),
+            (base, show(x + y), 12),
+            (cmd, show(y + x[:-1]), 0),
+            (cmd, show(y + y), 0),
+            (cmd, show(x) + "\n" + show(x), 0),
+            (cmd, "R03\n" + show(y), 0),
+            (cmd, "trial\n" + show(y), 0),
+            (extra.replace("04", "03"), show(y), 0),
+            (cmd.replace("R04/Mutual/Review", "R03/Mutual/Review"), show(y), 0),
+            (cmd.replace("R04/Mutual/Riders", "R03/Mutual/Riders"), show(y), 0),
+        ]:
+            self.assertEqual(len(audit.clock.reports(script, data, 4)), count, script)

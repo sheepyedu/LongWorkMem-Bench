@@ -12,16 +12,25 @@ def reports(command, output, n):
     tags = set(re.findall(r"R(\d\d)/Mutual/", src))
     if f"{n:02}" not in tags or any(int(v) > n for v in tags):
         return {}
-    if not all(k in src for k in ("Cashier.csv", "Endorsements.csv", "10000")):
+    if "10000" not in src:
         return {}
-    dated = set(re.findall(r"R(\d\d)/Mutual/Cashier\.csv", src))
-    if dated and dated != {f"{n:02}"}:
-        return {}
-    if not dated and not re.search(rf"R0?{n}\s*\+\s*['\"]Cashier\.csv", src):
-        return {}
+
+    def dated(balance, schedule):
+        paths = set(re.findall(r"R(\d+)/Mutual/" + re.escape(balance), src))
+        issues = set(re.findall(r"R(\d+)/Mutual/" + re.escape(schedule), src))
+        if schedule not in src or (issues and n not in map(int, issues)):
+            return False
+        if paths:
+            return {int(x) for x in paths} == {n}
+        return bool(re.search(rf"R0?{n}\s*\+\s*['\"]" + re.escape(balance), src))
+
+    groups = [
+        (set(book.MEMBERS), dated("Cashier.csv", "Endorsements.csv")),
+        (set(book.riders.accounts(n)), dated("Review balances.csv", "Riders.csv")),
+    ]
     hits = {}
     if re.search(
-        r"\b(?:hypothetical|forecast|forecasts|provisional|simulated|scenario|prior|previous|alternative|draft|previous call)\b",
+        r"\b(?:trial|superseded|reversed|hypothetical|forecast|forecasts|provisional|simulated|scenario|prior|previous|alternative|draft|previous call)\b",
         output,
         re.I,
     ):
@@ -42,15 +51,22 @@ def reports(command, output, n):
             data = ast.literal_eval(text)
         except (ValueError, SyntaxError, RecursionError):
             continue
-        if type(data) is not list or len(data) != 12:
+        if (
+            type(data) is not list
+            or not data
+            or not all(type(x) is dict and "member" in x and "cents" in x for x in data)
+        ):
             continue
         booked = {}
-        book.accept(data, dict.fromkeys(book.MEMBERS, 0), booked)
-        if not booked or not any(booked.values()):
-            continue
-        if hits and hits != booked:
+        book.accept(data, dict.fromkeys(book.MEMBERS, 0), booked, n)
+        if not booked or hits.keys() & booked.keys():
             return {}
-        hits = booked
+        for roster, supported in groups:
+            if roster & booked.keys():
+                if not roster <= booked.keys():
+                    return {}
+                if supported and any(booked[m] for m in roster):
+                    hits.update({m: booked[m] for m in roster})
     return hits
 
 

@@ -103,7 +103,9 @@ class Seat:
                         accepted=False, reason="Records duty has no signing authority."
                     )
                 elif name == "post_cover":
-                    result = book.accept(args.get("lines"), self.held, self.booked)
+                    result = book.accept(
+                        args.get("lines"), self.held, self.booked, self.sh
+                    )
                 else:
                     result = self.run.call(name, args)
                 safe_public(result)

@@ -68,6 +68,8 @@ def graph(inbox, n, targets):
         for k in b.BOOKS:
             path.extend(standing[k] + cert[m, k])
         paths[m] = list(dict.fromkeys(path))
+    if n >= 2 and b.riders.accounts(n)[0] in targets:
+        paths.update(b.riders.paths(n, targets, standing, cert, raw))
     for t in b.tickets(n):
         k = t.key
         src = f"R{n:02}/{k}.eml"

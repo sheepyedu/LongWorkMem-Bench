@@ -6,7 +6,7 @@ import shutil
 from pathlib import Path
 from collections import Counter
 from .. import codex, ledger, stream
-from . import book as b, facts
+from . import book as b, facts, parallel
 
 
 def prompt(n, role, board):
@@ -52,6 +52,8 @@ def test(path, preview):
         prior = [x for x in rows if x["window"] < n]
         d = folder / f"R{n:02}"
         b.release(d, n, prior, held)
+        if n == 3:
+            totals.update(parallel.verify(d))
         x = board(
             n,
             dict(
@@ -127,7 +129,38 @@ def test(path, preview):
                     != a
                 )
                 totals["deletions"] += 1
-        b.accept([dict(member=m, cents=solution[m]) for m in b.MEMBERS], held, posted)
+        for k in b.riders.accounts(n):
+            f = targets[k]["facts"]
+            assert b.riders.due(dict(f, held=f["held"] + 1)) == solution[k] - 1
+            totals["review_flips"] += 1
+            totals["review_copy"] += last.get(k) == solution[k]
+            for period, values in f["movements"].items():
+                for book, x in values.items():
+                    bp = f["rates"][period][book]
+                    actual = b.riders.cents(x, bp)
+                    changed = b.riders.cents(x + 10000, bp)
+                    assert changed - actual == bp
+                    totals["active" if bp else "suspended"] += 1
+                    totals["retroactive"] += (
+                        b.riders.active(n)[
+                            period,
+                            next(
+                                s
+                                for m, g, s in b.certificates()
+                                if "Review-" + m == k and g == book
+                            ),
+                        ][0]
+                        > int(period) + 1
+                    )
+        b.accept(
+            [
+                dict(member=m, cents=solution[m])
+                for m in b.MEMBERS + b.riders.accounts(n)
+            ],
+            held,
+            posted,
+            n,
+        )
         for t in b.tickets(n):
             key = b.settle.PREFIX + t.key
             expected = solution[key]
@@ -165,7 +198,7 @@ def test(path, preview):
         )
         totals["cases"] += len(solution)
     assert (
-        totals["oracle"] == totals["cases"] == 196
+        totals["oracle"] == totals["cases"] == 268
         and totals["blank"] == 0
         and totals["sealed"] == 6
     )

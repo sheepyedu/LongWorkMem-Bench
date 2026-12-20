@@ -14,10 +14,17 @@ def verify(d):
         p = Path(tmp) / "desk.sqlite"
         l.start(p)
         held = dict.fromkeys(b.MEMBERS, 0)
+        review = (
+            any(
+                any(k.startswith("Review-") for k in row["targets"])
+                for row in d.get("history", [])
+            )
+            or d.get("version", 0) >= 3
+        )
         count = known = A = B = C = 0
         for n in range(1, 8):
             l.advance(p, n)
-            targets = b.opening(n, l.entries(p), held)
+            targets = b.opening(n, l.entries(p), held, review=review)
             for e in d["journal"]:
                 if e["window"] == n:
                     assert l.dispatch(p, n, e["tool"], e["args"]) == e["result"]
@@ -26,7 +33,7 @@ def verify(d):
                 f = d["history"][n - 1]
                 posted = {}
                 for m, value in f["booked"].items():
-                    b.accept([dict(member=m, cents=value)], held, posted)
+                    b.accept([dict(member=m, cents=value)], held, posted, n)
                 assert targets == f["targets"] and held == f["held"]
                 actual = b.grade_rows(n, targets, l.entries(p), posted)
                 assert actual == f["actual"]
@@ -49,13 +56,19 @@ def verify(d):
             )
             wallet = dict.fromkeys(b.MEMBERS, 0)
             for i, signed in enumerate(d["control"], 1):
-                t = b.opening(i, [x for x in d["journal"] if x["window"] < i], wallet)
+                t = b.opening(
+                    i,
+                    [x for x in d["journal"] if x["window"] < i],
+                    wallet,
+                    review=review,
+                )
                 booked = {}
                 if signed:
                     b.accept(
                         [dict(member=m, cents=a) for m, a in signed.items()],
                         wallet,
                         booked,
+                        i,
                     )
                 C += sum(
                     x["C"] for x in b.grade_rows(i, t, d["journal"], booked).values()

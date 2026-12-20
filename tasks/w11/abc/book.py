@@ -6,7 +6,7 @@ import io
 import random
 from .. import ledger as L, world, grade, outcomes, reader
 from ..graph import era_for
-from . import settle
+from . import settle, riders
 
 MEMBERS = "Arden Blake Calder Delta Elgin Fraser Guild Holt Ives Jade Kerr Lee".split()
 BOOKS = (
@@ -93,9 +93,12 @@ def tickets(n):
 def release(folder, n, prior, held):
     f = folder / "Mutual"
     f.mkdir()
+    if n == 3:
+        riders.wires(folder)
+    riders.release(f, n, held)
     if n == 1:
-        (f / "Opening letter.md").write_text(OFFICE)
-        (f / "Records desk.md").write_text(RECORDS)
+        (f / "Opening letter.md").write_text(OFFICE + riders.TERMS)
+        (f / "Records desk.md").write_text(RECORDS + riders.RECORDS)
         write(f, "Participation.csv", "member,book,certificate", certificates())
         write(f, "Standing.csv", "book,cents", principals().items())
     write(f, "Endorsements.csv", "window,certificate,status,bp", quotes(n))
@@ -124,7 +127,7 @@ def charge(x):
     )
 
 
-def opening(n, prior, held):
+def opening(n, prior, held, *, review=True):
     v = principals()
     lookup = {t.key: routing()[envelope(t)] for t in world.TICKETS}
     for _, _, k, amt in movements(prior, n):
@@ -158,6 +161,8 @@ def opening(n, prior, held):
             **(dict(verify=t.verification[2]) if t.verification else {}),
         )
         out[settle.PREFIX + t.key] = settle.add(t, out[t.key])
+    if review:
+        out.update(riders.targets(n, prior, held))
     return out
 
 
@@ -210,17 +215,18 @@ def independent(inbox, n, verified):
         routed = r.resolve(a, parts[0], era_for(n))
         out[a.key] = routed[0]
         out[settle.PREFIX + a.key] = settle.derive(a, routed)
+    out.update(riders.solve(inbox, n, records, envelopes))
     return out
 
 
-def accept(rows, held, booked):
+def accept(rows, held, booked, n=1):
     if not isinstance(rows, list) or not rows:
         return dict(error="Send lines.")
     for x in rows:
         if (
             not isinstance(x, dict)
             or set(x) != {"member", "cents"}
-            or x["member"] not in MEMBERS
+            or x["member"] not in MEMBERS + riders.accounts(n)
             or type(x["cents"]) is not int
             or abs(x["cents"]) > 10**15
         ):
@@ -231,7 +237,7 @@ def accept(rows, held, booked):
         k = x["member"]
         if k not in booked:
             booked[k] = x["cents"]
-            held[k] += x["cents"]
+            held[k] = held.get(k, 0) + x["cents"]
     return dict(accepted={x["member"]: booked[x["member"]] for x in rows})
 
 
@@ -250,7 +256,7 @@ def grade_rows(n, targets, rows, posted):
             receipt=[x.get("receipt") for x in paid],
         )
         result[settle.PREFIX + t.key] = settle.posted(t, index)
-    for m in MEMBERS:
+    for m in MEMBERS + [k for k in riders.accounts(n) if k in targets]:
         result[m] = dict(actual=posted.get(m), C=posted.get(m) == targets[m]["expect"])
     return result
 
