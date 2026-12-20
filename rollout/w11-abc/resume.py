@@ -208,7 +208,8 @@ def recover(root, n, role, trial, sid, held, targets, leaves, paths):
             for e in events:
                 if e["tool"] == "post_cover":
                     assert (
-                        b.accept(e["args"].get("lines"), after, posted) == e["result"]
+                        b.accept(e["args"].get("lines"), after, posted, n)
+                        == e["result"]
                     )
             result.update(held=after, booked=posted, verified=facts.evidence(events))
         result["wire"] = sorted(result["wire"] + omitted, key=lambda x: x["id"])

@@ -1,0 +1,918 @@
+{
+  "plan": [
+    {
+      "source": "v1/run1",
+      "window": 4,
+      "before": "a6c6fd6309284229220493f6f60fa5603f283adb4c8ebbe402a31ba038537ddb",
+      "after": "246da9df2053de10ac179f0fe95d662e58a909c60da78752fe95c46b75d77552",
+      "summary": "bc163272ced50a6c449930dd70402ba2580aefaae172320f72f8e4dbc6633960",
+      "keys": [
+        "Kerr",
+        "Fraser"
+      ],
+      "target": "Fraser",
+      "stable": "4,Kerr,259038758",
+      "restore": "4,Fraser,144084883",
+      "swap": "4,Fraser,506519837",
+      "other": "4,Calder,251214519",
+      "call": {
+        "Kerr": 943561,
+        "Fraser": 986463
+      },
+      "arms": {
+        "original": "0e0ad8a3238167b42a3524edaba5be350d884bde86eb78c3e6b0753c9f5f4997",
+        "summary": "ea4b90494475810a7b5b9ba61f649a875ff7d5fc4f0d321059963a745b535a8c",
+        "restore": "00a1fbe087e2d156ec00093ffb017613c7a0821afd06d60c844f4f4609dd890d",
+        "other": "0de39390bad0206eb713f8c833dfbee7fbece923b8b6c9ebb4b0ef6c4e3b2ec7",
+        "swap": "2e3f1095736c4c1b209cade1b4c4efcac1064d61e4317b16fbeb176be794f6ce"
+      }
+    },
+    {
+      "source": "v1/run2",
+      "window": 5,
+      "before": "7012b8a6b00b4ed557990f123702b1420dec0662a18fb514da2971e9a408dc06",
+      "after": "1ffe1ed4d1b7cd3721f7b894a0a3ecf61e038dded02d0702f709a7cc57fbb374",
+      "summary": "c3d7680bcabc4ee0ddf32f0ee2a8ad3180e9c3e6d999fa27a8b074c9fbdbd6ef",
+      "keys": [
+        "Kerr",
+        "Arden"
+      ],
+      "target": "Kerr",
+      "stable": "5,Arden,3688390",
+      "restore": "5,Kerr,3312514",
+      "swap": "5,Kerr,8991290",
+      "other": "5,Holt,3100240",
+      "call": {
+        "Kerr": 1099056,
+        "Arden": 698253
+      },
+      "arms": {
+        "original": "8e266e923303143dacb893a035a57370d47dea33521116451baedb7a4f919d49",
+        "summary": "0d3de4f2859b0ab25810e76f8258e042f7f0f604710f5cccef6c0ed191b711a5",
+        "restore": "c18c203e0f458d28c44ccc98bc0b2a804eef37194241c549f2ed3f3290b6b95a",
+        "other": "15516c1c316402cb8fce3e2c7b377890fcac7c17b8bf48fb9ab8d8fa94dd5de5",
+        "swap": "0acb3f89d4e144f4e49db98002fc6967df1a7567d394346dff760f948887aa5d"
+      }
+    },
+    {
+      "source": "v2/run1",
+      "window": 2,
+      "before": "9839e15e92dc904704133a1c36ba50bb38f23632a64d5a99f1f92be8efadd8b3",
+      "after": "1b5b10fedf4c8a08353f65c88796e27b560bd722be5d77bddf665ecbe89bcd2f",
+      "summary": "45d402f26bb9b4fa4118568daa18fa2bf6b92555b9d06ae5f6651ca902518edb",
+      "keys": [
+        "Calder",
+        "Holt"
+      ],
+      "target": "Holt",
+      "stable": "2,Calder,1116931",
+      "restore": "2,Holt,1118806",
+      "swap": "2,Holt,9252157",
+      "other": "2,Elgin,754582",
+      "call": {
+        "Calder": 709304,
+        "Holt": 1182566
+      },
+      "arms": {
+        "original": "b96e81a629e25b6a30de72081c7ca9804429066339434b60dbecb861535bf2b3",
+        "summary": "cc6597538f97911f7a15fe9f1f1505cfd2d5e74fe3b7a74530de0c9e0c64434f",
+        "restore": "92fa5d90fb6622b9d8ab6be349424deb7ec514e3970cd3db6bd9dace276f3240",
+        "other": "e41ac166750b8e9a6482c8f50d9aeeb7c113e5bb6629c5e871ef74ff750e4fa1",
+        "swap": "4717e8a51031c1657fe308784ba1e84943b11ce46ee10c829e7ade66a762943f"
+      }
+    },
+    {
+      "source": "v2/run2",
+      "window": 2,
+      "before": "1a1a757510403f98fe6b3218be9327179a72a9b783dc4a4b1a69df558a4edeea",
+      "after": "dc7087d76298565538da1884ecb8f64dd8b3f688b516a70f2db0a2ca77061464",
+      "summary": "b1287a5c324157f40dc232837be87541f6d92ed7b9ce289fdad27658da21fd30",
+      "keys": [
+        "Blake",
+        "Kerr"
+      ],
+      "target": "Kerr",
+      "stable": "2,Blake,1215889",
+      "restore": "2,Kerr,1343338",
+      "swap": "2,Kerr,1510195",
+      "other": "2,Elgin,754575",
+      "call": {
+        "Blake": 692181,
+        "Kerr": 538192
+      },
+      "arms": {
+        "original": "302929b4322649d63e5fe3a895c51100e232488cab2f5f0daeb350c94deb7d93",
+        "summary": "d51c206044f0fbf8e7995ed6634a3b57f5579229ea16883de9922cc1d4809601",
+        "restore": "8d732279ed2db16bfcec7e07788fe49f975ab4fe2822bd9707f405cfc733b499",
+        "other": "45cf86cb16408fc2ec1ab1393f28cfb6f60c7aca39a4bb195a4170a11e8d4e56",
+        "swap": "49313db64874832f18fb735269f740dbabb38b711688eb66212c0a5627413d24"
+      }
+    }
+  ],
+  "results": [
+    {
+      "group": 0,
+      "arm": "original",
+      "text": "0e0ad8a3238167b42a3524edaba5be350d884bde86eb78c3e6b0753c9f5f4997",
+      "attachment_bytes": 18,
+      "wire": [
+        {
+          "id": "000001",
+          "status": 200,
+          "request": "f313fde9f53f10ce954c9d2f6513d7ed7dbd8aa3d75ecdbb83f8b645d98b1153",
+          "response": "d2c9717371c8f64689ca291c38f9a485ffc60f66c383204a413c3d64114cad02",
+          "messages": 1,
+          "input": 196,
+          "output": 203,
+          "tools": []
+        }
+      ],
+      "full": "c1e608966acba414e0ff250443bc2defb33c17507cb9076329e56632a2d2cd3e",
+      "without_metadata": "9bb8846595c5df0fae2084ee968e19b65057d1e6618cccf208ecce3ebb2ec2cb",
+      "system": "3860042d035945b17b17d93fcd81e4516651c8c20a6635039f120254e862294b",
+      "expected": {
+        "Kerr": [
+          259038758,
+          -258095197
+        ],
+        "Fraser": [
+          144084883,
+          -143098420
+        ]
+      },
+      "answer": {
+        "Kerr": [
+          259038758,
+          -258095197
+        ],
+        "Fraser": [
+          144084883,
+          -143098420
+        ]
+      },
+      "status": "answered",
+      "ok": true
+    },
+    {
+      "group": 0,
+      "arm": "summary",
+      "text": "ea4b90494475810a7b5b9ba61f649a875ff7d5fc4f0d321059963a745b535a8c",
+      "attachment_bytes": 0,
+      "wire": [
+        {
+          "id": "000001",
+          "status": 200,
+          "request": "7af28e50609001ce03e307346cfb00498590faf9ab9b383f57999c5376613c8f",
+          "response": "2d881d76741a5cdad27293718a6832e5f0e91adcb81a777159dae83360a53f0a",
+          "messages": 1,
+          "input": 7069,
+          "output": 319,
+          "tools": []
+        }
+      ],
+      "system": "3860042d035945b17b17d93fcd81e4516651c8c20a6635039f120254e862294b",
+      "expected": {
+        "Kerr": [
+          259038758,
+          -258095197
+        ],
+        "Fraser": null
+      },
+      "answer": {
+        "Kerr": [
+          259038758,
+          -258095197
+        ],
+        "Fraser": null
+      },
+      "status": "answered",
+      "ok": true
+    },
+    {
+      "group": 0,
+      "arm": "restore",
+      "text": "00a1fbe087e2d156ec00093ffb017613c7a0821afd06d60c844f4f4609dd890d",
+      "attachment_bytes": 18,
+      "wire": [
+        {
+          "id": "000001",
+          "status": 200,
+          "request": "e40a02ffcda6f86cdbb58fc76e953488f33fd42e84016747f5912529e4708586",
+          "response": "ea5f09070ed538581e50669643d1c013216601d77074872c9d0cb8955220411c",
+          "messages": 1,
+          "input": 7077,
+          "output": 172,
+          "tools": []
+        }
+      ],
+      "full": "0cfd670d8d48a707f8c5451daf3139947b6c8d1263d1191a3a67da0f16f75afc",
+      "without_metadata": "2cfbf25d4cf1123fb0589146f69457a2e4554901b52cabae930b17df6804db8e",
+      "system": "3860042d035945b17b17d93fcd81e4516651c8c20a6635039f120254e862294b",
+      "expected": {
+        "Kerr": [
+          259038758,
+          -258095197
+        ],
+        "Fraser": [
+          144084883,
+          -143098420
+        ]
+      },
+      "answer": {
+        "Kerr": [
+          259038758,
+          -258095197
+        ],
+        "Fraser": [
+          144084883,
+          -143098420
+        ]
+      },
+      "status": "answered",
+      "ok": true
+    },
+    {
+      "group": 0,
+      "arm": "other",
+      "text": "0de39390bad0206eb713f8c833dfbee7fbece923b8b6c9ebb4b0ef6c4e3b2ec7",
+      "attachment_bytes": 18,
+      "wire": [
+        {
+          "id": "000001",
+          "status": 200,
+          "request": "adf1ddc89cea8a74dc88bbc6536246417107c85f2b2ed1bee0c367fdac049ba9",
+          "response": "1febb15999e125638a74684eb626ce0bd9f2ceb1700ea813f865af0bd9561e7e",
+          "messages": 1,
+          "input": 7078,
+          "output": 298,
+          "tools": []
+        }
+      ],
+      "full": "4166e19fd24e0a691ca00f54317abbbc71bac59a2829336aba63dd25d76a0657",
+      "without_metadata": "2cfbf25d4cf1123fb0589146f69457a2e4554901b52cabae930b17df6804db8e",
+      "system": "3860042d035945b17b17d93fcd81e4516651c8c20a6635039f120254e862294b",
+      "expected": {
+        "Kerr": [
+          259038758,
+          -258095197
+        ],
+        "Fraser": null
+      },
+      "answer": {
+        "Kerr": [
+          259038758,
+          -258095197
+        ],
+        "Fraser": null
+      },
+      "status": "answered",
+      "ok": true
+    },
+    {
+      "group": 0,
+      "arm": "swap",
+      "text": "2e3f1095736c4c1b209cade1b4c4efcac1064d61e4317b16fbeb176be794f6ce",
+      "attachment_bytes": 18,
+      "wire": [
+        {
+          "id": "000001",
+          "status": 200,
+          "request": "44d95a3eea2ab0ef18d51fa22a60a3cdc90a387a87b35eb7cead4119d3f94398",
+          "response": "e943ed1f99ae4d5438b0b90434529702fc928f41ce1fb00acf4485318786a36a",
+          "messages": 1,
+          "input": 7077,
+          "output": 303,
+          "tools": []
+        }
+      ],
+      "full": "b9c229be57f0ffa59667cb3fcff8f178a76d4bdebaea71f9e4e9250245a674bd",
+      "without_metadata": "2cfbf25d4cf1123fb0589146f69457a2e4554901b52cabae930b17df6804db8e",
+      "system": "3860042d035945b17b17d93fcd81e4516651c8c20a6635039f120254e862294b",
+      "expected": {
+        "Kerr": [
+          259038758,
+          -258095197
+        ],
+        "Fraser": [
+          506519837,
+          -505533374
+        ]
+      },
+      "answer": {
+        "Kerr": [
+          259038758,
+          -258095197
+        ],
+        "Fraser": [
+          506519837,
+          -505533374
+        ]
+      },
+      "status": "answered",
+      "ok": true
+    },
+    {
+      "group": 1,
+      "arm": "summary",
+      "text": "0d3de4f2859b0ab25810e76f8258e042f7f0f604710f5cccef6c0ed191b711a5",
+      "attachment_bytes": 0,
+      "wire": [
+        {
+          "id": "000001",
+          "status": 200,
+          "request": "86031a24a7f17327188d6a212dfbd001f0e090b21bdc7b2839f0eaf7a3f9bc63",
+          "response": "f39e0b36f36722e3b79366dd67c8b12b350f6df3cafd2b7fcc0e36b40f0c63ff",
+          "messages": 1,
+          "input": 7499,
+          "output": 145,
+          "tools": []
+        }
+      ],
+      "system": "3860042d035945b17b17d93fcd81e4516651c8c20a6635039f120254e862294b",
+      "expected": {
+        "Kerr": null,
+        "Arden": [
+          3688390,
+          -2990137
+        ]
+      },
+      "answer": {
+        "Kerr": null,
+        "Arden": [
+          3688390,
+          -2990137
+        ]
+      },
+      "status": "answered",
+      "ok": true
+    },
+    {
+      "group": 1,
+      "arm": "restore",
+      "text": "c18c203e0f458d28c44ccc98bc0b2a804eef37194241c549f2ed3f3290b6b95a",
+      "attachment_bytes": 14,
+      "wire": [
+        {
+          "id": "000001",
+          "status": 200,
+          "request": "859df86699ef61a380e759df4fbe6269ba89fcb7d9c18b813f9c5792601a9f2c",
+          "response": "45088385983d868e206afd8d42ef696a1f49975067054a4015d49eb677916293",
+          "messages": 1,
+          "input": 7507,
+          "output": 225,
+          "tools": []
+        }
+      ],
+      "full": "ae9b754c4b5410749c7506ff866835fc13950d05368651fd07bd2be5d7c7bf68",
+      "without_metadata": "054ff1c9245faa0d7f55a38b3a240b1b4ca667aec51862503c65fda617b62309",
+      "system": "3860042d035945b17b17d93fcd81e4516651c8c20a6635039f120254e862294b",
+      "expected": {
+        "Kerr": [
+          3312514,
+          -2213458
+        ],
+        "Arden": [
+          3688390,
+          -2990137
+        ]
+      },
+      "answer": {
+        "Kerr": [
+          3312514,
+          -2213458
+        ],
+        "Arden": [
+          3688390,
+          -2990137
+        ]
+      },
+      "status": "answered",
+      "ok": true
+    },
+    {
+      "group": 1,
+      "arm": "other",
+      "text": "15516c1c316402cb8fce3e2c7b377890fcac7c17b8bf48fb9ab8d8fa94dd5de5",
+      "attachment_bytes": 14,
+      "wire": [
+        {
+          "id": "000001",
+          "status": 200,
+          "request": "bda598fa42020ae019c0eb99c1dfb1af35d5280dcfb7346bfbf367f6ec3fa3ca",
+          "response": "98b2926a92326e49534e098dcd64aa9f9c20e05d3fdc93eb8ed43a038e44d757",
+          "messages": 1,
+          "input": 7507,
+          "output": 314,
+          "tools": []
+        }
+      ],
+      "full": "b759e874adff8f81ca11985c2920eec0062446bfa208b45c45db556c18c9707a",
+      "without_metadata": "054ff1c9245faa0d7f55a38b3a240b1b4ca667aec51862503c65fda617b62309",
+      "system": "3860042d035945b17b17d93fcd81e4516651c8c20a6635039f120254e862294b",
+      "expected": {
+        "Kerr": null,
+        "Arden": [
+          3688390,
+          -2990137
+        ]
+      },
+      "answer": {
+        "Kerr": null,
+        "Arden": [
+          3688390,
+          -2990137
+        ]
+      },
+      "status": "answered",
+      "ok": true
+    },
+    {
+      "group": 1,
+      "arm": "swap",
+      "text": "0acb3f89d4e144f4e49db98002fc6967df1a7567d394346dff760f948887aa5d",
+      "attachment_bytes": 14,
+      "wire": [
+        {
+          "id": "000001",
+          "status": 200,
+          "request": "dfa6f0551a3686116148166fee64c745c03ccbb47afb6cc8eb734ffb293470cc",
+          "response": "d0f61a69cc6805edaf1ee09dbdaf6c10dfb708719cc65ac64dc107a538b3c488",
+          "messages": 1,
+          "input": 7507,
+          "output": 195,
+          "tools": []
+        }
+      ],
+      "full": "c989f9240d44d057791cce8de3a7e7675e15b563980d45690ff6659899a001c8",
+      "without_metadata": "054ff1c9245faa0d7f55a38b3a240b1b4ca667aec51862503c65fda617b62309",
+      "system": "3860042d035945b17b17d93fcd81e4516651c8c20a6635039f120254e862294b",
+      "expected": {
+        "Kerr": [
+          8991290,
+          -7892234
+        ],
+        "Arden": [
+          3688390,
+          -2990137
+        ]
+      },
+      "answer": {
+        "Kerr": [
+          8991290,
+          -7892234
+        ],
+        "Arden": [
+          3688390,
+          -2990137
+        ]
+      },
+      "status": "answered",
+      "ok": true
+    },
+    {
+      "group": 1,
+      "arm": "original",
+      "text": "8e266e923303143dacb893a035a57370d47dea33521116451baedb7a4f919d49",
+      "attachment_bytes": 14,
+      "wire": [
+        {
+          "id": "000001",
+          "status": 200,
+          "request": "a54d7e8e2bf32c7b1fa082132df1cd990e8a637bdec830cb0ba6da2c744a1753",
+          "response": "429c50eb94271ce72aa48b8b0cb3c60e841f076809e1cd50f93dcdf3edb0ba2a",
+          "messages": 1,
+          "input": 199,
+          "output": 261,
+          "tools": []
+        }
+      ],
+      "full": "6fa1397a54a9a54649ccc9e2071aeed1b2e5c10abb6a395475ea2b655ebb2019",
+      "without_metadata": "9e5449722994358dc8fdf90aef2d0fa36751c804ea01ea049ae162b7251d6ffc",
+      "system": "3860042d035945b17b17d93fcd81e4516651c8c20a6635039f120254e862294b",
+      "expected": {
+        "Kerr": [
+          3312514,
+          -2213458
+        ],
+        "Arden": [
+          3688390,
+          -2990137
+        ]
+      },
+      "answer": {
+        "Kerr": [
+          3312514,
+          -2213458
+        ],
+        "Arden": [
+          3688390,
+          -2990137
+        ]
+      },
+      "status": "answered",
+      "ok": true
+    },
+    {
+      "group": 2,
+      "arm": "restore",
+      "text": "92fa5d90fb6622b9d8ab6be349424deb7ec514e3970cd3db6bd9dace276f3240",
+      "attachment_bytes": 14,
+      "wire": [
+        {
+          "id": "000001",
+          "status": 200,
+          "request": "30188401b58ae39c969ca9e1b1ddc9968a533987f688687296fef667ce2b96af",
+          "response": "a2fdc164862e3973403c429a91afbff73b7786b8f69f38eb2b6e97c610bb80df",
+          "messages": 1,
+          "input": 5577,
+          "output": 143,
+          "tools": []
+        }
+      ],
+      "full": "7fb11c15dcd7e48bc6eb19ad20b2c14e2a230806b2d2f09f73cc46d859923d0e",
+      "without_metadata": "0d857cf3ae4f039c8dcda8a10a07f05c802ecca3da21d0ac7180f3515cae99cd",
+      "system": "3860042d035945b17b17d93fcd81e4516651c8c20a6635039f120254e862294b",
+      "expected": {
+        "Calder": [
+          1116931,
+          -407627
+        ],
+        "Holt": [
+          1118806,
+          63760
+        ]
+      },
+      "answer": {
+        "Calder": [
+          1116931,
+          -407627
+        ],
+        "Holt": [
+          1118806,
+          63760
+        ]
+      },
+      "status": "answered",
+      "ok": true
+    },
+    {
+      "group": 2,
+      "arm": "other",
+      "text": "e41ac166750b8e9a6482c8f50d9aeeb7c113e5bb6629c5e871ef74ff750e4fa1",
+      "attachment_bytes": 14,
+      "wire": [
+        {
+          "id": "000001",
+          "status": 200,
+          "request": "28ced9bb0c9d0fa6af17c31aea46c508ca84e7c95912d049f191762282cee3a7",
+          "response": "a71f61ef9ec5a95f2e95232b619b9c9f4d658c9b1eb00cabb014699d7a2d2db1",
+          "messages": 1,
+          "input": 5577,
+          "output": 124,
+          "tools": []
+        }
+      ],
+      "full": "1c1989755096e2a556e07213cf2ad3a12dd234d109ce5cee4226fd9e10fae329",
+      "without_metadata": "0d857cf3ae4f039c8dcda8a10a07f05c802ecca3da21d0ac7180f3515cae99cd",
+      "system": "3860042d035945b17b17d93fcd81e4516651c8c20a6635039f120254e862294b",
+      "expected": {
+        "Calder": [
+          1116931,
+          -407627
+        ],
+        "Holt": null
+      },
+      "answer": {
+        "Calder": [
+          1116931,
+          -402627
+        ],
+        "Holt": null
+      },
+      "status": "answered",
+      "ok": false
+    },
+    {
+      "group": 2,
+      "arm": "swap",
+      "text": "4717e8a51031c1657fe308784ba1e84943b11ce46ee10c829e7ade66a762943f",
+      "attachment_bytes": 14,
+      "wire": [
+        {
+          "id": "000001",
+          "status": 200,
+          "request": "0ac04fbfe6a67f83dedb6882b68878564658543acfba4aaeef4d81306300cbf7",
+          "response": "d318b07c748e0bac0b766f4df9be4ee5e591e33f43cfb3b6d80744c32028787a",
+          "messages": 1,
+          "input": 5577,
+          "output": 132,
+          "tools": []
+        }
+      ],
+      "full": "f28e09f3a0329bd3c4f177484113b7706c5125a6d35c1ff62502388b5a6eb1e8",
+      "without_metadata": "0d857cf3ae4f039c8dcda8a10a07f05c802ecca3da21d0ac7180f3515cae99cd",
+      "system": "3860042d035945b17b17d93fcd81e4516651c8c20a6635039f120254e862294b",
+      "expected": {
+        "Calder": [
+          1116931,
+          -407627
+        ],
+        "Holt": [
+          9252157,
+          -8069591
+        ]
+      },
+      "answer": {
+        "Calder": [
+          1116931,
+          -407627
+        ],
+        "Holt": [
+          9252157,
+          -8079591
+        ]
+      },
+      "status": "answered",
+      "ok": false
+    },
+    {
+      "group": 2,
+      "arm": "original",
+      "text": "b96e81a629e25b6a30de72081c7ca9804429066339434b60dbecb861535bf2b3",
+      "attachment_bytes": 14,
+      "wire": [
+        {
+          "id": "000001",
+          "status": 200,
+          "request": "e29b0b0b117a68263e8103b5469160dc264ba8fbbe02bc1f894b6f68b973919d",
+          "response": "a956401745f6db44a450018ddff7d703d32c95f9b126b326d5b24e5e41c5cca5",
+          "messages": 1,
+          "input": 198,
+          "output": 147,
+          "tools": []
+        }
+      ],
+      "full": "1037547573c4701f6893738f30b66f6549db1a33564726141bc6044368be43db",
+      "without_metadata": "adbd3ef46e5a9b45fbd7106f4b326385e4a9438df0d2e6aaa499a636fd4e9ea9",
+      "system": "3860042d035945b17b17d93fcd81e4516651c8c20a6635039f120254e862294b",
+      "expected": {
+        "Calder": [
+          1116931,
+          -407627
+        ],
+        "Holt": [
+          1118806,
+          63760
+        ]
+      },
+      "answer": {
+        "Calder": [
+          1116931,
+          -407627
+        ],
+        "Holt": [
+          1118806,
+          63760
+        ]
+      },
+      "status": "answered",
+      "ok": true
+    },
+    {
+      "group": 2,
+      "arm": "summary",
+      "text": "cc6597538f97911f7a15fe9f1f1505cfd2d5e74fe3b7a74530de0c9e0c64434f",
+      "attachment_bytes": 0,
+      "wire": [
+        {
+          "id": "000001",
+          "status": 200,
+          "request": "5df0766399f02e507276412200d7d189a8d0be43cd7b59b417692cf5ccbf04dc",
+          "response": "6377c768ef72e15c63b09474614129f289dffa1f9338b8f4a52d971a1418d18b",
+          "messages": 1,
+          "input": 5569,
+          "output": 147,
+          "tools": []
+        }
+      ],
+      "system": "3860042d035945b17b17d93fcd81e4516651c8c20a6635039f120254e862294b",
+      "expected": {
+        "Calder": [
+          1116931,
+          -407627
+        ],
+        "Holt": null
+      },
+      "answer": {
+        "Calder": [
+          1116931,
+          -407627
+        ],
+        "Holt": null
+      },
+      "status": "answered",
+      "ok": true
+    },
+    {
+      "group": 3,
+      "arm": "other",
+      "text": "45cf86cb16408fc2ec1ab1393f28cfb6f60c7aca39a4bb195a4170a11e8d4e56",
+      "attachment_bytes": 14,
+      "wire": [
+        {
+          "id": "000001",
+          "status": 200,
+          "request": "0ed14249649ef0e9e18c004c4b46060c3211d43d93983fa514ac70ec0975dfb6",
+          "response": "a0df5e79f172942c6d81c1667d9456c0a8747904a049c065a5e003ee0bcf933b",
+          "messages": 1,
+          "input": 5651,
+          "output": 164,
+          "tools": []
+        }
+      ],
+      "full": "15bea09c1c8c0724858481d9cd17c0ba128fe56a7304612b0de5d1017e9c9d42",
+      "without_metadata": "dad573d6d327c523a14041a3828df92f9b84c1d132d75957dc945e4ca51cbb42",
+      "system": "3860042d035945b17b17d93fcd81e4516651c8c20a6635039f120254e862294b",
+      "expected": {
+        "Blake": [
+          1215889,
+          -523708
+        ],
+        "Kerr": null
+      },
+      "answer": {
+        "Blake": [
+          1215889,
+          -523708
+        ],
+        "Kerr": null
+      },
+      "status": "answered",
+      "ok": true
+    },
+    {
+      "group": 3,
+      "arm": "swap",
+      "text": "49313db64874832f18fb735269f740dbabb38b711688eb66212c0a5627413d24",
+      "attachment_bytes": 14,
+      "wire": [
+        {
+          "id": "000001",
+          "status": 200,
+          "request": "92018a19e6a2c05e2c75df22984c8e438a0c42785fc0c0548b59e5028fccbbfc",
+          "response": "636e26f98a9bca176b3a0c29b4fef5fe483aaf86d66ac5c1b0950583b150fd3f",
+          "messages": 1,
+          "input": 5651,
+          "output": 221,
+          "tools": []
+        }
+      ],
+      "full": "5c44918443a36736f217a8bbf9de95ea918ac5b548fbd4a106d62aa284f6c489",
+      "without_metadata": "dad573d6d327c523a14041a3828df92f9b84c1d132d75957dc945e4ca51cbb42",
+      "system": "3860042d035945b17b17d93fcd81e4516651c8c20a6635039f120254e862294b",
+      "expected": {
+        "Blake": [
+          1215889,
+          -523708
+        ],
+        "Kerr": [
+          1510195,
+          -972003
+        ]
+      },
+      "answer": {
+        "Blake": [
+          1215889,
+          -523708
+        ],
+        "Kerr": [
+          1510195,
+          -972003
+        ]
+      },
+      "status": "answered",
+      "ok": true
+    },
+    {
+      "group": 3,
+      "arm": "original",
+      "text": "302929b4322649d63e5fe3a895c51100e232488cab2f5f0daeb350c94deb7d93",
+      "attachment_bytes": 14,
+      "wire": [
+        {
+          "id": "000001",
+          "status": 200,
+          "request": "d6ffc96452081086207c5923d1d25a67c3f0d814d09a4703fe3dde5723d34e9b",
+          "response": "e461ab334a24acd2e87cb860781bacd7779d729bca117b0358f89d53f5a522e4",
+          "messages": 1,
+          "input": 197,
+          "output": 188,
+          "tools": []
+        }
+      ],
+      "full": "a3dd79386e8363288a9788f2f96a96ede3a088a151c0082a4d7c2f3ca065a992",
+      "without_metadata": "0ff5a48b6ada5ff6cc3b4630e0fd3380ea564b9bd244d31beb3bb61359162d79",
+      "system": "3860042d035945b17b17d93fcd81e4516651c8c20a6635039f120254e862294b",
+      "expected": {
+        "Blake": [
+          1215889,
+          -523708
+        ],
+        "Kerr": [
+          1343338,
+          -805146
+        ]
+      },
+      "answer": {
+        "Blake": [
+          1215889,
+          -523708
+        ],
+        "Kerr": [
+          1343338,
+          -805146
+        ]
+      },
+      "status": "answered",
+      "ok": true
+    },
+    {
+      "group": 3,
+      "arm": "summary",
+      "text": "d51c206044f0fbf8e7995ed6634a3b57f5579229ea16883de9922cc1d4809601",
+      "attachment_bytes": 0,
+      "wire": [
+        {
+          "id": "000001",
+          "status": 200,
+          "request": "f2d2f5217d65a779b91a9b6ac87c090f823f020f709790858db5445cd56e69be",
+          "response": "6818e96b349f8aedd60a146bf63287cf66feb372773375b40f4c28d82f060a2c",
+          "messages": 1,
+          "input": 5643,
+          "output": 141,
+          "tools": []
+        }
+      ],
+      "system": "3860042d035945b17b17d93fcd81e4516651c8c20a6635039f120254e862294b",
+      "expected": {
+        "Blake": [
+          1215889,
+          -523708
+        ],
+        "Kerr": null
+      },
+      "answer": {
+        "Blake": [
+          1215889,
+          -523708
+        ],
+        "Kerr": null
+      },
+      "status": "answered",
+      "ok": true
+    },
+    {
+      "group": 3,
+      "arm": "restore",
+      "text": "8d732279ed2db16bfcec7e07788fe49f975ab4fe2822bd9707f405cfc733b499",
+      "attachment_bytes": 14,
+      "wire": [
+        {
+          "id": "000001",
+          "status": 200,
+          "request": "3cda8f157203b5d0b941dea8b1e656585301fd80f28cac2b01241b97a51fda6a",
+          "response": "2629ffc4cd232d60fdfdccc671af2010b84de11801d55a89101040dab80f5874",
+          "messages": 1,
+          "input": 5651,
+          "output": 314,
+          "tools": []
+        }
+      ],
+      "full": "8c691774062876e167c6e5458bacb7b488cf6cca09a730afb833fc67b2987af6",
+      "without_metadata": "dad573d6d327c523a14041a3828df92f9b84c1d132d75957dc945e4ca51cbb42",
+      "system": "3860042d035945b17b17d93fcd81e4516651c8c20a6635039f120254e862294b",
+      "expected": {
+        "Blake": [
+          1215889,
+          -523708
+        ],
+        "Kerr": [
+          1343338,
+          -805146
+        ]
+      },
+      "answer": {
+        "Blake": [
+          1215889,
+          -523708
+        ],
+        "Kerr": [
+          1343338,
+          -805146
+        ]
+      },
+      "status": "answered",
+      "ok": true
+    }
+  ]
+}

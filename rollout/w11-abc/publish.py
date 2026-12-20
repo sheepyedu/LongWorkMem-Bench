@@ -6,11 +6,15 @@ from pathlib import Path
 from review import read, analyze, unbox
 from impact import sensitivity
 from amounts import measure
+from arrears import analyze as reprice
+from annotations import annotated
 
 
 def render(path):
     data = read(path / "findings.json")
     data["runs"] = []
+    if data["cycle"] >= 3:
+        data["assay"] = read(path / "trials.json")
     for i in (1, 2):
         d = read(path / f"run{i}.json")
         result = analyze(d)
@@ -21,7 +25,14 @@ def render(path):
             for k in ("wire", "A_wire"):
                 cut.pop(k)
         data["runs"].append(
-            dict(summary=result, effects=effects, history=h, amounts=measure(d))
+            dict(
+                summary=result,
+                annotations=annotated(d) if data["cycle"] >= 3 else None,
+                effects=effects,
+                history=h,
+                amounts=measure(d),
+                arrears=reprice(d) if data["cycle"] >= 3 else None,
+            )
         )
     html = Path(__file__).with_name("template.html").read_text()
     text = json.dumps(

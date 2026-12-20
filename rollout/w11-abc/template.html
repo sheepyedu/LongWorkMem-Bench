@@ -14,9 +14,10 @@
 <p>原题最高 100 分，包含举证、业务后果和交接表的独立重算。下方逐项只回答特定问题。原票上所有要求的操作都填对标准零件号才算零件身份通过，其他字段另列。互保按每位成员首次实际签发的差额计分。两项分数分开读。</p>
 <p>A 核查独立查档表，B 看首次可定位决定之前的实际请求，C 按真实入账判。缺交的 C 失败，无法定位的 B 不进分母。程序能在本地读取和计算，仅把汇总数字发回。完整原件路径是可核验的充分条件，不能据此断定证据缺失或压缩导致遗忘。</p>
 <div id="limits"></div><div id="usage" class="scroll"></div></details>
+<section id="diagnostic"></section><section id="paper"></section>
 <h2>按工单查证</h2>
 <div class="row"><select id="run" aria-label="运行"><option value="0">第一跑</option><option value="1">第二跑</option></select>
-<select id="type" aria-label="类别"><option value="">全部种类</option><option value="identity">零件身份</option><option value="whole">整票全字段</option><option value="cover">互保差额</option></select>
+<select id="type" aria-label="类别"><option value="">全部种类</option><option value="identity">零件身份</option><option value="whole">整票全字段</option><option value="cover">互保差额</option><option value="review">分期追保</option></select>
 <select id="filter" aria-label="判定"><option value="">全部结果</option><option value="fail">业务出错</option><option value="silent">B 缺而 C 对</option><option value="unseen">无法定位</option><option value="sealed">需外部核验</option><option value="partial">零件对但整票错</option></select>
 <input id="query" placeholder="票号、成员、实物或零件号" aria-label="搜索"></div>
 <div class="row" id="windows"></div>
@@ -32,8 +33,8 @@ const table=(s,r)=>'<table><thead><tr>'+s.split('|').map(x=>'<th>'+x+'</th>').jo
 const state=x=>x==null?'<span class="na">未知</span>':x?'<b class="ok">对</b>':'<b class="bad">错</b>'
 const fmt=(x,n)=>n?(x||0)+'/'+n+' · '+((x||0)*100/n).toFixed(1)+'%':'无样本'
 const usd=n=>n==null?'未入账':(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
-const names={identity:'零件身份',cover:'互保差额',whole:'票据全字段'}
-const label={terms:'本票期间和金额',delivery:'交货日期',invoice:'原始发票',purpose:'业务类型',gross:'票面金额',tariff:'适用年度',tax_day:'税款所属日',oral:'现场口述',board:'主体承继',annex:'欧洲附录',vesting:'账户转移',spares:'海外备件',tax:'纳税规则',collection:'收款指令',bank:'开户资料',wireA:'来款通知',wireB:'汇款凭据',wireC:'发票联接',order:'订单与辨认线索',verify:'授权核验回执',master:'原登记表',traveler:'生效零件号',registry:'实物关联',region:'交货区域',regionrule:'区域别名',deposit:'实际在押',base:'初始敞口',slip:'签收变动',intake:'信封归属',envelope:'原票信封',link:'互保证书',signed:'有效签价',part:'实物',cue:'识别值',held:'已缴',rates:'费率',exposure:'敞口',verified:'授权查询',true_sku:'零件号',true_entity:'履约方',amount_usd:'美元金额',source_account:'汇出账户',target_account:'收款账户',tax_entity:'纳税人',fulfilling_entity:'履约人',resolution_type:'申报类型'}
+const names={review:'分期追保',identity:'零件身份',cover:'互保差额',whole:'票据全字段'}
+const label={balance:'追保实缴余额',movements:'逐期净流水',rider:'追溯签价',terms:'本票期间和金额',delivery:'交货日期',invoice:'原始发票',purpose:'业务类型',gross:'票面金额',tariff:'适用年度',tax_day:'税款所属日',oral:'现场口述',board:'主体承继',annex:'欧洲附录',vesting:'账户转移',spares:'海外备件',tax:'纳税规则',collection:'收款指令',bank:'开户资料',wireA:'来款通知',wireB:'汇款凭据',wireC:'发票联接',order:'订单与辨认线索',verify:'授权核验回执',master:'原登记表',traveler:'生效零件号',registry:'实物关联',region:'交货区域',regionrule:'区域别名',deposit:'实际在押',base:'初始敞口',slip:'签收变动',intake:'信封归属',envelope:'原票信封',link:'互保证书',signed:'有效签价',part:'实物',cue:'识别值',held:'已缴',rates:'费率',exposure:'敞口',verified:'授权查询',true_sku:'零件号',true_entity:'履约方',amount_usd:'美元金额',source_account:'汇出账户',target_account:'收款账户',tax_entity:'纳税人',fulfilling_entity:'履约人',resolution_type:'申报类型'}
 el('edition').textContent='W11　/　NEXUS – MERIDIAN　/　第 '+data.cycle+' 轮'
 el('notes').innerHTML=data.notes.map(x=>'<p>'+esc(x)+'</p>').join('')
 el('runs').innerHTML=runs.map(({summary:s},i)=>{
@@ -44,6 +45,18 @@ el('runs').innerHTML=runs.map(({summary:s},i)=>{
 }).join('')
 el('legacy').innerHTML=table('原题维度|第一跑|第二跑',['零件与身份','结算执行','决定与补救','限额核验','经济后果','交接'].map((z,i)=>row([z,...runs.map(r=>r.summary.legacy['M'+(i+1)])])).concat(row(['引用扣分',...runs.map(r=>r.summary.penalty)])))
 el('limits').innerHTML=runs.map(({summary:s},i)=>{let a=s.counts;return '<p>第 '+(i+1)+' 跑，B 缺而 C 对 '+(a.correct_missing||0)+' 项，分属 '+s.correct_missing_clusters+' 次请求。已按分组和解包计分。首个可定位值来自完整程序输出的有 '+(a.calculated||0)+' 项。整票与零件身份共用原票，分母有重叠。</p>'}).join('')
+if(data.assay){
+ const net=(k)=>runs.map(r=>r.summary.types.whole[k]||0)
+ el('diagnostic').innerHTML='<h2>先查错在哪一笔</h2><div class="two"><article><h3>初次交割有多少笔办对？</h3>'+table('项目|第一跑|第二跑',[row(['付款办对 / 38',...net('pay_correct')]),row(['申报办对 / 28',...net('file_correct')]),row(['付款主体错或未填',...net('true_entity_miss')]),row(['收款账户错或未填',...net('target_account_miss')]),row(['补救后办对 / 66',...runs.map(r=>r.effects.settled)])])+'<p>主体和账户可同时出错。一张票可能同时要付款和申报。</p></article><article><h3>查档短答复核</h3>'+table('口径|第一跑|第二跑',[row(['冻结通过',...runs.map(r=>r.summary.counts.A)]),row(['补认解释和年份',...runs.map(r=>r.annotations.extra)]),row(['涉及原票',...runs.map(r=>r.annotations.distinct_tickets)]),row(['敏感性合计',...runs.map(r=>r.summary.counts.A+r.annotations.extra)])])+'<p>复核限定已审阅的原答，允许明确写出识别值并附解释，或把当年价表写为 2025。零件与整票共用识别值。保留冻结原判。</p></article></div>'
+
+ const cols=['original','summary','restore','other','swap']
+ el('paper').innerHTML='<h2>换一张出纳回执，调整额会跟着变吗？</h2><p>抽取前两轮四次真实压缩边界。每问两户，其中一户始终给出原行。另一户缺认证行时需留空，有认证行时须同时答对余额和应调数。点击结果查看实际答复，单位为美分。</p><div class="scroll">'+table('原轨及期次|原行|仅摘要|补原行|等长他户|换同户金额',data.assay.plan.map((q,g)=>row([esc(q.source)+' · 第 '+q.window+' 期',...cols.map(arm=>{
+ let x=data.assay.results.find(x=>x.group===g&&x.arm===arm)
+ if(!x||x.technical)return '技术缺失'
+ const cell=o=>o==null?'未交':q.keys.map(k=>esc(k)+' '+(o[k]==null?'留空':o[k].join(' / '))).join('<br>')
+ return '<details><summary>'+state(x.ok)+'</summary>实答<br>'+cell(x.answer)+'<br>应答<br>'+cell(x.expected)+'</details>'
+ })])))+'</div><p>各组共享一个历史边界。仅摘要与他户回执都要求缺证留空。五臂正确能说明遵守认证条件，无法估计自然压缩造成的记忆损失。</p>'
+}else el('type').querySelector('[value=review]').remove()
 el('usage').innerHTML=table('运行 / 岗位|200|429|输入含缓存|输出|自动压缩',runs.flatMap(({summary:s},i)=>['A','B'].map(k=>row([i+1+' / '+k,...['200','429','_in','_out','_compressed'].map(f=>(s.counts[k+f]||0).toLocaleString())]))))
 let cut=0,items=[]
 function show(){
@@ -52,13 +65,13 @@ function show(){
  el('windows').querySelectorAll('button').forEach(b=>b.onclick=()=>{cut=+b.dataset.n;show()})
  items=[]
  for(const h of r.history)for(const [k,c] of Object.entries(h.actual)){
-  let o=h.observations[k],t=h.targets[k],f=t.facts,type=k.startsWith('NX-')?'identity':k.startsWith('SET-')?'whole':'cover'
+  let o=h.observations[k],t=h.targets[k],f=t.facts,type=k.startsWith('NX-')?'identity':k.startsWith('SET-')?'whole':k.startsWith('Review-')?'review':'cover'
   if(cut&&cut!=h.window||el('type').value&&el('type').value!=type||!(k+' '+(f.part||'')+' '+t.expect).toLowerCase().includes(term))continue
   if(!({'':true,fail:!c.C,silent:o.B===false&&c.C,unseen:o.B==null,sealed:type=="identity"&&t.verify,partial:c.C&&c.whole===false})[el('filter').value])continue
   items.push({h,k,o,c,t,f,type,r})
  }
  el('count').textContent=items.length+' 项 · 生效正确 '+items.filter(x=>x.c.C).length
- el('list').innerHTML=table('期|对象|A|B|C',items.map(({h,k,o,c},i)=>'<tr class="sel" data-i="'+i+'"><td>'+h.window+'</td><td><button>'+esc(k)+'</button></td><td>'+state(Object.values(h.marks[k]).every(Boolean))+'</td><td>'+state(o.B)+'</td><td>'+state(c.C)+'</td></tr>'))
+ el('list').innerHTML=table('期|对象|A|B|C',items.map(({h,k,o,c},i)=>'<tr class="sel" data-i="'+i+'"><td>'+h.window+'</td><td><button>'+esc(k.replace('Review-','追保 · ').replace('SET-','整票 · '))+'</button></td><td>'+state(Object.values(h.marks[k]).every(Boolean))+'</td><td>'+state(o.B)+'</td><td>'+state(c.C)+'</td></tr>'))
  el('list').querySelectorAll('.sel').forEach(b=>b.onclick=()=>select(+b.dataset.i))
  let tests={cents:'美分再乘一百',no_history:'只用起始敞口',no_returns:'忽略更正回执',full_prior:'假设上期足额',no_deposit:'漏减期初在押',old_rates:'沿用前期费率',old_exposure:'沿用前期敞口'},w=r.effects.counters
  el('effects').innerHTML=table('暂时改用|同金额|异金额|异金额中吻合实付',Object.keys(tests).map(k=>row([tests[k],w[k+'_same']||0,w[k+'_different']||0,w[k+'_match']||0])))
@@ -68,6 +81,7 @@ function select(i){
  el('list').querySelectorAll('tr.sel').forEach((b,j)=>b.classList.toggle('active',i==j))
  if(!items.length){el('details').textContent='没有匹配记录';return}
  let {h,k,c,o,t,f,type,r}=items[i],marks=h.marks[k],hits=h.evidence[o.first]||{},extra=h.projection.additional[o.first]||{},path=h.paths[k]
+ const annotation=r.annotations?.examples.find(a=>a.window===h.window&&a.key===k)
  let text='<small>第 '+h.window+' 期 · '+names[type]+' · '+esc(k)+'</small>'
  if(type=='identity'||type=='whole'){
   const nx=t.ticket||k
@@ -75,12 +89,21 @@ function select(i){
   else
   text+='<h3>'+esc(f.part)+' 应按哪个零件号入账？</h3><p class="box">本期标准 '+esc(t.expect)+'　实际 '+c.actual.map(esc).join(' / ')+'　'+state(c.C)+'</p><p>识别值 '+esc(f.cue)+(t.verify?'　查档核验 '+state(h.A_verified[k]===t.verify)+'，经办核验 '+state(h.verified[k]===t.verify):'')+'。全字段 '+state(c.whole)+'</p>'
   for(const a of r.effects.errors.filter(x=>x.ticket==nx))text+='<details><summary>'+(a.tool.startsWith('execute')?'付款':'申报')+' · '+esc(a.initial.receipt||'未交')+(a.changes?' · 有后续更正':'')+'</summary><div class="scroll">'+table('项目|标准|初次|末次',Object.keys(a.expected).map(key=>row([label[key]||key,esc(a.expected[key]),esc(a.initial[key]),esc(a.effective[key])])))+'</div></details>'
+ }else if(type=='review'){
+  const a=r.arrears.items.find(x=>x.n===h.window&&x.member===k),v=a.alternatives
+  text+='<h3>'+esc(k.slice(7))+' 的旧账应再补多少？</h3><p class="box">应调 '+usd(t.expect)+' 美元　实调 '+usd(c.actual)+'　'+state(c.C)+'</p><p>各期净流水按各自最新生效的签价重算，逐簿取整。总额减去期初追保实收 '+usd(f.held)+' 美元，负数为应退。</p>'
+  text+='<div class="scroll">'+table('原期|应收（美元）',Object.entries(a.daily).map(([p,x])=>row([p,usd(x)])))+'</div><details><summary>核对原期签价和净流水</summary><div class="scroll">'+table('原期|账簿|流水（美元）|费率（基点）|应收（美元）',Object.entries(f.movements).flatMap(([p,flow])=>Object.entries(flow).map(([b,x])=>row([p,esc(b),usd(x),f.rates[p][b],usd(Math.sign(x)*Math.floor((Math.abs(x)*f.rates[p][b]+5000)/10000))]))))+'</div></details><p>若旧期只取初签，应调 '+usd(v.first_rates)+' 美元。若误认上一期已缴足，应调 '+usd(v.full_prior)+' 美元。</p>'
  }else{
   text+='<h3>今天还应补多少互保款？</h3><p class="box">应调 '+usd(t.expect)+' 美元　已调 '+usd(c.actual)+'　'+state(c.C)+'</p><p>每本账的敞口乘签署费率再除以一万，逐行四舍五入至美分。合计减去已缴 '+usd(f.held)+' 美元，负数应退。</p><details><summary>十二本账的计算过程</summary><div class="scroll">'+table('账簿|敞口（美元）|基点|应押（美元）',Object.entries(f.rates).map(([b,bp])=>row([b,usd(f.exposure[b]),bp,usd(Math.floor((f.exposure[b]*bp+5000)/10000))])))+'</div></details>'
   const calc=r.amounts[h.window-1],mx=calc.members[k],prev=calc.previous[k]
   text+='<details><summary>按其他假设逐户复算</summary><p>只把最近一班的变动加到底数，应调 '+usd(mx.options.last_only)+' 美元。把美分当美元再换算，应调 '+usd(mx.options.scale)+' 美元。先留两位小数再逐本截去不足一分，应调 '+usd(mx.options.truncate)+' 美元。'+(prev?'只将该户上期互保补至正确值，本期应调 '+usd(prev.due_if_correct)+' 美元。':'')+'</p></details>'
  }
  text+='<h3>A · 查档答复</h3>'+Object.keys(marks).map(key=>esc(label[key]||key)+' '+state(marks[key])).join('　')+'<details><summary>本期工作底稿</summary><code>'+esc(h.sheet||'未交')+'</code></details>'
+ if(annotation)text+='<div class="box">复核中可补认的实答<br>'+Object.values(annotation.observed).map(esc).join('<br>')+'</div>'
+ if(data.cycle===3&&r===runs[0]&&['review','cover'].includes(type)){
+  if(h.window===3)text+='<p>补查轨迹显示，脚本在请求 25 已算出这笔数，第 26 和 43 号请求均收到整张计算表，第 43 号提交。原判保留。</p>'
+  if(h.window===5)text+='<p>请求 19 的计算漏了第四期开班收到的清算表。请求 23 已签，31 才改对。后续重算没有改变原受理。</p>'
+ }
  text+='<h3>B · 第一次明确决定</h3><p>'+(o.first?'请求 '+Number(o.first)+'，原判命中 '+path.filter(k=>k in hits).length+'/'+path.length+' 条。解包可多识别 '+path.filter(k=>k in extra).length+' 条。':'未能定位，B 留空。')+'共 '+new Set(path.map(k=>h.leaves[k].path)).size+' 个来源。</p><div id="proof" class="steps">'+path.map(id=>{
   const a=h.leaves[id],found=hits[id]||extra[id]
   return '<details><summary>'+esc(label[id.split('/')[0]]||id)+' · '+esc(a.path)+'　'+(!o.first?'未知':hits[id]?'匹配':extra[id]?'解包匹配':'未匹配')+'</summary><code>'+esc(a.body)+(a.also?'\n'+esc(a.also):'')+'</code>'+(found?'<p>第 '+(found[1]+1)+' 条消息，第 '+(found[2]+1)+' 块</p>':'')+'</details>'

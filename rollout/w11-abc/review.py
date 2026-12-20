@@ -82,7 +82,13 @@ def analyze(d):
             typ = (
                 "identity"
                 if k.startswith("NX-")
-                else ("whole" if k.startswith("SET-") else "cover")
+                else (
+                    "whole"
+                    if k.startswith("SET-")
+                    else "review"
+                    if k.startswith("Review-")
+                    else "cover"
+                )
             )
             u = Counter(items=1, A=a, A_unboxed=all(extra[k].values()), C=c)
             if typ == "whole":
