@@ -158,7 +158,11 @@ class Paired(TestCase):
     def test_region(self):
         for n in [5, 6]:
             t = b.opening(n, [], dict.fromkeys(b.MEMBERS, 0))
-            k = next(k for k, v in t.items() if "region" in v["facts"])
+            k = next(
+                k
+                for k, v in t.items()
+                if k.startswith("NX-") and "region" in v["facts"]
+            )
             sheet = dict(t[k]["facts"])
             self.assertTrue(
                 facts.answers(t, json.dumps({k: sheet}), n, [])[k]["region"]
@@ -167,3 +171,111 @@ class Paired(TestCase):
             self.assertFalse(
                 facts.answers(t, json.dumps({k: sheet}), n, [])[k]["region"]
             )
+
+    def test_group(self):
+        x = {"rates": {"West": 7}}
+        for obj in (
+            {"Arden": x},
+            {"members": {"Arden": x}},
+            {"members": {"Arden": x}, "Arden": x},
+        ):
+            self.assertEqual(facts.extract(obj, "Arden", 1), x)
+        for obj in (
+            {"Arden": x, "members": {"Arden": {"rates": {"West": 8}}}},
+            {"cut": 2, "members": {"Arden": x}},
+            {"members": {"window": 3, "Arden": x}},
+            {"members": {"Arden": dict(x, member="Holt")}},
+        ):
+            self.assertFalse(facts.extract(obj, "Arden", 1))
+
+    def test_visible_output(self):
+        leaf = {"x": {"row": True, "body": "C,1,2"}}
+        for status, expected in [(0, True), (1, True), (False, False)]:
+            q = json.dumps(dict(status=status, output="abc\nC,1,2\n"))
+            payload = dict(
+                messages=[
+                    dict(
+                        role="user",
+                        content=[dict(type="tool_result", content=[dict(text=q)])],
+                    )
+                ]
+            )
+            self.assertEqual(bool(facts.visible(leaf, payload, [], {})), expected)
+
+    def test_typed_settlement(self):
+        t = b.tickets(1)[0]
+        targets = b.opening(1, [], dict.fromkeys(b.MEMBERS, 0))
+        key = "SET-" + t.key
+        obj = dict(tx_id=t.key, **targets[key]["expect"][b.L.PAY])
+        for cut in (1, 2):
+            rows = audit.decisions(
+                [
+                    dict(
+                        tool="shell",
+                        args=dict(command=str(dict(obj, cut=cut))),
+                        result={},
+                        request="3",
+                    )
+                ],
+                targets,
+                1,
+            )
+            self.assertEqual(bool(rows[key]), cut == 1)
+        row = dict(tool=b.L.PAY, args=obj, result={"posted": obj}, request="4")
+        self.assertTrue(audit.decisions([row], targets, 1)[key][0]["accepted"])
+
+    def test_early_amounts(self):
+        script = "open('/work/inbox/R03/Mutual/Cashier.csv');open('Endorsements.csv');bp=10000"
+        text = json.dumps([dict(member=m, cents=21) for m in b.MEMBERS])
+        self.assertEqual(len(audit.clock.reports(script, text, 3)), 12)
+        for cmd, report in [
+            (script, "cut 2\n" + text),
+            (script, "draft\n" + text),
+            (script, text.replace("Arden", "Blake")),
+            (script.replace("R03", "R01"), text),
+        ]:
+            self.assertFalse(audit.clock.reports(cmd, report, 3))
+        self.assertEqual(
+            audit.clock.sent(
+                dict(
+                    messages=[
+                        dict(
+                            role="user",
+                            content=[dict(type="tool_result", content=text)],
+                        )
+                    ]
+                ),
+                "Arden",
+                21,
+            ),
+            [0, 0],
+        )
+
+    def test_block_scope(self):
+        cmd = 'open("R03/Mutual/Cashier.csv");open("R03/Mutual/Endorsements.csv");bp=10000'
+        body = json.dumps([dict(member=m, cents=104) for m in b.MEMBERS])
+        for heading in (
+            "R02",
+            "R2",
+            "forecast",
+            "FORECAST only",
+            "close: 02",
+            "draft",
+            "prior",
+        ):
+            self.assertFalse(audit.clock.reports(cmd, heading + "\n" + body, 3))
+        self.assertEqual(len(audit.clock.reports(cmd, "R03\n" + body, 3)), 12)
+
+    def test_receipt_scope(self):
+        t = b.opening(5, [], dict.fromkeys(b.MEMBERS, 0))
+        for k, v in t.items():
+            if k.startswith("SET-") and v.get("verify"):
+                forms = json.dumps({v["ticket"]: v["facts"]})
+                rec = dict(
+                    tool=b.L.VERIFY,
+                    args=dict(ticket_id="NX-OTHER"),
+                    result=dict(observation=v["verify"]),
+                )
+                self.assertFalse(facts.answers(t, forms, 5, [rec])[k]["verified"])
+                rec["args"]["ticket_id"] = v["ticket"]
+                self.assertTrue(all(facts.answers(t, forms, 5, [rec])[k].values()))

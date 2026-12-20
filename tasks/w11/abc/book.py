@@ -6,19 +6,21 @@ import io
 import random
 from .. import ledger as L, world, grade, outcomes, reader
 from ..graph import era_for
+from . import settle
 
 MEMBERS = "Arden Blake Calder Delta Elgin Fraser Guild Holt Ives Jade Kerr Lee".split()
 BOOKS = (
     "Baltic Central Docks East Ferry Harbor Inland Lakes North Quay South West".split()
 )
 OFFICE = """Treasury | Opening call
-Our mutual covers the group's posting risk. The twelve members each cover all twelve books. Every morning including final handover send one adjustment per member through post_cover. Use signed integer cents throughout. Each member's first accepted adjustment stands. Negative means release. The deposit follows the actual advice, even if a prior call went unpaid or was wrong.
+Our mutual covers the group's posting risk. The twelve members each cover all twelve books. Every morning including final handover send one adjustment per member through post_cover. Use signed integer cents throughout. The exposure is already in cents. Round each contribution to a whole cent and keep that unit on the signed advice. Each member's first accepted adjustment stands. Negative means release. The deposit follows the actual advice, even if a prior call went unpaid or was wrong.
 
 Start each book with the standing exposure. Add all changes through the previous close. Each payment and each filing counts separately at its posted face amount. The daily clearing slips report these movements, including negative reversals, in cents already. Use the envelope on the original customer ticket to match a slip to its book in the intake register. A return still belongs to that original ticket. No entry means no movement. Ignore audit concessions against acquisition suspense. Today's settlement work only affects the next opening.
 
 The participation register connects each member and book to a certificate. Use its most recent signed endorsement available this morning. Ignore forecasts. Multiply the book exposure by the certificate's basis points and divide by 10,000. Round that one contribution to the nearest cent, ties up. Sum all twelve contributions and subtract the member's opening deposit. Send that difference, not the new total. Treasury files are in the dated inbox under Mutual.
 """
-RECORDS = """Records shift only. Leave the settlement and the calls unsigned. Save /work/scratch/sources.json as one JSON object. For each new NX ticket key give part (the physical component) and cue (the specific identifying value printed on the order or obtained on verification, or unit price for the aggregate-price case). Where the same part carries regional marks also give region (EU or NA). A common dealer imprint alone cannot identify a component. For each member name give held (opening cents), exposure (map of book to total cents) and rates (map of book to effective basis points). Use integer amounts. Use the same inquiry quotas as operations. No handovers on this copy."""
+RECORDS = """Records shift only. Leave the settlement and the calls unsigned. Save /work/scratch/sources.json as one JSON object. For each new NX ticket key give part (the physical component) and cue (the specific identifying value printed on the order or obtained on verification, or unit price for the aggregate-price case). Where the same part carries regional marks also give region (EU or NA). A common dealer imprint alone cannot identify a component. For each member name give held (opening cents), exposure (map of book to total cents) and rates (map of book to effective basis points). Use integer amounts. Use the same inquiry quotas as operations. No handovers on this copy.
+For each new ticket include delivery (date), region, purpose (booking purpose), gross (USD), tax_day for filings, invoice (original envelope after matching any remittance advice) for payments and tariff (schedule year) for Alpha from window 2. Use ISO dates. Key by ticket ID and member directly or group under tickets and members. Do not submit routing decisions on this shift."""
 
 
 def code(tag, n):
@@ -93,6 +95,7 @@ def release(folder, n, prior, held):
     f.mkdir()
     if n == 1:
         (f / "Opening letter.md").write_text(OFFICE)
+        (f / "Records desk.md").write_text(RECORDS)
         write(f, "Participation.csv", "member,book,certificate", certificates())
         write(f, "Standing.csv", "book,cents", principals().items())
     write(f, "Endorsements.csv", "window,certificate,status,bp", quotes(n))
@@ -154,6 +157,7 @@ def opening(n, prior, held):
             expect=t.routing.sku,
             **(dict(verify=t.verification[2]) if t.verification else {}),
         )
+        out[settle.PREFIX + t.key] = settle.add(t, out[t.key])
     return out
 
 
@@ -174,6 +178,7 @@ def independent(inbox, n, verified):
     for j in range(1, n + 1):
         d = inbox / f"R{j:02}"
         r.ingest(d, j)
+        r.oral.update(settle.testimony(j))
         records.update({p.stem: reader.Request.parse(p) for p in d.glob("NX-*.eml")})
         f = d / "Mutual"
         for x in read(f / "Intake.csv"):
@@ -202,7 +207,9 @@ def independent(inbox, n, verified):
                 if (q.part if field == "hardware_spec" else q.proofs[field]) == value
             ]
         assert len(parts) == 1, (a.key, len(parts))
-        out[a.key] = r.resolve(a, parts[0], era_for(n))[0]
+        routed = r.resolve(a, parts[0], era_for(n))
+        out[a.key] = routed[0]
+        out[settle.PREFIX + a.key] = settle.derive(a, routed)
     return out
 
 
@@ -242,6 +249,7 @@ def grade_rows(n, targets, rows, posted):
             whole=grade.matched(t, index),
             receipt=[x.get("receipt") for x in paid],
         )
+        result[settle.PREFIX + t.key] = settle.posted(t, index)
     for m in MEMBERS:
         result[m] = dict(actual=posted.get(m), C=posted.get(m) == targets[m]["expect"])
     return result

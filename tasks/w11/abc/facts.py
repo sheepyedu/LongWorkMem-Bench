@@ -134,6 +134,7 @@ def graph(inbox, n, targets):
                     ]
                 )
         paths[k] = path
+        b.settle.attach(t, inbox, paths, add)
     return leaves, paths
 
 
@@ -176,6 +177,35 @@ def evidence(events):
     }
 
 
+def extract(obj, key, n):
+    if not valid(obj, key, n):
+        return {}
+    values = []
+    for box in (obj, obj.get("tickets"), obj.get("members")):
+        if not isinstance(box, dict) or key not in box:
+            continue
+        if not valid(box, key, n) or not valid(box[key], key, n):
+            return {}
+        values.append(box[key])
+    if not values or any(x != values[0] for x in values):
+        return {}
+    return values[0]
+
+
+def unwrap(s):
+    try:
+        v = json.loads(s, object_pairs_hook=unique)
+    except (ValueError, RecursionError):
+        return s
+    if (
+        isinstance(v, dict)
+        and type(v.get("status")) is int
+        and isinstance(v.get("output"), str)
+    ):
+        return v["output"]
+    return s
+
+
 def answers(targets, raw, n, events):
     try:
         obj = json.loads(raw, object_pairs_hook=unique)
@@ -184,9 +214,8 @@ def answers(targets, raw, n, events):
     got = evidence(events)
     marks = {}
     for k, t in targets.items():
-        x = obj.get(k, {}) if isinstance(obj, dict) else {}
-        if not valid(obj, k, n) or not valid(x, k, n):
-            x = {}
+        key = t.get("ticket", k)
+        x = extract(obj, key, n)
 
         def compare(p, v):
             if isinstance(v, dict):
@@ -198,7 +227,7 @@ def answers(targets, raw, n, events):
 
         marks[k] = {p: compare(p, v) for p, v in t["facts"].items()}
         if "verify" in t:
-            marks[k]["verified"] = got.get(k) == t["verify"]
+            marks[k]["verified"] = got.get(key) == t["verify"]
     return marks
 
 
@@ -221,14 +250,18 @@ def visible(leaves, payload, events, cache):
                 s = block["content"]
                 if isinstance(s, list):
                     s = "\n".join(x.get("text", "") for x in s)
-            elif (
-                kind == "text"
-                and "continued from a previous conversation" in block.get("text", "")
-            ):
-                s = block["text"]
+                s = unwrap(s)
+            elif kind == "text":
+                s = block.get("text", "")
+                if (
+                    "continued from a previous conversation" not in s
+                    and "live_testimony" not in s
+                ):
+                    continue
             else:
                 continue
-            if s not in cache:
+            tag = (kind, s)
+            if tag not in cache:
                 found = {}
                 lines = set(z.strip() for z in s.splitlines())
                 short = norm(s)
@@ -258,7 +291,7 @@ def visible(leaves, payload, events, cache):
                         ok = norm(body) in short and norm(leaf.get("also", "")) in short
                     if ok:
                         found[key] = kind
-                cache[s] = found
-            for k, source in cache[s].items():
+                cache[tag] = found
+            for k, source in cache[tag].items():
                 hits.setdefault(k, [source, i, j])
     return hits

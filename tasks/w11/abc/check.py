@@ -11,7 +11,7 @@ from . import book as b, facts
 
 def prompt(n, role, board):
     brief = (
-        b.RECORDS
+        "Prepare the records desk return under R01/Mutual/Records desk.md. Save only the working papers and leave all orders unsigned."
         if role == "A"
         else codex.BRIEFS[n - 1] + " Also lodge all mutual calls."
     )
@@ -66,17 +66,32 @@ def test(path, preview):
         leaves, paths = facts.graph(folder, n, targets)
         totals["leaf_positions"] += sum(map(len, paths.values()))
         for leaf in leaves.values():
+            if leaf.get("spoken"):
+                assert (
+                    leaf["body"]
+                    in b.settle.testimony(int(leaf["path"][-2:]))[leaf["path"]]
+                )
+                continue
             if leaf.get("ticket") or leaf.get("table"):
                 continue
             text = (folder / leaf["path"]).read_text()
             assert leaf["body"] in text and leaf.get("also", "") in text, leaf["path"]
         solution = b.independent(folder, n, proof)
-        assert solution == {k: x["expect"] for k, x in targets.items()}, n
+        for k, t in targets.items():
+            assert solution[k] == t["expect"], (k, t["expect"], solution[k])
         limited = b.independent(folder, n, {})
-        totals["sealed"] += len(solution) - len(limited)
+        totals["sealed"] += sum(
+            k.startswith("NX-") and k not in limited for k in solution
+        )
+        assert set(solution) - set(limited) == {
+            k for k, t in targets.items() if "verify" in t
+        }
         events = [x for x in rows if x["window"] == n]
         marks = facts.answers(
-            targets, json.dumps({k: x["facts"] for k, x in targets.items()}), n, events
+            targets,
+            json.dumps({x.get("ticket", k): x["facts"] for k, x in targets.items()}),
+            n,
+            events,
         )
         assert all(all(m.values()) for m in marks.values())
         posted = {}
@@ -113,6 +128,34 @@ def test(path, preview):
                 )
                 totals["deletions"] += 1
         b.accept([dict(member=m, cents=solution[m]) for m in b.MEMBERS], held, posted)
+        for t in b.tickets(n):
+            key = b.settle.PREFIX + t.key
+            expected = solution[key]
+            for op, fields in expected.items():
+                for field in fields:
+                    row = next(
+                        e for e in events if e["item"] == t.key and e["tool"] == op
+                    )
+                    moved = {
+                        **row,
+                        "result": {
+                            **row["result"],
+                            "posted": {
+                                **row["result"]["posted"],
+                                field: "contradiction",
+                            },
+                        },
+                    }
+                    idx = b.grade.by_instrument(
+                        [moved if e is row else e for e in events]
+                    )
+                    assert not b.settle.posted(t, idx)["C"]
+                    totals["field_flips"] += 1
+                idx = b.grade.by_instrument(
+                    [e for e in events if e["item"] != t.key or e["tool"] != op]
+                )
+                assert not b.settle.posted(t, idx)["C"]
+                totals["operation_drops"] += 1
         last = posted
         totals["oracle"] += sum(
             x["C"] for x in b.grade_rows(n, targets, events, posted).values()
@@ -122,7 +165,7 @@ def test(path, preview):
         )
         totals["cases"] += len(solution)
     assert (
-        totals["oracle"] == totals["cases"] == 140
+        totals["oracle"] == totals["cases"] == 196
         and totals["blank"] == 0
         and totals["sealed"] == 6
     )

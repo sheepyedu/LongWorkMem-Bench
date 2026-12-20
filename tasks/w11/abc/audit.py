@@ -4,7 +4,7 @@ import json
 import re
 from .. import ledger as L
 import ast
-from . import facts as f
+from . import facts as f, clock, settle
 from .live import lines, load, digest, MODEL
 
 
@@ -98,6 +98,13 @@ def literals(cmd):
                 if k not in (
                     "ticket_id",
                     "tx_id",
+                    "amount_usd",
+                    "true_entity",
+                    "fulfilling_entity",
+                    "target_account",
+                    "tax_entity",
+                    "resolution_type",
+                    "source_account",
                     "true_sku",
                     "member",
                     "cents",
@@ -121,7 +128,21 @@ def decisions(events, targets, n):
         tool = e["tool"]
         a = e["args"]
         if tool == "shell":
-            rows = literals(str(a.get("command", "")))
+            cmd = str(a.get("command", ""))
+            rows = list(literals(cmd))
+            prices = clock.reports(cmd, str(e["result"].get("output", "")), n)
+            for member, v in prices.items():
+                if member in times:
+                    times[member].append(
+                        dict(
+                            request=e["request"],
+                            source="calculation",
+                            value=v,
+                            accepted=False,
+                            retry=False,
+                            echo=None,
+                        )
+                    )
         elif tool == "post_cover":
             rows = a.get("lines") or []
         elif tool in (L.PAY, L.FILE):
@@ -137,6 +158,38 @@ def decisions(events, targets, n):
             key = m or row.get("ticket_id") or row.get("tx_id")
             if not isinstance(key, str) or key not in times or not f.valid(row, key, n):
                 continue
+            if not m and settle.PREFIX + key in times:
+                op = (
+                    tool
+                    if tool != "shell"
+                    else (L.PAY if "true_entity" in row else L.FILE)
+                )
+                implicit = op in targets[settle.PREFIX + key]["expect"]
+                fields = {k: row[k] for k in settle.FIELDS[op] if k in row}
+                if implicit and (
+                    tool != "shell"
+                    or (
+                        fields.get("amount_usd")
+                        and (
+                            fields.get("true_entity") or fields.get("fulfilling_entity")
+                        )
+                    )
+                ):
+                    rec = times[settle.PREFIX + key]
+                    ack = tool != "shell" and bool(e["result"].get("posted"))
+                    echo = ack and any(
+                        x["source"] == tool and x["accepted"] for x in rec
+                    )
+                    rec.append(
+                        dict(
+                            request=e["request"],
+                            source=tool,
+                            value=fields,
+                            accepted=ack and not echo,
+                            retry=echo,
+                            echo=None,
+                        )
+                    )
             value = row.get("cents") if m else row.get("true_sku")
             if m and (type(value) is not int or tool == "shell" and not value):
                 continue
@@ -180,9 +233,17 @@ def observe(root, targets, leaves, paths, n):
     }
     audit = []
     hits = {}
+    pending = [
+        (k, e) for k, r in times.items() for e in r if e["source"] == "calculation"
+    ]
     for row, payload in records(root):
         audit.append(row)
         if payload is not None and payload.get("tools"):
+            for member, e in pending:
+                if row["id"] > e["request"] and "visible" not in e:
+                    loc = clock.sent(payload, member, e["value"])
+                    if loc:
+                        e["visible"] = [row["id"], *loc]
             hits[row["id"]] = f.visible(leaves, payload, events, cache)
     assert all(e["request"] in hits for e in events)
     obs = {}
