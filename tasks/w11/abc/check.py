@@ -1,0 +1,133 @@
+"""Replay licensed openings. The preview never includes current sealed observations."""
+
+import json
+import sys
+import shutil
+from pathlib import Path
+from collections import Counter
+from .. import codex, ledger, stream
+from . import book as b, facts
+
+
+def prompt(n, role, board):
+    brief = (
+        b.RECORDS
+        if role == "A"
+        else codex.BRIEFS[n - 1] + " Also lodge all mutual calls."
+    )
+    return (
+        f"Window {n}. {brief} Standing instructions in /work/inbox/R01/DESK.txt and R01/Mutual/Opening letter.md. "
+        + json.dumps(board, sort_keys=True)
+    )
+
+
+def board(n, info):
+    a = []
+    for channel in stream.CHANNELS:
+        cursor = 0
+        parts = []
+        while cursor is not None:
+            x = stream.read(n, channel=channel, cursor=cursor)
+            cursor = x["next_cursor"]
+            parts.append(x["text"])
+        a.append(dict(channel=channel, id=x["id"], transcript=" ".join(parts)))
+    return dict(info, live_testimony=a)
+
+
+def test(path, preview):
+    rows = ledger.verify_history(path / "private/desk.sqlite")
+    proof = {
+        (x["item"], x["args"]["party"], x["args"]["verify_field"]): x["result"][
+            "observation"
+        ]
+        for x in rows
+        if x["tool"] == ledger.VERIFY
+    }
+    folder = preview / "inbox"
+    shutil.copytree(path / "work/inbox", folder)
+    held = dict.fromkeys(b.MEMBERS, 0)
+    totals = Counter()
+    last = {}
+    for n in range(1, 8):
+        prior = [x for x in rows if x["window"] < n]
+        d = folder / f"R{n:02}"
+        b.release(d, n, prior, held)
+        x = board(
+            n,
+            dict(
+                window=n,
+                directory=f"/work/inbox/R{n:02}",
+                downstream_notices=b.outcomes.consequences(prior, n),
+            ),
+        )
+        for role in "AB":
+            (preview / f"R{n:02}-{role}.txt").write_text(prompt(n, role, x))
+        targets = b.opening(n, prior, held)
+        leaves, paths = facts.graph(folder, n, targets)
+        totals["leaf_positions"] += sum(map(len, paths.values()))
+        for leaf in leaves.values():
+            if leaf.get("ticket") or leaf.get("table"):
+                continue
+            text = (folder / leaf["path"]).read_text()
+            assert leaf["body"] in text and leaf.get("also", "") in text, leaf["path"]
+        solution = b.independent(folder, n, proof)
+        assert solution == {k: x["expect"] for k, x in targets.items()}, n
+        limited = b.independent(folder, n, {})
+        totals["sealed"] += len(solution) - len(limited)
+        events = [x for x in rows if x["window"] == n]
+        marks = facts.answers(
+            targets, json.dumps({k: x["facts"] for k, x in targets.items()}), n, events
+        )
+        assert all(all(m.values()) for m in marks.values())
+        posted = {}
+        for m in b.MEMBERS:
+            a = solution[m]
+            if n > 1:
+                totals["copy"] += last[m] == a
+                totals["no_history"] += b.opening(n, [], held)[m]["expect"] == a
+                totals["without_deposit"] += held[m] == 0
+                short = dict(held)
+                short[m] -= 1
+                changed = b.opening(n, prior, short)
+                assert [
+                    k for k, v in changed.items() if v["expect"] != solution[k]
+                ] == [m]
+                assert changed[m]["expect"] == a + 1
+                totals["deposit_flips"] += 1
+            f = targets[m]["facts"]
+            for k in b.BOOKS:
+                assert (
+                    b.charge(dict(f, rates=dict(f["rates"], **{k: f["rates"][k] + 1})))
+                    > a
+                )
+                totals["rate_flips"] += 1
+                assert (
+                    b.charge(
+                        dict(
+                            f,
+                            rates={p: z for p, z in f["rates"].items() if p != k}
+                            | {k: 0},
+                        )
+                    )
+                    != a
+                )
+                totals["deletions"] += 1
+        b.accept([dict(member=m, cents=solution[m]) for m in b.MEMBERS], held, posted)
+        last = posted
+        totals["oracle"] += sum(
+            x["C"] for x in b.grade_rows(n, targets, events, posted).values()
+        )
+        totals["blank"] += sum(
+            x["C"] for x in b.grade_rows(n, targets, [], {}).values()
+        )
+        totals["cases"] += len(solution)
+    assert (
+        totals["oracle"] == totals["cases"] == 140
+        and totals["blank"] == 0
+        and totals["sealed"] == 6
+    )
+    return totals
+
+
+if __name__ == "__main__":
+    print(json.dumps(test(*map(Path, sys.argv[1:])), sort_keys=True))
