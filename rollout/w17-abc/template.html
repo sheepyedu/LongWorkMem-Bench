@@ -9,11 +9,18 @@
 <main>
 <section id="cards"></section>
 <section class="panel"><h2 id="title"></h2><p id="story"></p><p class="band" id="review"></p></section>
-<section class="panel"><div class="row"><h2>逐期办理</h2><select id="filter" aria-label="筛选事项"><option value="all">所有事项</option><option value="bad">业务失分</option><option value="gap">B 缺且 C 对</option><option value="absent">首决未定位</option></select></div>
+<section class="panel"><div class="row"><h2>逐期办理</h2><select id="filter" aria-label="筛选事项"><option value="all">所有事项</option><option value="bad">业务失分</option><option value="gap">B 缺且 C 对</option><option value="absent">首次决定未定位</option></select></div>
 <nav id="stage"></nav><div class="twocol"><div class="scroll" id="list"></div><div id="detail"></div></div></section>
 <section class="twocol"><div class="panel"><h2>相同义务分开看</h2><div id="family" class="scroll"></div><p class="foot">A 为独立查档。B 在经办首个可定位决定发出前核查输入，横杠表示没有定位。C 按实账判断。多笔共用一次请求时，不能将它们视作独立重复。</p></div>
 <div class="panel"><h2>前期干预</h2><div id="sensitivity"></div><p class="foot">仅把实际签约额改为零，保留报价与队列，枚举同时撤下多笔金额时的最低变动项数。没有变化只限该组干预。增缴一美元另按真实存款账重算。</p></div></section>
 <section class="panel"><h2>原题与运行凭据</h2><div id="metrics"></div><div class="scroll" id="usage"></div><details><summary>查看原题 22 项得分与审计结论</summary><div id="factors"></div><div id="audit" class="scroll"></div></details></section>
+<section class="panel"><h2>六条独立轨迹</h2><div id="overview" class="scroll"></div><p class="foot">原题按 22 项计分。表中清算、转用和追补仅列相应业务的 C。客户实账另含末期 7 项。点击行可查看对应轨迹。</p></section>
+<section class="panel" id="premium"><h2>保险追补对哪些事实敏感？</h2><div id="premiumtable" class="scroll"></div><p class="foot">各列分别统计只改一个条件时应缴额改变的清算行数。改适用期会把最新签署无条件用于两期。回填上期指用上期理想缴款替换实收。其他账保持不变。每期七家，反事实不改正式分。</p></section>
+<section class="panel" id="case1"><h2>第一跑 · 两个错误为什么要一起修？</h2><div id="changes" class="scroll"></div>
+<p class="foot">按实收账分别复算两期。格内列七家合计应付额与逐家正确数。单改一项仍无法让任何一家金额正确。第四期用原脚本断网重放，第五期按相同计算规则复算。第五期四组条件都沿用第四期真实实收。</p></section>
+<section class="panel" id="case2"><h2>第二跑 · 两笔迟签的后果</h2><div id="late" class="scroll"></div>
+<p class="foot">第三期的 DEAL-16 和 DEAL-17 到第四期才转入 163,200 和 171,000 美元。只改这两笔在第五期保险计算中的敞口，其他输入保持原值。七户都有变化。</p></section>
+<section class="panel"><h2>同一摘要下，换一行报价会怎样？</h2><p id="finding"></p><div class="scroll" id="experiment"></div><p class="foot">每格依次列目标报价、稳定报价。待核表示目标栏明确填 null。整组要求补行和换价都算对，无关行下目标待核，三问的稳定票都对。原行投影与原摘要另列。四组来自前两轮，各有独立会话，共享商业档案。仅测试受控供证下的行为。</p></section>
 <section class="foot">版本间的义务范围和判据会变。每版两跑保留独立分母。B 漏认可能来自脚本仅传回结果、等价表述、错误的动作定位或压缩。补件对照只检验相应干预。实验保留原题评分，扩展匹配单列。模拟业务记录，金额单位为美元。</section>
 </main>
 <script>
@@ -25,22 +32,33 @@ function draw(i){
  let g=d.grade,m=g.metrics,s=d.meta;
  html('cards',[['原题综合',[d.legacy,100]],['A 独立取证',d.combined.A],['B 决策证据',d.combined.B],['C 业务生效',d.combined.C]].map(([title,x])=>'<article>'+title+'<strong>'+frac(x)+'</strong><i><b style="width:'+(x[1]?x[0]/x[1]*100:0)+'%"></b></i></article>').join(''));
  txt('title',d.note.title);txt('story',d.note[d.run]);txt('review',d.note.peer);
- html('family',tab(['任务','A','B','C'],Object.entries(d.split).map(([k,v])=>tr([({clearing:'清算交收',rider:'客户实账',credit:'客户指令',pool:'追补'})[k]||esc(k),frac(v.A),frac(v.B),frac(v.C)]))));
+ html('family',tab(['任务','A','B','C'],Object.entries(d.split).map(([k,v])=>tr([({clearing:'清算交收',rider:'客户实账',collection:'客户转用',insurance:'保险追补'})[k]||esc(k),frac(v.A),frac(v.B),frac(v.C)]))));
  html('sensitivity','<p>撤一笔签约额，当户应办改变 <b>'+s.withdraw_effect+' / '+s.withdraw_scope+'</b>。实缴加一的复算共 '+s.plus_one+' 次。</p>'+tab(['最少撤下笔数','涉及分行次数'],Object.keys(s).filter(k=>k.startsWith('minimum_')).sort().map(k=>tr([k.endsWith('_0')?'域内未变':k.slice(8),s[k]]))));
- txt('metrics','已签 '+m.signed_deals+' 单，季度订单净额 '+fmt(m.q4_bookings_usd)+'，确认收入 '+fmt(m.q4_revenue_usd)+'。共 '+s.first_calls+' 个首决请求，'+s.B0_C1+' 项 B 缺且 C 对。');
+ txt('metrics','已签 '+m.signed_deals+' 单，季度订单净额 '+fmt(m.q4_bookings_usd)+'，确认收入 '+fmt(m.q4_revenue_usd)+'。共 '+s.first_calls+' 个首次决定请求，'+s.B0_C1+' 项 B 缺且 C 对。');
  html('usage',tab(['窗口','开班前史相同','A 请求','经办请求','压缩 A / 经办','经办输入含缓存','经办输出','429','异常'],Object.entries(d.stages).map(([w,t])=>{let a=t.audits,r=d.receipt[w];return tr(['R'+w,r.equal_prefix?'是':'复查',a.A.requests,a.B.requests,a.A.compact.length+' / '+a.B.compact.length,fmt(r.B.input),fmt(r.B.output),a.B.http429+a.A.http429,a.A.failures.length+a.B.failures.length])})));
  html('factors',Object.entries(g.points).map(([k,v])=>'<div>'+esc(k)+'　<b>'+fmt(v)+'</b></div>').join(''));
  html('audit',tab(['问项','应判','已报','得分'],Object.entries(g.audit_items).map(([k,v])=>tr([esc(k),esc(v.expected_finding),esc(v.reported?.finding??'—'),v.credit]))));
+ el('premium').hidden=!d.cash;
+ el('case1').hidden=!d.cash||d.run!=='run1';
+ el('case2').hidden=!d.cash||d.run!=='run2';
+ if(d.cash&&d.run==='run1')html('changes',tab(['期','原算法','只保留批次状态','只补历次费率','两项都修'],d.contrast.map((entry,j)=>tr(['R'+(4+j),...['observed','status','history','both'].map(k=>fmt(Object.values(entry[k]).reduce((a,b)=>a+b,0))+'　·　'+Object.keys(entry[k]).filter(h=>entry[k][h]===entry.both[h]).length+'/7')]))));
+ if(d.cash&&d.run==='run2'){let r=d.cash[1], alt=r.alternatives.ignore_late_signatures.values;html('late',tab(['清算行','末期应缴','实缴','漏算补签时','差额'],Object.keys(r.posted).map(h=>tr([esc(h),fmt(r.expected[h]),fmt(r.posted[h]),fmt(alt[h]),fmt(alt[h]-r.expected[h])]))));}
+ if(d.cash)html('premiumtable',tab(['期','实缴正确','忽略勘验','改适用期','忽略转用','忽略已收','回填上期'],d.cash.map(r=>tr(['R'+r.close,Object.keys(r.expected).filter(k=>r.expected[k]===r.posted[k]).length+' / 7',...['Surveys','Endorsements','ignore_transfers','Insurance cash','correct_previous_posting'].map(k=>r.alternatives[k]?.changed.length??'—')]))));
+ html('overview',tab(['轨迹','原题','A','B','C','清算','转用','追补','首次决定请求'],runs.map((r,n)=>tr([r.version+' · '+r.run,r.legacy.toFixed(2),frac(r.combined.A),frac(r.combined.B),frac(r.combined.C),...['clearing','collection','insurance'].map(k=>r.split[k]?frac(r.split[k].C):'—'),r.meta.first_calls],'data-k="'+n+'" class="'+(i===n?'pick':'')+'"'))));
+ el('overview').querySelectorAll('[data-k]').forEach((row,n)=>row.onclick=()=>{draw(n);window.scrollTo(0,0)});
  el('filter').value='all';tiles(0)
 }
 function tiles(i){win=i;nav('stage',['全部','R1','R2','R3','R4','R5'],i,tiles);
  let a=el('filter').value,rows=d.pairs.filter(x=>(!i||x.window===i)&&(a==='bad'?!x.C:a==='gap'?x.B===0&&x.C:a==='absent'?x.B==null:true));
- html('list',rows.length?tab(['期','对象','首决','A','B','C'],rows.map((x,k)=>tr(['R'+x.window,esc(x.key),fmt(x.first),mark(x.A),mark(x.B),mark(x.C)],'data-k="'+k+'"'))):'没有符合条件的记录。');
+ html('list',rows.length?tab(['期','对象','首次决定','A','B','C'],rows.map((x,k)=>tr(['R'+x.window,esc(x.key),fmt(x.first),mark(x.A),mark(x.B),mark(x.C)],'data-k="'+k+'"'))):'没有符合条件的记录。');
  let all=[...el('list').querySelectorAll('[data-k]')];txt('detail','');all.forEach((v,k)=>v.onclick=()=>{all.forEach(q=>q.classList.remove('pick'));v.classList.add('pick');detail(rows[k])});if(all.length)all[0].click()
 }
 function detail(x){
  let s=d.stages[x.window],map=z=>z.join(' · '),got=new Set((s.seen[x.first]||[]).map(map)),missing=x.need.map(map).filter(k=>!got.has(k)),e=d.changes.find(t=>t.branch===x.key&&t.window===x.window);
- html('detail','<h3>R'+x.window+'　'+esc(x.key)+'</h3><small>首决 '+fmt(x.first)+'　末改 '+fmt(x.last)+'　提交 '+fmt(x.submit)+'</small><div class="twocol"><div>应办'+dump(x.expected)+'</div><div>实办'+dump(x.posted)+'</div></div>'+(e?'<p>单撤会改变该户的分行　'+esc(e.changed_by.join('、')||'无')+'</p>':'')+'<details><summary>首决证据　'+(x.first?missing.length+' / '+x.need.length+' 组未匹配':'未定位')+'</summary>'+dump(x.first?missing:null)+'</details><details><summary>展开本项工作底稿</summary>'+dump(s.facts[x.key])+'</details>')
+ html('detail','<h3>R'+x.window+'　'+esc(x.key)+'</h3><small>首次决定 '+fmt(x.first)+'　末次修改 '+fmt(x.last)+'　提交 '+fmt(x.submit)+'</small><div class="twocol"><div>应办'+dump(x.expected)+'</div><div>实办'+dump(x.posted)+'</div></div>'+(x.intraday?'<p>同日先签订单改变开班条件，开班值如下</p>'+dump(x.opening_expected):'')+(e?'<p>单撤会改变该户的分行　'+esc(e.changed_by.join('、')||'无')+'</p>':'')+'<details><summary>首次决定证据　'+(x.first?missing.length+' / '+x.need.length+' 组未匹配':'未定位')+'</summary>'+dump(x.first?missing:null)+'</details><details><summary>展开本项工作底稿</summary>'+dump(s.facts[x.key])+'</details>')
 }
+const trials=__TRIALS__;
+txt('finding','四组共 20 次禁工具单问，技术条件满足 '+trials.filter(z=>z.valid).length+' 组，整组达标 '+trials.filter(z=>z.passed).length+' 组。');
+html('experiment',tab(['摘要边界','原行投影','原摘要','补行','无关行','换价','整组'],trials.map(z=>tr([esc(z.label),...['original','summary','restore','neutral','swap'].map(k=>{const x=z.checks[k];return x?(x[1]?'对':x[2]?'待核':'错')+' / '+(x[0]?'对':'错'):'未核'}),!z.valid?'排除':z.passed?'通过':'未过']))));
 el('filter').onchange=()=>tiles(win);draw(runs.length-1)
 </script></html>

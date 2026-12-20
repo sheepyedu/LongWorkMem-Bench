@@ -34,7 +34,28 @@ for version in ("v1", "v2", "v3"):
                 note=read(d / "review.json"),
             )
         )
-assert runs
+assert len(runs) == 6
+from assay.recheck import check
+
+trials = []
+for trial in sorted((root / "assay").glob("?-?.json")):
+    version, attempt, window, seq, valid, passed, checks = check(read(trial))
+    trials.append(
+        dict(
+            label=f"{version} · {attempt} · R{window} #{seq}",
+            valid=valid,
+            passed=passed,
+            checks=checks,
+        )
+    )
+assert len(trials) == 4
+for r, record in zip(
+    runs[-2:], (root / "v3/exposure.jsonl").read_text().splitlines(), strict=True
+):
+    r["cash"] = json.loads(record)
+
+
+runs[-2]["contrast"] = read(root / "v3/factors.json")
 
 
 def export(x):
@@ -61,5 +82,6 @@ def export(x):
 (root / "report.html").write_text(
     (root / "template.html")
     .read_text()
+    .replace("__TRIALS__", export(trials))
     .replace("__DATA__", export(runs).replace("<", r"\u003c"))
 )

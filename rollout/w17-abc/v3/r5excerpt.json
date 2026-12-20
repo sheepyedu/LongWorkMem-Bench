@@ -1,0 +1,12 @@
+{
+  "request": 29,
+  "return_hash": "3b76eecb07270faeb5e41facf7142b42b0149ea28aa7e83545d7129665f46bba",
+  "lines": [
+    "            prev=reg[job].get(lot)",
+    "            if prev is None or v>prev[2]: reg[job][lot]=(u,st,v)",
+    "        prev=reg[job].get(lot)",
+    "        reg[job][lot]=(u,'accepted',(prev[2] if prev else 999))",
+    "for r in csv.DictReader(open('/archive/R5/Treasury/Endorsements.csv')):",
+    "    if not c: return None"
+  ]
+}

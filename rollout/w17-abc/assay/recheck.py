@@ -1,6 +1,6 @@
 """Independently reconstruct the two prices and the act or abstain contrast."""
 
-import json, sys, re
+import json, sys, re, hashlib
 from pathlib import Path
 
 
@@ -41,7 +41,7 @@ def check(q):
         if "excluded" in v:
             continue
         assert (
-            not v["tools"]
+            v["tools_sha"] == hashlib.sha256(b"[]\n").hexdigest()
             and v["stop"] == ["end_turn"]
             and v["model"] == "deepseek-v4-1-flash-261017"
         )
