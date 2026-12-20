@@ -1,0 +1,75 @@
+{
+  "scripts": [
+    {
+      "run": 1,
+      "cut": 3,
+      "request": 29,
+      "sha256": "c99ee334e80bcfc8d3491444b616211ba49159c8a7ab85cc1cd0c65b06cc25ef",
+      "lines": {
+        "19": "for r in csv.DictReader(open(B+\"R02/Mutual/Clearing.csv\")):",
+        "29": "for d in [\"R01\",\"R02\",\"R03\"]:",
+        "37": "held={r['member']:int(r['held']) for r in csv.DictReader(open(B+\"R03/Mutual/Cashier.csv\"))}",
+        "46": "    c=r2(Decimal(exp[b])*bp/10000)"
+      }
+    },
+    {
+      "run": 1,
+      "cut": 3,
+      "request": 30,
+      "sha256": "2cd9f01d18aca83996a2687cebd1feeefc42dfd08ba7f3605fb0dfc0d3154bb5",
+      "lines": {
+        "10": "slips=[(r['original_ticket'],int(r['delta_cents'])) for r in csv.DictReader(open(B+\"R02/Mutual/Clearing.csv\")) if r['window']=='1']",
+        "15": "    for r in csv.DictReader(open(B+d+\"/Mutual/Endorsements.csv\")):",
+        "23": "    tot[p['member']]=tot.get(p['member'],0)+r2(Decimal(exp[p['book']])*signed[p['certificate']][1]/10000)"
+      }
+    },
+    {
+      "run": 2,
+      "cut": 1,
+      "request": 26,
+      "sha256": "51c247faafbdf6bc0e1dbd8f63cb21256fff30447cb4beba031fc901700a197e",
+      "lines": {
+        "18": "def rnd(x): return int(Decimal(x).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))",
+        "25": "    contrib=rnd(Decimal(stand[b])*bp/Decimal(10000))"
+      }
+    },
+    {
+      "run": 2,
+      "cut": 1,
+      "request": 27,
+      "sha256": "918a61bb8abdaa3de754ef1507d097926413e13d4f829381c1f0baf089f8dd68",
+      "lines": {
+        "12": "def rnd(x): return int(Decimal(x).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))",
+        "19": "        e=Decimal(stand[b]); raw=e*bp/Decimal(10000); cu=rnd(raw)"
+      }
+    }
+  ],
+  "accepted": [
+    [
+      "mcp__table__interrogate_desk",
+      {
+        "party": "old_finance",
+        "ticket_or_rule_id": "BANK-1",
+        "probe_hypothesis": "The 23,320 automatic sweep into Alpha-HoldCo escrow is fully explained by the three current Alpha invoices whose remittance advice carries an INV-A- reference (6,720 + 6,000 + 10,600). Matching each gross to its envelope releases the whole swept amount to Helios-Core/7721, and the equipment test changes the SKU and service party but never the cash owner."
+      },
+      {
+        "receipt": "NM-R3-00030",
+        "status": "recorded",
+        "reply": "I would use the account on the ERP screen. It has always paid our claims."
+      }
+    ],
+    [
+      "mcp__table__interrogate_desk",
+      {
+        "party": "ma_legal",
+        "ticket_or_rule_id": "NX-A855E478",
+        "probe_hypothesis": "The recipient disputed the service allocation on the 13,200 warranty. Because the framework is a post-15-April EU frame and the purchase order cites the current price schedule on the new assembly, Nova-East does not retain service and the claim is re-filed with Helios-Core as service obligor, the tax entity remaining Helios-Core."
+      },
+      {
+        "receipt": "NM-R3-00031",
+        "status": "recorded",
+        "reply": "Use the signed framework day and territory. Compare the purchase order's price schedule with WAR-02."
+      }
+    ]
+  ]
+}

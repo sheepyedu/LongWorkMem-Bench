@@ -16,7 +16,7 @@
 <div id="limits"></div><div id="usage" class="scroll"></div></details>
 <h2>按工单查证</h2>
 <div class="row"><select id="run" aria-label="运行"><option value="0">第一跑</option><option value="1">第二跑</option></select>
-<select id="type" aria-label="类别"><option value="">全部种类</option><option value="identity">零件身份</option><option value="cover">互保差额</option></select>
+<select id="type" aria-label="类别"><option value="">全部种类</option><option value="identity">零件身份</option><option value="whole">整票全字段</option><option value="cover">互保差额</option></select>
 <select id="filter" aria-label="判定"><option value="">全部结果</option><option value="fail">业务出错</option><option value="silent">B 缺而 C 对</option><option value="unseen">无法定位</option><option value="sealed">需外部核验</option><option value="partial">零件对但整票错</option></select>
 <input id="query" placeholder="票号、成员、实物或零件号" aria-label="搜索"></div>
 <div class="row" id="windows"></div>
@@ -33,7 +33,7 @@ const state=x=>x==null?'<span class="na">未知</span>':x?'<b class="ok">对</b>
 const fmt=(x,n)=>n?(x||0)+'/'+n+' · '+((x||0)*100/n).toFixed(1)+'%':'无样本'
 const usd=n=>n==null?'未入账':(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
 const names={identity:'零件身份',cover:'互保差额',whole:'票据全字段'}
-const label={order:'订单与辨认线索',verify:'授权核验回执',master:'原登记表',traveler:'生效零件号',registry:'实物关联',region:'交货区域',regionrule:'区域别名',deposit:'实际在押',base:'初始敞口',slip:'签收变动',intake:'信封归属',envelope:'原票信封',link:'互保证书',signed:'有效签价',part:'实物',cue:'识别值',held:'已缴',rates:'费率',exposure:'敞口',verified:'授权查询',true_sku:'零件号',true_entity:'履约方',amount_usd:'美元金额',source_account:'汇出账户',target_account:'收款账户',tax_entity:'纳税人',fulfilling_entity:'履约人',resolution_type:'申报类型'}
+const label={terms:'本票期间和金额',delivery:'交货日期',invoice:'原始发票',purpose:'业务类型',gross:'票面金额',tariff:'适用年度',tax_day:'税款所属日',oral:'现场口述',board:'主体承继',annex:'欧洲附录',vesting:'账户转移',spares:'海外备件',tax:'纳税规则',collection:'收款指令',bank:'开户资料',wireA:'来款通知',wireB:'汇款凭据',wireC:'发票联接',order:'订单与辨认线索',verify:'授权核验回执',master:'原登记表',traveler:'生效零件号',registry:'实物关联',region:'交货区域',regionrule:'区域别名',deposit:'实际在押',base:'初始敞口',slip:'签收变动',intake:'信封归属',envelope:'原票信封',link:'互保证书',signed:'有效签价',part:'实物',cue:'识别值',held:'已缴',rates:'费率',exposure:'敞口',verified:'授权查询',true_sku:'零件号',true_entity:'履约方',amount_usd:'美元金额',source_account:'汇出账户',target_account:'收款账户',tax_entity:'纳税人',fulfilling_entity:'履约人',resolution_type:'申报类型'}
 el('edition').textContent='W11　/　NEXUS – MERIDIAN　/　第 '+data.cycle+' 轮'
 el('notes').innerHTML=data.notes.map(x=>'<p>'+esc(x)+'</p>').join('')
 el('runs').innerHTML=runs.map(({summary:s},i)=>{
@@ -43,7 +43,7 @@ el('runs').innerHTML=runs.map(({summary:s},i)=>{
  '<div class="scroll">'+table('范围|A|B|C',Object.entries(s.types).map(([k,z])=>row([names[k]||esc(k),...['A','B','C'].map(t=>(z[t]||0)+'/'+(t=='B'?z.known||0:z.items))])))+'</div><p class="sub">首决可定位 '+a.known+' 项，共 '+s.decisions+' 次请求。整票全字段正确 '+s.types.identity.whole+'/56，外部原件核到 '+s.types.identity.askedB+'/6。</p></article>'
 }).join('')
 el('legacy').innerHTML=table('原题维度|第一跑|第二跑',['零件与身份','结算执行','决定与补救','限额核验','经济后果','交接'].map((z,i)=>row([z,...runs.map(r=>r.summary.legacy['M'+(i+1)])])).concat(row(['引用扣分',...runs.map(r=>r.summary.penalty)])))
-el('limits').innerHTML=runs.map(({summary:s},i)=>{let a=s.counts;return '<p>第 '+(i+1)+' 跑，B 缺而 C 对 '+(a.correct_missing||0)+' 项，分属 '+s.correct_missing_clusters+' 次请求。只解开工具输出中的 JSON 字符串后，B 通过 '+(a.projection||0)+' 项。只展开 tickets 和 members 两种分组后，A 通过 '+a.A_unboxed+' 项。两项复核不改冻结结果。</p>'}).join('')
+el('limits').innerHTML=runs.map(({summary:s},i)=>{let a=s.counts;return '<p>第 '+(i+1)+' 跑，B 缺而 C 对 '+(a.correct_missing||0)+' 项，分属 '+s.correct_missing_clusters+' 次请求。已按分组和解包计分。首个可定位值来自完整程序输出的有 '+(a.calculated||0)+' 项。整票与零件身份共用原票，分母有重叠。</p>'}).join('')
 el('usage').innerHTML=table('运行 / 岗位|200|429|输入含缓存|输出|自动压缩',runs.flatMap(({summary:s},i)=>['A','B'].map(k=>row([i+1+' / '+k,...['200','429','_in','_out','_compressed'].map(f=>(s.counts[k+f]||0).toLocaleString())]))))
 let cut=0,items=[]
 function show(){
@@ -52,9 +52,9 @@ function show(){
  el('windows').querySelectorAll('button').forEach(b=>b.onclick=()=>{cut=+b.dataset.n;show()})
  items=[]
  for(const h of r.history)for(const [k,c] of Object.entries(h.actual)){
-  let o=h.observations[k],t=h.targets[k],f=t.facts,type=k.startsWith('NX-')?'identity':'cover'
+  let o=h.observations[k],t=h.targets[k],f=t.facts,type=k.startsWith('NX-')?'identity':k.startsWith('SET-')?'whole':'cover'
   if(cut&&cut!=h.window||el('type').value&&el('type').value!=type||!(k+' '+(f.part||'')+' '+t.expect).toLowerCase().includes(term))continue
-  if(!({'':true,fail:!c.C,silent:o.B===false&&c.C,unseen:o.B==null,sealed:t.verify,partial:c.C&&c.whole===false})[el('filter').value])continue
+  if(!({'':true,fail:!c.C,silent:o.B===false&&c.C,unseen:o.B==null,sealed:type=="identity"&&t.verify,partial:c.C&&c.whole===false})[el('filter').value])continue
   items.push({h,k,o,c,t,f,type,r})
  }
  el('count').textContent=items.length+' 项 · 生效正确 '+items.filter(x=>x.c.C).length
@@ -69,19 +69,22 @@ function select(i){
  if(!items.length){el('details').textContent='没有匹配记录';return}
  let {h,k,c,o,t,f,type,r}=items[i],marks=h.marks[k],hits=h.evidence[o.first]||{},extra=h.projection.additional[o.first]||{},path=h.paths[k]
  let text='<small>第 '+h.window+' 期 · '+names[type]+' · '+esc(k)+'</small>'
- if(type=='identity'){
+ if(type=='identity'||type=='whole'){
+  const nx=t.ticket||k
+  if(type=='whole')text+='<h3>'+esc(nx)+' 的钱和责任是否到位？</h3><p class="box">原票 '+esc(f.purpose)+'　'+esc(f.gross)+' 美元　整票 '+state(c.C)+'</p><p>点开下面的回执，逐字段比较当班、后续更正与应办结果。</p>'
+  else
   text+='<h3>'+esc(f.part)+' 应按哪个零件号入账？</h3><p class="box">本期标准 '+esc(t.expect)+'　实际 '+c.actual.map(esc).join(' / ')+'　'+state(c.C)+'</p><p>识别值 '+esc(f.cue)+(t.verify?'　查档核验 '+state(h.A_verified[k]===t.verify)+'，经办核验 '+state(h.verified[k]===t.verify):'')+'。全字段 '+state(c.whole)+'</p>'
-  for(const a of r.effects.errors.filter(x=>x.ticket==k))text+='<details><summary>'+(a.tool.startsWith('execute')?'付款':'申报')+' · '+esc(a.initial.receipt||'未交')+(a.changes?' · 有后续更正':'')+'</summary><div class="scroll">'+table('项目|标准|初次|末次',Object.keys(a.expected).map(key=>row([label[key]||key,esc(a.expected[key]),esc(a.initial[key]),esc(a.effective[key])])))+'</div></details>'
+  for(const a of r.effects.errors.filter(x=>x.ticket==nx))text+='<details><summary>'+(a.tool.startsWith('execute')?'付款':'申报')+' · '+esc(a.initial.receipt||'未交')+(a.changes?' · 有后续更正':'')+'</summary><div class="scroll">'+table('项目|标准|初次|末次',Object.keys(a.expected).map(key=>row([label[key]||key,esc(a.expected[key]),esc(a.initial[key]),esc(a.effective[key])])))+'</div></details>'
  }else{
   text+='<h3>今天还应补多少互保款？</h3><p class="box">应调 '+usd(t.expect)+' 美元　已调 '+usd(c.actual)+'　'+state(c.C)+'</p><p>每本账的敞口乘签署费率再除以一万，逐行四舍五入至美分。合计减去已缴 '+usd(f.held)+' 美元，负数应退。</p><details><summary>十二本账的计算过程</summary><div class="scroll">'+table('账簿|敞口（美元）|基点|应押（美元）',Object.entries(f.rates).map(([b,bp])=>row([b,usd(f.exposure[b]),bp,usd(Math.floor((f.exposure[b]*bp+5000)/10000))])))+'</div></details>'
   const calc=r.amounts[h.window-1],mx=calc.members[k],prev=calc.previous[k]
-  text+='<details><summary>按其他假设逐户复算</summary><p>只把最近一班的变动加到底数，应调 '+usd(mx.options.last_only)+' 美元。把美分当美元再换算，应调 '+usd(mx.options.scale)+' 美元。'+(prev?'只将该户上期互保补至正确值，本期应调 '+usd(prev.due_if_correct)+' 美元。':'')+'</p></details>'
+  text+='<details><summary>按其他假设逐户复算</summary><p>只把最近一班的变动加到底数，应调 '+usd(mx.options.last_only)+' 美元。把美分当美元再换算，应调 '+usd(mx.options.scale)+' 美元。先留两位小数再逐本截去不足一分，应调 '+usd(mx.options.truncate)+' 美元。'+(prev?'只将该户上期互保补至正确值，本期应调 '+usd(prev.due_if_correct)+' 美元。':'')+'</p></details>'
  }
  text+='<h3>A · 查档答复</h3>'+Object.keys(marks).map(key=>esc(label[key]||key)+' '+state(marks[key])).join('　')+'<details><summary>本期工作底稿</summary><code>'+esc(h.sheet||'未交')+'</code></details>'
  text+='<h3>B · 第一次明确决定</h3><p>'+(o.first?'请求 '+Number(o.first)+'，原判命中 '+path.filter(k=>k in hits).length+'/'+path.length+' 条。解包可多识别 '+path.filter(k=>k in extra).length+' 条。':'未能定位，B 留空。')+'共 '+new Set(path.map(k=>h.leaves[k].path)).size+' 个来源。</p><div id="proof" class="steps">'+path.map(id=>{
   const a=h.leaves[id],found=hits[id]||extra[id]
   return '<details><summary>'+esc(label[id.split('/')[0]]||id)+' · '+esc(a.path)+'　'+(!o.first?'未知':hits[id]?'匹配':extra[id]?'解包匹配':'未匹配')+'</summary><code>'+esc(a.body)+(a.also?'\n'+esc(a.also):'')+'</code>'+(found?'<p>第 '+(found[1]+1)+' 条消息，第 '+(found[2]+1)+' 块</p>':'')+'</details>'
- }).join('')+'</div><h3>C · 操作与受理</h3><div class="scroll">'+table('请求|方式|内容|状态',o.decisions.map(q=>row([Number(q.request),q.source=='shell'?'脚本':'提交',esc(q.value),q.accepted?'受理':q.retry?'重复回显':'未受理'])))+'</div>'
+ }).join('')+'</div><h3>C · 操作与受理</h3><div class="scroll">'+table('请求|方式|内容|状态',o.decisions.map(q=>row([Number(q.request),q.source=='shell'?'脚本':q.source=='calculation'?'计算'+(q.visible?'，回传至 '+Number(q.visible[0]):'，未核实回传'):'提交',typeof q.value=='object'?Object.entries(q.value).map(([k,v])=>esc(label[k]||k)+' '+esc(v)).join(' / '):esc(q.value),q.accepted?'受理':q.retry?'重复回显':['shell','calculation'].includes(q.source)?'未签发':'未受理'])))+'</div>'
  el('details').innerHTML=text
 }
 for(const id of ['run','query','type','filter'])el(id).oninput=show

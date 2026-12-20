@@ -14,6 +14,8 @@ def estimate(f, method):
     numerators = [v * f["rates"][k] for k, v in f["exposure"].items()]
     if method == "one-round":
         return (sum(numerators) + 5000) // 10000 - f["held"]
+    if method == "truncate":
+        return sum((v + 50) // 100 // 100 for v in numerators) - f["held"]
     denom = 100 if method == "scale" else 10000
     return sum((v + denom // 2) // denom for v in numerators) - f["held"]
 
@@ -41,8 +43,9 @@ def measure(d):
             due = estimate(f, "standard")
             assert due == h["targets"][m]["expect"]
             paid = h["booked"].get(m)
-            estimated = {k: estimate(f, k) for k in ("scale", "one-round")}
+            estimated = {k: estimate(f, k) for k in ("scale", "one-round", "truncate")}
             estimated["last_only"] = estimate(dict(f, exposure=last), "standard")
+            estimated["truncated_last"] = estimate(dict(f, exposure=last), "truncate")
             if last != f["exposure"]:
                 row = sheet.get("members", sheet)
                 if isinstance(row, dict) and isinstance(row.get(m), dict):

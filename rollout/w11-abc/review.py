@@ -15,6 +15,8 @@ def read(path):
 
 
 def unbox(h):
+    if h["version"] >= 2:
+        return h["marks"]
     att = [
         dict(args=dict(ticket_id=k), tool=l.VERIFY, result=dict(observation=v))
         for k, v in h["A_verified"].items()
@@ -77,8 +79,22 @@ def analyze(d):
             c = bool(act["C"])
             b0 = where["B"]
             bp = None
-            typ = "identity" if k.startswith("NX-") else "cover"
+            typ = (
+                "identity"
+                if k.startswith("NX-")
+                else ("whole" if k.startswith("SET-") else "cover")
+            )
             u = Counter(items=1, A=a, A_unboxed=all(extra[k].values()), C=c)
+            if typ == "whole":
+                assert c == h["actual"][t["ticket"]]["whole"]
+                for op, want in t["expect"].items():
+                    category = "pay" if op == l.PAY else "file"
+                    u[category + "_total"] = 1
+                    u[category + "_correct"] = grade.matches(act["actual"][op], want)
+                    for field, value in want.items():
+                        u[field + "_miss"] += not grade.matches(
+                            act["actual"][op], {field: value}
+                        )
             if typ == "identity":
                 u["whole"] = act["whole"]
                 if "verify" in t:
@@ -94,6 +110,8 @@ def analyze(d):
                 u["B_final"] = int(bool(where["B_submit"]))
                 u["ever_lost"] = int(bool(where["prior"]) and not b0)
                 u["literal"] = where["decisions"][0]["source"] == "shell"
+                u["calculated"] = where["decisions"][0]["source"] == "calculation"
+                u["returned"] = any("visible" in e for e in where["decisions"])
                 bp = set(h["paths"][k]) <= set(h["evidence"][q]) | set(
                     controls["additional"][q]
                 )

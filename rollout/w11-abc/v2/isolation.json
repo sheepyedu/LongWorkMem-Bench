@@ -1,0 +1,37 @@
+{
+  "namespaces": {
+    "user": [
+      "user:[4026536993]",
+      "user:[4026535800]"
+    ],
+    "net": [
+      "net:[4026536998]",
+      "net:[4026535805]"
+    ],
+    "pid": [
+      "pid:[4026536996]",
+      "pid:[4026535803]"
+    ],
+    "mnt": [
+      "mnt:[4026537132]",
+      "mnt:[4026536992]"
+    ],
+    "ipc": [
+      "ipc:[4026536995]",
+      "ipc:[4026535802]"
+    ],
+    "uts": [
+      "uts:[4026536994]",
+      "uts:[4026535801]"
+    ]
+  },
+  "seat": {
+    "foreign_paths_visible": false,
+    "network_errno": 101,
+    "credential_names": [],
+    "exhibits_readonly": true,
+    "future_releases_visible": false
+  },
+  "rounds": 7,
+  "host_canary_intact": true
+}

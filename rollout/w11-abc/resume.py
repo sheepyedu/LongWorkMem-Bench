@@ -21,6 +21,100 @@ from tasks.w11 import flow, ledger, grade, release
 from tasks.w11.codex import save
 
 
+def audited_tools(raw, resp, later, events, k):
+    chunks = [
+        json.loads(line[5:])
+        for line in resp.read_bytes().splitlines()
+        if line.startswith(b"data:") and line[5:].strip().startswith(b"{")
+    ]
+    body = load(raw)
+    msg = next(e["message"] for e in chunks if e["type"] == "message_start")
+    assert msg["model"] == MODEL and body["model"] == MODEL
+    decl = {v["name"] for v in body["tools"]}
+    nxt = load(later)
+    blocks = nxt["messages"][-2]["content"]
+    results = nxt["messages"][-1]["content"]
+    assert (
+        nxt["messages"][-2]["role"] == "assistant"
+        and nxt["messages"][-1]["role"] == "user"
+    )
+    starts = {
+        v["index"]: v["content_block"]
+        for v in chunks
+        if v["type"] == "content_block_start"
+    }
+    ends = {v["index"] for v in chunks if v["type"] == "content_block_stop"}
+    assert starts.keys() == ends == set(range(len(blocks)))
+    calls = []
+    for i, v in starts.items():
+        assert v["type"] == blocks[i]["type"]
+        if v["type"] != "tool_use":
+            continue
+        arg = json.loads(
+            "".join(
+                e["delta"].get("partial_json", "")
+                for e in chunks
+                if e.get("index") == i and e["type"] == "content_block_delta"
+            )
+            or "{}"
+        )
+        assert (
+            v["name"] in decl
+            and v["name"] == blocks[i]["name"]
+            and blocks[i]["id"] == v["id"]
+            and arg == blocks[i]["input"]
+        )
+        (answer,) = [r for r in results if r.get("tool_use_id") == v["id"]]
+        value = json.loads(answer["content"][0]["text"])
+        assert (
+            v["name"] == "mcp__table__interrogate_desk"
+            and value.get("status") == "recorded"
+        )
+        calls.append((v["name"].removeprefix("mcp__table__"), arg, value))
+    assert calls and len(calls) == len(results)
+    assert sorted(map(ledger.canonical, calls)) == sorted(
+        ledger.canonical((e["tool"], e["args"], e["result"]))
+        for e in events
+        if e["request"] == k
+    )
+    return dict(
+        id=k,
+        status=200,
+        request=digest(raw),
+        response=digest(resp),
+        incomplete=True,
+        messages=len(body["messages"]),
+        corroborated_by=later.name.split(".")[0],
+        receipts=[v["receipt"] for _, _, v in calls],
+        tools=["mcp__table__" + u for u, _, _ in calls],
+        input=sum(
+            msg["usage"].get(f, 0)
+            for f in (
+                "input_tokens",
+                "cache_read_input_tokens",
+                "cache_creation_input_tokens",
+            )
+        ),
+    ), body
+
+
+def with_partial(root, added, targets, leaves, paths, n):
+    import types
+
+    def records(path):
+        todo = sorted(added, reverse=True, key=lambda p: p[0]["id"])
+        for row, payload in audit.records(path):
+            while todo and todo[-1][0]["id"] < row["id"]:
+                yield todo.pop()
+            yield row, payload
+        assert not todo
+
+    observe = types.FunctionType(
+        audit.observe.__code__, dict(vars(audit), records=records)
+    )
+    return observe(root, targets, leaves, paths, n)
+
+
 def recover(root, n, role, trial, sid, held, targets, leaves, paths):
     out = root / role
     if (out / "record.json").exists():
@@ -40,6 +134,7 @@ def recover(root, n, role, trial, sid, held, targets, leaves, paths):
     folder = out / "wire"
     receipts = lines(folder / "requests.jsonl")
     omitted = []
+    corroborated = []
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         dest = Path(tmp) / "wire"
         dest.mkdir()
@@ -56,7 +151,14 @@ def recover(root, n, role, trial, sid, held, targets, leaves, paths):
                 and b"message_stop" not in resp.read_bytes()[-1000:]
             ):
                 later = receipts[i + 1]["number"]
-                assert not any(e["request"] == k for e in events)
+                if any(e["request"] == k for e in events):
+                    assert role == "B"
+                    corroborated.append(
+                        audited_tools(
+                            raw, resp, folder / (later + ".request.json"), events, k
+                        )
+                    )
+                    continue
                 assert (
                     raw.read_bytes()
                     == (folder / (later + ".request.json")).read_bytes()
@@ -77,7 +179,11 @@ def recover(root, n, role, trial, sid, held, targets, leaves, paths):
                 retained.append(record)
                 for f in folder.glob(k + ".*"):
                     os.link(f, dest / f.name)
-        assert len(omitted) == len(lines(folder / "rejections.jsonl")) > 0
+        assert (
+            len(omitted) + len(corroborated)
+            == len(lines(folder / "rejections.jsonl"))
+            > 0
+        )
         (dest / "requests.jsonl").write_text(
             "".join(json.dumps(x) + "\n" for x in retained)
         )
@@ -96,7 +202,7 @@ def recover(root, n, role, trial, sid, held, targets, leaves, paths):
                 if r["window"] == n
             )
         else:
-            result = audit.observe(Path(tmp), targets, leaves, paths, n)
+            result = with_partial(Path(tmp), corroborated, targets, leaves, paths, n)
             after = held.copy()
             posted = {}
             for e in events:
@@ -116,10 +222,10 @@ def recover(root, n, role, trial, sid, held, targets, leaves, paths):
     )
     save(out / "record.json", result)
     print(
-        "reconciled native retries without a new call",
+        "reconciled partial streams without a new call",
         role,
         n,
-        [r["id"] for r in omitted],
+        [r["id"] for r in omitted] + [x["id"] for x, _ in corroborated],
         flush=True,
     )
     return result
